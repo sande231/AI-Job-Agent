@@ -407,6 +407,46 @@ def delete_application_from_db(
 # RESUME PROFILE
 # =========================================================
 
+# Single-value text columns of resume_profiles.
+PROFILE_TEXT_COLUMNS = (
+    "name", "education", "career_goal", "email", "phone",
+    "linkedin_url", "github_url", "portfolio_url",
+    "location", "headline", "expected_graduation",
+    "updated_at", "ai_profile_updated_at",
+)
+
+# Columns stored as JSON lists.
+PROFILE_LIST_COLUMNS = (
+    "skills", "experience", "projects",
+    "certifications", "languages",
+    "preferred_job_titles", "employment_types", "preferred_locations",
+    "work_arrangements", "preferred_industries",
+)
+
+# Columns stored as JSON objects.
+PROFILE_DICT_COLUMNS = ("field_sources", "skill_sources")
+
+# Added in Phase 1, step 7 (ADD COLUMN only - old rows keep their data).
+PROFILE_EXTRA_COLUMNS = (
+    "location", "headline", "expected_graduation",
+    "certifications", "languages",
+    "preferred_job_titles", "employment_types", "preferred_locations",
+    "work_arrangements", "preferred_industries",
+    "field_sources", "skill_sources",
+    "updated_at", "ai_profile_updated_at",
+)
+
+# NOT NULL columns of the original table and their empty value.
+PROFILE_NOT_NULL_DEFAULTS = {
+    "name": "",
+    "education": "",
+    "career_goal": "",
+    "skills": "[]",
+    "experience": "[]",
+    "projects": "[]",
+    "resume_text": "",
+}
+
 def create_resume_profile_table():
     connection = sqlite3.connect(DATABASE_NAME)
     cursor = connection.cursor()
@@ -433,6 +473,10 @@ def create_resume_profile_table():
         ("linkedin_url", "TEXT"),
         ("github_url", "TEXT"),
         ("portfolio_url", "TEXT"),
+    ] + [
+        # Phase 1, step 7: editable profile.
+        (column, "TEXT")
+        for column in PROFILE_EXTRA_COLUMNS
     ]
 
     for column_name, column_type in new_columns:
@@ -504,49 +548,193 @@ def save_resume_profile_to_db(
 
 
 def get_resume_profile_from_db():
+    """
+    The current profile row as a dict (lists and dicts decoded), or
+    None. Columns missing from an old database read as None.
+    """
     connection = sqlite3.connect(DATABASE_NAME)
-    cursor = connection.cursor()
+    connection.row_factory = sqlite3.Row
 
-    cursor.execute("""
-        SELECT
-            name,
-            education,
-            career_goal,
-            skills,
-            experience,
-            projects,
-            resume_text,
-            email,
-            phone,
-            linkedin_url,
-            github_url,
-            portfolio_url
-        FROM resume_profiles
-        ORDER BY id DESC
-        LIMIT 1
-    """)
-
-    row = cursor.fetchone()
-
-    connection.close()
+    try:
+        row = connection.execute("""
+            SELECT *
+            FROM resume_profiles
+            ORDER BY id DESC
+            LIMIT 1
+        """).fetchone()
+    finally:
+        connection.close()
 
     if row is None:
         return None
 
-    return {
-        "name": row[0],
-        "education": row[1],
-        "career_goal": row[2],
-        "skills": _load_json_list(row[3]),
-        "experience": _load_json_list(row[4]),
-        "projects": _load_json_list(row[5]),
-        "resume_text": row[6],
-        "email": row[7],
-        "phone": row[8],
-        "linkedin_url": row[9],
-        "github_url": row[10],
-        "portfolio_url": row[11],
-    }
+    stored = dict(row)
+    profile = {"id": stored.get("id"), "resume_text": stored.get("resume_text") or ""}
+
+    for column in PROFILE_TEXT_COLUMNS:
+        profile[column] = stored.get(column)
+
+    for column in PROFILE_LIST_COLUMNS:
+        profile[column] = _load_json_list(stored.get(column))
+
+    for column in PROFILE_DICT_COLUMNS:
+        profile[column] = _load_json_dict(stored.get(column))
+
+    return profile
+
+
+def upsert_resume_profile(values):
+    """
+    Write profile values to the single current profile row - an UPDATE
+    in place (the row is never deleted), or an INSERT if there is no
+    profile yet. Only known columns are written; lists/dicts are stored
+    as JSON. Returns the row id.
+    """
+    allowed = (
+        set(PROFILE_TEXT_COLUMNS) | set(PROFILE_LIST_COLUMNS)
+        | set(PROFILE_DICT_COLUMNS) | {"resume_text"}
+    )
+    unknown = set(values) - allowed
+
+    if unknown:
+        raise ValueError(f"Unknown profile columns: {sorted(unknown)}")
+
+    encoded = {}
+
+    for column, value in values.items():
+        if column in PROFILE_LIST_COLUMNS or column in PROFILE_DICT_COLUMNS:
+            value = json.dumps(value if value is not None else (
+                [] if column in PROFILE_LIST_COLUMNS else {}
+            ))
+        elif column in PROFILE_NOT_NULL_DEFAULTS and value is None:
+            value = PROFILE_NOT_NULL_DEFAULTS[column]
+
+        encoded[column] = value
+
+    connection = sqlite3.connect(DATABASE_NAME)
+
+    try:
+        with connection:
+            row = connection.execute(
+                "SELECT id FROM resume_profiles ORDER BY id DESC LIMIT 1"
+            ).fetchone()
+
+            if row is not None:
+                if encoded:
+                    assignments = ", ".join(f"{column} = ?" for column in encoded)
+                    connection.execute(
+                        f"UPDATE resume_profiles SET {assignments} WHERE id = ?",
+                        (*encoded.values(), row[0]),
+                    )
+                return row[0]
+
+            insert = {**PROFILE_NOT_NULL_DEFAULTS, **encoded}
+            columns = ", ".join(insert)
+            marks = ", ".join("?" for _ in insert)
+            cursor = connection.execute(
+                f"INSERT INTO resume_profiles ({columns}) VALUES ({marks})",
+                tuple(insert.values()),
+            )
+            return cursor.lastrowid
+    finally:
+        connection.close()
+
+
+def _load_json_dict(value):
+    """A stored JSON object, or {} if missing or damaged."""
+    try:
+        result = json.loads(value) if value else {}
+    except (TypeError, ValueError):
+        return {}
+
+    return result if isinstance(result, dict) else {}
+
+
+# =========================================================
+# RESUME IMPORTS (a re-uploaded resume waiting for review)
+# =========================================================
+
+def create_resume_imports_table():
+    connection = sqlite3.connect(DATABASE_NAME)
+
+    try:
+        with connection:
+            connection.execute("""
+                CREATE TABLE IF NOT EXISTS resume_imports (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    created_at TEXT NOT NULL,
+                    filename TEXT,
+                    resume_text TEXT NOT NULL,
+                    extracted TEXT NOT NULL,
+                    status TEXT NOT NULL DEFAULT 'pending',
+                    resolved_at TEXT
+                )
+            """)
+    finally:
+        connection.close()
+
+
+def save_resume_import(resume_text, extracted, filename, created_at):
+    """
+    Store a newly uploaded resume for review. An older import still
+    pending is marked 'replaced' (kept, not deleted).
+    """
+    connection = sqlite3.connect(DATABASE_NAME)
+
+    try:
+        with connection:
+            connection.execute("""
+                UPDATE resume_imports
+                SET status = 'replaced', resolved_at = ?
+                WHERE status = 'pending'
+            """, (created_at,))
+
+            cursor = connection.execute("""
+                INSERT INTO resume_imports
+                    (created_at, filename, resume_text, extracted, status)
+                VALUES (?, ?, ?, ?, 'pending')
+            """, (created_at, filename, resume_text, json.dumps(extracted)))
+
+            return cursor.lastrowid
+    finally:
+        connection.close()
+
+
+def get_pending_resume_import():
+    connection = sqlite3.connect(DATABASE_NAME)
+    connection.row_factory = sqlite3.Row
+
+    try:
+        row = connection.execute("""
+            SELECT * FROM resume_imports
+            WHERE status = 'pending'
+            ORDER BY id DESC LIMIT 1
+        """).fetchone()
+    finally:
+        connection.close()
+
+    if row is None:
+        return None
+
+    pending = dict(row)
+    pending["extracted"] = _load_json_dict(pending["extracted"])
+    return pending
+
+
+def resolve_resume_import(import_id, status, resolved_at):
+    """Mark a pending import applied/discarded. Returns rows changed."""
+    connection = sqlite3.connect(DATABASE_NAME)
+
+    try:
+        with connection:
+            cursor = connection.execute("""
+                UPDATE resume_imports
+                SET status = ?, resolved_at = ?
+                WHERE id = ? AND status = 'pending'
+            """, (status, resolved_at, import_id))
+            return cursor.rowcount
+    finally:
+        connection.close()
 
 
 def _load_json_list(value):

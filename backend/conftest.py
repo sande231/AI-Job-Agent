@@ -48,6 +48,7 @@ def block_external_services(monkeypatch):
 def create_all_tables():
     database.create_database()
     database.create_resume_profile_table()
+    database.create_resume_imports_table()
     database.create_processed_emails_table()
     database.create_interview_reminders_table()
     database.create_discovered_jobs_table()

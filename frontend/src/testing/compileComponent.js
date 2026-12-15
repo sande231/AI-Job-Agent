@@ -1,0 +1,50 @@
+// Test helper (not a test file): compile a .jsx component with
+// Rolldown (shipped with Vite) so node:test can render it to HTML.
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+
+import { rolldown } from "rolldown";
+
+const require = createRequire(import.meta.url);
+
+export const REACT_URL = pathToFileURL(require.resolve("react")).href;
+
+// shared: {specifier: absolute file URL} for modules that must be the
+// same instance as the test's own import (e.g. a shared store).
+export async function compileComponent(entryPath, shared = {}) {
+  const externals = {
+    react: REACT_URL,
+    "react/jsx-runtime": pathToFileURL(require.resolve("react/jsx-runtime")).href,
+    ...shared,
+  };
+
+  const bundle = await rolldown({
+    input: entryPath,
+    external: (id) => id in externals,
+    transform: { jsx: { runtime: "automatic" } },
+    logLevel: "silent",
+  });
+  const { output } = await bundle.generate({ format: "esm" });
+
+  let code = output[0].code;
+  for (const [specifier, url] of Object.entries(externals)) {
+    code = code.replaceAll(`from "${specifier}"`, `from "${url}"`);
+  }
+
+  if (/from "(?!file:)/.test(code)) {
+    throw new Error("An import was not rewritten");
+  }
+
+  const file = join(mkdtempSync(join(tmpdir(), "component-")), "component.mjs");
+  writeFileSync(file, code);
+  return (await import(pathToFileURL(file).href)).default;
+}
+
+export function renderToHtml(Component, props) {
+  const { createElement } = require("react");
+  const { renderToStaticMarkup } = require("react-dom/server");
+  return renderToStaticMarkup(createElement(Component, props));
+}

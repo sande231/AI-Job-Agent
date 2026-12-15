@@ -1,39 +1,10 @@
-COMMON_SKILLS = {
-    "python": "Python",
-    "fastapi": "FastAPI",
-    "javascript": "JavaScript",
-    "react": "React",
-    "vite": "Vite",
-    "tailwind css": "Tailwind CSS",
-    "rest api": "REST API",
-    "machine learning": "Machine Learning",
-    "generative ai": "Generative AI",
-    "ai agents": "AI Agents",
-    "rag": "RAG",
-    "gemini": "Gemini",
-    "google adk": "Google ADK",
-    "vertex ai": "Vertex AI",
-    "mysql": "MySQL",
-    "redis": "Redis",
-    "docker": "Docker",
-    "google cloud": "Google Cloud",
-    "git": "Git",
-    "github": "GitHub",
-    "sql": "SQL",
-    "pandas": "Pandas",
-    "numpy": "NumPy",
-    "scikit-learn": "Scikit-learn"
-}
+"""
+Skills found in resume text. See services/skill_catalog.py for the
+list of known skills and the rules that prevent false matches.
+"""
+
+from services.skill_catalog import detect_skills
 
 
 def extract_skills(resume_text: str):
-
-    text = resume_text.lower()
-
-    detected_skills = []
-
-    for keyword, display_name in COMMON_SKILLS.items():
-        if keyword in text:
-            detected_skills.append(display_name)
-
-    return detected_skills
+    return detect_skills(resume_text)

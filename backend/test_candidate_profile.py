@@ -159,6 +159,34 @@ def upload(client, lines):
     )
 
 
+def accept_all_changes(client, response):
+    """A re-upload now waits for review: accept every proposed change."""
+    body = response.json()
+
+    if not body.get("review_required"):
+        return response
+
+    return client.post(
+        f"/profile/resume-import/{body['import_id']}/apply",
+        json={
+            "accept_fields": [c["field"] for c in body["changes"]["fields"]],
+            "accept_skills": [
+                {"skill": c["skill"], "action": c["action"]}
+                for c in body["changes"]["skills"]
+            ],
+        },
+    )
+
+
+def reupload(client, lines):
+    """Upload again and accept every change (the old behaviour)."""
+    response = upload(client, lines)
+    assert response.status_code == 200
+    applied = accept_all_changes(client, response)
+    assert applied.status_code == 200
+    return response
+
+
 def recording_ai(monkeypatch, reply=AI_REPLY):
     """Fake OpenAI client that records every prompt it receives."""
     prompts = []
@@ -655,13 +683,12 @@ def test_failed_save_keeps_the_previous_profile(client):
 def test_reupload_keeps_saved_values_the_new_resume_lacks(client):
     assert upload(client, FULL_RESUME).status_code == 200
 
-    response = upload(client, [
+    response = reupload(client, [
         NAME,
         "new.address@example.org",
         "Skills: Docker",
     ])
 
-    assert response.status_code == 200
     kept = response.json()["kept_from_previous_profile"]
 
     profile = client.get("/profile").json()
@@ -681,21 +708,22 @@ def test_reupload_keeps_saved_values_the_new_resume_lacks(client):
     } <= set(kept)
     assert "email" not in kept
 
-    # The response and later reads agree.
-    assert response.json()["profile"] == profile
+    # The upload itself changed nothing until the changes were accepted.
+    assert response.json()["review_required"] is True
+    assert response.json()["profile"]["email"] == EMAIL
 
 
 def test_reupload_with_only_a_contact_line_keeps_the_saved_name(client):
     upload(client, FULL_RESUME)
 
-    upload(client, [f"{EMAIL} | {PHONE}", "Skills: Python"])
+    reupload(client, [f"{EMAIL} | {PHONE}", "Skills: Python"])
 
     assert client.get("/profile").json()["name"] == NAME
 
 
 def test_reupload_saves_the_new_resume_text(client):
     upload(client, FULL_RESUME)
-    upload(client, [NAME, "Skills: Docker"])
+    reupload(client, [NAME, "Skills: Docker"])
 
     assert "Docker" in stored_row()["resume_text"]
     assert "Example Corp" not in stored_row()["resume_text"]
@@ -763,6 +791,12 @@ def test_profile_always_has_every_field(client):
         "name", "education", "career_goal", "skills", "experience",
         "projects", "email", "phone", "linkedin_url", "github_url",
         "portfolio_url",
+        # Phase 1, step 7: editable profile.
+        "location", "headline", "expected_graduation", "certifications",
+        "languages", "preferred_job_titles", "employment_types",
+        "preferred_locations", "work_arrangements", "preferred_industries",
+        "sources", "skill_details", "completeness", "has_resume",
+        "updated_at", "pending_resume_import",
     }
     assert profile["skills"] == []
     assert "resume_text" not in profile

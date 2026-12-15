@@ -16,6 +16,7 @@ import ApplicationsPage from "./pages/ApplicationsPage";
 import InterviewsPage from "./pages/InterviewsPage";
 import ProfilePage from "./pages/ProfilePage";
 import JobDetailsPage from "./pages/JobDetailsPage";
+import { confirmLeave } from "./unsavedChanges";
 
 function App() {
   const [activePage, setActivePage] =
@@ -28,6 +29,15 @@ function App() {
   // "applications"), so "Back" returns there.
   const [detailsOrigin, setDetailsOrigin] =
     useState("discover");
+
+  // Sidebar navigation asks first if a page has unsaved edits.
+  const navigate = (page) => {
+    if (page !== activePage && !confirmLeave()) {
+      return;
+    }
+
+    setActivePage(page);
+  };
 
   const openJobDetails = (job, origin) => {
     setSelectedJob(job);
@@ -113,7 +123,7 @@ function App() {
     <div className="app">
       <Sidebar
         activePage={activePage}
-        setActivePage={setActivePage}
+        setActivePage={navigate}
       />
 
       <div className="app-content">

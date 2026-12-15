@@ -159,6 +159,7 @@ AI-Job-Agent/
 │   │   ├── match_request.py
 │   │   ├── notes_update.py
 │   │   ├── profile.py
+│   │   ├── profile_edit.py      editable profile sections (validation)
 │   │   ├── resume_profile.py
 │   │   └── status_update.py
 │   │
@@ -173,6 +174,7 @@ AI-Job-Agent/
 │   │   ├── email_service.py
 │   │   ├── experience_extractor.py
 │   │   ├── job_discovery_service.py
+│   │   ├── skill_catalog.py     known skills, detection, suggestions
 │   │   ├── job_analysis.py
 │   │   ├── job_matcher.py
 │   │   ├── candidate_profile.py
@@ -202,8 +204,13 @@ AI-Job-Agent/
         ├── lifecycle.js         application statuses, filters, dates
         ├── formAssistance.js    Prepare Application panel logic + safety
         │
+        ├── profile.js           profile fields, validation, skills, review
+        ├── unsavedChanges.js    "leave with unsaved edits?" guard
+        ├── testing/compileComponent.js   test helper (render .jsx in node:test)
+        │
         ├── components/
-        │   └── FormAssistancePanel.jsx
+        │   ├── FormAssistancePanel.jsx
+        │   └── profile/         ProfileSectionCard, SkillsCard, ResumeReviewPanel
         │
         └── pages/
             ├── ApplicationsPage.jsx
@@ -320,7 +327,8 @@ Resume-related services include:
 
 ```text
 resume_parser.py
-skill_extractor.py
+skill_extractor.py     (uses skill_catalog.py)
+skill_catalog.py       (known skills: whole-word detection, aliases, suggestions)
 profile_extractor.py
 experience_extractor.py
 project_extractor.py
@@ -347,7 +355,12 @@ The profile is stored in the `resume_profiles` table (one row: the
 current profile) and read from the database by every feature through
 `services/candidate_profile.py` → `load_candidate_profile()`. There is
 no in-memory copy, so a backend restart changes nothing. See the
-"Phase 1, step 3" section in §30 for the rules.
+"Phase 1, step 3" and "Phase 1, step 7a" sections in §30 for the rules.
+
+Since step 7a the user edits the profile on the Profile page, and
+every field remembers whether it came from the resume or the user.
+Uploading another resume never changes the profile silently: the
+differences are shown and only the ticked ones are applied.
 
 Important AI rule:
 
@@ -1860,6 +1873,117 @@ panel routes answered as expected (`GET /profile` 200,
 form assistance 503 `ai_service_not_configured`, unknown 404). No row
 changed in the copy or in the real database.
 
+## Browser check of the Step 6 panel (Dec 2026)
+
+Checked in headless Chrome (DevTools protocol, no extra packages) with
+a temporary backend copy, a fresh test database, made-up data ("Alex
+Example") and a fake AI - nothing real was touched, no paid calls.
+23 checks passed on desktop (1366px) and mobile (390px), including:
+opening the panel only calls `GET /profile` (twice in dev because of
+React StrictMode), one POST per Generate click, the AI's sensitive guess
+is never shown, Copy works ("Copied!" and clipboard content), edits and
+sensitive answers survive switching applications and regenerating, the
+user's sensitive answer never reached the AI, no console errors.
+
+Problems found and fixed (separate commit "Fix unreadable fields in
+dark mode and mobile overflow"):
+
+- `index.css` still had Vite's template dark-mode block. With macOS in
+  dark mode, field text was white on white (panel fields, interview
+  date), job titles were nearly invisible and the notes box turned
+  dark. The app is now light-only (`color-scheme: light`); the sidebar
+  title got an explicit light colour (step 7a commit).
+- On a 390px screen the Interview/Notes boxes were 7px wider than the
+  screen and panel fields could be wider than the panel (Copy buttons
+  cut off). Grid columns can now shrink; small screens use less padding.
+
+## Phase 1, step 7a (done): editable candidate profile
+
+The Profile page now has four sections, each with Edit / Save / Cancel:
+
+```text
+Personal       full name*, email*, phone, location, LinkedIn, GitHub, portfolio
+Professional   headline, career objective, education, expected graduation
+               (month), work experience, projects, certifications, languages
+Skills         chips; searchable suggestions; add your own; remove
+Preferences    job titles, Internship / Full-time, locations,
+               Remote / Hybrid / Onsite, industries
+(* required)
+```
+
+API (no AI calls anywhere):
+
+```text
+GET  /profile                              + sources, skill_details, completeness,
+                                             has_resume, updated_at, pending_resume_import
+PUT  /profile/sections/{section}           personal | professional | skills | preferences
+GET  /skills/catalog                       known skills + aliases (suggestions)
+POST /upload-resume                        first resume: saved directly;
+                                           later: review_required + changes
+GET  /profile/resume-import                the pending review (404 if none)
+POST /profile/resume-import/{id}/apply     {accept_fields, accept_skills}
+POST /profile/resume-import/{id}/discard
+```
+
+Rules (all tested):
+
+- Every field of a section must be sent (missing key = 422), so nothing
+  is cleared by accident; an empty value clears an optional field.
+  Unknown fields are refused (422) - sensitive answers (work
+  authorization, visa, demographics, salary, legal declarations) can
+  never be stored in the profile. 422 details name the field; the
+  submitted value is never echoed.
+- Validation: email format, phone (7-15 digits), web links only
+  (https:// added if missing; LinkedIn/GitHub must be their sites),
+  graduation as YYYY-MM with a realistic year, length and item limits,
+  single-line fields, Internship/Full-time and Remote/Hybrid/Onsite
+  only. The page checks the same rules first and also shows the
+  server's messages next to the fields.
+- Sources: each field is "resume" or "manual" (`field_sources`).
+  Saving only marks fields whose value really changed. A field cleared
+  on purpose stays cleared - it is not refilled from the resume text.
+- Re-upload: the first resume is saved directly. After that the new
+  resume is stored as a pending import (`resume_imports` table) and
+  the profile does not change until the user applies it. Values the
+  user entered or cleared are never pre-ticked. Skills added by hand
+  are never proposed for removal; a resume skill the user removed is
+  remembered ("dismissed") and offered again unticked. Applying uses
+  the new resume text plus only the ticked changes (recomputed against
+  the current profile). Discard keeps everything; import rows are
+  marked applied / discarded / replaced, never deleted.
+- Skills: `skill_catalog.py` (about 100 skills with aliases) replaces
+  the 24-keyword substring matcher. Whole words only ("rag" no longer
+  matches "storage", "git" not "digital", "Java" not "JavaScript");
+  ordinary words are case-sensitive ("React", "Rust", "Pandas");
+  "C", "R", "Go" only count as list items. Names are canonical
+  ("postgres" -> "PostgreSQL") and duplicates are merged. A skill the
+  user adds is "Added by you" (confirmed); one not in the resume is
+  labelled so.
+- Writes update the single profile row in place (`upsert_resume_profile`);
+  the profile row is never deleted.
+- The page shows completeness (15 items), source labels (From resume /
+  Entered by you / Cleared by you / Missing), loading and inline
+  errors, and asks before discarding edits (Cancel, sidebar, reload).
+
+Database (ADD COLUMN / new table only): 14 new `resume_profiles`
+columns (location, headline, expected_graduation, certifications,
+languages, the five preference lists, field_sources, skill_sources,
+updated_at, ai_profile_updated_at) and the `resume_imports` table.
+Backup taken first: `db-backup/applications.db.before-step7` in the
+session scratchpad. Note: the 14 empty columns were added to the real
+database during development (an import check run from `backend/`);
+every original row and value was verified identical to the backup.
+
+Real profile (read-only check on a copy): loads with every existing
+value labelled "From resume"; completeness 53%; the old fixed career
+goal now shows as missing; "RAG" is flagged (see open issue 23).
+
+Tests: 493 backend (107 new in `test_profile_editing.py`), 107 frontend
+(logic + rendering the real components). 30 deliberate bugs in a
+scratch copy were all caught. Browser check with temporary data: 30
+profile checks + 5 after a backend restart, desktop and mobile, no
+console errors, no AI requests.
+
 ## Known open issues (verified in the review)
 
 1. ~~Form assistance does not enforce `USER INPUT REQUIRED`~~ - fixed
@@ -1894,14 +2018,15 @@ changed in the copy or in the real database.
 14. If `token.json` is missing or cannot be refreshed but
     `credentials.json` exists, Gmail routes still start the interactive
     Google sign-in inside the request (opens a browser on the server).
-15. The profile can only be changed by uploading a resume - there is
-    no form to correct a wrong value (e.g. a mis-detected name) or add
-    a portfolio link by hand. Extraction is still keyword/regex based
-    (fixed skill list, simple experience/project matching).
-16. `career_goal` is still a fixed text set on upload.
-17. The resume text itself (with contact details) is still sent back
-    to the browser by `/upload-resume` and filled into
-    prepare-application - local only, but it is the full text.
+15. ~~The profile can only be changed by uploading a resume~~ - fixed
+    (Phase 1, step 7a: editable profile). Experience/project
+    extraction is still simple line matching (one line per "Experience:"
+    / "Projects:" label) - the user can now correct it by hand.
+16. ~~`career_goal` is still a fixed text set on upload~~ - fixed (7a):
+    uploads no longer write it, and the old fixed text is treated as
+    missing (the stored value is not changed).
+17. ~~The resume text is sent back to the browser by `/upload-resume`~~
+    - fixed (7a): the upload response no longer includes it.
 18. There is no status history: dashboard counts use each
     application's current status (an Offer is not also counted as an
     Interview), and the response rate is an approximation.
@@ -1915,8 +2040,17 @@ changed in the copy or in the real database.
     answers should stay out of the database.
 21. The form-assistance route itself still accepts any status; only
     the UI limits the panel to Saved / Preparing jobs.
-22. Personal details edited in the panel are not saved to the profile
-    (that is next step 7).
+22. Personal details edited in the Prepare Application panel are not
+    saved to the profile (edit them on the Profile page instead).
+23. Skills an older version detected by mistake (e.g. "RAG" matched
+    inside another word) are kept but labelled "Not found in resume -
+    please check" on the Profile page. The real profile has one
+    (RAG); the user should remove it if it is wrong.
+24. The new detector finds about 15 more skills in the real resume.
+    They are only offered when the user uploads the resume again
+    (review screen), never added automatically.
+25. Profile sections have no edit-conflict check: two open tabs
+    editing the same section - the last save wins.
 
 ## Next steps (in order, one small step at a time)
 
@@ -1926,7 +2060,10 @@ changed in the copy or in the real database.
 4. ~~Save the AI analysis when live discovery saves a job.~~ Done.
 5. ~~"Move to Applications" → status `Saved`; separate "Mark as Applied".~~ Done.
 6. ~~Add the Form Assistance panel to the Applications page.~~ Done.
-7. Let the user review and edit profile fields (name, links, career goal)
-   on the Profile page; saved edits must also survive re-uploads.
+7. ~~Let the user review and edit profile fields on the Profile page;
+   saved edits must also survive re-uploads.~~ 7a done (editable
+   profile, re-upload review, skill management). 7b next: use the
+   edited profile in AI matching, discovery, form assistance and
+   materials, and flag analyses made before a profile change.
 
 Final submission of any application always stays with the user.

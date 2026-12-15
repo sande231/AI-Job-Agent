@@ -563,7 +563,17 @@ def test_resume_change_marks_analysis_outdated_until_reanalyzed(
 ):
     job_id = discover_one(client, monkeypatch, main_module)
 
-    upload(client, FULL_RESUME + ["Projects: Built a Docker deployment"])
+    response = upload(client, FULL_RESUME + ["Projects: Built a Docker deployment"])
+
+    # A re-upload waits for review; the new resume text is used once
+    # the user applies it (even without accepting field changes).
+    job = client.get(f"/discovered-jobs/{job_id}").json()["job"]
+    assert job["analysis_outdated"] is False
+
+    client.post(
+        f"/profile/resume-import/{response.json()['import_id']}/apply",
+        json={"accept_fields": [], "accept_skills": []},
+    )
 
     job = client.get(f"/discovered-jobs/{job_id}").json()["job"]
     assert job["analysis_outdated"] is True

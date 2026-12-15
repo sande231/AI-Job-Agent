@@ -1,4 +1,6 @@
-from fastapi import FastAPI, UploadFile, File
+from fastapi import Body, FastAPI, UploadFile, File
+from fastapi.exceptions import RequestValidationError
+from pydantic import ValidationError
 from fastapi.middleware.cors import CORSMiddleware
 import sqlite3
 from datetime import date, datetime
@@ -53,10 +55,6 @@ from services.job_discovery_service import (
     search_multiple_internship_categories,
 )
 from services.resume_parser import extract_text_from_pdf
-from services.skill_extractor import extract_skills
-from services.experience_extractor import extract_experience
-from services.profile_extractor import extract_basic_profile
-from services.project_extractor import extract_projects
 from services.job_matcher import analyze_job
 from services.application_matcher import match_email_to_application
 from services.ai_service import (
@@ -66,18 +64,22 @@ from services.ai_service import (
     generate_interview_preparation,
     generate_application_form_answers,
 )
-from services.contact_extractor import extract_contact_info
 from services.ats_detector import detect_ats_platform
 from services.apply_adapters import get_adapter_for_url
 
 from services.candidate_profile import (
     CONTACT_FIELDS,
+    apply_import,
+    extract_profile_from_resume,
+    has_changes,
+    import_changes,
     load_candidate_profile,
-    merge_profiles,
-    normalize_profile,
     public_profile,
-    to_resume_profile,
+    save_first_resume,
+    save_profile_section,
 )
+from models.profile_edit import SECTION_MODELS, ResumeImportDecision
+from services.skill_catalog import catalog as skill_catalog
 from services.privacy import (
     private_values_for,
     redact_personal_details,
@@ -109,7 +111,11 @@ from database.database import (
     update_application_status,
     delete_application_from_db,
     create_resume_profile_table,
-    save_resume_profile_to_db,
+    create_resume_imports_table,
+    get_pending_resume_import,
+    get_resume_profile_from_db,
+    resolve_resume_import,
+    save_resume_import,
     get_application_summary,
     get_upcoming_events,
     create_processed_emails_table,
@@ -150,6 +156,7 @@ from services.job_analysis import (
     find_job_for_application,
     fingerprint,
     is_current_analysis,
+    now_utc,
 )
 
 
@@ -187,6 +194,7 @@ def shutdown_event():
 
 create_database()
 create_resume_profile_table()
+create_resume_imports_table()
 create_processed_emails_table()
 create_interview_reminders_table()
 create_discovered_jobs_table()
@@ -329,6 +337,116 @@ def profile():
         "No resume profile yet. Upload a PDF resume to create one.",
         code="profile_not_found",
     )
+
+
+@app.put("/profile/sections/{section}")
+def update_profile_section(section: str, body: dict = Body(...)):
+    """
+    Save one profile section (personal, professional, skills,
+    preferences). Every field of the section must be sent; an empty
+    value clears an optional field. Unknown fields are refused (422),
+    so sensitive answers can never be stored in the profile.
+    Never calls the AI.
+    """
+    model = SECTION_MODELS.get(section)
+
+    if model is None:
+        raise NotFoundError(
+            "Unknown profile section.",
+            code="profile_section_not_found",
+        )
+
+    try:
+        values = model.model_validate(body).model_dump()
+    except ValidationError as error:
+        raise RequestValidationError(error.errors())
+
+    changed = save_profile_section(section, values)
+
+    return {
+        "message": (
+            "Profile saved." if changed else "No changes to save."
+        ),
+        "section": section,
+        "changed_fields": changed,
+        "profile": public_profile(load_candidate_profile()),
+    }
+
+
+@app.get("/skills/catalog")
+def skills_catalog():
+    """Known skills for searchable suggestions (no AI, no database)."""
+    return {"skills": skill_catalog()}
+
+
+def require_pending_import(import_id):
+    pending = get_pending_resume_import()
+
+    if pending is None or pending["id"] != import_id:
+        raise ConflictError(
+            "This resume upload is no longer waiting for review. "
+            "Refresh the page.",
+            code="resume_import_not_pending",
+        )
+
+    return pending
+
+
+def describe_pending_import(pending):
+    return {
+        "import_id": pending["id"],
+        "filename": pending["filename"],
+        "created_at": pending["created_at"],
+        **import_changes(pending["extracted"]),
+    }
+
+
+@app.get("/profile/resume-import")
+def pending_resume_import():
+    pending = get_pending_resume_import()
+
+    if pending is None:
+        raise NotFoundError(
+            "No uploaded resume is waiting for review.",
+            code="resume_import_not_found",
+        )
+
+    return describe_pending_import(pending)
+
+
+@app.post("/profile/resume-import/{import_id}/apply")
+def apply_resume_import(import_id: int, decision: ResumeImportDecision):
+    """
+    Use the reviewed resume: its text replaces the saved resume text,
+    and only the changes the user ticked are applied to the profile.
+    """
+    pending = require_pending_import(import_id)
+
+    applied = apply_import(
+        pending["resume_text"],
+        pending["extracted"],
+        decision.accept_fields,
+        [item.model_dump() for item in decision.accept_skills],
+    )
+
+    resolve_resume_import(import_id, "applied", now_utc())
+
+    return {
+        "message": "New resume saved. Only the changes you chose were applied.",
+        "applied_fields": applied,
+        "profile": public_profile(load_candidate_profile()),
+    }
+
+
+@app.post("/profile/resume-import/{import_id}/discard")
+def discard_resume_import(import_id: int):
+    """Keep the current resume and profile exactly as they are."""
+    require_pending_import(import_id)
+    resolve_resume_import(import_id, "discarded", now_utc())
+
+    return {
+        "message": "The new resume was discarded. Nothing was changed.",
+    }
 
 
 @app.post("/profile")
@@ -837,60 +955,53 @@ def upload_resume(
             code="empty_resume",
         )
 
-    detected_skills = extract_skills(
-        resume_text
-    )
+    extracted = extract_profile_from_resume(resume_text)
 
-    basic_profile = extract_basic_profile(
-        resume_text
-    )
+    # First resume: save it directly.
+    if get_resume_profile_from_db() is None:
+        save_first_resume(resume_text, extracted)
 
-    detected_experience = extract_experience(
-        resume_text
-    )
+        return {
+            "filename": file.filename,
+            "message": "Resume uploaded and profile created successfully.",
+            "review_required": False,
+            "profile": public_profile(load_candidate_profile()),
+            "kept_from_previous_profile": [],
+        }
 
-    detected_projects = extract_projects(
-        resume_text
-    )
+    # A profile exists: never change it silently. Differences are kept
+    # as a pending import for the user to review.
+    changes = import_changes(extracted)
 
-    contact_info = extract_contact_info(
-        resume_text
-    )
+    if not has_changes(changes):
+        apply_import(resume_text, extracted, [], [])
 
-    new_profile = normalize_profile({
-        "name": basic_profile["name"],
-        "education": basic_profile["education"],
-        "career_goal": (
-            "Software Engineering, AI, Machine Learning, "
-            "or GenAI Internship"
-        ),
-        "skills": detected_skills,
-        "experience": detected_experience,
-        "projects": detected_projects,
-        **contact_info,
-    })
+        return {
+            "filename": file.filename,
+            "message": (
+                "Resume uploaded. Your profile already matches it - "
+                "nothing to review."
+            ),
+            "review_required": False,
+            "profile": public_profile(load_candidate_profile()),
+            "kept_from_previous_profile": changes["kept"],
+        }
 
-    # Anything the new resume does not provide keeps its saved value,
-    # so a missing value never wipes out good saved information.
-    merged_profile, kept_fields = merge_profiles(
-        new_profile,
-        load_candidate_profile(),
-    )
-
-    save_resume_profile_to_db(
-        to_resume_profile(merged_profile),
-        resume_text,
+    import_id = save_resume_import(
+        resume_text, extracted, file.filename, now_utc(),
     )
 
     return {
         "filename": file.filename,
         "message": (
-            "Resume uploaded and profile "
-            "created successfully"
+            "Resume uploaded. Review the differences and choose which "
+            "ones to apply - your profile has not been changed yet."
         ),
-        "resume_text": resume_text,
-        "profile": public_profile(merged_profile),
-        "kept_from_previous_profile": kept_fields,
+        "review_required": True,
+        "import_id": import_id,
+        "changes": {"fields": changes["fields"], "skills": changes["skills"]},
+        "profile": public_profile(load_candidate_profile()),
+        "kept_from_previous_profile": changes["kept"],
     }
 
 
