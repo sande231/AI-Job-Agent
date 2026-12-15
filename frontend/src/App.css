@@ -1834,3 +1834,116 @@ html {
   background: #f8fafc;
   color: #475569;
 }
+
+/* Application lifecycle: status badges, filters, Mark as Applied,
+   status review. */
+.status.saved {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.status.preparing {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+
+.status.assessment {
+  background: #e0f2fe;
+  color: #075985;
+}
+
+.status.withdrawn {
+  background: #f5f5f4;
+  color: #57534e;
+  text-decoration: line-through;
+}
+
+.status.unknown {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.status-filter {
+  border: 1px solid #cbd5e1;
+  background: white;
+  color: #334155;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.status-filter.active {
+  background: #1e293b;
+  border-color: #1e293b;
+  color: white;
+}
+
+.application-lifecycle-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0;
+  padding: 12px 14px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+}
+
+.application-lifecycle-panel p {
+  margin: 0;
+  flex: 1 1 240px;
+}
+
+.mark-applied-button {
+  background: #047857;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mark-applied-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.status-review-panel {
+  margin: 0 0 20px;
+  padding: 14px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.status-review-panel h3 {
+  margin: 0 0 4px;
+}
+
+.status-review-panel p {
+  margin: 0 0 10px;
+  color: #475569;
+}
+
+.status-review-item {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.status-review-item ul {
+  margin: 6px 0 0;
+}
+
+.status-review-item em {
+  color: #64748b;
+}

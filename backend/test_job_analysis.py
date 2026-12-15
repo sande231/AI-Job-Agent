@@ -642,7 +642,8 @@ def test_analysis_stays_available_after_moving_to_applications(
         key: value for key, value in discovered.items()
         if key != "status"
     }
-    assert analysis["job"]["status"] == "Applied"
+    # Moving saves the job; it is not marked as applied (Step 5).
+    assert analysis["job"]["status"] == "Saved"
 
 
 def test_application_shows_the_latest_analysis(

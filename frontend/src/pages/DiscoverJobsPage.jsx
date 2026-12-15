@@ -109,7 +109,8 @@ function DiscoverJobsPage({ onViewJob }) {
       );
 
       setMessage(
-        `${job.title} moved to Applications successfully.`
+        `${job.title} saved to Applications as "Saved". ` +
+          'Use "Mark as Applied" there after you apply.'
       );
     } catch (err) {
       // 404: job no longer exists. 409: it was already moved.

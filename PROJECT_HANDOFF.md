@@ -164,6 +164,7 @@ AI-Job-Agent/
 │   │
 │   ├── services/
 │   │   ├── ai_service.py
+│   │   ├── application_lifecycle.py
 │   │   ├── application_matcher.py
 │   │   ├── ats_detector.py
 │   │   ├── contact_extractor.py
@@ -483,20 +484,26 @@ deadline
 notes
 ```
 
-Known application statuses:
+Application statuses (the lifecycle, `services/application_lifecycle.py`):
 
 ```text
-Saved
-Applied
-Assessment
-Interview
-Offer
-Rejected
+Saved -> Preparing -> Applied -> Assessment -> Interview -> Offer
+                                                         -> Rejected
+(any stage) -> Withdrawn
 ```
+
+- **Saved / Preparing** = not applied yet. They never count as
+  submitted, and the applied date is empty.
+- **Applied** is only reached with the explicit **Mark as Applied**
+  action (`POST /applications/{id}/mark-applied`), which records the
+  date. The app never submits anything to an employer.
+- "Move to Applications" creates a **Saved** application (it does not
+  apply). See "Phase 1, step 5" in §30.
 
 Features include:
 
-- view applications
+- view applications (status filter + badges)
+- Mark as Applied / correct the applied date
 - change status
 - add notes
 - schedule interview
@@ -840,12 +847,15 @@ Before extending this functionality:
 
 The React dashboard shows information such as:
 
-- total applications
-- applied applications
-- interviews
-- offers
+- saved jobs (Saved + Preparing, not applied yet)
+- applications submitted (Saved/Preparing never count)
+- assessments, interviews, offers, rejections (current status)
+- response rate (share of submitted applications that reached
+  Assessment / Interview / Offer / Rejected)
 - top job matches
 - recent applications
+
+These come from `application_stats` in `GET /dashboard`.
 
 The dashboard also has:
 
@@ -1395,7 +1405,7 @@ Every error now has this shape (and never 200):
 | 400 | Request can't be done yet / bad upload | `resume_required`, `invalid_file_type`, `unreadable_pdf`, `empty_resume` |
 | 404 | Id does not exist / no profile / unknown route | `application_not_found`, `discovered_job_not_found`, `profile_not_found`, `analysis_not_found`, `route_not_found` |
 | 405 | Wrong HTTP method | `method_not_allowed` |
-| 409 | Conflict with existing data | `job_already_moved`, `duplicate_discovered_job` |
+| 409 | Conflict with existing data | `job_already_moved`, `duplicate_discovered_job`, `already_applied`, `mark_as_applied_first`, `not_applied_yet` |
 | 422 | Invalid input | `validation_error` (unknown status, bad interview date, missing field, non-numeric id, no skills for `/match-job`) |
 | 500 | Bug / unexpected error (details only in the server log) | `internal_error` |
 | 502 | OpenAI / Adzuna / Gmail returned an error or unusable answer | `ai_response_invalid`, `ai_service_error`, `job_search_error`, `gmail_error` |
@@ -1645,6 +1655,116 @@ Tests: 254 backend, 23 frontend. 19 deliberate bugs were introduced in
 a scratch copy (e.g. saving only the score, analyzing duplicates,
 accepting empty answers, guessing application links) - all caught.
 
+## Phase 1, step 5 (done): saving a job is not applying
+
+**Lifecycle**: `Saved, Preparing, Applied, Assessment, Interview,
+Offer, Rejected, Withdrawn` (Preparing and Withdrawn are new; all
+older statuses are still valid). Rules live in
+`backend/services/application_lifecycle.py`, mirrored for the UI in
+`frontend/src/lifecycle.js`.
+
+**Move to Applications** (`POST /discovered-jobs/{id}/apply`):
+
+- creates the application with status **Saved**, `date_applied` empty,
+  the job's URL, description and score, and `discovered_job_id` (so the
+  saved AI analysis stays linked); the discovered job becomes `Saved`
+  (older moves show `Applied`)
+- 409 `job_already_moved` if the job was already moved, or an
+  application already exists with the same link, job URL, or title +
+  company + location
+- a partial UNIQUE index on `applications(discovered_job_id)` stops
+  double clicks / two tabs (skipped, not failed, if older data already
+  has duplicates)
+
+**Mark as Applied** (`POST /applications/{id}/mark-applied`,
+body `{"date_applied": "YYYY-MM-DD"}`, empty = today):
+
+- only from Saved / Preparing; otherwise 409 `already_applied`
+- the UPDATE itself re-checks the status, so a double click changes
+  nothing the second time
+- date must be a real date, not in the future (422)
+- the frontend asks for confirmation; nothing is sent anywhere
+- `PUT /applications/{id}/applied-date` corrects the date of a
+  submitted application (409 `not_applied_yet` otherwise)
+
+**Status changes** (`PUT /applications/{id}/status`):
+
+- Saved/Preparing → Applied/Assessment/Interview/Offer/Rejected is
+  409 `mark_as_applied_first` (the dropdown only offers Saved,
+  Preparing, Withdrawn for those)
+- back to Saved/Preparing clears `date_applied` and returns it as
+  `cleared_date_applied` ("I have not applied")
+- Withdrawn keeps the date; the same status again changes nothing
+- scheduling an interview on a Saved/Preparing job is 409
+
+**Gmail and reminders**: `/emails/process` never changes a Saved,
+Preparing or Withdrawn application, and only moves statuses forward
+(Applied < Assessment < Interview < Offer/Rejected). Such emails are
+skipped with a reason and NOT marked processed, so they are checked
+again later (e.g. after Mark as Applied). Interview reminders already
+only use status `Interview`; a test now locks that in.
+
+**Dashboard**: `GET /dashboard` adds `application_stats` (see §18).
+`application_summary` now lists all 8 statuses. The daily report shows
+Saved (not applied yet), Preparing and Withdrawn too.
+
+**Review of historical statuses** (`GET /applications/status-review`,
+"Review Statuses" on the Applications page) - read-only, never
+changes data (`changes_made: 0`). Flags: `auto_marked_applied` (moved
+by an older version, which set Applied automatically),
+`missing_applied_date`, `invalid_applied_date`,
+`applied_date_in_future`, `saved_with_applied_date`,
+`interview_without_date`, `interview_date_passed`, `unknown_status`,
+`sample_or_test_data`. Each item has a suggestion for the user.
+
+Result on the real database (Dec 15, 2026, nothing changed). Job
+titles/companies are left out of this file on purpose - open "Review
+Statuses" on the Applications page for the full list.
+
+```text
+checked 7, flagged 7
+#8  Applied     auto_marked_applied
+#7  Interview   auto_marked_applied, interview_without_date, sample_or_test_data
+#6  Offer       auto_marked_applied
+#5  Assessment  auto_marked_applied, missing_applied_date, sample_or_test_data
+#4  Assessment  auto_marked_applied, missing_applied_date, sample_or_test_data
+#3  Interview   interview_date_passed
+#2  Applied     missing_applied_date
+```
+
+Dashboard on that data: 7 submitted, 0 saved, response rate 71.4% -
+inflated until the user reviews the flagged records.
+
+**Bug found while testing**: `save_application_to_db()` left its
+connection open when the INSERT failed, so the database stayed locked
+for the next write. It now uses a transaction and always closes.
+
+Files:
+
+```text
+backend/services/application_lifecycle.py   NEW  - statuses, rules, statistics, review
+backend/models/application.py               8 statuses; MarkApplied, AppliedDateUpdate
+backend/database/database.py                unique index, mark_application_applied(),
+                                            update_application_applied_date(), summary, safe insert
+backend/main.py                             move = Saved; mark-applied; applied-date; status rules;
+                                            Gmail rules; dashboard stats; status-review
+backend/services/email_service.py           report lists all statuses
+backend/services/job_analysis.py            a "Saved" discovered job counts as moved
+backend/test_application_lifecycle.py       NEW  - 106 tests (incl. a real restart)
+backend/test_job_analysis.py                moved job is now "Saved"
+frontend/src/lifecycle.js (+ .test.js)      NEW  - statuses, filters, options, dates
+frontend/src/pages/ApplicationsPage.jsx     filter bar, badges, Mark as Applied, Correct Date,
+                                            Review Statuses panel
+frontend/src/pages/DashboardPage.jsx        7 statistics cards
+frontend/src/pages/DiscoverJobsPage.jsx     "saved ... as Saved" message
+frontend/src/App.css                        badge colours, filter, lifecycle panel
+```
+
+Tests: 360 backend, 31 frontend. 18 deliberate bugs were introduced in
+a scratch copy; 17 were caught directly. The 18th (route allows a
+second Mark as Applied) is still blocked by the conditional UPDATE; with
+both safeguards removed the tests fail.
+
 ## Known open issues (verified in the review)
 
 1. ~~Form assistance does not enforce `USER INPUT REQUIRED`~~ - fixed
@@ -1657,10 +1777,12 @@ accepting empty answers, guessing application links) - all caught.
    only a score; "Get Full Analysis" fills them in on request (paid).
 5. Adzuna descriptions are truncated (~500 chars) and job URLs are
    adzuna.com redirects, so ATS detection always returns "unknown".
-6. "Move to Applications" sets status `Applied` + today's date even
-   though the user has not applied yet.
-7. Email processing can move a status backwards (e.g. Interview →
-   Applied) and only reads subject + snippet.
+6. ~~"Move to Applications" sets status `Applied` + today's date~~ -
+   fixed (Phase 1, step 5). The 7 older records were NOT changed; see
+   the status review list in §30 - the user should review them.
+7. ~~Email processing can move a status backwards~~ - fixed (Phase 1,
+   step 5). It still only reads subject + snippet, and matching is
+   keyword based.
 8. `applications.db`, `token.json`, `credentials.json` use paths relative
    to the current folder - always start uvicorn from `backend/`.
 9. Generated materials / interview prep / form answers are not saved.
@@ -1682,6 +1804,11 @@ accepting empty answers, guessing application links) - all caught.
 17. The resume text itself (with contact details) is still sent back
     to the browser by `/upload-resume` and filled into
     prepare-application - local only, but it is the full text.
+18. There is no status history: dashboard counts use each
+    application's current status (an Offer is not also counted as an
+    Interview), and the response rate is an approximation.
+19. Dashboard numbers are inflated by the 7 historical records flagged
+    by the status review until the user corrects them by hand.
 
 ## Next steps (in order, one small step at a time)
 
@@ -1689,7 +1816,7 @@ accepting empty answers, guessing application links) - all caught.
 2. ~~Return real HTTP errors and show them in the frontend.~~ Done.
 3. ~~Keep contact info when the profile is reloaded from the database.~~ Done.
 4. ~~Save the AI analysis when live discovery saves a job.~~ Done.
-5. "Move to Applications" → status `Saved`; separate "Mark as Applied".
+5. ~~"Move to Applications" → status `Saved`; separate "Mark as Applied".~~ Done.
 6. Add the Form Assistance panel to the Applications page.
 7. Let the user review and edit profile fields (name, links, career goal)
    on the Profile page; saved edits must also survive re-uploads.

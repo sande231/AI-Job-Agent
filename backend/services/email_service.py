@@ -70,13 +70,15 @@ APPLICATION SUMMARY
 -------------------
 """
 
-    report += f"Total Applications: {summary['total']}\n"
-    report += f"Saved: {summary['Saved']}\n"
-    report += f"Applied: {summary['Applied']}\n"
-    report += f"Assessments: {summary['Assessment']}\n"
-    report += f"Interviews: {summary['Interview']}\n"
-    report += f"Rejected: {summary['Rejected']}\n"
-    report += f"Offers: {summary['Offer']}\n"
+    report += f"Total Tracked: {summary.get('total', 0)}\n"
+    report += f"Saved (not applied yet): {summary.get('Saved', 0)}\n"
+    report += f"Preparing: {summary.get('Preparing', 0)}\n"
+    report += f"Applied: {summary.get('Applied', 0)}\n"
+    report += f"Assessments: {summary.get('Assessment', 0)}\n"
+    report += f"Interviews: {summary.get('Interview', 0)}\n"
+    report += f"Rejected: {summary.get('Rejected', 0)}\n"
+    report += f"Offers: {summary.get('Offer', 0)}\n"
+    report += f"Withdrawn: {summary.get('Withdrawn', 0)}\n"
 
     report += """
 UPCOMING EVENTS

@@ -1,6 +1,8 @@
 from fastapi import FastAPI, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
-from datetime import datetime
+import sqlite3
+from datetime import date, datetime
+from typing import Optional
 
 from services.email_service import (
     build_application_report,
@@ -90,7 +92,11 @@ from models.discovered_job import DiscoveredJob
 from models.job import Job
 from models.profile import Profile
 from models.match_request import MatchRequest
-from models.application import Application
+from models.application import (
+    AppliedDateUpdate,
+    Application,
+    MarkApplied,
+)
 from models.status_update import StatusUpdate
 from models.interview_update import InterviewUpdate
 from models.notes_update import NotesUpdate
@@ -124,6 +130,19 @@ from database.database import (
     update_discovered_job_analysis,
     update_discovered_job_description,
     update_application_notes,
+    mark_application_applied,
+    update_application_applied_date,
+)
+from services.application_lifecycle import (
+    APPLIED,
+    NOT_SUBMITTED_STATUSES,
+    SAVED,
+    SUBMITTED_STATUSES,
+    application_statistics,
+    can_mark_as_applied,
+    email_status_change,
+    is_submitted,
+    review_applications,
 )
 from services.job_analysis import (
     analysis_columns,
@@ -386,6 +405,27 @@ def get_applications():
 
 
 
+@app.get("/applications/status-review")
+def review_application_statuses():
+    """
+    Read-only report of applications whose saved status or dates may
+    be wrong (e.g. jobs an older version marked 'Applied' when they
+    were only moved from Discover Jobs). Nothing is changed.
+    """
+    applications = get_applications_from_db()
+    discovered_jobs = get_discovered_jobs_from_db()
+
+    linked_jobs = {
+        application["id"]: find_job_for_application(
+            application,
+            discovered_jobs,
+        )
+        for application in applications
+    }
+
+    return review_applications(applications, linked_jobs)
+
+
 @app.get("/applications/{application_id}/analysis")
 def get_application_analysis(application_id: int):
     """The saved AI analysis of the job an application came from."""
@@ -498,6 +538,40 @@ def change_application_status(
 ):
     # StatusUpdate already checked the value (422 if not allowed).
     new_status = update.status
+    application = require_application(application_id)
+    current_status = application["status"]
+
+    if new_status == current_status:
+        return {
+            "message": f"Status is already {new_status}.",
+            "application_id": application_id,
+            "previous_status": current_status,
+            "new_status": new_status,
+            "unchanged": True,
+        }
+
+    # Applying is its own explicit action, which records the date.
+    if (
+        current_status in NOT_SUBMITTED_STATUSES
+        and new_status in SUBMITTED_STATUSES
+    ):
+        raise ConflictError(
+            "You have not marked this job as applied yet. Use "
+            "'Mark as Applied' first so the application date is "
+            "recorded.",
+            code="mark_as_applied_first",
+        )
+
+    # Back to Saved/Preparing = "I have not applied": the application
+    # date no longer applies (returned so the change is visible).
+    cleared_date_applied = None
+
+    if (
+        new_status in NOT_SUBMITTED_STATUSES
+        and application.get("date_applied")
+    ):
+        cleared_date_applied = application["date_applied"]
+        update_application_applied_date(application_id, None)
 
     updated_rows = update_application_status(
         application_id,
@@ -510,7 +584,90 @@ def change_application_status(
     return {
         "message": "Application status updated successfully",
         "application_id": application_id,
+        "previous_status": current_status,
         "new_status": new_status,
+        "cleared_date_applied": cleared_date_applied,
+    }
+
+
+@app.post("/applications/{application_id}/mark-applied")
+def mark_as_applied(
+    application_id: int,
+    update: Optional[MarkApplied] = None,
+):
+    """
+    The user says they applied (themselves, on the employer's site).
+    Only updates the tracker - nothing is ever submitted from here.
+    """
+    application = require_application(application_id)
+
+    if not can_mark_as_applied(application):
+        raise ConflictError(
+            (
+                "This application is already marked as submitted "
+                f"(status: {application['status']})."
+                if is_submitted(application)
+                else "Only Saved or Preparing jobs can be marked as "
+                f"applied (status: {application['status']})."
+            ),
+            code="already_applied",
+        )
+
+    date_applied = (
+        update.date_applied
+        if update is not None and update.date_applied
+        else date.today().strftime("%Y-%m-%d")
+    )
+
+    # The UPDATE re-checks the status, so a double click changes
+    # nothing the second time.
+    if mark_application_applied(application_id, date_applied) == 0:
+        if get_application_by_id(application_id) is None:
+            raise application_not_found(application_id)
+
+        raise ConflictError(
+            "This application was already marked as applied.",
+            code="already_applied",
+        )
+
+    return {
+        "message": (
+            "Marked as applied. Nothing was submitted to the "
+            "employer - this only updates your tracker."
+        ),
+        "application_id": application_id,
+        "previous_status": application["status"],
+        "status": APPLIED,
+        "date_applied": date_applied,
+    }
+
+
+@app.put("/applications/{application_id}/applied-date")
+def correct_applied_date(
+    application_id: int,
+    update: AppliedDateUpdate,
+):
+    """Correct the date of an application that was submitted."""
+    application = require_application(application_id)
+
+    if not is_submitted(application):
+        raise ConflictError(
+            "This job is not marked as applied yet. Use 'Mark as "
+            "Applied' to record when you applied.",
+            code="not_applied_yet",
+        )
+
+    if update_application_applied_date(
+        application_id,
+        update.date_applied,
+    ) == 0:
+        raise application_not_found(application_id)
+
+    return {
+        "message": "Application date updated",
+        "application_id": application_id,
+        "previous_date_applied": application.get("date_applied"),
+        "date_applied": update.date_applied,
     }
 
 @app.put("/applications/{application_id}/notes")
@@ -993,15 +1150,24 @@ def process_job_emails():
 
             continue
 
-        # Ignore unclear email status
-        if detected_status == "Other":
+        # Only forward moves on applications the user has marked as
+        # applied. Saved/Preparing jobs are never treated as submitted,
+        # and a status never moves backwards (e.g. Interview ->
+        # Applied). Skipped emails are not marked as processed, so
+        # they are checked again later.
+        allowed, reason = email_status_change(
+            application,
+            detected_status,
+        )
+
+        if not allowed:
             skipped.append({
                 "email_id": gmail_message_id,
                 "subject": email.get("subject"),
-                "reason": (
-                    "No clear application "
-                    "status detected"
-                ),
+                "application_id": application["id"],
+                "current_status": application["status"],
+                "detected_status": detected_status,
+                "reason": reason,
             })
 
             continue
@@ -1411,50 +1577,104 @@ def live_discover_and_save_jobs():
         "skipped_jobs": skipped_jobs,
     }
 
+# Statuses a discovered job gets once it is in Applications
+# ("Applied" = moved by an older version).
+MOVED_DISCOVERED_STATUSES = (SAVED, APPLIED)
+
+
+def find_application_for_job(job):
+    """An application that already tracks this discovered job, or None."""
+    def same(a, b):
+        return (a or "").strip().lower() == (b or "").strip().lower()
+
+    for application in get_applications_from_db():
+        if application.get("discovered_job_id") == job["id"]:
+            return application
+
+        if job.get("job_url") and same(application.get("job_url"), job["job_url"]):
+            return application
+
+        if (
+            same(application.get("title"), job["title"])
+            and same(application.get("company"), job["company"])
+            and same(application.get("location"), job.get("location"))
+        ):
+            return application
+
+    return None
+
+
 @app.post("/discovered-jobs/{job_id}/apply")
 def apply_to_discovered_job(job_id: int):
+    """
+    Move a discovered job to Applications as "Saved".
+
+    This does NOT apply: the applied date stays empty until the user
+    uses "Mark as Applied". Nothing is sent to the employer. The job's
+    URL, description and saved AI analysis are kept (linked by
+    discovered_job_id).
+    """
     job = require_discovered_job(job_id)
 
-    # Prevent moving the same job twice
-    if job["status"] == "Applied":
+    if job["status"] in MOVED_DISCOVERED_STATUSES:
         raise ConflictError(
             "This job has already been moved to Applications.",
             code="job_already_moved",
         )
 
-    application_id = save_application_to_db(
-        title=job["title"],
-        company=job["company"],
-        description=job["description"],
-        status="Applied",
-        job_url=job["job_url"],
-        match_score=job["match_score"],
-        location=job["location"],
-        date_applied=datetime.now().strftime("%Y-%m-%d"),
-        interview_date=None,
-        deadline=None,
-        notes=(
-            "Moved from discovered jobs. "
-            f"Source: {job['source']}"
-        ),
-        # Keeps the job's saved AI analysis reachable from the
-        # application (GET /applications/{id}/analysis).
-        discovered_job_id=job_id,
-    )
+    existing = find_application_for_job(job)
+
+    if existing is not None:
+        raise ConflictError(
+            "This job is already in Applications "
+            f"(application #{existing['id']}).",
+            code="job_already_moved",
+        )
+
+    try:
+        application_id = save_application_to_db(
+            title=job["title"],
+            company=job["company"],
+            description=job["description"],
+            status=SAVED,
+            job_url=job["job_url"],
+            match_score=job["match_score"],
+            location=job["location"],
+            date_applied=None,
+            interview_date=None,
+            deadline=None,
+            notes=(
+                "Saved from Discover Jobs. "
+                f"Source: {job['source']}"
+            ),
+            # Keeps the job's saved AI analysis reachable from the
+            # application (GET /applications/{id}/analysis).
+            discovered_job_id=job_id,
+        )
+    except sqlite3.IntegrityError:
+        # A second request (double click / other tab) got there first.
+        raise ConflictError(
+            "This job has already been moved to Applications.",
+            code="job_already_moved",
+        )
 
     update_discovered_job_status(
         job_id,
-        "Applied",
+        SAVED,
     )
 
     return {
-        "message": "Job moved to applications successfully",
+        "message": (
+            "Job saved to Applications. Use 'Mark as Applied' after "
+            "you have applied on the employer's site."
+        ),
         "discovered_job_id": job_id,
         "application_id": application_id,
         "company": job["company"],
         "title": job["title"],
         "match_score": job["match_score"],
-        "status": "Applied",
+        "status": SAVED,
+        "date_applied": None,
     }
 
 
@@ -1507,6 +1727,13 @@ def set_application_interview(
     # InterviewUpdate already checked and normalized the date
     # (422 if it is not a valid date/time).
     application = require_application(application_id)
+
+    if application["status"] in NOT_SUBMITTED_STATUSES:
+        raise ConflictError(
+            "This job is not marked as applied yet. Use 'Mark as "
+            "Applied' first, then schedule the interview.",
+            code="mark_as_applied_first",
+        )
 
     update_application_status(
         application_id,
@@ -1575,6 +1802,8 @@ def get_dashboard():
     return {
         "message": "Dashboard retrieved successfully",
         "application_summary": summary,
+        # Saved / Preparing never count as submitted here.
+        "application_stats": application_statistics(applications),
         "upcoming_interviews": upcoming_interviews,
         "top_discovered_jobs": top_discovered_jobs,
         "recent_applications": recent_applications,

@@ -1,17 +1,13 @@
 from pydantic import BaseModel, field_validator
 from typing import Optional
 
+from services.application_lifecycle import LIFECYCLE, parse_applied_date
 
-# The only statuses an application can have. Used by
-# POST /applications and PUT /applications/{id}/status.
-APPLICATION_STATUSES = (
-    "Saved",
-    "Applied",
-    "Assessment",
-    "Interview",
-    "Offer",
-    "Rejected",
-)
+
+# The only statuses an application can have (see
+# services/application_lifecycle.py). Used by POST /applications and
+# PUT /applications/{id}/status.
+APPLICATION_STATUSES = LIFECYCLE
 
 
 def validate_application_status(value: str) -> str:
@@ -50,3 +46,29 @@ class Application(BaseModel):
     @classmethod
     def check_status(cls, value):
         return validate_application_status(value)
+
+
+class MarkApplied(BaseModel):
+    """Body of POST /applications/{id}/mark-applied."""
+
+    # The day the user applied (YYYY-MM-DD). Empty = today.
+    date_applied: Optional[str] = None
+
+    @field_validator("date_applied")
+    @classmethod
+    def check_date(cls, value):
+        if value is None or not value.strip():
+            return None
+
+        return parse_applied_date(value)
+
+
+class AppliedDateUpdate(BaseModel):
+    """Body of PUT /applications/{id}/applied-date (a correction)."""
+
+    date_applied: str
+
+    @field_validator("date_applied")
+    @classmethod
+    def check_date(cls, value):
+        return parse_applied_date(value)

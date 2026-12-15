@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 import { apiRequest, getErrorMessage } from "../api";
+import { formatResponseRate, statusClass } from "../lifecycle";
 
 function DashboardPage() {
   const [dashboard, setDashboard] = useState(null);
@@ -78,7 +79,8 @@ function DashboardPage() {
     );
   }
 
-  const summary = dashboard?.application_summary || {};
+  // Saved / Preparing jobs never count as submitted applications.
+  const stats = dashboard?.application_stats || {};
   const topJobs = dashboard?.top_discovered_jobs || [];
   const applications = dashboard?.recent_applications || [];
 
@@ -147,23 +149,40 @@ function DashboardPage() {
 
       <section className="stats-grid">
         <div className="stat-card">
-          <p>Total Applications</p>
-          <h2>{summary.total ?? 0}</h2>
+          <p>Saved Jobs</p>
+          <h2>{stats.not_yet_applied ?? 0}</h2>
+          <small>Not applied yet</small>
         </div>
 
         <div className="stat-card">
-          <p>Applied</p>
-          <h2>{summary.Applied ?? 0}</h2>
+          <p>Applications Submitted</p>
+          <h2>{stats.applications_submitted ?? 0}</h2>
+        </div>
+
+        <div className="stat-card">
+          <p>Assessments</p>
+          <h2>{stats.assessments ?? 0}</h2>
         </div>
 
         <div className="stat-card">
           <p>Interviews</p>
-          <h2>{summary.Interview ?? 0}</h2>
+          <h2>{stats.interviews ?? 0}</h2>
         </div>
 
         <div className="stat-card">
           <p>Offers</p>
-          <h2>{summary.Offer ?? 0}</h2>
+          <h2>{stats.offers ?? 0}</h2>
+        </div>
+
+        <div className="stat-card">
+          <p>Rejections</p>
+          <h2>{stats.rejections ?? 0}</h2>
+        </div>
+
+        <div className="stat-card">
+          <p>Response Rate</p>
+          <h2>{formatResponseRate(stats.response_rate)}</h2>
+          <small>Of submitted applications</small>
         </div>
       </section>
 
@@ -263,7 +282,7 @@ function DashboardPage() {
 
                       <td>
                         <span
-                          className={`status ${application.status.toLowerCase()}`}
+                          className={statusClass(application.status)}
                         >
                           {application.status}
                         </span>

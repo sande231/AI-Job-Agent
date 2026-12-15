@@ -3,6 +3,11 @@ import sqlite3
 
 from datetime import datetime
 
+from services.application_lifecycle import (
+    LIFECYCLE,
+    NOT_SUBMITTED_STATUSES,
+)
+
 
 DATABASE_NAME = "applications.db"
 
@@ -55,6 +60,20 @@ def create_database():
             # Column already exists
             pass
 
+    # A discovered job can become at most ONE application (stops
+    # double-clicks or two tabs from creating duplicates). Partial
+    # index: manual applications (NULL) are not affected.
+    try:
+        cursor.execute("""
+            CREATE UNIQUE INDEX IF NOT EXISTS
+                idx_applications_discovered_job
+            ON applications (discovered_job_id)
+            WHERE discovered_job_id IS NOT NULL
+        """)
+    except sqlite3.IntegrityError:
+        # Older data already has duplicates: keep them, skip the index.
+        pass
+
     connection.commit()
     connection.close()
 
@@ -77,50 +96,55 @@ def save_application_to_db(
     discovered_job_id=None,
 ):
     connection = sqlite3.connect(DATABASE_NAME)
-    cursor = connection.cursor()
 
-    cursor.execute("""
-        INSERT INTO applications (
-            title,
-            company,
-            description,
-            status,
-            job_url,
-            match_score,
-            location,
-            date_applied,
-            interview_date,
-            deadline,
-            notes,
-            applied_via,
-            ats_platform,
-            submission_status,
-            discovered_job_id
-        )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    """, (
-        title,
-        company,
-        description,
-        status,
-        job_url,
-        match_score,
-        location,
-        date_applied,
-        interview_date,
-        deadline,
-        notes,
-        applied_via,
-        ats_platform,
-        submission_status,
-        discovered_job_id,
-    ))
+    try:
+        # "with connection" commits, or rolls back if the INSERT fails
+        # (e.g. the unique index refuses a duplicate), and the
+        # connection is always closed - so a failed insert never leaves
+        # the database locked.
+        with connection:
+            cursor = connection.cursor()
 
-    connection.commit()
+            cursor.execute("""
+                INSERT INTO applications (
+                    title,
+                    company,
+                    description,
+                    status,
+                    job_url,
+                    match_score,
+                    location,
+                    date_applied,
+                    interview_date,
+                    deadline,
+                    notes,
+                    applied_via,
+                    ats_platform,
+                    submission_status,
+                    discovered_job_id
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """, (
+                title,
+                company,
+                description,
+                status,
+                job_url,
+                match_score,
+                location,
+                date_applied,
+                interview_date,
+                deadline,
+                notes,
+                applied_via,
+                ats_platform,
+                submission_status,
+                discovered_job_id,
+            ))
 
-    application_id = cursor.lastrowid
-
-    connection.close()
+            application_id = cursor.lastrowid
+    finally:
+        connection.close()
 
     return application_id
 
@@ -257,6 +281,50 @@ def update_application_status(
 
     updated_rows = cursor.rowcount
 
+    connection.close()
+
+    return updated_rows
+
+
+def mark_application_applied(application_id, date_applied):
+    """
+    Saved/Preparing -> Applied with the given date. The status check is
+    part of the UPDATE, so a second click (or a second tab) changes
+    nothing and returns 0.
+    """
+    connection = sqlite3.connect(DATABASE_NAME)
+    cursor = connection.cursor()
+
+    placeholders = ", ".join("?" for _ in NOT_SUBMITTED_STATUSES)
+
+    cursor.execute(f"""
+        UPDATE applications
+        SET status = 'Applied',
+            date_applied = ?
+        WHERE id = ?
+          AND status IN ({placeholders})
+    """, (date_applied, application_id, *NOT_SUBMITTED_STATUSES))
+
+    connection.commit()
+    updated_rows = cursor.rowcount
+    connection.close()
+
+    return updated_rows
+
+
+def update_application_applied_date(application_id, date_applied):
+    """Set or clear (None) the date an application was submitted."""
+    connection = sqlite3.connect(DATABASE_NAME)
+    cursor = connection.cursor()
+
+    cursor.execute("""
+        UPDATE applications
+        SET date_applied = ?
+        WHERE id = ?
+    """, (date_applied, application_id))
+
+    connection.commit()
+    updated_rows = cursor.rowcount
     connection.close()
 
     return updated_rows
@@ -509,15 +577,8 @@ def get_application_summary():
 
     connection.close()
 
-    summary = {
-        "total": 0,
-        "Saved": 0,
-        "Applied": 0,
-        "Assessment": 0,
-        "Interview": 0,
-        "Rejected": 0,
-        "Offer": 0,
-    }
+    summary = {"total": 0}
+    summary.update({status: 0 for status in LIFECYCLE})
 
     for status, count in rows:
         summary["total"] += count

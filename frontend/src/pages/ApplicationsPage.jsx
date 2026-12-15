@@ -5,6 +5,16 @@ import {
   getErrorMessage,
   isHttpStatus,
 } from "../api";
+import {
+  STATUSES,
+  canMarkAsApplied,
+  countByStatus,
+  filterApplications,
+  isSubmitted,
+  statusClass,
+  statusOptions,
+  todayIso,
+} from "../lifecycle";
 
 function ApplicationsPage({ onViewAnalysis }) {
   const [applications, setApplications] = useState([]);
@@ -23,6 +33,15 @@ function ApplicationsPage({ onViewAnalysis }) {
 
   const [applicationMaterials, setApplicationMaterials] =
     useState({});
+
+  const [statusFilter, setStatusFilter] = useState("All");
+  const [appliedDates, setAppliedDates] = useState({});
+  const [markingAppliedId, setMarkingAppliedId] = useState(null);
+  const [correctingDateId, setCorrectingDateId] = useState(null);
+
+  const [review, setReview] = useState(null);
+  const [reviewLoading, setReviewLoading] = useState(false);
+  const [reviewError, setReviewError] = useState("");
 
   const loadApplications = async () => {
     try {
@@ -62,6 +81,95 @@ function ApplicationsPage({ onViewAnalysis }) {
       setUpdatingStatusId(null);
     }
   };
+
+  // The user confirms they applied themselves. Nothing is submitted
+  // from here - this only updates the tracker.
+  const handleMarkApplied = async (application) => {
+    const dateApplied =
+      appliedDates[application.id] || todayIso();
+
+    const confirmed = window.confirm(
+      `Mark "${application.title}" at ${application.company} as ` +
+        `applied on ${dateApplied}?\n\nOnly do this after you have ` +
+        "submitted the application yourself. Nothing is sent from " +
+        "this app."
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    try {
+      setMarkingAppliedId(application.id);
+
+      await apiRequest(
+        `/applications/${application.id}/mark-applied`,
+        {
+          method: "POST",
+          body: { date_applied: dateApplied },
+        }
+      );
+    } catch (err) {
+      alert(getErrorMessage(err));
+    } finally {
+      setMarkingAppliedId(null);
+      await loadApplications();
+    }
+  };
+
+  const handleCorrectDate = async (application) => {
+    const dateApplied = appliedDates[application.id];
+
+    if (!dateApplied) {
+      alert("Please choose the date you applied.");
+      return;
+    }
+
+    try {
+      setCorrectingDateId(application.id);
+
+      await apiRequest(
+        `/applications/${application.id}/applied-date`,
+        {
+          method: "PUT",
+          body: { date_applied: dateApplied },
+        }
+      );
+
+      setAppliedDates((previous) => ({
+        ...previous,
+        [application.id]: "",
+      }));
+
+      await loadApplications();
+    } catch (err) {
+      alert(getErrorMessage(err));
+    } finally {
+      setCorrectingDateId(null);
+    }
+  };
+
+  // Read-only: lists applications whose saved status may be wrong.
+  const loadReview = async () => {
+    try {
+      setReviewLoading(true);
+      setReviewError("");
+
+      setReview(
+        await apiRequest("/applications/status-review")
+      );
+    } catch (err) {
+      setReviewError(getErrorMessage(err));
+    } finally {
+      setReviewLoading(false);
+    }
+  };
+
+  const counts = countByStatus(applications);
+  const visibleApplications = filterApplications(
+    applications,
+    statusFilter
+  );
 
   const handleScheduleInterview = async (
     applicationId
@@ -205,6 +313,88 @@ function ApplicationsPage({ onViewAnalysis }) {
         </div>
       )}
 
+      {applications.length > 0 && (
+        <div
+          className="status-filter-bar"
+          role="group"
+          aria-label="Filter by status"
+        >
+          {["All", ...STATUSES].map((status) => (
+            <button
+              key={status}
+              className={
+                statusFilter === status
+                  ? "status-filter active"
+                  : "status-filter"
+              }
+              onClick={() => setStatusFilter(status)}
+              aria-pressed={statusFilter === status}
+            >
+              {status} ({counts[status] ?? 0})
+            </button>
+          ))}
+        </div>
+      )}
+
+      <section className="status-review-panel">
+        <div>
+          <h3>Check older statuses</h3>
+          <p>
+            Lists applications whose saved status may be wrong -
+            for example jobs an older version marked "Applied"
+            just because they were moved from Discover Jobs.
+            Nothing is changed automatically.
+          </p>
+        </div>
+
+        <button
+          className="secondary-button"
+          onClick={loadReview}
+          disabled={reviewLoading}
+        >
+          {reviewLoading ? "Checking..." : "Review Statuses"}
+        </button>
+
+        {reviewError && (
+          <div className="discovery-error">{reviewError}</div>
+        )}
+
+        {review && (
+          <div className="status-review-results">
+            <p>
+              Checked {review.checked} applications:{" "}
+              {review.flagged === 0
+                ? "nothing to review."
+                : `${review.flagged} may need a correction.`}
+            </p>
+
+            {review.items.map((item) => (
+              <div
+                className="status-review-item"
+                key={item.application_id}
+              >
+                <strong>
+                  #{item.application_id} {item.title} -{" "}
+                  {item.company}
+                </strong>{" "}
+                <span className={statusClass(item.status)}>
+                  {item.status}
+                </span>
+
+                <ul>
+                  {item.issues.map((issue) => (
+                    <li key={issue.code}>
+                      {issue.message}{" "}
+                      <em>{issue.suggestion}</em>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
       {loading && applications.length === 0 ? (
         <div className="page-placeholder">
           <h2>Loading applications...</h2>
@@ -214,18 +404,28 @@ function ApplicationsPage({ onViewAnalysis }) {
           <h2>No applications yet</h2>
           <p>
             Move a discovered job into Applications to start
-            tracking it here.
+            tracking it here. It starts as "Saved" until you mark
+            it as applied.
           </p>
+        </div>
+      ) : visibleApplications.length === 0 ? (
+        <div className="page-placeholder">
+          <h2>No {statusFilter} applications</h2>
+          <p>Choose another status filter to see more.</p>
         </div>
       ) : (
         <div className="applications-list">
-          {applications.map((application) => (
+          {visibleApplications.map((application) => (
             <article
               className="application-card"
               key={application.id}
             >
               <div className="application-card-header">
                 <div>
+                  <span className={statusClass(application.status)}>
+                    {application.status}
+                  </span>
+
                   <h2>{application.title}</h2>
 
                   <p className="company">
@@ -264,12 +464,11 @@ function ApplicationsPage({ onViewAnalysis }) {
                       )
                     }
                   >
-                    <option value="Saved">Saved</option>
-                    <option value="Applied">Applied</option>
-                    <option value="Assessment">Assessment</option>
-                    <option value="Interview">Interview</option>
-                    <option value="Offer">Offer</option>
-                    <option value="Rejected">Rejected</option>
+                    {statusOptions(application).map((status) => (
+                      <option key={status} value={status}>
+                        {status}
+                      </option>
+                    ))}
                   </select>
                 </div>
 
@@ -279,7 +478,10 @@ function ApplicationsPage({ onViewAnalysis }) {
                   </span>
 
                   <strong>
-                    {application.date_applied || "—"}
+                    {application.date_applied ||
+                      (isSubmitted(application)
+                        ? "Not recorded"
+                        : "Not applied yet")}
                   </strong>
                 </div>
 
@@ -313,6 +515,90 @@ function ApplicationsPage({ onViewAnalysis }) {
                 </div>
               </div>
 
+              <div className="application-lifecycle-panel">
+                {canMarkAsApplied(application) ? (
+                  <>
+                    <p>
+                      <strong>Not applied yet.</strong> Apply on
+                      the employer's site, then record it here.
+                    </p>
+
+                    <input
+                      type="date"
+                      className="interview-input"
+                      aria-label="Date applied"
+                      max={todayIso()}
+                      value={
+                        appliedDates[application.id] || todayIso()
+                      }
+                      onChange={(event) =>
+                        setAppliedDates((previous) => ({
+                          ...previous,
+                          [application.id]: event.target.value,
+                        }))
+                      }
+                    />
+
+                    <button
+                      className="mark-applied-button"
+                      onClick={() =>
+                        handleMarkApplied(application)
+                      }
+                      disabled={
+                        markingAppliedId === application.id
+                      }
+                    >
+                      {markingAppliedId === application.id
+                        ? "Saving..."
+                        : "Mark as Applied"}
+                    </button>
+                  </>
+                ) : isSubmitted(application) ? (
+                  <>
+                    <p>
+                      Applied on{" "}
+                      <strong>
+                        {application.date_applied ||
+                          "an unknown date"}
+                      </strong>
+                    </p>
+
+                    <input
+                      type="date"
+                      className="interview-input"
+                      aria-label="Correct the date applied"
+                      max={todayIso()}
+                      value={appliedDates[application.id] || ""}
+                      onChange={(event) =>
+                        setAppliedDates((previous) => ({
+                          ...previous,
+                          [application.id]: event.target.value,
+                        }))
+                      }
+                    />
+
+                    <button
+                      className="secondary-button"
+                      onClick={() =>
+                        handleCorrectDate(application)
+                      }
+                      disabled={
+                        correctingDateId === application.id ||
+                        !appliedDates[application.id]
+                      }
+                    >
+                      {correctingDateId === application.id
+                        ? "Saving..."
+                        : "Correct Date"}
+                    </button>
+                  </>
+                ) : (
+                  <p>
+                    {application.status} - not applied.
+                  </p>
+                )}
+              </div>
+
               <div className="application-workflow-grid">
                 <div className="application-panel">
                   <h3>Interview</h3>
@@ -323,9 +609,17 @@ function ApplicationsPage({ onViewAnalysis }) {
                       : "No interview scheduled"}
                   </p>
 
+                  {canMarkAsApplied(application) && (
+                    <p className="analysis-caption">
+                      Mark the job as applied before scheduling
+                      an interview.
+                    </p>
+                  )}
+
                   <div className="interview-controls">
                     <input
                       type="datetime-local"
+                      disabled={canMarkAsApplied(application)}
                       className="interview-input"
                       value={
                         interviewDates[application.id] || ""
@@ -348,7 +642,8 @@ function ApplicationsPage({ onViewAnalysis }) {
                       }
                       disabled={
                         schedulingInterviewId ===
-                        application.id
+                          application.id ||
+                        canMarkAsApplied(application)
                       }
                     >
                       {schedulingInterviewId ===

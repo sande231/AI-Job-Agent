@@ -178,7 +178,8 @@ def find_job_for_application(application, discovered_jobs):
     2. Applications moved before that link existed: the discovered job
        with the same job URL, or else the same title, company and
        location - but only if it was moved to Applications (status
-       "Applied") and exactly one job matches. Never a guess between
+       "Saved", or "Applied" from older versions) and exactly one job
+       matches. Never a guess between
        several candidates.
     """
     by_id = {job["id"]: job for job in discovered_jobs}
@@ -187,7 +188,10 @@ def find_job_for_application(application, discovered_jobs):
     if linked_id is not None:
         return by_id.get(linked_id)
 
-    moved = [job for job in discovered_jobs if job.get("status") == "Applied"]
+    moved = [
+        job for job in discovered_jobs
+        if job.get("status") in ("Saved", "Applied")
+    ]
 
     url = _normalized(application.get("job_url"))
 
