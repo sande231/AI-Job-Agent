@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 
+import { apiRequest, getErrorMessage } from "../api";
+
 function InterviewsPage() {
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -15,21 +17,11 @@ function InterviewsPage() {
       setLoading(true);
       setError("");
 
-      const response = await fetch(
-        "http://127.0.0.1:8000/applications/upcoming"
-      );
-
-      if (!response.ok) {
-        throw new Error(
-          "Unable to load interview information"
-        );
-      }
-
-      const data = await response.json();
+      const data = await apiRequest("/applications/upcoming");
 
       setEvents(data.events || []);
     } catch (err) {
-      setError(err.message);
+      setError(getErrorMessage(err));
     } finally {
       setLoading(false);
     }
@@ -74,28 +66,17 @@ function InterviewsPage() {
     try {
       setGeneratingPrepId(applicationId);
 
-      const response = await fetch(
-        `http://127.0.0.1:8000/applications/${applicationId}/interview-prep`,
-        {
-          method: "POST",
-        }
+      const result = await apiRequest(
+        `/applications/${applicationId}/interview-prep`,
+        { method: "POST" }
       );
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          result.message ||
-            "Unable to generate interview preparation"
-        );
-      }
 
       setInterviewPrep((previous) => ({
         ...previous,
         [applicationId]: result.preparation,
       }));
     } catch (err) {
-      alert(err.message);
+      alert(getErrorMessage(err));
     } finally {
       setGeneratingPrepId(null);
     }

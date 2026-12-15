@@ -1,5 +1,30 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, field_validator
 from typing import Optional
+
+
+# The only statuses an application can have. Used by
+# POST /applications and PUT /applications/{id}/status.
+APPLICATION_STATUSES = (
+    "Saved",
+    "Applied",
+    "Assessment",
+    "Interview",
+    "Offer",
+    "Rejected",
+)
+
+
+def validate_application_status(value: str) -> str:
+    """Strip spaces and check the status is one of APPLICATION_STATUSES."""
+    status = value.strip()
+
+    if status not in APPLICATION_STATUSES:
+        raise ValueError(
+            "Status must be one of: "
+            + ", ".join(APPLICATION_STATUSES)
+        )
+
+    return status
 
 
 class Application(BaseModel):
@@ -20,3 +45,8 @@ class Application(BaseModel):
     applied_via: Optional[str] = "manual"      # "manual" | "auto"
     ats_platform: Optional[str] = None          # "greenhouse", "lever", "unknown", ...
     submission_status: Optional[str] = None     # "prepared", "submitted", "manual_required", ...
+
+    @field_validator("status")
+    @classmethod
+    def check_status(cls, value):
+        return validate_application_status(value)

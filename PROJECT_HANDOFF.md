@@ -285,6 +285,20 @@ source venv/bin/activate
 pytest -q --ignore=test_gmail_auth.py
 ```
 
+Run the frontend tests (Node's built-in test runner, no extra packages):
+
+```bash
+cd ~/AI-Job-Agent/frontend
+npm test
+```
+
+The frontend calls the backend at `http://127.0.0.1:8000` by default.
+To change it, create `frontend/.env.local` with:
+
+```text
+VITE_API_BASE_URL=http://127.0.0.1:8000
+```
+
 ---
 
 # 6. Resume Processing
@@ -944,6 +958,27 @@ AI functions → services/ai_service.py
 
 Avoid naming an endpoint function the same as an imported helper because this can cause recursion/name conflicts.
 
+**Error handling rules (see `backend/errors.py`):**
+
+- Never return HTTP 200 with an error message. Raise an error instead:
+
+  ```python
+  raise application_not_found(application_id)   # 404
+  raise resume_required()                        # 400
+  raise ConflictError("...", code="...")         # 409
+  ```
+
+  Shared helpers in `main.py`: `require_application()`,
+  `require_discovered_job()`, `require_resume_text()`,
+  `require_usable_ai_result()`, `require_notification_email()`.
+- Put allowed values and formats in the Pydantic model
+  (`field_validator`) so FastAPI returns 422 automatically.
+- Never put `str(exception)` in a response. It can contain API keys
+  (the Adzuna URL does), file paths or personal data. Unexpected
+  errors become a generic 500 and the details go to the server log.
+- In the frontend, call the backend only through `apiRequest()` in
+  `frontend/src/api.js` and show errors with `getErrorMessage(error)`.
+
 After backend edits:
 
 ```bash
@@ -1317,12 +1352,92 @@ Response changes for `POST /applications/{id}/form-assistance`
   `user_input_required`, `review_warnings`.
 - Removed on invalid AI JSON: `raw_response`.
 
+## Phase 1, step 2 (done): real HTTP status codes + standard errors
+
+Every error now has this shape (and never 200):
+
+```json
+{
+  "error": {
+    "status": 404,
+    "code": "application_not_found",
+    "message": "Application 7 was not found. It may have been deleted.",
+    "details": [{"field": "status", "message": "..."}]
+  }
+}
+```
+
+`details` is only present for validation errors.
+
+| Status | When | Example `code` |
+|---|---|---|
+| 400 | Request can't be done yet / bad upload | `resume_required`, `invalid_file_type`, `unreadable_pdf`, `empty_resume` |
+| 404 | Id does not exist / no profile / unknown route | `application_not_found`, `discovered_job_not_found`, `profile_not_found`, `route_not_found` |
+| 405 | Wrong HTTP method | `method_not_allowed` |
+| 409 | Conflict with existing data | `job_already_moved`, `duplicate_discovered_job` |
+| 422 | Invalid input | `validation_error` (unknown status, bad interview date, missing field, non-numeric id, no skills for `/match-job`) |
+| 500 | Bug / unexpected error (details only in the server log) | `internal_error` |
+| 502 | OpenAI / Adzuna / Gmail returned an error or unusable answer | `ai_response_invalid`, `ai_service_error`, `job_search_error`, `gmail_error` |
+| 503 | Service not configured or temporarily unavailable | `ai_service_not_configured`, `ai_service_busy`, `ai_service_unavailable`, `job_search_not_configured`, `gmail_not_configured`, `gmail_authorization_expired`, `notification_email_not_configured` |
+
+Files:
+
+```text
+backend/errors.py                    NEW  - error classes, handlers, 500 middleware
+backend/main.py                      routes raise errors; require_* helpers
+backend/models/application.py        APPLICATION_STATUSES + status validation
+backend/models/status_update.py      status validation (422)
+backend/models/interview_update.py   date validation; accepts "YYYY-MM-DD HH:MM",
+                                     "...T..." and seconds, stores "YYYY-MM-DD HH:MM:SS"
+backend/services/ai_service.py        503 when OPENAI_API_KEY missing; failed analyses
+                                     flagged with analysis_failed; raw AI text never returned
+backend/services/job_discovery_service.py   503 when Adzuna keys missing
+backend/services/email_service.py           503 when credentials.json missing
+backend/conftest.py                  NEW  - shared main_module fixture
+backend/test_api_errors.py           NEW  - 80 API error regression tests
+frontend/src/api.js                  NEW  - apiRequest(), ApiError, getErrorMessage()
+frontend/src/api.test.js             NEW  - 12 tests (npm test)
+frontend/src/App.jsx + all 6 pages   use apiRequest(); friendly messages
+frontend/package.json                "test" script
+```
+
+Bugs fixed along the way:
+
+- **`GET /jobs/live-preview` could leak the Adzuna `app_id`/`app_key`**:
+  it returned `str(error)`, and requests' HTTP error text contains the
+  full URL with the keys. Now a generic 502; the log records only the
+  error type and status code.
+- A failed AI answer on **reanalyze** overwrote the job's saved analysis
+  with zeros. It now returns 502 and leaves the job unchanged.
+- Uploading a **PDF with no text** (scanned image) replaced the existing
+  profile with an empty one. It is now rejected with 400.
+- Any string was accepted as an **interview date**, and bad formats were
+  then silently ignored by reminders. Now validated (422).
+- Any string was accepted as a **status** in `POST /applications`.
+- `POST /match-job` crashed (500) when the profile had no skills.
+- Live discovery silently treated a failed AI analysis as "score 0, below
+  threshold". It is now skipped with reason "AI analysis failed".
+
+Behaviour changes to know about:
+
+- `GET /profile` returns 404 `profile_not_found` (not an empty 200
+  profile) before a resume is uploaded. The Profile page handles this
+  as its normal empty state.
+- `POST /reports/send` and `POST /interviews/send-reminders` return 503
+  when `NOTIFICATION_EMAIL` is not set (was 200 with a message).
+- `POST /discovered-jobs` returns 409 for a duplicate and now includes
+  the new `id`.
+- Moving a job that is already in Applications returns 409. The
+  frontend removes it from the Discover list and shows the message.
+- Error handlers must be registered BEFORE `CORSMiddleware`
+  (`register_error_handlers(app)` in `main.py`), otherwise the browser
+  hides error responses from the frontend. A test checks this.
+
 ## Known open issues (verified in the review)
 
 1. ~~Form assistance does not enforce `USER INPUT REQUIRED`~~ - fixed
    (Phase 1, step 1).
-2. Error cases ("Application not found", "Please upload your resume
-   first") return HTTP 200, so the frontend treats them as success.
+2. ~~Error cases return HTTP 200~~ - fixed (Phase 1, step 2).
 3. After a restart, `/ai-match` and discovery rebuild the in-memory
    profile without email/phone/LinkedIn → `prepare-application` reports
    them missing.
@@ -1337,15 +1452,21 @@ Response changes for `POST /applications/{id}/form-assistance`
 8. `applications.db`, `token.json`, `credentials.json` use paths relative
    to the current folder - always start uvicorn from `backend/`.
 9. Generated materials / interview prep / form answers are not saved.
-10. Frontend has no UI for form assistance or prepare-application, and
-    the API URL `http://127.0.0.1:8000` is hardcoded in every page.
+10. Frontend has no UI for form assistance or prepare-application.
+    (The hardcoded API URL is fixed: it is now only in `src/api.js`.)
 11. The database still contains sample/test rows.
 12. `@app.on_event` is deprecated (use FastAPI lifespan).
+13. Errors for actions on a single card (status change, notes, AI
+    generation) are still shown with `alert()`. Inline messages per
+    card belong to the UI-polish phase.
+14. If `token.json` is missing or cannot be refreshed but
+    `credentials.json` exists, Gmail routes still start the interactive
+    Google sign-in inside the request (opens a browser on the server).
 
 ## Next steps (in order, one small step at a time)
 
 1. ~~Enforce `USER INPUT REQUIRED` for sensitive fields on the server.~~ Done.
-2. Return real HTTP errors (404 / 400) and show them in the frontend.
+2. ~~Return real HTTP errors and show them in the frontend.~~ Done.
 3. Keep contact info when the profile is reloaded from the database.
 4. Save the AI analysis when live discovery saves a job.
 5. "Move to Applications" → status `Saved`; separate "Mark as Applied".

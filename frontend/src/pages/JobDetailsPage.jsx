@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 
+import { apiRequest, getErrorMessage } from "../api";
+
 function JobDetailsPage({
   job,
   onBack,
@@ -23,20 +25,10 @@ function JobDetailsPage({
       setReanalyzeError("");
       setReanalyzeMessage("");
 
-      const response = await fetch(
-        `http://127.0.0.1:8000/discovered-jobs/${currentJob.id}/reanalyze`,
-        {
-          method: "POST",
-        }
+      const result = await apiRequest(
+        `/discovered-jobs/${currentJob.id}/reanalyze`,
+        { method: "POST" }
       );
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          result.message || "Unable to reanalyze job"
-        );
-      }
 
       setCurrentJob(result.job);
 
@@ -44,7 +36,7 @@ function JobDetailsPage({
         "Job analysis refreshed successfully."
       );
     } catch (error) {
-      setReanalyzeError(error.message);
+      setReanalyzeError(getErrorMessage(error));
     } finally {
       setReanalyzing(false);
     }

@@ -1,5 +1,11 @@
 import { useEffect, useState } from "react";
 
+import {
+  apiRequest,
+  getErrorMessage,
+  isHttpStatus,
+} from "../api";
+
 function DiscoverJobsPage({ onViewJob }) {
   const [liveJobs, setLiveJobs] = useState([]);
   const [loadingLiveJobs, setLoadingLiveJobs] = useState(false);
@@ -14,17 +20,7 @@ function DiscoverJobsPage({ onViewJob }) {
     try {
       setError("");
 
-      const response = await fetch(
-        "http://127.0.0.1:8000/discovered-jobs"
-      );
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          result.message || "Unable to load saved jobs"
-        );
-      }
+      const result = await apiRequest("/discovered-jobs");
 
       const availableJobs = (result.jobs || []).filter(
         (job) =>
@@ -34,7 +30,7 @@ function DiscoverJobsPage({ onViewJob }) {
 
       setAnalyzedJobs(availableJobs);
     } catch (err) {
-      setError(err.message);
+      setError(getErrorMessage(err));
     }
   };
 
@@ -48,17 +44,7 @@ function DiscoverJobsPage({ onViewJob }) {
       setError("");
       setMessage("");
 
-      const response = await fetch(
-        "http://127.0.0.1:8000/jobs/live-preview"
-      );
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          result.message || "Unable to retrieve live jobs"
-        );
-      }
+      const result = await apiRequest("/jobs/live-preview");
 
       setLiveJobs(result.jobs || []);
 
@@ -66,7 +52,7 @@ function DiscoverJobsPage({ onViewJob }) {
         `${result.total_jobs || 0} live jobs retrieved.`
       );
     } catch (err) {
-      setError(err.message);
+      setError(getErrorMessage(err));
     } finally {
       setLoadingLiveJobs(false);
     }
@@ -81,20 +67,10 @@ function DiscoverJobsPage({ onViewJob }) {
         "Searching and analyzing jobs against your resume..."
       );
 
-      const response = await fetch(
-        "http://127.0.0.1:8000/jobs/live-discover-and-save",
-        {
-          method: "POST",
-        }
+      const result = await apiRequest(
+        "/jobs/live-discover-and-save",
+        { method: "POST" }
       );
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          result.message || "Unable to analyze jobs"
-        );
-      }
 
       setSkippedJobs(result.skipped_jobs || []);
 
@@ -109,7 +85,7 @@ function DiscoverJobsPage({ onViewJob }) {
       );
     } catch (err) {
       setMessage("");
-      setError(err.message);
+      setError(getErrorMessage(err));
     } finally {
       setDiscoveringJobs(false);
     }
@@ -119,20 +95,11 @@ function DiscoverJobsPage({ onViewJob }) {
     try {
       setMovingJobId(job.id);
 
-      const response = await fetch(
-        `http://127.0.0.1:8000/discovered-jobs/${job.id}/apply`,
-        {
-          method: "POST",
-        }
-      );
+      setError("");
 
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          result.message || "Unable to move job to applications"
-        );
-      }
+      await apiRequest(`/discovered-jobs/${job.id}/apply`, {
+        method: "POST",
+      });
 
       setAnalyzedJobs((currentJobs) =>
         currentJobs.filter(
@@ -144,7 +111,17 @@ function DiscoverJobsPage({ onViewJob }) {
         `${job.title} moved to Applications successfully.`
       );
     } catch (err) {
-      setError(err.message);
+      // 404: job no longer exists. 409: it was already moved.
+      // Either way it should not stay in this list.
+      if (isHttpStatus(err, 404) || isHttpStatus(err, 409)) {
+        setAnalyzedJobs((currentJobs) =>
+          currentJobs.filter(
+            (currentJob) => currentJob.id !== job.id
+          )
+        );
+      }
+
+      setError(getErrorMessage(err));
     } finally {
       setMovingJobId(null);
     }

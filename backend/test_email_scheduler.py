@@ -8,8 +8,6 @@ No real email is ever sent:
   tries to contact it.
 """
 
-import importlib
-import os
 import re
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -80,25 +78,6 @@ def fresh_scheduler(monkeypatch):
 
     if test_scheduler.running:
         test_scheduler.shutdown(wait=False)
-
-
-@pytest.fixture(scope="module")
-def main_module(tmp_path_factory):
-    """
-    Import main.py from inside a temporary folder.
-
-    main.py creates its SQLite tables on import using a relative
-    path, so this keeps the real backend/applications.db untouched.
-    """
-    original_dir = os.getcwd()
-    os.chdir(tmp_path_factory.mktemp("main_import"))
-
-    try:
-        module = importlib.import_module("main")
-    finally:
-        os.chdir(original_dir)
-
-    return module
 
 
 # ---------------------------------------------------------
@@ -421,15 +400,21 @@ def test_send_report_endpoint_without_address_sends_nothing(
     monkeypatch,
     main_module,
 ):
+    from fastapi.testclient import TestClient
+
     monkeypatch.delenv("NOTIFICATION_EMAIL", raising=False)
 
     send = MagicMock()
     monkeypatch.setattr(main_module, "send_email", send)
 
-    result = main_module.send_daily_report()
+    response = TestClient(main_module.app).post("/reports/send")
 
     send.assert_not_called()
-    assert result["email_sent"] is False
+    assert response.status_code == 503
+    assert (
+        response.json()["error"]["code"]
+        == "notification_email_not_configured"
+    )
 
 
 def test_send_reminders_endpoint_uses_configured_address(
@@ -481,11 +466,19 @@ def test_send_reminders_endpoint_without_address_sends_nothing(
         mark_sent,
     )
 
-    result = main_module.send_interview_reminders()
+    from fastapi.testclient import TestClient
+
+    response = TestClient(main_module.app).post(
+        "/interviews/send-reminders"
+    )
 
     send.assert_not_called()
     mark_sent.assert_not_called()
-    assert result["total_sent"] == 0
+    assert response.status_code == 503
+    assert (
+        response.json()["error"]["code"]
+        == "notification_email_not_configured"
+    )
 
 
 # ---------------------------------------------------------

@@ -1,5 +1,11 @@
 import { useEffect, useState } from "react";
 
+import {
+  apiRequest,
+  getErrorMessage,
+  isHttpStatus,
+} from "../api";
+
 function ApplicationsPage() {
   const [applications, setApplications] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -23,19 +29,11 @@ function ApplicationsPage() {
       setLoading(true);
       setError("");
 
-      const response = await fetch(
-        "http://127.0.0.1:8000/applications"
-      );
-
-      if (!response.ok) {
-        throw new Error("Failed to load applications");
-      }
-
-      const data = await response.json();
+      const data = await apiRequest("/applications");
 
       setApplications(data.applications || []);
     } catch (err) {
-      setError(err.message);
+      setError(getErrorMessage(err));
     } finally {
       setLoading(false);
     }
@@ -52,31 +50,14 @@ function ApplicationsPage() {
     try {
       setUpdatingStatusId(applicationId);
 
-      const response = await fetch(
-        `http://127.0.0.1:8000/applications/${applicationId}/status`,
-        {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            status: newStatus,
-          }),
-        }
-      );
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          result.message ||
-            "Unable to update application status"
-        );
-      }
+      await apiRequest(`/applications/${applicationId}/status`, {
+        method: "PUT",
+        body: { status: newStatus },
+      });
 
       await loadApplications();
     } catch (err) {
-      alert(err.message);
+      alert(getErrorMessage(err));
     } finally {
       setUpdatingStatusId(null);
     }
@@ -99,27 +80,10 @@ function ApplicationsPage() {
       const formattedDate =
         interviewDate.replace("T", " ") + ":00";
 
-      const response = await fetch(
-        `http://127.0.0.1:8000/applications/${applicationId}/interview`,
-        {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            interview_date: formattedDate,
-          }),
-        }
-      );
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          result.message ||
-            "Unable to schedule interview"
-        );
-      }
+      await apiRequest(`/applications/${applicationId}/interview`, {
+        method: "PUT",
+        body: { interview_date: formattedDate },
+      });
 
       setInterviewDates((previous) => ({
         ...previous,
@@ -128,7 +92,7 @@ function ApplicationsPage() {
 
       await loadApplications();
     } catch (err) {
-      alert(err.message);
+      alert(getErrorMessage(err));
     } finally {
       setSchedulingInterviewId(null);
     }
@@ -148,31 +112,14 @@ function ApplicationsPage() {
     try {
       setSavingNotesId(applicationId);
 
-      const response = await fetch(
-        `http://127.0.0.1:8000/applications/${applicationId}/notes`,
-        {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            notes,
-          }),
-        }
-      );
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          result.message ||
-            "Unable to save application notes"
-        );
-      }
+      await apiRequest(`/applications/${applicationId}/notes`, {
+        method: "PUT",
+        body: { notes },
+      });
 
       await loadApplications();
     } catch (err) {
-      alert(err.message);
+      alert(getErrorMessage(err));
     } finally {
       setSavingNotesId(null);
     }
@@ -192,25 +139,19 @@ function ApplicationsPage() {
     try {
       setDeletingId(applicationId);
 
-      const response = await fetch(
-        `http://127.0.0.1:8000/applications/${applicationId}`,
-        {
-          method: "DELETE",
-        }
-      );
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          result.message ||
-            "Unable to delete application"
-        );
-      }
+      await apiRequest(`/applications/${applicationId}`, {
+        method: "DELETE",
+      });
 
       await loadApplications();
     } catch (err) {
-      alert(err.message);
+      // Already deleted (e.g. in another tab): just refresh the list.
+      if (isHttpStatus(err, 404)) {
+        await loadApplications();
+        return;
+      }
+
+      alert(getErrorMessage(err));
     } finally {
       setDeletingId(null);
     }
@@ -222,28 +163,17 @@ function ApplicationsPage() {
     try {
       setGeneratingMaterialsId(applicationId);
 
-      const response = await fetch(
-        `http://127.0.0.1:8000/applications/${applicationId}/generate-materials`,
-        {
-          method: "POST",
-        }
+      const result = await apiRequest(
+        `/applications/${applicationId}/generate-materials`,
+        { method: "POST" }
       );
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          result.message ||
-            "Unable to generate application materials"
-        );
-      }
 
       setApplicationMaterials((previous) => ({
         ...previous,
         [applicationId]: result.materials,
       }));
     } catch (err) {
-      alert(err.message);
+      alert(getErrorMessage(err));
     } finally {
       setGeneratingMaterialsId(null);
     }

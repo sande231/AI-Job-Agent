@@ -7,6 +7,8 @@ from google.oauth2.credentials import Credentials
 from google_auth_oauthlib.flow import InstalledAppFlow
 from googleapiclient.discovery import build
 
+from errors import ServiceNotConfiguredError
+
 
 SCOPES = [
     "https://www.googleapis.com/auth/gmail.send",
@@ -33,6 +35,12 @@ def get_gmail_service():
             credentials.refresh(Request())
 
         else:
+            if not os.path.exists("credentials.json"):
+                raise ServiceNotConfiguredError(
+                    "Gmail is not connected on the server yet.",
+                    code="gmail_not_configured",
+                )
+
             flow = InstalledAppFlow.from_client_secrets_file(
                 "credentials.json",
                 SCOPES,

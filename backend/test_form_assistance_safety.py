@@ -6,9 +6,7 @@ OpenAI is never called: a fake client returns the "AI" text, and a
 safety net fails the test if the real client is requested.
 """
 
-import importlib
 import json
-import os
 from types import SimpleNamespace
 
 import pytest
@@ -251,23 +249,6 @@ def test_ai_json_that_is_not_an_object_is_safe(monkeypatch):
 # ---------------------------------------------------------
 # POST /applications/{id}/form-assistance
 # ---------------------------------------------------------
-
-@pytest.fixture(scope="module")
-def main_module(tmp_path_factory):
-    """
-    Import main.py from a temporary folder so the real
-    backend/applications.db is never touched.
-    """
-    original_dir = os.getcwd()
-    os.chdir(tmp_path_factory.mktemp("main_import"))
-
-    try:
-        module = importlib.import_module("main")
-    finally:
-        os.chdir(original_dir)
-
-    return module
-
 
 def test_form_assistance_endpoint_returns_only_safe_answers(
     monkeypatch,

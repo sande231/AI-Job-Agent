@@ -1,14 +1,19 @@
 import json
+import logging
 import os
 import re
 
 from dotenv import load_dotenv
 from openai import OpenAI
 
+from errors import ServiceNotConfiguredError
+
 
 load_dotenv()
 
 _client = None
+
+logger = logging.getLogger("ai_job_agent")
 
 
 # =========================================================
@@ -153,12 +158,55 @@ def _get_client():
     api_key = os.getenv("OPENAI_API_KEY")
 
     if not api_key:
-        raise ValueError(
-            "OPENAI_API_KEY was not found. Check your .env file."
+        # The variable name goes to the server log only.
+        logger.error("OPENAI_API_KEY is not set in backend/.env")
+
+        raise ServiceNotConfiguredError(
+            "The AI service is not set up on the server yet.",
+            code="ai_service_not_configured",
         )
 
     _client = OpenAI(api_key=api_key)
     return _client
+
+
+def _parse_json_object(ai_text):
+    """
+    Return the AI's JSON answer as a dict, or None if it is not a
+    valid JSON object. The raw text is never passed on to the user.
+    """
+    try:
+        result = json.loads(ai_text)
+    except (json.JSONDecodeError, TypeError):
+        return None
+
+    if not isinstance(result, dict):
+        return None
+
+    return result
+
+
+def failed_analysis():
+    """
+    Returned when the AI's match analysis cannot be used.
+    Callers check result["analysis_failed"] and must not save it.
+    """
+    return {
+        "match_score": 0,
+        "score_breakdown": {
+            "technical_skills": 0,
+            "experience_projects": 0,
+            "education": 0,
+            "role_relevance": 0,
+            "preferred_qualifications": 0,
+        },
+        "matching_skills": [],
+        "missing_skills": [],
+        "strengths": [],
+        "gaps": [],
+        "recommendation": "AI returned an invalid analysis response.",
+        "analysis_failed": True,
+    }
 
 
 def analyze_resume_and_job(
@@ -255,9 +303,12 @@ Return ONLY valid JSON using exactly this structure:
 
     ai_text = response.output_text
 
-    try:
-        result = json.loads(ai_text)
+    result = _parse_json_object(ai_text)
 
+    if result is None:
+        return failed_analysis()
+
+    try:
         breakdown = result.get(
             "score_breakdown",
             {}
@@ -277,27 +328,20 @@ Return ONLY valid JSON using exactly this structure:
             max(0, calculated_score)
         )
 
-        return result
+    except (AttributeError, TypeError, ValueError):
+        return failed_analysis()
 
-    except (json.JSONDecodeError, TypeError, ValueError):
-        return {
-            "match_score": 0,
-            "score_breakdown": {
-                "technical_skills": 0,
-                "experience_projects": 0,
-                "education": 0,
-                "role_relevance": 0,
-                "preferred_qualifications": 0,
-            },
-            "matching_skills": [],
-            "missing_skills": [],
-            "strengths": [],
-            "gaps": [],
-            "recommendation": (
-                "AI returned an invalid analysis response."
-            ),
-            "raw_response": ai_text,
-        }
+    # Fill in anything the AI left out so callers can rely on the keys.
+    for key in ("matching_skills", "missing_skills", "strengths", "gaps"):
+        if not isinstance(result.get(key), list):
+            result[key] = []
+
+    if not isinstance(result.get("recommendation"), str):
+        result["recommendation"] = ""
+
+    result["analysis_failed"] = False
+
+    return result
 
 
 def generate_application_materials(
@@ -357,17 +401,17 @@ Return ONLY valid JSON using exactly this structure:
 
     ai_text = response.output_text
 
-    try:
-        return json.loads(ai_text)
+    result = _parse_json_object(ai_text)
 
-    except json.JSONDecodeError:
+    if result is None:
         return {
             "cover_letter": "",
             "resume_suggestions": [],
             "skills_to_emphasize": [],
             "error": "AI returned an invalid JSON response.",
-            "raw_response": ai_text,
         }
+
+    return result
 
 
 def generate_interview_preparation(
@@ -425,10 +469,9 @@ Return ONLY valid JSON using exactly this structure:
 
     ai_text = response.output_text
 
-    try:
-        return json.loads(ai_text)
+    result = _parse_json_object(ai_text)
 
-    except json.JSONDecodeError:
+    if result is None:
         return {
             "likely_interview_questions": [],
             "technical_topics_to_review": [],
@@ -436,8 +479,9 @@ Return ONLY valid JSON using exactly this structure:
             "questions_to_ask_interviewer": [],
             "preparation_advice": [],
             "error": "AI returned an invalid JSON response.",
-            "raw_response": ai_text,
         }
+
+    return result
 
 
 def generate_application_form_answers(
@@ -514,13 +558,9 @@ Return ONLY valid JSON using exactly this structure:
     # enforces them: every answer goes through the safety filter.
     # The raw AI text is never returned, because it could contain
     # a guessed answer to a sensitive question.
-    try:
-        answers = json.loads(ai_text)
+    answers = _parse_json_object(ai_text)
 
-    except json.JSONDecodeError:
-        answers = None
-
-    if not isinstance(answers, dict):
+    if answers is None:
         safe_answers = enforce_form_answer_safety({})
         safe_answers["error"] = "AI returned an invalid JSON response."
         return safe_answers

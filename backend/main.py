@@ -25,6 +25,21 @@ from config import (
     is_email_scheduler_enabled,
 )
 
+from errors import (
+    BadRequestError,
+    ConflictError,
+    NotFoundError,
+    ServiceNotConfiguredError,
+    ValidationFailedError,
+    ai_response_unusable,
+    application_not_found,
+    discovered_job_not_found,
+    register_error_handlers,
+    resume_required,
+)
+
+from pypdf.errors import PyPdfError
+
 from services.date_extractor import (
     extract_interview_date,
     normalize_interview_date,
@@ -106,6 +121,10 @@ from database.database import (
 app = FastAPI()
 
 
+# Must come BEFORE CORSMiddleware so error responses keep CORS headers.
+register_error_handlers(app)
+
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -136,6 +155,66 @@ create_resume_profile_table()
 create_processed_emails_table()
 create_interview_reminders_table()
 create_discovered_jobs_table()
+
+
+# =========================================================
+# HELPERS - raise a standard API error when something is missing
+# =========================================================
+
+def require_application(application_id):
+    application = get_application_by_id(application_id)
+
+    if application is None:
+        raise application_not_found(application_id)
+
+    return application
+
+
+def require_discovered_job(job_id):
+    job = get_discovered_job_by_id(job_id)
+
+    if job is None:
+        raise discovered_job_not_found(job_id)
+
+    return job
+
+
+def require_resume_text():
+    """Saved resume text (memory first, then database) or 400."""
+    saved_resume_text = get_resume_text()
+
+    if saved_resume_text is None:
+        db_profile = get_resume_profile_from_db()
+
+        if db_profile is None:
+            raise resume_required()
+
+        saved_resume_text = db_profile["resume_text"]
+
+    return saved_resume_text
+
+
+def require_usable_ai_result(result):
+    """502 if the AI's answer could not be parsed."""
+    if result.get("analysis_failed") or "error" in result:
+        raise ai_response_unusable()
+
+    return result
+
+
+def require_notification_email():
+    to_email = get_notification_email()
+
+    if to_email is None:
+        raise ServiceNotConfiguredError(
+            "Email notifications are not set up on the server yet "
+            "(no notification address configured).",
+            code="notification_email_not_configured",
+        )
+
+    return to_email
+
+
 @app.get("/")
 def home():
     return {
@@ -187,21 +266,10 @@ def profile():
             "linkedin_url": db_profile["linkedin_url"],
         }
 
-    return {
-        "message": (
-            "No resume profile found. "
-            "Please upload a resume first."
-        ),
-        "name": "",
-        "education": "",
-        "career_goal": "",
-        "skills": [],
-        "experience": [],
-        "projects": [],
-        "email": "",
-        "phone": "",
-        "linkedin_url": "",
-    }
+    raise NotFoundError(
+        "No resume profile yet. Upload a PDF resume to create one.",
+        code="profile_not_found",
+    )
 
 
 @app.post("/profile")
@@ -214,6 +282,15 @@ def create_profile(profile: Profile):
 
 @app.post("/match-job")
 def match_job(request: MatchRequest):
+    if not request.profile.skills:
+        raise ValidationFailedError(
+            "Add at least one skill to the profile before matching.",
+            details=[{
+                "field": "profile.skills",
+                "message": "List must contain at least one skill",
+            }],
+        )
+
     analysis = analyze_job(
         request.job.description,
         request.profile.skills,
@@ -263,31 +340,16 @@ def get_applications():
 
 @app.post("/applications/{application_id}/generate-materials")
 def generate_application_materials_endpoint(application_id: int):
-    application = get_application_by_id(application_id)
+    application = require_application(application_id)
+    saved_resume_text = require_resume_text()
 
-    if application is None:
-        return {
-            "message": "Application not found",
-            "application_id": application_id,
-        }
-
-    saved_resume_text = get_resume_text()
-
-    if saved_resume_text is None:
-        db_profile = get_resume_profile_from_db()
-
-        if db_profile is None:
-            return {
-                "message": "Please upload your resume first."
-            }
-
-        saved_resume_text = db_profile["resume_text"]
-
-    materials = generate_application_materials(
-        resume_text=saved_resume_text,
-        job_title=application["title"],
-        company=application["company"],
-        job_description=application["description"],
+    materials = require_usable_ai_result(
+        generate_application_materials(
+            resume_text=saved_resume_text,
+            job_title=application["title"],
+            company=application["company"],
+            job_description=application["description"],
+        )
     )
 
     return {
@@ -302,31 +364,16 @@ def generate_application_materials_endpoint(application_id: int):
 
 @app.post("/applications/{application_id}/interview-prep")
 def generate_interview_prep(application_id: int):
-    application = get_application_by_id(application_id)
+    application = require_application(application_id)
+    saved_resume_text = require_resume_text()
 
-    if application is None:
-        return {
-            "message": "Application not found",
-            "application_id": application_id,
-        }
-
-    saved_resume_text = get_resume_text()
-
-    if saved_resume_text is None:
-        db_profile = get_resume_profile_from_db()
-
-        if db_profile is None:
-            return {
-                "message": "Please upload your resume first."
-            }
-
-        saved_resume_text = db_profile["resume_text"]
-
-    preparation = generate_interview_preparation(
-        resume_text=saved_resume_text,
-        job_title=application["title"],
-        company=application["company"],
-        job_description=application["description"],
+    preparation = require_usable_ai_result(
+        generate_interview_preparation(
+            resume_text=saved_resume_text,
+            job_title=application["title"],
+            company=application["company"],
+            job_description=application["description"],
+        )
     )
 
     return {
@@ -341,31 +388,16 @@ def generate_interview_prep(application_id: int):
 
 @app.post("/applications/{application_id}/form-assistance")
 def generate_form_assistance(application_id: int):
-    application = get_application_by_id(application_id)
+    application = require_application(application_id)
+    saved_resume_text = require_resume_text()
 
-    if application is None:
-        return {
-            "message": "Application not found",
-            "application_id": application_id,
-        }
-
-    saved_resume_text = get_resume_text()
-
-    if saved_resume_text is None:
-        db_profile = get_resume_profile_from_db()
-
-        if db_profile is None:
-            return {
-                "message": "Please upload your resume first."
-            }
-
-        saved_resume_text = db_profile["resume_text"]
-
-    answers = generate_application_form_answers(
-        resume_text=saved_resume_text,
-        job_title=application["title"],
-        company=application["company"],
-        job_description=application["description"],
+    answers = require_usable_ai_result(
+        generate_application_form_answers(
+            resume_text=saved_resume_text,
+            job_title=application["title"],
+            company=application["company"],
+            job_description=application["description"],
+        )
     )
 
     return {
@@ -382,22 +414,8 @@ def change_application_status(
     application_id: int,
     update: StatusUpdate,
 ):
-    allowed_statuses = {
-        "Saved",
-        "Applied",
-        "Assessment",
-        "Interview",
-        "Offer",
-        "Rejected",
-    }
-
-    new_status = update.status.strip()
-
-    if new_status not in allowed_statuses:
-        return {
-            "message": "Invalid application status",
-            "allowed_statuses": sorted(allowed_statuses),
-        }
+    # StatusUpdate already checked the value (422 if not allowed).
+    new_status = update.status
 
     updated_rows = update_application_status(
         application_id,
@@ -405,10 +423,7 @@ def change_application_status(
     )
 
     if updated_rows == 0:
-        return {
-            "message": "Application not found",
-            "application_id": application_id,
-        }
+        raise application_not_found(application_id)
 
     return {
         "message": "Application status updated successfully",
@@ -427,10 +442,7 @@ def update_application_notes_endpoint(
     )
 
     if updated_rows == 0:
-        return {
-            "message": "Application not found",
-            "application_id": application_id,
-        }
+        raise application_not_found(application_id)
 
     return {
         "message": "Application notes updated successfully",
@@ -445,9 +457,7 @@ def delete_application(application_id: int):
     )
 
     if deleted_rows == 0:
-        return {
-            "message": "Application not found"
-        }
+        raise application_not_found(application_id)
 
     return {
         "message": "Application deleted",
@@ -456,7 +466,18 @@ def delete_application(application_id: int):
 
 @app.post("/discovered-jobs")
 def save_discovered_job(job: DiscoveredJob):
-    save_discovered_job_to_db(
+    if discovered_job_exists(
+        job.title,
+        job.company,
+        job.location,
+    ):
+        raise ConflictError(
+            "This job (same title, company and location) has "
+            "already been discovered.",
+            code="duplicate_discovered_job",
+        )
+
+    discovered_job_id = save_discovered_job_to_db(
         job.title,
         job.company,
         job.description,
@@ -469,6 +490,7 @@ def save_discovered_job(job: DiscoveredJob):
 
     return {
         "message": "Discovered job saved successfully",
+        "id": discovered_job_id,
         "job": job,
     }
 
@@ -487,29 +509,16 @@ def get_discovered_jobs():
 
 @app.post("/discovered-jobs/{job_id}/reanalyze")
 def reanalyze_discovered_job(job_id: int):
-    job = get_discovered_job_by_id(job_id)
+    job = require_discovered_job(job_id)
+    saved_resume_text = require_resume_text()
 
-    if job is None:
-        return {
-            "message": "Discovered job not found",
-            "job_id": job_id,
-        }
-
-    saved_resume_text = get_resume_text()
-
-    if saved_resume_text is None:
-        db_profile = get_resume_profile_from_db()
-
-        if db_profile is None:
-            return {
-                "message": "Please upload your resume first."
-            }
-
-        saved_resume_text = db_profile["resume_text"]
-
-    analysis = analyze_resume_and_job(
-        saved_resume_text,
-        job["description"],
+    # A failed AI answer raises 502 and does NOT overwrite the job's
+    # existing analysis with zeros.
+    analysis = require_usable_ai_result(
+        analyze_resume_and_job(
+            saved_resume_text,
+            job["description"],
+        )
     )
 
     update_discovered_job_analysis(
@@ -535,9 +544,36 @@ def reanalyze_discovered_job(job_id: int):
 def upload_resume(
     file: UploadFile = File(...)
 ):
-    resume_text = extract_text_from_pdf(
-        file.file
-    )
+    filename = (file.filename or "").lower()
+
+    if (
+        file.content_type != "application/pdf"
+        and not filename.endswith(".pdf")
+    ):
+        raise BadRequestError(
+            "Please upload your resume as a PDF file.",
+            code="invalid_file_type",
+        )
+
+    try:
+        resume_text = extract_text_from_pdf(
+            file.file
+        )
+    except PyPdfError:
+        raise BadRequestError(
+            "This PDF could not be read. It may be damaged or "
+            "password-protected. Try exporting it again as a PDF.",
+            code="unreadable_pdf",
+        )
+
+    # Saving would replace the current profile, so refuse a PDF with
+    # no text (e.g. a scanned image) instead of wiping the profile.
+    if not resume_text.strip():
+        raise BadRequestError(
+            "No text could be found in this PDF. If it is a scanned "
+            "image, export your resume from a word processor instead.",
+            code="empty_resume",
+        )
 
     detected_skills = extract_skills(
         resume_text
@@ -607,9 +643,7 @@ def ai_match(job: Job):
         db_profile = get_resume_profile_from_db()
 
         if db_profile is None:
-            return {
-                "message": "Please upload your resume first."
-            }
+            raise resume_required()
 
         saved_profile = ResumeProfile(
             name=db_profile["name"],
@@ -629,9 +663,11 @@ def ai_match(job: Job):
             saved_resume_text,
         )
 
-    ai_analysis = analyze_resume_and_job(
-        saved_resume_text,
-        job.description,
+    ai_analysis = require_usable_ai_result(
+        analyze_resume_and_job(
+            saved_resume_text,
+            job.description,
+        )
     )
 
     return {
@@ -693,16 +729,7 @@ def daily_report():
 
 @app.post("/reports/send")
 def send_daily_report():
-    to_email = get_notification_email()
-
-    if to_email is None:
-        return {
-            "message": (
-                "NOTIFICATION_EMAIL is not set in backend/.env. "
-                "No email was sent."
-            ),
-            "email_sent": False,
-        }
+    to_email = require_notification_email()
 
     summary = get_application_summary()
     events = get_upcoming_events()
@@ -977,18 +1004,7 @@ def upcoming_interviews():
 
 @app.post("/interviews/send-reminders")
 def send_interview_reminders():
-    to_email = get_notification_email()
-
-    if to_email is None:
-        return {
-            "message": (
-                "NOTIFICATION_EMAIL is not set in backend/.env. "
-                "No reminders were sent."
-            ),
-            "total_sent": 0,
-            "sent_reminders": [],
-            "skipped": [],
-        }
+    to_email = require_notification_email()
 
     interviews = get_upcoming_interviews()
 
@@ -1106,9 +1122,7 @@ def discover_and_save_jobs():
         db_profile = get_resume_profile_from_db()
 
         if db_profile is None:
-            return {
-                "message": "Please upload your resume first."
-            }
+            raise resume_required()
 
         saved_profile = ResumeProfile(
             name=db_profile["name"],
@@ -1136,6 +1150,14 @@ def discover_and_save_jobs():
             saved_resume_text,
             job["description"],
         )
+
+        if analysis.get("analysis_failed"):
+            skipped_jobs.append({
+                **job,
+                "reason": "AI analysis failed - try again later",
+            })
+
+            continue
 
         match_score = analysis.get(
             "match_score",
@@ -1191,23 +1213,19 @@ def discover_and_save_jobs():
 
 @app.get("/jobs/live-preview")
 def live_jobs_preview():
-    try:
-        jobs = search_internships(
-            keyword="software engineering intern",
-            results_per_page=10,
-        )
+    # Errors are handled by errors.py (503 not configured /
+    # 502 job search failed). Never return str(error) here: for
+    # HTTP errors it contains the Adzuna URL with app_id and app_key.
+    jobs = search_internships(
+        keyword="software engineering intern",
+        results_per_page=10,
+    )
 
-        return {
-            "message": "Live internships retrieved successfully",
-            "total_jobs": len(jobs),
-            "jobs": jobs,
-        }
-
-    except Exception as error:
-        return {
-            "message": "Unable to retrieve live internships",
-            "error": str(error),
-        }
+    return {
+        "message": "Live internships retrieved successfully",
+        "total_jobs": len(jobs),
+        "jobs": jobs,
+    }
 
 
 
@@ -1221,9 +1239,7 @@ def live_discover_and_save_jobs():
         db_profile = get_resume_profile_from_db()
 
         if db_profile is None:
-            return {
-                "message": "Please upload your resume first."
-            }
+            raise resume_required()
 
         saved_profile = ResumeProfile(
             name=db_profile["name"],
@@ -1268,6 +1284,13 @@ def live_discover_and_save_jobs():
             saved_resume_text,
             job["description"],
         )
+
+        if analysis.get("analysis_failed"):
+            skipped_jobs.append({
+                **job,
+                "reason": "AI analysis failed - try again later",
+            })
+            continue
 
         match_score = analysis.get(
             "match_score",
@@ -1338,19 +1361,14 @@ def live_discover_and_save_jobs():
 
 @app.post("/discovered-jobs/{job_id}/apply")
 def apply_to_discovered_job(job_id: int):
-    job = get_discovered_job_by_id(job_id)
-
-    if job is None:
-        return {
-            "message": "Discovered job not found"
-        }
+    job = require_discovered_job(job_id)
 
     # Prevent moving the same job twice
     if job["status"] == "Applied":
-        return {
-            "message": "This discovered job has already been moved to applications",
-            "job_id": job_id,
-        }
+        raise ConflictError(
+            "This job has already been moved to Applications.",
+            code="job_already_moved",
+        )
 
     application_id = save_application_to_db(
         title=job["title"],
@@ -1394,12 +1412,7 @@ def prepare_application_for_discovered_job(job_id: int):
     sent, and flags anything missing, so submission stays an
     explicit, separate, human-reviewed step.
     """
-    job = get_discovered_job_by_id(job_id)
-
-    if job is None:
-        return {
-            "message": "Discovered job not found"
-        }
+    job = require_discovered_job(job_id)
 
     job_url = job["job_url"]
     platform = detect_ats_platform(job_url)
@@ -1426,16 +1439,7 @@ def prepare_application_for_discovered_job(job_id: int):
         profile = get_resume_profile_from_db()
 
     if profile is None:
-        return {
-            "job_id": job_id,
-            "job_url": job_url,
-            "ats_platform": platform,
-            "supported": True,
-            "message": (
-                "No resume profile found - upload a resume before "
-                "preparing an application."
-            ),
-        }
+        raise resume_required()
 
     prepared = adapter.prepare_application(job_url, profile)
 
@@ -1452,22 +1456,9 @@ def set_application_interview(
     application_id: int,
     update: InterviewUpdate,
 ):
-    applications = get_applications_from_db()
-
-    application = next(
-        (
-            app
-            for app in applications
-            if app["id"] == application_id
-        ),
-        None,
-    )
-
-    if application is None:
-        return {
-            "message": "Application not found",
-            "application_id": application_id,
-        }
+    # InterviewUpdate already checked and normalized the date
+    # (422 if it is not a valid date/time).
+    application = require_application(application_id)
 
     update_application_status(
         application_id,
@@ -1480,10 +1471,8 @@ def set_application_interview(
     )
 
     if updated_rows == 0:
-        return {
-            "message": "Unable to update interview date",
-            "application_id": application_id,
-        }
+        # The row existed a moment ago, so it was deleted in between.
+        raise application_not_found(application_id)
 
     return {
         "message": "Interview scheduled successfully",

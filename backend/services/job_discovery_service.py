@@ -1,10 +1,15 @@
+import logging
 import os
 
 import requests
 from dotenv import load_dotenv
 
+from errors import ServiceNotConfiguredError
+
 
 load_dotenv()
+
+logger = logging.getLogger("ai_job_agent")
 
 
 ADZUNA_APP_ID = os.getenv("ADZUNA_APP_ID")
@@ -63,8 +68,14 @@ def search_internships(
     results_per_page=10,
 ):
     if not ADZUNA_APP_ID or not ADZUNA_APP_KEY:
-        raise ValueError(
-            "Adzuna API credentials were not found."
+        # The variable names go to the server log only.
+        logger.error(
+            "ADZUNA_APP_ID / ADZUNA_APP_KEY are not set in backend/.env"
+        )
+
+        raise ServiceNotConfiguredError(
+            "Live job search is not set up on the server yet.",
+            code="job_search_not_configured",
         )
 
     url = f"{ADZUNA_BASE_URL}/1"

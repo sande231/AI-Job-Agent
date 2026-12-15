@@ -1,5 +1,11 @@
 import { useEffect, useState } from "react";
 
+import {
+  apiRequest,
+  getErrorMessage,
+  isHttpStatus,
+} from "../api";
+
 function ProfilePage() {
   const [profile, setProfile] = useState(null);
   const [resumeFile, setResumeFile] = useState(null);
@@ -15,19 +21,17 @@ function ProfilePage() {
       setLoading(true);
       setError("");
 
-      const response = await fetch(
-        "http://127.0.0.1:8000/profile"
-      );
-
-      if (!response.ok) {
-        throw new Error("Unable to load profile");
-      }
-
-      const data = await response.json();
+      const data = await apiRequest("/profile");
 
       setProfile(data);
     } catch (err) {
-      setError(err.message);
+      // 404 just means no resume has been uploaded yet - the page
+      // shows its empty state and the upload card, not an error.
+      if (isHttpStatus(err, 404)) {
+        setProfile(null);
+      } else {
+        setError(getErrorMessage(err));
+      }
     } finally {
       setLoading(false);
     }
@@ -60,23 +64,10 @@ function ProfilePage() {
 
       formData.append("file", resumeFile);
 
-      const response = await fetch(
-        "http://127.0.0.1:8000/upload-resume",
-        {
-          method: "POST",
-          body: formData,
-        }
-      );
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          result.detail ||
-            result.message ||
-            "Resume upload failed"
-        );
-      }
+      const result = await apiRequest("/upload-resume", {
+        method: "POST",
+        formData,
+      });
 
       setMessage(
         result.message ||
@@ -94,7 +85,7 @@ function ProfilePage() {
 
       await loadProfile();
     } catch (err) {
-      setError(err.message);
+      setError(getErrorMessage(err));
     } finally {
       setUploading(false);
     }

@@ -4,6 +4,12 @@ import "./App.css";
 
 import Sidebar from "./components/Sidebar";
 
+import {
+  apiRequest,
+  getErrorMessage,
+  isHttpStatus,
+} from "./api";
+
 import DashboardPage from "./pages/DashboardPage";
 import DiscoverJobsPage from "./pages/DiscoverJobsPage";
 import ApplicationsPage from "./pages/ApplicationsPage";
@@ -39,27 +45,20 @@ function App() {
             }
             onMoveToApplications={async (job) => {
               try {
-                const response = await fetch(
-                  `http://127.0.0.1:8000/discovered-jobs/${job.id}/apply`,
-                  {
-                    method: "POST",
-                  }
+                await apiRequest(
+                  `/discovered-jobs/${job.id}/apply`,
+                  { method: "POST" }
                 );
-
-                const result = await response.json();
-
-                if (!response.ok) {
-                  throw new Error(
-                    result.message ||
-                      "Unable to move job to applications"
-                  );
-                }
-
-                setSelectedJob(null);
-                setActivePage("applications");
               } catch (error) {
-                alert(error.message);
+                // 409 = already in Applications: still go there.
+                if (!isHttpStatus(error, 409)) {
+                  alert(getErrorMessage(error));
+                  return;
+                }
               }
+
+              setSelectedJob(null);
+              setActivePage("applications");
             }}
           />
         );
