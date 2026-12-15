@@ -1,5 +1,10 @@
 from apscheduler.schedulers.background import BackgroundScheduler
 
+from config import (
+    get_notification_email,
+    is_email_scheduler_enabled,
+)
+
 from database.database import (
     get_upcoming_interviews,
     is_interview_reminder_sent,
@@ -24,6 +29,15 @@ scheduler = BackgroundScheduler()
 
 
 def check_interview_reminders():
+    to_email = get_notification_email()
+
+    if to_email is None:
+        print(
+            "Interview reminder check skipped: "
+            "NOTIFICATION_EMAIL is not set in backend/.env"
+        )
+        return
+
     interviews = get_upcoming_interviews()
 
     for interview in interviews:
@@ -48,7 +62,7 @@ def check_interview_reminders():
         )
 
         send_email(
-            to_email="Sandeepshah2054@gmail.com",
+            to_email=to_email,
             subject=(
                 f"Interview Reminder - "
                 f"{interview['company']} "
@@ -70,6 +84,15 @@ def check_interview_reminders():
 
 
 def send_daily_application_report():
+    to_email = get_notification_email()
+
+    if to_email is None:
+        print(
+            "Daily application report skipped: "
+            "NOTIFICATION_EMAIL is not set in backend/.env"
+        )
+        return
+
     summary = get_application_summary()
     events = get_upcoming_events()
 
@@ -79,7 +102,7 @@ def send_daily_application_report():
     )
 
     send_email(
-        to_email="Sandeepshah2054@gmail.com",
+        to_email=to_email,
         subject="AI Job Agent - Daily Internship Report",
         body=report,
     )
@@ -88,6 +111,26 @@ def send_daily_application_report():
 
 
 def start_scheduler():
+    """
+    Start the background email jobs, but only when
+    ENABLE_EMAIL_SCHEDULER=true in backend/.env.
+
+    Returns True if the scheduler is running afterwards,
+    False if it was left off.
+    """
+    if not is_email_scheduler_enabled():
+        print(
+            "Email scheduler is OFF (ENABLE_EMAIL_SCHEDULER is not "
+            "'true'). No automatic emails will be sent."
+        )
+        return False
+
+    if get_notification_email() is None:
+        print(
+            "Warning: email scheduler is ON but NOTIFICATION_EMAIL "
+            "is not set - scheduled emails will be skipped."
+        )
+
     if not scheduler.running:
         scheduler.add_job(
             check_interview_reminders,
@@ -107,6 +150,13 @@ def start_scheduler():
         )
 
         scheduler.start()
+
+        print(
+            "Email scheduler is ON: hourly interview reminders "
+            "and a daily report at 08:00."
+        )
+
+    return True
 
 
 def stop_scheduler():

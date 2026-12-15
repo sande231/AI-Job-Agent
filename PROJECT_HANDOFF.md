@@ -262,6 +262,29 @@ Frontend production test:
 npm run build
 ```
 
+Environment variables live in `backend/.env` (never committed).
+`backend/.env.example` lists every variable with placeholder values:
+
+```text
+OPENAI_API_KEY          OpenAI key (AI matching / materials / prep)
+ADZUNA_APP_ID           Adzuna Jobs API
+ADZUNA_APP_KEY          Adzuna Jobs API
+NOTIFICATION_EMAIL      Address that reports and interview reminders go to
+ENABLE_EMAIL_SCHEDULER  false (default) = no automatic emails; true = on
+```
+
+These are read through `backend/config.py`, which loads
+`backend/.env` by absolute path.
+
+Run the backend tests (skip the Gmail test, which contacts Google
+and may open an OAuth window when `credentials.json` exists):
+
+```bash
+cd ~/AI-Job-Agent/backend
+source venv/bin/activate
+pytest -q --ignore=test_gmail_auth.py
+```
+
 ---
 
 # 6. Resume Processing
@@ -559,6 +582,45 @@ The scheduler only runs while the backend process is running locally.
 
 Deployment will eventually be needed for 24/7 scheduling.
 
+**The email scheduler is OFF by default.**
+
+It only starts when `backend/.env` contains:
+
+```text
+ENABLE_EMAIL_SCHEDULER=true
+```
+
+Any other value (or a missing value) keeps it off, and the server
+prints this on startup:
+
+```text
+Email scheduler is OFF (ENABLE_EMAIL_SCHEDULER is not 'true'). No automatic emails will be sent.
+```
+
+All emails (scheduled jobs and the manual endpoints
+`POST /reports/send` and `POST /interviews/send-reminders`) are sent to
+`NOTIFICATION_EMAIL` from `backend/.env`. No address is hardcoded in the
+code any more. If `NOTIFICATION_EMAIL` is missing, nothing is sent and
+reminders are not marked as sent.
+
+The manual endpoints are user-triggered, so they are NOT controlled by
+`ENABLE_EMAIL_SCHEDULER` - calling them still sends a real email.
+
+Check the current state with:
+
+```text
+GET /scheduler/status
+→ enabled, notification_email_configured, running, total_jobs, jobs
+```
+
+Implementation:
+
+```text
+backend/config.py                      is_email_scheduler_enabled(), get_notification_email()
+backend/services/scheduler_service.py  start_scheduler() checks the switch
+backend/test_email_scheduler.py        34 tests, all email sending mocked
+```
+
 ---
 
 # 15. AI Interview Preparation
@@ -763,6 +825,9 @@ backend/applications.db
 ```
 
 `.gitignore` protects them.
+
+`backend/.env.example` IS committed and must only ever contain
+placeholder values (no real keys, no real email address).
 
 Never ask the user to paste:
 
@@ -971,6 +1036,11 @@ Before coding, verify these gaps against the actual latest GitHub files.
 
 Do not rely only on this handoff.
 
+**Update (Sep 24 commits):** all of the gaps above are now fixed.
+`get_application_by_id`, `/generate-materials`, `/interview-prep`,
+`/discovered-jobs/{id}/reanalyze` and `/applications/{id}/form-assistance`
+exist in the current code. See section 30 for the remaining issues.
+
 ---
 
 # 25. Current Priority
@@ -998,6 +1068,9 @@ UI polish
 ---
 
 # 26. Current Recommended Repair Order
+
+**Status:** Steps 1–5 are done (commits on Sep 24). Steps 6–8 are
+still open. The newer plan in section 30 replaces this list.
 
 Based on the current GitHub review, the safest next order is:
 
@@ -1172,3 +1245,74 @@ Then report:
 3. The single safest next implementation step
 
 Do not modify code until that review is complete.
+
+**Status (Dec 2026):** that review is complete - see section 30.
+
+---
+
+# 30. Change Log and Current Plan (Dec 2026 review)
+
+## Codebase review findings
+
+- `backend/` is the active, most complete backend.
+- `backend 2/` is byte-for-byte the same as
+  `ai-job-agent-phase2-autoapply-groundwork.zip` (Sep 17 snapshot).
+  Everything in it already exists in `backend/` in a newer form.
+  It is kept for now (not deleted) and stays ignored by Git.
+- `backend/*.backup` files are Aug 27 versions, also superseded.
+
+## Step 1 (done): email scheduler switch + notification address
+
+Files:
+
+```text
+backend/config.py                        NEW  - reads ENABLE_EMAIL_SCHEDULER / NOTIFICATION_EMAIL
+backend/.env.example                     NEW  - placeholder values for every variable
+backend/test_email_scheduler.py          NEW  - 34 tests, all email mocked, Gmail blocked
+backend/services/scheduler_service.py    switch check + recipient from .env
+backend/main.py                          recipient from .env, /scheduler/status shows enabled
+backend/.env                             (local only) NOTIFICATION_EMAIL, ENABLE_EMAIL_SCHEDULER=false
+```
+
+Behaviour:
+
+- Scheduler is OFF unless `ENABLE_EMAIL_SCHEDULER=true`.
+- No email address is hardcoded in backend code (a test enforces this).
+- Missing `NOTIFICATION_EMAIL` → nothing is sent, reminders are not
+  marked as sent.
+
+## Known open issues (verified in the review)
+
+1. Form assistance does not enforce `USER INPUT REQUIRED` on the server:
+   if the AI fills in a sensitive field, that answer is returned as-is.
+2. Error cases ("Application not found", "Please upload your resume
+   first") return HTTP 200, so the frontend treats them as success.
+3. After a restart, `/ai-match` and discovery rebuild the in-memory
+   profile without email/phone/LinkedIn → `prepare-application` reports
+   them missing.
+4. `/jobs/live-discover-and-save` does not store the AI analysis
+   (breakdown, skills, strengths, gaps) - only the score.
+5. Adzuna descriptions are truncated (~500 chars) and job URLs are
+   adzuna.com redirects, so ATS detection always returns "unknown".
+6. "Move to Applications" sets status `Applied` + today's date even
+   though the user has not applied yet.
+7. Email processing can move a status backwards (e.g. Interview →
+   Applied) and only reads subject + snippet.
+8. `applications.db`, `token.json`, `credentials.json` use paths relative
+   to the current folder - always start uvicorn from `backend/`.
+9. Generated materials / interview prep / form answers are not saved.
+10. Frontend has no UI for form assistance or prepare-application, and
+    the API URL `http://127.0.0.1:8000` is hardcoded in every page.
+11. The database still contains sample/test rows.
+12. `@app.on_event` is deprecated (use FastAPI lifespan).
+
+## Next steps (in order, one small step at a time)
+
+1. Enforce `USER INPUT REQUIRED` for sensitive fields on the server.
+2. Return real HTTP errors (404 / 400) and show them in the frontend.
+3. Keep contact info when the profile is reloaded from the database.
+4. Save the AI analysis when live discovery saves a job.
+5. "Move to Applications" → status `Saved`; separate "Mark as Applied".
+6. Add the Form Assistance panel to the Applications page.
+
+Final submission of any application always stays with the user.

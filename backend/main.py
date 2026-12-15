@@ -20,6 +20,11 @@ from services.scheduler_service import (
     scheduler,
 )
 
+from config import (
+    get_notification_email,
+    is_email_scheduler_enabled,
+)
+
 from services.date_extractor import (
     extract_interview_date,
     normalize_interview_date,
@@ -688,6 +693,17 @@ def daily_report():
 
 @app.post("/reports/send")
 def send_daily_report():
+    to_email = get_notification_email()
+
+    if to_email is None:
+        return {
+            "message": (
+                "NOTIFICATION_EMAIL is not set in backend/.env. "
+                "No email was sent."
+            ),
+            "email_sent": False,
+        }
+
     summary = get_application_summary()
     events = get_upcoming_events()
 
@@ -697,7 +713,7 @@ def send_daily_report():
     )
 
     result = send_email(
-        to_email="Sandeepshah2054@gmail.com",
+        to_email=to_email,
         subject=(
             "AI Job Agent - "
             "Internship Application Report"
@@ -961,6 +977,19 @@ def upcoming_interviews():
 
 @app.post("/interviews/send-reminders")
 def send_interview_reminders():
+    to_email = get_notification_email()
+
+    if to_email is None:
+        return {
+            "message": (
+                "NOTIFICATION_EMAIL is not set in backend/.env. "
+                "No reminders were sent."
+            ),
+            "total_sent": 0,
+            "sent_reminders": [],
+            "skipped": [],
+        }
+
     interviews = get_upcoming_interviews()
 
     sent_reminders = []
@@ -1002,7 +1031,7 @@ def send_interview_reminders():
         )
 
         result = send_email(
-            to_email="Sandeepshah2054@gmail.com",
+            to_email=to_email,
             subject=(
                 f"Interview Reminder - "
                 f"{interview['company']} "
@@ -1038,6 +1067,10 @@ def scheduler_status():
     jobs = scheduler.get_jobs()
 
     return {
+        "enabled": is_email_scheduler_enabled(),
+        "notification_email_configured": (
+            get_notification_email() is not None
+        ),
         "running": scheduler.running,
         "total_jobs": len(jobs),
         "jobs": [
