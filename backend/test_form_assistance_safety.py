@@ -268,7 +268,11 @@ def test_form_assistance_endpoint_returns_only_safe_answers(
             "description": "Python, FastAPI",
         },
     )
-    monkeypatch.setattr(main_module, "get_resume_text", lambda: "resume")
+    monkeypatch.setattr(
+        main_module,
+        "load_candidate_profile",
+        lambda: {"name": "Test User", "resume_text": "resume"},
+    )
 
     # No "with" block: startup events (the scheduler) do not run.
     client = TestClient(main_module.app)

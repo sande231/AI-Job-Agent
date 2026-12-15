@@ -7,6 +7,7 @@ from dotenv import load_dotenv
 from openai import OpenAI
 
 from errors import ServiceNotConfiguredError
+from services.privacy import redact_personal_details
 
 
 load_dotenv()
@@ -213,6 +214,10 @@ def analyze_resume_and_job(
     resume_text: str,
     job_description: str
 ):
+    # Safety net: never send contact details to the AI, even if a
+    # caller forgot to redact them (main.py also removes the name).
+    resume_text = redact_personal_details(resume_text)
+
     prompt = f"""
 You are an AI job matching assistant.
 
@@ -328,6 +333,9 @@ Return ONLY valid JSON using exactly this structure:
             max(0, calculated_score)
         )
 
+        # Callers (e.g. reanalyze) read this key directly.
+        result["score_breakdown"] = breakdown
+
     except (AttributeError, TypeError, ValueError):
         return failed_analysis()
 
@@ -350,6 +358,10 @@ def generate_application_materials(
     company: str,
     job_description: str,
 ):
+    # Safety net: never send contact details to the AI, even if a
+    # caller forgot to redact them (main.py also removes the name).
+    resume_text = redact_personal_details(resume_text)
+
     prompt = f"""
 You are an AI job application assistant.
 
@@ -370,6 +382,9 @@ STRICT RULES:
 - Keep the tone professional and appropriate for a student or
   internship applicant.
 - The cover letter must be a draft for the user to review.
+- The candidate's name and contact details were replaced with
+  placeholders such as [Candidate Name]. Keep any placeholder exactly
+  as written; never guess the real value.
 - Do not claim that an application was submitted.
 
 CANDIDATE RESUME:
@@ -420,6 +435,10 @@ def generate_interview_preparation(
     company: str,
     job_description: str,
 ):
+    # Safety net: never send contact details to the AI, even if a
+    # caller forgot to redact them (main.py also removes the name).
+    resume_text = redact_personal_details(resume_text)
+
     prompt = f"""
 You are an AI interview preparation assistant.
 
@@ -490,6 +509,10 @@ def generate_application_form_answers(
     company: str,
     job_description: str,
 ):
+    # Safety net: never send contact details to the AI, even if a
+    # caller forgot to redact them (main.py also removes the name).
+    resume_text = redact_personal_details(resume_text)
+
     prompt = f"""
 You are an AI job application assistant.
 
@@ -512,6 +535,9 @@ STRICT RULES:
   "USER INPUT REQUIRED".
 - Do not mention any of those topics inside the drafted answers.
 - Do not claim the application has been submitted.
+- The candidate's name and contact details were replaced with
+  placeholders such as [Candidate Name]. Keep any placeholder exactly
+  as written; never guess the real value.
 - Keep answers concise, professional, and suitable for an internship
   or student application.
 - Tailor normal answers to the specific role and company.

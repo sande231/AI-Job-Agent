@@ -58,6 +58,7 @@ from services.project_extractor import extract_projects
 from services.job_matcher import analyze_job
 from services.application_matcher import match_email_to_application
 from services.ai_service import (
+    USER_INPUT_REQUIRED,
     analyze_resume_and_job,
     generate_application_materials,
     generate_interview_preparation,
@@ -67,10 +68,18 @@ from services.contact_extractor import extract_contact_info
 from services.ats_detector import detect_ats_platform
 from services.apply_adapters import get_adapter_for_url
 
-from services.profile_store import (
-    save_resume_profile,
-    get_resume_profile,
-    get_resume_text,
+from services.candidate_profile import (
+    CONTACT_FIELDS,
+    load_candidate_profile,
+    merge_profiles,
+    normalize_profile,
+    public_profile,
+    to_resume_profile,
+)
+from services.privacy import (
+    private_values_for,
+    redact_personal_details,
+    restore_personal_details,
 )
 
 from services.email_classifier import (
@@ -84,7 +93,6 @@ from models.match_request import MatchRequest
 from models.application import Application
 from models.status_update import StatusUpdate
 from models.interview_update import InterviewUpdate
-from models.resume_profile import ResumeProfile
 from models.notes_update import NotesUpdate
 
 from database.database import (
@@ -96,7 +104,6 @@ from database.database import (
     delete_application_from_db,
     create_resume_profile_table,
     save_resume_profile_to_db,
-    get_resume_profile_from_db,
     get_application_summary,
     get_upcoming_events,
     create_processed_emails_table,
@@ -179,19 +186,55 @@ def require_discovered_job(job_id):
     return job
 
 
-def require_resume_text():
-    """Saved resume text (memory first, then database) or 400."""
-    saved_resume_text = get_resume_text()
+def require_candidate_profile():
+    """
+    The complete saved profile (with "resume_text") or 400.
 
-    if saved_resume_text is None:
-        db_profile = get_resume_profile_from_db()
+    Always read from the database, so every feature sees the same
+    profile and nothing is lost when the backend restarts.
+    """
+    profile = load_candidate_profile()
 
-        if db_profile is None:
-            raise resume_required()
+    if profile is None or not profile["resume_text"].strip():
+        raise resume_required()
 
-        saved_resume_text = db_profile["resume_text"]
+    return profile
 
-    return saved_resume_text
+
+def resume_text_for_ai(profile):
+    """
+    The resume text with the candidate's name, contact details and
+    profile links removed - external AI services never need them.
+    """
+    return redact_personal_details(
+        profile["resume_text"],
+        private_values_for(profile),
+    )
+
+
+def require_resume_text_for_ai():
+    return resume_text_for_ai(require_candidate_profile())
+
+
+def contact_fields_for_forms(profile):
+    """
+    The candidate's saved contact details for an application form,
+    filled in locally (never by the AI). Anything not saved is marked
+    USER INPUT REQUIRED instead of being guessed.
+    """
+    fields = {}
+    missing = []
+
+    for field in ("name",) + CONTACT_FIELDS:
+        value = profile.get(field)
+
+        if value:
+            fields[field] = value
+        else:
+            fields[field] = USER_INPUT_REQUIRED
+            missing.append(field)
+
+    return fields, missing
 
 
 def require_usable_ai_result(result):
@@ -233,38 +276,10 @@ def about():
 
 @app.get("/profile")
 def profile():
-    # First try the profile currently stored in memory
-    saved_profile = get_resume_profile()
+    saved_profile = load_candidate_profile()
 
     if saved_profile is not None:
-        return {
-            "name": saved_profile.name,
-            "education": saved_profile.education,
-            "career_goal": saved_profile.career_goal,
-            "skills": saved_profile.skills,
-            "experience": saved_profile.experience,
-            "projects": saved_profile.projects,
-            "email": saved_profile.email,
-            "phone": saved_profile.phone,
-            "linkedin_url": saved_profile.linkedin_url,
-        }
-
-    # If the server restarted, load the latest profile
-    # from SQLite instead
-    db_profile = get_resume_profile_from_db()
-
-    if db_profile is not None:
-        return {
-            "name": db_profile["name"],
-            "education": db_profile["education"],
-            "career_goal": db_profile["career_goal"],
-            "skills": db_profile["skills"],
-            "experience": db_profile["experience"],
-            "projects": db_profile["projects"],
-            "email": db_profile["email"],
-            "phone": db_profile["phone"],
-            "linkedin_url": db_profile["linkedin_url"],
-        }
+        return public_profile(saved_profile)
 
     raise NotFoundError(
         "No resume profile yet. Upload a PDF resume to create one.",
@@ -341,16 +356,20 @@ def get_applications():
 @app.post("/applications/{application_id}/generate-materials")
 def generate_application_materials_endpoint(application_id: int):
     application = require_application(application_id)
-    saved_resume_text = require_resume_text()
+    saved_profile = require_candidate_profile()
 
     materials = require_usable_ai_result(
         generate_application_materials(
-            resume_text=saved_resume_text,
+            resume_text=resume_text_for_ai(saved_profile),
             job_title=application["title"],
             company=application["company"],
             job_description=application["description"],
         )
     )
+
+    # e.g. sign the cover letter with the saved name - done here,
+    # after the AI call, so the AI never saw it.
+    materials = restore_personal_details(materials, saved_profile)
 
     return {
         "message": "Application materials generated successfully",
@@ -365,7 +384,7 @@ def generate_application_materials_endpoint(application_id: int):
 @app.post("/applications/{application_id}/interview-prep")
 def generate_interview_prep(application_id: int):
     application = require_application(application_id)
-    saved_resume_text = require_resume_text()
+    saved_resume_text = require_resume_text_for_ai()
 
     preparation = require_usable_ai_result(
         generate_interview_preparation(
@@ -389,15 +408,20 @@ def generate_interview_prep(application_id: int):
 @app.post("/applications/{application_id}/form-assistance")
 def generate_form_assistance(application_id: int):
     application = require_application(application_id)
-    saved_resume_text = require_resume_text()
+    saved_profile = require_candidate_profile()
 
     answers = require_usable_ai_result(
         generate_application_form_answers(
-            resume_text=saved_resume_text,
+            resume_text=resume_text_for_ai(saved_profile),
             job_title=application["title"],
             company=application["company"],
             job_description=application["description"],
         )
+    )
+
+    answers = restore_personal_details(answers, saved_profile)
+    contact_fields, missing_contact_fields = contact_fields_for_forms(
+        saved_profile
     )
 
     return {
@@ -405,6 +429,8 @@ def generate_form_assistance(application_id: int):
         "application_id": application_id,
         "title": application["title"],
         "company": application["company"],
+        "contact_fields": contact_fields,
+        "missing_contact_fields": missing_contact_fields,
         "answers": answers,
     }
 
@@ -510,7 +536,7 @@ def get_discovered_jobs():
 @app.post("/discovered-jobs/{job_id}/reanalyze")
 def reanalyze_discovered_job(job_id: int):
     job = require_discovered_job(job_id)
-    saved_resume_text = require_resume_text()
+    saved_resume_text = require_resume_text_for_ai()
 
     # A failed AI answer raises 502 and does NOT overwrite the job's
     # existing analysis with zeros.
@@ -595,28 +621,28 @@ def upload_resume(
         resume_text
     )
 
-    auto_profile = ResumeProfile(
-        name=basic_profile["name"],
-        education=basic_profile["education"],
-        career_goal=(
+    new_profile = normalize_profile({
+        "name": basic_profile["name"],
+        "education": basic_profile["education"],
+        "career_goal": (
             "Software Engineering, AI, Machine Learning, "
             "or GenAI Internship"
         ),
-        skills=detected_skills,
-        experience=detected_experience,
-        projects=detected_projects,
-        email=contact_info["email"],
-        phone=contact_info["phone"],
-        linkedin_url=contact_info["linkedin_url"],
-    )
+        "skills": detected_skills,
+        "experience": detected_experience,
+        "projects": detected_projects,
+        **contact_info,
+    })
 
-    save_resume_profile(
-        auto_profile,
-        resume_text,
+    # Anything the new resume does not provide keeps its saved value,
+    # so a missing value never wipes out good saved information.
+    merged_profile, kept_fields = merge_profiles(
+        new_profile,
+        load_candidate_profile(),
     )
 
     save_resume_profile_to_db(
-        auto_profile,
+        to_resume_profile(merged_profile),
         resume_text,
     )
 
@@ -627,45 +653,18 @@ def upload_resume(
             "created successfully"
         ),
         "resume_text": resume_text,
-        "profile": auto_profile,
+        "profile": public_profile(merged_profile),
+        "kept_from_previous_profile": kept_fields,
     }
 
 
 @app.post("/ai-match")
 def ai_match(job: Job):
-    saved_profile = get_resume_profile()
-    saved_resume_text = get_resume_text()
-
-    if (
-        saved_profile is None
-        or saved_resume_text is None
-    ):
-        db_profile = get_resume_profile_from_db()
-
-        if db_profile is None:
-            raise resume_required()
-
-        saved_profile = ResumeProfile(
-            name=db_profile["name"],
-            education=db_profile["education"],
-            career_goal=db_profile["career_goal"],
-            skills=db_profile["skills"],
-            experience=db_profile["experience"],
-            projects=db_profile["projects"],
-        )
-
-        saved_resume_text = db_profile[
-            "resume_text"
-        ]
-
-        save_resume_profile(
-            saved_profile,
-            saved_resume_text,
-        )
+    saved_profile = require_candidate_profile()
 
     ai_analysis = require_usable_ai_result(
         analyze_resume_and_job(
-            saved_resume_text,
+            resume_text_for_ai(saved_profile),
             job.description,
         )
     )
@@ -674,10 +673,10 @@ def ai_match(job: Job):
         "message": (
             "AI job analysis completed successfully"
         ),
-        "candidate": saved_profile.name,
+        "candidate": saved_profile["name"],
         "job_title": job.title,
         "company": job.company,
-        "profile": saved_profile,
+        "profile": public_profile(saved_profile),
         "ai_analysis": ai_analysis,
     }
 
@@ -1115,30 +1114,8 @@ def discover_jobs_preview():
 
 @app.post("/jobs/discover-and-save")
 def discover_and_save_jobs():
-    saved_profile = get_resume_profile()
-    saved_resume_text = get_resume_text()
-
-    if saved_profile is None or saved_resume_text is None:
-        db_profile = get_resume_profile_from_db()
-
-        if db_profile is None:
-            raise resume_required()
-
-        saved_profile = ResumeProfile(
-            name=db_profile["name"],
-            education=db_profile["education"],
-            career_goal=db_profile["career_goal"],
-            skills=db_profile["skills"],
-            experience=db_profile["experience"],
-            projects=db_profile["projects"],
-        )
-
-        saved_resume_text = db_profile["resume_text"]
-
-        save_resume_profile(
-            saved_profile,
-            saved_resume_text,
-        )
+    saved_profile = require_candidate_profile()
+    saved_resume_text = resume_text_for_ai(saved_profile)
 
     jobs = get_sample_internships()
 
@@ -1204,7 +1181,7 @@ def discover_and_save_jobs():
 
     return {
         "message": "Job discovery and saving completed",
-        "candidate": saved_profile.name,
+        "candidate": saved_profile["name"],
         "saved_count": len(saved_jobs),
         "skipped_count": len(skipped_jobs),
         "saved_jobs": saved_jobs,
@@ -1231,31 +1208,8 @@ def live_jobs_preview():
 
 @app.post("/jobs/live-discover-and-save")
 def live_discover_and_save_jobs():
-    saved_profile = get_resume_profile()
-    saved_resume_text = get_resume_text()
-
-    # Load resume from database if it is not in memory
-    if saved_profile is None or saved_resume_text is None:
-        db_profile = get_resume_profile_from_db()
-
-        if db_profile is None:
-            raise resume_required()
-
-        saved_profile = ResumeProfile(
-            name=db_profile["name"],
-            education=db_profile["education"],
-            career_goal=db_profile["career_goal"],
-            skills=db_profile["skills"],
-            experience=db_profile["experience"],
-            projects=db_profile["projects"],
-        )
-
-        saved_resume_text = db_profile["resume_text"]
-
-        save_resume_profile(
-            saved_profile,
-            saved_resume_text,
-        )
+    saved_profile = require_candidate_profile()
+    saved_resume_text = resume_text_for_ai(saved_profile)
 
     # Get real internships from Adzuna
     jobs = search_multiple_internship_categories(
@@ -1351,7 +1305,7 @@ def live_discover_and_save_jobs():
 
     return {
         "message": "Live internship discovery completed",
-        "candidate": saved_profile.name,
+        "candidate": saved_profile["name"],
         "jobs_checked": len(jobs),
         "saved_count": len(saved_jobs),
         "skipped_count": len(skipped_jobs),
@@ -1430,16 +1384,9 @@ def prepare_application_for_discovered_job(job_id: int):
             ),
         }
 
-    saved_profile = get_resume_profile()
-
-    if saved_profile is not None:
-        profile = saved_profile.dict()
-        profile["resume_text"] = get_resume_text()
-    else:
-        profile = get_resume_profile_from_db()
-
-    if profile is None:
-        raise resume_required()
+    # Complete profile from the database. Nothing is sent to the job
+    # site - this only previews what would be filled in.
+    profile = require_candidate_profile()
 
     prepared = adapter.prepare_application(job_url, profile)
 

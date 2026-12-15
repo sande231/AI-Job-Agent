@@ -5,6 +5,11 @@ import {
   getErrorMessage,
   isHttpStatus,
 } from "../api";
+import {
+  CONTACT_FIELDS,
+  keptFieldsMessage,
+  safeLink,
+} from "../profile";
 
 function ProfilePage() {
   const [profile, setProfile] = useState(null);
@@ -70,8 +75,15 @@ function ProfilePage() {
       });
 
       setMessage(
-        result.message ||
-          "Resume uploaded successfully."
+        [
+          result.message ||
+            "Resume uploaded successfully.",
+          keptFieldsMessage(
+            result.kept_from_previous_profile
+          ),
+        ]
+          .filter(Boolean)
+          .join(" ")
       );
 
       setResumeFile(null);
@@ -174,6 +186,33 @@ function ProfilePage() {
                   "Not provided"}
               </strong>
             </div>
+
+            {CONTACT_FIELDS.map(({ key, label }) => {
+              const value = profile?.[key];
+              const link = safeLink(value);
+
+              return (
+                <div key={key}>
+                  <span className="meta-label">
+                    {label}
+                  </span>
+
+                  <strong>
+                    {link ? (
+                      <a
+                        href={link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {value}
+                      </a>
+                    ) : (
+                      value || "Not provided"
+                    )}
+                  </strong>
+                </div>
+              );
+            })}
           </div>
         </div>
 
@@ -186,8 +225,9 @@ function ProfilePage() {
 
           <p>
             Upload a PDF resume and the AI Job Agent will
-            extract your skills, education, experience,
-            and projects.
+            extract your contact details, skills, education,
+            experience, and projects. Anything a new resume
+            leaves out keeps its saved value.
           </p>
 
           <label

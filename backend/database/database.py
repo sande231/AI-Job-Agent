@@ -345,11 +345,15 @@ def create_resume_profile_table():
         )
     """)
 
-    # Add newer columns safely if they do not already exist
+    # Add newer columns safely if they do not already exist.
+    # Only ADD COLUMN is used: existing rows keep all their data and
+    # the new columns start as NULL (= "not provided").
     new_columns = [
         ("email", "TEXT"),
         ("phone", "TEXT"),
         ("linkedin_url", "TEXT"),
+        ("github_url", "TEXT"),
+        ("portfolio_url", "TEXT"),
     ]
 
     for column_name, column_type in new_columns:
@@ -373,42 +377,51 @@ def save_resume_profile_to_db(
     resume_text,
 ):
     connection = sqlite3.connect(DATABASE_NAME)
-    cursor = connection.cursor()
 
-    # Keep only the latest/current resume profile
-    cursor.execute("""
-        DELETE FROM resume_profiles
-    """)
+    try:
+        # "with connection" commits the DELETE and INSERT together, or
+        # rolls both back if anything fails - so a failed insert never
+        # leaves the table without a profile.
+        with connection:
+            cursor = connection.cursor()
 
-    cursor.execute("""
-        INSERT INTO resume_profiles (
-            name,
-            education,
-            career_goal,
-            skills,
-            experience,
-            projects,
-            resume_text,
-            email,
-            phone,
-            linkedin_url
-        )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    """, (
-        profile.name,
-        profile.education,
-        profile.career_goal,
-        json.dumps(profile.skills),
-        json.dumps(profile.experience),
-        json.dumps(profile.projects),
-        resume_text,
-        profile.email,
-        profile.phone,
-        profile.linkedin_url,
-    ))
+            # Keep only the latest/current resume profile
+            cursor.execute("""
+                DELETE FROM resume_profiles
+            """)
 
-    connection.commit()
-    connection.close()
+            cursor.execute("""
+                INSERT INTO resume_profiles (
+                    name,
+                    education,
+                    career_goal,
+                    skills,
+                    experience,
+                    projects,
+                    resume_text,
+                    email,
+                    phone,
+                    linkedin_url,
+                    github_url,
+                    portfolio_url
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """, (
+                profile.name,
+                profile.education,
+                profile.career_goal,
+                json.dumps(profile.skills),
+                json.dumps(profile.experience),
+                json.dumps(profile.projects),
+                resume_text,
+                profile.email,
+                profile.phone,
+                profile.linkedin_url,
+                profile.github_url,
+                profile.portfolio_url,
+            ))
+    finally:
+        connection.close()
 
 
 def get_resume_profile_from_db():
@@ -426,7 +439,9 @@ def get_resume_profile_from_db():
             resume_text,
             email,
             phone,
-            linkedin_url
+            linkedin_url,
+            github_url,
+            portfolio_url
         FROM resume_profiles
         ORDER BY id DESC
         LIMIT 1
@@ -443,14 +458,26 @@ def get_resume_profile_from_db():
         "name": row[0],
         "education": row[1],
         "career_goal": row[2],
-        "skills": json.loads(row[3]),
-        "experience": json.loads(row[4]),
-        "projects": json.loads(row[5]),
+        "skills": _load_json_list(row[3]),
+        "experience": _load_json_list(row[4]),
+        "projects": _load_json_list(row[5]),
         "resume_text": row[6],
         "email": row[7],
         "phone": row[8],
         "linkedin_url": row[9],
+        "github_url": row[10],
+        "portfolio_url": row[11],
     }
+
+
+def _load_json_list(value):
+    """A stored JSON list, or [] if the value is missing or damaged."""
+    try:
+        result = json.loads(value) if value else []
+    except (TypeError, ValueError):
+        return []
+
+    return result if isinstance(result, list) else []
 
 
 # =========================================================

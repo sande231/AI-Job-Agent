@@ -173,8 +173,9 @@ AI-Job-Agent/
 │   │   ├── experience_extractor.py
 │   │   ├── job_discovery_service.py
 │   │   ├── job_matcher.py
+│   │   ├── candidate_profile.py
+│   │   ├── privacy.py
 │   │   ├── profile_extractor.py
-│   │   ├── profile_store.py
 │   │   ├── project_extractor.py
 │   │   ├── reminder_service.py
 │   │   ├── resume_parser.py
@@ -315,8 +316,9 @@ skill_extractor.py
 profile_extractor.py
 experience_extractor.py
 project_extractor.py
-profile_store.py
 contact_extractor.py
+candidate_profile.py   (load / clean / merge the one saved profile)
+privacy.py             (remove personal details before AI calls)
 ```
 
 Candidate information includes things like:
@@ -330,8 +332,14 @@ Candidate information includes things like:
 - email
 - phone
 - LinkedIn URL
+- GitHub URL (profile link only, never a repository link)
+- portfolio website (only when clearly labeled or on the contact line)
 
-The resume text/profile can be saved and later reused by AI features.
+The profile is stored in the `resume_profiles` table (one row: the
+current profile) and read from the database by every feature through
+`services/candidate_profile.py` → `load_candidate_profile()`. There is
+no in-memory copy, so a backend restart changes nothing. See the
+"Phase 1, step 3" section in §30 for the rules.
 
 Important AI rule:
 
@@ -1433,14 +1441,106 @@ Behaviour changes to know about:
   (`register_error_handlers(app)` in `main.py`), otherwise the browser
   hides error responses from the frontend. A test checks this.
 
+## Phase 1, step 3 (done): persistent, complete candidate profile
+
+The full profile (name, email, phone, LinkedIn, GitHub, portfolio,
+education, skills, experience, projects) now survives restarts and is
+the same in every feature.
+
+**Database** (backward compatible, no data changed):
+
+- `resume_profiles` gets two new nullable columns, `github_url` and
+  `portfolio_url`, added with `ALTER TABLE ... ADD COLUMN` in
+  `create_resume_profile_table()`. Existing rows keep every value; the
+  new columns start empty. Running the migration again is harmless.
+- `save_resume_profile_to_db()` now runs its DELETE + INSERT in one
+  transaction, so a failed save can never leave the table empty.
+- Damaged JSON in `skills`/`experience`/`projects` reads as `[]`
+  instead of crashing.
+
+**One loader for everyone** - `services/candidate_profile.py`:
+
+- `load_candidate_profile()` reads the database every time. Used by
+  `GET /profile`, `/upload-resume`, `/ai-match`, both discovery routes,
+  reanalyze, prepare-application, materials, interview prep and form
+  assistance. The old in-memory `profile_store.py` was removed; it was
+  the cause of the restart bug (routes rebuilt it without contact
+  details).
+- Missing values are `None` / `[]`. The old placeholders `"Unknown"`
+  (name) and `"Not detected"` (education) count as missing, and a
+  contact line (email/phone/link) is never used as the name.
+- Profiles saved before these columns existed: missing contact details
+  are read from the saved resume text when loading. The stored row is
+  not modified by reading.
+- Re-upload uses `merge_profiles()`: a value the new resume provides
+  replaces the old one; a value it does NOT provide keeps the saved
+  value. The upload response lists those in
+  `kept_from_previous_profile`, and the Profile page says which ones.
+  (This also applies to lists: a resume where no skills are detected
+  keeps the saved skills.)
+
+**Nothing invented**:
+
+- GitHub: only a profile link (`github.com/user`), not a repository.
+- Portfolio: only a labeled link ("Portfolio:", "Website:"), a site on
+  the contact line, or `user.github.io`. Words like `Node.js` or a
+  company site in the summary are never treated as a portfolio.
+- Greenhouse/Lever: `github_url`/`portfolio_url` are filled when known
+  and are optional (not reported as missing).
+- Form assistance now also returns `contact_fields` (filled from the
+  saved profile, locally) and `missing_contact_fields`; anything not
+  saved is `USER INPUT REQUIRED`.
+
+**Privacy** - `services/privacy.py`:
+
+- Before any OpenAI call, the resume text has the name (whole words,
+  plus "First Last" for a middle name), contact lines (email/phone,
+  which removes the street address too), LinkedIn/GitHub/portfolio
+  links replaced by placeholders such as `[Candidate Name]`. The AI
+  still gets skills, education, experience and projects.
+- `ai_service.py` also redacts contact details itself, as a safety net
+  for any future caller.
+- After the AI answers, `restore_personal_details()` puts the saved
+  values back locally (e.g. the cover-letter signature). A placeholder
+  with no saved value stays visible for the user to fill in.
+- No profile values are printed or logged (a test checks logs and
+  stdout).
+
+**Bug found while testing**: `POST /discovered-jobs/{id}/reanalyze`
+returned 500 if the AI reply had no `score_breakdown` (KeyError).
+`analyze_resume_and_job()` now always returns the key.
+
+Files:
+
+```text
+backend/services/candidate_profile.py   NEW  - load / normalize / merge the profile
+backend/services/privacy.py             NEW  - redact before AI, restore after
+backend/services/profile_store.py       REMOVED (in-memory copy)
+backend/services/contact_extractor.py   GitHub + portfolio extraction
+backend/models/resume_profile.py        github_url, portfolio_url
+backend/database/database.py            2 new columns, atomic save, safe JSON load
+backend/main.py                         every route uses load_candidate_profile()
+backend/services/ai_service.py          redaction safety net; score_breakdown fix
+backend/services/apply_adapters/*.py    optional github_url / portfolio_url
+backend/conftest.py                     shared client + external-service blocking
+backend/test_candidate_profile.py       NEW  - 37 profile tests (incl. real restart)
+frontend/src/profile.js(+ .test.js)     NEW  - contact field list, safe links
+frontend/src/pages/ProfilePage.jsx      shows contact details + "kept" message
+```
+
+Tests: 201 backend (`pytest -q --ignore=test_gmail_auth.py`), 17
+frontend (`npm test`). The restart test starts a separate Python
+process against the same temp database. Each important rule was
+checked by breaking it on purpose in a scratch copy (13 mutations,
+all caught).
+
 ## Known open issues (verified in the review)
 
 1. ~~Form assistance does not enforce `USER INPUT REQUIRED`~~ - fixed
    (Phase 1, step 1).
 2. ~~Error cases return HTTP 200~~ - fixed (Phase 1, step 2).
-3. After a restart, `/ai-match` and discovery rebuild the in-memory
-   profile without email/phone/LinkedIn → `prepare-application` reports
-   them missing.
+3. ~~After a restart, contact details were lost from the profile~~ -
+   fixed (Phase 1, step 3).
 4. `/jobs/live-discover-and-save` does not store the AI analysis
    (breakdown, skills, strengths, gaps) - only the score.
 5. Adzuna descriptions are truncated (~500 chars) and job URLs are
@@ -1462,14 +1562,24 @@ Behaviour changes to know about:
 14. If `token.json` is missing or cannot be refreshed but
     `credentials.json` exists, Gmail routes still start the interactive
     Google sign-in inside the request (opens a browser on the server).
+15. The profile can only be changed by uploading a resume - there is
+    no form to correct a wrong value (e.g. a mis-detected name) or add
+    a portfolio link by hand. Extraction is still keyword/regex based
+    (fixed skill list, simple experience/project matching).
+16. `career_goal` is still a fixed text set on upload.
+17. The resume text itself (with contact details) is still sent back
+    to the browser by `/upload-resume` and filled into
+    prepare-application - local only, but it is the full text.
 
 ## Next steps (in order, one small step at a time)
 
 1. ~~Enforce `USER INPUT REQUIRED` for sensitive fields on the server.~~ Done.
 2. ~~Return real HTTP errors and show them in the frontend.~~ Done.
-3. Keep contact info when the profile is reloaded from the database.
+3. ~~Keep contact info when the profile is reloaded from the database.~~ Done.
 4. Save the AI analysis when live discovery saves a job.
 5. "Move to Applications" → status `Saved`; separate "Mark as Applied".
 6. Add the Form Assistance panel to the Applications page.
+7. Let the user review and edit profile fields (name, links, career goal)
+   on the Profile page; saved edits must also survive re-uploads.
 
 Final submission of any application always stays with the user.

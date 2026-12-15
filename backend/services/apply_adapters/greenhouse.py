@@ -1,6 +1,12 @@
 from .base import ApplicationAdapter, PreparedApplication
 
 
+OPTIONAL_FIELDS = [
+    ("github_url", "github_url"),
+    ("portfolio_url", "portfolio_url"),
+]
+
+
 class GreenhouseAdapter(ApplicationAdapter):
     platform_name = "greenhouse"
 
@@ -39,6 +45,14 @@ class GreenhouseAdapter(ApplicationAdapter):
                 fields[target_field] = value
             else:
                 missing.append(profile_key)
+
+        # Optional links: filled in when known, never reported as
+        # missing and never guessed.
+        for target_field, profile_key in OPTIONAL_FIELDS:
+            value = (profile or {}).get(profile_key)
+
+            if value:
+                fields[target_field] = value
 
         notes.append(
             "Greenhouse postings often add custom screening questions "

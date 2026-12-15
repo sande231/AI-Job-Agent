@@ -32,7 +32,6 @@ from database import database
 from errors import ServiceNotConfiguredError
 from models.resume_profile import ResumeProfile
 from services import ai_service, email_service, job_discovery_service
-from services import profile_store
 
 
 ORIGINAL_GET_CLIENT = ai_service._get_client
@@ -61,31 +60,7 @@ GOOD_ANALYSIS = {
 # Fixtures and helpers
 # ---------------------------------------------------------
 
-@pytest.fixture(autouse=True)
-def block_external_services(monkeypatch):
-    def blocked(*args, **kwargs):
-        raise AssertionError("Test tried to call a real external service")
-
-    monkeypatch.setattr(ai_service, "_get_client", blocked)
-    monkeypatch.setattr(job_discovery_service.requests, "get", blocked)
-    monkeypatch.setattr(email_service, "get_gmail_service", blocked)
-
-
-@pytest.fixture
-def client(main_module, tmp_path, monkeypatch):
-    """A test client with an empty database and no saved resume."""
-    monkeypatch.chdir(tmp_path)
-
-    database.create_database()
-    database.create_resume_profile_table()
-    database.create_processed_emails_table()
-    database.create_interview_reminders_table()
-    database.create_discovered_jobs_table()
-
-    monkeypatch.setattr(profile_store, "saved_resume_profile", None)
-    monkeypatch.setattr(profile_store, "saved_resume_text", None)
-
-    return TestClient(main_module.app)
+# block_external_services (autouse) and client come from conftest.py.
 
 
 def fake_ai(monkeypatch, ai_text):
@@ -612,6 +587,20 @@ def test_openai_failures_map_to_friendly_errors(
 
     assert_error(response, status, code)
     assert "sk-secret" not in response.text
+
+
+def test_reanalyze_with_ai_answer_missing_breakdown_is_not_500(
+    client, monkeypatch
+):
+    """Found in Step 3: a reply without score_breakdown crashed (500)."""
+    save_resume()
+    job_id = add_discovered_job()
+    fake_ai(monkeypatch, json.dumps({"recommendation": "Apply"}))
+
+    response = client.post(f"/discovered-jobs/{job_id}/reanalyze")
+
+    assert response.status_code == 200, response.text
+    assert response.json()["job"]["match_score"] == 0
 
 
 def test_ai_match_without_resume_is_400(client):
