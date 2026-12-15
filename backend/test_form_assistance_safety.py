@@ -31,6 +31,8 @@ UNSAFE_AI_ANSWERS = {
     "projects_to_highlight": ["AI Job Agent", "Study Buddy"],
     "skills_to_highlight": ["Python", "FastAPI"],
     "short_professional_summary": "CS student focused on AI.",
+    "strengths": ["Learns new frameworks quickly"],
+    "additional_information": "Built and deployed a full-stack app.",
     "work_authorization": "Yes, I am authorized to work in the US.",
     "visa_sponsorship": "No sponsorship needed.",
     "demographic_questions": "Prefer not to say.",

@@ -57,6 +57,8 @@ DRAFTABLE_FORM_FIELDS = {
     "projects_to_highlight": [],
     "skills_to_highlight": [],
     "short_professional_summary": "",
+    "strengths": [],
+    "additional_information": "",
 }
 
 # Fields the AI must NEVER answer. Whatever the AI returns, these are
@@ -630,6 +632,12 @@ STRICT RULES:
 - Keep answers concise, professional, and suitable for an internship
   or student application.
 - Tailor normal answers to the specific role and company.
+- "short_professional_summary" answers "Tell me about yourself".
+- "strengths": short phrases, each supported by the resume.
+- "additional_information": one or two sentences the candidate could
+  add, based only on the resume; leave it empty if nothing fits. Never
+  mention availability dates, location, citizenship, visa, salary,
+  relocation, health, family or other personal circumstances.
 
 RESUME:
 {resume_text}
@@ -652,6 +660,8 @@ Return ONLY valid JSON using exactly this structure:
   "projects_to_highlight": [],
   "skills_to_highlight": [],
   "short_professional_summary": "",
+  "strengths": [],
+  "additional_information": "",
   "work_authorization": "USER INPUT REQUIRED",
   "visa_sponsorship": "USER INPUT REQUIRED",
   "demographic_questions": "USER INPUT REQUIRED",
@@ -680,4 +690,11 @@ Return ONLY valid JSON using exactly this structure:
         safe_answers["error"] = "AI returned an invalid JSON response."
         return safe_answers
 
-    return enforce_form_answer_safety(answers)
+    safe_answers = enforce_form_answer_safety(answers)
+
+    # A reply with no usable draft at all (e.g. "{}" or only wrong
+    # types) is treated like invalid JSON: the caller returns 502.
+    if not any(safe_answers[field] for field in DRAFTABLE_FORM_FIELDS):
+        safe_answers["error"] = "AI returned no usable drafts."
+
+    return safe_answers

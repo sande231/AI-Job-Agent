@@ -197,7 +197,13 @@ AI-Job-Agent/
         ├── App.jsx
         ├── App.css
         │
+        ├── api.js               every backend call + safe error messages
+        ├── analysis.js          AI analysis display helpers
+        ├── lifecycle.js         application statuses, filters, dates
+        ├── formAssistance.js    Prepare Application panel logic + safety
+        │
         ├── components/
+        │   └── FormAssistancePanel.jsx
         │
         └── pages/
             ├── ApplicationsPage.jsx
@@ -727,6 +733,8 @@ Expected output includes things such as:
   "projects_to_highlight": [],
   "skills_to_highlight": [],
   "short_professional_summary": "",
+  "strengths": [],
+  "additional_information": "",
   "work_authorization": "USER INPUT REQUIRED",
   "visa_sponsorship": "USER INPUT REQUIRED",
   "demographic_questions": "USER INPUT REQUIRED",
@@ -741,7 +749,7 @@ Expected output includes things such as:
 **The server enforces this, not just the prompt.** Every AI answer goes
 through `enforce_form_answer_safety()` in `services/ai_service.py`:
 
-- Only the 6 draftable fields are kept (with the correct types).
+- Only the 8 draftable fields are kept (with the correct types).
 - The 6 sensitive fields are ALWAYS overwritten with
   `USER INPUT REQUIRED`, even if the AI filled them in.
 - Any extra field the AI invents (e.g. `gender`) is dropped.
@@ -752,9 +760,13 @@ through `enforce_form_answer_safety()` in `services/ai_service.py`:
 - If the AI returns invalid JSON, safe empty answers are returned with
   an `error` message. The raw AI text is NOT returned, because it could
   contain a guessed sensitive answer.
+- A valid JSON reply with no usable draft at all (e.g. `{}`, only
+  sensitive fields, only wrong types) is also an `error` - the route
+  returns 502 `ai_response_invalid` instead of an empty panel.
 
 The field lists live in `DRAFTABLE_FORM_FIELDS` and
-`SENSITIVE_FORM_FIELDS`. Tests: `backend/test_form_assistance_safety.py`.
+`SENSITIVE_FORM_FIELDS`. Tests: `backend/test_form_assistance_safety.py`
+and `backend/test_form_assistance_panel.py`.
 
 Sensitive questions must NOT be guessed.
 
@@ -784,7 +796,9 @@ The backend route exists:
 POST /applications/{application_id}/form-assistance
 ```
 
-The frontend does not call it yet (no Form Assistance panel).
+The Applications page calls it from the **Prepare Application** panel
+(Phase 1, step 6 - see section 30), only when the user clicks
+"Generate AI Drafts".
 
 ---
 
@@ -1212,7 +1226,8 @@ Test all routes individually with curl or Swagger.
 
 ## Step 7
 
-Connect Application Form Assistance to the frontend.
+~~Connect Application Form Assistance to the frontend.~~ Done (Phase 1,
+step 6: Prepare Application panel).
 
 ## Step 8
 
@@ -1765,6 +1780,86 @@ a scratch copy; 17 were caught directly. The 18th (route allows a
 second Mark as Applied) is still blocked by the conditional UPDATE; with
 both safeguards removed the tests fail.
 
+## Phase 1, step 6 (done): Prepare Application panel
+
+The Applications page has a **Prepare Application** button for Saved
+and Preparing jobs. It opens a Form Assistance panel inside the card.
+Opening it only toggles the panel: the status is not changed and the
+only request is a free `GET /profile`.
+
+Sections:
+
+```text
+A. Personal Information   name, email, phone, LinkedIn, GitHub, portfolio,
+                          education - from the saved resume; editable
+B. AI-Assisted Answers    Tell me about yourself, Why this position, Why
+                          this company, Relevant experience, Technical
+                          skills, Relevant projects, Strengths, Additional
+                          information - editable AI drafts
+C. Your Answers Required  work authorization, visa sponsorship, salary,
+                          relocation, demographic questions, legal
+                          attestations (private notes only, no Copy)
+```
+
+Rules (all tested):
+
+- AI drafts are made only when the user clicks "Generate AI Drafts"
+  (one OpenAI request per click). Opening the panel, reloading,
+  switching applications or changing pages never calls the AI.
+  Regenerating asks first because it replaces the drafts and edits.
+- The draft request has no body. The user's own sensitive answers
+  are never sent to the backend or the AI. Any AI value for a sensitive
+  field is ignored by the panel, and the server replaces it anyway.
+- Labels: "From your resume", "AI draft - review before use", "AI
+  draft - check warning", "Edited by you", "Your answer", "Your input
+  required" and "Missing". Each field has "Undo edit(s)".
+- `review_warnings` are shown in an alert banner at the top and next to
+  each affected draft.
+- Each field has a Copy button with "Copied!" / failure feedback.
+  Written answers show a character count.
+- Work is kept per application in memory (closing the panel or opening
+  another application keeps it). The browser warns before a reload or
+  closed tab would lose it. "Clear all" asks first.
+- Loading, inline errors (no resume, AI not configured, malformed AI
+  reply), empty states, read-only drafts while generating, and a mobile
+  layout. A malformed reply shows a message and keeps the old drafts.
+- No submit, accept or agree control. "Set status to Preparing" is a
+  separate explicit button (Saved jobs only). Mark as Applied is
+  unchanged.
+
+Backend changes:
+
+- Two new draft fields, `strengths` (list) and `additional_information`
+  (text), go through the same safety filter and warnings. The prompt
+  tells the AI not to mention personal circumstances in them.
+- A reply with no usable draft is now 502 `ai_response_invalid`.
+
+Files:
+
+```text
+backend/services/ai_service.py              2 new draft fields, prompt, "no usable drafts"
+backend/test_form_assistance_panel.py       NEW  - 26 tests (no AI on page loads, status
+                                            unchanged, body ignored, malformed replies)
+backend/test_form_assistance_safety.py      sample answer includes the new fields
+frontend/src/formAssistance.js (+ .test.js) NEW  - panel state, sources, copy, safety
+frontend/src/components/FormAssistancePanel.jsx   NEW  - the panel
+frontend/src/FormAssistancePanel.test.js    NEW  - renders the real component
+                                            (compiled with Rolldown from Vite) + source checks
+frontend/src/pages/ApplicationsPage.jsx     Prepare Application button, panel, Set Preparing
+frontend/src/App.css                        panel styles; shared .secondary-button style
+                                            (it was used on several pages but had no CSS)
+```
+
+Tests: 386 backend, 69 frontend. 26 deliberate bugs were introduced in
+a scratch copy (auto-generating on open, sending sensitive answers,
+copying AI sensitive values, status change on open, dropped warnings,
+no redaction and others). All 26 were caught.
+
+Smoke test on a copy of the real database, with no OpenAI key: the
+panel routes answered as expected (`GET /profile` 200,
+form assistance 503 `ai_service_not_configured`, unknown 404). No row
+changed in the copy or in the real database.
+
 ## Known open issues (verified in the review)
 
 1. ~~Form assistance does not enforce `USER INPUT REQUIRED`~~ - fixed
@@ -1785,8 +1880,11 @@ both safeguards removed the tests fail.
    keyword based.
 8. `applications.db`, `token.json`, `credentials.json` use paths relative
    to the current folder - always start uvicorn from `backend/`.
-9. Generated materials / interview prep / form answers are not saved.
-10. Frontend has no UI for form assistance or prepare-application.
+9. Generated materials / interview prep are not saved. Form-assistance
+   drafts and answers are kept only in the browser tab's memory (on
+   purpose - see issue 20).
+10. ~~Frontend has no UI for form assistance~~ - fixed (Phase 1, step 6).
+    There is still no UI for prepare-application / ATS detection.
     (The hardcoded API URL is fixed: it is now only in `src/api.js`.)
 11. The database still contains sample/test rows.
 12. `@app.on_event` is deprecated (use FastAPI lifespan).
@@ -1809,6 +1907,16 @@ both safeguards removed the tests fail.
     Interview), and the response rate is an approximation.
 19. Dashboard numbers are inflated by the 7 historical records flagged
     by the status review until the user corrects them by hand.
+20. Prepare Application work (drafts, edits, the user's own sensitive
+    answers) lives only in the browser tab's memory: it survives
+    closing the panel, switching applications and changing pages, but
+    a reload or closed tab loses it (the browser asks first). Saving
+    non-sensitive drafts on the server would be a later step; sensitive
+    answers should stay out of the database.
+21. The form-assistance route itself still accepts any status; only
+    the UI limits the panel to Saved / Preparing jobs.
+22. Personal details edited in the panel are not saved to the profile
+    (that is next step 7).
 
 ## Next steps (in order, one small step at a time)
 
@@ -1817,7 +1925,7 @@ both safeguards removed the tests fail.
 3. ~~Keep contact info when the profile is reloaded from the database.~~ Done.
 4. ~~Save the AI analysis when live discovery saves a job.~~ Done.
 5. ~~"Move to Applications" → status `Saved`; separate "Mark as Applied".~~ Done.
-6. Add the Form Assistance panel to the Applications page.
+6. ~~Add the Form Assistance panel to the Applications page.~~ Done.
 7. Let the user review and edit profile fields (name, links, career goal)
    on the Profile page; saved edits must also survive re-uploads.
 

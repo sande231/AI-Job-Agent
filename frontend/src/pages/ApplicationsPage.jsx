@@ -15,6 +15,7 @@ import {
   statusOptions,
   todayIso,
 } from "../lifecycle";
+import FormAssistancePanel from "../components/FormAssistancePanel";
 
 function ApplicationsPage({ onViewAnalysis }) {
   const [applications, setApplications] = useState([]);
@@ -38,6 +39,11 @@ function ApplicationsPage({ onViewAnalysis }) {
   const [appliedDates, setAppliedDates] = useState({});
   const [markingAppliedId, setMarkingAppliedId] = useState(null);
   const [correctingDateId, setCorrectingDateId] = useState(null);
+
+  // Form Assistance: one panel open at a time. Work in a closed panel
+  // is kept (see formAssistance.js), so switching does not lose it.
+  const [openPanelId, setOpenPanelId] = useState(null);
+  const [markingPreparingId, setMarkingPreparingId] = useState(null);
 
   const [review, setReview] = useState(null);
   const [reviewLoading, setReviewLoading] = useState(false);
@@ -146,6 +152,32 @@ function ApplicationsPage({ onViewAnalysis }) {
       alert(getErrorMessage(err));
     } finally {
       setCorrectingDateId(null);
+    }
+  };
+
+  // Only shows/hides the panel. Opening it changes nothing on the
+  // server (no status change, no AI request).
+  const togglePreparePanel = (applicationId) => {
+    setOpenPanelId((current) =>
+      current === applicationId ? null : applicationId
+    );
+  };
+
+  // Explicit button inside the panel - opening it changes nothing.
+  const handleMarkPreparing = async (applicationId) => {
+    try {
+      setMarkingPreparingId(applicationId);
+
+      await apiRequest(`/applications/${applicationId}/status`, {
+        method: "PUT",
+        body: { status: "Preparing" },
+      });
+
+      await loadApplications();
+    } catch (err) {
+      alert(getErrorMessage(err));
+    } finally {
+      setMarkingPreparingId(null);
     }
   };
 
@@ -540,6 +572,16 @@ function ApplicationsPage({ onViewAnalysis }) {
                     />
 
                     <button
+                      className="secondary-button"
+                      onClick={() => togglePreparePanel(application.id)}
+                      aria-expanded={openPanelId === application.id}
+                    >
+                      {openPanelId === application.id
+                        ? "Hide Preparation"
+                        : "Prepare Application"}
+                    </button>
+
+                    <button
                       className="mark-applied-button"
                       onClick={() =>
                         handleMarkApplied(application)
@@ -598,6 +640,20 @@ function ApplicationsPage({ onViewAnalysis }) {
                   </p>
                 )}
               </div>
+
+              {openPanelId === application.id &&
+                canMarkAsApplied(application) && (
+                  <FormAssistancePanel
+                    application={application}
+                    onClose={() => setOpenPanelId(null)}
+                    onMarkPreparing={() =>
+                      handleMarkPreparing(application.id)
+                    }
+                    markingPreparing={
+                      markingPreparingId === application.id
+                    }
+                  />
+                )}
 
               <div className="application-workflow-grid">
                 <div className="application-panel">
