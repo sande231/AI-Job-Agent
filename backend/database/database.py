@@ -37,6 +37,10 @@ def create_database():
         ("applied_via", "TEXT"),
         ("ats_platform", "TEXT"),
         ("submission_status", "TEXT"),
+        # The discovered job this application was moved from, so its
+        # saved AI analysis stays available (NULL = added manually or
+        # moved before this column existed).
+        ("discovered_job_id", "INTEGER"),
     ]
 
     for column_name, column_type in new_columns:
@@ -70,6 +74,7 @@ def save_application_to_db(
     applied_via="manual",
     ats_platform=None,
     submission_status=None,
+    discovered_job_id=None,
 ):
     connection = sqlite3.connect(DATABASE_NAME)
     cursor = connection.cursor()
@@ -89,9 +94,10 @@ def save_application_to_db(
             notes,
             applied_via,
             ats_platform,
-            submission_status
+            submission_status,
+            discovered_job_id
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     """, (
         title,
         company,
@@ -107,6 +113,7 @@ def save_application_to_db(
         applied_via,
         ats_platform,
         submission_status,
+        discovered_job_id,
     ))
 
     connection.commit()
@@ -138,7 +145,8 @@ def get_applications_from_db():
             notes,
             applied_via,
             ats_platform,
-            submission_status
+            submission_status,
+            discovered_job_id
         FROM applications
         ORDER BY id DESC
     """)
@@ -166,6 +174,7 @@ def get_applications_from_db():
             "applied_via": row[12],
             "ats_platform": row[13],
             "submission_status": row[14],
+            "discovered_job_id": row[15],
         })
 
     return applications
@@ -196,7 +205,8 @@ def get_application_by_id(application_id):
             notes,
             applied_via,
             ats_platform,
-            submission_status
+            submission_status,
+            discovered_job_id
         FROM applications
         WHERE id = ?
         LIMIT 1
@@ -224,6 +234,7 @@ def get_application_by_id(application_id):
         "applied_via": row[12],
         "ats_platform": row[13],
         "submission_status": row[14],
+        "discovered_job_id": row[15],
     }
 
 def update_application_status(
@@ -755,6 +766,57 @@ def mark_interview_reminder_sent(
 # DISCOVERED JOBS
 # =========================================================
 
+# Columns that hold the saved AI analysis of a discovered job.
+# JSON columns hold a list (or the score_breakdown dict).
+DISCOVERED_JOB_JSON_LIST_COLUMNS = (
+    "matching_skills",
+    "missing_skills",
+    "strengths",
+    "gaps",
+    "improvement_suggestions",
+)
+
+DISCOVERED_JOB_COLUMNS = (
+    "id",
+    "title",
+    "company",
+    "description",
+    "location",
+    "job_url",
+    "source",
+    "match_score",
+    "status",
+    "score_breakdown",
+    "matching_skills",
+    "missing_skills",
+    "strengths",
+    "gaps",
+    "recommendation",
+    "improvement_suggestions",
+    "explanation",
+    "analyzed_at",
+    "analysis_model",
+    "analysis_resume_hash",
+    "analysis_job_hash",
+)
+
+ANALYSIS_COLUMNS = (
+    "match_score",
+    "score_breakdown",
+    "matching_skills",
+    "missing_skills",
+    "strengths",
+    "gaps",
+    "recommendation",
+    "improvement_suggestions",
+    "explanation",
+    "analyzed_at",
+    "analysis_model",
+    "analysis_resume_hash",
+    "analysis_job_hash",
+)
+
+
 def create_discovered_jobs_table():
     connection = sqlite3.connect(DATABASE_NAME)
     cursor = connection.cursor()
@@ -773,6 +835,8 @@ def create_discovered_jobs_table():
         )
     """)
 
+    # Only ADD COLUMN: existing jobs keep every value, and the new
+    # columns start as NULL (= "not saved for this job").
     new_columns = [
         ("score_breakdown", "TEXT"),
         ("matching_skills", "TEXT"),
@@ -780,6 +844,15 @@ def create_discovered_jobs_table():
         ("strengths", "TEXT"),
         ("gaps", "TEXT"),
         ("recommendation", "TEXT"),
+        ("improvement_suggestions", "TEXT"),
+        ("explanation", "TEXT"),
+        ("analyzed_at", "TEXT"),
+        ("analysis_model", "TEXT"),
+        # SHA-256 fingerprints of the resume text and job description
+        # the analysis was based on (used to spot outdated analyses;
+        # the text itself is not copied here).
+        ("analysis_resume_hash", "TEXT"),
+        ("analysis_job_hash", "TEXT"),
     ]
 
     for column_name, column_type in new_columns:
@@ -797,6 +870,31 @@ def create_discovered_jobs_table():
     connection.close()
 
 
+def _to_json(value):
+    return json.dumps(value) if value is not None else None
+
+
+def _load_json_dict(value):
+    """A stored JSON object, or {} if the value is missing or damaged."""
+    try:
+        result = json.loads(value) if value else {}
+    except (TypeError, ValueError):
+        return {}
+
+    return result if isinstance(result, dict) else {}
+
+
+def _discovered_job_from_row(row):
+    job = dict(zip(DISCOVERED_JOB_COLUMNS, row))
+
+    job["score_breakdown"] = _load_json_dict(job["score_breakdown"])
+
+    for column in DISCOVERED_JOB_JSON_LIST_COLUMNS:
+        job[column] = _load_json_list(job[column])
+
+    return job
+
+
 def save_discovered_job_to_db(
     title,
     company,
@@ -812,6 +910,12 @@ def save_discovered_job_to_db(
     strengths=None,
     gaps=None,
     recommendation=None,
+    improvement_suggestions=None,
+    explanation=None,
+    analyzed_at=None,
+    analysis_model=None,
+    analysis_resume_hash=None,
+    analysis_job_hash=None,
 ):
     connection = sqlite3.connect(DATABASE_NAME)
     cursor = connection.cursor()
@@ -831,9 +935,15 @@ def save_discovered_job_to_db(
             missing_skills,
             strengths,
             gaps,
-            recommendation
+            recommendation,
+            improvement_suggestions,
+            explanation,
+            analyzed_at,
+            analysis_model,
+            analysis_resume_hash,
+            analysis_job_hash
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     """, (
         title,
         company,
@@ -843,12 +953,18 @@ def save_discovered_job_to_db(
         source,
         match_score,
         status,
-        json.dumps(score_breakdown) if score_breakdown is not None else None,
-        json.dumps(matching_skills) if matching_skills is not None else None,
-        json.dumps(missing_skills) if missing_skills is not None else None,
-        json.dumps(strengths) if strengths is not None else None,
-        json.dumps(gaps) if gaps is not None else None,
+        _to_json(score_breakdown),
+        _to_json(matching_skills),
+        _to_json(missing_skills),
+        _to_json(strengths),
+        _to_json(gaps),
         recommendation,
+        _to_json(improvement_suggestions),
+        explanation,
+        analyzed_at,
+        analysis_model,
+        analysis_resume_hash,
+        analysis_job_hash,
     ))
 
     connection.commit()
@@ -862,23 +978,8 @@ def get_discovered_jobs_from_db():
     connection = sqlite3.connect(DATABASE_NAME)
     cursor = connection.cursor()
 
-    cursor.execute("""
-        SELECT
-            id,
-            title,
-            company,
-            description,
-            location,
-            job_url,
-            source,
-            match_score,
-            status,
-            score_breakdown,
-            matching_skills,
-            missing_skills,
-            strengths,
-            gaps,
-            recommendation
+    cursor.execute(f"""
+        SELECT {", ".join(DISCOVERED_JOB_COLUMNS)}
         FROM discovered_jobs
         ORDER BY id DESC
     """)
@@ -886,51 +987,15 @@ def get_discovered_jobs_from_db():
     rows = cursor.fetchall()
     connection.close()
 
-    jobs = []
-
-    for row in rows:
-        jobs.append({
-            "id": row[0],
-            "title": row[1],
-            "company": row[2],
-            "description": row[3],
-            "location": row[4],
-            "job_url": row[5],
-            "source": row[6],
-            "match_score": row[7],
-            "status": row[8],
-            "score_breakdown": json.loads(row[9]) if row[9] else {},
-            "matching_skills": json.loads(row[10]) if row[10] else [],
-            "missing_skills": json.loads(row[11]) if row[11] else [],
-            "strengths": json.loads(row[12]) if row[12] else [],
-            "gaps": json.loads(row[13]) if row[13] else [],
-            "recommendation": row[14],
-        })
-
-    return jobs
+    return [_discovered_job_from_row(row) for row in rows]
 
 
 def get_discovered_job_by_id(job_id):
     connection = sqlite3.connect(DATABASE_NAME)
     cursor = connection.cursor()
 
-    cursor.execute("""
-        SELECT
-            id,
-            title,
-            company,
-            description,
-            location,
-            job_url,
-            source,
-            match_score,
-            status,
-            score_breakdown,
-            matching_skills,
-            missing_skills,
-            strengths,
-            gaps,
-            recommendation
+    cursor.execute(f"""
+        SELECT {", ".join(DISCOVERED_JOB_COLUMNS)}
         FROM discovered_jobs
         WHERE id = ?
         LIMIT 1
@@ -942,23 +1007,7 @@ def get_discovered_job_by_id(job_id):
     if row is None:
         return None
 
-    return {
-        "id": row[0],
-        "title": row[1],
-        "company": row[2],
-        "description": row[3],
-        "location": row[4],
-        "job_url": row[5],
-        "source": row[6],
-        "match_score": row[7],
-        "status": row[8],
-        "score_breakdown": json.loads(row[9]) if row[9] else {},
-        "matching_skills": json.loads(row[10]) if row[10] else [],
-        "missing_skills": json.loads(row[11]) if row[11] else [],
-        "strengths": json.loads(row[12]) if row[12] else [],
-        "gaps": json.loads(row[13]) if row[13] else [],
-        "recommendation": row[14],
-    }
+    return _discovered_job_from_row(row)
 
 
 def update_discovered_job_status(
@@ -993,7 +1042,18 @@ def update_discovered_job_analysis(
     strengths,
     gaps,
     recommendation,
+    improvement_suggestions=None,
+    explanation=None,
+    analyzed_at=None,
+    analysis_model=None,
+    analysis_resume_hash=None,
+    analysis_job_hash=None,
 ):
+    """
+    Replace the saved analysis of one job (all analysis columns at
+    once). Callers must only pass a validated, successful analysis -
+    see services/job_analysis.py.
+    """
     connection = sqlite3.connect(DATABASE_NAME)
     cursor = connection.cursor()
 
@@ -1006,16 +1066,53 @@ def update_discovered_job_analysis(
             missing_skills = ?,
             strengths = ?,
             gaps = ?,
-            recommendation = ?
+            recommendation = ?,
+            improvement_suggestions = ?,
+            explanation = ?,
+            analyzed_at = ?,
+            analysis_model = ?,
+            analysis_resume_hash = ?,
+            analysis_job_hash = ?
         WHERE id = ?
     """, (
         match_score,
-        json.dumps(score_breakdown),
-        json.dumps(matching_skills),
-        json.dumps(missing_skills),
-        json.dumps(strengths),
-        json.dumps(gaps),
+        _to_json(score_breakdown),
+        _to_json(matching_skills),
+        _to_json(missing_skills),
+        _to_json(strengths),
+        _to_json(gaps),
         recommendation,
+        _to_json(improvement_suggestions),
+        explanation,
+        analyzed_at,
+        analysis_model,
+        analysis_resume_hash,
+        analysis_job_hash,
+        job_id,
+    ))
+
+    connection.commit()
+    updated_rows = cursor.rowcount
+    connection.close()
+
+    return updated_rows
+
+
+def update_discovered_job_description(job_id, description):
+    """
+    Store a newer description for a job found again by discovery.
+    The saved analysis is kept; it is then shown as possibly outdated
+    because it was based on the old description.
+    """
+    connection = sqlite3.connect(DATABASE_NAME)
+    cursor = connection.cursor()
+
+    cursor.execute("""
+        UPDATE discovered_jobs
+        SET description = ?
+        WHERE id = ?
+    """, (
+        description,
         job_id,
     ))
 
@@ -1029,6 +1126,36 @@ def update_discovered_job_analysis(
 # =========================================================
 # DUPLICATE JOB CHECK
 # =========================================================
+
+def find_discovered_job(
+    title,
+    company,
+    location=None,
+):
+    """The saved job with the same title, company and location, or None."""
+    connection = sqlite3.connect(DATABASE_NAME)
+    cursor = connection.cursor()
+
+    cursor.execute(f"""
+        SELECT {", ".join(DISCOVERED_JOB_COLUMNS)}
+        FROM discovered_jobs
+        WHERE LOWER(TRIM(title)) = LOWER(TRIM(?))
+          AND LOWER(TRIM(company)) = LOWER(TRIM(?))
+          AND LOWER(TRIM(COALESCE(location, '')))
+              = LOWER(TRIM(COALESCE(?, '')))
+        ORDER BY id
+        LIMIT 1
+    """, (
+        title,
+        company,
+        location,
+    ))
+
+    row = cursor.fetchone()
+    connection.close()
+
+    return _discovered_job_from_row(row) if row else None
+
 
 def discovered_job_exists(
     title,

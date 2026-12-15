@@ -23,6 +23,31 @@ logger = logging.getLogger("ai_job_agent")
 
 USER_INPUT_REQUIRED = "USER INPUT REQUIRED"
 
+# The OpenAI model used for every request.
+AI_MODEL = "gpt-5"
+
+# Rubric for the job match score: part -> maximum points.
+SCORE_BREAKDOWN_MAXIMUMS = {
+    "technical_skills": 40,
+    "experience_projects": 25,
+    "education": 15,
+    "role_relevance": 10,
+    "preferred_qualifications": 10,
+}
+
+ANALYSIS_LIST_FIELDS = (
+    "matching_skills",
+    "missing_skills",
+    "strengths",
+    "gaps",
+    "improvement_suggestions",
+)
+
+ANALYSIS_TEXT_FIELDS = (
+    "recommendation",
+    "explanation",
+)
+
 # Fields the AI is allowed to draft, with the empty value
 # (and type) used when the AI leaves one out or gets the type wrong.
 DRAFTABLE_FORM_FIELDS = {
@@ -205,9 +230,94 @@ def failed_analysis():
         "missing_skills": [],
         "strengths": [],
         "gaps": [],
+        "improvement_suggestions": [],
         "recommendation": "AI returned an invalid analysis response.",
+        "explanation": "",
+        "analysis_model": None,
         "analysis_failed": True,
     }
+
+
+def _clean_breakdown(breakdown):
+    """
+    The five rubric scores, each a whole number within its range, or
+    None if any part is missing or not a number (an incomplete answer
+    is never treated as a valid analysis).
+    """
+    if not isinstance(breakdown, dict):
+        return None
+
+    cleaned = {}
+
+    for part, maximum in SCORE_BREAKDOWN_MAXIMUMS.items():
+        value = breakdown.get(part)
+
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            return None
+
+        if value != value:  # NaN
+            return None
+
+        cleaned[part] = int(round(min(maximum, max(0, value))))
+
+    return cleaned
+
+
+def _clean_text_list(value):
+    if not isinstance(value, list):
+        return []
+
+    return [
+        item.strip()
+        for item in value
+        if isinstance(item, str) and item.strip()
+    ]
+
+
+def clean_analysis(result):
+    """
+    Turn the AI's parsed JSON into a complete, trustworthy analysis,
+    or failed_analysis() if it cannot be used.
+
+    - The score is always recalculated from the breakdown (the AI's own
+      total is not trusted).
+    - Lists keep only non-empty text; text fields are stripped.
+    - An answer with no content at all (no skills, strengths, gaps,
+      suggestions, recommendation or explanation) counts as failed, so
+      it can never replace a saved analysis.
+    """
+    if not isinstance(result, dict):
+        return failed_analysis()
+
+    breakdown = _clean_breakdown(result.get("score_breakdown"))
+
+    if breakdown is None:
+        return failed_analysis()
+
+    cleaned = {
+        "match_score": min(100, sum(breakdown.values())),
+        "score_breakdown": breakdown,
+    }
+
+    for field in ANALYSIS_LIST_FIELDS:
+        cleaned[field] = _clean_text_list(result.get(field))
+
+    for field in ANALYSIS_TEXT_FIELDS:
+        value = result.get(field)
+        cleaned[field] = value.strip() if isinstance(value, str) else ""
+
+    has_content = any(
+        cleaned[field]
+        for field in ANALYSIS_LIST_FIELDS + ANALYSIS_TEXT_FIELDS
+    )
+
+    if not has_content:
+        return failed_analysis()
+
+    cleaned["analysis_model"] = None
+    cleaned["analysis_failed"] = False
+
+    return cleaned
 
 
 def analyze_resume_and_job(
@@ -267,6 +377,16 @@ technical_skills
 + role_relevance
 + preferred_qualifications
 
+Writing rules:
+- Refer to the person only as "the candidate".
+- "recommendation": one or two sentences on whether to apply and why.
+- "explanation": two to four sentences explaining how the score was
+  reached.
+- "improvement_suggestions": honest, concrete steps to become a better
+  fit (e.g. learn a missing skill, highlight an existing project).
+  Never suggest adding experience, skills or results the candidate
+  does not have.
+
 Score interpretation:
 
 85-100 = Excellent Match
@@ -296,58 +416,27 @@ Return ONLY valid JSON using exactly this structure:
   "missing_skills": [],
   "strengths": [],
   "gaps": [],
-  "recommendation": ""
+  "improvement_suggestions": [],
+  "recommendation": "",
+  "explanation": ""
 }}
 """
 
     response = _get_client().responses.create(
-        model="gpt-5",
+        model=AI_MODEL,
         input=prompt,
         store=False
     )
 
-    ai_text = response.output_text
+    result = clean_analysis(_parse_json_object(response.output_text))
 
-    result = _parse_json_object(ai_text)
+    if result["analysis_failed"]:
+        return result
 
-    if result is None:
-        return failed_analysis()
-
-    try:
-        breakdown = result.get(
-            "score_breakdown",
-            {}
-        )
-
-        calculated_score = sum([
-            breakdown.get("technical_skills", 0),
-            breakdown.get("experience_projects", 0),
-            breakdown.get("education", 0),
-            breakdown.get("role_relevance", 0),
-            breakdown.get("preferred_qualifications", 0),
-        ])
-
-        # Do not trust a conflicting total returned by the model.
-        result["match_score"] = min(
-            100,
-            max(0, calculated_score)
-        )
-
-        # Callers (e.g. reanalyze) read this key directly.
-        result["score_breakdown"] = breakdown
-
-    except (AttributeError, TypeError, ValueError):
-        return failed_analysis()
-
-    # Fill in anything the AI left out so callers can rely on the keys.
-    for key in ("matching_skills", "missing_skills", "strengths", "gaps"):
-        if not isinstance(result.get(key), list):
-            result[key] = []
-
-    if not isinstance(result.get("recommendation"), str):
-        result["recommendation"] = ""
-
-    result["analysis_failed"] = False
+    model = getattr(response, "model", None)
+    result["analysis_model"] = (
+        model if isinstance(model, str) and model.strip() else AI_MODEL
+    )
 
     return result
 
@@ -409,7 +498,7 @@ Return ONLY valid JSON using exactly this structure:
 """
 
     response = _get_client().responses.create(
-        model="gpt-5",
+        model=AI_MODEL,
         input=prompt,
         store=False,
     )
@@ -481,7 +570,7 @@ Return ONLY valid JSON using exactly this structure:
 """
 
     response = _get_client().responses.create(
-        model="gpt-5",
+        model=AI_MODEL,
         input=prompt,
         store=False,
     )
@@ -573,7 +662,7 @@ Return ONLY valid JSON using exactly this structure:
 """
 
     response = _get_client().responses.create(
-        model="gpt-5",
+        model=AI_MODEL,
         input=prompt,
         store=False,
     )

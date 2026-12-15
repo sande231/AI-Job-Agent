@@ -5,6 +5,7 @@ import {
   getErrorMessage,
   isHttpStatus,
 } from "../api";
+import { analysisNotice, hasBreakdown } from "../analysis";
 
 function DiscoverJobsPage({ onViewJob }) {
   const [liveJobs, setLiveJobs] = useState([]);
@@ -242,7 +243,15 @@ function DiscoverJobsPage({ onViewJob }) {
                   </div>
                 </div>
 
-                {job.score_breakdown && (
+                {analysisNotice(job) && (
+                  <div
+                    className={`analysis-notice ${analysisNotice(job).kind}`}
+                  >
+                    {analysisNotice(job).text}
+                  </div>
+                )}
+
+                {hasBreakdown(job) && (
                   <div className="score-breakdown-card">
                     <h3>Score Breakdown</h3>
 

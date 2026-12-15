@@ -6,7 +6,7 @@ import {
   isHttpStatus,
 } from "../api";
 
-function ApplicationsPage() {
+function ApplicationsPage({ onViewAnalysis }) {
   const [applications, setApplications] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -481,6 +481,18 @@ function ApplicationsPage() {
                 <span>
                   Application #{application.id}
                 </span>
+
+                {application.analysis_job_id &&
+                  onViewAnalysis && (
+                    <button
+                      className="view-analysis-button"
+                      onClick={() =>
+                        onViewAnalysis(application)
+                      }
+                    >
+                      View AI Analysis
+                    </button>
+                  )}
 
                 <button
                   className="delete-application-button"

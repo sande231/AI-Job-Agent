@@ -589,18 +589,23 @@ def test_openai_failures_map_to_friendly_errors(
     assert "sk-secret" not in response.text
 
 
-def test_reanalyze_with_ai_answer_missing_breakdown_is_not_500(
+def test_reanalyze_with_ai_answer_missing_breakdown_is_502_not_500(
     client, monkeypatch
 ):
-    """Found in Step 3: a reply without score_breakdown crashed (500)."""
+    """
+    Found in Step 3: a reply without score_breakdown crashed (500).
+    Since Step 4 such a reply is an unusable analysis: 502, and the
+    job's saved analysis is left unchanged.
+    """
     save_resume()
     job_id = add_discovered_job()
+    before = database.get_discovered_job_by_id(job_id)
     fake_ai(monkeypatch, json.dumps({"recommendation": "Apply"}))
 
     response = client.post(f"/discovered-jobs/{job_id}/reanalyze")
 
-    assert response.status_code == 200, response.text
-    assert response.json()["job"]["match_score"] == 0
+    assert_error(response, 502, "ai_response_invalid")
+    assert database.get_discovered_job_by_id(job_id) == before
 
 
 def test_ai_match_without_resume_is_400(client):

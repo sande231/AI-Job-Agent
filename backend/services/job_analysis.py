@@ -1,0 +1,210 @@
+"""
+Saved AI job analyses - one place for the rules.
+
+- What counts as a usable analysis (only those are ever saved).
+- What is stored with it: when it was made, which model made it, and
+  fingerprints of the resume text and job description it was based on.
+- Whether a saved analysis is complete, only a score (older jobs), or
+  missing - and whether it may be outdated.
+- Which saved analysis belongs to an application.
+
+Reading never calls the AI. A missing analysis is reported as missing,
+never filled in or guessed.
+"""
+
+import hashlib
+import re
+from datetime import datetime, timezone
+
+
+# Statuses reported for a discovered job's saved analysis.
+ANALYSIS_COMPLETE = "complete"      # breakdown + details saved
+ANALYSIS_SCORE_ONLY = "score_only"  # older job: only match_score saved
+ANALYSIS_NONE = "none"              # nothing saved
+
+RESUME_CHANGED = "resume_changed"
+JOB_DESCRIPTION_CHANGED = "job_description_changed"
+
+DETAIL_FIELDS = (
+    "matching_skills",
+    "missing_skills",
+    "strengths",
+    "gaps",
+    "improvement_suggestions",
+    "recommendation",
+    "explanation",
+)
+
+
+def fingerprint(text):
+    """
+    SHA-256 of the text with whitespace normalized, so re-extracting
+    the same PDF (or extra spaces/newlines) does not count as a change.
+    Only this hash is stored with an analysis, not the text.
+    """
+    normalized = re.sub(r"\s+", " ", text or "").strip()
+
+    return hashlib.sha256(normalized.encode("utf-8")).hexdigest()
+
+
+def now_utc():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def is_usable_analysis(analysis):
+    """True only for a successful, validated analysis (see ai_service)."""
+    return (
+        isinstance(analysis, dict)
+        and analysis.get("analysis_failed") is False
+        and "error" not in analysis
+        and isinstance(analysis.get("score_breakdown"), dict)
+        and len(analysis["score_breakdown"]) > 0
+    )
+
+
+def analysis_columns(analysis, resume_text, job_description):
+    """
+    The database values for a usable analysis, ready to pass to
+    save_discovered_job_to_db() or update_discovered_job_analysis().
+    Raises ValueError for anything else, so a failed or empty answer
+    can never be written over a saved analysis.
+    """
+    if not is_usable_analysis(analysis):
+        raise ValueError("Refusing to save an unusable AI analysis")
+
+    return {
+        "match_score": analysis["match_score"],
+        "score_breakdown": analysis["score_breakdown"],
+        "matching_skills": analysis.get("matching_skills", []),
+        "missing_skills": analysis.get("missing_skills", []),
+        "strengths": analysis.get("strengths", []),
+        "gaps": analysis.get("gaps", []),
+        "improvement_suggestions": analysis.get(
+            "improvement_suggestions", []
+        ),
+        "recommendation": analysis.get("recommendation", ""),
+        "explanation": analysis.get("explanation", ""),
+        "analyzed_at": now_utc(),
+        "analysis_model": analysis.get("analysis_model"),
+        "analysis_resume_hash": fingerprint(resume_text),
+        "analysis_job_hash": fingerprint(job_description),
+    }
+
+
+def analysis_status(job):
+    breakdown = job.get("score_breakdown")
+
+    if isinstance(breakdown, dict) and breakdown:
+        return ANALYSIS_COMPLETE
+
+    if job.get("match_score") is not None:
+        return ANALYSIS_SCORE_ONLY
+
+    return ANALYSIS_NONE
+
+
+def outdated_reasons(job, current_resume_text):
+    """
+    Why a saved analysis may be outdated, or None when it cannot be
+    known (analysis saved before fingerprints existed, or no resume).
+    An empty list means the analysis matches the current resume and
+    job description.
+    """
+    resume_hash = job.get("analysis_resume_hash")
+    job_hash = job.get("analysis_job_hash")
+
+    if not resume_hash or not job_hash or current_resume_text is None:
+        return None
+
+    reasons = []
+
+    if resume_hash != fingerprint(current_resume_text):
+        reasons.append(RESUME_CHANGED)
+
+    if job_hash != fingerprint(job.get("description")):
+        reasons.append(JOB_DESCRIPTION_CHANGED)
+
+    return reasons
+
+
+def describe_job(job, current_resume_text):
+    """
+    A discovered job for the API: the saved row plus
+    - analysis_status: complete / score_only / none
+    - analysis_outdated: True / False / None (unknown)
+    - outdated_reasons: list of reasons ([] when current, None unknown)
+    The fingerprints themselves are not returned.
+    """
+    described = {
+        key: value
+        for key, value in job.items()
+        if key not in ("analysis_resume_hash", "analysis_job_hash")
+    }
+
+    status = analysis_status(job)
+    described["analysis_status"] = status
+
+    reasons = (
+        outdated_reasons(job, current_resume_text)
+        if status == ANALYSIS_COMPLETE
+        else None
+    )
+
+    described["outdated_reasons"] = reasons
+    described["analysis_outdated"] = (
+        None if reasons is None else len(reasons) > 0
+    )
+
+    return described
+
+
+def is_current_analysis(job, current_resume_text):
+    """A complete analysis known to match the current resume and job."""
+    return (
+        analysis_status(job) == ANALYSIS_COMPLETE
+        and outdated_reasons(job, current_resume_text) == []
+    )
+
+
+def _normalized(value):
+    return (value or "").strip().lower()
+
+
+def find_job_for_application(application, discovered_jobs):
+    """
+    The discovered job an application came from, or None.
+
+    1. The stored link (discovered_job_id), set when a job is moved.
+    2. Applications moved before that link existed: the discovered job
+       with the same job URL, or else the same title, company and
+       location - but only if it was moved to Applications (status
+       "Applied") and exactly one job matches. Never a guess between
+       several candidates.
+    """
+    by_id = {job["id"]: job for job in discovered_jobs}
+    linked_id = application.get("discovered_job_id")
+
+    if linked_id is not None:
+        return by_id.get(linked_id)
+
+    moved = [job for job in discovered_jobs if job.get("status") == "Applied"]
+
+    url = _normalized(application.get("job_url"))
+
+    if url:
+        matches = [job for job in moved if _normalized(job.get("job_url")) == url]
+
+        if len(matches) == 1:
+            return matches[0]
+
+        if matches:
+            return None
+
+    matches = [
+        job for job in moved
+        if _normalized(job.get("title")) == _normalized(application.get("title"))
+        and _normalized(job.get("company")) == _normalized(application.get("company"))
+        and _normalized(job.get("location")) == _normalized(application.get("location"))
+    ]
+
+    return matches[0] if len(matches) == 1 else None

@@ -172,6 +172,7 @@ AI-Job-Agent/
 │   │   ├── email_service.py
 │   │   ├── experience_extractor.py
 │   │   ├── job_discovery_service.py
+│   │   ├── job_analysis.py
 │   │   ├── job_matcher.py
 │   │   ├── candidate_profile.py
 │   │   ├── privacy.py
@@ -371,13 +372,25 @@ The backend recalculates the final match score from the score breakdown instead 
 
 Typical AI output includes:
 
-- match_score
-- score_breakdown
+- match_score (recalculated from the breakdown)
+- score_breakdown (all five parts required, each clamped to its range)
 - matching_skills
 - missing_skills
 - strengths
 - gaps
-- recommendation
+- improvement_suggestions
+- recommendation (whether to apply and why)
+- explanation (how the score was reached)
+- analysis_model (the model that answered, e.g. a gpt-5 snapshot)
+
+`clean_analysis()` in `ai_service.py` rejects an answer that is not
+JSON, is missing any breakdown part, has non-numeric parts, or has no
+content at all - those count as a failed analysis and are never saved.
+
+Saved analyses are stored on the discovered job (see "Phase 1, step 4"
+in §30) and are read back without calling the AI. Only "Reanalyze"
+(a user action) calls the AI again, and it reuses the saved analysis
+when it is still current.
 
 ---
 
@@ -1380,7 +1393,7 @@ Every error now has this shape (and never 200):
 | Status | When | Example `code` |
 |---|---|---|
 | 400 | Request can't be done yet / bad upload | `resume_required`, `invalid_file_type`, `unreadable_pdf`, `empty_resume` |
-| 404 | Id does not exist / no profile / unknown route | `application_not_found`, `discovered_job_not_found`, `profile_not_found`, `route_not_found` |
+| 404 | Id does not exist / no profile / unknown route | `application_not_found`, `discovered_job_not_found`, `profile_not_found`, `analysis_not_found`, `route_not_found` |
 | 405 | Wrong HTTP method | `method_not_allowed` |
 | 409 | Conflict with existing data | `job_already_moved`, `duplicate_discovered_job` |
 | 422 | Invalid input | `validation_error` (unknown status, bad interview date, missing field, non-numeric id, no skills for `/match-job`) |
@@ -1534,6 +1547,104 @@ process against the same temp database. Each important rule was
 checked by breaking it on purpose in a scratch copy (13 mutations,
 all caught).
 
+## Phase 1, step 4 (done): the complete AI analysis is saved
+
+Live discovery (and sample discovery) now save the whole analysis with
+the job, and it stays available after restarts, refreshes, reopening a
+job, and moving it to Applications.
+
+**Database** (backward compatible, ADD COLUMN only, no data changed):
+
+| Table | New column | Meaning |
+|---|---|---|
+| `discovered_jobs` | `improvement_suggestions` | JSON list |
+| | `explanation` | text |
+| | `analyzed_at` | UTC ISO time of the analysis |
+| | `analysis_model` | model name from the OpenAI response |
+| | `analysis_resume_hash` | SHA-256 of the resume text used (text itself not copied) |
+| | `analysis_job_hash` | SHA-256 of the job description used |
+| `applications` | `discovered_job_id` | job it was moved from (NULL = manual / older) |
+
+The existing columns (`match_score`, `score_breakdown`,
+`matching_skills`, `missing_skills`, `strengths`, `gaps`,
+`recommendation`) are reused. All reads go through one row converter;
+damaged JSON reads as `{}` / `[]`.
+
+**Rules** (`services/job_analysis.py`):
+
+- Only a validated, successful analysis can be written
+  (`analysis_columns()` raises otherwise). A failed / empty / invalid
+  AI answer or an OpenAI outage leaves the saved analysis untouched
+  (502/503).
+- Duplicates are checked BEFORE any AI call, in both discovery routes
+  (sample discovery used to call the AI first).
+- If live discovery finds a saved job again with a **changed
+  description**, the newer text is stored, the analysis is kept, and
+  the job is shown as possibly outdated. No automatic re-analysis.
+- `analysis_status`: `complete`, `score_only` (older jobs: only a
+  score was saved), or `none`. Nothing is filled in for older jobs.
+- `analysis_outdated` / `outdated_reasons`: compares the stored
+  fingerprints with the current resume and job description
+  (`resume_changed`, `job_description_changed`). `null` = unknown
+  (analysis saved before fingerprints existed, or no resume).
+  Whitespace-only differences do not count as a change.
+- `POST /discovered-jobs/{id}/reanalyze` returns the saved analysis
+  (`reused_saved_analysis: true`, no AI call) when it is current;
+  `?force=true` always calls the AI.
+- Applications: the link is stored when a job is moved. Applications
+  moved before this step are matched to a discovered job with status
+  `Applied` and the same job URL (or same title + company + location),
+  only if exactly one matches - never a guess between several.
+
+**API**:
+
+```text
+GET  /discovered-jobs                 jobs + analysis_status / analysis_outdated / outdated_reasons
+GET  /discovered-jobs/{id}            NEW - one job with its saved analysis (never calls AI)
+POST /discovered-jobs/{id}/reanalyze  reuses a current analysis; ?force=true to re-run
+GET  /applications                    + discovered_job_id, analysis_job_id
+GET  /applications/{id}/analysis      NEW - saved analysis of the job it came from
+                                      (404 analysis_not_found for manual applications)
+```
+
+**Frontend**: Job Details reloads the saved job from the server when
+opened, shows "How to Improve Your Match", "Why This Score", the
+analysis date and model, and a notice for outdated / score-only /
+missing / unknown-age analyses (the button then reads "Update Analysis"
+or "Get Full Analysis"). Applications cards have "View AI Analysis",
+which opens the same page (with "Back to Applications"). Discover cards
+no longer show a 0/40... breakdown for score-only jobs.
+
+**Privacy**: prompts are still redacted (Step 3); the discovered-job
+row stores only hashes of the resume, never its text or contact
+details; analysis wording refers to "the candidate". Form-answer
+safeguards are unchanged.
+
+On the real database (read-only check after the migration): 16 jobs -
+2 with a full analysis (age unknown), 12 score-only shown as such;
+5 of the 7 applications were linked to their discovered job, the 2
+manual ones have none.
+
+Files:
+
+```text
+backend/services/job_analysis.py      NEW  - validation for saving, status, outdated check, application link
+backend/services/ai_service.py        AI_MODEL, clean_analysis(), new fields, model name
+backend/database/database.py          new columns, one row converter, find_discovered_job(),
+                                      update_discovered_job_description(), applications link
+backend/main.py                       discovery saves full analysis; GET job / application analysis;
+                                      reanalyze reuse + force; move stores link
+backend/test_job_analysis.py          NEW  - 53 tests (incl. a real restart in a new process)
+backend/test_api_errors.py            missing-breakdown reply is now 502 (was 200 with score 0)
+frontend/src/analysis.js (+ .test.js) NEW  - notice / caption helpers
+frontend/src/pages/JobDetailsPage.jsx reloads from server; new sections; back target
+frontend/src/pages/DiscoverJobsPage.jsx, ApplicationsPage.jsx, App.jsx, App.css
+```
+
+Tests: 254 backend, 23 frontend. 19 deliberate bugs were introduced in
+a scratch copy (e.g. saving only the score, analyzing duplicates,
+accepting empty answers, guessing application links) - all caught.
+
 ## Known open issues (verified in the review)
 
 1. ~~Form assistance does not enforce `USER INPUT REQUIRED`~~ - fixed
@@ -1541,8 +1652,9 @@ all caught).
 2. ~~Error cases return HTTP 200~~ - fixed (Phase 1, step 2).
 3. ~~After a restart, contact details were lost from the profile~~ -
    fixed (Phase 1, step 3).
-4. `/jobs/live-discover-and-save` does not store the AI analysis
-   (breakdown, skills, strengths, gaps) - only the score.
+4. ~~`/jobs/live-discover-and-save` does not store the AI analysis~~ -
+   fixed (Phase 1, step 4). 12 older jobs in the database still have
+   only a score; "Get Full Analysis" fills them in on request (paid).
 5. Adzuna descriptions are truncated (~500 chars) and job URLs are
    adzuna.com redirects, so ATS detection always returns "unknown".
 6. "Move to Applications" sets status `Applied` + today's date even
@@ -1576,7 +1688,7 @@ all caught).
 1. ~~Enforce `USER INPUT REQUIRED` for sensitive fields on the server.~~ Done.
 2. ~~Return real HTTP errors and show them in the frontend.~~ Done.
 3. ~~Keep contact info when the profile is reloaded from the database.~~ Done.
-4. Save the AI analysis when live discovery saves a job.
+4. ~~Save the AI analysis when live discovery saves a job.~~ Done.
 5. "Move to Applications" → status `Saved`; separate "Mark as Applied".
 6. Add the Form Assistance panel to the Applications page.
 7. Let the user review and edit profile fields (name, links, career goal)

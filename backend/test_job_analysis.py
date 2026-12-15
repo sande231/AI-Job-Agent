@@ -1,0 +1,982 @@
+"""
+Regression tests for the saved AI job analysis (Phase 1, Step 4).
+
+Covers:
+- the complete analysis is saved by live (and sample) discovery
+- duplicate jobs never trigger a repeated AI call
+- failed / empty / invalid AI answers never overwrite a saved analysis
+- reanalysis (reuse when current, update when outdated or forced)
+- outdated detection (resume or job description changed)
+- backend restarts, moving jobs to Applications
+- existing (older) databases and score-only jobs
+
+Safety:
+- Each test uses a brand-new SQLite database in a temp folder.
+- OpenAI, Adzuna and Gmail are blocked (conftest.py); tests use fakes.
+  Reading a job's analysis must never call the AI - the blocker would
+  turn such a call into a failing test.
+"""
+
+import json
+import os
+import sqlite3
+import subprocess
+import sys
+from datetime import datetime
+from pathlib import Path
+from types import SimpleNamespace
+
+import openai
+import pytest
+
+from database import database
+from services import ai_service
+from services.job_analysis import (
+    analysis_columns,
+    find_job_for_application,
+    fingerprint,
+)
+from test_api_errors import make_exception
+from test_candidate_profile import (
+    FULL_RESUME,
+    assert_no_personal_details,
+    upload,
+)
+
+
+BACKEND_DIR = Path(__file__).resolve().parent
+
+MODEL_SNAPSHOT = "gpt-5-2025-08-07"
+
+ANALYSIS_FIELDS = (
+    "match_score",
+    "score_breakdown",
+    "matching_skills",
+    "missing_skills",
+    "strengths",
+    "gaps",
+    "improvement_suggestions",
+    "recommendation",
+    "explanation",
+    "analyzed_at",
+    "analysis_model",
+    "analysis_resume_hash",
+    "analysis_job_hash",
+)
+
+BREAKDOWN = {
+    "technical_skills": 35,
+    "experience_projects": 20,
+    "education": 12,
+    "role_relevance": 8,
+    "preferred_qualifications": 5,
+}  # = 80
+
+
+def ai_reply(**changes):
+    reply = {
+        "match_score": 99,  # wrong on purpose: must be recalculated
+        "score_breakdown": dict(BREAKDOWN),
+        "matching_skills": ["Python", "SQL"],
+        "missing_skills": ["Kubernetes"],
+        "strengths": ["Built an AI project with FastAPI"],
+        "gaps": ["No cloud deployment experience"],
+        "improvement_suggestions": ["Highlight the FastAPI project"],
+        "recommendation": "Apply - strong Python match.",
+        "explanation": "The candidate matches most required skills.",
+    }
+    reply.update(changes)
+    return json.dumps(reply)
+
+
+def fake_ai(monkeypatch, reply=None, model=MODEL_SNAPSHOT, error=None):
+    """Fake OpenAI client; returns the list of prompts it received."""
+    prompts = []
+
+    def create(**kwargs):
+        prompts.append(kwargs["input"])
+
+        if error is not None:
+            raise error
+
+        response = SimpleNamespace(
+            output_text=reply if reply is not None else ai_reply()
+        )
+
+        if model is not None:
+            response.model = model
+
+        return response
+
+    monkeypatch.setattr(
+        ai_service,
+        "_get_client",
+        lambda: SimpleNamespace(responses=SimpleNamespace(create=create)),
+    )
+
+    return prompts
+
+
+def adzuna_job(**changes):
+    job = {
+        "title": "AI Engineering Intern",
+        "company": "Example Labs",
+        "description": "Python, SQL and FastAPI for AI tools.",
+        "location": "Remote",
+        "job_url": "https://www.adzuna.com/details/123",
+        "source": "Adzuna",
+    }
+    job.update(changes)
+    return job
+
+
+def fake_adzuna(monkeypatch, main_module, jobs):
+    monkeypatch.setattr(
+        main_module,
+        "search_multiple_internship_categories",
+        lambda results_per_category: [dict(job) for job in jobs],
+    )
+
+
+def discover_one(client, monkeypatch, main_module, **job_changes):
+    """Upload the resume and save one job through live discovery."""
+    upload(client, FULL_RESUME)
+    fake_adzuna(monkeypatch, main_module, [adzuna_job(**job_changes)])
+    fake_ai(monkeypatch)
+
+    response = client.post("/jobs/live-discover-and-save")
+
+    assert response.status_code == 200, response.text
+    assert response.json()["saved_count"] == 1
+
+    return response.json()["saved_jobs"][0]["id"]
+
+
+def raw_row(job_id):
+    """Every stored column of a discovered job, exactly as stored."""
+    connection = sqlite3.connect(database.DATABASE_NAME)
+    connection.row_factory = sqlite3.Row
+
+    try:
+        row = connection.execute(
+            "SELECT * FROM discovered_jobs WHERE id = ?", (job_id,)
+        ).fetchone()
+        return dict(row) if row else None
+    finally:
+        connection.close()
+
+
+def saved_resume_text():
+    return database.get_resume_profile_from_db()["resume_text"]
+
+
+def add_score_only_job(**changes):
+    """A job as older versions saved it: a match score, no analysis."""
+    values = {
+        "title": "Data Intern",
+        "company": "Old Co",
+        "description": "SQL and dashboards",
+        "location": "Remote",
+        "job_url": "https://www.adzuna.com/details/old",
+        "source": "Adzuna",
+        "match_score": 60,
+        "status": "Review",
+    }
+    values.update(changes)
+    return database.save_discovered_job_to_db(**values)
+
+
+# ---------------------------------------------------------
+# What counts as a usable AI analysis
+# ---------------------------------------------------------
+
+def test_complete_answer_gives_every_field(monkeypatch):
+    fake_ai(monkeypatch)
+
+    result = ai_service.analyze_resume_and_job("Python resume", "Python")
+
+    assert result["analysis_failed"] is False
+    assert result["match_score"] == 80  # from the breakdown, not 99
+    assert result["score_breakdown"] == BREAKDOWN
+    assert result["improvement_suggestions"] == [
+        "Highlight the FastAPI project"
+    ]
+    assert result["explanation"].startswith("The candidate")
+    assert result["analysis_model"] == MODEL_SNAPSHOT
+
+
+def test_model_name_falls_back_to_the_requested_model(monkeypatch):
+    fake_ai(monkeypatch, model=None)
+
+    result = ai_service.analyze_resume_and_job("resume", "job")
+
+    assert result["analysis_model"] == ai_service.AI_MODEL
+
+
+@pytest.mark.parametrize("reply", [
+    "not json",
+    "[1, 2, 3]",
+    ai_reply(score_breakdown=None),
+    ai_reply(score_breakdown={"technical_skills": 30}),
+    ai_reply(score_breakdown={**BREAKDOWN, "education": "12"}),
+    ai_reply(score_breakdown={**BREAKDOWN, "education": True}),
+    ai_reply(score_breakdown={**BREAKDOWN, "education": None}),
+    ai_reply(
+        matching_skills=[], missing_skills=[], strengths=[], gaps=[],
+        improvement_suggestions=[], recommendation="", explanation="",
+    ),
+    json.dumps({}),
+])
+def test_unusable_answers_are_marked_failed(monkeypatch, reply):
+    fake_ai(monkeypatch, reply=reply)
+
+    result = ai_service.analyze_resume_and_job("resume", "job")
+
+    assert result["analysis_failed"] is True
+
+
+def test_scores_are_kept_within_the_rubric(monkeypatch):
+    fake_ai(monkeypatch, reply=ai_reply(score_breakdown={
+        "technical_skills": 55,
+        "experience_projects": -3,
+        "education": 12.6,
+        "role_relevance": 10,
+        "preferred_qualifications": 10,
+    }))
+
+    result = ai_service.analyze_resume_and_job("resume", "job")
+
+    assert result["score_breakdown"] == {
+        "technical_skills": 40,
+        "experience_projects": 0,
+        "education": 13,
+        "role_relevance": 10,
+        "preferred_qualifications": 10,
+    }
+    assert result["match_score"] == 73
+
+
+def test_junk_list_items_are_dropped(monkeypatch):
+    fake_ai(monkeypatch, reply=ai_reply(
+        matching_skills=["Python", "", None, 5, "  SQL  "],
+        strengths="not a list",
+    ))
+
+    result = ai_service.analyze_resume_and_job("resume", "job")
+
+    assert result["matching_skills"] == ["Python", "SQL"]
+    assert result["strengths"] == []
+
+
+def test_failed_analysis_can_never_be_turned_into_database_values():
+    with pytest.raises(ValueError):
+        analysis_columns(ai_service.failed_analysis(), "resume", "job")
+
+    with pytest.raises(ValueError):
+        analysis_columns({"error": "x"}, "resume", "job")
+
+
+def test_fingerprint_ignores_whitespace_only_changes():
+    assert fingerprint("Python  and\nSQL ") == fingerprint("Python and SQL")
+    assert fingerprint("Python and SQL") != fingerprint("Python and Java")
+    assert len(fingerprint("x")) == 64
+
+
+# ---------------------------------------------------------
+# Live discovery saves the complete analysis
+# ---------------------------------------------------------
+
+def test_live_discovery_saves_the_complete_analysis(
+    client, monkeypatch, main_module
+):
+    job_id = discover_one(client, monkeypatch, main_module)
+    row = raw_row(job_id)
+
+    assert row["match_score"] == 80
+    assert json.loads(row["score_breakdown"]) == BREAKDOWN
+    assert json.loads(row["matching_skills"]) == ["Python", "SQL"]
+    assert json.loads(row["missing_skills"]) == ["Kubernetes"]
+    assert json.loads(row["strengths"]) == ["Built an AI project with FastAPI"]
+    assert json.loads(row["gaps"]) == ["No cloud deployment experience"]
+    assert json.loads(row["improvement_suggestions"]) == [
+        "Highlight the FastAPI project"
+    ]
+    assert row["recommendation"] == "Apply - strong Python match."
+    assert row["explanation"].startswith("The candidate")
+    assert row["analysis_model"] == MODEL_SNAPSHOT
+    assert datetime.fromisoformat(row["analyzed_at"]).tzinfo is not None
+    assert row["analysis_resume_hash"] == fingerprint(saved_resume_text())
+    assert row["analysis_job_hash"] == fingerprint(row["description"])
+    assert row["status"] == "Discovered"
+
+
+def test_saved_analysis_is_returned_complete_and_current(
+    client, monkeypatch, main_module
+):
+    job_id = discover_one(client, monkeypatch, main_module)
+
+    job = client.get(f"/discovered-jobs/{job_id}").json()["job"]
+
+    assert job["analysis_status"] == "complete"
+    assert job["analysis_outdated"] is False
+    assert job["outdated_reasons"] == []
+    assert job["explanation"].startswith("The candidate")
+    # The fingerprints stay on the server.
+    assert "analysis_resume_hash" not in job
+    assert "analysis_job_hash" not in job
+
+    listed = client.get("/discovered-jobs").json()["jobs"]
+    assert listed == [job]
+
+
+def test_discovery_response_matches_what_was_saved(
+    client, monkeypatch, main_module
+):
+    upload(client, FULL_RESUME)
+    fake_adzuna(monkeypatch, main_module, [adzuna_job()])
+    fake_ai(monkeypatch)
+
+    saved = client.post("/jobs/live-discover-and-save").json()["saved_jobs"][0]
+
+    assert saved == client.get(f"/discovered-jobs/{saved['id']}").json()["job"]
+
+
+def test_review_status_jobs_also_keep_their_analysis(
+    client, monkeypatch, main_module
+):
+    upload(client, FULL_RESUME)
+    fake_adzuna(monkeypatch, main_module, [adzuna_job()])
+    fake_ai(monkeypatch, reply=ai_reply(score_breakdown={
+        **BREAKDOWN, "technical_skills": 15,
+    }))  # 60 -> "Review"
+
+    saved = client.post("/jobs/live-discover-and-save").json()["saved_jobs"]
+
+    assert saved[0]["status"] == "Review"
+    assert saved[0]["analysis_status"] == "complete"
+    assert saved[0]["strengths"]
+
+
+def test_sample_discovery_saves_the_complete_analysis(client, monkeypatch):
+    upload(client, FULL_RESUME)
+    fake_ai(monkeypatch)
+
+    response = client.post("/jobs/discover-and-save").json()
+
+    assert response["saved_count"] > 0
+
+    for job in response["saved_jobs"]:
+        assert job["analysis_status"] == "complete"
+        assert job["analysis_outdated"] is False
+        assert job["improvement_suggestions"]
+
+
+# ---------------------------------------------------------
+# Duplicate jobs: no repeated AI calls
+# ---------------------------------------------------------
+
+def test_duplicate_live_job_makes_no_ai_call_and_keeps_analysis(
+    client, monkeypatch, main_module
+):
+    job_id = discover_one(client, monkeypatch, main_module)
+    before = raw_row(job_id)
+    prompts = fake_ai(monkeypatch, reply=ai_reply(explanation="NEW"))
+
+    response = client.post("/jobs/live-discover-and-save").json()
+
+    assert prompts == []
+    assert response["saved_count"] == 0
+    assert response["skipped_jobs"][0]["reason"] == "Job already discovered"
+    assert response["skipped_jobs"][0]["id"] == job_id
+    assert raw_row(job_id) == before
+
+
+def test_duplicate_with_new_description_flags_analysis_as_outdated(
+    client, monkeypatch, main_module
+):
+    job_id = discover_one(client, monkeypatch, main_module)
+    before = raw_row(job_id)
+    fake_adzuna(monkeypatch, main_module, [adzuna_job(
+        description="Now also requires Kubernetes and Go.",
+    )])
+    prompts = fake_ai(monkeypatch)
+
+    response = client.post("/jobs/live-discover-and-save").json()
+
+    assert prompts == []  # no automatic, paid re-analysis
+    assert "description changed" in response["skipped_jobs"][0]["reason"]
+
+    after = raw_row(job_id)
+    assert after["description"] == "Now also requires Kubernetes and Go."
+    for field in ANALYSIS_FIELDS:
+        assert after[field] == before[field]
+
+    job = client.get(f"/discovered-jobs/{job_id}").json()["job"]
+    assert job["analysis_outdated"] is True
+    assert job["outdated_reasons"] == ["job_description_changed"]
+
+
+def test_duplicate_with_empty_description_keeps_the_saved_text(
+    client, monkeypatch, main_module
+):
+    job_id = discover_one(client, monkeypatch, main_module)
+    before = raw_row(job_id)
+    fake_adzuna(monkeypatch, main_module, [adzuna_job(description="  ")])
+
+    client.post("/jobs/live-discover-and-save")
+
+    assert raw_row(job_id) == before
+
+
+def test_duplicate_sample_job_makes_no_ai_call(client, monkeypatch):
+    upload(client, FULL_RESUME)
+    fake_ai(monkeypatch)
+    client.post("/jobs/discover-and-save")
+    prompts = fake_ai(monkeypatch)
+
+    response = client.post("/jobs/discover-and-save").json()
+
+    assert prompts == []
+    assert response["saved_count"] == 0
+    assert all(
+        job["reason"] == "Job already discovered"
+        for job in response["skipped_jobs"]
+    )
+
+
+def test_manual_duplicate_is_still_409(client):
+    body = {
+        "title": "Intern", "company": "Co", "description": "Python",
+        "location": "Remote",
+    }
+
+    assert client.post("/discovered-jobs", json=body).status_code == 200
+    assert client.post("/discovered-jobs", json=body).status_code == 409
+
+
+# ---------------------------------------------------------
+# Failed AI responses never overwrite a saved analysis
+# ---------------------------------------------------------
+
+def test_failed_ai_during_live_discovery_saves_nothing(
+    client, monkeypatch, main_module
+):
+    upload(client, FULL_RESUME)
+    fake_adzuna(monkeypatch, main_module, [adzuna_job()])
+    fake_ai(monkeypatch, reply="not json")
+
+    response = client.post("/jobs/live-discover-and-save").json()
+
+    assert response["saved_count"] == 0
+    assert "AI analysis failed" in response["skipped_jobs"][0]["reason"]
+    assert database.get_discovered_jobs_from_db() == []
+
+
+@pytest.mark.parametrize("reply, status, code", [
+    ("not json", 502, "ai_response_invalid"),
+    (json.dumps({}), 502, "ai_response_invalid"),
+    (ai_reply(score_breakdown={"technical_skills": 40}), 502,
+     "ai_response_invalid"),
+    (ai_reply(
+        matching_skills=[], missing_skills=[], strengths=[], gaps=[],
+        improvement_suggestions=[], recommendation="", explanation="",
+    ), 502, "ai_response_invalid"),
+])
+def test_failed_reanalysis_leaves_saved_analysis_untouched(
+    client, monkeypatch, main_module, reply, status, code
+):
+    job_id = discover_one(client, monkeypatch, main_module)
+    before = raw_row(job_id)
+    fake_ai(monkeypatch, reply=reply)
+
+    response = client.post(f"/discovered-jobs/{job_id}/reanalyze?force=true")
+
+    assert response.status_code == status
+    assert response.json()["error"]["code"] == code
+    assert raw_row(job_id) == before
+
+
+@pytest.mark.parametrize("exception_class, code", [
+    (openai.RateLimitError, "ai_service_busy"),
+    (openai.APIConnectionError, "ai_service_unavailable"),
+    (openai.AuthenticationError, "ai_service_not_configured"),
+])
+def test_ai_outage_during_reanalysis_leaves_analysis_untouched(
+    client, monkeypatch, main_module, exception_class, code
+):
+    job_id = discover_one(client, monkeypatch, main_module)
+    before = raw_row(job_id)
+    fake_ai(monkeypatch, error=make_exception(exception_class))
+
+    response = client.post(f"/discovered-jobs/{job_id}/reanalyze?force=true")
+
+    assert response.status_code == 503
+    assert response.json()["error"]["code"] == code
+    assert raw_row(job_id) == before
+
+
+# ---------------------------------------------------------
+# Reanalysis
+# ---------------------------------------------------------
+
+def test_reanalyze_reuses_a_current_analysis_without_ai_call(
+    client, monkeypatch, main_module
+):
+    job_id = discover_one(client, monkeypatch, main_module)
+    before = raw_row(job_id)
+    prompts = fake_ai(monkeypatch)
+
+    response = client.post(f"/discovered-jobs/{job_id}/reanalyze")
+
+    assert response.status_code == 200
+    assert response.json()["reused_saved_analysis"] is True
+    assert "already up to date" in response.json()["message"]
+    assert prompts == []
+    assert raw_row(job_id) == before
+
+
+def test_forced_reanalysis_calls_ai_and_replaces_analysis(
+    client, monkeypatch, main_module
+):
+    job_id = discover_one(client, monkeypatch, main_module)
+    before = raw_row(job_id)
+    prompts = fake_ai(
+        monkeypatch,
+        reply=ai_reply(explanation="Updated explanation."),
+        model="gpt-5-newer",
+    )
+
+    response = client.post(f"/discovered-jobs/{job_id}/reanalyze?force=true")
+
+    assert response.status_code == 200
+    assert response.json()["reused_saved_analysis"] is False
+    assert len(prompts) == 1
+
+    after = raw_row(job_id)
+    assert after["explanation"] == "Updated explanation."
+    assert after["analysis_model"] == "gpt-5-newer"
+    assert after["analyzed_at"] >= before["analyzed_at"]
+
+
+def test_resume_change_marks_analysis_outdated_until_reanalyzed(
+    client, monkeypatch, main_module
+):
+    job_id = discover_one(client, monkeypatch, main_module)
+
+    upload(client, FULL_RESUME + ["Projects: Built a Docker deployment"])
+
+    job = client.get(f"/discovered-jobs/{job_id}").json()["job"]
+    assert job["analysis_outdated"] is True
+    assert job["outdated_reasons"] == ["resume_changed"]
+
+    prompts = fake_ai(monkeypatch)
+    response = client.post(f"/discovered-jobs/{job_id}/reanalyze")
+
+    assert len(prompts) == 1
+    assert response.json()["reused_saved_analysis"] is False
+    assert response.json()["job"]["analysis_outdated"] is False
+
+
+def test_uploading_the_same_resume_again_is_not_a_change(
+    client, monkeypatch, main_module
+):
+    job_id = discover_one(client, monkeypatch, main_module)
+
+    upload(client, FULL_RESUME)
+
+    job = client.get(f"/discovered-jobs/{job_id}").json()["job"]
+    assert job["analysis_outdated"] is False
+
+
+def test_score_only_job_gets_its_first_full_analysis_on_request(
+    client, monkeypatch
+):
+    upload(client, FULL_RESUME)
+    job_id = add_score_only_job()
+    prompts = fake_ai(monkeypatch)
+
+    response = client.post(f"/discovered-jobs/{job_id}/reanalyze")
+
+    assert len(prompts) == 1
+    assert response.json()["job"]["analysis_status"] == "complete"
+    assert response.json()["job"]["match_score"] == 80
+
+
+def test_reanalyze_unknown_job_is_404(client):
+    response = client.post("/discovered-jobs/999/reanalyze")
+
+    assert response.status_code == 404
+
+
+def test_get_unknown_job_is_404(client):
+    response = client.get("/discovered-jobs/999")
+
+    assert response.status_code == 404
+    assert response.json()["error"]["code"] == "discovered_job_not_found"
+
+
+# ---------------------------------------------------------
+# Moving jobs to Applications
+# ---------------------------------------------------------
+
+def test_analysis_stays_available_after_moving_to_applications(
+    client, monkeypatch, main_module
+):
+    job_id = discover_one(client, monkeypatch, main_module)
+    discovered = client.get(f"/discovered-jobs/{job_id}").json()["job"]
+
+    moved = client.post(f"/discovered-jobs/{job_id}/apply").json()
+    application_id = moved["application_id"]
+
+    applications = client.get("/applications").json()["applications"]
+    assert applications[0]["discovered_job_id"] == job_id
+    assert applications[0]["analysis_job_id"] == job_id
+
+    analysis = client.get(f"/applications/{application_id}/analysis").json()
+
+    assert analysis["discovered_job_id"] == job_id
+    assert {
+        key: value for key, value in analysis["job"].items()
+        if key != "status"
+    } == {
+        key: value for key, value in discovered.items()
+        if key != "status"
+    }
+    assert analysis["job"]["status"] == "Applied"
+
+
+def test_application_shows_the_latest_analysis(
+    client, monkeypatch, main_module
+):
+    job_id = discover_one(client, monkeypatch, main_module)
+    application_id = client.post(
+        f"/discovered-jobs/{job_id}/apply"
+    ).json()["application_id"]
+    fake_ai(monkeypatch, reply=ai_reply(explanation="Fresh view."))
+
+    client.post(f"/discovered-jobs/{job_id}/reanalyze?force=true")
+
+    analysis = client.get(f"/applications/{application_id}/analysis").json()
+    assert analysis["job"]["explanation"] == "Fresh view."
+
+
+def test_manual_application_has_no_analysis(client):
+    application_id = database.save_application_to_db(
+        title="AI Engineering Intern",
+        company="Example Labs",
+        description="Python",
+        status="Applied",
+    )
+
+    applications = client.get("/applications").json()["applications"]
+    assert applications[0]["analysis_job_id"] is None
+
+    response = client.get(f"/applications/{application_id}/analysis")
+    assert response.status_code == 404
+    assert response.json()["error"]["code"] == "analysis_not_found"
+
+
+def test_analysis_of_unknown_application_is_404(client):
+    response = client.get("/applications/999/analysis")
+
+    assert response.status_code == 404
+    assert response.json()["error"]["code"] == "application_not_found"
+
+
+def test_older_moved_application_is_matched_without_guessing():
+    moved = {
+        "id": 1, "title": "Intern", "company": "Co", "location": "Remote",
+        "job_url": "https://x/1", "status": "Applied",
+    }
+    application = {
+        "title": "Intern", "company": "Co", "location": "Remote",
+        "job_url": "https://x/1", "discovered_job_id": None,
+    }
+
+    # One moved job with the same URL -> linked.
+    assert find_job_for_application(application, [moved]) == moved
+
+    # Same job, but never moved to Applications -> not linked.
+    assert find_job_for_application(
+        application, [{**moved, "status": "Discovered"}]
+    ) is None
+
+    # Two moved jobs with that URL -> ambiguous, not linked.
+    assert find_job_for_application(
+        application, [moved, {**moved, "id": 2}]
+    ) is None
+
+    # No URL: same title + company + location.
+    assert find_job_for_application(
+        {**application, "job_url": None}, [{**moved, "job_url": None}]
+    )["id"] == 1
+
+    # A stored link always wins.
+    assert find_job_for_application(
+        {**application, "discovered_job_id": 2},
+        [moved, {**moved, "id": 2, "status": "Discovered"}],
+    )["id"] == 2
+
+
+# ---------------------------------------------------------
+# Backend restart
+# ---------------------------------------------------------
+
+def test_analysis_survives_a_real_backend_restart(
+    client, monkeypatch, main_module, tmp_path
+):
+    job_id = discover_one(client, monkeypatch, main_module)
+    application_id = client.post(
+        f"/discovered-jobs/{job_id}/apply"
+    ).json()["application_id"]
+    expected = client.get(f"/discovered-jobs/{job_id}").json()["job"]
+
+    script = f"""
+import json
+from fastapi.testclient import TestClient
+import main
+
+client = TestClient(main.app)
+print(json.dumps({{
+    "job": client.get("/discovered-jobs/{job_id}").json(),
+    "application": client.get(
+        "/applications/{application_id}/analysis"
+    ).json(),
+}}))
+"""
+    env = {
+        key: value for key, value in os.environ.items()
+        if not key.startswith(("OPENAI", "ADZUNA"))
+    }
+    env["PYTHONPATH"] = str(BACKEND_DIR)
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+
+    result = subprocess.run(
+        [sys.executable, "-c", script],
+        cwd=tmp_path,
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+
+    assert result.returncode == 0, result.stderr[-2000:]
+    data = json.loads(result.stdout.strip().splitlines()[-1])
+
+    assert data["job"]["job"] == expected
+    assert data["application"]["job"] == expected
+    assert data["job"]["job"]["analysis_outdated"] is False
+
+
+# ---------------------------------------------------------
+# Existing databases and older jobs
+# ---------------------------------------------------------
+
+def make_old_job_tables():
+    """discovered_jobs + applications as the first versions made them."""
+    connection = sqlite3.connect(database.DATABASE_NAME)
+    connection.executescript("""
+        CREATE TABLE discovered_jobs (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            title TEXT NOT NULL,
+            company TEXT NOT NULL,
+            description TEXT NOT NULL,
+            location TEXT,
+            job_url TEXT,
+            source TEXT,
+            match_score INTEGER,
+            status TEXT NOT NULL DEFAULT 'Discovered'
+        );
+        CREATE TABLE applications (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            title TEXT NOT NULL,
+            company TEXT NOT NULL,
+            description TEXT NOT NULL,
+            status TEXT NOT NULL
+        );
+        INSERT INTO discovered_jobs
+            (title, company, description, location, job_url, source,
+             match_score, status)
+        VALUES
+            ('Data Intern', 'Old Co', 'SQL', 'Remote', 'https://x/1',
+             'Adzuna', 62, 'Review'),
+            ('ML Intern', 'Old Co', 'Python', 'NYC', NULL,
+             'Sample Jobs', NULL, 'Discovered');
+        INSERT INTO applications (title, company, description, status)
+        VALUES ('Data Intern', 'Old Co', 'SQL', 'Applied');
+    """)
+    connection.commit()
+    connection.close()
+
+
+def all_rows(table):
+    connection = sqlite3.connect(database.DATABASE_NAME)
+    connection.row_factory = sqlite3.Row
+
+    try:
+        return [
+            dict(row) for row in
+            connection.execute(f"SELECT * FROM {table} ORDER BY id")
+        ]
+    finally:
+        connection.close()
+
+
+def test_migration_keeps_every_existing_row(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    make_old_job_tables()
+    jobs_before = all_rows("discovered_jobs")
+    applications_before = all_rows("applications")
+
+    for _ in range(2):  # running the migration twice is harmless
+        database.create_discovered_jobs_table()
+        database.create_database()
+
+    jobs_after = all_rows("discovered_jobs")
+    applications_after = all_rows("applications")
+
+    for before, after in zip(jobs_before, jobs_after):
+        for column, value in before.items():
+            assert after[column] == value
+
+        for column in ANALYSIS_FIELDS:
+            if column != "match_score":
+                assert after[column] is None
+
+    assert applications_after[0]["discovered_job_id"] is None
+    for column, value in applications_before[0].items():
+        assert applications_after[0][column] == value
+
+
+def test_score_only_jobs_are_shown_honestly(
+    client, tmp_path, monkeypatch
+):
+    """No analysis is invented and no AI call is made for old jobs."""
+    make_old_job_tables_in_client_db()
+
+    jobs = {
+        job["title"]: job
+        for job in client.get("/discovered-jobs").json()["jobs"]
+    }
+
+    score_only = jobs["Data Intern"]
+    assert score_only["analysis_status"] == "score_only"
+    assert score_only["match_score"] == 62
+    assert score_only["score_breakdown"] == {}
+    assert score_only["matching_skills"] == []
+    assert score_only["improvement_suggestions"] == []
+    assert score_only["recommendation"] is None
+    assert score_only["explanation"] is None
+    assert score_only["analyzed_at"] is None
+    assert score_only["analysis_outdated"] is None
+
+    assert jobs["ML Intern"]["analysis_status"] == "none"
+
+
+def make_old_job_tables_in_client_db():
+    connection = sqlite3.connect(database.DATABASE_NAME)
+    connection.executescript("""
+        INSERT INTO discovered_jobs
+            (title, company, description, location, job_url, source,
+             match_score, status)
+        VALUES
+            ('Data Intern', 'Old Co', 'SQL', 'Remote', 'https://x/1',
+             'Adzuna', 62, 'Review'),
+            ('ML Intern', 'Old Co', 'Python', 'NYC', NULL,
+             'Sample Jobs', NULL, 'Discovered');
+    """)
+    connection.commit()
+    connection.close()
+
+
+def test_analysis_saved_before_dates_were_tracked_has_unknown_age(
+    client
+):
+    upload(client, FULL_RESUME)
+    job_id = database.save_discovered_job_to_db(
+        title="Backend Intern", company="Co", description="Python",
+        match_score=75, status="Discovered",
+        score_breakdown=BREAKDOWN, matching_skills=["Python"],
+        missing_skills=[], strengths=["Python"], gaps=[],
+        recommendation="Apply",
+    )
+
+    job = client.get(f"/discovered-jobs/{job_id}").json()["job"]
+
+    assert job["analysis_status"] == "complete"
+    assert job["analysis_outdated"] is None
+    assert job["outdated_reasons"] is None
+    assert job["improvement_suggestions"] == []
+    assert job["explanation"] is None
+
+
+def test_damaged_analysis_data_does_not_break_the_page(client):
+    job_id = add_score_only_job()
+    connection = sqlite3.connect(database.DATABASE_NAME)
+    connection.execute(
+        "UPDATE discovered_jobs SET score_breakdown = '[1,2]', "
+        "matching_skills = 'oops', improvement_suggestions = '{}' "
+        "WHERE id = ?", (job_id,),
+    )
+    connection.commit()
+    connection.close()
+
+    response = client.get(f"/discovered-jobs/{job_id}")
+
+    assert response.status_code == 200
+    job = response.json()["job"]
+    assert job["score_breakdown"] == {}
+    assert job["matching_skills"] == []
+    assert job["improvement_suggestions"] == []
+    assert job["analysis_status"] == "score_only"
+
+
+def test_without_a_resume_outdated_state_is_unknown(
+    client, monkeypatch, main_module
+):
+    job_id = discover_one(client, monkeypatch, main_module)
+    connection = sqlite3.connect(database.DATABASE_NAME)
+    connection.execute("DELETE FROM resume_profiles")
+    connection.commit()
+    connection.close()
+
+    job = client.get(f"/discovered-jobs/{job_id}").json()["job"]
+
+    assert job["analysis_status"] == "complete"
+    assert job["analysis_outdated"] is None
+
+
+# ---------------------------------------------------------
+# Privacy
+# ---------------------------------------------------------
+
+def test_saved_job_rows_contain_no_personal_details(
+    client, monkeypatch, main_module
+):
+    job_id = discover_one(client, monkeypatch, main_module)
+
+    row = raw_row(job_id)
+    stored = json.dumps(row)
+
+    assert_no_personal_details(stored)
+    assert "Example Corp" not in stored  # no resume text copied
+    assert len(row["analysis_resume_hash"]) == 64
+
+
+def test_discovery_and_reanalysis_prompts_stay_redacted(
+    client, monkeypatch, main_module
+):
+    upload(client, FULL_RESUME)
+    fake_adzuna(monkeypatch, main_module, [adzuna_job()])
+    prompts = fake_ai(monkeypatch)
+
+    job_id = client.post(
+        "/jobs/live-discover-and-save"
+    ).json()["saved_jobs"][0]["id"]
+    client.post(f"/discovered-jobs/{job_id}/reanalyze?force=true")
+
+    assert len(prompts) == 2
+
+    for prompt in prompts:
+        assert_no_personal_details(prompt)
+        assert "Python" in prompt

@@ -118,10 +118,19 @@ from database.database import (
     save_discovered_job_to_db,
     get_discovered_jobs_from_db,
     discovered_job_exists,
+    find_discovered_job,
     get_discovered_job_by_id,
     update_discovered_job_status,
     update_discovered_job_analysis,
+    update_discovered_job_description,
     update_application_notes,
+)
+from services.job_analysis import (
+    analysis_columns,
+    describe_job,
+    find_job_for_application,
+    fingerprint,
+    is_current_analysis,
 )
 
 
@@ -214,6 +223,22 @@ def resume_text_for_ai(profile):
 
 def require_resume_text_for_ai():
     return resume_text_for_ai(require_candidate_profile())
+
+
+def saved_resume_text_or_none():
+    """The saved resume text, or None - never raises, never calls AI."""
+    profile = load_candidate_profile()
+
+    return profile["resume_text"] if profile else None
+
+
+def describe_saved_job(job_id, current_resume_text=None):
+    job = get_discovered_job_by_id(job_id)
+
+    if current_resume_text is None:
+        current_resume_text = saved_resume_text_or_none()
+
+    return describe_job(job, current_resume_text)
 
 
 def contact_fields_for_forms(profile):
@@ -345,12 +370,43 @@ def save_application(application: Application):
 @app.get("/applications")
 def get_applications():
     saved_applications = get_applications_from_db()
+    discovered_jobs = get_discovered_jobs_from_db()
+
+    for application in saved_applications:
+        job = find_job_for_application(application, discovered_jobs)
+
+        # The discovered job whose saved AI analysis belongs to this
+        # application (None = added manually / no saved analysis).
+        application["analysis_job_id"] = job["id"] if job else None
 
     return {
         "total_applications": len(saved_applications),
         "applications": saved_applications,
     }
 
+
+
+@app.get("/applications/{application_id}/analysis")
+def get_application_analysis(application_id: int):
+    """The saved AI analysis of the job an application came from."""
+    application = require_application(application_id)
+    job = find_job_for_application(
+        application,
+        get_discovered_jobs_from_db(),
+    )
+
+    if job is None:
+        raise NotFoundError(
+            "There is no saved AI analysis for this application. "
+            "It was probably added manually, not from Discover Jobs.",
+            code="analysis_not_found",
+        )
+
+    return {
+        "application_id": application_id,
+        "discovered_job_id": job["id"],
+        "job": describe_job(job, saved_resume_text_or_none()),
+    }
 
 
 @app.post("/applications/{application_id}/generate-materials")
@@ -523,7 +579,11 @@ def save_discovered_job(job: DiscoveredJob):
 
 @app.get("/discovered-jobs")
 def get_discovered_jobs():
-    jobs = get_discovered_jobs_from_db()
+    current_resume_text = saved_resume_text_or_none()
+    jobs = [
+        describe_job(job, current_resume_text)
+        for job in get_discovered_jobs_from_db()
+    ]
 
     return {
         "message": "Discovered jobs retrieved successfully",
@@ -532,37 +592,56 @@ def get_discovered_jobs():
     }
 
 
+@app.get("/discovered-jobs/{job_id}")
+def get_discovered_job(job_id: int):
+    """One job with its saved analysis. Never calls the AI."""
+    require_discovered_job(job_id)
+
+    return {
+        "job": describe_saved_job(job_id),
+    }
+
+
 
 @app.post("/discovered-jobs/{job_id}/reanalyze")
-def reanalyze_discovered_job(job_id: int):
+def reanalyze_discovered_job(job_id: int, force: bool = False):
     job = require_discovered_job(job_id)
-    saved_resume_text = require_resume_text_for_ai()
+    profile = require_candidate_profile()
 
-    # A failed AI answer raises 502 and does NOT overwrite the job's
-    # existing analysis with zeros.
+    # The saved analysis already matches this resume and this job
+    # description: return it instead of paying for the same AI call.
+    if not force and is_current_analysis(job, profile["resume_text"]):
+        return {
+            "message": (
+                "This analysis is already up to date for your current "
+                "resume and this job description."
+            ),
+            "reused_saved_analysis": True,
+            "job": describe_saved_job(job_id, profile["resume_text"]),
+        }
+
+    # A failed or empty AI answer raises 502 and does NOT touch the
+    # job's saved analysis.
     analysis = require_usable_ai_result(
         analyze_resume_and_job(
-            saved_resume_text,
+            resume_text_for_ai(profile),
             job["description"],
         )
     )
 
     update_discovered_job_analysis(
         job_id=job_id,
-        match_score=analysis["match_score"],
-        score_breakdown=analysis["score_breakdown"],
-        matching_skills=analysis["matching_skills"],
-        missing_skills=analysis["missing_skills"],
-        strengths=analysis["strengths"],
-        gaps=analysis["gaps"],
-        recommendation=analysis["recommendation"],
+        **analysis_columns(
+            analysis,
+            profile["resume_text"],
+            job["description"],
+        ),
     )
-
-    updated_job = get_discovered_job_by_id(job_id)
 
     return {
         "message": "Job reanalyzed successfully",
-        "job": updated_job,
+        "reused_saved_analysis": False,
+        "job": describe_saved_job(job_id, profile["resume_text"]),
     }
 
 
@@ -1123,6 +1202,20 @@ def discover_and_save_jobs():
     skipped_jobs = []
 
     for job in jobs:
+        # Check duplicates BEFORE calling OpenAI (the saved job already
+        # has its analysis).
+        if discovered_job_exists(
+            job["title"],
+            job["company"],
+            job["location"],
+        ):
+            skipped_jobs.append({
+                **job,
+                "reason": "Job already discovered",
+            })
+
+            continue
+
         analysis = analyze_resume_and_job(
             saved_resume_text,
             job["description"],
@@ -1142,35 +1235,27 @@ def discover_and_save_jobs():
         )
 
         if match_score >= 70:
-
-            if discovered_job_exists(
-                job["title"],
-                job["company"],
-                job["location"],
-            ):
-                skipped_jobs.append({
-                    **job,
-                    "match_score": match_score,
-                    "reason": "Job already discovered",
-                })
-
-                continue
-
-            save_discovered_job_to_db(
+            discovered_job_id = save_discovered_job_to_db(
                 title=job["title"],
                 company=job["company"],
                 description=job["description"],
                 location=job["location"],
                 job_url=job["job_url"],
                 source=job["source"],
-                match_score=match_score,
                 status="Discovered",
+                **analysis_columns(
+                    analysis,
+                    saved_profile["resume_text"],
+                    job["description"],
+                ),
             )
 
-            saved_jobs.append({
-                **job,
-                "match_score": match_score,
-            })
+            saved_jobs.append(
+                describe_saved_job(
+                    discovered_job_id,
+                    saved_profile["resume_text"],
+                )
+            )
 
         else:
             skipped_jobs.append({
@@ -1221,15 +1306,40 @@ def live_discover_and_save_jobs():
 
     for job in jobs:
 
-        # Check duplicate BEFORE calling OpenAI
-        if discovered_job_exists(
+        # Check duplicate BEFORE calling OpenAI: the saved job keeps
+        # its saved analysis, so no repeated AI call is needed.
+        existing_job = find_discovered_job(
             job["title"],
             job["company"],
             job.get("location"),
-        ):
+        )
+
+        if existing_job is not None:
+            reason = "Job already discovered"
+
+            # The posting's text changed since it was saved: keep the
+            # newer text; the saved analysis is then shown as possibly
+            # outdated (no automatic, paid re-analysis).
+            new_description = job.get("description") or ""
+
+            if (
+                new_description.strip()
+                and fingerprint(new_description)
+                != fingerprint(existing_job["description"])
+            ):
+                update_discovered_job_description(
+                    existing_job["id"],
+                    new_description,
+                )
+                reason = (
+                    "Job already discovered - its description changed, "
+                    "so the saved analysis may be outdated"
+                )
+
             skipped_jobs.append({
                 **job,
-                "reason": "Job already discovered",
+                "id": existing_job["id"],
+                "reason": reason,
             })
             continue
 
@@ -1268,7 +1378,7 @@ def live_discover_and_save_jobs():
             })
             continue
 
-        # Save strong/review jobs
+        # Save strong/review jobs WITH their complete analysis
         discovered_job_id = save_discovered_job_to_db(
             title=job["title"],
             company=job["company"],
@@ -1276,32 +1386,20 @@ def live_discover_and_save_jobs():
             location=job["location"],
             job_url=job["job_url"],
             source=job["source"],
-            match_score=match_score,
             status=status,
+            **analysis_columns(
+                analysis,
+                saved_profile["resume_text"],
+                job["description"],
+            ),
         )
 
-        saved_jobs.append({
-            "id": discovered_job_id,
-            **job,
-            "match_score": match_score,
-            "status": status,
-            "score_breakdown": analysis.get(
-                "score_breakdown",
-                {},
-            ),
-            "matching_skills": analysis.get(
-                "matching_skills",
-                [],
-            ),
-            "missing_skills": analysis.get(
-                "missing_skills",
-                [],
-            ),
-            "recommendation": analysis.get(
-                "recommendation",
-                "",
-            ),
-        })
+        saved_jobs.append(
+            describe_saved_job(
+                discovered_job_id,
+                saved_profile["resume_text"],
+            )
+        )
 
     return {
         "message": "Live internship discovery completed",
@@ -1339,6 +1437,9 @@ def apply_to_discovered_job(job_id: int):
             "Moved from discovered jobs. "
             f"Source: {job['source']}"
         ),
+        # Keeps the job's saved AI analysis reachable from the
+        # application (GET /applications/{id}/analysis).
+        discovered_job_id=job_id,
     )
 
     update_discovered_job_status(

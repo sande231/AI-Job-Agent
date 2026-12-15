@@ -24,15 +24,43 @@ function App() {
   const [selectedJob, setSelectedJob] =
     useState(null);
 
+  // Where the job details page was opened from ("discover" or
+  // "applications"), so "Back" returns there.
+  const [detailsOrigin, setDetailsOrigin] =
+    useState("discover");
+
+  const openJobDetails = (job, origin) => {
+    setSelectedJob(job);
+    setDetailsOrigin(origin);
+    setActivePage("job-details");
+  };
+
+  const moveJobToApplications = async (job) => {
+    try {
+      await apiRequest(
+        `/discovered-jobs/${job.id}/apply`,
+        { method: "POST" }
+      );
+    } catch (error) {
+      // 409 = already in Applications: still go there.
+      if (!isHttpStatus(error, 409)) {
+        alert(getErrorMessage(error));
+        return;
+      }
+    }
+
+    setSelectedJob(null);
+    setActivePage("applications");
+  };
+
   const renderPage = () => {
     switch (activePage) {
       case "discover":
         return (
           <DiscoverJobsPage
-            onViewJob={(job) => {
-              setSelectedJob(job);
-              setActivePage("job-details");
-            }}
+            onViewJob={(job) =>
+              openJobDetails(job, "discover")
+            }
           />
         );
 
@@ -40,31 +68,34 @@ function App() {
         return (
           <JobDetailsPage
             job={selectedJob}
-            onBack={() =>
-              setActivePage("discover")
+            backLabel={
+              detailsOrigin === "applications"
+                ? "← Back to Applications"
+                : "← Back to Discover Jobs"
             }
-            onMoveToApplications={async (job) => {
-              try {
-                await apiRequest(
-                  `/discovered-jobs/${job.id}/apply`,
-                  { method: "POST" }
-                );
-              } catch (error) {
-                // 409 = already in Applications: still go there.
-                if (!isHttpStatus(error, 409)) {
-                  alert(getErrorMessage(error));
-                  return;
-                }
-              }
-
-              setSelectedJob(null);
-              setActivePage("applications");
-            }}
+            onBack={() =>
+              setActivePage(detailsOrigin)
+            }
+            onMoveToApplications={
+              detailsOrigin === "applications"
+                ? undefined
+                : moveJobToApplications
+            }
           />
         );
 
       case "applications":
-        return <ApplicationsPage />;
+        return (
+          <ApplicationsPage
+            onViewAnalysis={(application) =>
+              // The details page loads the saved job by id.
+              openJobDetails(
+                { id: application.analysis_job_id },
+                "applications"
+              )
+            }
+          />
+        );
 
       case "interviews":
         return <InterviewsPage />;
