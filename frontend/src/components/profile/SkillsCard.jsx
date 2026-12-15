@@ -5,13 +5,15 @@ import {
   addSkill,
   filterSuggestions,
   removeSkill,
+  isProfileConflict,
   serverFieldErrors,
   skillBadge,
   skillKey,
 } from "../../profile";
 import { registerUnsaved } from "../../unsavedChanges";
+import { ConflictNotice } from "./ProfileSectionCard";
 
-function SkillsCard({ profile, onSave, api = apiRequest }) {
+function SkillsCard({ profile, onSave, onReload, api = apiRequest }) {
   const details = profile?.skill_details || [];
   const [editing, setEditing] = useState(false);
   const [skills, setSkills] = useState([]);
@@ -22,6 +24,8 @@ function SkillsCard({ profile, onSave, api = apiRequest }) {
   const [saveError, setSaveError] = useState("");
   const [saving, setSaving] = useState(false);
   const [savedMessage, setSavedMessage] = useState("");
+  const [baseVersion, setBaseVersion] = useState(0);
+  const [conflict, setConflict] = useState(false);
 
   const original = details.map((d) => d.name);
   const dirty =
@@ -32,6 +36,8 @@ function SkillsCard({ profile, onSave, api = apiRequest }) {
 
   const startEditing = async () => {
     setSkills(original);
+    setBaseVersion(profile?.version ?? 0);
+    setConflict(false);
     setQuery("");
     setInputError("");
     setSaveError("");
@@ -68,12 +74,13 @@ function SkillsCard({ profile, onSave, api = apiRequest }) {
     try {
       setSaving(true);
       setSaveError("");
-      const result = await onSave("skills", { skills });
+      const result = await onSave("skills", { skills }, baseVersion);
       setEditing(false);
       setSavedMessage(result?.changed_fields?.length ? "Saved." : "No changes to save.");
     } catch (error) {
       const fieldErrors = serverFieldErrors(error, "skills");
       setSaveError(fieldErrors.skills || getErrorMessage(error));
+      setConflict(isProfileConflict(error));
     } finally {
       setSaving(false);
     }
@@ -122,6 +129,16 @@ function SkillsCard({ profile, onSave, api = apiRequest }) {
       ) : (
         <div className="profile-edit-form">
           {saveError && <div className="discovery-error" role="alert">{saveError}</div>}
+          {conflict && (
+            <ConflictNotice
+              onReload={() => {
+                setEditing(false);
+                setConflict(false);
+                setSaveError("");
+                onReload?.();
+              }}
+            />
+          )}
 
           <ul className="profile-skill-list" aria-label="Your skills">
             {skills.map((skill) => {

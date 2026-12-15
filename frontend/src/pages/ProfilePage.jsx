@@ -8,7 +8,7 @@ import {
 import ProfileSectionCard from "../components/profile/ProfileSectionCard";
 import ResumeReviewPanel from "../components/profile/ResumeReviewPanel";
 import SkillsCard from "../components/profile/SkillsCard";
-import { completenessTone, keptFieldsMessage } from "../profile";
+import { completenessTone, isProfileConflict, keptFieldsMessage, withVersion } from "../profile";
 import { installBeforeUnload } from "../unsavedChanges";
 
 installBeforeUnload();
@@ -21,6 +21,8 @@ function ProfilePage() {
   const [uploading, setUploading] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  // Raised when the review must be shown again (fresh decisions).
+  const [reviewRound, setReviewRound] = useState(0);
 
   const loadReview = async () => {
     try {
@@ -64,8 +66,9 @@ function ProfilePage() {
     loadProfile();
   }, []);
 
-  const saveSection = async (section, body) => {
-    const result = await apiRequest(`/profile/sections/${section}`, {
+  // version: the profile version the edit started from (see profile.js).
+  const saveSection = async (section, body, version) => {
+    const result = await apiRequest(withVersion(`/profile/sections/${section}`, version), {
       method: "PUT",
       body,
     });
@@ -120,11 +123,29 @@ function ProfilePage() {
     }
   };
 
-  const applyReview = async (decision) => {
-    const result = await apiRequest(`/profile/resume-import/${review.import_id}/apply`, {
-      method: "POST",
-      body: decision,
-    });
+  const applyReview = async (decision, version) => {
+    let result;
+
+    try {
+      result = await apiRequest(withVersion(`/profile/resume-import/${review.import_id}/apply`, version), {
+        method: "POST",
+        body: decision,
+      });
+    } catch (err) {
+      if (!isProfileConflict(err)) {
+        throw err;
+      }
+
+      // Changed in another tab: show the differences again, based on
+      // the latest profile. Nothing was applied.
+      await loadProfile();
+      await loadReview();
+      setReviewRound((n) => n + 1);
+      setMessage("");
+      setError(`${getErrorMessage(err)} The differences below were checked again.`);
+      return;
+    }
+
     setProfile(result.profile);
     setReview(null);
     setMessage(result.message);
@@ -162,8 +183,9 @@ function ProfilePage() {
 
       {review && (
         <ResumeReviewPanel
-          key={review.import_id}
+          key={`${review.import_id}-${reviewRound}`}
           review={review}
+          version={profile?.version}
           onApply={applyReview}
           onDiscard={discardReview}
         />
@@ -263,10 +285,10 @@ function ProfilePage() {
         from it - you answer them yourself for each application.
       </p>
 
-      <ProfileSectionCard section="personal" profile={profile} onSave={saveSection} />
-      <ProfileSectionCard section="professional" profile={profile} onSave={saveSection} />
-      <SkillsCard profile={profile} onSave={saveSection} />
-      <ProfileSectionCard section="preferences" profile={profile} onSave={saveSection} />
+      <ProfileSectionCard section="personal" profile={profile} onSave={saveSection} onReload={loadProfile} />
+      <ProfileSectionCard section="professional" profile={profile} onSave={saveSection} onReload={loadProfile} />
+      <SkillsCard profile={profile} onSave={saveSection} onReload={loadProfile} />
+      <ProfileSectionCard section="preferences" profile={profile} onSave={saveSection} onReload={loadProfile} />
     </div>
   );
 }

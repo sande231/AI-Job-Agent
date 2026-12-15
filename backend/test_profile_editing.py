@@ -26,6 +26,7 @@ from services.skill_catalog import (
     detect_skills,
 )
 from test_candidate_profile import (
+    version_of,
     BACKEND_DIR,
     EDUCATION,
     EMAIL,
@@ -76,8 +77,16 @@ def upload(client, lines, name="resume.pdf"):
     )
 
 
-def put(client, section, body):
-    return client.put(f"/profile/sections/{section}", json=body)
+def put(client, section, body, version=None):
+    """Save a section like the page does: naming the version it started from."""
+    if version is None:
+        version = version_of(client)
+
+    return client.put(
+        f"/profile/sections/{section}",
+        params={"expected_version": version},
+        json=body,
+    )
 
 
 def profile(client):
@@ -365,7 +374,7 @@ def test_cleared_field_survives_a_reupload_unless_accepted(uploaded):
     assert phone["current_source"] == "manual"
 
     uploaded.post(
-        f"/profile/resume-import/{response.json()['import_id']}/apply",
+        f"/profile/resume-import/{response.json()['import_id']}/apply?expected_version={version_of(uploaded)}",
         json={"accept_fields": [], "accept_skills": []},
     )
     assert profile(uploaded)["phone"] is None
@@ -426,7 +435,7 @@ def test_only_accepted_changes_are_applied(uploaded):
     response = upload(uploaded, NEW_RESUME)
 
     applied = uploaded.post(
-        f"/profile/resume-import/{response.json()['import_id']}/apply",
+        f"/profile/resume-import/{response.json()['import_id']}/apply?expected_version={version_of(uploaded)}",
         json={
             "accept_fields": ["phone"],
             "accept_skills": [{"skill": "Docker", "action": "add"}],
@@ -452,7 +461,7 @@ def test_accepting_a_manual_field_replaces_it(uploaded):
     response = upload(uploaded, NEW_RESUME)
 
     uploaded.post(
-        f"/profile/resume-import/{response.json()['import_id']}/apply",
+        f"/profile/resume-import/{response.json()['import_id']}/apply?expected_version={version_of(uploaded)}",
         json={"accept_fields": ["email"], "accept_skills": []},
     )
 
@@ -483,7 +492,7 @@ def test_a_newer_upload_replaces_the_pending_one(uploaded):
     assert statuses == {first: "replaced", second: "pending"}
 
     stale = uploaded.post(
-        f"/profile/resume-import/{first}/apply",
+        f"/profile/resume-import/{first}/apply?expected_version={version_of(uploaded)}",
         json={"accept_fields": [], "accept_skills": []},
     )
     assert stale.status_code == 409
@@ -494,8 +503,8 @@ def test_an_import_cannot_be_applied_twice(uploaded):
     import_id = upload(uploaded, NEW_RESUME).json()["import_id"]
     decision = {"accept_fields": ["name"], "accept_skills": []}
 
-    assert uploaded.post(f"/profile/resume-import/{import_id}/apply", json=decision).status_code == 200
-    assert uploaded.post(f"/profile/resume-import/{import_id}/apply", json=decision).status_code == 409
+    assert uploaded.post(f"/profile/resume-import/{import_id}/apply?expected_version={version_of(uploaded)}", json=decision).status_code == 200
+    assert uploaded.post(f"/profile/resume-import/{import_id}/apply?expected_version={version_of(uploaded)}", json=decision).status_code == 409
 
 
 @pytest.mark.parametrize("decision", [
@@ -507,7 +516,7 @@ def test_an_import_cannot_be_applied_twice(uploaded):
 def test_invalid_decisions_are_422(uploaded, decision):
     import_id = upload(uploaded, NEW_RESUME).json()["import_id"]
 
-    response = uploaded.post(f"/profile/resume-import/{import_id}/apply", json=decision)
+    response = uploaded.post(f"/profile/resume-import/{import_id}/apply?expected_version={version_of(uploaded)}", json=decision)
 
     assert response.status_code == 422
     assert profile(uploaded)["pending_resume_import"] is True
@@ -529,7 +538,7 @@ def test_profile_edited_after_upload_is_compared_again(uploaded):
     assert "email" not in {c["field"] for c in pending["fields"]}
 
     uploaded.post(
-        f"/profile/resume-import/{import_id}/apply",
+        f"/profile/resume-import/{import_id}/apply?expected_version={version_of(uploaded)}",
         json={"accept_fields": ["email"], "accept_skills": []},
     )
     assert profile(uploaded)["sources"]["email"] == "manual"
@@ -708,8 +717,100 @@ def test_profile_editing_never_calls_the_ai(uploaded, monkeypatch):
     put(uploaded, "preferences", PREFERENCES)
     import_id = upload(uploaded, NEW_RESUME).json()["import_id"]
     uploaded.get("/profile/resume-import")
-    uploaded.post(f"/profile/resume-import/{import_id}/apply",
+    uploaded.post(f"/profile/resume-import/{import_id}/apply?expected_version={version_of(uploaded)}",
                   json={"accept_fields": ["name"], "accept_skills": []})
     uploaded.get("/skills/catalog")
 
     assert calls == []
+
+
+# ---------------------------------------------------------
+# Two tabs cannot silently overwrite each other
+# ---------------------------------------------------------
+
+def test_every_write_raises_the_version(uploaded):
+    first = profile(uploaded)["version"]
+    put(uploaded, "personal", {**PERSONAL, "location": "Annapolis, MD"})
+    second = profile(uploaded)["version"]
+
+    assert first >= 1 and second == first + 1
+
+
+def test_a_stale_tab_gets_409_and_changes_nothing(uploaded):
+    tab_a = tab_b = profile(uploaded)["version"]
+
+    # Tab B saves first.
+    assert put(uploaded, "personal", {**PERSONAL, "location": "Annapolis, MD"}, version=tab_b).status_code == 200
+    before = raw_row()
+
+    # Tab A still has the old version: refused, nothing written.
+    response = put(uploaded, "personal", {**PERSONAL, "phone": None}, version=tab_a)
+
+    assert response.status_code == 409
+    assert response.json()["error"]["code"] == "profile_changed_elsewhere"
+    assert "another tab" in response.json()["error"]["message"]
+    assert raw_row() == before
+    assert profile(uploaded)["location"] == "Annapolis, MD"
+    assert profile(uploaded)["phone"] is not None
+
+
+def test_a_stale_tab_is_refused_for_other_sections_too(uploaded):
+    stale = profile(uploaded)["version"]
+    put(uploaded, "skills", {"skills": ["Python"]})
+
+    assert put(uploaded, "preferences", PREFERENCES, version=stale).status_code == 409
+    assert profile(uploaded)["preferred_job_titles"] == []
+
+
+def test_the_version_is_required(uploaded):
+    response = uploaded.put("/profile/sections/personal", json=PERSONAL)
+
+    assert response.status_code == 422
+    assert "expected_version" in str(response.json()["error"]["details"])
+
+
+@pytest.mark.parametrize("version", [-1, "abc"])
+def test_invalid_versions_are_422(uploaded, version):
+    response = put(uploaded, "personal", PERSONAL, version=version)
+
+    assert response.status_code == 422
+
+
+def test_applying_a_review_after_another_edit_is_refused(uploaded):
+    response = upload(uploaded, ["Jane Q Doe", "new.address@example.org", "Skills: Python, Go"])
+    import_id = response.json()["import_id"]
+    stale = profile(uploaded)["version"]
+
+    put(uploaded, "personal", {**PERSONAL, "email": "typed.later@example.org"})
+
+    refused = uploaded.post(
+        f"/profile/resume-import/{import_id}/apply?expected_version={stale}",
+        json={"accept_fields": ["email"], "accept_skills": []},
+    )
+
+    assert refused.status_code == 409
+    assert profile(uploaded)["email"] == "typed.later@example.org"
+    assert imports()[-1]["status"] == "pending"  # can still be reviewed again
+
+
+def test_concurrent_writes_with_one_version_only_one_wins(uploaded):
+    from database import database as db
+
+    version = profile(uploaded)["version"]
+    db.upsert_resume_profile({"location": "First"}, expected_version=version)
+
+    with pytest.raises(db.ProfileVersionConflict):
+        db.upsert_resume_profile({"location": "Second"}, expected_version=version)
+
+    assert profile(uploaded)["location"] == "First"
+
+
+def test_old_profiles_start_at_version_zero(uploaded):
+    connection = sqlite3.connect(database.DATABASE_NAME)
+    connection.execute("UPDATE resume_profiles SET profile_version = 0")
+    connection.commit()
+    connection.close()
+
+    assert profile(uploaded)["version"] == 0
+    assert put(uploaded, "personal", {**PERSONAL, "location": "Annapolis, MD"}, version=0).status_code == 200
+    assert profile(uploaded)["version"] == 1

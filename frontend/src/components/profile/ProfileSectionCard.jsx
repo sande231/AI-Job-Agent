@@ -5,6 +5,7 @@ import {
   SECTIONS,
   isDirty,
   safeLink,
+  isProfileConflict,
   serverFieldErrors,
   sourceBadge,
   toForm,
@@ -110,7 +111,17 @@ function FieldInput({ field, id, value, onChange, error }) {
   );
 }
 
-function ProfileSectionCard({ section, profile, onSave }) {
+export function ConflictNotice({ onReload }) {
+  return (
+    <div className="profile-conflict" role="alert">
+      <button type="button" className="secondary-button" onClick={onReload}>
+        Load latest version (discards your edits here)
+      </button>
+    </div>
+  );
+}
+
+function ProfileSectionCard({ section, profile, onSave, onReload }) {
   const config = SECTIONS[section];
   const [editing, setEditing] = useState(false);
   const [form, setForm] = useState(() => toForm(section, profile));
@@ -118,6 +129,9 @@ function ProfileSectionCard({ section, profile, onSave }) {
   const [saveError, setSaveError] = useState("");
   const [saving, setSaving] = useState(false);
   const [savedMessage, setSavedMessage] = useState("");
+  // The profile version this edit started from (sent with Save).
+  const [baseVersion, setBaseVersion] = useState(0);
+  const [conflict, setConflict] = useState(false);
 
   const dirty = editing && isDirty(section, profile, form);
 
@@ -125,6 +139,8 @@ function ProfileSectionCard({ section, profile, onSave }) {
 
   const startEditing = () => {
     setForm(toForm(section, profile));
+    setBaseVersion(profile?.version ?? 0);
+    setConflict(false);
     setErrors({});
     setSaveError("");
     setSavedMessage("");
@@ -138,6 +154,15 @@ function ProfileSectionCard({ section, profile, onSave }) {
     setEditing(false);
     setErrors({});
     setSaveError("");
+  };
+
+  // After a conflict: drop this tab's edits and show the saved profile.
+  const reloadLatest = () => {
+    setEditing(false);
+    setConflict(false);
+    setErrors({});
+    setSaveError("");
+    onReload?.();
   };
 
   const update = (key) => (value) => {
@@ -164,13 +189,14 @@ function ProfileSectionCard({ section, profile, onSave }) {
     try {
       setSaving(true);
       setSaveError("");
-      const result = await onSave(section, toRequestBody(section, form));
+      const result = await onSave(section, toRequestBody(section, form), baseVersion);
       setEditing(false);
       setSavedMessage(result?.changed_fields?.length ? "Saved." : "No changes to save.");
     } catch (error) {
       const fieldErrors = serverFieldErrors(error, section);
       setErrors(fieldErrors);
       setSaveError(getErrorMessage(error));
+      setConflict(isProfileConflict(error));
     } finally {
       setSaving(false);
     }
@@ -216,6 +242,7 @@ function ProfileSectionCard({ section, profile, onSave }) {
           {saveError && (
             <div className="discovery-error" role="alert">{saveError}</div>
           )}
+          {conflict && <ConflictNotice onReload={reloadLatest} />}
 
           <div className="profile-field-grid">
             {config.fields.map((field) => {

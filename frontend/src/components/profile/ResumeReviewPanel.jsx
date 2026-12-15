@@ -3,7 +3,9 @@ import { useState } from "react";
 import { getErrorMessage } from "../../api";
 import { decisionBody, defaultDecisions, displayValue, sourceBadge } from "../../profile";
 
-function ResumeReviewPanel({ review, onApply, onDiscard }) {
+function ResumeReviewPanel({ review, version, onApply, onDiscard }) {
+  // The profile version this review was shown for (sent with Apply).
+  const [baseVersion] = useState(version);
   const [decisions, setDecisions] = useState(() => defaultDecisions(review));
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
@@ -100,7 +102,7 @@ function ResumeReviewPanel({ review, onApply, onDiscard }) {
           type="button"
           className="resume-upload-button"
           disabled={Boolean(busy)}
-          onClick={() => run("apply", () => onApply(chosen))}
+          onClick={() => run("apply", () => onApply(chosen, baseVersion))}
         >
           {busy === "apply"
             ? "Applying..."

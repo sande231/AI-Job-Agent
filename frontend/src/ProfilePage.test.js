@@ -132,3 +132,17 @@ test("cancel and section edits ask before discarding", () => {
   assert.match(read("./components/profile/ProfileSectionCard.jsx"), /registerUnsaved\(/);
   assert.match(read("./components/profile/SkillsCard.jsx"), /registerUnsaved\(/);
 });
+
+test("edits send the version captured when editing started", () => {
+  for (const file of ["./components/profile/ProfileSectionCard.jsx", "./components/profile/SkillsCard.jsx"]) {
+    const source = read(file);
+    const start = source.slice(source.indexOf("const startEditing"), source.indexOf("const startEditing") + 400);
+    assert.match(start, /setBaseVersion\(profile\?\.version \?\? 0\)/, file);
+    assert.match(source, /await onSave\(.*, baseVersion\);/, file);
+    assert.match(source, /setConflict\(isProfileConflict\(error\)\)/, file);
+  }
+
+  assert.match(page, /withVersion\(`\/profile\/sections\/\$\{section\}`, version\)/);
+  assert.match(page, /withVersion\(`\/profile\/resume-import\/\$\{review\.import_id\}\/apply`, version\)/);
+  assert.match(read("./components/profile/ResumeReviewPanel.jsx"), /onApply\(chosen, baseVersion\)/);
+});

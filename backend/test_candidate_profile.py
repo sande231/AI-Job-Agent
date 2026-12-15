@@ -159,6 +159,11 @@ def upload(client, lines):
     )
 
 
+def version_of(client):
+    """The profile version an edit must name (GET /profile "version")."""
+    return client.get("/profile").json().get("version") or 0
+
+
 def accept_all_changes(client, response):
     """A re-upload now waits for review: accept every proposed change."""
     body = response.json()
@@ -167,7 +172,7 @@ def accept_all_changes(client, response):
         return response
 
     return client.post(
-        f"/profile/resume-import/{body['import_id']}/apply",
+        f"/profile/resume-import/{body['import_id']}/apply?expected_version={version_of(client)}",
         json={
             "accept_fields": [c["field"] for c in body["changes"]["fields"]],
             "accept_skills": [
@@ -796,7 +801,7 @@ def test_profile_always_has_every_field(client):
         "languages", "preferred_job_titles", "employment_types",
         "preferred_locations", "work_arrangements", "preferred_industries",
         "sources", "skill_details", "completeness", "has_resume",
-        "updated_at", "pending_resume_import",
+        "updated_at", "pending_resume_import", "version",
     }
     assert profile["skills"] == []
     assert "resume_text" not in profile

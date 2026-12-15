@@ -13,6 +13,7 @@ import {
   displayValue,
   filterSuggestions,
   isDirty,
+  isProfileConflict,
   removeSkill,
   serverFieldErrors,
   skillBadge,
@@ -20,6 +21,7 @@ import {
   toForm,
   toRequestBody,
   validateSection,
+  withVersion,
 } from "./profile.js";
 import {
   LEAVE_MESSAGE,
@@ -299,4 +301,24 @@ test("reload warning is installed once and follows the registry", () => {
   const unregister = registerUnsaved("reload-test", () => true);
   assert.equal(fire(), true);
   unregister();
+});
+
+
+// ---------------------------------------------------------
+// Edits name the version they started from (two tabs)
+// ---------------------------------------------------------
+
+test("edits carry the version they started from", () => {
+  assert.equal(withVersion("/profile/sections/personal", 7), "/profile/sections/personal?expected_version=7");
+  assert.equal(withVersion("/x", 0), "/x?expected_version=0");
+  // Anything odd becomes 0: the server then refuses unless the profile is new.
+  for (const bad of [undefined, null, -1, 1.5, "3"]) {
+    assert.equal(withVersion("/x", bad), "/x?expected_version=0");
+  }
+});
+
+test("a conflict is recognized by its error code only", () => {
+  assert.equal(isProfileConflict({ code: "profile_changed_elsewhere", status: 409 }), true);
+  assert.equal(isProfileConflict({ code: "resume_import_not_pending", status: 409 }), false);
+  assert.equal(isProfileConflict(null), false);
 });

@@ -38,6 +38,7 @@ from services.job_analysis import (
 )
 from test_api_errors import make_exception
 from test_candidate_profile import (
+    version_of,
     FULL_RESUME,
     assert_no_personal_details,
     upload,
@@ -571,7 +572,7 @@ def test_resume_change_marks_analysis_outdated_until_reanalyzed(
     assert job["analysis_outdated"] is False
 
     client.post(
-        f"/profile/resume-import/{response.json()['import_id']}/apply",
+        f"/profile/resume-import/{response.json()['import_id']}/apply?expected_version={version_of(client)}",
         json={"accept_fields": [], "accept_skills": []},
     )
 

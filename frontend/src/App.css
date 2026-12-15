@@ -2736,3 +2736,7 @@ textarea.profile-input {
     flex: 1 1 auto;
   }
 }
+
+.profile-conflict {
+  margin: -4px 0 12px;
+}

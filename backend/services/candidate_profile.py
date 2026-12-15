@@ -310,6 +310,7 @@ def load_candidate_profile():
     profile["sources"] = sources
     profile["skill_sources"] = row.get("skill_sources") or {}
     profile["updated_at"] = row.get("updated_at")
+    profile["version"] = row.get("version") or 0
     profile["ai_profile_updated_at"] = row.get("ai_profile_updated_at")
 
     return profile
@@ -394,6 +395,8 @@ def public_profile(profile):
     result["completeness"] = completeness(profile)
     result["has_resume"] = bool((profile.get("resume_text") or "").strip())
     result["updated_at"] = profile.get("updated_at")
+    # Send back with every edit (expected_version): a stale one is refused.
+    result["version"] = profile.get("version") or 0
     result["pending_resume_import"] = get_pending_resume_import() is not None
 
     return result
@@ -467,7 +470,7 @@ def _skill_sources_after_edit(old_skills, new_skills, skill_sources, resume_text
     return result
 
 
-def save_profile_section(section, values):
+def save_profile_section(section, values, expected_version=None):
     """
     Save one section (values already validated). Only fields whose
     value really changed are marked "manual". Returns the changed
@@ -501,7 +504,7 @@ def save_profile_section(section, values):
     if any(field in AI_RELEVANT_FIELDS for field in changed):
         update["ai_profile_updated_at"] = now
 
-    upsert_resume_profile(update)
+    upsert_resume_profile(update, expected_version=expected_version)
 
     return changed
 
@@ -630,7 +633,9 @@ def has_changes(changes):
     return bool(changes["fields"] or changes["skills"])
 
 
-def apply_import(resume_text, extracted, accept_fields, accept_skills):
+def apply_import(
+    resume_text, extracted, accept_fields, accept_skills, expected_version=None,
+):
     """
     Use the new resume text plus only the accepted changes. Changes are
     recomputed against the current profile, so anything edited since
@@ -692,6 +697,6 @@ def apply_import(resume_text, extracted, accept_fields, accept_skills):
     if any(field in AI_RELEVANT_FIELDS for field in applied):
         update["ai_profile_updated_at"] = now
 
-    upsert_resume_profile(update)
+    upsert_resume_profile(update, expected_version=expected_version)
 
     return applied

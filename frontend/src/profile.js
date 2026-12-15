@@ -406,6 +406,23 @@ export function skillBadge(detail) {
 }
 
 // ---------------------------------------------------------
+// Edits name the profile version they started from
+// ---------------------------------------------------------
+
+// The server refuses (409) an edit based on an older version, so two
+// tabs can never silently overwrite each other.
+export const PROFILE_CONFLICT = "profile_changed_elsewhere";
+
+export function isProfileConflict(error) {
+  return error?.code === PROFILE_CONFLICT;
+}
+
+export function withVersion(path, version) {
+  const safe = Number.isInteger(version) && version >= 0 ? version : 0;
+  return `${path}?expected_version=${safe}`;
+}
+
+// ---------------------------------------------------------
 // Resume re-upload review
 // ---------------------------------------------------------
 

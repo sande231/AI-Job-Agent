@@ -1,4 +1,4 @@
-from fastapi import Body, FastAPI, UploadFile, File
+from fastapi import Body, FastAPI, UploadFile, File, Query
 from fastapi.exceptions import RequestValidationError
 from pydantic import ValidationError
 from fastapi.middleware.cors import CORSMiddleware
@@ -111,6 +111,7 @@ from database.database import (
     create_resume_profile_table,
     create_resume_imports_table,
     get_pending_resume_import,
+    ProfileVersionConflict,
     get_resume_profile_from_db,
     resolve_resume_import,
     save_resume_import,
@@ -348,13 +349,33 @@ def profile():
     )
 
 
+def profile_changed_elsewhere():
+    return ConflictError(
+        "Your profile was changed in another tab or window after you "
+        "opened it, so these edits were not saved. Copy anything you "
+        "need, then load the latest version and try again.",
+        code="profile_changed_elsewhere",
+    )
+
+
+# The version of the profile an edit started from (GET /profile
+# "version"). Required, so an edit can never silently overwrite a
+# newer profile saved from another tab.
+EXPECTED_VERSION = Query(..., ge=0, le=2_000_000_000)
+
+
 @app.put("/profile/sections/{section}")
-def update_profile_section(section: str, body: dict = Body(...)):
+def update_profile_section(
+    section: str,
+    body: dict = Body(...),
+    expected_version: int = EXPECTED_VERSION,
+):
     """
     Save one profile section (personal, professional, skills,
     preferences). Every field of the section must be sent; an empty
     value clears an optional field. Unknown fields are refused (422),
     so sensitive answers can never be stored in the profile.
+    409 if the profile changed since expected_version.
     Never calls the AI.
     """
     model = SECTION_MODELS.get(section)
@@ -370,7 +391,10 @@ def update_profile_section(section: str, body: dict = Body(...)):
     except ValidationError as error:
         raise RequestValidationError(error.errors())
 
-    changed = save_profile_section(section, values)
+    try:
+        changed = save_profile_section(section, values, expected_version)
+    except ProfileVersionConflict:
+        raise profile_changed_elsewhere()
 
     return {
         "message": (
@@ -424,19 +448,28 @@ def pending_resume_import():
 
 
 @app.post("/profile/resume-import/{import_id}/apply")
-def apply_resume_import(import_id: int, decision: ResumeImportDecision):
+def apply_resume_import(
+    import_id: int,
+    decision: ResumeImportDecision,
+    expected_version: int = EXPECTED_VERSION,
+):
     """
     Use the reviewed resume: its text replaces the saved resume text,
     and only the changes the user ticked are applied to the profile.
+    409 if the profile changed since the review was shown.
     """
     pending = require_pending_import(import_id)
 
-    applied = apply_import(
-        pending["resume_text"],
-        pending["extracted"],
-        decision.accept_fields,
-        [item.model_dump() for item in decision.accept_skills],
-    )
+    try:
+        applied = apply_import(
+            pending["resume_text"],
+            pending["extracted"],
+            decision.accept_fields,
+            [item.model_dump() for item in decision.accept_skills],
+            expected_version=expected_version,
+        )
+    except ProfileVersionConflict:
+        raise profile_changed_elsewhere()
 
     resolve_resume_import(import_id, "applied", now_utc())
 

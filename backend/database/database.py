@@ -503,6 +503,10 @@ def create_resume_profile_table():
         # Phase 1, step 7: editable profile.
         (column, "TEXT")
         for column in PROFILE_EXTRA_COLUMNS
+    ] + [
+        # Raised by every profile write; edits must name the version
+        # they started from (two tabs cannot overwrite each other).
+        ("profile_version", "INTEGER NOT NULL DEFAULT 0"),
     ]
 
     for column_name, column_type in new_columns:
@@ -606,15 +610,26 @@ def get_resume_profile_from_db():
     for column in PROFILE_DICT_COLUMNS:
         profile[column] = _load_json_dict(stored.get(column))
 
+    profile["version"] = stored.get("profile_version") or 0
+
     return profile
 
 
-def upsert_resume_profile(values):
+class ProfileVersionConflict(Exception):
+    """The profile changed since the version the edit started from."""
+
+
+def upsert_resume_profile(values, expected_version=None):
     """
     Write profile values to the single current profile row - an UPDATE
     in place (the row is never deleted), or an INSERT if there is no
     profile yet. Only known columns are written; lists/dicts are stored
-    as JSON. Returns the row id.
+    as JSON. Every write raises profile_version by one. Returns the row id.
+
+    expected_version: the version the caller's edit is based on. The
+    UPDATE only happens if the row still has that version (checked in
+    the same statement, so two requests cannot both win); otherwise
+    ProfileVersionConflict is raised and nothing is written.
     """
     allowed = (
         set(PROFILE_TEXT_COLUMNS) | set(PROFILE_LIST_COLUMNS)
@@ -646,15 +661,31 @@ def upsert_resume_profile(values):
             ).fetchone()
 
             if row is not None:
-                if encoded:
-                    assignments = ", ".join(f"{column} = ?" for column in encoded)
-                    connection.execute(
-                        f"UPDATE resume_profiles SET {assignments} WHERE id = ?",
-                        (*encoded.values(), row[0]),
-                    )
+                assignments = ", ".join(
+                    [f"{column} = ?" for column in encoded]
+                    + ["profile_version = COALESCE(profile_version, 0) + 1"]
+                )
+                condition = "id = ?"
+                parameters = [*encoded.values(), row[0]]
+
+                if expected_version is not None:
+                    condition += " AND COALESCE(profile_version, 0) = ?"
+                    parameters.append(expected_version)
+
+                cursor = connection.execute(
+                    f"UPDATE resume_profiles SET {assignments} WHERE {condition}",
+                    parameters,
+                )
+
+                if cursor.rowcount == 0:
+                    raise ProfileVersionConflict()
+
                 return row[0]
 
-            insert = {**PROFILE_NOT_NULL_DEFAULTS, **encoded}
+            if expected_version not in (None, 0):
+                raise ProfileVersionConflict()
+
+            insert = {**PROFILE_NOT_NULL_DEFAULTS, **encoded, "profile_version": 1}
             columns = ", ".join(insert)
             marks = ", ".join("?" for _ in insert)
             cursor = connection.execute(
