@@ -1189,16 +1189,6 @@ def _to_json(value):
     return json.dumps(value) if value is not None else None
 
 
-def _load_json_dict(value):
-    """A stored JSON object, or {} if the value is missing or damaged."""
-    try:
-        result = json.loads(value) if value else {}
-    except (TypeError, ValueError):
-        return {}
-
-    return result if isinstance(result, dict) else {}
-
-
 def _discovered_job_from_row(row):
     job = dict(zip(DISCOVERED_JOB_COLUMNS, row))
 

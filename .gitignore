@@ -36,19 +36,17 @@ build/
 dist/
 *.egg-info/
 
+# SQLite side files (journal / write-ahead log)
+*.db-journal
+*.db-wal
+*.db-shm
 
-backend/credentials.json
-backend/token.json*.backup
-
-# Gmail OAuth credentials and tokens
-backend/credentials.json
-backend/token.json
+# Gmail OAuth credentials and tokens (anywhere)
+credentials.json
+token.json
 
 # Local development backups / snapshots
 backend 2/
 *.backup
+*.bak
 *.zip
-
-# Python cache
-__pycache__/
-*.pyc
