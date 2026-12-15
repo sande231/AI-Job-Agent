@@ -43,6 +43,18 @@ test("outdated analysis names every reason", () => {
   assert.match(notice.text, /your resume has changed and the job description has changed/);
 });
 
+test("a profile edit marks the analysis as possibly outdated", () => {
+  const notice = analysisNotice({
+    ...complete,
+    analysis_outdated: true,
+    outdated_reasons: ["profile_changed"],
+  });
+
+  assert.equal(notice.kind, "outdated");
+  assert.match(notice.text, /your profile \(skills, experience or other details\) has changed since it was made/);
+  assert.match(notice.text, /Reanalyze to update it/);
+});
+
 test("older complete analysis without a date has an unknown age", () => {
   const notice = analysisNotice({
     analysis_status: "complete",

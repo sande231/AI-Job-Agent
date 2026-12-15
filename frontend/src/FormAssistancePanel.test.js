@@ -138,8 +138,8 @@ test("drafts, warnings, character counts and copy buttons are shown", () => {
     assert.ok(html.includes("15 characters")); // "My own summary."
     assert.ok(html.includes("10 characters · one item per line")); // "Python\nSQL"
     assert.ok(html.includes("Python\nSQL"));
-    // 7 personal + 8 drafts + 5 sensitive (attestation notes: no copy)
-    assert.equal(count(html, ">Copy</button>"), 20);
+    // 8 personal (incl. location) + 8 drafts + 5 sensitive (attestation notes: no copy)
+    assert.equal(count(html, ">Copy</button>"), 21);
     assert.ok(html.includes('value="Jane Doe"'));
   } finally {
     clearDraftState(SAVED_JOB.id);

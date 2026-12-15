@@ -1047,6 +1047,7 @@ DISCOVERED_JOB_COLUMNS = (
     "analysis_model",
     "analysis_resume_hash",
     "analysis_job_hash",
+    "analysis_profile_hash",
 )
 
 ANALYSIS_COLUMNS = (
@@ -1063,6 +1064,7 @@ ANALYSIS_COLUMNS = (
     "analysis_model",
     "analysis_resume_hash",
     "analysis_job_hash",
+    "analysis_profile_hash",
 )
 
 
@@ -1102,6 +1104,9 @@ def create_discovered_jobs_table():
         # the text itself is not copied here).
         ("analysis_resume_hash", "TEXT"),
         ("analysis_job_hash", "TEXT"),
+        # Fingerprint of the profile facts the AI saw (skills, headline,
+        # experience...), so profile edits mark the analysis outdated.
+        ("analysis_profile_hash", "TEXT"),
     ]
 
     for column_name, column_type in new_columns:
@@ -1165,6 +1170,7 @@ def save_discovered_job_to_db(
     analysis_model=None,
     analysis_resume_hash=None,
     analysis_job_hash=None,
+    analysis_profile_hash=None,
 ):
     connection = sqlite3.connect(DATABASE_NAME)
     cursor = connection.cursor()
@@ -1190,9 +1196,10 @@ def save_discovered_job_to_db(
             analyzed_at,
             analysis_model,
             analysis_resume_hash,
-            analysis_job_hash
+            analysis_job_hash,
+            analysis_profile_hash
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     """, (
         title,
         company,
@@ -1214,6 +1221,7 @@ def save_discovered_job_to_db(
         analysis_model,
         analysis_resume_hash,
         analysis_job_hash,
+        analysis_profile_hash,
     ))
 
     connection.commit()
@@ -1297,6 +1305,7 @@ def update_discovered_job_analysis(
     analysis_model=None,
     analysis_resume_hash=None,
     analysis_job_hash=None,
+    analysis_profile_hash=None,
 ):
     """
     Replace the saved analysis of one job (all analysis columns at
@@ -1321,7 +1330,8 @@ def update_discovered_job_analysis(
             analyzed_at = ?,
             analysis_model = ?,
             analysis_resume_hash = ?,
-            analysis_job_hash = ?
+            analysis_job_hash = ?,
+            analysis_profile_hash = ?
         WHERE id = ?
     """, (
         match_score,
@@ -1337,6 +1347,7 @@ def update_discovered_job_analysis(
         analysis_model,
         analysis_resume_hash,
         analysis_job_hash,
+        analysis_profile_hash,
         job_id,
     ))
 

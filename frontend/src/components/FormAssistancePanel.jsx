@@ -242,7 +242,7 @@ function FormAssistancePanel({
 
       <div className="fa-toolbar">
         <div className="fa-legend" aria-label="What the labels mean">
-          <Badge status={{ tone: "resume", label: "From your resume" }} />
+          <Badge status={{ tone: "resume", label: "From your profile" }} />
           <Badge status={{ tone: "ai", label: "AI draft - review" }} />
           <Badge status={{ tone: "user", label: "Edited / your answer" }} />
           <Badge status={{ tone: "required", label: "Your input required" }} />
@@ -284,11 +284,11 @@ function FormAssistancePanel({
         </div>
       )}
 
-      {/* A. Personal information (from the saved resume) */}
+      {/* A. Personal information (from the saved profile) */}
       <div className="fa-section">
         <div className="fa-section-header">
           <h4>A. Personal Information</h4>
-          <p>From your saved resume. Edit here if a form needs something different.</p>
+          <p>From your profile. Edit here if a form needs something different, or change it for good on the Profile page.</p>
         </div>
 
         {profileStatus === "loading" && (
@@ -325,7 +325,7 @@ function FormAssistancePanel({
                   className="fa-input"
                   value={field.value}
                   onChange={update("personal", key)}
-                  placeholder="Not in your resume - type it if needed"
+                  placeholder="Not in your profile - type it if needed"
                 />
 
                 <div className="fa-field-actions">
@@ -351,7 +351,7 @@ function FormAssistancePanel({
         <div className="fa-section-header">
           <h4>B. AI-Assisted Answers</h4>
           <p>
-            Drafts based only on your resume and this job. They never
+            Drafts based only on your resume, confirmed profile and this job. They never
             include sensitive answers. Edit them before use.
           </p>
         </div>

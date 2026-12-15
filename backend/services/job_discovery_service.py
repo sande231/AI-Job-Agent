@@ -130,18 +130,61 @@ def search_internships(
 
     return discovered_jobs
 
+DEFAULT_SEARCH_KEYWORDS = (
+    "software engineering intern",
+    "AI intern",
+    "machine learning intern",
+    "generative AI intern",
+)
+
+# Each keyword is one Adzuna search, and each new job found is one AI
+# analysis - so the candidate's titles never cost more than the defaults.
+MAX_SEARCH_KEYWORDS = len(DEFAULT_SEARCH_KEYWORDS)
+
+
+def search_keywords_for(profile):
+    """
+    The Adzuna search terms for a candidate: their preferred job titles
+    (Profile page), or the default internship searches when they set
+    none. With only "Internship" chosen, "intern" is added to a title
+    that does not already say so. At most MAX_SEARCH_KEYWORDS.
+    """
+    titles = (profile or {}).get("preferred_job_titles") or []
+    employment_types = (profile or {}).get("employment_types") or []
+    internship_only = list(employment_types) == ["Internship"]
+
+    keywords = []
+    seen = set()
+
+    for title in titles:
+        if not isinstance(title, str):
+            continue
+
+        keyword = " ".join(title.split())
+
+        if not keyword:
+            continue
+
+        if internship_only and "intern" not in keyword.lower():
+            keyword = f"{keyword} intern"
+
+        if keyword.lower() in seen:
+            continue
+
+        seen.add(keyword.lower())
+        keywords.append(keyword)
+
+        if len(keywords) == MAX_SEARCH_KEYWORDS:
+            break
+
+    return keywords or list(DEFAULT_SEARCH_KEYWORDS)
+
+
 def search_multiple_internship_categories(
     results_per_category=3,
+    keywords=None,
 ):
-    keywords = [
-        "software engineering intern",
-        "AI intern",
-        "machine learning intern",
-        "generative AI intern",
-        #"data science intern",
-        #"backend engineering intern",
-        #"Python intern",
-    ]
+    keywords = list(keywords or DEFAULT_SEARCH_KEYWORDS)[:MAX_SEARCH_KEYWORDS]
 
     all_jobs = []
     seen_urls = set()

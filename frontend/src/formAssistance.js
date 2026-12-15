@@ -9,7 +9,7 @@
 // - Nothing here submits an application or agrees to anything.
 
 export const SOURCE = {
-  RESUME: "resume", // copied from the saved resume profile
+  RESUME: "resume", // copied from the saved profile (Profile page)
   AI: "ai", // AI draft, not edited yet - must be reviewed
   USER: "user", // typed or edited by the user
   MISSING: "missing", // no value yet
@@ -19,6 +19,7 @@ export const PERSONAL_FIELDS = [
   { key: "name", label: "Full name" },
   { key: "email", label: "Email" },
   { key: "phone", label: "Phone" },
+  { key: "location", label: "Location" },
   { key: "linkedin_url", label: "LinkedIn" },
   { key: "github_url", label: "GitHub" },
   { key: "portfolio_url", label: "Portfolio" },
@@ -276,7 +277,8 @@ export function fieldStatus(field, warnings = []) {
       : { label: "AI draft - review before use", tone: "ai" };
   }
 
-  return { label: "From your resume", tone: "resume" };
+  // The saved profile: from the resume or edited on the Profile page.
+  return { label: "From your profile", tone: "resume" };
 }
 
 export function sensitiveStatus(value) {

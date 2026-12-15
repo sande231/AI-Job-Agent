@@ -69,7 +69,7 @@ const AI_ANSWERS = {
 test("the panel shows the requested sections and fields", () => {
   assert.deepEqual(
     PERSONAL_FIELDS.map((field) => field.label),
-    ["Full name", "Email", "Phone", "LinkedIn", "GitHub", "Portfolio", "Education"],
+    ["Full name", "Email", "Phone", "Location", "LinkedIn", "GitHub", "Portfolio", "Education"],
   );
   assert.deepEqual(
     DRAFT_FIELDS.map((field) => field.label),
@@ -126,7 +126,9 @@ test("personal fields come from the resume or are marked missing", () => {
   assert.equal(state.personal.name.source, SOURCE.RESUME);
   assert.equal(state.personal.github_url.source, SOURCE.MISSING);
   assert.equal(state.personal.portfolio_url.source, SOURCE.MISSING);
-  assert.deepEqual(fieldStatus(state.personal.email), { label: "From your resume", tone: "resume" });
+  assert.deepEqual(fieldStatus(state.personal.email), { label: "From your profile", tone: "resume" });
+  // A location edited on the Profile page is filled in like any other value.
+  assert.equal(createPanelState({ ...PROFILE, location: "Columbia, MD" }).personal.location.value, "Columbia, MD");
   assert.deepEqual(fieldStatus(state.personal.github_url), { label: "Missing", tone: "missing" });
 });
 
@@ -247,7 +249,7 @@ test("summary counts missing, to-review and open questions", () => {
   const state = applyAiAnswers(createPanelState(PROFILE), AI_ANSWERS);
 
   assert.deepEqual(summarize(state), {
-    personalMissing: 2,
+    personalMissing: 3, // github, portfolio, location
     draftsToReview: 6,
     sensitiveOpen: 6,
   });

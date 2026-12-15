@@ -3,7 +3,8 @@ Saved AI job analyses - one place for the rules.
 
 - What counts as a usable analysis (only those are ever saved).
 - What is stored with it: when it was made, which model made it, and
-  fingerprints of the resume text and job description it was based on.
+  fingerprints of the resume text, job description and confirmed
+  profile facts it was based on.
 - Whether a saved analysis is complete, only a score (older jobs), or
   missing - and whether it may be outdated.
 - Which saved analysis belongs to an application.
@@ -24,6 +25,13 @@ ANALYSIS_NONE = "none"              # nothing saved
 
 RESUME_CHANGED = "resume_changed"
 JOB_DESCRIPTION_CHANGED = "job_description_changed"
+PROFILE_CHANGED = "profile_changed"
+
+FINGERPRINT_COLUMNS = (
+    "analysis_resume_hash",
+    "analysis_job_hash",
+    "analysis_profile_hash",
+)
 
 DETAIL_FIELDS = (
     "matching_skills",
@@ -62,7 +70,9 @@ def is_usable_analysis(analysis):
     )
 
 
-def analysis_columns(analysis, resume_text, job_description):
+def analysis_columns(
+    analysis, resume_text, job_description, profile_hash=None,
+):
     """
     The database values for a usable analysis, ready to pass to
     save_discovered_job_to_db() or update_discovered_job_analysis().
@@ -88,6 +98,7 @@ def analysis_columns(analysis, resume_text, job_description):
         "analysis_model": analysis.get("analysis_model"),
         "analysis_resume_hash": fingerprint(resume_text),
         "analysis_job_hash": fingerprint(job_description),
+        "analysis_profile_hash": profile_hash,
     }
 
 
@@ -103,12 +114,19 @@ def analysis_status(job):
     return ANALYSIS_NONE
 
 
-def outdated_reasons(job, current_resume_text):
+def outdated_reasons(
+    job, current_resume_text, profile_hash=None, profile_updated_at=None,
+):
     """
     Why a saved analysis may be outdated, or None when it cannot be
     known (analysis saved before fingerprints existed, or no resume).
-    An empty list means the analysis matches the current resume and
-    job description.
+    An empty list means the analysis matches the current resume, job
+    description and confirmed profile facts.
+
+    profile_hash: fingerprint of the profile facts the AI is given now
+    (see services/ai_candidate.py). profile_updated_at: when those
+    facts last changed - used for analyses saved before profile
+    fingerprints existed.
     """
     resume_hash = job.get("analysis_resume_hash")
     job_hash = job.get("analysis_job_hash")
@@ -124,10 +142,32 @@ def outdated_reasons(job, current_resume_text):
     if job_hash != fingerprint(job.get("description")):
         reasons.append(JOB_DESCRIPTION_CHANGED)
 
+    if _profile_changed(job, profile_hash, profile_updated_at):
+        reasons.append(PROFILE_CHANGED)
+
     return reasons
 
 
-def describe_job(job, current_resume_text):
+def _profile_changed(job, profile_hash, profile_updated_at):
+    saved_hash = job.get("analysis_profile_hash")
+
+    if saved_hash:
+        return bool(profile_hash) and saved_hash != profile_hash
+
+    # Older analysis (no profile fingerprint): only a profile edit made
+    # after it counts. Both are ISO-8601 UTC strings from now_utc().
+    analyzed_at = job.get("analyzed_at")
+
+    return bool(
+        profile_updated_at
+        and analyzed_at
+        and str(profile_updated_at) > str(analyzed_at)
+    )
+
+
+def describe_job(
+    job, current_resume_text, profile_hash=None, profile_updated_at=None,
+):
     """
     A discovered job for the API: the saved row plus
     - analysis_status: complete / score_only / none
@@ -138,14 +178,16 @@ def describe_job(job, current_resume_text):
     described = {
         key: value
         for key, value in job.items()
-        if key not in ("analysis_resume_hash", "analysis_job_hash")
+        if key not in FINGERPRINT_COLUMNS
     }
 
     status = analysis_status(job)
     described["analysis_status"] = status
 
     reasons = (
-        outdated_reasons(job, current_resume_text)
+        outdated_reasons(
+            job, current_resume_text, profile_hash, profile_updated_at,
+        )
         if status == ANALYSIS_COMPLETE
         else None
     )
@@ -158,11 +200,18 @@ def describe_job(job, current_resume_text):
     return described
 
 
-def is_current_analysis(job, current_resume_text):
-    """A complete analysis known to match the current resume and job."""
+def is_current_analysis(
+    job, current_resume_text, profile_hash=None, profile_updated_at=None,
+):
+    """
+    A complete analysis known to match the current resume, job and
+    confirmed profile facts.
+    """
     return (
         analysis_status(job) == ANALYSIS_COMPLETE
-        and outdated_reasons(job, current_resume_text) == []
+        and outdated_reasons(
+            job, current_resume_text, profile_hash, profile_updated_at,
+        ) == []
     )
 
 

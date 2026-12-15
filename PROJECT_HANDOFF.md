@@ -173,6 +173,7 @@ AI-Job-Agent/
 │   │   ├── email_classifier.py
 │   │   ├── email_service.py
 │   │   ├── experience_extractor.py
+│   │   ├── ai_candidate.py      what the AI is told about the candidate
 │   │   ├── job_discovery_service.py
 │   │   ├── skill_catalog.py     known skills, detection, suggestions
 │   │   ├── job_analysis.py
@@ -335,6 +336,7 @@ project_extractor.py
 contact_extractor.py
 candidate_profile.py   (load / clean / merge the one saved profile)
 privacy.py             (remove personal details before AI calls)
+ai_candidate.py        (the one candidate text every AI feature sends)
 ```
 
 Candidate information includes things like:
@@ -1984,6 +1986,48 @@ scratch copy were all caught. Browser check with temporary data: 30
 profile checks + 5 after a backend restart, desktop and mobile, no
 console errors, no AI requests.
 
+## Phase 1, step 7b (done): the edited profile is used everywhere
+
+- `services/ai_candidate.py` → `candidate_text_for_ai(profile)` is the
+  only candidate text sent to the AI, by every feature: AI match,
+  sample and live discovery, reanalyze, application materials,
+  interview prep and form assistance. It is the redacted resume plus a
+  block of confirmed facts (headline, objective, education, expected
+  graduation, skills, experience, projects, certifications, spoken
+  languages) and "Do not claim these skills" for resume skills the
+  user removed.
+- Never sent: name, email, phone, location, links, job preferences.
+  The name and contacts are removed in both versions - the edited one
+  and the one still written in the resume - and also inside the facts
+  (e.g. a link typed into a project).
+- Outdated analyses: each new analysis stores `analysis_profile_hash`
+  (fingerprint of those facts, never returned by the API). A different
+  fingerprint adds the reason `profile_changed`; undoing the edit
+  clears it. Older analyses (no fingerprint) are flagged only when
+  `ai_profile_updated_at` is later than `analyzed_at`. Contact and
+  preference edits never flag anything. Reanalyze reuses a current
+  analysis; nothing is re-analyzed automatically.
+- Live discovery searches Adzuna with the preferred job titles ("intern"
+  added when only Internship is chosen), at most 4 - the same number
+  of searches (and AI analyses) as the defaults, which are used when
+  no titles are set.
+- Application previews (Greenhouse/Lever) already read the saved
+  profile, so edited contact details are used (tested).
+- Prepare Application panel: Location added; values are labelled
+  "From your profile".
+- Database: one new column `discovered_jobs.analysis_profile_hash`
+  (ADD COLUMN). Real database check on a copy: all 16 saved analyses
+  keep their previous status (no false "profile changed"), and none
+  of 14 personal values appears in the AI text.
+
+Tests: 521 backend (28 in `test_profile_integration.py`), 108 frontend.
+19 deliberate bugs all caught (one only after adding a test for
+details typed into profile facts). Browser check with temporary data
+and a fake AI: 14 checks - a skill edit shows the "may be outdated"
+notice without any AI call, Update Analysis sends exactly one request
+that contains the new skill and no personal details, a location edit
+does not flag it, the panel fills Location, mobile has no overflow.
+
 ## Known open issues (verified in the review)
 
 1. ~~Form assistance does not enforce `USER INPUT REQUIRED`~~ - fixed
@@ -2051,6 +2095,12 @@ console errors, no AI requests.
     (review screen), never added automatically.
 25. Profile sections have no edit-conflict check: two open tabs
     editing the same section - the last save wins.
+26. Preferred locations, Remote/Hybrid/Onsite and industries are saved
+    and shown but not yet used to filter or search jobs (Adzuna is only
+    given the preferred titles). Sample discovery ignores preferences.
+27. The form-assistance API's `contact_fields` still lists name +
+    contact links only; the panel itself reads Location from
+    `GET /profile`.
 
 ## Next steps (in order, one small step at a time)
 
@@ -2062,8 +2112,8 @@ console errors, no AI requests.
 6. ~~Add the Form Assistance panel to the Applications page.~~ Done.
 7. ~~Let the user review and edit profile fields on the Profile page;
    saved edits must also survive re-uploads.~~ 7a done (editable
-   profile, re-upload review, skill management). 7b next: use the
-   edited profile in AI matching, discovery, form assistance and
-   materials, and flag analyses made before a profile change.
+   profile, re-upload review, skill management). 7b done: every AI
+   feature, discovery and the Prepare panel use the edited profile;
+   analyses made before a relevant profile edit are flagged.
 
 Final submission of any application always stays with the user.

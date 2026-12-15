@@ -53,6 +53,7 @@ from services.job_discovery_service import (
     get_sample_internships,
     search_internships,
     search_multiple_internship_categories,
+    search_keywords_for,
 )
 from services.resume_parser import extract_text_from_pdf
 from services.job_matcher import analyze_job
@@ -80,11 +81,8 @@ from services.candidate_profile import (
 )
 from models.profile_edit import SECTION_MODELS, ResumeImportDecision
 from services.skill_catalog import catalog as skill_catalog
-from services.privacy import (
-    private_values_for,
-    redact_personal_details,
-    restore_personal_details,
-)
+from services.privacy import restore_personal_details
+from services.ai_candidate import ai_profile_fingerprint, candidate_text_for_ai
 
 from services.email_classifier import (
     is_job_related_email,
@@ -239,33 +237,44 @@ def require_candidate_profile():
 
 def resume_text_for_ai(profile):
     """
-    The resume text with the candidate's name, contact details and
-    profile links removed - external AI services never need them.
+    What every AI feature is told about the candidate: the resume text
+    without name, contact details, location and links, plus the
+    profile facts the candidate confirmed (services/ai_candidate.py).
     """
-    return redact_personal_details(
-        profile["resume_text"],
-        private_values_for(profile),
-    )
+    return candidate_text_for_ai(profile)
 
 
 def require_resume_text_for_ai():
     return resume_text_for_ai(require_candidate_profile())
 
 
-def saved_resume_text_or_none():
-    """The saved resume text, or None - never raises, never calls AI."""
-    profile = load_candidate_profile()
+def analysis_context(profile):
+    """
+    What a saved analysis is compared with to decide whether it may be
+    outdated: the resume text and the confirmed profile facts.
+    """
+    if profile is None:
+        return {"current_resume_text": None}
 
-    return profile["resume_text"] if profile else None
+    return {
+        "current_resume_text": profile["resume_text"],
+        "profile_hash": ai_profile_fingerprint(profile),
+        "profile_updated_at": profile.get("ai_profile_updated_at"),
+    }
 
 
-def describe_saved_job(job_id, current_resume_text=None):
+def current_analysis_context():
+    """analysis_context() of the saved profile - never raises or calls AI."""
+    return analysis_context(load_candidate_profile())
+
+
+def describe_saved_job(job_id, context=None):
     job = get_discovered_job_by_id(job_id)
 
-    if current_resume_text is None:
-        current_resume_text = saved_resume_text_or_none()
+    if context is None:
+        context = current_analysis_context()
 
-    return describe_job(job, current_resume_text)
+    return describe_job(job, **context)
 
 
 def contact_fields_for_forms(profile):
@@ -563,7 +572,7 @@ def get_application_analysis(application_id: int):
     return {
         "application_id": application_id,
         "discovered_job_id": job["id"],
-        "job": describe_job(job, saved_resume_text_or_none()),
+        "job": describe_job(job, **current_analysis_context()),
     }
 
 
@@ -854,9 +863,9 @@ def save_discovered_job(job: DiscoveredJob):
 
 @app.get("/discovered-jobs")
 def get_discovered_jobs():
-    current_resume_text = saved_resume_text_or_none()
+    context = current_analysis_context()
     jobs = [
-        describe_job(job, current_resume_text)
+        describe_job(job, **context)
         for job in get_discovered_jobs_from_db()
     ]
 
@@ -883,16 +892,18 @@ def reanalyze_discovered_job(job_id: int, force: bool = False):
     job = require_discovered_job(job_id)
     profile = require_candidate_profile()
 
-    # The saved analysis already matches this resume and this job
+    context = analysis_context(profile)
+
+    # The saved analysis already matches this resume, profile and job
     # description: return it instead of paying for the same AI call.
-    if not force and is_current_analysis(job, profile["resume_text"]):
+    if not force and is_current_analysis(job, **context):
         return {
             "message": (
                 "This analysis is already up to date for your current "
-                "resume and this job description."
+                "resume, profile and this job description."
             ),
             "reused_saved_analysis": True,
-            "job": describe_saved_job(job_id, profile["resume_text"]),
+            "job": describe_saved_job(job_id, context),
         }
 
     # A failed or empty AI answer raises 502 and does NOT touch the
@@ -910,13 +921,14 @@ def reanalyze_discovered_job(job_id: int, force: bool = False):
             analysis,
             profile["resume_text"],
             job["description"],
+            profile_hash=context["profile_hash"],
         ),
     )
 
     return {
         "message": "Job reanalyzed successfully",
         "reused_saved_analysis": False,
-        "job": describe_saved_job(job_id, profile["resume_text"]),
+        "job": describe_saved_job(job_id, context),
     }
 
 
@@ -1472,6 +1484,7 @@ def discover_jobs_preview():
 def discover_and_save_jobs():
     saved_profile = require_candidate_profile()
     saved_resume_text = resume_text_for_ai(saved_profile)
+    context = analysis_context(saved_profile)
 
     jobs = get_sample_internships()
 
@@ -1524,14 +1537,12 @@ def discover_and_save_jobs():
                     analysis,
                     saved_profile["resume_text"],
                     job["description"],
+                    profile_hash=context["profile_hash"],
                 ),
             )
 
             saved_jobs.append(
-                describe_saved_job(
-                    discovered_job_id,
-                    saved_profile["resume_text"],
-                )
+                describe_saved_job(discovered_job_id, context)
             )
 
         else:
@@ -1572,10 +1583,13 @@ def live_jobs_preview():
 def live_discover_and_save_jobs():
     saved_profile = require_candidate_profile()
     saved_resume_text = resume_text_for_ai(saved_profile)
+    context = analysis_context(saved_profile)
 
-    # Get real internships from Adzuna
+    # Real jobs from Adzuna, searched with the candidate's preferred
+    # job titles when they set any (otherwise the default searches).
     jobs = search_multiple_internship_categories(
         results_per_category=1,
+        keywords=search_keywords_for(saved_profile),
     )
 
     saved_jobs = []
@@ -1668,14 +1682,12 @@ def live_discover_and_save_jobs():
                 analysis,
                 saved_profile["resume_text"],
                 job["description"],
+                profile_hash=context["profile_hash"],
             ),
         )
 
         saved_jobs.append(
-            describe_saved_job(
-                discovered_job_id,
-                saved_profile["resume_text"],
-            )
+            describe_saved_job(discovered_job_id, context)
         )
 
     return {

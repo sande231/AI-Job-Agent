@@ -3,6 +3,7 @@
 const OUTDATED_REASON_TEXT = {
   resume_changed: "your resume has changed",
   job_description_changed: "the job description has changed",
+  profile_changed: "your profile (skills, experience or other details) has changed",
 };
 
 // True when the job has a saved score breakdown to show.
