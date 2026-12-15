@@ -268,6 +268,7 @@ def test_form_assistance_endpoint_returns_only_safe_answers(
             "title": "Software Engineering Intern",
             "company": "Example Tech",
             "description": "Python, FastAPI",
+            "status": "Saved",
         },
     )
     monkeypatch.setattr(

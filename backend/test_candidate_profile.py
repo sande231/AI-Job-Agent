@@ -211,7 +211,7 @@ def add_application():
         title="Backend Intern",
         company="Example Tech",
         description="Python, FastAPI",
-        status="Applied",
+        status="Saved",  # AI preparation is for applications not yet sent
     )
 
 

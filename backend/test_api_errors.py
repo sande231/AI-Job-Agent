@@ -472,7 +472,7 @@ def test_ai_route_for_missing_application_is_404(client, route):
 
 @pytest.mark.parametrize("route", AI_APPLICATION_ROUTES)
 def test_ai_route_without_resume_is_400(client, route):
-    application_id = add_application()
+    application_id = add_application("Preparing")
 
     error = assert_error(
         client.post(f"/applications/{application_id}/{route}"),
@@ -490,7 +490,7 @@ def test_ai_route_with_unusable_ai_answer_is_502(
     route,
 ):
     save_resume()
-    application_id = add_application()
+    application_id = add_application("Preparing")
     fake_ai(monkeypatch, "Sorry, I cannot produce JSON today.")
 
     response = client.post(f"/applications/{application_id}/{route}")
@@ -528,7 +528,7 @@ def test_ai_route_still_works(
     result_key,
 ):
     save_resume()
-    application_id = add_application()
+    application_id = add_application("Preparing")
     fake_ai(monkeypatch, json.dumps(ai_answer))
 
     response = client.post(f"/applications/{application_id}/{route}")

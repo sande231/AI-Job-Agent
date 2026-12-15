@@ -357,3 +357,42 @@ def test_missing_profile_fields_stay_missing(client, with_profile, fake_ai):
         "GitHub: https://github.com/jordan-sample-test. Site: [website]."
     )
     assert "portfolio_url" in response["missing_contact_fields"]
+
+
+# ---------------------------------------------------------
+# The server enforces the Saved / Preparing rule too
+# ---------------------------------------------------------
+
+@pytest.mark.parametrize("status", ["Applied", "Assessment", "Interview", "Offer", "Rejected", "Withdrawn"])
+def test_form_assistance_is_refused_after_preparation(client, monkeypatch, status):
+    calls = []
+    monkeypatch.setattr(
+        ai_service, "_get_client",
+        lambda: calls.append("AI") or (_ for _ in ()).throw(AssertionError("AI called")),
+    )
+    application_id = database.save_application_to_db(
+        title="Backend Intern", company="Example Tech",
+        description="Python", status=status,
+    )
+
+    response = client.post(f"/applications/{application_id}/form-assistance")
+
+    assert response.status_code == 409
+    error = response.json()["error"]
+    assert error["code"] == "form_assistance_not_available"
+    assert status in error["message"]
+    assert calls == []  # refused before any AI request
+    assert database.get_application_by_id(application_id)["status"] == status
+
+
+@pytest.mark.parametrize("status", ["Saved", "Preparing"])
+def test_form_assistance_status_check_allows_preparation(client, status):
+    application_id = database.save_application_to_db(
+        title="Backend Intern", company="Example Tech",
+        description="Python", status=status,
+    )
+
+    # No resume yet: the status check passes and the next check answers.
+    response = client.post(f"/applications/{application_id}/form-assistance")
+
+    assert response.json()["error"]["code"] == "resume_required"

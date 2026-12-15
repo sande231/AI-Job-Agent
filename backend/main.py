@@ -628,9 +628,23 @@ def generate_interview_prep(application_id: int):
 
 
 
+FORM_ASSISTANCE_STATUSES = NOT_SUBMITTED_STATUSES  # Saved, Preparing
+
+
 @app.post("/applications/{application_id}/form-assistance")
 def generate_form_assistance(application_id: int):
     application = require_application(application_id)
+
+    # Checked before anything else, so no AI request is ever made for
+    # an application that is already submitted, closed or withdrawn.
+    if application["status"] not in FORM_ASSISTANCE_STATUSES:
+        raise ConflictError(
+            "Form assistance is only available while you are preparing "
+            "an application (status Saved or Preparing). This one is "
+            f"marked {application['status']}.",
+            code="form_assistance_not_available",
+        )
+
     saved_profile = require_candidate_profile()
 
     answers = require_usable_ai_result(
