@@ -688,9 +688,31 @@ Expected output includes things such as:
   "work_authorization": "USER INPUT REQUIRED",
   "visa_sponsorship": "USER INPUT REQUIRED",
   "demographic_questions": "USER INPUT REQUIRED",
-  "legal_attestations": "USER INPUT REQUIRED"
+  "legal_attestations": "USER INPUT REQUIRED",
+  "salary_expectations": "USER INPUT REQUIRED",
+  "relocation_willingness": "USER INPUT REQUIRED",
+  "user_input_required": ["work_authorization", "..."],
+  "review_warnings": []
 }
 ```
+
+**The server enforces this, not just the prompt.** Every AI answer goes
+through `enforce_form_answer_safety()` in `services/ai_service.py`:
+
+- Only the 6 draftable fields are kept (with the correct types).
+- The 6 sensitive fields are ALWAYS overwritten with
+  `USER INPUT REQUIRED`, even if the AI filled them in.
+- Any extra field the AI invents (e.g. `gender`) is dropped.
+- If a drafted answer mentions a sensitive topic (work authorization,
+  citizenship, visa/sponsorship, demographics, criminal history,
+  salary, relocation), a `review_warnings` entry is added. The draft
+  text itself is not changed - the user decides.
+- If the AI returns invalid JSON, safe empty answers are returned with
+  an `error` message. The raw AI text is NOT returned, because it could
+  contain a guessed sensitive answer.
+
+The field lists live in `DRAFTABLE_FORM_FIELDS` and
+`SENSITIVE_FORM_FIELDS`. Tests: `backend/test_form_assistance_safety.py`.
 
 Sensitive questions must NOT be guessed.
 
@@ -712,23 +734,15 @@ Those fields should require the user to answer them personally.
 
 The project should remain a human-reviewed application assistant.
 
-**Important current-repo note:**
+**Current-repo note:**
 
-The AI function exists, but the backend route that calls it may still be missing.
-
-A likely route is:
+The backend route exists:
 
 ```text
 POST /applications/{application_id}/form-assistance
 ```
 
-or:
-
-```text
-POST /applications/{application_id}/form-answers
-```
-
-Use one clear route name and keep it consistent in frontend and backend.
+The frontend does not call it yet (no Form Assistance panel).
 
 ---
 
@@ -1175,6 +1189,11 @@ for fields such as:
 
 The user should review everything before any application is submitted.
 
+These rules are enforced in code by `enforce_form_answer_safety()`
+(see section 16). There is no place yet for the user to store their own
+answers (e.g. salary or relocation), so those fields are currently
+always `USER INPUT REQUIRED`.
+
 ---
 
 # 28. Instructions for the Next AI Assistant
@@ -1281,10 +1300,27 @@ Behaviour:
 - Missing `NOTIFICATION_EMAIL` → nothing is sent, reminders are not
   marked as sent.
 
+## Phase 1, step 1 (done): sensitive form fields enforced on the server
+
+Files:
+
+```text
+backend/services/ai_service.py              enforce_form_answer_safety(), find_sensitive_mentions(),
+                                            prompt adds salary/relocation, raw AI text no longer returned
+backend/test_form_assistance_safety.py      NEW - 22 tests, OpenAI replaced by a fake client
+```
+
+Response changes for `POST /applications/{id}/form-assistance`
+(the frontend does not use this route yet, so nothing breaks):
+
+- New fields: `salary_expectations`, `relocation_willingness`,
+  `user_input_required`, `review_warnings`.
+- Removed on invalid AI JSON: `raw_response`.
+
 ## Known open issues (verified in the review)
 
-1. Form assistance does not enforce `USER INPUT REQUIRED` on the server:
-   if the AI fills in a sensitive field, that answer is returned as-is.
+1. ~~Form assistance does not enforce `USER INPUT REQUIRED`~~ - fixed
+   (Phase 1, step 1).
 2. Error cases ("Application not found", "Please upload your resume
    first") return HTTP 200, so the frontend treats them as success.
 3. After a restart, `/ai-match` and discovery rebuild the in-memory
@@ -1308,7 +1344,7 @@ Behaviour:
 
 ## Next steps (in order, one small step at a time)
 
-1. Enforce `USER INPUT REQUIRED` for sensitive fields on the server.
+1. ~~Enforce `USER INPUT REQUIRED` for sensitive fields on the server.~~ Done.
 2. Return real HTTP errors (404 / 400) and show them in the frontend.
 3. Keep contact info when the profile is reloaded from the database.
 4. Save the AI analysis when live discovery saves a job.

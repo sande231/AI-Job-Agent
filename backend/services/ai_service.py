@@ -1,5 +1,6 @@
 import json
 import os
+import re
 
 from dotenv import load_dotenv
 from openai import OpenAI
@@ -8,6 +9,139 @@ from openai import OpenAI
 load_dotenv()
 
 _client = None
+
+
+# =========================================================
+# APPLICATION FORM SAFETY RULES
+# =========================================================
+
+USER_INPUT_REQUIRED = "USER INPUT REQUIRED"
+
+# Fields the AI is allowed to draft, with the empty value
+# (and type) used when the AI leaves one out or gets the type wrong.
+DRAFTABLE_FORM_FIELDS = {
+    "why_this_role": "",
+    "why_this_company": "",
+    "relevant_experience": "",
+    "projects_to_highlight": [],
+    "skills_to_highlight": [],
+    "short_professional_summary": "",
+}
+
+# Fields the AI must NEVER answer. Whatever the AI returns, these are
+# always replaced with USER_INPUT_REQUIRED so the user answers them.
+SENSITIVE_FORM_FIELDS = [
+    "work_authorization",
+    "visa_sponsorship",
+    "demographic_questions",
+    "legal_attestations",
+    "salary_expectations",
+    "relocation_willingness",
+]
+
+# Sensitive topics to look for inside drafted answers. A match does
+# not change the text - it adds a warning so the user reviews it.
+SENSITIVE_TOPIC_PATTERNS = {
+    "work authorization / citizenship": (
+        r"\b(authori[sz]ed to work|work authori[sz]ation|"
+        r"citizen|citizenship|green card|permanent resident)\b"
+    ),
+    "visa sponsorship": r"\b(visa|sponsor|sponsorship|h-?1b)\b",
+    "demographics": (
+        r"\b(race|ethnicity|gender|disability|disabled|veteran)\b"
+    ),
+    "criminal history": r"\b(criminal|convicted|conviction|felony)\b",
+    "salary": r"\b(salary|compensation|pay expectations?)\b",
+    "relocation": r"\b(relocate|relocation|relocating)\b",
+}
+
+
+def _to_text(item):
+    if isinstance(item, str):
+        return item.strip()
+
+    if isinstance(item, dict):
+        return " - ".join(
+            str(value).strip()
+            for value in item.values()
+            if str(value).strip()
+        )
+
+    return str(item).strip()
+
+
+def find_sensitive_mentions(answers):
+    """
+    Return a list of warnings for drafted answers that mention a
+    sensitive topic, e.g.
+    {"field": "relevant_experience", "topic": "visa sponsorship"}.
+    """
+    warnings = []
+
+    for field in DRAFTABLE_FORM_FIELDS:
+        value = answers.get(field)
+
+        if isinstance(value, list):
+            text = " ".join(value)
+        else:
+            text = value or ""
+
+        for topic, pattern in SENSITIVE_TOPIC_PATTERNS.items():
+            if re.search(pattern, text, re.IGNORECASE):
+                warnings.append({
+                    "field": field,
+                    "topic": topic,
+                    "message": (
+                        f"This draft mentions {topic}. Check it and "
+                        "answer that topic yourself."
+                    ),
+                })
+
+    return warnings
+
+
+def enforce_form_answer_safety(answers):
+    """
+    Make AI-generated application form answers safe to show the user.
+
+    - Keeps only the known draftable fields, with the right types.
+    - Always sets every sensitive field to USER INPUT REQUIRED, even if
+      the AI filled it in.
+    - Drops any extra fields the AI invented.
+    - Adds review_warnings for drafts that mention sensitive topics.
+    """
+    if not isinstance(answers, dict):
+        answers = {}
+
+    safe_answers = {}
+
+    for field, default in DRAFTABLE_FORM_FIELDS.items():
+        value = answers.get(field, default)
+
+        if isinstance(default, list):
+            if not isinstance(value, list):
+                value = []
+
+            value = [
+                text
+                for text in (_to_text(item) for item in value)
+                if text
+            ]
+
+        elif not isinstance(value, str):
+            value = default
+
+        safe_answers[field] = value
+
+    for field in SENSITIVE_FORM_FIELDS:
+        safe_answers[field] = USER_INPUT_REQUIRED
+
+    safe_answers["user_input_required"] = list(SENSITIVE_FORM_FIELDS)
+    safe_answers["review_warnings"] = find_sensitive_mentions(
+        safe_answers
+    )
+
+    return safe_answers
 
 
 def _get_client():
@@ -327,10 +461,12 @@ STRICT RULES:
 - Never invent achievements, metrics, certifications, dates,
   publications, or leadership experience.
 - Do not answer legal or sensitive personal questions.
-- Work authorization, visa sponsorship, demographic information,
-  disability status, veteran status, criminal-history questions,
-  legal attestations, and similar fields MUST be marked:
+- Work authorization, citizenship, visa sponsorship, demographic
+  information, disability status, veteran status, criminal-history
+  questions, legal attestations, salary expectations, relocation
+  willingness, and similar fields MUST be marked:
   "USER INPUT REQUIRED".
+- Do not mention any of those topics inside the drafted answers.
 - Do not claim the application has been submitted.
 - Keep answers concise, professional, and suitable for an internship
   or student application.
@@ -360,7 +496,9 @@ Return ONLY valid JSON using exactly this structure:
   "work_authorization": "USER INPUT REQUIRED",
   "visa_sponsorship": "USER INPUT REQUIRED",
   "demographic_questions": "USER INPUT REQUIRED",
-  "legal_attestations": "USER INPUT REQUIRED"
+  "legal_attestations": "USER INPUT REQUIRED",
+  "salary_expectations": "USER INPUT REQUIRED",
+  "relocation_willingness": "USER INPUT REQUIRED"
 }}
 """
 
@@ -372,21 +510,19 @@ Return ONLY valid JSON using exactly this structure:
 
     ai_text = response.output_text
 
+    # The prompt asks the AI to follow the rules, but the server
+    # enforces them: every answer goes through the safety filter.
+    # The raw AI text is never returned, because it could contain
+    # a guessed answer to a sensitive question.
     try:
-        return json.loads(ai_text)
+        answers = json.loads(ai_text)
 
     except json.JSONDecodeError:
-        return {
-            "why_this_role": "",
-            "why_this_company": "",
-            "relevant_experience": "",
-            "projects_to_highlight": [],
-            "skills_to_highlight": [],
-            "short_professional_summary": "",
-            "work_authorization": "USER INPUT REQUIRED",
-            "visa_sponsorship": "USER INPUT REQUIRED",
-            "demographic_questions": "USER INPUT REQUIRED",
-            "legal_attestations": "USER INPUT REQUIRED",
-            "error": "AI returned an invalid JSON response.",
-            "raw_response": ai_text,
-        }
+        answers = None
+
+    if not isinstance(answers, dict):
+        safe_answers = enforce_form_answer_safety({})
+        safe_answers["error"] = "AI returned an invalid JSON response."
+        return safe_answers
+
+    return enforce_form_answer_safety(answers)
