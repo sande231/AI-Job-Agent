@@ -1,15 +1,61 @@
 """
 Shared pytest fixtures for the backend tests.
+
+Isolation (nothing here may touch the real backend/applications.db):
+- JOB_AGENT_TESTING=1 is set before the database module is imported:
+  database.get_connection() then refuses the real database file, in
+  this process and in any subprocess a test starts.
+- Every test runs inside its own temporary folder, so the relative
+  "applications.db" is always a fresh, temporary file.
+- The real database file is fingerprinted at the start of the run and
+  checked at the end; any change fails the whole run.
+- test_gmail_auth.py is a manual Google sign-in script, never a test.
 """
 
+import hashlib
 import importlib
 import os
 
-import pytest
-from fastapi.testclient import TestClient
+os.environ["JOB_AGENT_TESTING"] = "1"
 
-from database import database
+import pytest  # noqa: E402
+from fastapi.testclient import TestClient  # noqa: E402
+
+from database import database  # noqa: E402
 from services import ai_service, email_service, job_discovery_service
+
+
+collect_ignore = ["test_gmail_auth.py"]
+
+
+def _real_database_state():
+    """Size, modification time and SHA-256 of the real database (read only)."""
+    path = database.REAL_DATABASE_PATH
+
+    if not path.exists():
+        return None
+
+    stat = path.stat()
+
+    return (stat.st_size, stat.st_mtime_ns, hashlib.sha256(path.read_bytes()).hexdigest())
+
+
+def pytest_sessionstart(session):
+    session.config.real_database_state = _real_database_state()
+
+
+def pytest_sessionfinish(session, exitstatus):
+    before = getattr(session.config, "real_database_state", None)
+
+    if before != _real_database_state():
+        session.exitstatus = 1
+        print("\n*** The real backend/applications.db changed during the tests! ***")
+
+
+@pytest.fixture(autouse=True)
+def isolated_working_dir(tmp_path, monkeypatch):
+    """Every test runs in its own temporary folder (fresh database)."""
+    monkeypatch.chdir(tmp_path)
 
 
 @pytest.fixture(scope="module")

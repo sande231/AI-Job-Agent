@@ -1,7 +1,9 @@
 import json
+import os
 import sqlite3
 
 from datetime import datetime
+from pathlib import Path
 
 from services.application_lifecycle import (
     LIFECYCLE,
@@ -11,13 +13,37 @@ from services.application_lifecycle import (
 
 DATABASE_NAME = "applications.db"
 
+# The real database: backend/applications.db (the backend runs from
+# backend/). Automated tests set JOB_AGENT_TESTING=1 (conftest.py) and
+# are then refused access to it, whatever their working folder is.
+REAL_DATABASE_PATH = Path(__file__).resolve().parent.parent / "applications.db"
+TESTING_ENV_VAR = "JOB_AGENT_TESTING"
+
+
+class RealDatabaseAccessError(RuntimeError):
+    """A test tried to open the real database."""
+
+
+def get_connection():
+    """Open the database. Every query in this module goes through here."""
+    if (
+        os.environ.get(TESTING_ENV_VAR) == "1"
+        and Path(DATABASE_NAME).resolve() == REAL_DATABASE_PATH.resolve()
+    ):
+        raise RealDatabaseAccessError(
+            "Automated tests must never open the real database "
+            "(backend/applications.db). Use a temporary folder."
+        )
+
+    return sqlite3.connect(DATABASE_NAME)
+
 
 # =========================================================
 # APPLICATIONS
 # =========================================================
 
 def create_database():
-    connection = sqlite3.connect(DATABASE_NAME)
+    connection = get_connection()
     cursor = connection.cursor()
 
     cursor.execute("""
@@ -95,7 +121,7 @@ def save_application_to_db(
     submission_status=None,
     discovered_job_id=None,
 ):
-    connection = sqlite3.connect(DATABASE_NAME)
+    connection = get_connection()
 
     try:
         # "with connection" commits, or rolls back if the INSERT fails
@@ -150,7 +176,7 @@ def save_application_to_db(
 
 
 def get_applications_from_db():
-    connection = sqlite3.connect(DATABASE_NAME)
+    connection = get_connection()
     cursor = connection.cursor()
 
     cursor.execute("""
@@ -210,7 +236,7 @@ def get_application_by_id(application_id):
     Return one application as a dictionary, or None if no
     application has this id.
     """
-    connection = sqlite3.connect(DATABASE_NAME)
+    connection = get_connection()
     cursor = connection.cursor()
 
     cursor.execute("""
@@ -265,7 +291,7 @@ def update_application_status(
     application_id,
     new_status,
 ):
-    connection = sqlite3.connect(DATABASE_NAME)
+    connection = get_connection()
     cursor = connection.cursor()
 
     cursor.execute("""
@@ -292,7 +318,7 @@ def mark_application_applied(application_id, date_applied):
     part of the UPDATE, so a second click (or a second tab) changes
     nothing and returns 0.
     """
-    connection = sqlite3.connect(DATABASE_NAME)
+    connection = get_connection()
     cursor = connection.cursor()
 
     placeholders = ", ".join("?" for _ in NOT_SUBMITTED_STATUSES)
@@ -314,7 +340,7 @@ def mark_application_applied(application_id, date_applied):
 
 def update_application_applied_date(application_id, date_applied):
     """Set or clear (None) the date an application was submitted."""
-    connection = sqlite3.connect(DATABASE_NAME)
+    connection = get_connection()
     cursor = connection.cursor()
 
     cursor.execute("""
@@ -334,7 +360,7 @@ def update_application_interview_date(
     application_id,
     interview_date,
 ):
-    connection = sqlite3.connect(DATABASE_NAME)
+    connection = get_connection()
     cursor = connection.cursor()
 
     cursor.execute("""
@@ -359,7 +385,7 @@ def update_application_notes(
     application_id,
     notes,
 ):
-    connection = sqlite3.connect(DATABASE_NAME)
+    connection = get_connection()
     cursor = connection.cursor()
 
     cursor.execute("""
@@ -384,7 +410,7 @@ def update_application_notes(
 def delete_application_from_db(
     application_id,
 ):
-    connection = sqlite3.connect(DATABASE_NAME)
+    connection = get_connection()
     cursor = connection.cursor()
 
     cursor.execute("""
@@ -448,7 +474,7 @@ PROFILE_NOT_NULL_DEFAULTS = {
 }
 
 def create_resume_profile_table():
-    connection = sqlite3.connect(DATABASE_NAME)
+    connection = get_connection()
     cursor = connection.cursor()
 
     cursor.execute("""
@@ -499,7 +525,7 @@ def save_resume_profile_to_db(
     profile,
     resume_text,
 ):
-    connection = sqlite3.connect(DATABASE_NAME)
+    connection = get_connection()
 
     try:
         # "with connection" commits the DELETE and INSERT together, or
@@ -552,7 +578,7 @@ def get_resume_profile_from_db():
     The current profile row as a dict (lists and dicts decoded), or
     None. Columns missing from an old database read as None.
     """
-    connection = sqlite3.connect(DATABASE_NAME)
+    connection = get_connection()
     connection.row_factory = sqlite3.Row
 
     try:
@@ -611,7 +637,7 @@ def upsert_resume_profile(values):
 
         encoded[column] = value
 
-    connection = sqlite3.connect(DATABASE_NAME)
+    connection = get_connection()
 
     try:
         with connection:
@@ -655,7 +681,7 @@ def _load_json_dict(value):
 # =========================================================
 
 def create_resume_imports_table():
-    connection = sqlite3.connect(DATABASE_NAME)
+    connection = get_connection()
 
     try:
         with connection:
@@ -679,7 +705,7 @@ def save_resume_import(resume_text, extracted, filename, created_at):
     Store a newly uploaded resume for review. An older import still
     pending is marked 'replaced' (kept, not deleted).
     """
-    connection = sqlite3.connect(DATABASE_NAME)
+    connection = get_connection()
 
     try:
         with connection:
@@ -701,7 +727,7 @@ def save_resume_import(resume_text, extracted, filename, created_at):
 
 
 def get_pending_resume_import():
-    connection = sqlite3.connect(DATABASE_NAME)
+    connection = get_connection()
     connection.row_factory = sqlite3.Row
 
     try:
@@ -723,7 +749,7 @@ def get_pending_resume_import():
 
 def resolve_resume_import(import_id, status, resolved_at):
     """Mark a pending import applied/discarded. Returns rows changed."""
-    connection = sqlite3.connect(DATABASE_NAME)
+    connection = get_connection()
 
     try:
         with connection:
@@ -752,7 +778,7 @@ def _load_json_list(value):
 # =========================================================
 
 def get_application_summary():
-    connection = sqlite3.connect(DATABASE_NAME)
+    connection = get_connection()
     cursor = connection.cursor()
 
     cursor.execute("""
@@ -778,7 +804,7 @@ def get_application_summary():
 
 
 def get_upcoming_events():
-    connection = sqlite3.connect(DATABASE_NAME)
+    connection = get_connection()
     cursor = connection.cursor()
 
     cursor.execute("""
@@ -823,7 +849,7 @@ def get_upcoming_events():
 
 
 def get_upcoming_interviews():
-    connection = sqlite3.connect(DATABASE_NAME)
+    connection = get_connection()
     cursor = connection.cursor()
 
     cursor.execute("""
@@ -876,7 +902,7 @@ def get_upcoming_interviews():
 # =========================================================
 
 def create_processed_emails_table():
-    connection = sqlite3.connect(DATABASE_NAME)
+    connection = get_connection()
     cursor = connection.cursor()
 
     cursor.execute("""
@@ -893,7 +919,7 @@ def create_processed_emails_table():
 def is_email_processed(
     gmail_message_id,
 ):
-    connection = sqlite3.connect(DATABASE_NAME)
+    connection = get_connection()
     cursor = connection.cursor()
 
     cursor.execute("""
@@ -915,7 +941,7 @@ def is_email_processed(
 def mark_email_as_processed(
     gmail_message_id,
 ):
-    connection = sqlite3.connect(DATABASE_NAME)
+    connection = get_connection()
     cursor = connection.cursor()
 
     cursor.execute("""
@@ -936,7 +962,7 @@ def mark_email_as_processed(
 # =========================================================
 
 def create_interview_reminders_table():
-    connection = sqlite3.connect(DATABASE_NAME)
+    connection = get_connection()
     cursor = connection.cursor()
 
     cursor.execute("""
@@ -963,7 +989,7 @@ def is_interview_reminder_sent(
     interview_date,
     reminder_type="24_hour",
 ):
-    connection = sqlite3.connect(DATABASE_NAME)
+    connection = get_connection()
     cursor = connection.cursor()
 
     cursor.execute("""
@@ -991,7 +1017,7 @@ def mark_interview_reminder_sent(
     interview_date,
     reminder_type="24_hour",
 ):
-    connection = sqlite3.connect(DATABASE_NAME)
+    connection = get_connection()
     cursor = connection.cursor()
 
     cursor.execute("""
@@ -1069,7 +1095,7 @@ ANALYSIS_COLUMNS = (
 
 
 def create_discovered_jobs_table():
-    connection = sqlite3.connect(DATABASE_NAME)
+    connection = get_connection()
     cursor = connection.cursor()
 
     cursor.execute("""
@@ -1172,7 +1198,7 @@ def save_discovered_job_to_db(
     analysis_job_hash=None,
     analysis_profile_hash=None,
 ):
-    connection = sqlite3.connect(DATABASE_NAME)
+    connection = get_connection()
     cursor = connection.cursor()
 
     cursor.execute("""
@@ -1232,7 +1258,7 @@ def save_discovered_job_to_db(
 
 
 def get_discovered_jobs_from_db():
-    connection = sqlite3.connect(DATABASE_NAME)
+    connection = get_connection()
     cursor = connection.cursor()
 
     cursor.execute(f"""
@@ -1248,7 +1274,7 @@ def get_discovered_jobs_from_db():
 
 
 def get_discovered_job_by_id(job_id):
-    connection = sqlite3.connect(DATABASE_NAME)
+    connection = get_connection()
     cursor = connection.cursor()
 
     cursor.execute(f"""
@@ -1271,7 +1297,7 @@ def update_discovered_job_status(
     job_id,
     new_status,
 ):
-    connection = sqlite3.connect(DATABASE_NAME)
+    connection = get_connection()
     cursor = connection.cursor()
 
     cursor.execute("""
@@ -1312,7 +1338,7 @@ def update_discovered_job_analysis(
     once). Callers must only pass a validated, successful analysis -
     see services/job_analysis.py.
     """
-    connection = sqlite3.connect(DATABASE_NAME)
+    connection = get_connection()
     cursor = connection.cursor()
 
     cursor.execute("""
@@ -1364,7 +1390,7 @@ def update_discovered_job_description(job_id, description):
     The saved analysis is kept; it is then shown as possibly outdated
     because it was based on the old description.
     """
-    connection = sqlite3.connect(DATABASE_NAME)
+    connection = get_connection()
     cursor = connection.cursor()
 
     cursor.execute("""
@@ -1393,7 +1419,7 @@ def find_discovered_job(
     location=None,
 ):
     """The saved job with the same title, company and location, or None."""
-    connection = sqlite3.connect(DATABASE_NAME)
+    connection = get_connection()
     cursor = connection.cursor()
 
     cursor.execute(f"""
@@ -1422,7 +1448,7 @@ def discovered_job_exists(
     company,
     location=None,
 ):
-    connection = sqlite3.connect(DATABASE_NAME)
+    connection = get_connection()
     cursor = connection.cursor()
 
     cursor.execute("""
