@@ -53,7 +53,16 @@ from services.job_discovery_service import (
     get_sample_internships,
     search_internships,
     search_multiple_internship_categories,
-    search_keywords_for,
+)
+from services.job_preferences import (
+    clear_conflict,
+    preference_fit,
+    search_plan_for,
+)
+
+PREFERENCE_FIELDS = (
+    "preferred_job_titles", "employment_types", "preferred_locations",
+    "work_arrangements", "preferred_industries",
 )
 from services.resume_parser import extract_text_from_pdf
 from services.job_matcher import analyze_job
@@ -130,6 +139,7 @@ from database.database import (
     get_discovered_jobs_from_db,
     discovered_job_exists,
     find_discovered_job,
+    find_discovered_job_by_url,
     get_discovered_job_by_id,
     update_discovered_job_status,
     update_discovered_job_analysis,
@@ -261,6 +271,8 @@ def analysis_context(profile):
         "current_resume_text": profile["resume_text"],
         "profile_hash": ai_profile_fingerprint(profile),
         "profile_updated_at": profile.get("ai_profile_updated_at"),
+        # For "fits your preferences" labels (never sent to the AI).
+        "preferences": {key: profile.get(key) for key in PREFERENCE_FIELDS},
     }
 
 
@@ -943,7 +955,9 @@ def reanalyze_discovered_job(job_id: int, force: bool = False):
 
     # The saved analysis already matches this resume, profile and job
     # description: return it instead of paying for the same AI call.
-    if not force and is_current_analysis(job, **context):
+    if not force and is_current_analysis(
+        job, **{k: v for k, v in context.items() if k != "preferences"}
+    ):
         return {
             "message": (
                 "This analysis is already up to date for your current "
@@ -1613,13 +1627,29 @@ def live_jobs_preview():
     # Errors are handled by errors.py (503 not configured /
     # 502 job search failed). Never return str(error) here: for
     # HTTP errors it contains the Adzuna URL with app_id and app_key.
+    #
+    # One Adzuna request (never the AI): the first search of the
+    # candidate's plan - preferred title and location when set.
+    profile = load_candidate_profile() or {}
+    plan = search_plan_for(profile)
+    search = plan["searches"][0]
+
     jobs = search_internships(
-        keyword="software engineering intern",
+        keyword=search["keyword"],
         results_per_page=10,
+        where=search["where"],
+        extra_params=plan["params"],
     )
+
+    preferences = {key: profile.get(key) for key in PREFERENCE_FIELDS}
+
+    for job in jobs:
+        job["preference_fit"] = preference_fit(job, preferences)
 
     return {
         "message": "Live internships retrieved successfully",
+        "search": search,
+        "notes": plan["notes"],
         "total_jobs": len(jobs),
         "jobs": jobs,
     }
@@ -1632,11 +1662,13 @@ def live_discover_and_save_jobs():
     saved_resume_text = resume_text_for_ai(saved_profile)
     context = analysis_context(saved_profile)
 
-    # Real jobs from Adzuna, searched with the candidate's preferred
-    # job titles when they set any (otherwise the default searches).
+    # Real jobs from Adzuna, searched with the candidate's preferences
+    # (titles, locations, Full-time) - at most 4 searches, duplicates
+    # across searches removed. See services/job_preferences.py.
+    plan = search_plan_for(saved_profile)
     jobs = search_multiple_internship_categories(
         results_per_category=1,
-        keywords=search_keywords_for(saved_profile),
+        plan=plan,
     )
 
     saved_jobs = []
@@ -1650,7 +1682,7 @@ def live_discover_and_save_jobs():
             job["title"],
             job["company"],
             job.get("location"),
-        )
+        ) or find_discovered_job_by_url(job.get("job_url"))
 
         if existing_job is not None:
             reason = "Job already discovered"
@@ -1678,6 +1710,24 @@ def live_discover_and_save_jobs():
                 **job,
                 "id": existing_job["id"],
                 "reason": reason,
+            })
+            continue
+
+        # No paid AI analysis for a posting that clearly conflicts with
+        # the candidate's work-arrangement choice, or has no text.
+        conflict = clear_conflict(job, saved_profile)
+
+        if conflict:
+            skipped_jobs.append({
+                **job,
+                "reason": f"Does not fit your preferences: {conflict}",
+            })
+            continue
+
+        if not (job.get("description") or "").strip():
+            skipped_jobs.append({
+                **job,
+                "reason": "The posting has no description to analyze",
             })
             continue
 
@@ -1725,6 +1775,7 @@ def live_discover_and_save_jobs():
             job_url=job["job_url"],
             source=job["source"],
             status=status,
+            search_details=job.get("search_details"),
             **analysis_columns(
                 analysis,
                 saved_profile["resume_text"],
@@ -1740,6 +1791,7 @@ def live_discover_and_save_jobs():
     return {
         "message": "Live internship discovery completed",
         "candidate": saved_profile["name"],
+        "search_plan": plan,
         "jobs_checked": len(jobs),
         "saved_count": len(saved_jobs),
         "skipped_count": len(skipped_jobs),

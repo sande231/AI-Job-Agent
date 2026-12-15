@@ -6,6 +6,8 @@ import {
   isHttpStatus,
 } from "../api";
 import { analysisNotice, hasBreakdown } from "../analysis";
+import PreferenceFit from "../components/PreferenceFit";
+import { planSummary } from "../preferences";
 
 function DiscoverJobsPage({ onViewJob }) {
   const [liveJobs, setLiveJobs] = useState([]);
@@ -49,8 +51,14 @@ function DiscoverJobsPage({ onViewJob }) {
 
       setLiveJobs(result.jobs || []);
 
+      const search = result.search;
+      const searched = search
+        ? ` for "${search.keyword}"${search.where ? ` in ${search.where}` : ""}`
+        : "";
+
       setMessage(
-        `${result.total_jobs || 0} live jobs retrieved.`
+        `${result.total_jobs || 0} live jobs retrieved${searched}. ` +
+          "Preview only - nothing analyzed or saved."
       );
     } catch (err) {
       setError(getErrorMessage(err));
@@ -78,11 +86,14 @@ function DiscoverJobsPage({ onViewJob }) {
       await loadSavedJobs();
 
       setMessage(
-        `Analysis complete. Saved ${
-          result.saved_count ?? 0
-        } jobs and skipped ${
-          result.skipped_count ?? 0
-        }.`
+        [
+          `Analysis complete. Saved ${result.saved_count ?? 0} jobs and skipped ${
+            result.skipped_count ?? 0
+          }.`,
+          planSummary(result.search_plan),
+        ]
+          .filter(Boolean)
+          .join(" ")
       );
     } catch (err) {
       setMessage("");
@@ -243,6 +254,8 @@ function DiscoverJobsPage({ onViewJob }) {
                     <span>Match</span>
                   </div>
                 </div>
+
+                <PreferenceFit fit={job.preference_fit} />
 
                 {analysisNotice(job) && (
                   <div
@@ -488,6 +501,8 @@ function DiscoverJobsPage({ onViewJob }) {
                     {job.location ||
                       "Location not provided"}
                   </p>
+
+                  <PreferenceFit fit={job.preference_fit} />
                 </div>
 
                 <div className="discover-job-actions">

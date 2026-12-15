@@ -1105,6 +1105,7 @@ DISCOVERED_JOB_COLUMNS = (
     "analysis_resume_hash",
     "analysis_job_hash",
     "analysis_profile_hash",
+    "search_details",
 )
 
 ANALYSIS_COLUMNS = (
@@ -1164,6 +1165,9 @@ def create_discovered_jobs_table():
         # Fingerprint of the profile facts the AI saw (skills, headline,
         # experience...), so profile edits mark the analysis outdated.
         ("analysis_profile_hash", "TEXT"),
+        # How live discovery found the job (search, location, Adzuna
+        # category / contract) - JSON, used for preference matching.
+        ("search_details", "TEXT"),
     ]
 
     for column_name, column_type in new_columns:
@@ -1199,6 +1203,7 @@ def _discovered_job_from_row(row):
     job = dict(zip(DISCOVERED_JOB_COLUMNS, row))
 
     job["score_breakdown"] = _load_json_dict(job["score_breakdown"])
+    job["search_details"] = _load_json_dict(job.get("search_details"))
 
     for column in DISCOVERED_JOB_JSON_LIST_COLUMNS:
         job[column] = _load_json_list(job[column])
@@ -1228,6 +1233,7 @@ def save_discovered_job_to_db(
     analysis_resume_hash=None,
     analysis_job_hash=None,
     analysis_profile_hash=None,
+    search_details=None,
 ):
     connection = get_connection()
     cursor = connection.cursor()
@@ -1254,9 +1260,10 @@ def save_discovered_job_to_db(
             analysis_model,
             analysis_resume_hash,
             analysis_job_hash,
-            analysis_profile_hash
+            analysis_profile_hash,
+            search_details
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     """, (
         title,
         company,
@@ -1279,6 +1286,7 @@ def save_discovered_job_to_db(
         analysis_resume_hash,
         analysis_job_hash,
         analysis_profile_hash,
+        _to_json(search_details) if search_details else None,
     ))
 
     connection.commit()
@@ -1443,6 +1451,38 @@ def update_discovered_job_description(job_id, description):
 # =========================================================
 # DUPLICATE JOB CHECK
 # =========================================================
+
+def find_discovered_job_by_url(job_url):
+    """
+    The saved job with the same link (tracking parameters after "?"
+    ignored), or None. Never matches an empty link.
+    """
+    base = (job_url or "").split("?")[0].split("#")[0].rstrip("/")
+
+    if not base:
+        return None
+
+    connection = get_connection()
+
+    try:
+        row = connection.execute(f"""
+            SELECT {", ".join(DISCOVERED_JOB_COLUMNS)}
+            FROM discovered_jobs
+            WHERE LOWER(job_url) = LOWER(?)
+               OR LOWER(job_url) LIKE LOWER(?) ESCAPE '\\'
+            ORDER BY id
+            LIMIT 1
+        """, (base, _like_prefix(base) + "?%")).fetchone()
+    finally:
+        connection.close()
+
+    return _discovered_job_from_row(row) if row else None
+
+
+def _like_prefix(text):
+    """Escape LIKE wildcards so a URL is matched literally."""
+    return text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
 
 def find_discovered_job(
     title,

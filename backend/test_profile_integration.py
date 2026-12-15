@@ -23,11 +23,8 @@ from services.ai_candidate import (
     ai_profile_fingerprint,
     candidate_text_for_ai,
 )
-from services.job_discovery_service import (
-    DEFAULT_SEARCH_KEYWORDS,
-    MAX_SEARCH_KEYWORDS,
-    search_keywords_for,
-)
+from services.job_discovery_service import MAX_SEARCH_KEYWORDS
+from services.job_preferences import DEFAULT_SEARCH_KEYWORDS, search_keywords_for
 from test_candidate_profile import (
     EMAIL,
     FULL_RESUME,
@@ -394,8 +391,8 @@ def test_search_keywords_are_capped_so_costs_do_not_grow():
 def test_live_discovery_searches_preferred_titles(uploaded, monkeypatch, main_module):
     searched = []
 
-    def fake_search(results_per_category, keywords=None):
-        searched.append(keywords)
+    def fake_search(results_per_category, plan=None, **_):
+        searched.append([search["keyword"] for search in plan["searches"]])
         return []
 
     monkeypatch.setattr(main_module, "search_multiple_internship_categories", fake_search)
@@ -406,7 +403,8 @@ def test_live_discovery_searches_preferred_titles(uploaded, monkeypatch, main_mo
 
     assert searched == [
         list(DEFAULT_SEARCH_KEYWORDS),
-        ["Platform Tooling Apprentice intern"],
+        # In the preferred location, plus remote jobs anywhere.
+        ["Platform Tooling Apprentice intern", "Platform Tooling Apprentice intern remote"],
     ]
 
 

@@ -5,6 +5,11 @@ import requests
 from dotenv import load_dotenv
 
 from errors import ServiceNotConfiguredError
+from services.job_preferences import (
+    DEFAULT_SEARCH_KEYWORDS,
+    MAX_SEARCHES,
+    search_keywords_for,
+)
 
 
 load_dotenv()
@@ -66,6 +71,8 @@ def get_sample_internships():
 def search_internships(
     keyword="software engineering intern",
     results_per_page=10,
+    where=None,
+    extra_params=None,
 ):
     if not ADZUNA_APP_ID or not ADZUNA_APP_KEY:
         # The variable names go to the server log only.
@@ -88,6 +95,15 @@ def search_internships(
         "content-type": "application/json",
     }
 
+    # Only filters listed in the Adzuna documentation (see
+    # services/job_preferences.py).
+    if where:
+        params["where"] = where
+
+    for name in ("full_time", "what_exclude"):
+        if extra_params and name in extra_params:
+            params[name] = extra_params[name]
+
     response = requests.get(
         url,
         params=params,
@@ -103,6 +119,7 @@ def search_internships(
     for job in data.get("results", []):
         company_data = job.get("company") or {}
         location_data = job.get("location") or {}
+        category_data = job.get("category") or {}
 
         discovered_jobs.append({
             "title": job.get(
@@ -126,87 +143,81 @@ def search_internships(
                 "",
             ),
             "source": "Adzuna",
+            # How it was found and what Adzuna says about it - used to
+            # tell confirmed preference matches from unknowns.
+            "search_details": {
+                "keyword": keyword,
+                "where": where,
+                "category": category_data.get("label"),
+                "contract_time": job.get("contract_time"),
+                "contract_type": job.get("contract_type"),
+            },
         })
 
     return discovered_jobs
 
-DEFAULT_SEARCH_KEYWORDS = (
-    "software engineering intern",
-    "AI intern",
-    "machine learning intern",
-    "generative AI intern",
-)
-
-# Each keyword is one Adzuna search, and each new job found is one AI
-# analysis - so the candidate's titles never cost more than the defaults.
-MAX_SEARCH_KEYWORDS = len(DEFAULT_SEARCH_KEYWORDS)
+# Kept for callers of the older name.
+MAX_SEARCH_KEYWORDS = MAX_SEARCHES
 
 
-def search_keywords_for(profile):
-    """
-    The Adzuna search terms for a candidate: their preferred job titles
-    (Profile page), or the default internship searches when they set
-    none. With only "Internship" chosen, "intern" is added to a title
-    that does not already say so. At most MAX_SEARCH_KEYWORDS.
-    """
-    titles = (profile or {}).get("preferred_job_titles") or []
-    employment_types = (profile or {}).get("employment_types") or []
-    internship_only = list(employment_types) == ["Internship"]
+def normalized_job_url(url):
+    """The job link without tracking parameters (?se=..., &v=...)."""
+    return (url or "").split("?")[0].split("#")[0].rstrip("/").lower()
 
-    keywords = []
-    seen = set()
 
-    for title in titles:
-        if not isinstance(title, str):
-            continue
-
-        keyword = " ".join(title.split())
-
-        if not keyword:
-            continue
-
-        if internship_only and "intern" not in keyword.lower():
-            keyword = f"{keyword} intern"
-
-        if keyword.lower() in seen:
-            continue
-
-        seen.add(keyword.lower())
-        keywords.append(keyword)
-
-        if len(keywords) == MAX_SEARCH_KEYWORDS:
-            break
-
-    return keywords or list(DEFAULT_SEARCH_KEYWORDS)
+def job_identity(job):
+    """Same title, company and location = the same job."""
+    return tuple(
+        " ".join(str(job.get(key) or "").lower().split())
+        for key in ("title", "company", "location")
+    )
 
 
 def search_multiple_internship_categories(
     results_per_category=3,
     keywords=None,
+    plan=None,
 ):
-    keywords = list(keywords or DEFAULT_SEARCH_KEYWORDS)[:MAX_SEARCH_KEYWORDS]
+    """
+    Run the searches of a plan (services/job_preferences.py), or one
+    search per keyword. A job found by several searches, or listed
+    twice with different tracking links, is returned once.
+    """
+    if plan is not None:
+        searches = plan["searches"][:MAX_SEARCHES]
+        extra_params = plan.get("params") or {}
+    else:
+        searches = [
+            {"keyword": keyword, "where": None}
+            for keyword in list(keywords or DEFAULT_SEARCH_KEYWORDS)[:MAX_SEARCHES]
+        ]
+        extra_params = {}
 
     all_jobs = []
     seen_urls = set()
+    seen_jobs = set()
 
-    for keyword in keywords:
+    for search in searches:
         jobs = search_internships(
-            keyword=keyword,
+            keyword=search["keyword"],
             results_per_page=results_per_category,
+            where=search.get("where"),
+            extra_params=extra_params,
         )
 
         for job in jobs:
-            job_url = job.get("job_url")
+            url = normalized_job_url(job.get("job_url"))
 
-            if not job_url:
+            if not url:
                 continue
 
-            if job_url in seen_urls:
+            if url in seen_urls or job_identity(job) in seen_jobs:
                 continue
 
-            seen_urls.add(job_url)
+            seen_urls.add(url)
+            seen_jobs.add(job_identity(job))
 
-            job["search_keyword"] = keyword
+            job["search_keyword"] = search["keyword"]
 
             all_jobs.append(job)
 

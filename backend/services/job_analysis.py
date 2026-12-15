@@ -17,6 +17,8 @@ import hashlib
 import re
 from datetime import datetime, timezone
 
+from services.job_preferences import preference_fit
+
 
 # Statuses reported for a discovered job's saved analysis.
 ANALYSIS_COMPLETE = "complete"      # breakdown + details saved
@@ -167,6 +169,7 @@ def _profile_changed(job, profile_hash, profile_updated_at):
 
 def describe_job(
     job, current_resume_text, profile_hash=None, profile_updated_at=None,
+    preferences=None,
 ):
     """
     A discovered job for the API: the saved row plus
@@ -196,6 +199,9 @@ def describe_job(
     described["analysis_outdated"] = (
         None if reasons is None else len(reasons) > 0
     )
+
+    # match / conflict / unknown per job preference (never guessed).
+    described["preference_fit"] = preference_fit(job, preferences or {})
 
     return described
 

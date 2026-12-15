@@ -6,6 +6,7 @@ import {
   analysisNotice,
   hasBreakdown,
 } from "../analysis";
+import PreferenceFit from "../components/PreferenceFit";
 
 function JobDetailsPage({
   job,
@@ -215,6 +216,8 @@ function JobDetailsPage({
               {notice.text}
             </div>
           )}
+
+          <PreferenceFit fit={currentJob.preference_fit} />
         </section>
       )}
 

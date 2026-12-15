@@ -925,7 +925,7 @@ def test_live_discovery_skips_jobs_whose_ai_analysis_failed(
     monkeypatch.setattr(
         main_module,
         "search_multiple_internship_categories",
-        lambda results_per_category, keywords=None: [{
+        lambda results_per_category, **search: [{
             "title": "AI Intern",
             "company": "Example Tech",
             "description": "Python",

@@ -830,7 +830,7 @@ def test_every_endpoint_sees_the_same_profile(
     monkeypatch.setattr(
         main_module,
         "search_multiple_internship_categories",
-        lambda results_per_category, keywords=None: [{
+        lambda results_per_category, **search: [{
             "title": "AI Intern", "company": "New Co",
             "description": "Python", "location": "Remote",
             "job_url": "https://www.adzuna.com/details/9",
@@ -878,7 +878,7 @@ def test_ai_requests_never_contain_personal_details(
     monkeypatch.setattr(
         main_module,
         "search_multiple_internship_categories",
-        lambda results_per_category, keywords=None: [{
+        lambda results_per_category, **search: [{
             "title": "AI Intern", "company": "New Co",
             "description": "Python", "location": "Remote",
             "job_url": "https://www.adzuna.com/details/9",

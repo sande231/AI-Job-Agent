@@ -135,7 +135,7 @@ def fake_adzuna(monkeypatch, main_module, jobs):
     monkeypatch.setattr(
         main_module,
         "search_multiple_internship_categories",
-        lambda results_per_category, keywords=None: [dict(job) for job in jobs],
+        lambda results_per_category, **search: [dict(job) for job in jobs],
     )
 
 

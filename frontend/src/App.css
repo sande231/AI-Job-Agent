@@ -2740,3 +2740,56 @@ textarea.profile-input {
 .profile-conflict {
   margin: -4px 0 12px;
 }
+
+/* Fit with job preferences (Discover / job details) */
+.preference-fit {
+  margin: 10px 0;
+}
+
+.preference-fit ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.preference-fit-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 5px 9px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 12px;
+  text-align: left;
+}
+
+.preference-fit-item.match {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #065f46;
+}
+
+.preference-fit-item.conflict {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+
+.preference-fit-item.unknown {
+  background: #f8fafc;
+  border-style: dashed;
+  color: #475569;
+}
+
+.preference-fit-detail {
+  font-size: 11px;
+  opacity: 0.9;
+  overflow-wrap: anywhere;
+}
