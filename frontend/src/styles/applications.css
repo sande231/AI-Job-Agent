@@ -32,7 +32,11 @@
   gap: var(--space-1);
 }
 
+/* position: relative keeps the screen-reader hint inside the chip; the
+   chips scroll sideways on phones and an escaped absolute element would
+   widen the whole page. */
 .app-summary-item {
+  position: relative;
   display: flex;
   flex: 1 1 92px;
   flex-direction: column;
@@ -100,7 +104,7 @@
 }
 
 .app-summary-note {
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary); /* muted fails AA on the tinted chip */
   font-weight: 500;
 }
 
@@ -527,6 +531,12 @@ button.next-action-item:focus-visible {
 
 .app-row.is-selected {
   background: var(--color-primary-soft);
+}
+
+/* Muted text on the tinted selected row needs the darker shade for AA. */
+.app-row.is-selected .cell-muted,
+.app-card.is-selected .cell-muted {
+  color: var(--color-text-secondary);
 }
 
 .app-row.is-selected > :first-child {
@@ -1753,4 +1763,10 @@ textarea.field-input {
     flex: 1 1 0;
     min-height: 44px;
   }
+}
+
+/* The "Not analyzed" screen-reader text of a short match pill stays inside it. */
+.app-table .match-pill,
+.app-card .match-pill {
+  position: relative;
 }

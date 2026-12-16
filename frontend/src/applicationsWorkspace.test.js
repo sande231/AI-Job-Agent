@@ -336,3 +336,9 @@ test("Dashboard cards and the pipeline chart open matching application filters",
   const page = read("./pages/ApplicationsPage.jsx");
   assert.match(page, /return linked \? remember\("applications:filters", linked\) : recall\("applications:filters", DEFAULT_FILTERS\);/);
 });
+
+test("phones: screen-reader hints stay inside the scrolling summary chips (no page-wide overflow)", () => {
+  const css = read("./styles/applications.css");
+  assert.match(css, /\.app-summary-item \{\n  position: relative;/);
+  assert.match(css, /\.app-table \.match-pill,\n\.app-card \.match-pill \{\n  position: relative;/);
+});

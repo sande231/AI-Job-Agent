@@ -1355,6 +1355,127 @@ Always keep final application submission under user control.
 
 ---
 
+## Phase 2C (2026-12-15): application tracker and Kanban board
+
+Same branch `phase2-ui-redesign`, local only. Commits: `2887410` (2B
+follow-ups), `f729a99` (tracker logic), `22a7aa8` (workspace, table,
+list, details drawer), `5584466` (Kanban board), `356f20b` (Dashboard
+links), plus a final commit with phone/contrast fixes and this note.
+Frontend only: no backend, API, database, scoring or lifecycle change.
+Interviews and Profile were not redesigned.
+
+**Logic** (`frontend/src/applications.js`, pure and unit-tested)
+
+- Filters (search on company / title / location, statuses, Submitted
+  at any stage, AI match bands, applied-date range, deadline, interview,
+  missing applied date, needs review), sort presets and column sorts
+  (missing values last), pagination (50), summary counts, board
+  columns, key dates, next actions, transition plans, Dashboard links
+  (`filtersForLink`), duplicate check for manual adds.
+- `planStatusChange` / `boardDropState` / `moveOptions` mirror the
+  backend rules so the UI never sends a request the server would
+  refuse: Saved/Preparing -> a submitted status goes through Mark as
+  Applied (date picker, today by default, no future dates, not before
+  2000); moving back to Saved/Preparing asks first and says the
+  applied date will be cleared; Withdrawn asks first and keeps the
+  date; older (legacy) statuses can be moved out but never into.
+- Next actions are deterministic per status and only use stored data
+  (deadline, interview date, applied date, notes, review flags). No
+  emails are sent and nothing is submitted.
+
+**Data hook** (`useApplications.js`)
+
+- Reads `GET /applications` and `GET /applications/status-review`
+  only, on mount and on Refresh. Each mutation is refused while the
+  same record is saving, applied optimistically, then confirmed by a
+  refresh; a failure restores the record and shows an inline message
+  (one message slot; a newer result replaces an older error). A 404
+  refreshes the list. `generate-materials` is the only AI request and
+  runs only from its button ("Uses AI credits").
+
+**Workspace** (`pages/ApplicationsPage.jsx`, `components/applications/`)
+
+- Shared header (no page title or Refresh), summary chips that filter
+  (Submitted counts every sent application and is marked "all
+  stages"; it is a separate filter from the Applied status), toolbar
+  (search, Filters drawer / phone bottom sheet, Sort, Table / Board /
+  List switch, results count, removable chips, Review statuses with a
+  count, Add application). View and sort are stored in localStorage
+  (`jobAgent.applications.view.v1`, nothing else); filters are kept in
+  memory while the app is open.
+- Table: sticky header, sortable columns with `aria-sort`, optional
+  columns appear as the container grows (applied 720px, next action
+  910px, deadline 1000px, interview 1150px, location 1280px),
+  "Missing" for submitted records with no date, "Not analyzed" / "—"
+  for no score. Phones never get the table (List and Board only).
+- Board: 8 lifecycle columns (+ "Older status" when present) with icon,
+  label and count; native drag and drop (no new dependency) that uses
+  the same transition plan as the menus; refused columns say why while
+  dragging; cancel or failure leaves the card where it was; a saving
+  card cannot be dragged again. Each card's actions menu (Move to) is
+  the keyboard / touch alternative. The board scrolls inside itself;
+  on phones one column per swipe.
+- Details drawer (right side from 768px, full screen with Back on
+  phones): Overview, Status and dates, AI analysis (reuses the 2B
+  components; GET only), Preparation (the existing
+  FormAssistancePanel, unchanged, only before applying), Interview
+  (date and time; saving also sets status Interview, as the backend
+  does), Notes (Save / Cancel, unsaved indicator, leave-confirmation),
+  Application materials (marked "Uses AI credits", never automatic,
+  says the result is not saved), More actions (review, original
+  posting, delete with confirmation in a separate danger zone). No
+  status history is shown because none is stored.
+- Status review panel: read-only list of the backend's flags with
+  "Open record" and "Show N in the list"; nothing is changed
+  automatically.
+- Add application: title, company, description required; always
+  created as Saved with no applied date; warns about a likely
+  duplicate before adding.
+- All `alert()` / `confirm()` calls are replaced by inline messages and
+  `ConfirmDialog` (`role=alertdialog`, Cancel focused). Dialog focus
+  handling supports stacked dialogs (`useDialogFocus`).
+- The old ApplicationsPage `set-state-in-effect` lint warning is gone
+  (fixed, not suppressed).
+
+**Dashboard links**: Applications Submitted and Response Rate open
+Applications filtered to "Submitted (any stage)"; Saved Jobs opens
+Saved + Preparing; a pipeline bar opens that status. Interviews still
+goes to the Interviews page.
+
+**Results (2026-12-15)**
+
+- Frontend tests: 279 passed (`applications.test.js`,
+  `applicationsWorkspace.test.js`, updated FormAssistancePanel and
+  smallFixes tests). Backend tests: 606 passed. Lint: 0 errors, 2
+  older warnings (InterviewsPage, ProfilePage). Build passes.
+  `npm audit`: 0 vulnerabilities. Every commit was checked out from
+  `git archive` and tested and built on its own.
+- Browser checks on a temporary copy with isolated synthetic databases
+  and fake AI / job board / blocked Gmail: 48 workspace flow checks,
+  21 board checks, 45 width / scenario / state checks (375, 390, 768,
+  1024, 1280, 1366, 1440, 1920; 0, 1, 15 and 120 applications; loading;
+  failed request; Dashboard links), 76 Discover regression checks, 13
+  Step 0 checks; WCAG AA contrast scan of table, board, list, drawer
+  and review panel on desktop and phone. Zero AI, job-board or Gmail
+  requests; no browser dialogs; no console errors.
+- Screenshots (synthetic data, outside the repo):
+  `/Users/sandeep/AI-Job-Agent-review/phase2c-screenshots-2026-12-15/`.
+
+**Known issues after Phase 2C**
+
+1. The backend keeps no status history, so the drawer shows only the
+   current status and stored dates.
+2. Drag and drop uses the HTML5 API, which phones do not support; on
+   touch screens the card menu (Move to) is the way to move a card.
+3. Filters are remembered only in memory; a browser reload resets them
+   (view and sort persist).
+4. The older application card styles in `App.css` are no longer used
+   by any component (kept because `smallFixes.test.js` reads them;
+   remove in cleanup together with the test).
+5. Generated materials are not stored by the backend; they are lost
+   when the drawer closes (the drawer says so).
+6. Interviews and Profile still use the older styles (Phase 2D+).
+
 # 29. Immediate Next Task
 
 Before changing anything, inspect these files:
