@@ -25,6 +25,7 @@ from datetime import date, datetime
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from services.ai_service import USER_INPUT_REQUIRED, SENSITIVE_TOPIC_PATTERNS
+from services.claim_guard import guard_personal_claims, replacement_warning
 from services.interview_dates import has_passed, is_upcoming, parse_interview_date
 
 
@@ -428,8 +429,10 @@ def sanitize_generated_questions(result, resume_text, allowed_categories=QUESTIO
     The AI's questions, made safe to store:
     - only known categories and plain text within the limits,
     - no question or suggestion about a private topic (dropped),
-    - a warning when a suggestion contains a number that is not in the
-      resume (it may be invented - the user must check it).
+    - personal claims the resume and profile do not support (results,
+      numbers, employers, degrees, certifications, awards, length of
+      experience) are replaced with placeholders, with a warning.
+      Technical facts ("COUNT(*) > 1") are not changed.
     Returns (questions, dropped_count).
     """
     items = result.get("questions") if isinstance(result, dict) else None
@@ -475,15 +478,13 @@ def sanitize_generated_questions(result, resume_text, allowed_categories=QUESTIO
         seen.add(key)
         counts[category] = counts.get(category, 0) + 1
         warnings = []
-        numbers = unverified_numbers(suggestion, resume_text)
+        # Personal results, employers, degrees and the like that the
+        # candidate's material does not support become placeholders.
+        suggestion, replacements = guard_personal_claims(suggestion, resume_text)
+        warning = replacement_warning(replacements)
 
-        if numbers:
-            warnings.append({
-                "kind": "unverified_number",
-                "message": "This suggestion contains "
-                + ", ".join(numbers)
-                + ", which is not in your resume. Replace it with a real figure or remove it.",
-            })
+        if warning:
+            warnings.append(warning)
 
         kept.append({"category": category, "question": question, "hint": hint, "ai_suggestion": suggestion, "ai_warnings": warnings})
 

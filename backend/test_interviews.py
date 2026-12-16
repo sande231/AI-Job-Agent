@@ -547,8 +547,10 @@ def test_generation_adds_questions_and_never_touches_saved_answers(client, profi
     assert "Do you need visa sponsorship?" not in questions, "private topics are dropped"
     technical = questions["How would you index a slow query?"]
     assert technical["source"] == "ai" and technical["answer"] == ""
-    assert technical["ai_suggestion"].startswith("I improved speed by 40%")
-    assert technical["ai_warnings"][0]["kind"] == "unverified_number"
+    # An unsupported personal result is replaced, not just flagged.
+    assert technical["ai_suggestion"].startswith("I improved speed by [your real result]")
+    assert "40%" not in technical["ai_suggestion"]
+    assert technical["ai_warnings"][0]["kind"] == "claim_replaced"
     assert "40%" in technical["ai_warnings"][0]["message"]
 
     prompt = ai.prompts[0]
