@@ -1,894 +1,416 @@
-import { useEffect, useState } from "react";
-import CollapsiblePanel from "../components/CollapsiblePanel";
-import { useNarrowScreen } from "../useNarrowScreen";
-import { interviewSummary, notesSummary } from "../panelSummaries";
-import { formatInterviewDate } from "../interviewDates";
-import { countLabel } from "../text";
+import { useState } from "react";
+import { AlertCircle, AlertTriangle, CheckCircle2, Info, Plus, Search, SearchX, X } from "lucide-react";
 
 import {
-  apiRequest,
-  getErrorMessage,
-  isHttpStatus,
-} from "../api";
-import {
-  STATUSES,
-  canMarkAsApplied,
-  countByStatus,
+  DEFAULT_FILTERS,
+  DEFAULT_SORT,
+  VIEWS,
   filterApplications,
-  isSubmitted,
-  statusClass,
-  statusOptions,
-  todayIso,
-} from "../lifecycle";
-import FormAssistancePanel from "../components/FormAssistancePanel";
+  filtersForLink,
+  nextSort,
+  paginate,
+  planStatusChange,
+  sanitizeViewPrefs,
+  sortApplications,
+} from "../applications";
+import AddApplicationDialog from "../components/applications/AddApplicationDialog";
+import ApplicationCard from "../components/applications/ApplicationCard";
+import ApplicationDetailsDrawer from "../components/applications/ApplicationDetailsDrawer";
+import ApplicationFilters from "../components/applications/ApplicationFilters";
+import ApplicationSummary from "../components/applications/ApplicationSummary";
+import ApplicationTable from "../components/applications/ApplicationTable";
+import ApplicationsToolbar from "../components/applications/ApplicationsToolbar";
+import MarkAppliedDialog from "../components/applications/MarkAppliedDialog";
+import Pagination from "../components/applications/Pagination";
+import StatusReviewPanel from "../components/applications/StatusReviewPanel";
+import Button from "../components/ui/Button";
+import ConfirmDialog from "../components/ui/ConfirmDialog";
+import EmptyState from "../components/ui/EmptyState";
+import { SkeletonBlock } from "../components/ui/LoadingSkeleton";
+import { readPref, writePref } from "../localPrefs";
 import { recall, remember } from "../pageMemory";
+import { confirmLeave } from "../unsavedChanges";
+import { useApplications } from "../useApplications";
+import { PHONE_QUERY, useMediaQuery } from "../useMediaQuery";
 
-function ApplicationsPage({ onViewAnalysis }) {
-  const narrowScreen = useNarrowScreen();
-  const [applications, setApplications] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+const PREFS_KEY = "applications.view.v1";
+const DEFAULT_PREFS = { view: "table", sort: DEFAULT_SORT };
+const PAGE_VIEWS = VIEWS.filter((view) => view.id !== "board");
+const PHONE_VIEWS = PAGE_VIEWS.filter((view) => view.id !== "table");
+const MESSAGE_ICONS = { success: CheckCircle2, error: AlertTriangle, warning: AlertTriangle, info: Info };
 
-  const [interviewDates, setInterviewDates] = useState({});
-  const [notesDrafts, setNotesDrafts] = useState({});
-
-  const [updatingStatusId, setUpdatingStatusId] = useState(null);
-  const [schedulingInterviewId, setSchedulingInterviewId] = useState(null);
-  const [savingNotesId, setSavingNotesId] = useState(null);
-  const [deletingId, setDeletingId] = useState(null);
-  const [generatingMaterialsId, setGeneratingMaterialsId] =
-    useState(null);
-
-  const [applicationMaterials, setApplicationMaterials] =
-    useState({});
-
-  // Kept while the app is open, so "Back" from a job's analysis returns
-  // to the same filter.
-  const [statusFilter, setStatusFilterState] = useState(() => recall("applications:statusFilter", "All"));
-  const setStatusFilter = (value) => setStatusFilterState(remember("applications:statusFilter", value));
-  const [appliedDates, setAppliedDates] = useState({});
-  const [markingAppliedId, setMarkingAppliedId] = useState(null);
-  const [correctingDateId, setCorrectingDateId] = useState(null);
-
-  // Form Assistance: one panel open at a time. Work in a closed panel
-  // is kept (see formAssistance.js), so switching does not lose it.
-  const [openPanelId, setOpenPanelId] = useState(null);
-  const [markingPreparingId, setMarkingPreparingId] = useState(null);
-
-  const [review, setReview] = useState(null);
-  const [reviewLoading, setReviewLoading] = useState(false);
-  const [reviewError, setReviewError] = useState("");
-
-  const loadApplications = async () => {
-    try {
-      setLoading(true);
-      setError("");
-
-      const data = await apiRequest("/applications");
-
-      setApplications(data.applications || []);
-    } catch (err) {
-      setError(getErrorMessage(err));
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    loadApplications();
-  }, []);
-
-  const handleStatusChange = async (
-    applicationId,
-    newStatus
-  ) => {
-    try {
-      setUpdatingStatusId(applicationId);
-
-      await apiRequest(`/applications/${applicationId}/status`, {
-        method: "PUT",
-        body: { status: newStatus },
-      });
-
-      await loadApplications();
-    } catch (err) {
-      alert(getErrorMessage(err));
-    } finally {
-      setUpdatingStatusId(null);
-    }
-  };
-
-  // The user confirms they applied themselves. Nothing is submitted
-  // from here - this only updates the tracker.
-  const handleMarkApplied = async (application) => {
-    const dateApplied =
-      appliedDates[application.id] || todayIso();
-
-    const confirmed = window.confirm(
-      `Mark "${application.title}" at ${application.company} as ` +
-        `applied on ${dateApplied}?\n\nOnly do this after you have ` +
-        "submitted the application yourself. Nothing is sent from " +
-        "this app."
-    );
-
-    if (!confirmed) {
-      return;
-    }
-
-    try {
-      setMarkingAppliedId(application.id);
-
-      await apiRequest(
-        `/applications/${application.id}/mark-applied`,
-        {
-          method: "POST",
-          body: { date_applied: dateApplied },
-        }
-      );
-    } catch (err) {
-      alert(getErrorMessage(err));
-    } finally {
-      setMarkingAppliedId(null);
-      await loadApplications();
-    }
-  };
-
-  const handleCorrectDate = async (application) => {
-    const dateApplied = appliedDates[application.id];
-
-    if (!dateApplied) {
-      alert("Please choose the date you applied.");
-      return;
-    }
-
-    try {
-      setCorrectingDateId(application.id);
-
-      await apiRequest(
-        `/applications/${application.id}/applied-date`,
-        {
-          method: "PUT",
-          body: { date_applied: dateApplied },
-        }
-      );
-
-      setAppliedDates((previous) => ({
-        ...previous,
-        [application.id]: "",
-      }));
-
-      await loadApplications();
-    } catch (err) {
-      alert(getErrorMessage(err));
-    } finally {
-      setCorrectingDateId(null);
-    }
-  };
-
-  // Only shows/hides the panel. Opening it changes nothing on the
-  // server (no status change, no AI request).
-  const togglePreparePanel = (applicationId) => {
-    setOpenPanelId((current) =>
-      current === applicationId ? null : applicationId
-    );
-  };
-
-  // Explicit button inside the panel - opening it changes nothing.
-  const handleMarkPreparing = async (applicationId) => {
-    try {
-      setMarkingPreparingId(applicationId);
-
-      await apiRequest(`/applications/${applicationId}/status`, {
-        method: "PUT",
-        body: { status: "Preparing" },
-      });
-
-      await loadApplications();
-    } catch (err) {
-      alert(getErrorMessage(err));
-    } finally {
-      setMarkingPreparingId(null);
-    }
-  };
-
-  // Read-only: lists applications whose saved status may be wrong.
-  const loadReview = async () => {
-    try {
-      setReviewLoading(true);
-      setReviewError("");
-
-      setReview(
-        await apiRequest("/applications/status-review")
-      );
-    } catch (err) {
-      setReviewError(getErrorMessage(err));
-    } finally {
-      setReviewLoading(false);
-    }
-  };
-
-  const counts = countByStatus(applications);
-  const visibleApplications = filterApplications(
-    applications,
-    statusFilter
+function LoadingState() {
+  return (
+    <div className="app-loading" role="status" aria-busy="true">
+      <span className="sr-only">Loading applications...</span>
+      <div className="app-summary" aria-hidden="true">
+        {[0, 1, 2, 3, 4, 5].map((key) => (
+          <SkeletonBlock key={key} width={112} height={56} radius={12} />
+        ))}
+      </div>
+      <div className="app-table-wrap is-skeleton" aria-hidden="true">
+        {[0, 1, 2, 3, 4, 5].map((key) => (
+          <div key={key} className="app-skeleton-row">
+            <SkeletonBlock width={32} height={32} radius={8} />
+            <SkeletonBlock width="18%" height={14} />
+            <SkeletonBlock width="30%" height={14} />
+            <SkeletonBlock width={48} height={20} radius={999} />
+            <SkeletonBlock width={84} height={20} radius={999} />
+          </div>
+        ))}
+      </div>
+    </div>
   );
+}
 
-  const handleScheduleInterview = async (
-    applicationId
-  ) => {
-    const interviewDate =
-      interviewDates[applicationId];
+// Applications: every tracked application as a table or a compact list,
+// with summary counts, search, filters, sorting and a details drawer.
+//
+// - Nothing here calls the AI on its own. Loading, searching, filtering,
+//   sorting and opening details only read data; the AI runs only from
+//   the buttons that say "Uses AI credits".
+// - Status changes follow the lifecycle rules (applications.js mirrors
+//   the backend; the backend has the last word). Saved/Preparing reach
+//   Applied only through "Mark as Applied", which the user confirms.
+// - Only the chosen view and sort are kept in the browser (localPrefs);
+//   filters are kept in memory while the app is open.
+function ApplicationsPage({ onViewAnalysis, onNavigate = () => {}, link = null }) {
+  const data = useApplications();
+  const phone = useMediaQuery(PHONE_QUERY);
+  const [now] = useState(() => new Date());
+  const [prefs, setPrefs] = useState(() => readPref(PREFS_KEY, (value) => sanitizeViewPrefs(value, DEFAULT_PREFS), DEFAULT_PREFS));
+  const [filters, setFiltersState] = useState(() => (link && filtersForLink(link)) || recall("applications:filters", DEFAULT_FILTERS));
+  const [page, setPage] = useState(1);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [reviewOpen, setReviewOpen] = useState(false);
+  const [addOpen, setAddOpen] = useState(false);
+  const [dialog, setDialog] = useState(null);
+  // The open details drawer. "Back" from the full analysis page reopens it.
+  const [details, setDetails] = useState(() => {
+    const id = recall("applications:reopen", null);
+    remember("applications:reopen", null);
+    return id ? { id, action: null, n: 0 } : null;
+  });
 
-    if (!interviewDate) {
-      alert("Please select an interview date and time.");
+  const setFilters = (next) => {
+    setFiltersState(remember("applications:filters", next));
+    setPage(1);
+  };
+
+  const savePrefs = (patch) => {
+    setPrefs((current) => {
+      const next = { ...current, ...patch };
+      writePref(PREFS_KEY, next);
+      return next;
+    });
+  };
+
+  const setSort = (sort) => {
+    savePrefs({ sort });
+    setPage(1);
+  };
+
+  // Phones never get a desktop-width table: the list stands in for it.
+  const views = phone ? PHONE_VIEWS : PAGE_VIEWS;
+  const view = views.some((option) => option.id === prefs.view) ? prefs.view : "list";
+
+  const applications = data.applications;
+  const reviewItems = data.review.data?.items || [];
+  const reviewIds = new Set(reviewItems.map((item) => item.application_id));
+  const visible = sortApplications(filterApplications(applications, filters, { reviewIds, now }), prefs.sort, now);
+  const paged = paginate(visible, page);
+  const openApplication = details ? applications.find((application) => application.id === details.id) : null;
+
+  // ------------------------------------------------------------ actions
+
+  const openDetails = (application, action = null) => {
+    setDetails((current) => ({ id: application.id, action, n: (current?.n || 0) + 1 }));
+  };
+
+  // Every status change starts here (drawer, menus, board).
+  const requestMove = (application, target) => {
+    const plan = planStatusChange(application, target);
+
+    if (plan.type === "none") {
       return;
     }
 
-    try {
-      setSchedulingInterviewId(applicationId);
-
-      const formattedDate =
-        interviewDate.replace("T", " ") + ":00";
-
-      await apiRequest(`/applications/${applicationId}/interview`, {
-        method: "PUT",
-        body: { interview_date: formattedDate },
-      });
-
-      setInterviewDates((previous) => ({
-        ...previous,
-        [applicationId]: "",
-      }));
-
-      await loadApplications();
-    } catch (err) {
-      alert(getErrorMessage(err));
-    } finally {
-      setSchedulingInterviewId(null);
-    }
-  };
-
-  const handleSaveNotes = async (
-    applicationId
-  ) => {
-    const notes =
-      notesDrafts[applicationId];
-
-    if (notes === undefined) {
-      alert("Please enter notes first.");
+    if (data.isPending(application.id)) {
+      data.announce("info", "The last change to this application is still saving.");
       return;
     }
 
-    try {
-      setSavingNotesId(applicationId);
-
-      await apiRequest(`/applications/${applicationId}/notes`, {
-        method: "PUT",
-        body: { notes },
-      });
-
-      await loadApplications();
-    } catch (err) {
-      alert(getErrorMessage(err));
-    } finally {
-      setSavingNotesId(null);
+    if (plan.type === "blocked") {
+      data.announce("warning", plan.message);
+      return;
     }
+
+    if (plan.type === "mark-applied") {
+      setDialog({ type: "mark-applied", application, busy: false, error: "" });
+      return;
+    }
+
+    if (plan.type === "confirm") {
+      setDialog({ type: "confirm", application, target, plan, busy: false, error: "" });
+      return;
+    }
+
+    data.changeStatus(application, target);
   };
 
-  const handleDeleteApplication = async (
-    applicationId
-  ) => {
-    const confirmed = window.confirm(
-      "Delete this application?"
+  const requestMarkApplied = (application) => requestMove(application, "Applied");
+
+  const requestDelete = (application) => setDialog({ type: "delete", application, busy: false, error: "" });
+
+  const confirmDialog = async (date) => {
+    const { type, application, target } = dialog;
+    setDialog((current) => ({ ...current, busy: true, error: "" }));
+
+    const result =
+      type === "mark-applied"
+        ? await data.markApplied(application, date)
+        : type === "delete"
+          ? await data.remove(application)
+          : await data.changeStatus(application, target);
+
+    if (result.ok || result.gone) {
+      setDialog(null);
+      if (type === "delete") setDetails(null);
+      return;
+    }
+
+    setDialog((current) =>
+      current && { ...current, busy: false, error: result.duplicate ? "Another change to this application is still saving. Try again in a moment." : result.error }
     );
+  };
 
-    if (!confirmed) {
+  const viewAnalysis = (application) => {
+    // The analysis opens as its own page; unsaved notes are asked about first.
+    if (!confirmLeave()) {
       return;
     }
 
-    try {
-      setDeletingId(applicationId);
-
-      await apiRequest(`/applications/${applicationId}`, {
-        method: "DELETE",
-      });
-
-      await loadApplications();
-    } catch (err) {
-      // Already deleted (e.g. in another tab): just refresh the list.
-      if (isHttpStatus(err, 404)) {
-        await loadApplications();
-        return;
-      }
-
-      alert(getErrorMessage(err));
-    } finally {
-      setDeletingId(null);
-    }
+    remember("applications:reopen", application.id);
+    onViewAnalysis?.(application);
   };
 
-  const handleGenerateMaterials = async (
-    applicationId
-  ) => {
-    try {
-      setGeneratingMaterialsId(applicationId);
-
-      const result = await apiRequest(
-        `/applications/${applicationId}/generate-materials`,
-        { method: "POST" }
-      );
-
-      setApplicationMaterials((previous) => ({
-        ...previous,
-        [applicationId]: result.materials,
-      }));
-    } catch (err) {
-      alert(getErrorMessage(err));
-    } finally {
-      setGeneratingMaterialsId(null);
-    }
+  const openReview = () => {
+    setReviewOpen(true);
+    data.loadReview();
   };
+
+  const onSummary = (item, active) => {
+    setFilters(active ? { ...filters, statuses: [], submitted: false } : { ...filters, ...item.patch });
+  };
+
+  // ------------------------------------------------------------ content
+
+  let content;
+
+  if (data.status === "loading" && applications.length === 0) {
+    content = <LoadingState />;
+  } else if (data.status === "error") {
+    content = (
+      <EmptyState
+        tone="error"
+        icon={AlertCircle}
+        title="Could not load your applications"
+        description={data.error}
+        action={<Button onClick={() => data.refresh({ showLoading: true })}>Try again</Button>}
+      />
+    );
+  } else if (applications.length === 0) {
+    content = (
+      <EmptyState
+        icon={Search}
+        title="No applications yet"
+        description="Save a job from Discover Jobs, or add one you found elsewhere. It starts as Saved until you mark it as applied."
+        action={
+          <div className="empty-actions">
+            <Button variant="primary" icon={Search} onClick={() => onNavigate("discover")}>
+              Discover jobs
+            </Button>
+            <Button variant="secondary" icon={Plus} onClick={() => setAddOpen(true)}>
+              Add application
+            </Button>
+          </div>
+        }
+      />
+    );
+  } else if (visible.length === 0) {
+    content = (
+      <EmptyState
+        icon={SearchX}
+        title="No applications match"
+        description="Try removing a filter or changing the search."
+        action={<Button onClick={() => setFilters({ ...DEFAULT_FILTERS })}>Clear filters</Button>}
+      />
+    );
+  } else {
+    const shared = {
+      now,
+      onOpen: openDetails,
+      onMove: requestMove,
+      onDelete: requestDelete,
+    };
+
+    content = (
+      <>
+        {view === "table" ? (
+          <ApplicationTable
+            applications={paged.items}
+            sort={prefs.sort}
+            onSort={(key) => setSort(nextSort(prefs.sort, key))}
+            isPending={data.isPending}
+            selectedId={details?.id}
+            {...shared}
+          />
+        ) : (
+          <ul className="app-list" aria-label="Applications">
+            {paged.items.map((application) => (
+              <li key={application.id}>
+                <ApplicationCard application={application} busy={data.isPending(application.id)} selected={application.id === details?.id} {...shared} />
+              </li>
+            ))}
+          </ul>
+        )}
+        <Pagination {...paged} total={visible.length} onPage={setPage} />
+      </>
+    );
+  }
+
+  const MessageIcon = data.message ? MESSAGE_ICONS[data.message.tone] || Info : null;
+  const showWorkspace = applications.length > 0;
 
   return (
-    <div className="page">
-      <div className="page-header dashboard-page-header">
-        <div>
-          <h1>Applications</h1>
-          <p>
-            Track and manage every stage of your job
-            applications.
-          </p>
-        </div>
+    <div className="applications-page">
+      <h1 className="sr-only">Applications</h1>
 
-        <button
-          className="dashboard-refresh"
-          onClick={loadApplications}
-          disabled={loading}
-        >
-          {loading ? "Refreshing..." : "Refresh"}
-        </button>
-      </div>
+      {showWorkspace && <ApplicationSummary applications={applications} filters={filters} onSelect={onSummary} />}
 
-      {error && (
-        <div className="discovery-error">
-          {error}
+      {showWorkspace && (
+        <ApplicationsToolbar
+          filters={filters}
+          onFiltersChange={setFilters}
+          sort={prefs.sort}
+          onSortChange={setSort}
+          view={view}
+          views={views}
+          onViewChange={(id) => savePrefs({ view: id })}
+          onOpenFilters={() => setFiltersOpen(true)}
+          filtersOpen={filtersOpen}
+          onReview={openReview}
+          reviewCount={data.review.data?.flagged || 0}
+          onAdd={() => setAddOpen(true)}
+          shown={visible.length}
+          total={applications.length}
+        />
+      )}
+
+      {data.message && (
+        <div key={data.message.id} className={`app-message tone-${data.message.tone}`} role={data.message.tone === "error" || data.message.tone === "warning" ? "alert" : "status"}>
+          <MessageIcon size={16} aria-hidden="true" />
+          <span>{data.message.text}</span>
+          <button type="button" className="app-message-close" onClick={() => data.announce(null, "")}>
+            <X size={14} aria-hidden="true" />
+            <span className="sr-only">Dismiss message</span>
+          </button>
         </div>
       )}
 
-      {applications.length > 0 && (
-        <div
-          className="status-filter-bar"
-          role="group"
-          aria-label="Filter by status"
-        >
-          {["All", ...STATUSES].map((status) => (
-            <button
-              key={status}
-              className={
-                statusFilter === status
-                  ? "status-filter active"
-                  : "status-filter"
-              }
-              onClick={() => setStatusFilter(status)}
-              aria-pressed={statusFilter === status}
-            >
-              {status} ({counts[status] ?? 0})
-            </button>
-          ))}
-        </div>
+      {data.error && applications.length > 0 && (
+        <p className="detail-notice tone-warning" role="alert">
+          <AlertTriangle size={16} aria-hidden="true" />
+          Could not refresh the list: {data.error}
+        </p>
       )}
 
-      <section className="status-review-panel">
-        <div>
-          <h3>Check older statuses</h3>
-          <p>
-            Lists applications whose saved status may be wrong -
-            for example jobs an older version marked "Applied"
-            just because they were moved from Discover Jobs.
-            Nothing is changed automatically.
-          </p>
-        </div>
+      <div className={`app-content is-${view}`}>{content}</div>
 
-        <button
-          className="secondary-button"
-          onClick={loadReview}
-          disabled={reviewLoading}
-        >
-          {reviewLoading ? "Checking..." : "Review Statuses"}
-        </button>
+      <ApplicationFilters
+        open={filtersOpen}
+        onClose={() => setFiltersOpen(false)}
+        filters={filters}
+        applications={applications}
+        onChange={setFilters}
+        shown={visible.length}
+        reviewAvailable={data.review.status === "ready"}
+      />
 
-        {reviewError && (
-          <div className="discovery-error">{reviewError}</div>
-        )}
+      <StatusReviewPanel
+        open={reviewOpen}
+        review={data.review}
+        onReload={() => data.loadReview()}
+        onClose={() => setReviewOpen(false)}
+        onOpenApplication={(id) => {
+          setReviewOpen(false);
+          const application = applications.find((item) => item.id === id);
+          if (application) openDetails(application, "review");
+        }}
+        onShowInList={() => {
+          setReviewOpen(false);
+          setFilters({ ...DEFAULT_FILTERS, needsReview: true });
+        }}
+      />
 
-        {review && (
-          <div className="status-review-results">
-            <p>
-              Checked {countLabel(review.checked, "application")}:{" "}
-              {review.flagged === 0
-                ? "nothing to review."
-                : `${review.flagged} may need a correction.`}
-            </p>
+      {addOpen && <AddApplicationDialog applications={applications} onCreate={data.create} onClose={() => setAddOpen(false)} />}
 
-            {review.items.map((item) => (
-              <div
-                className="status-review-item"
-                key={item.application_id}
-              >
-                <strong>
-                  #{item.application_id} {item.title} -{" "}
-                  {item.company}
-                </strong>{" "}
-                <span className={statusClass(item.status)}>
-                  {item.status}
-                </span>
-
-                <ul>
-                  {item.issues.map((issue) => (
-                    <li key={issue.code}>
-                      {issue.message}{" "}
-                      <em>{issue.suggestion}</em>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        )}
-      </section>
-
-      {loading && applications.length === 0 ? (
-        <div className="page-placeholder">
-          <h2>Loading applications...</h2>
-        </div>
-      ) : applications.length === 0 ? (
-        <div className="page-placeholder">
-          <h2>No applications yet</h2>
-          <p>
-            Move a discovered job into Applications to start
-            tracking it here. It starts as "Saved" until you mark
-            it as applied.
-          </p>
-        </div>
-      ) : visibleApplications.length === 0 ? (
-        <div className="page-placeholder">
-          <h2>No {statusFilter} applications</h2>
-          <p>Choose another status filter to see more.</p>
-        </div>
-      ) : (
-        <div className="applications-list">
-          {visibleApplications.map((application) => (
-            <article
-              className="application-card"
-              key={application.id}
-            >
-              <div className="application-card-header">
-                <div>
-                  <span className={statusClass(application.status)}>
-                    {application.status}
-                  </span>
-
-                  <h2>{application.title}</h2>
-
-                  <p className="company">
-                    {application.company}
-                  </p>
-
-                  <p className="location">
-                    {application.location ||
-                      "Location not provided"}
-                  </p>
-                </div>
-
-                <div className="application-match">
-                  {application.match_score !== null
-                    ? `${application.match_score}%`
-                    : "—"}
-                </div>
-              </div>
-
-              <div className="application-meta-grid">
-                <div>
-                  <span className="meta-label">
-                    Status
-                  </span>
-
-                  <select
-                    className="status-select"
-                    value={application.status}
-                    disabled={
-                      updatingStatusId === application.id
-                    }
-                    onChange={(event) =>
-                      handleStatusChange(
-                        application.id,
-                        event.target.value
-                      )
-                    }
-                  >
-                    {statusOptions(application).map((status) => (
-                      <option key={status} value={status}>
-                        {status}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <span className="meta-label">
-                    Date Applied
-                  </span>
-
-                  <strong>
-                    {application.date_applied ||
-                      (isSubmitted(application)
-                        ? "Not recorded"
-                        : "Not applied yet")}
-                  </strong>
-                </div>
-
-                <div>
-                  <span className="meta-label">
-                    Deadline
-                  </span>
-
-                  <strong>
-                    {application.deadline || "—"}
-                  </strong>
-                </div>
-
-                <div>
-                  <span className="meta-label">
-                    Job Link
-                  </span>
-
-                  {application.job_url ? (
-                    <a
-                      href={application.job_url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="application-link"
-                    >
-                      Open Job
-                    </a>
-                  ) : (
-                    <strong>—</strong>
-                  )}
-                </div>
-              </div>
-
-              <div className="application-lifecycle-panel">
-                {canMarkAsApplied(application) ? (
-                  <>
-                    <p>
-                      <strong>Not applied yet.</strong> Apply on
-                      the employer's site, then record it here.
-                    </p>
-
-                    <input
-                      type="date"
-                      className="interview-input"
-                      aria-label="Date applied"
-                      max={todayIso()}
-                      value={
-                        appliedDates[application.id] || todayIso()
-                      }
-                      onChange={(event) =>
-                        setAppliedDates((previous) => ({
-                          ...previous,
-                          [application.id]: event.target.value,
-                        }))
-                      }
-                    />
-
-                    <button
-                      className="secondary-button"
-                      onClick={() => togglePreparePanel(application.id)}
-                      aria-expanded={openPanelId === application.id}
-                    >
-                      {openPanelId === application.id
-                        ? "Hide Preparation"
-                        : "Prepare Application"}
-                    </button>
-
-                    <button
-                      className="mark-applied-button"
-                      onClick={() =>
-                        handleMarkApplied(application)
-                      }
-                      disabled={
-                        markingAppliedId === application.id
-                      }
-                    >
-                      {markingAppliedId === application.id
-                        ? "Saving..."
-                        : "Mark as Applied"}
-                    </button>
-                  </>
-                ) : isSubmitted(application) ? (
-                  <>
-                    <p>
-                      Applied on{" "}
-                      <strong>
-                        {application.date_applied ||
-                          "an unknown date"}
-                      </strong>
-                    </p>
-
-                    <input
-                      type="date"
-                      className="interview-input"
-                      aria-label="Correct the date applied"
-                      max={todayIso()}
-                      value={appliedDates[application.id] || ""}
-                      onChange={(event) =>
-                        setAppliedDates((previous) => ({
-                          ...previous,
-                          [application.id]: event.target.value,
-                        }))
-                      }
-                    />
-
-                    <button
-                      className="secondary-button"
-                      onClick={() =>
-                        handleCorrectDate(application)
-                      }
-                      disabled={
-                        correctingDateId === application.id ||
-                        !appliedDates[application.id]
-                      }
-                    >
-                      {correctingDateId === application.id
-                        ? "Saving..."
-                        : "Correct Date"}
-                    </button>
-                  </>
-                ) : (
-                  <p>
-                    {application.status} - not applied.
-                  </p>
-                )}
-              </div>
-
-              {openPanelId === application.id &&
-                canMarkAsApplied(application) && (
-                  <FormAssistancePanel
-                    application={application}
-                    onClose={() => setOpenPanelId(null)}
-                    onMarkPreparing={() =>
-                      handleMarkPreparing(application.id)
-                    }
-                    markingPreparing={
-                      markingPreparingId === application.id
-                    }
-                  />
-                )}
-
-              <div className="application-workflow-grid">
-                <CollapsiblePanel
-                  title="Interview"
-                  collapsible={narrowScreen}
-                  summary={interviewSummary(
-                    application,
-                    interviewDates[application.id]
-                  )}
-                >
-
-                  <p className="current-interview">
-                    {application.interview_date
-                      ? `Current: ${formatInterviewDate(
-                          application.interview_date
-                        )}`
-                      : "No interview scheduled"}
-                  </p>
-
-                  {canMarkAsApplied(application) && (
-                    <p className="analysis-caption">
-                      Mark the job as applied before scheduling
-                      an interview.
-                    </p>
-                  )}
-
-                  <div className="interview-controls">
-                    <input
-                      type="datetime-local"
-                      disabled={canMarkAsApplied(application)}
-                      className="interview-input"
-                      value={
-                        interviewDates[application.id] || ""
-                      }
-                      onChange={(event) =>
-                        setInterviewDates((previous) => ({
-                          ...previous,
-                          [application.id]:
-                            event.target.value,
-                        }))
-                      }
-                    />
-
-                    <button
-                      className="schedule-button"
-                      onClick={() =>
-                        handleScheduleInterview(
-                          application.id
-                        )
-                      }
-                      disabled={
-                        schedulingInterviewId ===
-                          application.id ||
-                        canMarkAsApplied(application)
-                      }
-                    >
-                      {schedulingInterviewId ===
-                      application.id
-                        ? "Saving..."
-                        : application.interview_date
-                        ? "Update Interview"
-                        : "Schedule Interview"}
-                    </button>
-                  </div>
-                </CollapsiblePanel>
-
-                <CollapsiblePanel
-                  title="Notes"
-                  collapsible={narrowScreen}
-                  summary={notesSummary(
-                    application,
-                    notesDrafts[application.id]
-                  )}
-                >
-
-                  <textarea
-                    className="notes-input"
-                    placeholder="Add notes..."
-                    value={
-                      notesDrafts[application.id] !==
-                      undefined
-                        ? notesDrafts[application.id]
-                        : application.notes || ""
-                    }
-                    onChange={(event) =>
-                      setNotesDrafts((previous) => ({
-                        ...previous,
-                        [application.id]:
-                          event.target.value,
-                      }))
-                    }
-                  />
-
-                  <button
-                    className="notes-button"
-                    onClick={() =>
-                      handleSaveNotes(application.id)
-                    }
-                    disabled={
-                      savingNotesId === application.id
-                    }
-                  >
-                    {savingNotesId === application.id
-                      ? "Saving..."
-                      : "Save Notes"}
-                  </button>
-                </CollapsiblePanel>
-              </div>
-
-              <div className="application-materials-panel">
-                <button
-                  className="generate-materials-button"
-                  onClick={() =>
-                    handleGenerateMaterials(application.id)
-                  }
-                  disabled={
-                    generatingMaterialsId === application.id
-                  }
-                >
-                  {generatingMaterialsId === application.id
-                    ? "Generating..."
-                    : "Generate Application Materials"}
-                </button>
-
-                {applicationMaterials[application.id] && (
-                  <div className="generated-materials">
-                    <div className="generated-section">
-                      <h3>Cover Letter Draft</h3>
-
-                      <pre className="cover-letter-output">
-                        {
-                          applicationMaterials[
-                            application.id
-                          ].cover_letter
-                        }
-                      </pre>
-                    </div>
-
-                    <div className="generated-section">
-                      <h3>Resume Suggestions</h3>
-
-                      {applicationMaterials[
-                        application.id
-                      ].resume_suggestions?.length > 0 ? (
-                        <ul>
-                          {applicationMaterials[
-                            application.id
-                          ].resume_suggestions.map(
-                            (suggestion, index) => (
-                              <li key={index}>
-                                {suggestion}
-                              </li>
-                            )
-                          )}
-                        </ul>
-                      ) : (
-                        <p>No resume suggestions returned.</p>
-                      )}
-                    </div>
-
-                    <div className="generated-section">
-                      <h3>Skills to Emphasize</h3>
-
-                      {applicationMaterials[
-                        application.id
-                      ].skills_to_emphasize?.length > 0 ? (
-                        <div className="analysis-skills">
-                          {applicationMaterials[
-                            application.id
-                          ].skills_to_emphasize.map(
-                            (skill, index) => (
-                              <span
-                                className="matching-skill"
-                                key={`${skill}-${index}`}
-                              >
-                                {skill}
-                              </span>
-                            )
-                          )}
-                        </div>
-                      ) : (
-                        <p>No skills returned.</p>
-                      )}
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              <div className="application-card-footer">
-                <span>
-                  Application #{application.id}
-                </span>
-
-                {application.analysis_job_id &&
-                  onViewAnalysis && (
-                    <button
-                      className="view-analysis-button"
-                      onClick={() =>
-                        onViewAnalysis(application)
-                      }
-                    >
-                      View AI Analysis
-                    </button>
-                  )}
-
-                <button
-                  className="delete-application-button"
-                  onClick={() =>
-                    handleDeleteApplication(
-                      application.id
-                    )
-                  }
-                  disabled={
-                    deletingId === application.id
-                  }
-                >
-                  {deletingId === application.id
-                    ? "Deleting..."
-                    : "Delete"}
-                </button>
-              </div>
-            </article>
-          ))}
-        </div>
+      {openApplication && (
+        <ApplicationDetailsDrawer
+          key={`${details.id}-${details.n}`}
+          application={openApplication}
+          now={now}
+          phone={phone}
+          busy={data.isPending(openApplication.id)}
+          initialAction={details.action}
+          reviewItem={reviewItems.find((item) => item.application_id === openApplication.id) || null}
+          materials={data.materials[openApplication.id] || null}
+          onClose={() => setDetails(null)}
+          onRequestMove={requestMove}
+          onRequestMarkApplied={requestMarkApplied}
+          onRequestDelete={requestDelete}
+          onMarkPreparing={() => data.changeStatus(openApplication, "Preparing")}
+          onSaveNotes={data.saveNotes}
+          onCorrectDate={data.correctDate}
+          onScheduleInterview={data.scheduleInterview}
+          onGenerateMaterials={data.generateMaterials}
+          onViewAnalysis={viewAnalysis}
+          onOpenReview={openReview}
+          onNavigate={onNavigate}
+        />
       )}
+
+      {dialog?.type === "mark-applied" && (
+        <MarkAppliedDialog application={dialog.application} busy={dialog.busy} error={dialog.error} onConfirm={confirmDialog} onCancel={() => setDialog(null)} />
+      )}
+
+      <ConfirmDialog
+        open={dialog?.type === "confirm"}
+        tone={dialog?.plan?.tone || "default"}
+        title={dialog?.plan?.title}
+        message={dialog?.plan?.message}
+        confirmLabel={dialog?.plan?.confirmLabel}
+        busy={dialog?.busy}
+        error={dialog?.error}
+        onConfirm={() => confirmDialog()}
+        onCancel={() => setDialog(null)}
+      />
+
+      <ConfirmDialog
+        open={dialog?.type === "delete"}
+        tone="danger"
+        title="Delete this application?"
+        message={
+          dialog?.type === "delete"
+            ? `"${dialog.application.title || "Untitled position"}" at ${dialog.application.company || "an unnamed company"} will be removed with its notes and dates. This cannot be undone. The saved job analysis is kept.`
+            : ""
+        }
+        confirmLabel="Delete application"
+        busy={dialog?.busy}
+        error={dialog?.error}
+        onConfirm={() => confirmDialog()}
+        onCancel={() => setDialog(null)}
+      />
     </div>
   );
 }

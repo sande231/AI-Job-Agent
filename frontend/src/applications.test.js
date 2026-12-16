@@ -14,6 +14,7 @@ import {
   filtersForLink,
   findDuplicate,
   formatDateTime,
+  keyDate,
   interviewInputValue,
   interviewValue,
   isSummaryActive,
@@ -328,4 +329,14 @@ test("saved view preferences are checked when read", () => {
   assert.deepEqual(sanitizeViewPrefs({ view: "board", sort: { key: "match", dir: "desc" } }, fallback), { view: "board", sort: { key: "match", dir: "desc" } });
   assert.deepEqual(sanitizeViewPrefs({ view: "spreadsheet", sort: { key: "salary", dir: "up" } }, fallback), fallback);
   assert.deepEqual(sanitizeViewPrefs(null, fallback), fallback);
+});
+
+test("the card's key date comes from stored data, in order of urgency", () => {
+  assert.equal(keyDate(APPS[6], NOW).kind, "interview");
+  assert.equal(keyDate(APPS[0], NOW).text, "Due Dec 20");
+  assert.equal(keyDate(APPS[2], NOW).tone, "warning", "due in 2 days");
+  assert.equal(keyDate(APPS[5], NOW).text, "Applied Dec 3", "after applying the deadline is not the key date");
+  assert.deepEqual([keyDate(APPS[4], NOW).text, keyDate(APPS[4], NOW).tone], ["Applied date not recorded", "warning"]);
+  assert.equal(keyDate(APPS[1], NOW), null, "nothing stored, nothing shown");
+  assert.equal(keyDate(APPS[8], NOW).text, "Applied Nov 15", "a past interview is not upcoming");
 });

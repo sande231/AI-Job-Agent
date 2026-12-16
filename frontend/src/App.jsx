@@ -118,6 +118,7 @@ function App() {
       case "applications":
         return (
           <ApplicationsPage
+            onNavigate={navigate}
             onViewAnalysis={(application) =>
               // The details page loads the saved job by id.
               openJobDetails(

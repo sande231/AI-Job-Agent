@@ -1,0 +1,105 @@
+import { AlertTriangle, Clock, ExternalLink } from "lucide-react";
+
+import { analysisCaption, analysisNotice } from "../../analysis";
+import { matchScore } from "../../applications";
+import { matchCategory, toListJob } from "../../discovery";
+import { useSavedJob } from "../../useSavedJob";
+import AIInsights from "../discover/AIInsights";
+import MatchScoreRing from "../discover/MatchScoreRing";
+import ScoreBreakdown from "../discover/ScoreBreakdown";
+import SkillsAnalysis from "../discover/SkillsAnalysis";
+import Button from "../ui/Button";
+import { SkeletonBlock } from "../ui/LoadingSkeleton";
+
+const NOTICE_TONE = { outdated: "warning", "score-only": "info", none: "info", "unknown-age": "neutral" };
+
+// The saved analysis of the linked job (GET only - never the AI).
+// Updating it is on the full analysis page, where it says it uses AI
+// credits.
+function LinkedAnalysis({ jobId, onViewAnalysis }) {
+  const state = useSavedJob({ id: jobId });
+  const job = state.job;
+
+  if (job?.title === undefined) {
+    if (state.loadError) {
+      return (
+        <p className="detail-notice tone-warning" role="alert">
+          <AlertTriangle size={16} aria-hidden="true" />
+          Could not load the saved analysis: {state.loadError}
+        </p>
+      );
+    }
+
+    return (
+      <div className="skeleton-stack" role="status" aria-busy="true">
+        <span className="sr-only">Loading the saved analysis...</span>
+        <SkeletonBlock height={72} radius={12} />
+        <SkeletonBlock height={16} width="70%" />
+      </div>
+    );
+  }
+
+  const item = toListJob(job, "recommended");
+  const notice = analysisNotice(job);
+  const caption = analysisCaption(job);
+  const category = matchCategory(item.score);
+  const complete = item.analysis === "complete";
+
+  return (
+    <div className="app-analysis">
+      <div className="match-summary">
+        <MatchScoreRing score={item.score} size={80} stroke={8} />
+        <div className="match-summary-text">
+          <p className={`match-category tone-${category.tone}`}>{category.label}</p>
+          {item.analysis === "score-only" && <p className="detail-muted">Only a match score was saved.</p>}
+          {caption && (
+            <p className="detail-muted">
+              <Clock size={14} aria-hidden="true" /> {caption}
+            </p>
+          )}
+        </div>
+      </div>
+
+      {notice && (
+        <p className={`detail-notice tone-${NOTICE_TONE[notice.kind] || "neutral"}`}>
+          <AlertTriangle size={16} aria-hidden="true" />
+          {notice.text}
+        </p>
+      )}
+
+      {complete && <ScoreBreakdown breakdown={job.score_breakdown} score={item.score} />}
+
+      <SkillsAnalysis matching={item.matchingSkills} missing={item.missingSkills} available={complete} />
+
+      {complete && <AIInsights job={job} />}
+
+      {onViewAnalysis && (
+        <Button size="sm" variant="secondary" icon={ExternalLink} onClick={onViewAnalysis}>
+          Open full analysis
+        </Button>
+      )}
+    </div>
+  );
+}
+
+// AI analysis for an application: the linked job's saved analysis, or a
+// clear "not analyzed" state (never treated as "no missing skills").
+function ApplicationAnalysis({ application, onViewAnalysis }) {
+  if (application.analysis_job_id) {
+    return <LinkedAnalysis key={application.analysis_job_id} jobId={application.analysis_job_id} onViewAnalysis={onViewAnalysis} />;
+  }
+
+  const score = matchScore(application);
+
+  return (
+    <div className="app-analysis">
+      <p className="detail-muted">
+        {score === null
+          ? "Not analyzed. This application is not linked to a saved job analysis (for example, it was added by hand), so there is no match score, skills or recommendations."
+          : `A ${score}% match score is stored with this application, but it is not linked to a saved analysis, so there is no breakdown, skills or recommendations.`}
+      </p>
+    </div>
+  );
+}
+
+export default ApplicationAnalysis;

@@ -1,7 +1,14 @@
 // Focus handling for a modal dialog (filters drawer): focus moves into
 // it, Tab stays inside, Escape closes it, and focus returns to the
-// element that opened it.
+// element that opened it. Dialogs can be stacked (a confirmation over
+// a details drawer): only the topmost one reacts to Escape and Tab.
 import { useEffect, useRef } from "react";
+
+const openDialogs = [];
+
+export function isTopDialog(panel) {
+  return openDialogs[openDialogs.length - 1] === panel;
+}
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -26,8 +33,13 @@ export function useDialogFocus(open, panelRef, onClose) {
 
     (panel.querySelector("[data-autofocus]") || focusables()[0] || panel).focus();
     document.body.classList.add("drawer-open");
+    openDialogs.push(panel);
 
     const onKeyDown = (event) => {
+      if (!isTopDialog(panel)) {
+        return;
+      }
+
       if (event.key === "Escape") {
         event.preventDefault();
         closeRef.current();
@@ -61,7 +73,11 @@ export function useDialogFocus(open, panelRef, onClose) {
 
     return () => {
       document.removeEventListener("keydown", onKeyDown);
-      document.body.classList.remove("drawer-open");
+      openDialogs.splice(openDialogs.indexOf(panel), 1);
+
+      if (openDialogs.length === 0) {
+        document.body.classList.remove("drawer-open");
+      }
 
       if (opener && typeof opener.focus === "function") {
         opener.focus();

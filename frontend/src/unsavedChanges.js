@@ -19,7 +19,7 @@ export function hasUnsavedChanges() {
 }
 
 export const LEAVE_MESSAGE =
-  "You have unsaved profile changes. Leave this page and discard them?";
+  "You have unsaved changes. Leave this page and discard them?";
 
 // true = OK to leave.
 export function confirmLeave(confirm = globalThis.window?.confirm?.bind(globalThis.window)) {

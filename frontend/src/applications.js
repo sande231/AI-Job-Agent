@@ -467,6 +467,33 @@ export function nextActions(application, now = new Date()) {
   }
 }
 
+// The one date that matters most right now, from the stored record
+// (an upcoming interview, an upcoming deadline before applying, or the
+// applied date). null when nothing is stored.
+export function keyDate(application, now = new Date()) {
+  const interview = parseDateTime(application?.interview_date);
+
+  if (interview && interview >= now) {
+    return { kind: "interview", text: `Interview ${formatDateTime(application.interview_date, now)}`, tone: "ai" };
+  }
+
+  const deadline = daysUntil(application?.deadline, now);
+
+  if (!isSubmitted(application || {}) && deadline !== null && deadline >= 0) {
+    return { kind: "deadline", text: deadline === 0 ? "Due today" : `Due ${formatDay(application.deadline, now)}`, tone: deadline <= 3 ? "warning" : "neutral" };
+  }
+
+  if (parseDay(application?.date_applied)) {
+    return { kind: "applied", text: `Applied ${formatDay(application.date_applied, now)}`, tone: "neutral" };
+  }
+
+  if (isSubmitted(application || {})) {
+    return { kind: "applied", text: "Applied date not recorded", tone: "warning" };
+  }
+
+  return null;
+}
+
 // ---------------------------------------------------------------- status changes
 
 // What changing the status to `target` needs, before anything is sent.

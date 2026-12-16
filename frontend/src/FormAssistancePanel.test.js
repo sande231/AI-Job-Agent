@@ -163,6 +163,9 @@ test("each panel shows only its own application's work", () => {
 
 const panelSource = readFileSync(here("./components/FormAssistancePanel.jsx"), "utf8");
 const pageSource = readFileSync(here("./pages/ApplicationsPage.jsx"), "utf8");
+// Prepare Application lives in the details drawer since Phase 2C.
+const drawerSource = readFileSync(here("./components/applications/ApplicationDetailsDrawer.jsx"), "utf8");
+const hookSource = readFileSync(here("./useApplications.js"), "utf8");
 
 test("the AI request happens only in the click handler", () => {
   assert.equal(count(panelSource, "requestAiDrafts("), 1);
@@ -174,6 +177,8 @@ test("the AI request happens only in the click handler", () => {
   assert.ok(panelSource.includes("onClick={handleGenerate}"));
   assert.ok(!panelSource.includes("/form-assistance")); // no direct calls
   assert.ok(!pageSource.includes("/form-assistance"));
+  assert.ok(!drawerSource.includes("/form-assistance"));
+  assert.ok(!hookSource.includes("/form-assistance"));
 });
 
 test("effects only load the profile and keep work", () => {
@@ -185,16 +190,20 @@ test("effects only load the profile and keep work", () => {
 });
 
 test("opening the panel does not change the application", () => {
-  const start = pageSource.indexOf("const togglePreparePanel");
-  const toggle = pageSource.slice(start, pageSource.indexOf("\n  };", start));
+  const start = drawerSource.indexOf("const togglePreparePanel");
+  const toggle = drawerSource.slice(start, drawerSource.indexOf("\n  };", start));
   assert.ok(start > 0);
   assert.ok(toggle.includes("setOpenPanelId"));
-  assert.doesNotMatch(toggle, /apiRequest|fetch|await|status/);
+  assert.doesNotMatch(toggle, /apiRequest|fetch|await|status|onRequest|onMark/);
   // The Prepare button does nothing but toggle the panel.
-  assert.ok(pageSource.includes("onClick={() => togglePreparePanel(application.id)}"));
-  assert.equal(count(pageSource, "togglePreparePanel("), 1);
-  // The panel is offered only to Saved/Preparing jobs.
-  assert.ok(pageSource.includes("openPanelId === application.id &&\n                canMarkAsApplied(application)"));
+  assert.ok(drawerSource.includes("onClick={() => togglePreparePanel(application.id)}"));
+  assert.equal(count(drawerSource, "togglePreparePanel("), 1);
+  // The panel (and its section) is offered only to Saved/Preparing jobs.
+  assert.ok(drawerSource.includes("const notApplied = canMarkAsApplied(application);"));
+  assert.ok(drawerSource.includes("{openPanelId === application.id && notApplied && ("));
+  assert.ok(drawerSource.includes('{notApplied && (\n            <div data-section="preparation">'));
+  // The page never renders the panel itself.
+  assert.ok(!pageSource.includes("FormAssistancePanel"));
 });
 
 test("a malformed reply is checked before the state update", () => {
