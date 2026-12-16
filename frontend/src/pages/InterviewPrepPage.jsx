@@ -178,7 +178,7 @@ function InterviewPrepPage({ applicationId, roundId = null, onBack, onViewAnalys
       </>
     );
   } else if (QUESTION_SECTIONS[section]) {
-    body = <QuestionsSection id={section} title={QUESTION_SECTIONS[section].title} description={QUESTION_SECTIONS[section].description} categories={SECTION_CATEGORIES[section]} {...questionProps} />;
+    body = <QuestionsSection key={section} id={section} title={QUESTION_SECTIONS[section].title} description={QUESTION_SECTIONS[section].description} categories={SECTION_CATEGORIES[section]} {...questionProps} />;
   } else if (section === "checklist") {
     body = <InterviewChecklist checklist={data.checklist} editable={editable} error={checkError} onSet={setCheck} onOpen={openSection} />;
   } else {

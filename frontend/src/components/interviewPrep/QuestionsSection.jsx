@@ -74,7 +74,7 @@ function QuestionsSection({ id, title, description, categories, prep, drafts, on
       const { added, skipped, dropped } = result.data;
       const parts = [`Added ${added} AI-suggested question${added === 1 ? "" : "s"}`];
       if (skipped) parts.push(`${skipped} already in your list`);
-      if (dropped) parts.push(`${dropped} left out (private topics, duplicates or unusable)`);
+      if (dropped) parts.push(`${dropped} left out (other question types, private topics or unusable)`);
       setMessage({ tone: "success", text: `${parts.join("; ")}. Your saved answers did not change. Review each suggestion before you use it.` });
     } else {
       setAiError(`${result.error} Nothing was added or changed.`);
