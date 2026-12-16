@@ -9,6 +9,7 @@ import PrepSection from "./PrepSection";
 const SECTION_HINTS = {
   personal: "Your contact details from the profile, ready to copy into the employer's form.",
   resume: "What the saved AI analysis found: matching and missing skills, strengths and gaps.",
+  "cover-letter": "Write or generate a draft, edit it and keep every version.",
 };
 
 // Where to start, what is free and what is not, and the job description.

@@ -4,8 +4,12 @@ import { AlertCircle, CheckCircle2, ClipboardList, SearchX } from "lucide-react"
 import { apiRequest, getErrorMessage } from "../api";
 import { canPrepare, sectionIndex, sectionMarks, sectionsFor } from "../preparation";
 import { readPrepMemory, writePrepMemory } from "../prepMemory";
+import { findDocument, isDirty } from "../materials";
+import { registerUnsaved } from "../unsavedChanges";
 import { useChecklist } from "../useChecklist";
+import { useMaterials } from "../useMaterials";
 import { usePreparation } from "../usePreparation";
+import CoverLetterSection from "../components/preparation/CoverLetterSection";
 import OverviewSection, { NextSectionButton } from "../components/preparation/OverviewSection";
 import PersonalInfoSection from "../components/preparation/PersonalInfoSection";
 import PreparationHeader from "../components/preparation/PreparationHeader";
@@ -35,6 +39,10 @@ function WorkspaceSkeleton() {
 function PreparationPage({ applicationId, onBack, onNavigate = () => {}, onViewAnalysis, api = apiRequest }) {
   const data = usePreparation(applicationId, api);
   const checklist = useChecklist(applicationId, api);
+  const materials = useMaterials(applicationId, api);
+  // Unsaved editor text, in this page's memory only (lost when the
+  // workspace is closed - leaving asks first).
+  const [letterDraft, setLetterDraft] = useState(null);
   const [now] = useState(() => new Date());
   const [section, setSectionState] = useState(() => readPrepMemory(applicationId, "section"));
   const [overrides, setOverridesState] = useState(() => readPrepMemory(applicationId, "personal"));
@@ -61,6 +69,10 @@ function PreparationPage({ applicationId, onBack, onNavigate = () => {}, onViewA
     heading?.focus({ preventScroll: true });
     contentRef.current?.scrollIntoView({ block: "start", behavior: "auto" });
   }, [current]);
+
+  const letterSaved = findDocument(materials.documents, "cover_letter")?.current?.content ?? "";
+  const letterDirty = isDirty(letterDraft, letterSaved);
+  useEffect(() => registerUnsaved(`preparation-${applicationId}`, () => letterDirty), [applicationId, letterDirty]);
 
   const setOverrides = (next) => setOverridesState(writePrepMemory(applicationId, "personal", next));
 
@@ -162,6 +174,16 @@ function PreparationPage({ applicationId, onBack, onNavigate = () => {}, onViewA
           )}
           {current === "resume" && (
             <ResumeReviewSection application={application} profile={data.profile} analysis={data.analysis} onViewAnalysis={onViewAnalysis ? () => onViewAnalysis(application) : null} />
+          )}
+          {current === "cover-letter" && (
+            <CoverLetterSection
+              materials={materials}
+              draft={letterDraft}
+              onDraftChange={setLetterDraft}
+              editable={canPrepare(application) && materials.editable}
+              hasResume={Boolean(data.profile?.has_resume)}
+              onEditProfile={() => onNavigate("profile")}
+            />
           )}
           <NextSectionButton sections={sections} current={current} onOpen={openSection} />
         </div>
