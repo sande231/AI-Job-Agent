@@ -91,8 +91,17 @@ test("opening the workspace only reads (GET) and never calls the AI or changes t
   assert.doesNotMatch(hook, /method:/, "the loader makes no PUT/POST");
   assert.match(hook, /api\("\/applications"\)/);
   assert.match(hook, /api\(`\/applications\/\$\{applicationId\}\/analysis`\)/);
-  const page = read("pages/PreparationPage.jsx");
-  assert.doesNotMatch(page, /generate-materials|form-assistance|reanalyze|mark-applied/);
+  const page = code("pages/PreparationPage.jsx");
+  assert.doesNotMatch(page, /generate-materials|form-assistance|reanalyze/);
+  // Mark as Applied: one call, only from the final review's confirmed date dialog.
+  assert.equal((page.match(/mark-applied/g) || []).length, 1);
+  assert.match(page, /const markApplied = async \(date\) => \{/);
+  assert.match(page, /onMarkApplied=\{markApplied\}/);
+  const final = code("components/preparation/FinalReviewSection.jsx");
+  assert.match(final, /<MarkAppliedDialog application=\{application\} busy=\{dialog\.busy\} error=\{dialog\.error\} onConfirm=\{confirm\}/);
+  assert.equal((final.match(/onMarkApplied\(/g) || []).length, 1);
+  // Opening the posting is a plain link: no status change.
+  assert.match(final, /href=\{application\.job_url\} target="_blank" rel="noopener noreferrer"/);
   // The only write: an explicit "Mark as Preparing" button.
   assert.equal((page.match(/method: "PUT"/g) || []).length, 1);
   assert.match(page, /const markPreparing = async \(\) => \{/);

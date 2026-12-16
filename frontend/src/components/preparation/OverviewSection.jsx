@@ -12,6 +12,8 @@ const SECTION_HINTS = {
   "cover-letter": "Write or generate a draft, edit it and keep every version.",
   answers: "Drafts for common questions such as \"Why this position?\" - edit, copy and save them.",
   private: "Work authorization, visa, salary and other questions only you answer. Never saved or sent.",
+  documents: "Everything saved for this application: versions, restore, download.",
+  final: "What is still open, then Mark as Applied once you have applied yourself.",
 };
 
 // Where to start, what is free and what is not, and the job description.

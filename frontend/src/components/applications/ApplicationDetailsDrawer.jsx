@@ -421,6 +421,16 @@ function ApplicationDetailsDrawer({
               </Section>
             </div>
           )}
+          {!notApplied && onOpenPreparation && (
+            <div data-section="preparation">
+              <Section title="Preparation materials" icon={ClipboardList} collapsible={phone} defaultOpen={!phone}>
+                <p className="detail-muted">Cover letters, answers and other documents saved while preparing stay viewable (read-only).</p>
+                <Button variant="secondary" icon={FileText} onClick={() => onOpenPreparation(application, { viewOnly: true })} data-view-materials>
+                  View saved materials
+                </Button>
+              </Section>
+            </div>
+          )}
 
           {/* E. Interview */}
           <div data-section="interview">

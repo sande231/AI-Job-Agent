@@ -18,6 +18,8 @@ export const PREP_SECTIONS = [
   { id: "cover-letter", label: "Cover letter" },
   { id: "answers", label: "AI application answers" },
   { id: "private", label: "Private questions", editableOnly: true },
+  { id: "documents", label: "Documents" },
+  { id: "final", label: "Final review" },
 ];
 
 export function canPrepare(application) {
@@ -189,4 +191,52 @@ export function sectionMarks(items, values, sections) {
     if (settled) marks[section.id] = { tone: "success", label: "Reviewed" };
   }
   return marks;
+}
+
+// ---------------------------------------------------------------- final review
+// What still needs attention before the user applies on the employer's
+// site. Facts only; nothing is decided for the user.
+export function finalReviewIssues({ application, checklistItems, checklistValues, documents, missing, answerWarnings = 0, unsaved = false, analysisJob = null, now = new Date() }) {
+  const issues = [];
+
+  if (unsaved) {
+    issues.push({ tone: "warning", kind: "unsaved", text: "You have unsaved changes in this workspace. Save or discard them first." });
+  }
+
+  const todo = (checklistItems || []).filter((item) => !checklistValues?.[item.id]);
+  if (todo.length) {
+    issues.push({ tone: "info", kind: "checklist", text: `Checklist items not done yet: ${todo.map((item) => item.label).join(", ")}.` });
+  }
+
+  if (missing?.length) {
+    issues.push({ tone: "info", kind: "missing", section: "personal", text: `Missing from your profile: ${missing.join(", ")}. Fill them in on the employer's form if it asks.` });
+  }
+
+  const drafts = (documents || []).filter((doc) => doc.review_state !== "reviewed");
+  if (drafts.length) {
+    issues.push({ tone: "info", kind: "drafts", section: "documents", text: `${drafts.length} saved ${drafts.length === 1 ? "document is" : "documents are"} still marked as a draft: ${drafts.map((doc) => doc.title).join(", ")}.` });
+  }
+
+  const outdated = (documents || []).filter((doc) => doc.current?.outdated_reasons?.length);
+  if (outdated.length) {
+    issues.push({ tone: "warning", kind: "outdated", section: "documents", text: `Your profile or this job changed after ${outdated.map((doc) => doc.title).join(", ")} ${outdated.length === 1 ? "was" : "were"} written. Review before using.` });
+  }
+
+  if (answerWarnings > 0) {
+    issues.push({ tone: "warning", kind: "answer-warnings", section: "answers", text: `${answerWarnings} AI ${answerWarnings === 1 ? "draft mentions" : "drafts mention"} a private topic.` });
+  }
+
+  const notice = descriptionNotice(application, analysisJob);
+  if (notice.partial) {
+    issues.push({ tone: "info", kind: "description", section: "resume", text: notice.text });
+  }
+
+  if (application?.deadline) {
+    const deadline = new Date(`${application.deadline}T23:59:59`);
+    if (!Number.isNaN(deadline.getTime()) && deadline < now) {
+      issues.push({ tone: "warning", kind: "deadline", text: "The saved deadline has passed. Check the posting before applying." });
+    }
+  }
+
+  return issues;
 }

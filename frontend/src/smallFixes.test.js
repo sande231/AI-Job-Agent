@@ -140,8 +140,9 @@ test("Applications details fold the long sections, and only on phones", () => {
 
   assert.match(page, /const phone = useMediaQuery\(PHONE_QUERY\);/);
   assert.match(read("./useMediaQuery.js"), /max-width: 767px/);
-  // AI analysis, materials and more actions fold on phones; the rest stay open.
-  assert.equal((drawer.match(/collapsible=\{phone\}/g) || []).length, 3);
+  // AI analysis, materials, saved preparation materials (submitted
+  // applications, Phase 2D.5) and more actions fold on phones.
+  assert.equal((drawer.match(/collapsible=\{phone\}/g) || []).length, 4);
   // The notes draft lives in the drawer, which asks before discarding it.
   assert.match(drawer, /const \[notesDraft, setNotesDraft\] = useState/);
   assert.match(drawer, /registerUnsaved\("application-notes"/);

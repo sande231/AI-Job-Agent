@@ -138,8 +138,9 @@ function ApplicationsPage({ onViewAnalysis, onNavigate = () => {}, onOpenPrepara
 
   // "Prepare application" / "Continue preparation" open the preparation
   // workspace (only for Saved / Preparing; it changes nothing by itself).
-  const openPreparation = (application, fromDrawer = false) => {
-    if (!onOpenPreparation || !canPrepare(application) || !confirmLeave()) {
+  // viewOnly: submitted applications open read-only, to see what was saved.
+  const openPreparation = (application, fromDrawer = false, viewOnly = false) => {
+    if (!onOpenPreparation || (!viewOnly && !canPrepare(application)) || !confirmLeave()) {
       return false;
     }
     onOpenPreparation(application, { fromDrawer });
@@ -402,7 +403,7 @@ function ApplicationsPage({ onViewAnalysis, onNavigate = () => {}, onOpenPrepara
           onScheduleInterview={data.scheduleInterview}
           onGenerateMaterials={data.generateMaterials}
           onViewAnalysis={viewAnalysis}
-          onOpenPreparation={onOpenPreparation ? (application) => openPreparation(application, true) : null}
+          onOpenPreparation={onOpenPreparation ? (application, options) => openPreparation(application, true, Boolean(options?.viewOnly)) : null}
           onOpenReview={openReview}
           onNavigate={onNavigate}
         />

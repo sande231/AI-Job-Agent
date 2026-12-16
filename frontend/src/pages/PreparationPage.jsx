@@ -2,16 +2,18 @@ import { useEffect, useRef, useState } from "react";
 import { AlertCircle, CheckCircle2, ClipboardList, SearchX } from "lucide-react";
 
 import { apiRequest, getErrorMessage } from "../api";
-import { canPrepare, sectionIndex, sectionMarks, sectionsFor } from "../preparation";
-import { installPrivateUnloadWarning, readPrepMemory, writePrepMemory } from "../prepMemory";
+import { canPrepare, missingPersonal, personalRows, sectionIndex, sectionMarks, sectionsFor } from "../preparation";
+import { clearPrivateAnswers, installPrivateUnloadWarning, readPrepMemory, writePrepMemory } from "../prepMemory";
 import { hasUnsavedAnswers } from "../answers";
 import { findDocument, isDirty } from "../materials";
-import { registerUnsaved } from "../unsavedChanges";
+import { LEAVE_MESSAGE, registerUnsaved } from "../unsavedChanges";
 import { useChecklist } from "../useChecklist";
 import { useMaterials } from "../useMaterials";
 import { usePreparation } from "../usePreparation";
 import AnswersSection from "../components/preparation/AnswersSection";
 import CoverLetterSection from "../components/preparation/CoverLetterSection";
+import DocumentsSection from "../components/preparation/DocumentsSection";
+import FinalReviewSection from "../components/preparation/FinalReviewSection";
 import OverviewSection, { NextSectionButton } from "../components/preparation/OverviewSection";
 import PersonalInfoSection from "../components/preparation/PersonalInfoSection";
 import PreparationHeader from "../components/preparation/PreparationHeader";
@@ -60,7 +62,12 @@ function PreparationPage({ applicationId, onBack, onNavigate = () => {}, onViewA
   const sections = application ? sectionsFor(application) : [];
   const current = sections[sectionIndex(sections, section)]?.id || "overview";
 
+  // Edits open in the Documents section are lost when it closes: ask.
+  const documentEdits = useRef(new Set());
   const openSection = (id) => {
+    if (current === "documents" && id !== "documents" && documentEdits.current.size > 0 && !globalThis.window?.confirm?.(LEAVE_MESSAGE)) {
+      return;
+    }
     setSectionState(writePrepMemory(applicationId, "section", id));
     moved.current = true;
   };
@@ -98,6 +105,22 @@ function PreparationPage({ applicationId, onBack, onNavigate = () => {}, onViewA
       setMessage({ tone: "error", text: getErrorMessage(error) });
     } finally {
       setStatusBusy(false);
+    }
+  };
+
+  // Only after the user confirmed the date in the existing dialog.
+  const markApplied = async (date) => {
+    try {
+      await api(`/applications/${applicationId}/mark-applied`, { method: "POST", body: { date_applied: date } });
+      data.replaceApplication({ status: "Applied", date_applied: date });
+      // Not needed any more, and never stored: cleared from this tab.
+      clearPrivateAnswers(applicationId);
+      materials.reload();
+      checklist.reload();
+      setMessage({ tone: "success", text: `Marked as applied on ${date}. Saved documents stay viewable here.` });
+      return { ok: true };
+    } catch (error) {
+      return { ok: false, error: getErrorMessage(error) };
     }
   };
 
@@ -211,6 +234,29 @@ function PreparationPage({ applicationId, onBack, onNavigate = () => {}, onViewA
             />
           )}
           {current === "private" && canPrepare(application) && <PrivateQuestionsSection applicationId={applicationId} editable checklist={checklist} />}
+          {current === "documents" && (
+            <DocumentsSection
+              application={application}
+              materials={materials}
+              editable={canPrepare(application) && materials.editable}
+              onOpenSection={openSection}
+              editsRef={documentEdits}
+            />
+          )}
+          {current === "final" && (
+            <FinalReviewSection
+              application={application}
+              checklist={checklist}
+              materials={materials}
+              missing={missingPersonal(personalRows(data.profile, overrides))}
+              answerWarnings={new Set((answers.warnings || []).map((warning) => warning.field)).size}
+              unsaved={unsaved}
+              analysisJob={data.analysis?.job}
+              onOpenSection={openSection}
+              onMarkApplied={markApplied}
+              now={now}
+            />
+          )}
           <NextSectionButton sections={sections} current={current} onOpen={openSection} />
         </div>
       </div>
