@@ -1,6 +1,6 @@
 import { CheckCircle2, Circle, Eye, FileText, MapPin, Pencil, UploadCloud } from "lucide-react";
 
-import { completenessTone } from "../../profile";
+import { completenessTone, profileStage } from "../../profile";
 import { currentRole, formatBytes, formatUpdated, initials, nextSteps, resumeStatus, sectionLabel } from "../../profileWorkspace";
 import Button from "../ui/Button";
 
@@ -48,6 +48,15 @@ function CompletenessCard({ completeness, onOpen }) {
   const items = completeness?.items || [];
   const optional = completeness?.optional || [];
 
+  if (!completeness) {
+    return (
+      <div className="profile-overview-card profile-completeness-card">
+        <h3 className="profile-block-title">Profile completeness</h3>
+        <p className="profile-field-help">The checklist could not be loaded. Use Refresh to try again.</p>
+      </div>
+    );
+  }
+
   return (
     <div className="profile-overview-card profile-completeness-card" aria-labelledby="completeness-title">
       <div className="profile-completeness-top">
@@ -61,12 +70,12 @@ function CompletenessCard({ completeness, onOpen }) {
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={percent}
-        aria-valuetext={`${completeness?.completed || 0} of ${completeness?.total || 0} items done`}
+        aria-valuetext={`${completeness.completed} of ${completeness.total} items done`}
       >
         <span style={{ width: `${percent}%` }} />
       </div>
       <p className="profile-field-help">
-        {completeness?.completed || 0} of {completeness?.total || 0} items. {completeness?.explanation || "Each item counts the same. This is not a match score, an ATS score or a prediction of being hired."}
+        {completeness.completed} of {completeness.total} items. {completeness.explanation || "Each item counts the same. This is not a match score, an ATS score or a prediction of being hired."}
       </p>
       <ul className="profile-check-list" aria-label="What counts">
         {items.map((item) => (
@@ -106,7 +115,7 @@ function CompletenessCard({ completeness, onOpen }) {
   );
 }
 
-function ProfileOverview({ profile, loading, review, onOpen }) {
+function ProfileOverview({ profile, emptyCompleteness = null, loading, review, onOpen }) {
   if (loading && !profile) {
     return (
       <section className="profile-section-card" aria-busy="true">
@@ -116,7 +125,9 @@ function ProfileOverview({ profile, loading, review, onOpen }) {
     );
   }
 
-  const completeness = profile?.completeness;
+  // Without a profile: the same criteria, all still to do (0 of 11).
+  const completeness = profile ? profile.completeness : emptyCompleteness;
+  const stage = profileStage({ profile, completeness });
   const steps = nextSteps(completeness);
   const resume = profile?.resume;
   const status = resumeStatus(resume);
@@ -139,14 +150,15 @@ function ProfileOverview({ profile, loading, review, onOpen }) {
         </div>
       </header>
 
-      {!profile && (
+      {stage === "empty" && (
         <div className="profile-empty profile-empty-start">
           <p>
-            <strong>No profile yet.</strong> Upload a PDF resume to fill it in, or start with your personal information.
+            <strong>Let's set up your profile.</strong> Upload a PDF resume to fill in what it can, or complete it by hand.
+            You can review and edit everything afterwards.
           </p>
           <div className="empty-actions">
             <Button variant="primary" icon={UploadCloud} onClick={() => onOpen("resume")}>Upload resume</Button>
-            <Button icon={Pencil} onClick={() => onOpen("personal")}>Fill in by hand</Button>
+            <Button icon={Pencil} onClick={() => onOpen("personal")}>Complete manually</Button>
           </div>
         </div>
       )}
@@ -175,8 +187,10 @@ function ProfileOverview({ profile, loading, review, onOpen }) {
                   </li>
                 ))}
               </ol>
-            ) : (
+            ) : stage === "complete" ? (
               <p className="profile-field-help">Everything that counts is filled in. Keep it current as you finish projects and courses.</p>
+            ) : (
+              <p className="profile-field-help">Next steps appear here once the checklist loads.</p>
             )}
           </div>
 
@@ -207,6 +221,7 @@ function ProfileOverview({ profile, loading, review, onOpen }) {
             <Button size="sm" onClick={() => onOpen("resume")}>{resume?.has_text ? "Manage resume" : "Upload resume"}</Button>
           </div>
 
+          {profile && (
           <div className="profile-overview-card">
             <h3 className="profile-block-title">In your profile</h3>
             <ul className="profile-count-list">
@@ -218,6 +233,7 @@ function ProfileOverview({ profile, loading, review, onOpen }) {
               ))}
             </ul>
           </div>
+          )}
         </div>
       </div>
     </section>

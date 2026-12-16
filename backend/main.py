@@ -87,6 +87,7 @@ from services.apply_adapters import get_adapter_for_url
 from services.candidate_profile import (
     CONTACT_FIELDS,
     apply_import,
+    completeness,
     extract_profile_from_resume,
     has_changes,
     import_changes,
@@ -409,6 +410,20 @@ def profile():
         "No resume profile yet. Upload a PDF resume to create one.",
         code="profile_not_found",
     )
+
+
+@app.get("/profile/completeness")
+def profile_completeness():
+    """
+    The completeness of the saved profile, or of an empty one when there
+    is none yet - the same criteria either way, so an empty profile shows
+    "0 of 11" rather than nothing. Reads only.
+    """
+    saved_profile = load_candidate_profile()
+    return {
+        "has_profile": saved_profile is not None,
+        "completeness": completeness(saved_profile or {}),
+    }
 
 
 def profile_changed_elsewhere():

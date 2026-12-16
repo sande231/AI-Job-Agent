@@ -432,6 +432,32 @@ def test_completeness_lists_missing_items_with_sections(client):
     assert result["missing"] == [item["label"] for item in result["items"] if not item["done"]]
 
 
+def test_completeness_without_a_profile_uses_the_same_criteria(client):
+    assert client.get("/profile").status_code == 404
+    empty = client.get("/profile/completeness").json()
+    assert empty["has_profile"] is False
+    result = empty["completeness"]
+    assert (result["percent"], result["completed"], result["total"]) == (0, 0, 11)
+    assert len(result["missing"]) == 11
+    assert not any(item["done"] for item in result["items"])
+
+    with_profile(client)
+    saved = client.get("/profile/completeness").json()
+    assert saved["has_profile"] is True
+    assert saved["completeness"] == profile(client)["completeness"]
+
+
+def test_partial_profile_is_seven_of_eleven_at_64_percent():
+    partial = {
+        "name": "Jane Doe", "email": "jane@example.org", "phone": "+1 555 010 0100",
+        "education": ["BSc Computer Science"], "skills": ["Python", "SQL", "Git"],
+        "projects": ["Course planner"], "resume_text": "Jane Doe resume",
+    }
+    result = records.completeness(partial)
+    assert (result["completed"], result["total"], result["percent"]) == (7, 11, 64)
+    assert result["missing"] == ["Location", "Professional headline", "Professional summary", "Target job titles"]
+
+
 # ---------------------------------------------------------------- resume
 
 def test_upload_stores_file_details_but_not_the_file(client):

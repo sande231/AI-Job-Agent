@@ -516,6 +516,12 @@
   border-style: solid;
 }
 
+.completeness-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
 .completeness-action {
   align-self: flex-start;
 }

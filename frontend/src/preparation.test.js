@@ -53,7 +53,7 @@ test("personal rows: profile, edited-for-this-application or missing; nothing gu
   assert.equal(by.email.source, "profile", "an 'edit' equal to the profile is not an edit");
   assert.equal(by.location.source, "missing");
   assert.equal(by.location.value, "");
-  assert.deepEqual(missingPersonal(rows), ["Location", "LinkedIn", "GitHub", "Portfolio", "Graduation date"]);
+  assert.deepEqual(missingPersonal(rows), ["Location", "LinkedIn", "GitHub", "Portfolio", "Expected graduation"]);
   assert.equal(personalRows(null).every((row) => row.source === "missing"), true, "no profile: everything missing, nothing invented");
   assert.equal(personalRows(PROFILE, { name: "  " }).find((row) => row.key === "name").source, "missing", "clearing a value for this application");
 });
@@ -138,7 +138,7 @@ test("personal information: sources shown, copy and edit per field, profile link
   assert.match(html, /Edit main profile/);
   assert.match(html, /This application only/);
   assert.match(html, /Profile: \(555\) 010-0199/);
-  assert.match(html, /Missing from your profile: Location, LinkedIn, GitHub, Portfolio, Graduation date/);
+  assert.match(html, /Missing from your profile: Location, LinkedIn, GitHub, Portfolio, Expected graduation/);
   assert.match(html, /aria-label="Copy Email"/);
   assert.match(html, /aria-label="Edit Phone for this application"/);
   assert.match(html, /never sent to the AI/);
@@ -214,4 +214,14 @@ test("checklist component: labelled checkboxes, Not applicable only for optional
   const failed = renderToHtml(Checklist, { checklist: { ...checklist, status: "error", error: "Backend offline" }, applicationId: 4 });
   assert.match(failed, /The checklist could not be loaded: Backend offline/);
   assert.match(failed, /Try again/);
+});
+
+test("expected graduation is shown and copied as a month name", () => {
+  const rows = personalRows({ expected_graduation: "2027-05" });
+  const row = rows.find((item) => item.key === "expected_graduation");
+  assert.equal(row.label, "Expected graduation");
+  assert.equal(row.value, "May 2027");
+  assert.equal(row.source, "profile");
+  // A value that is not YYYY-MM is shown as written.
+  assert.equal(personalRows({ expected_graduation: "Spring 2027" }).find((item) => item.key === "expected_graduation").value, "Spring 2027");
 });

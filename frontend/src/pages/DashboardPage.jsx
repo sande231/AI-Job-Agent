@@ -34,6 +34,7 @@ import {
   profileCompleteness,
   statusDistribution,
 } from "../dashboardData";
+import { remember } from "../pageMemory";
 import { countLabel } from "../text";
 
 // The charts (and Recharts) load only with the dashboard.
@@ -126,7 +127,7 @@ function DashboardPage({ onNavigate = () => {}, onViewJob = () => {} }) {
     );
   }
 
-  const { dashboard, applications, applicationsError, profile, profileMissing, profileError } = state;
+  const { dashboard, applications, applicationsError, profile, profileMissing, profileError, emptyCompleteness } = state;
   const stats = dashboard.application_stats || {};
   const upcoming = Array.isArray(dashboard.upcoming_interviews) ? dashboard.upcoming_interviews : [];
   const hello = greeting(profile?.name);
@@ -319,10 +320,13 @@ function DashboardPage({ onNavigate = () => {}, onViewJob = () => {} }) {
 
           <DashboardWidget className="order-6" icon={Gauge} title="Profile Completeness">
             <ProfileCompletenessWidget
-              completeness={profileCompleteness(profile)}
+              completeness={profileCompleteness(profile || { completeness: emptyCompleteness })}
               missingProfile={profileMissing}
               error={profileError}
-              onOpenProfile={() => onNavigate("profile")}
+              onOpenProfile={(target) => {
+                if (target) remember("profile:section", target);
+                onNavigate("profile");
+              }}
             />
           </DashboardWidget>
 

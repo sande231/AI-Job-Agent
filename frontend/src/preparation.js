@@ -10,6 +10,7 @@
 //   analysis or what the user typed in this session.
 
 import { NOT_SUBMITTED } from "./lifecycle.js";
+import { monthLabel } from "./profileWorkspace.js";
 
 export const PREP_SECTIONS = [
   { id: "overview", label: "Overview" },
@@ -49,7 +50,9 @@ export const PERSONAL_INFO_FIELDS = [
   { key: "github_url", label: "GitHub", type: "url" },
   { key: "portfolio_url", label: "Portfolio", type: "url" },
   { key: "education", label: "Education" },
-  { key: "expected_graduation", label: "Graduation date" },
+  // Stored as YYYY-MM; shown and copied as "May 2027". Only set for
+  // studies still in progress, so it is an expected date.
+  { key: "expected_graduation", label: "Expected graduation", format: (value) => monthLabel(value) || value },
 ];
 
 const text = (value) => (typeof value === "string" ? value.trim() : "");
@@ -59,7 +62,8 @@ const text = (value) => (typeof value === "string" ? value.trim() : "");
 // application only, in memory) or "missing".
 export function personalRows(profile, overrides = {}) {
   return PERSONAL_INFO_FIELDS.map((field) => {
-    const profileValue = text(profile?.[field.key]);
+    const raw = text(profile?.[field.key]);
+    const profileValue = raw && field.format ? field.format(raw) : raw;
     const hasOverride = Object.prototype.hasOwnProperty.call(overrides || {}, field.key);
     const override = hasOverride ? text(overrides[field.key]) : "";
     const edited = hasOverride && override !== profileValue;

@@ -521,3 +521,27 @@ export function completenessTone(percent) {
   if (percent >= 50) return "fair";
   return "low";
 }
+
+// Which state a profile is in, so no view ever shows a success message
+// for an empty profile: loading, unavailable (could not be read), empty
+// (none saved yet), partial or complete. `completeness` is GET /profile's,
+// or GET /profile/completeness's when there is no profile - the same
+// criteria either way.
+export function profileStage({ loading = false, error = "", profile = null, completeness = null } = {}) {
+  if (loading) return "loading";
+  if (error) return "unavailable";
+  if (!profile) return "empty";
+  const total = completeness?.total || 0;
+  return total > 0 && completeness.completed >= total ? "complete" : "partial";
+}
+
+// The criteria for a profile that does not exist yet (0 of 11), or null
+// if they could not be read. Reads only.
+export async function fetchEmptyCompleteness(api) {
+  try {
+    const result = await api("/profile/completeness");
+    return result?.completeness || null;
+  } catch {
+    return null;
+  }
+}

@@ -196,6 +196,7 @@ test("overview helpers", () => {
   const steps = nextSteps({ items: [{ key: "a", label: "Phone", section: "personal", done: false }, { key: "b", label: "Name", section: "personal", done: true }] });
   assert.deepEqual(steps.map((step) => step.key), ["a"]);
   assert.equal(currentRole({ education_entries: [{ status: "in_progress", degree: "BSc", field_of_study: "CS", school: "Example U" }] }), "BSc in CS · Example U");
+  assert.equal(currentRole({ education_entries: [{ status: "in_progress", degree: "BSc", school: "Example U", end: "2027-05" }] }), "BSc · Example U · expected May 2027");
   assert.equal(currentRole({ education_entries: [], experience_entries: [{ current: true, title: "TA", organization: "Lab" }] }), "TA · Lab");
   assert.deepEqual(changedLabels(["phone", "email"], { phone: "1", email: "a" }, { phone: "2", email: "a" }, { phone: "Phone" }), ["Phone"]);
   assert.deepEqual(summaryCounts("  two words "), { characters: 12, words: 2 });

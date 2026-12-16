@@ -260,7 +260,15 @@ test("profile completeness: meter, missing items, upload prompt and errors", () 
   assert.ok(html.includes("width:60%") && html.includes("meter tone-fair"));
   assert.ok(html.includes(">Phone</li>") && html.includes(">+1 more</li>") && html.includes("Complete profile"));
 
-  assert.ok(renderToHtml(Completeness, { missingProfile: true, onOpenProfile: noop }).includes("Upload resume"));
+  const empty = renderToHtml(Completeness, { missingProfile: true, completeness: { percent: 0, completed: 0, total: 11, missing: ["Full name"] }, onOpenProfile: noop });
+  assert.ok(empty.includes("Upload resume") && empty.includes("Complete manually"));
+  assert.ok(empty.includes("0 of 11 items") && empty.includes('aria-valuenow="0"'));
+  assert.doesNotMatch(empty, /Your profile is complete|0 of 0/);
+  // Without criteria: still no success message and no "0 of 0".
+  const bare = renderToHtml(Completeness, { missingProfile: true, completeness: null, onOpenProfile: noop });
+  assert.ok(bare.includes("Upload resume"));
+  assert.doesNotMatch(bare, /Your profile is complete|0 of 0/);
+  assert.doesNotMatch(renderToHtml(Completeness, { completeness: { percent: 0, completed: 0, total: 0, missing: [] }, onOpenProfile: noop }), /Your profile is complete/);
   assert.ok(renderToHtml(Completeness, { error: "Cannot reach the server", onOpenProfile: noop }).includes('role="alert"'));
   assert.ok(renderToHtml(Completeness, { completeness: { percent: 100, completed: 15, total: 15, missing: [] }, onOpenProfile: noop }).includes("Your profile is complete."));
 });

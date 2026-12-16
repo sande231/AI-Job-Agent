@@ -560,7 +560,8 @@ export function currentRole(profile) {
   const education = (profile?.education_entries || []).find((entry) => entry.status === "in_progress");
   if (education) {
     const what = [education.degree, education.field_of_study && `in ${education.field_of_study}`].filter(Boolean).join(" ");
-    return [what || "Student", education.school].filter(Boolean).join(" · ");
+    const expected = monthLabel(education.end);
+    return [what || "Student", education.school, expected && `expected ${expected}`].filter(Boolean).join(" · ");
   }
   const job = (profile?.experience_entries || []).find((entry) => entry.current);
   if (job) return [job.title, job.organization].filter(Boolean).join(" · ");

@@ -5,6 +5,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
+import { profileStage } from "./profile.js";
 import { compileComponent, renderToHtml } from "./testing/compileComponent.js";
 
 const here = (path) => fileURLToPath(new URL(path, import.meta.url));
@@ -267,11 +268,39 @@ test("overview: transparent completeness, missing items link to their section", 
   assert.doesNotMatch(html, /ATS score:|hiring probability|match %/i);
 });
 
-test("overview without a profile offers both ways to start", () => {
-  const html = renderToHtml(Overview, { profile: null, onOpen: () => {} });
-  assert.ok(html.includes("No profile yet."));
+const EMPTY_COMPLETENESS = {
+  percent: 0, completed: 0, total: 11, explanation: "Every item counts the same.",
+  missing: ["Full name", "Email"],
+  items: [
+    { key: "name", label: "Full name", section: "personal", done: false, optional: false },
+    { key: "email", label: "Email", section: "personal", done: false, optional: false },
+  ],
+  optional: [],
+};
+
+test("overview without a profile offers both ways to start and never claims success", () => {
+  const html = renderToHtml(Overview, { profile: null, emptyCompleteness: EMPTY_COMPLETENESS, onOpen: () => {} });
+  assert.ok(html.includes("Let&#x27;s set up your profile.") || html.includes("Let's set up your profile."));
   assert.ok(html.includes("Upload resume"));
-  assert.ok(html.includes("Fill in by hand"));
+  assert.ok(html.includes("Complete manually"));
+  assert.ok(html.includes("0 of 11 items"));
+  assert.ok(html.includes("Add full name"));
+  assert.doesNotMatch(html, /0 of 0|Everything that counts is filled in/);
+});
+
+test("overview without criteria says so instead of 0 of 0", () => {
+  const html = renderToHtml(Overview, { profile: null, emptyCompleteness: null, onOpen: () => {} });
+  assert.ok(html.includes("The checklist could not be loaded."));
+  assert.doesNotMatch(html, /0 of 0|Everything that counts is filled in/);
+});
+
+test("profile stages: loading, unavailable, empty, partial and complete", () => {
+  assert.equal(profileStage({ loading: true }), "loading");
+  assert.equal(profileStage({ error: "offline" }), "unavailable");
+  assert.equal(profileStage({ profile: null, completeness: EMPTY_COMPLETENESS }), "empty");
+  assert.equal(profileStage({ profile: {}, completeness: { completed: 7, total: 11 } }), "partial");
+  assert.equal(profileStage({ profile: {}, completeness: { completed: 11, total: 11 } }), "complete");
+  assert.equal(profileStage({ profile: {}, completeness: { completed: 0, total: 0 } }), "partial");
 });
 
 test("privacy section says what is stored, sent and never sent", () => {

@@ -15,7 +15,7 @@ import Button from "../components/ui/Button";
 import EmptyState from "../components/ui/EmptyState";
 import { SkeletonBlock } from "../components/ui/LoadingSkeleton";
 import { recall, remember } from "../pageMemory";
-import { isProfileConflict, withVersion } from "../profile";
+import { fetchEmptyCompleteness, isProfileConflict, withVersion } from "../profile";
 import { PREFERENCE_USE, PROFILE_SECTIONS, sanitizeProfileSection } from "../profileWorkspace";
 import { installBeforeUnload } from "../unsavedChanges";
 
@@ -36,9 +36,12 @@ async function fetchProfileState(api) {
         if (!isHttpStatus(error, 404)) throw error;
       }
     }
-    return { status: "ready", profile, review, error: "" };
+    return { status: "ready", profile, review, error: "", emptyCompleteness: null };
   } catch (error) {
-    if (isHttpStatus(error, 404)) return { status: "ready", profile: null, review: null, error: "" };
+    if (isHttpStatus(error, 404)) {
+      // No profile yet: still show the criteria (0 of 11), not "0 of 0".
+      return { status: "ready", profile: null, review: null, error: "", emptyCompleteness: await fetchEmptyCompleteness(api) };
+    }
     return { status: "error", profile: null, review: null, error: getErrorMessage(error) };
   }
 }
@@ -202,7 +205,7 @@ function ProfilePage({ api = apiRequest }) {
       <div className="prep-layout profile-layout-2f">
         <PreparationNav sections={PROFILE_SECTIONS} current={section} onSelect={openSection} marks={marks} label="Profile sections" />
         <div className="prep-content profile-content" ref={contentRef}>
-          {panel("overview", <ProfileOverview profile={profile} loading={state.status === "loading"} review={review} onOpen={openSection} />)}
+          {panel("overview", <ProfileOverview profile={profile} emptyCompleteness={state.emptyCompleteness} loading={state.status === "loading"} review={review} onOpen={openSection} />)}
           {panel("personal", <ProfileSectionCard section="identity" {...common} />)}
           {panel("summary", <SummarySection {...common} api={api} />)}
           {panel("education", <RecordsSection kind="education" {...common} />)}

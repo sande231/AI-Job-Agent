@@ -5,6 +5,7 @@
 
 import { apiRequest, getErrorMessage, isHttpStatus } from "./api.js";
 import { STATUSES, formatResponseRate } from "./lifecycle.js";
+import { fetchEmptyCompleteness } from "./profile.js";
 import { countLabel } from "./text.js";
 import { firstName } from "./ui.js";
 
@@ -20,6 +21,9 @@ export async function loadDashboardData() {
   ]);
 
   const failed = (result) => (result.status === "rejected" ? getErrorMessage(result.reason) : "");
+  const profileMissing = profile.status === "rejected" && isHttpStatus(profile.reason, 404);
+  // No profile yet: the same criteria as the Profile page (0 of 11).
+  const emptyCompleteness = profileMissing ? await fetchEmptyCompleteness(apiRequest) : null;
 
   return {
     loading: false,
@@ -32,7 +36,8 @@ export async function loadDashboardData() {
     applicationsError: failed(applications),
     profile: profile.status === "fulfilled" ? profile.value : null,
     // 404 = no resume uploaded yet (not an error).
-    profileMissing: profile.status === "rejected" && isHttpStatus(profile.reason, 404),
+    profileMissing,
+    emptyCompleteness,
     profileError:
       profile.status === "rejected" && !isHttpStatus(profile.reason, 404) ? failed(profile) : "",
   };
