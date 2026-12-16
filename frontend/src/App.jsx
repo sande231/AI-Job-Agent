@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Suspense, lazy, useEffect, useState } from "react";
 
 import "./App.css";
 
@@ -13,15 +13,19 @@ import {
 import DashboardPage from "./pages/DashboardPage";
 import DiscoverJobsPage from "./pages/DiscoverJobsPage";
 import ApplicationsPage from "./pages/ApplicationsPage";
-import InterviewsPage from "./pages/InterviewsPage";
 import ProfilePage from "./pages/ProfilePage";
 import JobDetailsPage from "./pages/JobDetailsPage";
 import PreparationPage from "./pages/PreparationPage";
 import { recall, remember, restoreScroll } from "./pageMemory";
 import { confirmLeave } from "./unsavedChanges";
+import LoadingSkeleton from "./components/ui/LoadingSkeleton";
+
+// Loaded when first opened (keeps the first download small).
+const InterviewsPage = lazy(() => import("./pages/InterviewsPage"));
 
 const BACK_LABELS = {
   preparation: "Back to preparation",
+  "interview-prep": "Back to interview preparation",
   discover: "Back to Discover Jobs",
   applications: "Back to Applications",
   dashboard: "Back to Dashboard",
@@ -142,7 +146,7 @@ function App() {
               setActivePage(detailsOrigin);
               restoreScroll(recall(`scroll:${detailsOrigin}`, 0));
             }}
-            allowSave={detailsOrigin !== "applications" && detailsOrigin !== "preparation"}
+            allowSave={!["applications", "preparation", "interview-prep"].includes(detailsOrigin)}
             onNavigate={navigate}
           />
         );
@@ -174,7 +178,7 @@ function App() {
         );
 
       case "interviews":
-        return <InterviewsPage />;
+        return <InterviewsPage onNavigate={navigate} />;
 
       case "profile":
         return <ProfilePage />;
@@ -199,7 +203,7 @@ function App() {
       profileName={profileName}
     >
       <div key={`${activePage}-${refreshKey}`} className="page-frame">
-        {renderPage()}
+        <Suspense fallback={<LoadingSkeleton label="Loading page..." lines={6} className="page-loading" />}>{renderPage()}</Suspense>
       </div>
     </AppLayout>
   );

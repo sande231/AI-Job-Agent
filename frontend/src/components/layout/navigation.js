@@ -24,6 +24,7 @@ const TITLES = {
   profile: "Profile & Resume",
   "job-details": "Job details",
   preparation: "Prepare application",
+  "interview-prep": "Interview preparation",
 };
 
 export function pageTitle(page) {
@@ -35,11 +36,16 @@ export function pageTitle(page) {
 export function activeNavItem(page, detailsOrigin) {
   if (page === "job-details") {
     if (detailsOrigin === "preparation") return "applications";
+    if (detailsOrigin === "interview-prep") return "interviews";
     return NAV_ITEMS.some((item) => item.id === detailsOrigin) ? detailsOrigin : "discover";
   }
 
   if (page === "preparation") {
     return "applications";
+  }
+
+  if (page === "interview-prep") {
+    return "interviews";
   }
 
   return NAV_ITEMS.some((item) => item.id === page) ? page : "dashboard";
