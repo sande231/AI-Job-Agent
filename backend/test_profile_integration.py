@@ -23,6 +23,7 @@ from services.ai_candidate import (
     ai_profile_fingerprint,
     candidate_text_for_ai,
 )
+from services.candidate_profile import load_candidate_profile
 from services.job_discovery_service import MAX_SEARCH_KEYWORDS
 from services.job_preferences import DEFAULT_SEARCH_KEYWORDS, search_keywords_for
 from test_candidate_profile import (
@@ -448,3 +449,59 @@ def test_old_discovered_jobs_table_gains_the_column_and_keeps_rows(tmp_path, mon
     assert len(rows) == 1
     assert rows[0]["title"] == "Old" and rows[0]["match_score"] == 70
     assert rows[0]["analysis_profile_hash"] is None
+
+
+# ---------------------------------------------------------
+# Phase 2F: the redesigned profile sections
+# ---------------------------------------------------------
+
+def _entries(client, column):
+    return client.get("/profile").json()[column]
+
+
+def test_saving_unchanged_older_entries_keeps_analyses_current(uploaded, analyzed):
+    # The resume's own lines, saved once as records without edits.
+    for section, column in (("education", "education_entries"), ("experience", "experience_entries"), ("projects", "project_entries"), ("certifications", "certification_entries")):
+        assert put(uploaded, section, {column: _entries(uploaded, column)}).status_code == 200
+
+    assert job(uploaded, analyzed)["outdated_reasons"] == []
+
+
+def test_new_project_record_marks_analysis_outdated_without_touching_it(uploaded, analyzed):
+    project = {"name": "Transit Map", "description": "Late buses on a map.", "technologies": ["React"]}
+    entries = _entries(uploaded, "project_entries") + [project]
+    assert put(uploaded, "projects", {"project_entries": entries}).status_code == 200
+
+    shown = job(uploaded, analyzed)
+    assert shown["outdated_reasons"] == ["profile_changed"]
+    assert shown["match_score"] == 80  # nothing rewritten
+
+
+@pytest.mark.parametrize("section, body", [
+    ("identity", {
+        "name": "Jane Doe", "preferred_name": "Janie", "headline": None, "email": "someone.else@example.org",
+        "phone": "+44 20 7946 0958", "city": "Columbia", "region": "MD", "country": "United States",
+        "linkedin_url": None, "github_url": None, "portfolio_url": None, "website_url": "janie.example.org",
+    }),
+    ("job_preferences", {**PREFERENCES, "experience_level": "student", "preferred_technologies": ["Rust"], "excluded_keywords": ["Senior"], "career_areas": ["Data"]}),
+])
+def test_contact_and_new_preference_sections_do_not_mark_it_outdated(uploaded, analyzed, section, body):
+    current = uploaded.get("/profile").json()
+    if section == "identity":
+        body = {**body, "name": current["name"], "headline": current.get("headline")}
+    assert put(uploaded, section, body).status_code == 200
+
+    assert job(uploaded, analyzed)["outdated_reasons"] == []
+
+
+def test_new_preferences_never_reach_the_ai_and_search_still_uses_titles(uploaded, monkeypatch):
+    prompts = fake_ai(monkeypatch)
+    body = {**PREFERENCES, "experience_level": "student", "preferred_technologies": ["Zebracode"], "excluded_keywords": ["Quokkaword"], "career_areas": ["Narwhal Analytics"]}
+    assert put(uploaded, "job_preferences", body).status_code == 200
+
+    profile = database.get_resume_profile_from_db()
+    assert search_keywords_for(profile)[0].startswith("Platform Tooling Apprentice")
+    text = candidate_text_for_ai(load_candidate_profile())
+    for value in ("Zebracode", "Quokkaword", "Narwhal Analytics", "Platform Tooling Apprentice"):
+        assert value not in text
+    assert prompts == []  # saving never calls the AI

@@ -135,6 +135,10 @@ def _period(start, end, current=False, open_word="present"):
 
 
 def _join(parts, separator=", "):
+    parts = [part for part in parts if part]
+    if separator.strip() == ".":
+        # Sentences: no doubled full stops ("projects.. Skills").
+        parts = [part.rstrip().rstrip(".") if index < len(parts) - 1 else part for index, part in enumerate(parts)]
     return separator.join(part for part in parts if part)
 
 

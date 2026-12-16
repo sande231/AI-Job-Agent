@@ -772,3 +772,11 @@ def test_removing_the_resume_clears_text_of_older_uploads(client):
     assert all(row[1] == "" and row[2] == "{}" for row in import_rows())
     # History still lists it, without text.
     assert client.get("/profile/resume").json()["uploads"][0]["filename"] == "old.pdf"
+
+
+def test_derived_text_has_no_doubled_full_stops(client):
+    with_profile(client)
+    put(client, "experience", {"experience_entries": [EXP_ENTRY]})
+    line = profile(client)["experience"][0]
+    assert ".." not in line
+    assert "faculty project. Achievements: Wrote" in line
