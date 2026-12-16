@@ -1,5 +1,10 @@
 # AI Job Agent — Project Handoff
 
+> **Status (2026-12-15): Phase 1 is complete** on the local branch
+> `safety-fixes` (not pushed, not merged). Start with §30, "Phase 1
+> complete": results, test rules, review findings and the proposed
+> Phase 2 order. Phase 2 has NOT started - wait for the user's go-ahead.
+
 ## 1. Project Overview
 
 This project is an AI-powered internship and job application assistant.
@@ -2028,6 +2033,135 @@ notice without any AI call, Update Analysis sends exactly one request
 that contains the new skill and no personal details, a location edit
 does not flag it, the panel fills Location, mobile has no overflow.
 
+## Phase 1 complete (2026-12-15): final fixes, review and results
+
+### Commits on `safety-fixes` after step 7 (local only)
+
+| Commit | Change |
+|---|---|
+| 376fbdd | Tests cannot open the real database (see test rules below). |
+| ff26464 | Backend allows form assistance only for Saved / Preparing. |
+| 810d8c3 | Profile edit conflicts between tabs are detected (409). |
+| 60475ec | Live discovery uses all job preferences, with honest fit labels. |
+| bb994cb | `.gitignore` tidied; a duplicated database helper removed. |
+| be652aa | Pale helper text darkened to #64748b (4.76:1 on white). |
+| 2a15c7a | Live connection status, plural wording, round score badges, collapsible Interview/Notes on phones, expandable preference fit, one interview-date parser. |
+
+### Database backup
+
+Before the schema changes: `~/AI-Job-Agent-backups/applications.db.20261215-183522.before-phase1-final`
+(outside the repo and outside temp folders, readable only by the user,
+integrity checked). Older backups are in `~/AI-Job-Agent-backups/older/`.
+
+The real database does not yet have the new columns (`profile_version`,
+`search_details`) or the `resume_imports` table: they are added (ADD
+COLUMN / CREATE TABLE only, no data changed) the first time the real
+backend starts.
+
+### Test rules (enforced)
+
+- `conftest.py` sets `JOB_AGENT_TESTING=1`. `database.get_connection()`
+  then refuses `backend/applications.db` (`RealDatabaseAccessError`),
+  whatever the working folder.
+- Every test runs in its own temporary folder (autouse
+  `isolated_working_dir`), so the relative `applications.db` is a fresh
+  test database.
+- The session fails if the real database file's size, time or hash
+  changed during the run.
+- `test_gmail_auth.py` is never collected (it would open Google sign-in).
+- OpenAI, Adzuna and Gmail are replaced by fakes (autouse fixture): no
+  paid calls.
+- Never `import main` from `backend/` outside pytest: it migrates the
+  real database.
+
+### API changes in this round
+
+- `PUT /profile/sections/{section}` and
+  `POST /profile/resume-import/{id}/apply` require
+  `?expected_version=<GET /profile "version">`; a mismatch returns 409
+  `profile_changed_elsewhere`.
+- `POST /applications/{id}/form-assistance` returns 409
+  `form_assistance_not_available` unless the status is Saved or Preparing.
+- Live discovery returns `search_plan` (`searches`, `not_searched`,
+  `notes`). Saved and previewed jobs carry `preference_fit`: for each
+  preference `match`, `conflict`, `unknown` or `not_set`, with a reason.
+  "unknown" is never shown as a match.
+- Live discovery: at most 4 Adzuna searches, only documented filters
+  (`what`, `where`, `results_per_page`, `full_time`, `what_exclude`),
+  duplicates removed by URL and by title + company + location before any
+  AI call, and clear conflicts / empty descriptions skipped without AI.
+
+### Interview dates
+
+New dates are still validated strictly (`YYYY-MM-DD HH:MM`, stored as
+`YYYY-MM-DD HH:MM:SS`; ambiguous input such as `01/02/2099` is refused).
+Reading is tolerant: `services/interview_dates.py` (and
+`frontend/src/interviewDates.js`) read every older format - ISO with or
+without `T`/seconds/timezone, `12/17/2026 at 10:00 AM`, `Dec 17, 2026 at
+10:00 AM`, and date-only values (upcoming for that whole day; no hour
+count is invented). The dashboard, Interviews page, reminders and the
+status review all use it and sort by real time. Stored values are never
+rewritten.
+
+### Verification (2026-12-15)
+
+- Backend: 601 tests passed. Frontend: 137 tests passed.
+- Lint: 0 errors, 6 warnings (all `react(set-state-in-effect)`, the
+  first-load effect of each page: InterviewsPage, DashboardPage,
+  ProfilePage, JobDetailsPage, DiscoverJobsPage, ApplicationsPage).
+- Production build succeeded (279 kB JS, 83 kB gzipped).
+- Browser (headless Chrome, desktop 1366 px and phone 390 px) on a
+  temporary copy with made-up data ("Alex Example") and fake AI / Adzuna:
+  66/66 whole-app checks plus 37 checks of the final fixes. Covered:
+  every page, navigation, status filter, delete (cancelled), form
+  drafts, interview prep, profile validation and two-tab conflict,
+  loading, backend-down and recovery states, connection indicator,
+  collapsible panels (average phone card height down from about 2,600 px
+  to about 950 px), round badges, preference-fit toggle, older date
+  formats. No console errors; the AI received no personal details; AI
+  was called only on button clicks.
+- Screenshots: `~/AI-Job-Agent-review/screenshots-phase1-complete-2026-12-15/`.
+
+### Review findings still open
+
+Privacy and security:
+- The user's personal Gmail address is in commit e8f5a9f, which is
+  already on GitHub (`origin/main`). It is no longer in the code.
+  Removing it from history needs a history rewrite + force push: the
+  user's decision only.
+- No other secrets, `.env`, database, credentials or token files were
+  ever committed.
+- No login (local use only); no upload size limit on `/upload-resume`;
+  Gmail sign-in can start inside a request (issue 14).
+- A copy of `.env` made on day 1 is in the assistant's temporary
+  scratch folder; the user may delete it.
+
+AI reliability and cost:
+- No JSON-schema (structured) outputs: a malformed AI answer becomes a
+  502.
+- No explicit OpenAI timeout (library default: 600 s, 2 retries).
+- Job text is sent without clear delimiters (prompt-injection risk).
+- Materials and interview prep are not cached: each click is a paid call.
+
+Code:
+- `main.py` (about 2,000 lines) and `database.py` (about 1,550) should be
+  split.
+- Unused: `save_resume_profile_to_db`, `skill_extractor.extract_skills`,
+  `ats_detector.is_supported_for_auto_apply`, `merge_profiles`,
+  `to_resume_profile`, and a duplicated `_clean_list`. Old routes:
+  `/match-job`, the `POST /profile` echo, `/jobs/discover-preview`,
+  `/jobs/discover-and-save` (makes AI calls on sample data).
+- `/discovered-jobs/{id}/apply` means "save to Applications" (confusing
+  name).
+- `backend 2/`: untracked and ignored; every file is identical to a
+  committed version. Safe to delete when the user decides.
+
+UI:
+- Page subtitles and the "Missing" profile badge on the grey page
+  background are 4.3-4.4:1, just under WCAG AA 4.5:1.
+- No page URLs (a reload always opens the Dashboard); Prepare panel work
+  is lost on reload (issue 20).
+
 ## Known open issues (verified in the review)
 
 1. ~~Form assistance does not enforce `USER INPUT REQUIRED`~~ - fixed
@@ -2082,8 +2216,9 @@ does not flag it, the panel fills Location, mobile has no overflow.
     a reload or closed tab loses it (the browser asks first). Saving
     non-sensitive drafts on the server would be a later step; sensitive
     answers should stay out of the database.
-21. The form-assistance route itself still accepts any status; only
-    the UI limits the panel to Saved / Preparing jobs.
+21. ~~The form-assistance route accepts any status~~ - fixed: the
+    backend refuses it (409 `form_assistance_not_available`) unless the
+    application is Saved or Preparing.
 22. Personal details edited in the Prepare Application panel are not
     saved to the profile (edit them on the Profile page instead).
 23. Skills an older version detected by mistake (e.g. "RAG" matched
@@ -2093,11 +2228,14 @@ does not flag it, the panel fills Location, mobile has no overflow.
 24. The new detector finds about 15 more skills in the real resume.
     They are only offered when the user uploads the resume again
     (review screen), never added automatically.
-25. Profile sections have no edit-conflict check: two open tabs
-    editing the same section - the last save wins.
-26. Preferred locations, Remote/Hybrid/Onsite and industries are saved
-    and shown but not yet used to filter or search jobs (Adzuna is only
-    given the preferred titles). Sample discovery ignores preferences.
+25. ~~Two tabs can overwrite each other's profile edits~~ - fixed:
+    saves send `expected_version`; a stale tab gets 409
+    `profile_changed_elsewhere` and a "Load latest version" button.
+26. ~~Preferences are not used by live discovery~~ - fixed: titles,
+    locations, Remote/Hybrid/Onsite, full-time and industries are used
+    (see "Phase 1 complete"). Sample discovery still ignores them, and
+    Adzuna has no remote or industry filter (checked from the posting
+    text instead).
 27. The form-assistance API's `contact_fields` still lists name +
     contact links only; the panel itself reads Location from
     `GET /profile`.
@@ -2115,5 +2253,19 @@ does not flag it, the panel fills Location, mobile has no overflow.
    profile, re-upload review, skill management). 7b done: every AI
    feature, discovery and the Prepare panel use the edited profile;
    analyses made before a relevant profile edit are flagged.
+8. ~~Remaining Phase 1 fixes, full review, browser verification.~~ Done
+   (see "Phase 1 complete").
+
+Proposed Phase 2 order (NOT started - waiting for the user):
+
+1. Decide about the Gmail address in GitHub history; contrast of page
+   subtitles.
+2. AI reliability: structured outputs, timeouts, delimited job text.
+3. Save generated materials, interview prep and Prepare-panel drafts
+   (never sensitive answers).
+4. Status history and page URLs.
+5. Split `main.py` / `database.py`; remove unused code and old routes.
+6. Only then any auto-apply groundwork - final submission always stays
+   with the user.
 
 Final submission of any application always stays with the user.
