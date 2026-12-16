@@ -187,5 +187,5 @@ test("no '(s)' or fixed plurals next to counts", () => {
     assert.doesNotMatch(source, /\?\? 0\} jobs to review/, file);
   }
 
-  assert.match(read("./pages/DashboardPage.jsx"), /countLabel\(dashboard\?\.review_jobs_count, "job"\)/);
+  assert.match(read("./pages/DashboardPage.jsx"), /countLabel\(reviewCount, "job"\)/);
 });

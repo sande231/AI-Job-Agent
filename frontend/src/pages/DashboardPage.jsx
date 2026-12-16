@@ -1,35 +1,85 @@
-import { useEffect, useState } from "react";
-import { formatInterviewDate } from "../interviewDates";
-import { countLabel } from "../text";
+import { Suspense, lazy, useEffect, useState } from "react";
+import {
+  AlertCircle,
+  Briefcase,
+  CalendarClock,
+  ChartColumn,
+  Gauge,
+  ListChecks,
+  Mail,
+  Search,
+  Sparkles,
+  TrendingUp,
+  Zap,
+} from "lucide-react";
 
 import { apiRequest, getErrorMessage } from "../api";
-import { formatResponseRate, statusClass } from "../lifecycle";
+import DashboardSkeleton from "../components/dashboard/DashboardSkeleton";
+import ProfileCompletenessWidget from "../components/dashboard/ProfileCompletenessWidget";
+import QuickActions from "../components/dashboard/QuickActions";
+import RecentApplications from "../components/dashboard/RecentApplications";
+import TopJobs from "../components/dashboard/TopJobs";
+import UpcomingInterviews from "../components/dashboard/UpcomingInterviews";
+import Button from "../components/ui/Button";
+import DashboardWidget from "../components/ui/DashboardWidget";
+import EmptyState from "../components/ui/EmptyState";
+import { SkeletonBlock } from "../components/ui/LoadingSkeleton";
+import StatCard from "../components/ui/StatCard";
+import {
+  applicationActivity,
+  greeting,
+  loadDashboardData,
+  outcomeSummary,
+  primaryMetrics,
+  profileCompleteness,
+  statusDistribution,
+} from "../dashboardData";
+import { countLabel } from "../text";
 
-function DashboardPage() {
-  const [dashboard, setDashboard] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+// The charts (and Recharts) load only with the dashboard.
+const PipelineChart = lazy(() => import("../components/dashboard/PipelineChart"));
+const ActivityChart = lazy(() => import("../components/dashboard/ActivityChart"));
+
+const METRIC_ICONS = {
+  submitted: Briefcase,
+  saved: ListChecks,
+  interviews: CalendarClock,
+  response: TrendingUp,
+};
+
+const PAGE_NAMES = {
+  applications: "Open Applications",
+  interviews: "Open Interviews",
+};
+
+const chartFallback = <SkeletonBlock height={200} radius={12} />;
+
+function DashboardPage({ onNavigate = () => {}, onViewJob = () => {} }) {
+  const [state, setState] = useState({ loading: true });
   const [checkingEmails, setCheckingEmails] = useState(false);
   const [emailResult, setEmailResult] = useState(null);
 
-  const loadDashboard = async () => {
-    try {
-      setLoading(true);
-      setError("");
-
-      const data = await apiRequest("/dashboard");
-      setDashboard(data);
-    } catch (err) {
-      setError(getErrorMessage(err));
-    } finally {
-      setLoading(false);
-    }
-  };
-
+  // Read-only requests: /dashboard, /applications, /profile.
   useEffect(() => {
-    loadDashboard();
+    let cancelled = false;
+
+    loadDashboardData().then((data) => {
+      if (!cancelled) {
+        setState(data);
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
+  const reload = async () => {
+    setState((previous) => ({ ...previous, loading: true }));
+    setState(await loadDashboardData());
+  };
+
+  // Unchanged behavior: only runs when the user clicks the button.
   const handleCheckRecruitingEmails = async () => {
     try {
       setCheckingEmails(true);
@@ -41,9 +91,8 @@ function DashboardPage() {
 
       setEmailResult(result);
 
-      // Reload dashboard because application
-      // statuses may have changed.
-      await loadDashboard();
+      // Statuses may have changed.
+      await reload();
     } catch (err) {
       setEmailResult({
         error: getErrorMessage(err),
@@ -53,294 +102,232 @@ function DashboardPage() {
     }
   };
 
-  if (loading && !dashboard) {
+  if (state.loading && !state.dashboard) {
+    return <DashboardSkeleton />;
+  }
+
+  if (!state.dashboard) {
     return (
-      <div className="page">
-        <div className="page-placeholder">
-          <h2>Loading dashboard...</h2>
+      <div className="dashboard">
+        <div className="widget dash-error">
+          <EmptyState
+            tone="error"
+            icon={AlertCircle}
+            title="Unable to load dashboard"
+            description={state.error}
+            action={
+              <Button variant="primary" onClick={reload}>
+                Try Again
+              </Button>
+            }
+          />
         </div>
       </div>
     );
   }
 
-  if (error && !dashboard) {
-    return (
-      <div className="page">
-        <div className="page-placeholder">
-          <h2>Unable to load dashboard</h2>
-          <p>{error}</p>
-
-          <button
-            className="refresh-button dashboard-refresh"
-            onClick={loadDashboard}
-          >
-            Try Again
-          </button>
-        </div>
-      </div>
-    );
-  }
-
-  // Saved / Preparing jobs never count as submitted applications.
-  const stats = dashboard?.application_stats || {};
-  const topJobs = dashboard?.top_discovered_jobs || [];
-  const applications = dashboard?.recent_applications || [];
+  const { dashboard, applications, applicationsError, profile, profileMissing, profileError } = state;
+  const stats = dashboard.application_stats || {};
+  const upcoming = Array.isArray(dashboard.upcoming_interviews) ? dashboard.upcoming_interviews : [];
+  const hello = greeting(profile?.name);
+  const metrics = primaryMetrics(stats, upcoming.length);
+  const outcomes = outcomeSummary(stats);
+  const distribution = statusDistribution(stats.by_status || dashboard.application_summary);
+  const activity = applications ? applicationActivity(applications) : null;
+  const reviewCount = dashboard.review_jobs_count ?? 0;
 
   return (
-    <div className="page">
-      <div className="page-header dashboard-page-header">
-        <div>
-          <h1>Dashboard</h1>
-          <p>
-            Overview of your job search and application progress.
-          </p>
+    <div className="dashboard" aria-busy={state.loading ? "true" : undefined}>
+      <div className="dash-header">
+        <div className="dash-header-text">
+          <h1>{hello.title}</h1>
+          <p>{hello.subtitle}</p>
         </div>
-
-        <div>
-          <button
-            className="dashboard-refresh"
+        <div className="dash-header-actions">
+          <Button
+            variant="secondary"
+            icon={Mail}
             onClick={handleCheckRecruitingEmails}
             disabled={checkingEmails}
           >
-            {checkingEmails
-              ? "Checking Emails..."
-              : "Check Recruiting Emails"}
-          </button>
-
-          <button
-            className="dashboard-refresh"
-            onClick={loadDashboard}
-            disabled={loading}
-          >
-            {loading ? "Refreshing..." : "Refresh"}
-          </button>
+            {checkingEmails ? "Checking emails..." : "Check recruiting emails"}
+          </Button>
+          <Button variant="primary" icon={Search} onClick={() => onNavigate("discover")}>
+            Discover jobs
+          </Button>
         </div>
       </div>
 
       {emailResult && (
-        <div className={
-          emailResult.error
-            ? "discovery-error"
-            : "empty-card"
-        }>
+        <div className={`dash-notice ${emailResult.error ? "is-error" : "is-success"}`} role="status">
           {emailResult.error ? (
             <p>{emailResult.error}</p>
           ) : (
             <>
-              <strong>
-                Recruiting email check completed.
-              </strong>
-
               <p>
-                {countLabel(
-                  emailResult.updated_applications,
-                  "application"
-                )}{" "}
-                updated.
+                <strong>Recruiting email check completed.</strong>{" "}
+                {countLabel(emailResult.updated_applications, "application")} updated.
               </p>
-
-              {emailResult.processed?.map(
-                (item, index) => (
-                  <p key={index}>
-                    {item.company} — {item.title}:{" "}
-                    {item.old_status} → {item.new_status}
-                  </p>
-                )
-              )}
+              {emailResult.processed?.map((item, index) => (
+                <p key={index}>
+                  {item.company} — {item.title}: {item.old_status} → {item.new_status}
+                </p>
+              ))}
             </>
           )}
         </div>
       )}
 
-      <section className="stats-grid">
-        <div className="stat-card">
-          <p>Saved Jobs</p>
-          <h2>{stats.not_yet_applied ?? 0}</h2>
-          <small>Not applied yet</small>
+      <section aria-label="Key numbers">
+        <div className="metric-grid">
+          {metrics.map((metric) => (
+            <StatCard
+              key={metric.key}
+              icon={METRIC_ICONS[metric.key]}
+              label={metric.label}
+              value={metric.value}
+              hint={metric.hint}
+              tone={metric.tone}
+              onClick={() => onNavigate(metric.page)}
+              actionLabel={PAGE_NAMES[metric.page]}
+            />
+          ))}
         </div>
 
-        <div className="stat-card">
-          <p>Applications Submitted</p>
-          <h2>{stats.applications_submitted ?? 0}</h2>
-        </div>
-
-        <div className="stat-card">
-          <p>Assessments</p>
-          <h2>{stats.assessments ?? 0}</h2>
-        </div>
-
-        <div className="stat-card">
-          <p>Interviews</p>
-          <h2>{stats.interviews ?? 0}</h2>
-        </div>
-
-        <div className="stat-card">
-          <p>Offers</p>
-          <h2>{stats.offers ?? 0}</h2>
-        </div>
-
-        <div className="stat-card">
-          <p>Rejections</p>
-          <h2>{stats.rejections ?? 0}</h2>
-        </div>
-
-        <div className="stat-card">
-          <p>Response Rate</p>
-          <h2>{formatResponseRate(stats.response_rate)}</h2>
-          <small>Of submitted applications</small>
-        </div>
+        <dl className="outcome-strip" aria-label="Other outcomes">
+          {outcomes.map((item) => (
+            <div key={item.key} className="outcome-item">
+              <dt>{item.label}</dt>
+              <dd>{item.value}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
-      <section className="dashboard-section">
-        <div className="section-header">
-          <div>
-            <h2>Top Job Matches</h2>
-            <p className="section-description">
-              Highest-ranked opportunities currently available.
-            </p>
-          </div>
+      <div className="dash-grid">
+        <DashboardWidget
+          className="span-6 order-3"
+          icon={ChartColumn}
+          title="Application Pipeline"
+          description={
+            distribution.total > 0
+              ? `${countLabel(distribution.total, "application")} by current status`
+              : "Applications by current status"
+          }
+          actions={
+            <Button variant="ghost" size="sm" onClick={() => onNavigate("applications")}>
+              View all
+            </Button>
+          }
+        >
+          {distribution.total === 0 ? (
+            <EmptyState
+              compact
+              icon={ChartColumn}
+              title="No applications yet"
+              description="Save a job from Discover Jobs to start your pipeline."
+            />
+          ) : (
+            <Suspense fallback={chartFallback}>
+              <PipelineChart rows={distribution.rows} onOpen={() => onNavigate("applications")} />
+            </Suspense>
+          )}
+        </DashboardWidget>
 
-          <span>
-            {countLabel(dashboard?.review_jobs_count, "job")} to review
-          </span>
+        <DashboardWidget
+          className="span-6 order-4"
+          icon={TrendingUp}
+          title="Application Activity"
+          description="Applications marked as applied, by month"
+        >
+          {applicationsError ? (
+            <EmptyState compact tone="error" icon={AlertCircle} title="Activity not available" description={applicationsError} />
+          ) : !activity || activity.months.length === 0 ? (
+            <EmptyState
+              compact
+              icon={TrendingUp}
+              title="No applied dates yet"
+              description="When you mark applications as applied, their dates build this chart. Nothing is estimated."
+            />
+          ) : (
+            <>
+              <Suspense fallback={chartFallback}>
+                <ActivityChart months={activity.months} />
+              </Suspense>
+              <p className="chart-note">
+                Based on the applied date of {countLabel(activity.dated, "application")}.
+                {activity.undated > 0 &&
+                  ` ${countLabel(activity.undated, "application")} without an applied date ${activity.undated === 1 ? "is" : "are"} not included.`}
+                {activity.outsideRange > 0 && ` ${activity.outsideRange} older than 12 months not shown.`}
+              </p>
+            </>
+          )}
+        </DashboardWidget>
+
+        {/* Two independent columns on wide screens (no stretched gaps);
+            one column on smaller screens, ordered by priority. */}
+        <div className="span-8 dash-stack">
+          <DashboardWidget
+            className="order-2"
+            icon={Sparkles}
+            title="Top Recommended Jobs"
+            description={
+              reviewCount > 0
+                ? `Highest match scores · ${countLabel(reviewCount, "job")} to review`
+                : "Highest match scores from your saved analyses"
+            }
+            actions={
+              <Button variant="ghost" size="sm" onClick={() => onNavigate("discover")}>
+                Discover jobs
+              </Button>
+            }
+          >
+            <TopJobs jobs={dashboard.top_discovered_jobs} onViewJob={onViewJob} onDiscover={() => onNavigate("discover")} />
+          </DashboardWidget>
+
+          <DashboardWidget
+            className="order-5"
+            icon={Briefcase}
+            title="Recent Applications"
+            actions={
+              <Button variant="ghost" size="sm" onClick={() => onNavigate("applications")}>
+                View all
+              </Button>
+            }
+          >
+            <RecentApplications applications={dashboard.recent_applications} />
+          </DashboardWidget>
         </div>
 
-        {topJobs.length === 0 ? (
-          <div className="empty-card">
-            No job matches available right now.
-          </div>
-        ) : (
-          <div className="job-grid">
-            {topJobs.slice(0, 4).map((job) => (
-              <div
-                className="job-card"
-                key={job.id}
-              >
-                <div className="job-card-top">
-                  <div>
-                    <h3>{job.title}</h3>
-                    <p className="company">
-                      {job.company}
-                    </p>
-                  </div>
+        <div className="span-4 dash-stack">
+          <DashboardWidget
+            className="order-1"
+            icon={CalendarClock}
+            title="Upcoming Interviews"
+            description={upcoming.length > 0 ? countLabel(upcoming.length, "interview") + " scheduled" : undefined}
+            actions={
+              <Button variant="ghost" size="sm" onClick={() => onNavigate("interviews")}>
+                View all
+              </Button>
+            }
+          >
+            <UpcomingInterviews interviews={upcoming} onOpen={() => onNavigate("interviews")} />
+          </DashboardWidget>
 
-                  <div className="score">
-                    {job.match_score ?? 0}%
-                  </div>
-                </div>
+          <DashboardWidget className="order-6" icon={Gauge} title="Profile Completeness">
+            <ProfileCompletenessWidget
+              completeness={profileCompleteness(profile)}
+              missingProfile={profileMissing}
+              error={profileError}
+              onOpenProfile={() => onNavigate("profile")}
+            />
+          </DashboardWidget>
 
-                <p className="location">
-                  {job.location ||
-                    "Location not provided"}
-                </p>
-
-                <div className="job-footer">
-                  <span
-                    className={`status ${job.status.toLowerCase()}`}
-                  >
-                    {job.status}
-                  </span>
-
-                  {job.job_url && (
-                    <a
-                      href={job.job_url}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      View Job
-                    </a>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </section>
-
-      <section className="dashboard-section">
-        <h2>Recent Applications</h2>
-
-        {applications.length === 0 ? (
-          <div className="empty-card">
-            No applications yet.
-          </div>
-        ) : (
-          <div className="table-wrapper">
-            <table>
-              <thead>
-                <tr>
-                  <th>Company</th>
-                  <th>Position</th>
-                  <th>Status</th>
-                  <th>Match</th>
-                  <th>Date Applied</th>
-                </tr>
-              </thead>
-
-              <tbody>
-                {applications.slice(0, 5).map(
-                  (application) => (
-                    <tr key={application.id}>
-                      <td>{application.company}</td>
-
-                      <td>{application.title}</td>
-
-                      <td>
-                        <span
-                          className={statusClass(application.status)}
-                        >
-                          {application.status}
-                        </span>
-                      </td>
-
-                      <td>
-                        {application.match_score !== null
-                          ? `${application.match_score}%`
-                          : "—"}
-                      </td>
-
-                      <td>
-                        {application.date_applied || "—"}
-                      </td>
-                    </tr>
-                  )
-                )}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </section>
-
-      <section className="dashboard-section">
-        <h2>Upcoming Interviews</h2>
-
-        {dashboard?.upcoming_interviews?.length === 0 ? (
-          <div className="empty-card">
-            No upcoming interviews.
-          </div>
-        ) : (
-          <div className="job-grid">
-            {dashboard?.upcoming_interviews?.map(
-              (interview) => (
-                <div
-                  className="job-card"
-                  key={interview.id}
-                >
-                  <h3>{interview.title}</h3>
-
-                  <p className="company">
-                    {interview.company}
-                  </p>
-
-                  <p>
-                    {formatInterviewDate(interview.interview_date)}
-                  </p>
-                </div>
-              )
-            )}
-          </div>
-        )}
-      </section>
+          <DashboardWidget className="order-7" icon={Zap} title="Quick Actions">
+            <QuickActions onNavigate={onNavigate} />
+          </DashboardWidget>
+        </div>
+      </div>
     </div>
   );
 }

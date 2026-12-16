@@ -202,8 +202,14 @@ AI-Job-Agent/
 │
 └── frontend/
     └── src/
-        ├── App.jsx
-        ├── App.css
+        ├── main.jsx             imports fonts + all CSS (components import none)
+        ├── App.jsx              page state, navigation, Refresh, profile name
+        ├── App.css              styles of the older pages
+        ├── index.css            reset + base type (uses the tokens)
+        ├── styles/              tokens.css, ui.css, layout.css, dashboard.css
+        ├── ui.js                initials, firstName, statusTone
+        ├── dashboardData.js     dashboard loading + metrics (real data only)
+        ├── useReducedMotion.js  prefers-reduced-motion hook
         │
         ├── api.js               every backend call + safe error messages
         ├── analysis.js          AI analysis display helpers
@@ -215,6 +221,11 @@ AI-Job-Agent/
         ├── testing/compileComponent.js   test helper (render .jsx in node:test)
         │
         ├── components/
+        │   ├── ui/              Button, StatusBadge, StatCard, DashboardWidget,
+        │   │                    EmptyState, LoadingSkeleton, Avatar
+        │   ├── layout/          AppLayout, Sidebar, TopHeader, MobileNavigation,
+        │   │                    BrandMark, ConnectionStatus, navigation.js
+        │   ├── dashboard/       charts (lazy), widgets, skeleton
         │   ├── FormAssistancePanel.jsx
         │   └── profile/         ProfileSectionCard, SkillsCard, ResumeReviewPanel
         │
@@ -879,24 +890,27 @@ Before extending this functionality:
 
 # 18. Dashboard
 
-The React dashboard shows information such as:
+Redesigned in Phase 2A (see §30, "Phase 2A"). The dashboard shows:
 
-- saved jobs (Saved + Preparing, not applied yet)
-- applications submitted (Saved/Preparing never count)
-- assessments, interviews, offers, rejections (current status)
-- response rate (share of submitted applications that reached
-  Assessment / Interview / Offer / Rejected)
-- top job matches
-- recent applications
+- a greeting with the profile's first name ("Welcome back" without one)
+- 4 metric cards: Applications Submitted, Saved Jobs (not applied yet),
+  Interviews, Response Rate (share of submitted applications that
+  reached Assessment / Interview / Offer / Rejected; "—" until one is
+  submitted). Saved/Preparing never count as submitted.
+- an outcome strip: Assessments, Offers, Rejections, Withdrawn
+- Application Pipeline (applications per current status) and
+  Application Activity (applications per month of `date_applied`;
+  undated ones are counted and named, never estimated)
+- Top Recommended Jobs ("View" opens the saved analysis), Upcoming
+  Interviews, Recent Applications, Profile Completeness, Quick Actions
 
-These come from `application_stats` in `GET /dashboard`.
+Data: `application_stats` etc. from `GET /dashboard`, plus
+`GET /applications` (activity) and `GET /profile` (name, completeness).
+All three are read-only; nothing calls AI.
 
-The dashboard also has:
-
-```text
-Check Recruiting Emails
-Refresh
-```
+The dashboard also has the "Check recruiting emails" button (unchanged:
+`POST /emails/process`, only on click). Refresh is now in the top
+header and works on every page.
 
 Backend endpoint:
 
@@ -2269,3 +2283,112 @@ Proposed Phase 2 order (NOT started - waiting for the user):
    with the user.
 
 Final submission of any application always stays with the user.
+
+---
+
+## Phase 2A (2026-12-15): design system, navigation and Dashboard
+
+Branch `phase2-ui-redesign` (from `safety-fixes`), local only, three
+commits: design system + components, navigation + responsive layout,
+Dashboard redesign. Only the shared frame and the Dashboard were
+redesigned; the other pages keep their old styling inside the new
+frame (their redesign waits for the user's review). No backend, API,
+database, lifecycle or AI change.
+
+**Design system**
+
+- `styles/tokens.css`: CSS variables for the palette (primary #2563EB,
+  sidebar #0F172A, background #F8FAFC, card #FFF, text #0F172A /
+  #475569, border #E2E8F0, success #15803D, warning #B45309, error
+  #DC2626, AI accent #7C3AED), 8px spacing scale, radius 8/12/16,
+  shadows, focus ring, type scale, motion, layout sizes.
+- Inter (self-hosted via `@fontsource-variable/inter`, no Google Fonts
+  request), Lucide icons, Recharts for the two dashboard charts.
+- `index.css` replaced the leftover Vite starter styles (fixed-width,
+  centered `#root`, 56px h1) that caused the wasted space and
+  centered content.
+- Reusable components in `components/ui/`. Components never import
+  CSS (the node:test renderer cannot load it): all CSS is imported in
+  `main.jsx`.
+- Reduced motion: transitions/animations are cut by a global
+  `prefers-reduced-motion` rule; charts turn off animation with
+  `useReducedMotion`.
+
+**Navigation and layout** (`components/layout/`)
+
+- Desktop (≥1024px): sidebar with logo, 5 pages, active bar,
+  connection status, initials avatar (opens Profile), collapse button.
+  Collapsed = icons only with tooltips (hover and keyboard focus);
+  the choice is kept in localStorage `jobAgent.sidebarCollapsed`.
+- Top header: page title, Refresh (asks before discarding unsaved
+  profile edits, then remounts the page), profile shortcut. Below
+  1024px: menu button opening a drawer (focus trap, Escape, backdrop,
+  focus returns to the button), and an "Offline" pill when the backend
+  cannot be reached.
+- Phones (<768px): 56px header, icon-only Refresh, bottom navigation
+  with 5 items.
+- Skip link to the main content; `document.title` follows the page.
+- The live connection check (every 30s, on focus/online/offline) moved
+  into `AppLayout`.
+
+**Dashboard** (`pages/DashboardPage.jsx`, `dashboardData.js`,
+`components/dashboard/`)
+
+- Content as listed in §18. Real data only: no invented trends,
+  growth percentages or estimates; empty widgets explain what will
+  fill them.
+- Loading: a skeleton with the dashboard's shape (`role=status`,
+  "Loading dashboard..."). Failure of `/dashboard`: "Unable to load
+  dashboard" + Try Again. Failure of `/applications` or `/profile`
+  only affects that widget; no profile (404) shows "Upload resume".
+- Charts are lazy-loaded (Recharts is only downloaded with the
+  Dashboard), hidden from screen readers and repeated as sr-only
+  tables; chart colors in `chartTheme.js` are checked against the
+  tokens by a test.
+- Layout: 4 metric columns from 1200px, 2 below (1 under 360px). From
+  1200px a 12-column grid (charts 6+6, then an 8/4 split of two
+  independent columns). 768-1199px: charts side by side, other widgets
+  full width. Phones: one column in priority order (upcoming
+  interviews first), the recent-applications table turns into cards.
+- Job details opened from the Dashboard show "← Back to Dashboard".
+
+**Packages added** (frontend): `lucide-react` (ISC), `recharts` (MIT),
+`react-is` (Recharts peer), `@fontsource-variable/inter` (OFL).
+`npm audit --omit=dev`: 0 vulnerabilities. The full `npm audit` reports
+2 high advisories in dev tooling (vite 8.2.0-8.2.2 dev server,
+source-map-js) that existed before this change; not fixed here.
+
+**Results**
+
+- Frontend tests: 179 passed (new: `ui.test.js`, `layout.test.js`,
+  `dashboard.test.js`; Phase 1 tests updated only where they checked
+  moved code).
+- Backend tests: 601 passed. Lint: 0 errors, 5 warnings (all the
+  older `set-state-in-effect` ones; the Dashboard's warning is gone).
+  Production build passes (Recharts chunk ~117 kB gzipped, loaded
+  only by the Dashboard).
+- Browser checks (temporary copy, fake "Alex Example" data, isolated
+  databases, no real APIs): 375/390/768/1024/1366/1440/1920px with no
+  horizontal overflow; navigation per breakpoint; metric columns;
+  touch targets; skip link; collapsed tooltips on focus; drawer focus
+  trap/Escape; every page opened from the sidebar and the bottom
+  navigation; dashboard links (cards, job details and back, interview
+  rows, Refresh); no console errors; automated contrast scan: all
+  visible dashboard and navigation text meets WCAG AA.
+- Screenshots (fake data, outside the repo):
+  `/Users/sandeep/AI-Job-Agent-review/phase2a-screenshots-2026-12-15/`
+  (`before/`, `after/`, `after/widths/`).
+
+**Known issues after Phase 2A**
+
+1. The older pages still have their own big title and Refresh button,
+   duplicating the header; they also keep their old card styles.
+   Planned for the page-by-page redesign after review.
+2. 5 lint warnings (`set-state-in-effect`) on the older pages.
+3. Dev-tool `npm audit` advisories (see above).
+4. Page subtitles on the older pages are 4.43:1 on the grey
+   background (just under AA); the new header and Dashboard pass.
+5. Recharts adds ~117 kB gzipped, loaded only with the Dashboard.
+6. The Activity chart counts `date_applied` only; applications without
+   a date are reported under the chart, not guessed.
+

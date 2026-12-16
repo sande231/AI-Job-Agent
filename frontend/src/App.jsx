@@ -19,6 +19,12 @@ import ProfilePage from "./pages/ProfilePage";
 import JobDetailsPage from "./pages/JobDetailsPage";
 import { confirmLeave } from "./unsavedChanges";
 
+const BACK_LABELS = {
+  discover: "← Back to Discover Jobs",
+  applications: "← Back to Applications",
+  dashboard: "← Back to Dashboard",
+};
+
 function App() {
   const [activePage, setActivePage] =
     useState("dashboard");
@@ -26,8 +32,8 @@ function App() {
   const [selectedJob, setSelectedJob] =
     useState(null);
 
-  // Where the job details page was opened from ("discover" or
-  // "applications"), so "Back" returns there.
+  // Where the job details page was opened from ("discover",
+  // "applications" or "dashboard"), so "Back" returns there.
   const [detailsOrigin, setDetailsOrigin] =
     useState("discover");
 
@@ -117,11 +123,7 @@ function App() {
         return (
           <JobDetailsPage
             job={selectedJob}
-            backLabel={
-              detailsOrigin === "applications"
-                ? "← Back to Applications"
-                : "← Back to Discover Jobs"
-            }
+            backLabel={BACK_LABELS[detailsOrigin] || BACK_LABELS.discover}
             onBack={() =>
               setActivePage(detailsOrigin)
             }
@@ -154,7 +156,12 @@ function App() {
 
       case "dashboard":
       default:
-        return <DashboardPage />;
+        return (
+          <DashboardPage
+            onNavigate={navigate}
+            onViewJob={(job) => openJobDetails(job, "dashboard")}
+          />
+        );
     }
   };
 
