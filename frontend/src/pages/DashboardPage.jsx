@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { formatInterviewDate } from "../interviewDates";
+import { countLabel } from "../text";
 
 import { apiRequest, getErrorMessage } from "../api";
 import { formatResponseRate, statusClass } from "../lifecycle";
@@ -130,8 +132,11 @@ function DashboardPage() {
               </strong>
 
               <p>
-                {emailResult.updated_applications ?? 0}
-                {" "}application(s) updated.
+                {countLabel(
+                  emailResult.updated_applications,
+                  "application"
+                )}{" "}
+                updated.
               </p>
 
               {emailResult.processed?.map(
@@ -196,7 +201,7 @@ function DashboardPage() {
           </div>
 
           <span>
-            {dashboard?.review_jobs_count ?? 0} jobs to review
+            {countLabel(dashboard?.review_jobs_count, "job")} to review
           </span>
         </div>
 
@@ -328,7 +333,7 @@ function DashboardPage() {
                   </p>
 
                   <p>
-                    {interview.interview_date}
+                    {formatInterviewDate(interview.interview_date)}
                   </p>
                 </div>
               )

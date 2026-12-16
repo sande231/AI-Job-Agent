@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { countLabel } from "../text";
 
 import {
   apiRequest,
@@ -57,7 +58,7 @@ function DiscoverJobsPage({ onViewJob }) {
         : "";
 
       setMessage(
-        `${result.total_jobs || 0} live jobs retrieved${searched}. ` +
+        `${countLabel(result.total_jobs, "live job")} retrieved${searched}. ` +
           "Preview only - nothing analyzed or saved."
       );
     } catch (err) {
@@ -87,9 +88,10 @@ function DiscoverJobsPage({ onViewJob }) {
 
       setMessage(
         [
-          `Analysis complete. Saved ${result.saved_count ?? 0} jobs and skipped ${
-            result.skipped_count ?? 0
-          }.`,
+          `Analysis complete. Saved ${countLabel(
+            result.saved_count,
+            "job"
+          )} and skipped ${result.skipped_count ?? 0}.`,
           planSummary(result.search_plan),
         ]
           .filter(Boolean)
@@ -476,7 +478,7 @@ function DiscoverJobsPage({ onViewJob }) {
             <div>
               <h2>Live Opportunities</h2>
               <p className="section-description">
-                Showing {liveJobs.length} current listings.
+                Showing {countLabel(liveJobs.length, "current listing")}.
               </p>
             </div>
           </div>

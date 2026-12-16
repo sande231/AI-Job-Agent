@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { countLabel } from "../../text";
 
 import { getErrorMessage } from "../../api";
 import { decisionBody, defaultDecisions, displayValue, sourceBadge } from "../../profile";
@@ -107,7 +108,7 @@ function ResumeReviewPanel({ review, version, onApply, onDiscard }) {
           {busy === "apply"
             ? "Applying..."
             : chosenCount
-              ? `Use new resume + ${chosenCount} selected change(s)`
+              ? `Use new resume + ${countLabel(chosenCount, "selected change")}`
               : "Use new resume, keep my profile values"}
         </button>
       </div>

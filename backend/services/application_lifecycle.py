@@ -18,6 +18,8 @@ Reading or reviewing applications never changes them.
 
 from datetime import date, datetime
 
+from services.interview_dates import has_passed, parse_interview_date
+
 
 SAVED = "Saved"
 PREPARING = "Preparing"
@@ -278,7 +280,7 @@ def review_application(application, linked_job=None, now=None):
             ))
 
     if status == INTERVIEW:
-        interview = _parse_date(interview_text)
+        interview = parse_interview_date(interview_text)
 
         if not interview_text:
             issues.append(_issue(
@@ -286,7 +288,7 @@ def review_application(application, linked_job=None, now=None):
                 "Status is Interview but no interview date is set.",
                 "Schedule the interview date, or update the status.",
             ))
-        elif interview is not None and interview < now:
+        elif interview is not None and has_passed(interview, now):
             issues.append(_issue(
                 "interview_date_passed",
                 "The interview date has passed and the status is still "

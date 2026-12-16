@@ -9,6 +9,10 @@ from services.application_lifecycle import (
     LIFECYCLE,
     NOT_SUBMITTED_STATUSES,
 )
+from services.interview_dates import (
+    is_upcoming,
+    parse_interview_date,
+)
 
 
 DATABASE_NAME = "applications.db"
@@ -893,39 +897,37 @@ def get_upcoming_interviews():
         FROM applications
         WHERE interview_date IS NOT NULL
           AND status = 'Interview'
-        ORDER BY interview_date
     """)
 
     rows = cursor.fetchall()
 
     connection.close()
 
-    interviews = []
+    # Dates are parsed in Python (several stored formats are accepted)
+    # and sorted by their real time, not by their text.
+    upcoming = []
     now = datetime.now()
 
     for row in rows:
-        interview_date_text = row[4]
+        moment = parse_interview_date(row[4])
 
-        try:
-            interview_datetime = datetime.strptime(
-                interview_date_text,
-                "%Y-%m-%d %H:%M:%S",
-            )
-        except (ValueError, TypeError):
+        if moment is None or not is_upcoming(moment, now):
             continue
 
-        if interview_datetime <= now:
-            continue
+        upcoming.append((moment.when, row))
 
-        interviews.append({
+    upcoming.sort(key=lambda item: (item[0], item[1][0]))
+
+    return [
+        {
             "id": row[0],
             "title": row[1],
             "company": row[2],
             "status": row[3],
             "interview_date": row[4],
-        })
-
-    return interviews
+        }
+        for _, row in upcoming
+    ]
 
 
 # =========================================================

@@ -39,6 +39,51 @@ export class ApiError extends Error {
   }
 }
 
+// ---------------------------------------------------------
+// Backend connection status (the sidebar indicator).
+// Every request updates it: any HTTP response means the backend was
+// reached; a network failure means it was not.
+// ---------------------------------------------------------
+
+export const CONNECTION = {
+  CHECKING: "checking",
+  CONNECTED: "connected",
+  DISCONNECTED: "disconnected",
+};
+
+let connectionState = CONNECTION.CHECKING;
+const connectionListeners = new Set();
+
+export function getConnectionState() {
+  return connectionState;
+}
+
+/** Subscribe to changes; returns the unsubscribe function. */
+export function onConnectionChange(listener) {
+  connectionListeners.add(listener);
+  return () => connectionListeners.delete(listener);
+}
+
+function setConnectionState(next) {
+  if (next === connectionState) {
+    return;
+  }
+
+  connectionState = next;
+  connectionListeners.forEach((listener) => listener(next));
+}
+
+/** Ask the backend if it is up (GET /, which needs no data). */
+export async function checkConnection() {
+  try {
+    await apiRequest("/");
+  } catch {
+    // apiRequest already recorded the result.
+  }
+
+  return connectionState;
+}
+
 function fallbackMessage(status) {
   if (FALLBACK_MESSAGES[status]) {
     return FALLBACK_MESSAGES[status];
@@ -76,10 +121,13 @@ export async function apiRequest(
   try {
     response = await fetch(`${API_BASE_URL}${path}`, options);
   } catch {
+    setConnectionState(CONNECTION.DISCONNECTED);
     throw new ApiError(NETWORK_ERROR_MESSAGE, {
       code: "network_error",
     });
   }
+
+  setConnectionState(CONNECTION.CONNECTED);
 
   let data = null;
 

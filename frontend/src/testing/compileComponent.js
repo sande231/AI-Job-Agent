@@ -15,6 +15,11 @@ export const REACT_URL = pathToFileURL(require.resolve("react")).href;
 // shared: {specifier: absolute file URL} for modules that must be the
 // same instance as the test's own import (e.g. a shared store).
 export async function compileComponent(entryPath, shared = {}) {
+  return (await compileModule(entryPath, shared)).default;
+}
+
+// The whole compiled module, for named exports.
+export async function compileModule(entryPath, shared = {}) {
   const externals = {
     react: REACT_URL,
     "react/jsx-runtime": pathToFileURL(require.resolve("react/jsx-runtime")).href,
@@ -40,11 +45,11 @@ export async function compileComponent(entryPath, shared = {}) {
 
   const file = join(mkdtempSync(join(tmpdir(), "component-")), "component.mjs");
   writeFileSync(file, code);
-  return (await import(pathToFileURL(file).href)).default;
+  return import(pathToFileURL(file).href);
 }
 
-export function renderToHtml(Component, props) {
+export function renderToHtml(Component, props, ...children) {
   const { createElement } = require("react");
   const { renderToStaticMarkup } = require("react-dom/server");
-  return renderToStaticMarkup(createElement(Component, props));
+  return renderToStaticMarkup(createElement(Component, props, ...children));
 }

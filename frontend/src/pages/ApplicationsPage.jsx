@@ -1,4 +1,9 @@
 import { useEffect, useState } from "react";
+import CollapsiblePanel from "../components/CollapsiblePanel";
+import { useNarrowScreen } from "../useNarrowScreen";
+import { interviewSummary, notesSummary } from "../panelSummaries";
+import { formatInterviewDate } from "../interviewDates";
+import { countLabel } from "../text";
 
 import {
   apiRequest,
@@ -18,6 +23,7 @@ import {
 import FormAssistancePanel from "../components/FormAssistancePanel";
 
 function ApplicationsPage({ onViewAnalysis }) {
+  const narrowScreen = useNarrowScreen();
   const [applications, setApplications] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -394,7 +400,7 @@ function ApplicationsPage({ onViewAnalysis }) {
         {review && (
           <div className="status-review-results">
             <p>
-              Checked {review.checked} applications:{" "}
+              Checked {countLabel(review.checked, "application")}:{" "}
               {review.flagged === 0
                 ? "nothing to review."
                 : `${review.flagged} may need a correction.`}
@@ -656,12 +662,20 @@ function ApplicationsPage({ onViewAnalysis }) {
                 )}
 
               <div className="application-workflow-grid">
-                <div className="application-panel">
-                  <h3>Interview</h3>
+                <CollapsiblePanel
+                  title="Interview"
+                  collapsible={narrowScreen}
+                  summary={interviewSummary(
+                    application,
+                    interviewDates[application.id]
+                  )}
+                >
 
                   <p className="current-interview">
                     {application.interview_date
-                      ? `Current: ${application.interview_date}`
+                      ? `Current: ${formatInterviewDate(
+                          application.interview_date
+                        )}`
                       : "No interview scheduled"}
                   </p>
 
@@ -710,10 +724,16 @@ function ApplicationsPage({ onViewAnalysis }) {
                         : "Schedule Interview"}
                     </button>
                   </div>
-                </div>
+                </CollapsiblePanel>
 
-                <div className="application-panel">
-                  <h3>Notes</h3>
+                <CollapsiblePanel
+                  title="Notes"
+                  collapsible={narrowScreen}
+                  summary={notesSummary(
+                    application,
+                    notesDrafts[application.id]
+                  )}
+                >
 
                   <textarea
                     className="notes-input"
@@ -746,7 +766,7 @@ function ApplicationsPage({ onViewAnalysis }) {
                       ? "Saving..."
                       : "Save Notes"}
                   </button>
-                </div>
+                </CollapsiblePanel>
               </div>
 
               <div className="application-materials-panel">

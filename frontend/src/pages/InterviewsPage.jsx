@@ -1,4 +1,8 @@
 import { useEffect, useState } from "react";
+import {
+  formatInterviewDate,
+  sortByInterviewDate,
+} from "../interviewDates";
 
 import { apiRequest, getErrorMessage } from "../api";
 
@@ -31,34 +35,21 @@ function InterviewsPage() {
     loadEvents();
   }, []);
 
-  const interviewEvents = events.filter(
-    (event) =>
-      event.status === "Interview" &&
-      event.interview_date
+  // Sorted by the real date and time: older rows may use another
+  // date format, so their text does not sort correctly.
+  const interviewEvents = sortByInterviewDate(
+    events.filter(
+      (event) =>
+        event.status === "Interview" &&
+        event.interview_date
+    )
   );
 
   const otherEvents = events.filter(
     (event) => event.status !== "Interview"
   );
 
-  const formatDate = (dateValue) => {
-    if (!dateValue) {
-      return "Not scheduled";
-    }
-
-    const normalized = dateValue.replace(
-      " ",
-      "T"
-    );
-
-    const date = new Date(normalized);
-
-    if (Number.isNaN(date.getTime())) {
-      return dateValue;
-    }
-
-    return date.toLocaleString();
-  };
+  const formatDate = formatInterviewDate;
 
   const handleGenerateInterviewPrep = async (
     applicationId

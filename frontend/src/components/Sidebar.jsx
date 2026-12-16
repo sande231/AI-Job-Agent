@@ -1,3 +1,34 @@
+import { useEffect, useSyncExternalStore } from "react";
+
+import {
+  CONNECTION,
+  checkConnection,
+  getConnectionState,
+  onConnectionChange,
+} from "../api";
+
+// Re-check this often while the app is open.
+const CONNECTION_CHECK_INTERVAL_MS = 30000;
+
+const CONNECTION_TEXT = {
+  [CONNECTION.CHECKING]: "Checking backend...",
+  [CONNECTION.CONNECTED]: "Backend connected",
+  [CONNECTION.DISCONNECTED]: "Backend not reachable",
+};
+
+export function ConnectionStatus({ state }) {
+  return (
+    <div
+      className={`sidebar-footer connection-${state}`}
+      role="status"
+      aria-live="polite"
+    >
+      <span className="connection-dot" aria-hidden="true"></span>
+      {CONNECTION_TEXT[state] || CONNECTION_TEXT[CONNECTION.CHECKING]}
+    </div>
+  );
+}
+
 function Sidebar({ activePage, setActivePage }) {
   const menuItems = [
     {
@@ -21,6 +52,35 @@ function Sidebar({ activePage, setActivePage }) {
       label: "Profile & Resume",
     },
   ];
+
+  // Updated by every request, plus a light check on start, every
+  // 30 seconds, and when the window regains focus or the network
+  // comes back.
+  const connection = useSyncExternalStore(
+    onConnectionChange,
+    getConnectionState,
+    getConnectionState
+  );
+
+  useEffect(() => {
+    const check = () => {
+      checkConnection();
+    };
+
+    check();
+
+    const timer = setInterval(check, CONNECTION_CHECK_INTERVAL_MS);
+    window.addEventListener("focus", check);
+    window.addEventListener("online", check);
+    window.addEventListener("offline", check);
+
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener("focus", check);
+      window.removeEventListener("online", check);
+      window.removeEventListener("offline", check);
+    };
+  }, []);
 
   return (
     <aside className="sidebar">
@@ -49,10 +109,7 @@ function Sidebar({ activePage, setActivePage }) {
         ))}
       </nav>
 
-      <div className="sidebar-footer">
-        <span className="online-dot"></span>
-        Backend connected
-      </div>
+      <ConnectionStatus state={connection} />
     </aside>
   );
 }

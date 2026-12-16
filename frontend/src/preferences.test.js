@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 
-import { FIT_FIELDS, fitItems, planSummary } from "./preferences.js";
+import { FIT_FIELDS, fitItems, fitSummary, planSummary } from "./preferences.js";
 import { compileComponent, renderToHtml } from "./testing/compileComponent.js";
 
 const FIT = {
@@ -56,4 +57,43 @@ test("the chips render readable labels and reasons", async () => {
   assert.ok(html.includes("The posting says Onsite; you chose Remote."));
   assert.ok(!html.includes("Internship / full-time"));
   assert.equal(renderToHtml(PreferenceFit, { fit: null }), "");
+});
+
+test("fit summary counts each status and names the conflicts", () => {
+  assert.deepEqual(fitSummary(fitItems(FIT)), {
+    match: 1,
+    conflict: 1,
+    unknown: 2,
+    conflictLabels: ["Remote / hybrid / onsite"],
+  });
+});
+
+test("cards start with a one-line summary; details open on request", async () => {
+  const PreferenceFit = await compileComponent(fileURLToPath(new URL("./components/PreferenceFit.jsx", import.meta.url)));
+  const closed = renderToHtml(PreferenceFit, { fit: FIT });
+
+  assert.ok(closed.includes("Preferences: 1 match · 1 conflict · 2 not confirmed"));
+  assert.ok(closed.includes('aria-expanded="false"'));
+  assert.ok(closed.includes(">Show details</button>"));
+  // A conflict is never hidden behind the button.
+  assert.ok(closed.includes("Conflicts: Remote / hybrid / onsite"));
+  assert.match(closed, /<ul id="[^"]+" hidden="">/);
+
+  const open = renderToHtml(PreferenceFit, { fit: FIT, defaultOpen: true });
+
+  assert.ok(open.includes('aria-expanded="true"'));
+  assert.ok(open.includes(">Hide details</button>"));
+  assert.ok(!open.includes("Conflicts: Remote"));
+  assert.doesNotMatch(open, /<ul[^>]*hidden/);
+
+  const noConflict = renderToHtml(PreferenceFit, { fit: { job_title: FIT.job_title } });
+  assert.ok(noConflict.includes("Preferences: 1 match<"));
+  assert.ok(!noConflict.includes("Conflicts:"));
+});
+
+test("the job details page opens the fit details; cards do not", () => {
+  const read = (path) => readFileSync(fileURLToPath(new URL(path, import.meta.url)), "utf8");
+
+  assert.match(read("./pages/JobDetailsPage.jsx"), /<PreferenceFit fit=\{currentJob\.preference_fit\} defaultOpen \/>/);
+  assert.equal((read("./pages/DiscoverJobsPage.jsx").match(/<PreferenceFit fit=\{job\.preference_fit\} \/>/g) || []).length, 2);
 });

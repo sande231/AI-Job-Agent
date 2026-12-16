@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { countLabel } from "../text";
 
 import { apiRequest, getErrorMessage } from "../api";
 import {
@@ -262,9 +263,9 @@ function FormAssistancePanel({
       </div>
 
       <p className="fa-summary">
-        {counts.personalMissing} personal detail(s) missing ·{" "}
-        {counts.draftsToReview} AI draft(s) to review ·{" "}
-        {counts.sensitiveOpen} question(s) only you can answer
+        {countLabel(counts.personalMissing, "personal detail")} missing ·{" "}
+        {countLabel(counts.draftsToReview, "AI draft")} to review ·{" "}
+        {countLabel(counts.sensitiveOpen, "question")} only you can answer
       </p>
 
       {state.warnings.length > 0 && (

@@ -111,8 +111,9 @@ body {
 }
 
 .score {
-  min-width: 60px;
+  width: 60px;
   height: 60px;
+  flex: 0 0 auto;
   border-radius: 50%;
   background: #e0f2fe;
   display: flex;
@@ -596,13 +597,26 @@ html {
   padding: 12px 8px;
 }
 
-.online-dot {
+.connection-dot {
   width: 8px;
   height: 8px;
+  flex-shrink: 0;
 
-  background: #22c55e;
+  background: #94a3b8;
 
   border-radius: 50%;
+}
+
+.connection-connected .connection-dot {
+  background: #22c55e;
+}
+
+.connection-disconnected {
+  color: #fecaca;
+}
+
+.connection-disconnected .connection-dot {
+  background: #ef4444;
 }
 
 .profile-section {
@@ -682,6 +696,12 @@ html {
 
   .sidebar-footer {
     display: none;
+  }
+
+  /* On small screens, show the status only when there is a problem. */
+  .sidebar-footer.connection-disconnected {
+    display: flex;
+    padding: 8px 4px 0;
   }
 }
 
@@ -878,8 +898,10 @@ html {
 }
 
 .application-match {
-  min-width: 64px;
+  /* A fixed square, so it stays a circle in any layout. */
+  width: 64px;
   height: 64px;
+  flex: 0 0 auto;
   border-radius: 50%;
   background: #e0f2fe;
   color: #0369a1;
@@ -929,6 +951,63 @@ html {
   background: #f8fafc;
   padding: 18px;
   border-radius: 11px;
+}
+
+/* Interview / Notes on phones: a full-width title button. */
+.collapsible-heading {
+  margin: 0;
+}
+
+.collapsible-toggle {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  border: none;
+  background: transparent;
+  color: #0f172a;
+
+  padding: 0;
+
+  font: inherit;
+  text-align: left;
+}
+
+.collapsible-title {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.collapsible-summary {
+  flex: 1;
+  min-width: 0;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  font-size: 13px;
+  font-weight: 500;
+  color: #475569;
+}
+
+.collapsible-icon {
+  margin-left: auto;
+
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  color: #1e40af;
+}
+
+.collapsible-panel.open .collapsible-heading {
+  margin-bottom: 12px;
+}
+
+.collapsible-panel [hidden] {
+  display: none;
 }
 
 .application-panel h3 {
@@ -990,6 +1069,10 @@ html {
 
   .application-card-header {
     flex-direction: column;
+  }
+
+  .application-match {
+    align-self: center;
   }
 }
 
@@ -1454,8 +1537,9 @@ html {
 }
 
 .analysis-score {
-  min-width: 76px;
+  width: 76px;
   height: 76px;
+  flex: 0 0 auto;
 
   border-radius: 50%;
 
@@ -1649,8 +1733,9 @@ html {
 }
 
 .skipped-score {
-  min-width: 58px;
+  width: 58px;
   height: 58px;
+  flex: 0 0 auto;
 
   border-radius: 50%;
 
@@ -2746,9 +2831,44 @@ textarea.profile-input {
   margin: 10px 0;
 }
 
+.preference-fit-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+
+  font-size: 13px;
+  color: #334155;
+}
+
+.preference-fit-toggle {
+  border: 1px solid #cbd5e1;
+  background: white;
+  color: #1e40af;
+
+  padding: 4px 10px;
+  border-radius: 8px;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.preference-fit-conflicts {
+  margin: 6px 0 0;
+
+  font-size: 12px;
+  font-weight: 700;
+  color: #991b1b;
+}
+
+.preference-fit ul[hidden] {
+  display: none;
+}
+
 .preference-fit ul {
   list-style: none;
-  margin: 0;
+  margin: 8px 0 0;
   padding: 0;
   display: flex;
   flex-wrap: wrap;

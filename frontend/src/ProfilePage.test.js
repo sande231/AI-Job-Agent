@@ -89,7 +89,7 @@ test("re-upload review: manual values are not ticked and are explained", () => {
   assert.ok(html.includes("You entered the current value yourself."));
   assert.ok(html.includes("You cleared this field on purpose."));
   assert.ok(html.includes("You removed this skill earlier."));
-  assert.ok(html.includes("Use new resume + 2 selected change(s)"));
+  assert.ok(html.includes("Use new resume + 2 selected changes"));
   assert.ok(html.includes("Discard new resume"));
 });
 

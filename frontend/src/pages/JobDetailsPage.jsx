@@ -217,7 +217,7 @@ function JobDetailsPage({
             </div>
           )}
 
-          <PreferenceFit fit={currentJob.preference_fit} />
+          <PreferenceFit fit={currentJob.preference_fit} defaultOpen />
         </section>
       )}
 

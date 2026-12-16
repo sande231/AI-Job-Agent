@@ -35,6 +35,19 @@ export function fitItems(fit) {
   });
 }
 
+// Counts for the one-line summary, plus the names of any conflicts
+// (always shown, even when the details are closed).
+export function fitSummary(items) {
+  const count = (status) => items.filter((item) => item.status === status).length;
+
+  return {
+    match: count("match"),
+    conflict: count("conflict"),
+    unknown: count("unknown"),
+    conflictLabels: items.filter((item) => item.status === "conflict").map((item) => item.label),
+  };
+}
+
 function describeSearch(search) {
   return search.where ? `"${search.keyword}" in ${search.where}` : `"${search.keyword}"`;
 }
