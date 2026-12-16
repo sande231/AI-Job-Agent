@@ -1842,7 +1842,11 @@ resume). Branch `phase2-ui-redesign`, local only.
   `backend/services/claim_guard.py`), `a31d9a2` (questions-to-ask
   columns), `920e03e` (calendar, phone layout, practice mode, questions
   to ask, polish).
-- [ ] 2F.1-2F.12 Profile redesign (backend structured profile, then UI)
+- [x] 2F.1-2F.12 Profile redesign - `331633f` + `aa46e68` (backend:
+  structured records, new sections, completeness, resume details,
+  import choices, AI summary suggestion, decided uploads keep no text),
+  `5d632ab` (frontend workspace). 780 backend / 397 frontend tests pass,
+  lint 0 warnings.
 - [ ] 2F.13-2F.16 integration, compatibility, responsive checks, tests
 - [ ] Screenshots, final handoff notes
 
