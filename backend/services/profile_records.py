@@ -368,7 +368,7 @@ COMPLETENESS_ITEMS = (
     ("email", "Email", "personal", "Used on applications."),
     ("phone", "Phone", "personal", "Most application forms ask for it."),
     ("location", "Location", "personal", "City, state or country - used on applications."),
-    ("headline", "Professional headline", "summary", "A one-line description of you."),
+    ("headline", "Professional headline", "personal", "A one-line description of you."),
     ("career_goal", "Professional summary", "summary", "A few sentences used for matching and drafts."),
     ("education", "Education", "education", "At least one school or qualification (in progress counts)."),
     ("skills", "At least 3 skills", "skills", "Used for job matching."),

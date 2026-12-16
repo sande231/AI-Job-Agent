@@ -3,14 +3,14 @@ import { useId } from "react";
 // Section navigation: a compact list on wide screens, a labelled select on
 // phones (both always rendered; CSS shows one). Switching sections keeps
 // everything typed in the others.
-function PreparationNav({ sections, current, onSelect, marks = {} }) {
+function PreparationNav({ sections, current, onSelect, marks = {}, label = "Preparation sections" }) {
   const selectId = useId();
   // The select shows one section; name the other sections with unsaved
   // edits in full below it (a phone cuts long option text).
   const unsavedElsewhere = sections.filter((section) => section.id !== current && marks[section.id]?.tone === "warning").map((section) => section.label);
 
   return (
-    <nav className="prep-nav" aria-label="Preparation sections">
+    <nav className="prep-nav" aria-label={label}>
       <ol className="prep-nav-list">
         {sections.map((section, index) => {
           const mark = marks[section.id];

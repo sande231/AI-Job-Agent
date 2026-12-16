@@ -1,294 +1,241 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { AlertCircle } from "lucide-react";
 
-import {
-  apiRequest,
-  getErrorMessage,
-  isHttpStatus,
-} from "../api";
+import { apiRequest, getErrorMessage, isHttpStatus } from "../api";
+import ProfileOverview, { ProfileHeader } from "../components/profile/ProfileOverview";
+import PrivacySection from "../components/profile/PrivacySection";
 import ProfileSectionCard from "../components/profile/ProfileSectionCard";
+import RecordsSection from "../components/profile/RecordsSection";
 import ResumeReviewPanel from "../components/profile/ResumeReviewPanel";
-import SkillsCard from "../components/profile/SkillsCard";
-import { completenessTone, isProfileConflict, keptFieldsMessage, withVersion } from "../profile";
+import ResumeSection from "../components/profile/ResumeSection";
+import SkillsSection from "../components/profile/SkillsSection";
+import SummarySection from "../components/profile/SummarySection";
+import PreparationNav from "../components/preparation/PreparationNav";
+import Button from "../components/ui/Button";
+import EmptyState from "../components/ui/EmptyState";
+import { SkeletonBlock } from "../components/ui/LoadingSkeleton";
+import { recall, remember } from "../pageMemory";
+import { isProfileConflict, withVersion } from "../profile";
+import { PREFERENCE_USE, PROFILE_SECTIONS, sanitizeProfileSection } from "../profileWorkspace";
 import { installBeforeUnload } from "../unsavedChanges";
 
 installBeforeUnload();
 
-function ProfilePage() {
-  const [profile, setProfile] = useState(null);
-  const [review, setReview] = useState(null);
-  const [resumeFile, setResumeFile] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [uploading, setUploading] = useState(false);
+// Which navigation entry a card's unsaved edits belong to.
+const DIRTY_SECTION = { identity: "personal", job_preferences: "preferences" };
+
+// Reads only - never calls the AI. 404 = no profile yet.
+async function fetchProfileState(api) {
+  try {
+    const profile = await api("/profile");
+    let review = null;
+    if (profile?.pending_resume_import) {
+      try {
+        review = await api("/profile/resume-import");
+      } catch (error) {
+        if (!isHttpStatus(error, 404)) throw error;
+      }
+    }
+    return { status: "ready", profile, review, error: "" };
+  } catch (error) {
+    if (isHttpStatus(error, 404)) return { status: "ready", profile: null, review: null, error: "" };
+    return { status: "error", profile: null, review: null, error: getErrorMessage(error) };
+  }
+}
+
+function PageSkeleton() {
+  return (
+    <div className="prep-page profile-page" role="status" aria-busy="true">
+      <span className="sr-only">Loading your profile...</span>
+      <SkeletonBlock height={120} radius={12} />
+      <div className="prep-layout">
+        <SkeletonBlock height={360} radius={12} />
+        <SkeletonBlock height={480} radius={12} />
+      </div>
+    </div>
+  );
+}
+
+// Profile & Resume: a summary header, section navigation and one section
+// at a time. Every section stays mounted (only hidden), so edits typed in
+// one are kept while looking at another - in memory only, never in
+// browser storage. Leaving with unsaved edits asks first.
+function ProfilePage({ api = apiRequest }) {
+  const [state, setState] = useState({ status: "loading", profile: null, review: null, error: "" });
+  const [section, setSectionState] = useState(() => sanitizeProfileSection(recall("profile:section", "overview")));
+  const [dirty, setDirty] = useState({});
   const [message, setMessage] = useState("");
-  const [error, setError] = useState("");
-  // Raised when the review must be shown again (fresh decisions).
+  const [reviewError, setReviewError] = useState("");
   const [reviewRound, setReviewRound] = useState(0);
+  const [showResumeText, setShowResumeText] = useState(false);
+  const contentRef = useRef(null);
+  const moved = useRef(false);
 
-  const loadReview = async () => {
-    try {
-      setReview(await apiRequest("/profile/resume-import"));
-    } catch (err) {
-      if (isHttpStatus(err, 404)) {
-        setReview(null);
-      } else {
-        throw err;
-      }
-    }
-  };
+  useEffect(() => {
+    let live = true;
+    fetchProfileState(api).then((next) => live && setState(next));
+    return () => {
+      live = false;
+    };
+  }, [api]);
 
-  // Reads only - never calls the AI.
-  const loadProfile = async () => {
-    try {
-      setLoading(true);
-      setError("");
-      const data = await apiRequest("/profile");
-      setProfile(data);
+  // Returns the latest profile (cards use it to keep edits after a conflict).
+  const loadProfile = useCallback(
+    async ({ quiet = false } = {}) => {
+      if (!quiet) setState((current) => ({ ...current, status: current.profile ? current.status : "loading" }));
+      const next = await fetchProfileState(api);
+      setState((current) => (next.status === "error" && current.profile ? { ...current, error: next.error } : next));
+      return next.profile;
+    },
+    [api]
+  );
 
-      if (data?.pending_resume_import) {
-        await loadReview();
-      } else {
-        setReview(null);
-      }
-    } catch (err) {
-      // 404 = no profile yet: the page still lets you start one.
-      if (isHttpStatus(err, 404)) {
-        setProfile(null);
-        setReview(null);
-      } else {
-        setError(getErrorMessage(err));
-      }
-    } finally {
-      setLoading(false);
-    }
+  const onDirty = useCallback((id, value) => {
+    const key = DIRTY_SECTION[id] || id;
+    setDirty((current) => (Boolean(current[key]) === value ? current : { ...current, [key]: value }));
+  }, []);
+
+  const openSection = (id, { preview = false } = {}) => {
+    setSectionState(remember("profile:section", sanitizeProfileSection(id)));
+    if (preview) setShowResumeText(true);
+    moved.current = true;
   };
 
   useEffect(() => {
-    loadProfile();
-  }, []);
+    if (!moved.current) return;
+    moved.current = false;
+    const title = contentRef.current?.querySelector(`[data-profile-section="${section}"] .profile-section-title`);
+    title?.focus({ preventScroll: true });
+    contentRef.current?.scrollIntoView?.({ block: "start", behavior: "auto" });
+  }, [section]);
 
   // version: the profile version the edit started from (see profile.js).
-  const saveSection = async (section, body, version) => {
-    const result = await apiRequest(withVersion(`/profile/sections/${section}`, version), {
-      method: "PUT",
-      body,
-    });
-    setProfile(result.profile);
+  const saveSection = async (name, body, version) => {
+    const result = await api(withVersion(`/profile/sections/${name}`, version), { method: "PUT", body });
+    setState((current) => ({ ...current, profile: result.profile }));
     return result;
-  };
-
-  const handleResumeUpload = async () => {
-    if (!resumeFile) {
-      setError("Please select a PDF resume first.");
-      return;
-    }
-
-    if (
-      resumeFile.type !== "application/pdf" &&
-      !resumeFile.name.toLowerCase().endsWith(".pdf")
-    ) {
-      setError("Please select a PDF file.");
-      return;
-    }
-
-    try {
-      setUploading(true);
-      setError("");
-      setMessage("");
-
-      const formData = new FormData();
-      formData.append("file", resumeFile);
-
-      const result = await apiRequest("/upload-resume", {
-        method: "POST",
-        formData,
-      });
-
-      setMessage(
-        [result.message, keptFieldsMessage(result.kept_from_previous_profile)]
-          .filter(Boolean)
-          .join(" ")
-      );
-
-      setResumeFile(null);
-      const fileInput = document.getElementById("resume-file");
-      if (fileInput) {
-        fileInput.value = "";
-      }
-
-      await loadProfile();
-    } catch (err) {
-      setError(getErrorMessage(err));
-    } finally {
-      setUploading(false);
-    }
   };
 
   const applyReview = async (decision, version) => {
     let result;
-
     try {
-      result = await apiRequest(withVersion(`/profile/resume-import/${review.import_id}/apply`, version), {
-        method: "POST",
-        body: decision,
-      });
+      result = await api(withVersion(`/profile/resume-import/${state.review.import_id}/apply`, version), { method: "POST", body: decision });
     } catch (err) {
-      if (!isProfileConflict(err)) {
-        throw err;
-      }
-
-      // Changed in another tab: show the differences again, based on
-      // the latest profile. Nothing was applied.
-      await loadProfile();
-      await loadReview();
+      if (!isProfileConflict(err)) throw err;
+      // Changed in another tab: show the differences again, based on the
+      // latest profile. Nothing was applied.
+      await loadProfile({ quiet: true });
       setReviewRound((n) => n + 1);
       setMessage("");
-      setError(`${getErrorMessage(err)} The differences below were checked again.`);
+      setReviewError(`${getErrorMessage(err)} The differences below were checked again.`);
       return;
     }
-
-    setProfile(result.profile);
-    setReview(null);
+    setState((current) => ({ ...current, profile: result.profile, review: null }));
+    setReviewError("");
     setMessage(result.message);
   };
 
   const discardReview = async () => {
-    const result = await apiRequest(`/profile/resume-import/${review.import_id}/discard`, {
-      method: "POST",
-    });
-    setReview(null);
+    const result = await api(`/profile/resume-import/${state.review.import_id}/discard`, { method: "POST" });
+    setReviewError("");
     setMessage(result.message);
-    await loadProfile();
+    await loadProfile({ quiet: true });
   };
 
-  const completeness = profile?.completeness;
+  if (state.status === "loading" && !state.profile) return <PageSkeleton />;
+
+  if (state.status === "error" && !state.profile) {
+    return (
+      <div className="prep-page profile-page">
+        <EmptyState
+          tone="error"
+          icon={AlertCircle}
+          title="Could not load your profile"
+          description={`${state.error} Nothing was changed.`}
+          action={
+            <Button variant="primary" onClick={() => loadProfile()}>
+              Try again
+            </Button>
+          }
+        />
+      </div>
+    );
+  }
+
+  const { profile, review } = state;
+
+  const marks = {};
+  for (const item of PROFILE_SECTIONS) {
+    if (dirty[item.id]) marks[item.id] = { tone: "warning", label: "Unsaved" };
+  }
+  if (review && !marks.resume) marks.resume = { tone: "warning", label: "Review" };
+  for (const [id, column] of [["education", "education_entries"], ["experience", "experience_entries"], ["projects", "project_entries"], ["certifications", "certification_entries"]]) {
+    if (!marks[id] && profile?.[column]?.length) marks[id] = { tone: "neutral", label: String(profile[column].length) };
+  }
+  if (!marks.skills && profile?.skills?.length) marks.skills = { tone: "neutral", label: String(profile.skills.length) };
+  if (!marks.overview && profile?.completeness) marks.overview = { tone: "neutral", label: `${profile.completeness.percent}%` };
+
+  const panel = (id, children) => (
+    <div key={id} data-profile-section={id} hidden={section !== id}>
+      {children}
+    </div>
+  );
+
+  const common = { profile, onSave: saveSection, onReload: loadProfile, onDirty };
 
   return (
-    <div className="page profile-page">
-      <div className="page-header dashboard-page-header">
-        <div>
-          <h1>Profile & Resume</h1>
-          <p>
-            Review and edit the information the AI Job Agent uses for
-            matching, job search and application forms.
-          </p>
-        </div>
+    <div className="prep-page profile-page">
+      <ProfileHeader profile={profile} loading={state.status === "loading"} onOpen={openSection} />
 
-        <button className="dashboard-refresh" onClick={loadProfile} disabled={loading}>
-          {loading ? "Refreshing..." : "Refresh Profile"}
-        </button>
-      </div>
-
-      {message && <div className="profile-success" role="status">{message}</div>}
-      {error && <div className="discovery-error" role="alert">{error}</div>}
-
-      {review && (
-        <ResumeReviewPanel
-          key={`${review.import_id}-${reviewRound}`}
-          review={review}
-          version={profile?.version}
-          onApply={applyReview}
-          onDiscard={discardReview}
-        />
+      {message && (
+        <p className="profile-success" role="status">
+          {message}
+        </p>
+      )}
+      {state.error && state.profile && (
+        <p className="detail-notice tone-warning" role="alert">
+          <AlertCircle size={16} aria-hidden="true" /> {state.error}
+        </p>
       )}
 
-      <section className="profile-overview">
-        <div className="profile-completeness-card" aria-label="Profile completeness">
-          <div className="profile-completeness-top">
-            <h2>Profile completeness</h2>
-            <strong>{completeness ? `${completeness.percent}%` : "0%"}</strong>
-          </div>
-
-          <div
-            className={`profile-completeness-bar ${completenessTone(completeness?.percent || 0)}`}
-            role="progressbar"
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={completeness?.percent || 0}
-          >
-            <span style={{ width: `${completeness?.percent || 0}%` }} />
-          </div>
-
-          {loading && !profile ? (
-            <p className="profile-field-help">Loading your profile...</p>
-          ) : !profile ? (
-            <p className="profile-field-help">
-              No profile yet. Upload a resume, or fill in the sections below.
-            </p>
-          ) : completeness?.missing?.length ? (
-            <div className="profile-missing">
-              <span>Still missing:</span>
-              <ul>
-                {completeness.missing.map((item) => <li key={item}>{item}</li>)}
-              </ul>
-            </div>
-          ) : (
-            <p className="profile-field-help">Everything is filled in.</p>
+      <div className="prep-layout profile-layout-2f">
+        <PreparationNav sections={PROFILE_SECTIONS} current={section} onSelect={openSection} marks={marks} label="Profile sections" />
+        <div className="prep-content profile-content" ref={contentRef}>
+          {panel("overview", <ProfileOverview profile={profile} loading={state.status === "loading"} review={review} onOpen={openSection} />)}
+          {panel("personal", <ProfileSectionCard section="identity" {...common} />)}
+          {panel("summary", <SummarySection {...common} api={api} />)}
+          {panel("education", <RecordsSection kind="education" {...common} />)}
+          {panel("experience", <RecordsSection kind="experience" {...common} />)}
+          {panel("projects", <RecordsSection kind="projects" {...common} />)}
+          {panel("skills", <SkillsSection {...common} api={api} />)}
+          {panel("certifications", <RecordsSection kind="certifications" {...common} />)}
+          {panel("preferences", <ProfileSectionCard section="job_preferences" {...common} fieldNotes={PREFERENCE_USE} />)}
+          {panel(
+            "resume",
+            <>
+              {reviewError && (
+                <div className="discovery-error" role="alert">
+                  {reviewError}
+                </div>
+              )}
+              {review && (
+                <ResumeReviewPanel key={`${review.import_id}-${reviewRound}`} review={review} version={profile?.version} onApply={applyReview} onDiscard={discardReview} />
+              )}
+              <ResumeSection
+                profile={profile}
+                active={section === "resume"}
+                reviewPending={Boolean(review)}
+                showText={showResumeText}
+                onShowText={setShowResumeText}
+                api={api}
+                onUploaded={() => loadProfile({ quiet: true })}
+                onChanged={(latest) => (latest ? setState((current) => ({ ...current, profile: latest })) : loadProfile({ quiet: true }))}
+              />
+            </>
           )}
-
-          <div className="profile-legend" aria-label="What the labels mean">
-            <span className="profile-source-badge resume">From resume</span>
-            <span className="profile-source-badge manual">Entered by you</span>
-            <span className="profile-source-badge cleared">Cleared by you</span>
-            <span className="profile-source-badge missing">Missing</span>
-          </div>
+          {panel("privacy", <PrivacySection />)}
         </div>
-
-        <div className="resume-upload-card">
-          <div className="resume-upload-icon">PDF</div>
-          <h2>Resume</h2>
-          <p>
-            {profile?.has_resume
-              ? "A resume is on file. Uploading a new one never changes your profile until you review the differences."
-              : "Upload a PDF resume to fill in your profile automatically."}
-          </p>
-
-          <label htmlFor="resume-file" className="resume-file-label">
-            Choose PDF Resume
-          </label>
-
-          <input
-            id="resume-file"
-            type="file"
-            accept=".pdf,application/pdf"
-            className="resume-file-input"
-            onChange={(event) => {
-              setResumeFile(event.target.files?.[0] || null);
-              setError("");
-              setMessage("");
-            }}
-          />
-
-          {resumeFile && (
-            <div className="selected-resume">
-              <span>Selected file</span>
-              <strong>{resumeFile.name}</strong>
-            </div>
-          )}
-
-          <button
-            className="resume-upload-button"
-            onClick={handleResumeUpload}
-            disabled={uploading || !resumeFile || Boolean(review)}
-          >
-            {uploading ? "Reading Resume..." : "Upload Resume"}
-          </button>
-
-          {review && (
-            <p className="profile-field-help">Finish the review above before uploading another resume.</p>
-          )}
-        </div>
-      </section>
-
-      <p className="profile-privacy-note">
-        Work authorization, visa sponsorship, demographic questions, salary
-        and legal declarations are never stored in your profile or guessed
-        from it - you answer them yourself for each application.
-      </p>
-
-      <ProfileSectionCard section="personal" profile={profile} onSave={saveSection} onReload={loadProfile} />
-      <ProfileSectionCard section="professional" profile={profile} onSave={saveSection} onReload={loadProfile} />
-      <SkillsCard profile={profile} onSave={saveSection} onReload={loadProfile} />
-      <ProfileSectionCard section="preferences" profile={profile} onSave={saveSection} onReload={loadProfile} />
+      </div>
     </div>
   );
 }

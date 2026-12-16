@@ -1,8 +1,11 @@
 import { useEffect, useState } from "react";
 
 import { getErrorMessage } from "../../api";
+import CopyButton from "../ui/CopyButton";
+import { changedLabels } from "../../profileWorkspace";
 import {
   SECTIONS,
+  fieldValue,
   isDirty,
   safeLink,
   isProfileConflict,
@@ -13,6 +16,7 @@ import {
   validateSection,
 } from "../../profile";
 import { registerUnsaved } from "../../unsavedChanges";
+import Button from "../ui/Button";
 
 function Badge({ badge }) {
   return <span className={`profile-source-badge ${badge.tone}`}>{badge.label}</span>;
@@ -21,6 +25,10 @@ function Badge({ badge }) {
 function DisplayValue({ field, value }) {
   if (value == null || value === "" || (Array.isArray(value) && value.length === 0)) {
     return <span className="profile-value-empty">Not provided</span>;
+  }
+
+  if (field.kind === "select") {
+    return <span className="profile-value-text">{field.options.find((option) => option.value === value)?.label || value}</span>;
   }
 
   if (field.kind === "url") {
@@ -85,6 +93,19 @@ function FieldInput({ field, id, value, onChange, error }) {
     );
   }
 
+  if (field.kind === "select") {
+    return (
+      <select {...common} value={value} onChange={(event) => onChange(event.target.value)}>
+        <option value="">Not set</option>
+        {field.options.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
+          </option>
+        ))}
+      </select>
+    );
+  }
+
   if (field.kind === "textarea" || field.kind === "list") {
     return (
       <textarea
@@ -111,17 +132,32 @@ function FieldInput({ field, id, value, onChange, error }) {
   );
 }
 
-export function ConflictNotice({ onReload }) {
+// After a 409: the profile was saved somewhere else since editing began.
+// Nothing was saved here. Keeping the edits loads the latest version
+// underneath them (Save then replaces this section on purpose);
+// discarding shows the latest version.
+export function ConflictNotice({ onReload, onKeep, changed = [] }) {
   return (
     <div className="profile-conflict" role="alert">
-      <button type="button" className="secondary-button" onClick={onReload}>
-        Load latest version (discards your edits here)
-      </button>
+      <p>
+        Your profile was changed in another tab or window, so nothing was saved here. Your edits are still in this form.
+      </p>
+      {changed.length > 0 && <p className="profile-field-help">Changed there: {changed.join(", ")}.</p>}
+      <div className="profile-conflict-actions">
+        {onKeep && (
+          <Button variant="primary" onClick={onKeep}>
+            Keep my edits and review
+          </Button>
+        )}
+        <Button onClick={onReload}>
+          Discard my edits and load the latest
+        </Button>
+      </div>
     </div>
   );
 }
 
-function ProfileSectionCard({ section, profile, onSave, onReload }) {
+function ProfileSectionCard({ section, profile, onSave, onReload, onDirty, fieldNotes = {}, headerExtra = null }) {
   const config = SECTIONS[section];
   const [editing, setEditing] = useState(false);
   const [form, setForm] = useState(() => toForm(section, profile));
@@ -133,9 +169,12 @@ function ProfileSectionCard({ section, profile, onSave, onReload }) {
   const [baseVersion, setBaseVersion] = useState(0);
   const [conflict, setConflict] = useState(false);
 
+  const [changedElsewhere, setChangedElsewhere] = useState([]);
+
   const dirty = editing && isDirty(section, profile, form);
 
   useEffect(() => registerUnsaved(`profile-${section}`, () => dirty), [section, dirty]);
+  useEffect(() => onDirty?.(section, dirty), [onDirty, section, dirty]);
 
   const startEditing = () => {
     setForm(toForm(section, profile));
@@ -162,7 +201,20 @@ function ProfileSectionCard({ section, profile, onSave, onReload }) {
     setConflict(false);
     setErrors({});
     setSaveError("");
+    setChangedElsewhere([]);
     onReload?.();
+  };
+
+  // After a conflict: keep the form, continue from the latest version.
+  const keepEdits = async () => {
+    const before = toForm(section, profile);
+    const latest = await onReload?.({ quiet: true });
+    if (!latest) return;
+    const labels = Object.fromEntries(config.fields.map((field) => [field.key, field.label]));
+    setChangedElsewhere(changedLabels(Object.keys(before), before, toForm(section, latest), labels));
+    setBaseVersion(latest.version ?? 0);
+    setConflict(false);
+    setSaveError("");
   };
 
   const update = (key) => (value) => {
@@ -191,6 +243,7 @@ function ProfileSectionCard({ section, profile, onSave, onReload }) {
       setSaveError("");
       const result = await onSave(section, toRequestBody(section, form), baseVersion);
       setEditing(false);
+      setChangedElsewhere([]);
       setSavedMessage(result?.changed_fields?.length ? "Saved." : "No changes to save.");
     } catch (error) {
       const fieldErrors = serverFieldErrors(error, section);
@@ -208,16 +261,20 @@ function ProfileSectionCard({ section, profile, onSave, onReload }) {
     <section className="profile-section-card" aria-labelledby={`${section}-title`}>
       <header className="profile-section-header">
         <div>
-          <h2 id={`${section}-title`}>{config.title}</h2>
+          <h2 id={`${section}-title`} className="profile-section-title" tabIndex={-1}>
+            {config.title}
+            {dirty && <span className="profile-unsaved">Unsaved changes</span>}
+          </h2>
           <p>{config.description}</p>
         </div>
 
         {!editing && (
-          <button type="button" className="secondary-button" onClick={startEditing}>
+          <Button onClick={startEditing}>
             Edit
-          </button>
+          </Button>
         )}
       </header>
+      {headerExtra}
 
       {savedMessage && !editing && (
         <p className="profile-inline-success" role="status">{savedMessage}</p>
@@ -225,24 +282,35 @@ function ProfileSectionCard({ section, profile, onSave, onReload }) {
 
       {!editing ? (
         <dl className="profile-field-grid">
-          {config.fields.map((field) => (
-            <div className="profile-field" key={field.key}>
-              <dt>
-                {field.label}
-                <Badge badge={sourceBadge(sources[field.key], profile?.[field.key])} />
-              </dt>
-              <dd>
-                <DisplayValue field={field} value={profile?.[field.key]} />
-              </dd>
-            </div>
-          ))}
+          {config.fields.map((field) => {
+            const value = fieldValue(profile, field);
+            const note = fieldNotes[field.key];
+            return (
+              <div className={`profile-field${field.wide || field.kind === "list" ? " wide" : ""}`} key={field.key}>
+                <dt>
+                  {field.label}
+                  <Badge badge={sourceBadge(sources[field.key], value)} />
+                </dt>
+                <dd>
+                  <DisplayValue field={field} value={value} />
+                  {field.copy && value && <CopyButton text={value} what={field.label} />}
+                  {note && <span className={`profile-field-use tone-${note.tone}`}>{note.text}</span>}
+                </dd>
+              </div>
+            );
+          })}
         </dl>
       ) : (
         <form className="profile-edit-form" onSubmit={save} noValidate>
           {saveError && (
             <div className="discovery-error" role="alert">{saveError}</div>
           )}
-          {conflict && <ConflictNotice onReload={reloadLatest} />}
+          {conflict && <ConflictNotice onReload={reloadLatest} onKeep={keepEdits} />}
+          {changedElsewhere.length > 0 && !conflict && (
+            <p className="detail-notice tone-info" role="status">
+              The latest version is loaded underneath your edits. Changed elsewhere: {changedElsewhere.join(", ")}. Saving replaces this section with what you see here.
+            </p>
+          )}
 
           <div className="profile-field-grid">
             {config.fields.map((field) => {
@@ -251,7 +319,7 @@ function ProfileSectionCard({ section, profile, onSave, onReload }) {
 
               return (
                 <div
-                  className={`profile-field${["textarea", "list"].includes(field.kind) ? " wide" : ""}`}
+                  className={`profile-field${["textarea", "list"].includes(field.kind) || field.wide ? " wide" : ""}`}
                   key={field.key}
                 >
                   <label htmlFor={id} id={`${id}-label`}>
@@ -272,6 +340,9 @@ function ProfileSectionCard({ section, profile, onSave, onReload }) {
                   ) : field.help ? (
                     <p className="profile-field-help" id={`${id}-help`}>{field.help}</p>
                   ) : null}
+                  {fieldNotes[field.key] && (
+                    <p className={`profile-field-use tone-${fieldNotes[field.key].tone}`}>{fieldNotes[field.key].text}</p>
+                  )}
                 </div>
               );
             })}
@@ -284,12 +355,12 @@ function ProfileSectionCard({ section, profile, onSave, onReload }) {
           </p>
 
           <div className="profile-edit-actions">
-            <button type="button" className="secondary-button" onClick={cancel} disabled={saving}>
+            <Button onClick={cancel} disabled={saving}>
               Cancel
-            </button>
-            <button type="submit" className="resume-upload-button" disabled={saving || !dirty}>
+            </Button>
+            <Button type="submit" variant="primary" disabled={saving || !dirty}>
               {saving ? "Saving..." : "Save"}
-            </button>
+            </Button>
           </div>
         </form>
       )}

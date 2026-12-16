@@ -105,8 +105,61 @@ export const SECTIONS = {
   },
 };
 
+// Phase 2F sections (PUT /profile/sections/identity and /job_preferences).
+const PLACE_FIELD = { kind: "text", max: 80, from: "location_parts" };
+
+SECTIONS.identity = {
+  title: "Personal information",
+  description: "Used to fill in application forms. Contact details, links and location are never sent to the AI.",
+  fields: [
+    { key: "name", label: "Full name", kind: "text", required: true, max: 100, copy: true },
+    { key: "preferred_name", label: "Preferred name", kind: "text", max: 60, help: "Optional - the name you like to be called." },
+    { key: "headline", label: "Professional headline", kind: "text", max: 120, placeholder: "e.g. CS student building backend and AI tools", wide: true },
+    { key: "email", label: "Email", kind: "email", required: true, max: 254, copy: true },
+    { key: "phone", label: "Phone number", kind: "tel", max: 40, copy: true, help: "Any country format, e.g. +44 20 7946 0958." },
+    { key: "city", label: "City", ...PLACE_FIELD },
+    { key: "region", label: "State or region", ...PLACE_FIELD },
+    { key: "country", label: "Country", ...PLACE_FIELD },
+    { key: "linkedin_url", label: "LinkedIn", kind: "url", host: "linkedin", placeholder: "linkedin.com/in/your-name", copy: true },
+    { key: "github_url", label: "GitHub", kind: "url", host: "github", placeholder: "github.com/your-name", copy: true },
+    { key: "portfolio_url", label: "Portfolio", kind: "url", placeholder: "your-portfolio.dev", copy: true },
+    { key: "website_url", label: "Personal website", kind: "url", placeholder: "your-site.dev", copy: true },
+  ],
+};
+
+SECTIONS.job_preferences = {
+  title: "Job preferences",
+  description: "What you are looking for. Each preference says whether job search uses it. Never sent to the AI.",
+  fields: [
+    { key: "preferred_job_titles", label: "Preferred job titles", kind: "list", maxItems: 20, maxItem: 100, help: "One per line." },
+    { key: "employment_types", label: "Internship or full-time", kind: "choices", options: EMPLOYMENT_TYPES },
+    { key: "experience_level", label: "Experience level", kind: "select", options: [
+      { value: "student", label: "Student" },
+      { value: "entry", label: "Entry level" },
+      { value: "early_career", label: "Early career (1-3 years)" },
+      { value: "mid", label: "Mid level" },
+      { value: "senior", label: "Senior" },
+    ] },
+    { key: "preferred_locations", label: "Preferred locations", kind: "list", maxItems: 20, maxItem: 100, help: "One per line." },
+    { key: "work_arrangements", label: "Remote, hybrid or onsite", kind: "choices", options: WORK_ARRANGEMENTS },
+    { key: "preferred_industries", label: "Preferred industries", kind: "list", maxItems: 20, maxItem: 100, help: "One per line." },
+    { key: "preferred_technologies", label: "Preferred technologies", kind: "list", maxItems: 30, maxItem: 50, help: "One per line." },
+    { key: "excluded_keywords", label: "Keywords to avoid", kind: "list", maxItems: 30, maxItem: 60, help: "One per line, e.g. senior." },
+    { key: "career_areas", label: "Career areas", kind: "list", maxItems: 20, maxItem: 100, help: "One per line, e.g. Backend, Data." },
+  ],
+};
+
 export function fieldsOf(section) {
   return SECTIONS[section]?.fields || [];
+}
+
+// The value a field shows: city, region and country come from the saved
+// parts or, for an older single location line, from that line split up.
+export function fieldValue(profile, field) {
+  if (field.from) {
+    return profile?.[field.from]?.[field.key] ?? null;
+  }
+  return profile?.[field.key];
 }
 
 // Form values for editing (lists shown one item per line).
@@ -114,7 +167,7 @@ export function toForm(section, profile) {
   const form = {};
 
   for (const field of fieldsOf(section)) {
-    const value = profile?.[field.key];
+    const value = fieldValue(profile, field);
 
     if (field.kind === "list") {
       form[field.key] = Array.isArray(value) ? value.join("\n") : "";
@@ -217,6 +270,10 @@ function checkField(field, value, today = new Date()) {
     return (value || []).every((v) => field.options.includes(v)) ? null : "has an unknown choice";
   }
 
+  if (field.kind === "select") {
+    return !value || field.options.some((option) => option.value === value) ? null : "has an unknown choice";
+  }
+
   const text = String(value ?? "").trim();
 
   if (!text) {
@@ -233,6 +290,14 @@ function checkField(field, value, today = new Date()) {
 
   if (field.key === "name" && (/@|:\/\//.test(text) || /\d{3}/.test(text))) {
     return "should be your name only, not contact details";
+  }
+
+  if (field.key === "preferred_name" && (/@|:\/\//.test(text) || /\d{3}/.test(text))) {
+    return "should be a name only";
+  }
+
+  if (field.from === "location_parts" && /[;|<>{}]/.test(text)) {
+    return "contains characters that are not allowed";
   }
 
   if (field.kind === "email" && !EMAIL_RE.test(text)) {
