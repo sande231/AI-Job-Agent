@@ -23,6 +23,7 @@ const TITLES = {
   interviews: "Interviews",
   profile: "Profile & Resume",
   "job-details": "Job details",
+  preparation: "Prepare application",
 };
 
 export function pageTitle(page) {
@@ -33,7 +34,12 @@ export function pageTitle(page) {
 // opened from.
 export function activeNavItem(page, detailsOrigin) {
   if (page === "job-details") {
+    if (detailsOrigin === "preparation") return "applications";
     return NAV_ITEMS.some((item) => item.id === detailsOrigin) ? detailsOrigin : "discover";
+  }
+
+  if (page === "preparation") {
+    return "applications";
   }
 
   return NAV_ITEMS.some((item) => item.id === page) ? page : "dashboard";

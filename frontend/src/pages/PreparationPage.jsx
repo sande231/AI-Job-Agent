@@ -1,0 +1,166 @@
+import { useEffect, useRef, useState } from "react";
+import { AlertCircle, CheckCircle2, ClipboardList, SearchX } from "lucide-react";
+
+import { apiRequest, getErrorMessage } from "../api";
+import { canPrepare, sectionIndex, sectionsFor } from "../preparation";
+import { readPrepMemory, writePrepMemory } from "../prepMemory";
+import { usePreparation } from "../usePreparation";
+import OverviewSection, { NextSectionButton } from "../components/preparation/OverviewSection";
+import PersonalInfoSection from "../components/preparation/PersonalInfoSection";
+import PreparationHeader from "../components/preparation/PreparationHeader";
+import PreparationNav from "../components/preparation/PreparationNav";
+import ResumeReviewSection from "../components/preparation/ResumeReviewSection";
+import Button from "../components/ui/Button";
+import EmptyState from "../components/ui/EmptyState";
+import { SkeletonBlock } from "../components/ui/LoadingSkeleton";
+
+function WorkspaceSkeleton() {
+  return (
+    <div className="prep-page" role="status" aria-busy="true">
+      <span className="sr-only">Loading the preparation workspace...</span>
+      <SkeletonBlock height={120} radius={12} />
+      <div className="prep-layout">
+        <SkeletonBlock height={280} radius={12} />
+        <SkeletonBlock height={420} radius={12} />
+      </div>
+    </div>
+  );
+}
+
+// The Application Preparation workspace for one application. Opening it
+// only reads data (no status change, no AI). The user applies on the
+// employer's site; nothing is submitted from here.
+function PreparationPage({ applicationId, onBack, onNavigate = () => {}, onViewAnalysis, api = apiRequest }) {
+  const data = usePreparation(applicationId, api);
+  const [now] = useState(() => new Date());
+  const [section, setSectionState] = useState(() => readPrepMemory(applicationId, "section"));
+  const [overrides, setOverridesState] = useState(() => readPrepMemory(applicationId, "personal"));
+  const [statusBusy, setStatusBusy] = useState(false);
+  const [message, setMessage] = useState(null);
+  const contentRef = useRef(null);
+  const moved = useRef(false);
+
+  const application = data.application;
+  const sections = application ? sectionsFor(application) : [];
+  const current = sections[sectionIndex(sections, section)]?.id || "overview";
+
+  const openSection = (id) => {
+    setSectionState(writePrepMemory(applicationId, "section", id));
+    moved.current = true;
+  };
+
+  // After choosing a section, focus its heading (keyboard and screen
+  // reader users land on the new content) and bring it into view.
+  useEffect(() => {
+    if (!moved.current) return;
+    moved.current = false;
+    const heading = contentRef.current?.querySelector(".prep-section-title");
+    heading?.focus({ preventScroll: true });
+    contentRef.current?.scrollIntoView({ block: "start", behavior: "auto" });
+  }, [current]);
+
+  const setOverrides = (next) => setOverridesState(writePrepMemory(applicationId, "personal", next));
+
+  // An explicit choice only: opening the workspace never changes the status.
+  const markPreparing = async () => {
+    setStatusBusy(true);
+    setMessage(null);
+    try {
+      await api(`/applications/${applicationId}/status`, { method: "PUT", body: { status: "Preparing" } });
+      data.replaceApplication({ status: "Preparing" });
+      setMessage({ tone: "success", text: "Marked as Preparing." });
+    } catch (error) {
+      setMessage({ tone: "error", text: getErrorMessage(error) });
+    } finally {
+      setStatusBusy(false);
+    }
+  };
+
+  if (data.status === "loading") {
+    return <WorkspaceSkeleton />;
+  }
+
+  if (data.status === "error") {
+    return (
+      <div className="prep-page">
+        <EmptyState
+          icon={AlertCircle}
+          title="Could not open the preparation workspace"
+          description={data.error}
+          action={
+            <div className="empty-actions">
+              <Button variant="primary" onClick={data.retry}>
+                Try again
+              </Button>
+              <Button variant="secondary" onClick={onBack}>
+                Back to Applications
+              </Button>
+            </div>
+          }
+        />
+      </div>
+    );
+  }
+
+  if (data.status === "missing") {
+    return (
+      <div className="prep-page">
+        <EmptyState
+          icon={SearchX}
+          title="This application no longer exists"
+          description="It may have been deleted in another tab."
+          action={
+            <Button variant="primary" onClick={onBack}>
+              Back to Applications
+            </Button>
+          }
+        />
+      </div>
+    );
+  }
+
+  const shared = { application, sections };
+
+  return (
+    <div className="prep-page">
+      <h1 className="sr-only">Prepare application: {application.title}</h1>
+      <PreparationHeader application={application} now={now} onBack={onBack}>
+        {application.status === "Saved" && (
+          <Button variant="secondary" size="sm" icon={ClipboardList} onClick={markPreparing} disabled={statusBusy}>
+            {statusBusy ? "Saving..." : "Mark as Preparing"}
+          </Button>
+        )}
+      </PreparationHeader>
+
+      {message && (
+        <p className={`app-message tone-${message.tone}`} role={message.tone === "error" ? "alert" : "status"}>
+          {message.tone === "error" ? <AlertCircle size={16} aria-hidden="true" /> : <CheckCircle2 size={16} aria-hidden="true" />}
+          <span>{message.text}</span>
+        </p>
+      )}
+
+      <div className="prep-layout">
+        <PreparationNav sections={sections} current={current} onSelect={openSection} />
+
+        <div className="prep-content" ref={contentRef}>
+          {current === "overview" && <OverviewSection {...shared} onOpen={openSection} />}
+          {current === "personal" && canPrepare(application) && (
+            <PersonalInfoSection
+              applicationId={applicationId}
+              profile={data.profile}
+              overrides={overrides}
+              onOverridesChange={setOverrides}
+              onEditProfile={() => onNavigate("profile")}
+            />
+          )}
+          {current === "resume" && (
+            <ResumeReviewSection application={application} profile={data.profile} analysis={data.analysis} onViewAnalysis={onViewAnalysis ? () => onViewAnalysis(application) : null} />
+          )}
+          <NextSectionButton sections={sections} current={current} onOpen={openSection} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default PreparationPage;

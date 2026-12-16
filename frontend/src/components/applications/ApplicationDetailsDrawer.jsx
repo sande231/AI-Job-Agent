@@ -109,6 +109,7 @@ function ApplicationDetailsDrawer({
   onScheduleInterview,
   onGenerateMaterials,
   onViewAnalysis,
+  onOpenPreparation = null,
   onOpenReview,
   onNavigate,
 }) {
@@ -169,6 +170,11 @@ function ApplicationDetailsDrawer({
   const jumpTo = (action) => {
     if (action === "mark-applied") {
       onRequestMarkApplied(application);
+      return;
+    }
+
+    if (action === "prepare" && onOpenPreparation) {
+      onOpenPreparation(application);
       return;
     }
 
@@ -413,6 +419,11 @@ function ApplicationDetailsDrawer({
           {notApplied && (
             <div data-section="preparation">
               <Section title="Preparation" icon={ClipboardList}>
+                {onOpenPreparation && (
+                  <Button variant="primary" icon={ClipboardList} onClick={() => onOpenPreparation(application)} data-open-workspace>
+                    Open preparation workspace
+                  </Button>
+                )}
                 <p className="detail-muted">
                   Draft answers for the application form. Private answers stay in this browser tab's memory and are never sent to the AI.
                 </p>

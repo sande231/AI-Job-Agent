@@ -32,6 +32,7 @@ import EmptyState from "../components/ui/EmptyState";
 import { SkeletonBlock } from "../components/ui/LoadingSkeleton";
 import { readPref, writePref } from "../localPrefs";
 import { recall, remember } from "../pageMemory";
+import { canPrepare } from "../preparation";
 import { confirmLeave } from "../unsavedChanges";
 import { useApplications } from "../useApplications";
 import { PHONE_QUERY, useMediaQuery } from "../useMediaQuery";
@@ -78,7 +79,7 @@ function LoadingState() {
 //   Applied only through "Mark as Applied", which the user confirms.
 // - The chosen view, sort and filter choices are kept in the browser
 //   (localPrefs); the search text only in memory while the app is open.
-function ApplicationsPage({ onViewAnalysis, onNavigate = () => {}, link = null }) {
+function ApplicationsPage({ onViewAnalysis, onNavigate = () => {}, onOpenPreparation = null, link = null }) {
   const data = useApplications();
   const phone = useMediaQuery(PHONE_QUERY);
   const [now] = useState(() => new Date());
@@ -135,7 +136,20 @@ function ApplicationsPage({ onViewAnalysis, onNavigate = () => {}, link = null }
 
   // ------------------------------------------------------------ actions
 
+  // "Prepare application" / "Continue preparation" open the preparation
+  // workspace (only for Saved / Preparing; it changes nothing by itself).
+  const openPreparation = (application, fromDrawer = false) => {
+    if (!onOpenPreparation || !canPrepare(application) || !confirmLeave()) {
+      return false;
+    }
+    onOpenPreparation(application, { fromDrawer });
+    return true;
+  };
+
   const openDetails = (application, action = null) => {
+    if (action === "prepare" && openPreparation(application)) {
+      return;
+    }
     setDetails((current) => ({ id: application.id, action, n: (current?.n || 0) + 1 }));
   };
 
@@ -389,6 +403,7 @@ function ApplicationsPage({ onViewAnalysis, onNavigate = () => {}, link = null }
           onScheduleInterview={data.scheduleInterview}
           onGenerateMaterials={data.generateMaterials}
           onViewAnalysis={viewAnalysis}
+          onOpenPreparation={onOpenPreparation ? (application) => openPreparation(application, true) : null}
           onOpenReview={openReview}
           onNavigate={onNavigate}
         />

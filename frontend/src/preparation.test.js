@@ -1,0 +1,142 @@
+// Phase 2D: Application Preparation workspace.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+
+import {
+  PREP_SECTIONS,
+  canPrepare,
+  descriptionNotice,
+  mentionedSkills,
+  missingPersonal,
+  personalRows,
+  relevantItems,
+  sectionIndex,
+  sectionsFor,
+} from "./preparation.js";
+import { clearPrepMemory, readPrepMemory, writePrepMemory } from "./prepMemory.js";
+import { compileComponent, renderToHtml } from "./testing/compileComponent.js";
+
+const here = (path) => fileURLToPath(new URL(path, import.meta.url));
+const read = (path) => readFileSync(here(path), "utf8");
+// Source without comments (comments may name what the code avoids).
+const code = (path) => read(path).replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "$1");
+const noop = () => {};
+
+const SAVED = { id: 1, title: "Backend Platform Intern", company: "Example Cloud", status: "Saved", match_score: 84, deadline: "2026-12-20", description: "x".repeat(600), job_url: "https://example.org/job", analysis_job_id: 11 };
+const APPLIED = { ...SAVED, id: 2, status: "Applied", date_applied: "2026-12-01" };
+const PROFILE = { name: "Alex Example", email: "alex@example.org", phone: "(555) 010-0199", location: null, education: "B.S. Computer Science", experience: ["Experience: Teaching assistant"], projects: ["Projects: Job tracker built with Python and SQL", "Projects: Portfolio site"] };
+
+test("only Saved and Preparing applications can be prepared; others open read-only", () => {
+  assert.equal(canPrepare(SAVED), true);
+  assert.equal(canPrepare({ status: "Preparing" }), true);
+  for (const status of ["Applied", "Assessment", "Interview", "Offer", "Rejected", "Withdrawn", "Pending Review", undefined]) {
+    assert.equal(canPrepare({ status }), false, status);
+  }
+  assert.deepEqual(sectionsFor(SAVED).map((s) => s.id), PREP_SECTIONS.map((s) => s.id));
+  assert.deepEqual(sectionsFor(APPLIED).map((s) => s.id), PREP_SECTIONS.filter((s) => !s.editableOnly).map((s) => s.id));
+  assert.equal(sectionsFor(APPLIED).some((s) => s.id === "personal"), false, "no personal-information editing after submitting");
+  assert.equal(sectionIndex(sectionsFor(APPLIED), "personal"), 0, "an unavailable section falls back to Overview");
+});
+
+test("personal rows: profile, edited-for-this-application or missing; nothing guessed", () => {
+  const rows = personalRows(PROFILE, { phone: "(555) 010-0000", email: "alex@example.org" });
+  const by = Object.fromEntries(rows.map((row) => [row.key, row]));
+  assert.equal(by.name.source, "profile");
+  assert.equal(by.phone.source, "edited");
+  assert.equal(by.phone.value, "(555) 010-0000");
+  assert.equal(by.phone.profileValue, "(555) 010-0199");
+  assert.equal(by.email.source, "profile", "an 'edit' equal to the profile is not an edit");
+  assert.equal(by.location.source, "missing");
+  assert.equal(by.location.value, "");
+  assert.deepEqual(missingPersonal(rows), ["Location", "LinkedIn", "GitHub", "Portfolio", "Graduation date"]);
+  assert.equal(personalRows(null).every((row) => row.source === "missing"), true, "no profile: everything missing, nothing invented");
+  assert.equal(personalRows(PROFILE, { name: "  " }).find((row) => row.key === "name").source, "missing", "clearing a value for this application");
+});
+
+test("relevant experience and projects: only skills actually written there", () => {
+  assert.deepEqual(mentionedSkills("Built a REST API in Python with SQL", ["Python", "SQL", "Java", "C++"]), ["Python", "SQL"]);
+  assert.deepEqual(mentionedSkills("JavaScript only", ["Java"]), [], "whole words: Java is not JavaScript");
+  assert.deepEqual(mentionedSkills("Wrote C++ and C# tools", ["C++", "C#"]), ["C++", "C#"]);
+  const items = relevantItems(PROFILE.projects, ["SQL"]);
+  assert.equal(items[0].text, "Job tracker built with Python and SQL", "prefix 'Projects:' removed, matching line first");
+  assert.deepEqual(items[0].mentions, ["SQL"]);
+  assert.deepEqual(items[1].mentions, []);
+  assert.deepEqual(relevantItems(null, ["SQL"]), []);
+});
+
+test("an incomplete job description is pointed out", () => {
+  assert.equal(descriptionNotice(SAVED, null).partial, false);
+  assert.match(descriptionNotice({ description: "Short." }, null).text, /short \(6 characters\)/);
+  assert.match(descriptionNotice(SAVED, { description: "x".repeat(900), posting_facts: { description_is_partial: true } }).text, /only provided an excerpt/);
+});
+
+test("working memory is per application and never browser storage", () => {
+  writePrepMemory(5, "personal", { phone: "1" });
+  assert.deepEqual(readPrepMemory(5, "personal"), { phone: "1" });
+  assert.deepEqual(readPrepMemory(6, "personal"), {}, "another application starts empty");
+  clearPrepMemory(5);
+  assert.deepEqual(readPrepMemory(5, "personal"), {});
+  for (const file of ["prepMemory.js", "preparation.js", "usePreparation.js", "pages/PreparationPage.jsx", "components/preparation/PersonalInfoSection.jsx"]) {
+    assert.doesNotMatch(code(file), /localStorage|sessionStorage|indexedDB|document\.cookie|writePref/, file);
+  }
+});
+
+test("opening the workspace only reads (GET) and never calls the AI or changes the status", () => {
+  const hook = read("usePreparation.js");
+  assert.doesNotMatch(hook, /method:/, "the loader makes no PUT/POST");
+  assert.match(hook, /api\("\/applications"\)/);
+  assert.match(hook, /api\(`\/applications\/\$\{applicationId\}\/analysis`\)/);
+  const page = read("pages/PreparationPage.jsx");
+  assert.doesNotMatch(page, /generate-materials|form-assistance|reanalyze|mark-applied/);
+  // The only write: an explicit "Mark as Preparing" button.
+  assert.equal((page.match(/method: "PUT"/g) || []).length, 1);
+  assert.match(page, /const markPreparing = async \(\) => \{/);
+  assert.match(page, /application\.status === "Saved" && \(/);
+});
+
+test("header: job facts, posting link that opens a new tab, Back", async () => {
+  const Header = await compileComponent(here("components/preparation/PreparationHeader.jsx"));
+  const html = renderToHtml(Header, { application: SAVED, now: new Date(2026, 11, 15), onBack: noop });
+  assert.match(html, /Back to Applications/);
+  assert.match(html, /<h1 class="prep-title">Backend Platform Intern<\/h1>/);
+  assert.match(html, /Deadline Dec 20, 2026 \(in 5 days\)/);
+  assert.match(html, /href="https:\/\/example\.org\/job" target="_blank" rel="noopener noreferrer"/);
+  assert.match(html, /84%/);
+  const done = renderToHtml(Header, { application: APPLIED, now: new Date(2026, 11, 15), onBack: noop });
+  assert.match(done, /Application materials \(submitted\)/);
+});
+
+test("section navigation: list with aria-current plus a labelled select for phones", async () => {
+  const Nav = await compileComponent(here("components/preparation/PreparationNav.jsx"));
+  const html = renderToHtml(Nav, { sections: PREP_SECTIONS, current: "personal", onSelect: noop });
+  assert.match(html, /<nav class="prep-nav" aria-label="Preparation sections">/);
+  assert.match(html, /is-current" aria-current="step">.*Personal information/);
+  assert.match(html, /<label for="([^"]+)">Section<\/label><select id="\1">/);
+  assert.equal((html.match(/<option/g) || []).length, PREP_SECTIONS.length);
+});
+
+test("personal information: sources shown, copy and edit per field, profile link", async () => {
+  const Section = await compileComponent(here("components/preparation/PersonalInfoSection.jsx"));
+  const html = renderToHtml(Section, { applicationId: 1, profile: PROFILE, overrides: { phone: "(555) 010-0000" }, onOverridesChange: noop, onEditProfile: noop });
+  assert.match(html, /Edit main profile/);
+  assert.match(html, /This application only/);
+  assert.match(html, /Profile: \(555\) 010-0199/);
+  assert.match(html, /Missing from your profile: Location, LinkedIn, GitHub, Portfolio, Graduation date/);
+  assert.match(html, /aria-label="Copy Email"/);
+  assert.match(html, /aria-label="Edit Phone for this application"/);
+  assert.match(html, /never sent to the AI/);
+});
+
+test("resume review: no analysis is never shown as 'nothing missing'", async () => {
+  const Section = await compileComponent(here("components/preparation/ResumeReviewSection.jsx"));
+  const none = renderToHtml(Section, { application: { ...SAVED, analysis_job_id: null }, profile: PROFILE, analysis: { status: "none", job: null } });
+  assert.match(none, /That does not mean nothing is missing/);
+  assert.doesNotMatch(none, /ATS/);
+  const job = { analysis_status: "complete", matching_skills: ["SQL"], missing_skills: ["Docker"], strengths: ["Testing"], gaps: ["No cloud work"], improvement_suggestions: ["Add a container project"], description: "Short", posting_facts: { description_is_partial: true } };
+  const ready = renderToHtml(Section, { application: SAVED, profile: PROFILE, analysis: { status: "ready", job } });
+  for (const text of ["Docker", "No cloud work", "Add a container project", "Important qualification gaps", "Mentions: SQL", "only provided an excerpt"]) {
+    assert.ok(ready.includes(text), text);
+  }
+});

@@ -594,7 +594,8 @@ test("saving creates a Saved application and never marks it Applied", () => {
 
 test("job details opened from Applications cannot save again; back labels per origin", () => {
   const app = read("App.jsx");
-  assert.match(app, /allowSave=\{detailsOrigin !== "applications"\}/);
+  // Opened from Applications or the preparation workspace: already saved.
+  assert.match(app, /allowSave=\{detailsOrigin !== "applications" && detailsOrigin !== "preparation"\}/);
   assert.match(app, /restoreScroll\(recall\(/);
   assert.match(read("components/discover/SavedJobDetails.jsx"), /current\?\.title === undefined/, "an empty title still opens");
 });

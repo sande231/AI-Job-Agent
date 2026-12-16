@@ -16,10 +16,12 @@ import ApplicationsPage from "./pages/ApplicationsPage";
 import InterviewsPage from "./pages/InterviewsPage";
 import ProfilePage from "./pages/ProfilePage";
 import JobDetailsPage from "./pages/JobDetailsPage";
+import PreparationPage from "./pages/PreparationPage";
 import { recall, remember, restoreScroll } from "./pageMemory";
 import { confirmLeave } from "./unsavedChanges";
 
 const BACK_LABELS = {
+  preparation: "Back to preparation",
   discover: "Back to Discover Jobs",
   applications: "Back to Applications",
   dashboard: "Back to Dashboard",
@@ -48,6 +50,10 @@ function App() {
   // Dashboard card); see filtersForLink in applications.js.
   const [applicationsLink, setApplicationsLink] = useState(null);
 
+  // The application open in the preparation workspace, and whether Back
+  // should reopen its details drawer.
+  const [preparation, setPreparation] = useState(null);
+
   // Navigation asks first if a page has unsaved edits.
   const navigate = (page, { link = null } = {}) => {
     if (page !== activePage && !confirmLeave()) {
@@ -56,6 +62,25 @@ function App() {
 
     setApplicationsLink(page === "applications" ? link : null);
     setActivePage(page);
+  };
+
+  // Opening the workspace changes nothing about the application.
+  const openPreparation = (application, { fromDrawer = false } = {}) => {
+    remember("scroll:applications", window.scrollY);
+    if (fromDrawer) {
+      remember("applications:reopen", application.id);
+    }
+    window.scrollTo(0, 0);
+    setPreparation({ id: application.id });
+    setActivePage("preparation");
+  };
+
+  const closePreparation = () => {
+    if (!confirmLeave()) {
+      return;
+    }
+    setActivePage("applications");
+    restoreScroll(recall("scroll:applications", 0));
   };
 
   const refresh = () => {
@@ -117,16 +142,27 @@ function App() {
               setActivePage(detailsOrigin);
               restoreScroll(recall(`scroll:${detailsOrigin}`, 0));
             }}
-            allowSave={detailsOrigin !== "applications"}
+            allowSave={detailsOrigin !== "applications" && detailsOrigin !== "preparation"}
             onNavigate={navigate}
           />
         );
+
+      case "preparation":
+        return preparation ? (
+          <PreparationPage
+            applicationId={preparation.id}
+            onBack={closePreparation}
+            onNavigate={navigate}
+            onViewAnalysis={(application) => openJobDetails({ id: application.analysis_job_id }, "preparation")}
+          />
+        ) : null;
 
       case "applications":
         return (
           <ApplicationsPage
             link={applicationsLink}
             onNavigate={navigate}
+            onOpenPreparation={openPreparation}
             onViewAnalysis={(application) =>
               // The details page loads the saved job by id.
               openJobDetails(

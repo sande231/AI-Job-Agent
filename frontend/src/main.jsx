@@ -9,6 +9,7 @@ import './styles/layout.css'
 import './styles/dashboard.css'
 import './styles/discover.css'
 import './styles/applications.css'
+import './styles/preparation.css'
 import App from './App.jsx'
 
 createRoot(document.getElementById('root')).render(
