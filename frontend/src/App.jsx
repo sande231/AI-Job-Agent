@@ -22,6 +22,7 @@ import LoadingSkeleton from "./components/ui/LoadingSkeleton";
 
 // Loaded when first opened (keeps the first download small).
 const InterviewsPage = lazy(() => import("./pages/InterviewsPage"));
+const InterviewPrepPage = lazy(() => import("./pages/InterviewPrepPage"));
 
 const BACK_LABELS = {
   preparation: "Back to preparation",
@@ -77,6 +78,27 @@ function App() {
     window.scrollTo(0, 0);
     setPreparation({ id: application.id });
     setActivePage("preparation");
+  };
+
+  // The interview preparation workspace ({ id, roundId }); the section is
+  // kept in page memory so Back from job details returns to it.
+  const [interviewPrep, setInterviewPrep] = useState(null);
+
+  const openInterviewPrep = (application, { section = "overview", roundId = null } = {}) => {
+    remember("scroll:interviews", window.scrollY);
+    window.scrollTo(0, 0);
+    remember(`interview-prep:${application.id}:section`, section);
+    setInterviewPrep({ id: application.id, roundId });
+    setActivePage("interview-prep");
+  };
+
+  // force: the workspace already asked about its unsaved changes.
+  const closeInterviewPrep = ({ force = false } = {}) => {
+    if (!force && !confirmLeave()) {
+      return;
+    }
+    setActivePage("interviews");
+    restoreScroll(recall("scroll:interviews", 0));
   };
 
   const closePreparation = () => {
@@ -178,7 +200,17 @@ function App() {
         );
 
       case "interviews":
-        return <InterviewsPage onNavigate={navigate} />;
+        return <InterviewsPage onOpenPreparation={openInterviewPrep} onNavigate={navigate} />;
+
+      case "interview-prep":
+        return interviewPrep ? (
+          <InterviewPrepPage
+            applicationId={interviewPrep.id}
+            roundId={interviewPrep.roundId}
+            onBack={closeInterviewPrep}
+            onViewAnalysis={(application) => confirmLeave() && openJobDetails({ id: application.analysis_job_id }, "interview-prep")}
+          />
+        ) : null;
 
       case "profile":
         return <ProfilePage />;

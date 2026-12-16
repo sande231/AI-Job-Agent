@@ -144,6 +144,8 @@ test("the Interviews page uses no browser storage for interview details and no A
 test("pages load lazily and the routes exist", () => {
   const app = code("App.jsx");
   assert.match(app, /lazy\(\(\) => import\("\.\/pages\/InterviewsPage"\)\)/);
+  assert.match(app, /lazy\(\(\) => import\("\.\/pages\/InterviewPrepPage"\)\)/);
   assert.match(app, /<Suspense/);
+  assert.match(app, /case "interview-prep":/);
   assert.equal(dayKey(new Date(2026, 0, 5)), "2026-01-05");
 });
