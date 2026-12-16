@@ -1,0 +1,152 @@
+import { useId, useState } from "react";
+import { AlertCircle, Loader2, Radar, Sparkles, X } from "lucide-react";
+
+import { countLabel } from "../../text";
+import Button from "../ui/Button";
+
+function RunSummary({ summary, planText, onDismiss }) {
+  const details = [
+    summary.duplicates && `${summary.duplicates} already discovered`,
+    summary.changedDescriptions && `${summary.changedDescriptions} with a changed description`,
+    summary.preferences && `${summary.preferences} not fitting your preferences`,
+    summary.lowScore && `${summary.lowScore} below the review threshold`,
+    summary.noDescription && `${summary.noDescription} without a description`,
+    summary.aiFailed && `${summary.aiFailed} where the AI analysis failed`,
+  ].filter(Boolean);
+
+  return (
+    <div className="run-summary" role="status">
+      <div>
+        <p className="run-summary-title">
+          Discovery complete
+          {summary.checked !== null && ` · ${countLabel(summary.checked, "job")} checked`} ·{" "}
+          {countLabel(summary.saved, "new job")} saved · {summary.skipped} skipped
+        </p>
+        {details.length > 0 && <p className="run-summary-detail">Skipped: {details.join(", ")}.</p>}
+        {planText && <p className="run-summary-detail">{planText}</p>}
+      </div>
+      <Button variant="ghost" size="sm" iconOnly icon={X} onClick={onDismiss}>
+        Dismiss summary
+      </Button>
+    </div>
+  );
+}
+
+// Live search actions (with what each one costs), the search preferences
+// in use, and the status of the last run. Nothing here runs by itself.
+function DiscoverySummary({
+  preferences,
+  onEditPreferences,
+  onPreview,
+  onDiscover,
+  previewing,
+  discovering,
+  error,
+  onRetry,
+  lastRun,
+  planText,
+  onDismissRun,
+  notice,
+}) {
+  const [open, setOpen] = useState(false);
+  const listId = useId();
+  const busy = previewing || discovering;
+  const values = Array.isArray(preferences) ? preferences.flatMap((group) => group.values) : [];
+
+  return (
+    <section className="discovery-summary" aria-label="Live job search">
+      <div className="ds-row">
+        <div className="ds-prefs">
+          <span className="ds-label">Search preferences</span>
+          {preferences === null ? (
+            <span className="detail-muted">Loading...</span>
+          ) : preferences === "error" ? (
+            <span className="detail-muted">Could not load your preferences.</span>
+          ) : values.length === 0 ? (
+            <span className="detail-muted">
+              None set - the default internship searches are used.{" "}
+              <button type="button" className="link-button" onClick={onEditPreferences}>
+                Set preferences
+              </button>
+            </span>
+          ) : (
+            <>
+              {open ? (
+                <ul id={listId} className="ds-pref-groups">
+                  {preferences.map((group) => (
+                    <li key={group.key}>
+                      <span className="ds-pref-group-label">{group.label}:</span> {group.values.join(", ")}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <ul id={listId} className="ds-pref-chips">
+                  {values.slice(0, 4).map((value) => (
+                    <li key={value} className="ds-pref-chip">
+                      {value}
+                    </li>
+                  ))}
+                  {values.length > 4 && <li className="ds-pref-more">+{values.length - 4} more</li>}
+                </ul>
+              )}
+              <button
+                type="button"
+                className="link-button"
+                aria-expanded={open}
+                aria-controls={listId}
+                onClick={() => setOpen((value) => !value)}
+              >
+                {open ? "Show less" : "Show details"}
+              </button>
+              <button type="button" className="link-button" onClick={onEditPreferences}>
+                Edit
+              </button>
+            </>
+          )}
+        </div>
+
+        <div className="ds-actions">
+          <div className="ds-action">
+            <Button variant="secondary" icon={Radar} onClick={onPreview} disabled={busy}>
+              {previewing ? "Loading live jobs..." : "Preview Live Jobs"}
+            </Button>
+            <span className="ds-cost">Job search only · no AI</span>
+          </div>
+          <div className="ds-action">
+            <Button variant="primary" icon={Sparkles} onClick={onDiscover} disabled={busy}>
+              {discovering ? "Analyzing jobs..." : "Discover & Analyze"}
+            </Button>
+            <span className="ds-cost is-ai">Uses AI credits · one analysis per new job</span>
+          </div>
+        </div>
+      </div>
+
+      {busy && (
+        <div className="run-progress" role="status">
+          <Loader2 className="spin" size={16} aria-hidden="true" />
+          {discovering
+            ? "Searching the job board and analyzing new jobs against your resume. This can take a minute."
+            : "Loading live listings from the job board..."}
+        </div>
+      )}
+
+      {error && !busy && (
+        <div className="run-error" role="alert">
+          <AlertCircle size={16} aria-hidden="true" />
+          <span>{error}</span>
+          {onRetry && (
+            <Button variant="secondary" size="sm" onClick={onRetry}>
+              Try again
+            </Button>
+          )}
+        </div>
+      )}
+
+      {notice && !busy && <p className="run-notice" role="status">{notice}</p>}
+
+      {lastRun && !busy && <RunSummary summary={lastRun} planText={planText} onDismiss={onDismissRun} />}
+    </section>
+  );
+}
+
+export default DiscoverySummary;

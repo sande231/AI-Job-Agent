@@ -56,6 +56,7 @@ from services.job_discovery_service import (
 )
 from services.job_preferences import (
     clear_conflict,
+    posting_facts,
     preference_fit,
     search_plan_for,
 )
@@ -1645,6 +1646,7 @@ def live_jobs_preview():
 
     for job in jobs:
         job["preference_fit"] = preference_fit(job, preferences)
+        job["posting_facts"] = posting_facts(job)
 
     return {
         "message": "Live internships retrieved successfully",
@@ -1787,6 +1789,14 @@ def live_discover_and_save_jobs():
         saved_jobs.append(
             describe_saved_job(discovered_job_id, context)
         )
+
+    # Shown in the Skipped list: same read-only facts as live results
+    # (no AI involved).
+    preferences = {key: saved_profile.get(key) for key in PREFERENCE_FIELDS}
+
+    for skipped in skipped_jobs:
+        skipped["preference_fit"] = preference_fit(skipped, preferences)
+        skipped["posting_facts"] = posting_facts(skipped)
 
     return {
         "message": "Live internship discovery completed",

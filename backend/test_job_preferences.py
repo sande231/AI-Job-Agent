@@ -294,6 +294,7 @@ def test_duplicates_across_searches_are_removed(monkeypatch):
         "category": "IT Jobs",
         "contract_time": "full_time",
         "contract_type": None,
+        "created": None,
     }
 
 
@@ -415,3 +416,89 @@ def test_the_same_link_with_other_tracking_is_one_job(monkeypatch):
     )
 
     assert len(jobs) == 1
+
+
+# ---------------- posting facts (display + filters, never guessed) ----------------
+
+from services.job_discovery_service import stated_salary
+from services.job_preferences import posting_facts
+
+
+def test_posting_facts_only_report_what_the_posting_says():
+    facts = posting_facts({
+        "title": "Data Engineering Intern",
+        "description": "Hybrid role in Baltimore.",
+        "source": "Adzuna",
+        "search_details": {"contract_time": "full_time", "created": "2026-12-01T10:00:00Z",
+                           "salary_min": 50000.0, "salary_max": 60000.0},
+    })
+
+    assert facts == {
+        "work_arrangements": ["Hybrid"],
+        "employment_type": "Internship",
+        "posted_at": "2026-12-01T10:00:00Z",
+        "salary": {"min": 50000.0, "max": 60000.0, "currency": "USD"},
+        "description_is_partial": True,
+    }
+
+
+def test_posting_facts_unknown_stays_unknown():
+    facts = posting_facts({"title": "Platform Engineer", "description": "Build things.", "source": "Sample Jobs"})
+
+    assert facts == {
+        "work_arrangements": [],
+        "employment_type": None,
+        "posted_at": None,
+        "salary": None,
+        "description_is_partial": False,
+    }
+    assert posting_facts({"title": "Engineer", "search_details": {"contract_type": "permanent"}})["employment_type"] == "Full-time"
+    assert posting_facts({"title": "Engineer", "search_details": {"contract_time": "part_time"}})["employment_type"] == "Part-time"
+    assert posting_facts({"title": "x", "search_details": {"created": "last week"}})["posted_at"] is None
+
+
+def test_only_employer_stated_salaries_are_kept():
+    assert stated_salary({"salary_min": 50000, "salary_max": 60000, "salary_is_predicted": "0"}) == {
+        "salary_min": 50000.0, "salary_max": 60000.0,
+    }
+    assert stated_salary({"salary_min": 50000, "salary_max": 60000, "salary_is_predicted": "1"}) == {}
+    assert stated_salary({"salary_min": 50000}) == {}, "missing flag = treated as an estimate"
+    assert stated_salary({"salary_is_predicted": 0, "salary_min": "n/a"}) == {}
+    assert stated_salary({"salary_is_predicted": 0, "salary_min": 0, "salary_max": 70000}) == {
+        "salary_min": None, "salary_max": 70000.0,
+    }
+
+
+def test_adzuna_posting_date_and_stated_salary_are_kept(monkeypatch):
+    result = {**adzuna_result("Backend Engineer Intern", "https://www.adzuna.com/land/ad/9"),
+              "created": "2026-12-10T08:00:00Z", "salary_min": 40000, "salary_max": 45000,
+              "salary_is_predicted": "0"}
+    fake_requests(monkeypatch, [[result]])
+
+    [job] = job_discovery_service.search_internships(keyword="backend intern", results_per_page=1)
+
+    assert job["search_details"]["created"] == "2026-12-10T08:00:00Z"
+    assert job["search_details"]["salary_min"] == 40000.0
+    assert job["search_details"]["salary_max"] == 45000.0
+
+
+def test_api_returns_posting_facts_for_saved_preview_and_skipped_jobs(uploaded, monkeypatch):
+    onsite = adzuna_result("Backend Engineer Intern", "https://www.adzuna.com/land/ad/2",
+                           location="Towson, Maryland", description="Strictly on-site position.")
+    fake_requests(monkeypatch, [[onsite], [], [onsite]])
+    prompts = fake_ai(monkeypatch)
+
+    body = uploaded.post("/jobs/live-discover-and-save").json()
+    [skipped] = body["skipped_jobs"]
+    assert skipped["posting_facts"]["work_arrangements"] == ["Onsite"]
+    assert skipped["posting_facts"]["employment_type"] == "Internship"
+    assert skipped["preference_fit"]["work_arrangement"]["status"] == "conflict"
+    assert prompts == []
+
+    preview = uploaded.get("/jobs/live-preview").json()
+    assert preview["jobs"][0]["posting_facts"]["description_is_partial"] is True
+
+    database.save_discovered_job_to_db("Data Intern", "Example Co", "Remote role.", source="Sample Jobs")
+    saved = uploaded.get("/discovered-jobs").json()["jobs"]
+    assert saved[-1]["posting_facts"]["work_arrangements"] == ["Remote"]
+    assert saved[-1]["posting_facts"]["salary"] is None

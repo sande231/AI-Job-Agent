@@ -17,7 +17,7 @@ import hashlib
 import re
 from datetime import datetime, timezone
 
-from services.job_preferences import preference_fit
+from services.job_preferences import posting_facts, preference_fit
 
 
 # Statuses reported for a discovered job's saved analysis.
@@ -202,6 +202,7 @@ def describe_job(
 
     # match / conflict / unknown per job preference (never guessed).
     described["preference_fit"] = preference_fit(job, preferences or {})
+    described["posting_facts"] = posting_facts(job)
 
     return described
 

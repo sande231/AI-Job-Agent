@@ -1,0 +1,76 @@
+import { AlertTriangle } from "lucide-react";
+
+import { matchCategory, postingAge } from "../../discovery";
+import StatusBadge from "../ui/StatusBadge";
+import CompanyMark from "./CompanyMark";
+
+const SKIP_LABELS = {
+  duplicate: "Already discovered",
+  preferences: "Preference conflict",
+  "no-description": "No description",
+  "ai-failed": "AI analysis failed",
+  "low-score": "Below review threshold",
+  other: "Skipped",
+};
+
+// One compact row of the job list. The whole row is a button; the
+// selected row is marked with aria-current.
+function JobListItem({ job, selected, onSelect, onKeyDown, now }) {
+  const category = matchCategory(job.score);
+  const age = postingAge(job.postedAt, now);
+  const facts = [job.location || "Location not provided", ...job.extraArrangements, job.employment, age].filter(Boolean);
+  const tags = job.matchingSkills.slice(0, 3);
+
+  return (
+    <li className="job-row-item">
+      <button
+        type="button"
+        className={`job-row${selected ? " is-selected" : ""}`}
+        aria-current={selected ? "true" : undefined}
+        onClick={() => onSelect(job)}
+        onKeyDown={onKeyDown}
+        data-job-key={job.key}
+      >
+        <CompanyMark company={job.company} />
+        <span className="job-row-main">
+          <span className="job-row-title">{job.title || "Untitled position"}</span>
+          <span className="job-row-company">{job.company || "Company not provided"}</span>
+          <span className="job-row-facts">{facts.join(" · ")}</span>
+
+          {job.tab === "skipped" && (
+            <span className="job-row-reason">{SKIP_LABELS[job.reasonKind] || SKIP_LABELS.other}</span>
+          )}
+          {job.conflicts.length > 0 && (
+            <span className="job-row-conflict">
+              <AlertTriangle size={13} aria-hidden="true" />
+              Conflicts: {job.conflicts.join(", ")}
+            </span>
+          )}
+        </span>
+
+        <span className="job-row-side">
+          {job.score !== null ? (
+            <span className={`match-pill tone-${category.tone}`} title={category.label}>
+              {job.score}%<span className="sr-only"> match, {category.label}</span>
+            </span>
+          ) : (
+            job.tab !== "live" && <span className="match-pill is-empty">Not analyzed</span>
+          )}
+        </span>
+
+        {(tags.length > 0 || (job.status && job.tab === "recommended")) && (
+          <span className="job-row-foot">
+            {job.status && job.tab === "recommended" && <StatusBadge status={job.status} className="job-row-status" />}
+            {tags.map((tag) => (
+              <span key={tag} className="job-row-tag">
+                {tag}
+              </span>
+            ))}
+          </span>
+        )}
+      </button>
+    </li>
+  );
+}
+
+export default JobListItem;

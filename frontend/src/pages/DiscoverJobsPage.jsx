@@ -1,533 +1,486 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { AlertCircle, ListFilter, Radar, SearchX, Sparkles, SkipForward } from "lucide-react";
+
+import { apiRequest, getErrorMessage, isHttpStatus } from "../api";
+import DiscoverySummary from "../components/discover/DiscoverySummary";
+import DiscoveryTabs from "../components/discover/DiscoveryTabs";
+import DiscoveryToolbar from "../components/discover/DiscoveryToolbar";
+import FilterDrawer from "../components/discover/FilterDrawer";
+import JobDetailsPanel, { JobDetailsSkeleton } from "../components/discover/JobDetailsPanel";
+import JobList from "../components/discover/JobList";
+import SavedJobDetails from "../components/discover/SavedJobDetails";
+import Button from "../components/ui/Button";
+import EmptyState from "../components/ui/EmptyState";
+import { SkeletonBlock } from "../components/ui/LoadingSkeleton";
+import {
+  DEFAULT_FILTERS,
+  discoverySummary,
+  effectiveSort,
+  filterJobs,
+  filterOptions,
+  preferenceSummary,
+  sortJobs,
+  sortOptions,
+  toListJobs,
+} from "../discovery";
+import { getDiscoveryState, saveDiscoveryState } from "../discoveryStore";
+import { planSummary } from "../preferences";
 import { countLabel } from "../text";
 
-import {
-  apiRequest,
-  getErrorMessage,
-  isHttpStatus,
-} from "../api";
-import { analysisNotice, hasBreakdown } from "../analysis";
-import PreferenceFit from "../components/PreferenceFit";
-import { planSummary } from "../preferences";
+const RECOMMENDED_STATUSES = ["Discovered", "Review"];
+const TAB_LABELS = { recommended: "Recommended jobs", live: "Live results", skipped: "Skipped jobs" };
 
-function DiscoverJobsPage({ onViewJob }) {
-  const [liveJobs, setLiveJobs] = useState([]);
-  const [loadingLiveJobs, setLoadingLiveJobs] = useState(false);
-  const [discoveringJobs, setDiscoveringJobs] = useState(false);
-  const [message, setMessage] = useState("");
-  const [error, setError] = useState("");
-  const [analyzedJobs, setAnalyzedJobs] = useState([]);
-  const [skippedJobs, setSkippedJobs] = useState([]);
-  const [movingJobId, setMovingJobId] = useState(null);
+function ListSkeleton() {
+  return (
+    <div className="job-list-scroll" role="status" aria-busy="true">
+      <span className="sr-only">Loading jobs...</span>
+      {[0, 1, 2, 3, 4].map((key) => (
+        <div key={key} className="job-row is-skeleton" aria-hidden="true">
+          <SkeletonBlock width={40} height={40} radius={10} />
+          <div className="skeleton-stack" style={{ flex: 1 }}>
+            <SkeletonBlock width="70%" height={14} />
+            <SkeletonBlock width="45%" height={12} />
+            <SkeletonBlock width="55%" height={12} />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
 
-  const loadSavedJobs = async () => {
+// Discover Jobs: live search actions, the job list (Recommended / Live
+// Results / Skipped) with local search, filters and sorting, and the
+// selected job's details. Searching, filtering, sorting and opening a
+// job never call the AI; only "Discover & Analyze" and the details
+// panel's reanalyze button do, and both say so.
+function DiscoverJobsPage({ onNavigate = () => {} }) {
+  // Where the user left this page (see discoveryStore.js).
+  const [initial] = useState(getDiscoveryState);
+
+  const [tab, setTab] = useState(initial.tab);
+  const [filtersByTab, setFiltersByTab] = useState(initial.filters);
+  const [sortByTab, setSortByTab] = useState(initial.sort);
+  const [selectedByTab, setSelectedByTab] = useState(initial.selected);
+  const [mobileView, setMobileView] = useState(initial.mobileView);
+  const [recommended, setRecommended] = useState({ status: "loading", jobs: [], error: "" });
+  const [live, setLive] = useState({ jobs: initial.liveJobs, search: initial.liveSearch });
+  const [skipped, setSkipped] = useState(initial.skippedJobs);
+  const [lastRun, setLastRun] = useState(initial.lastRun);
+  const [preferences, setPreferences] = useState(null);
+  const [busy, setBusy] = useState(null);
+  const [runError, setRunError] = useState({ message: "", retry: null });
+  const [notice, setNotice] = useState("");
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [now] = useState(() => new Date());
+
+  const listRef = useRef(null);
+  const detailRef = useRef(null);
+  const restored = useRef(false);
+  const viewChanged = useRef(false);
+  const windowScroll = useRef(initial.windowScroll);
+
+  // ------------------------------------------------------------ loading
+
+  const loadRecommended = useCallback(async () => {
     try {
-      setError("");
-
       const result = await apiRequest("/discovered-jobs");
-
-      const availableJobs = (result.jobs || []).filter(
-        (job) =>
-          job.status === "Discovered" ||
-          job.status === "Review"
-      );
-
-      setAnalyzedJobs(availableJobs);
-    } catch (err) {
-      setError(getErrorMessage(err));
+      const jobs = (result.jobs || []).filter((job) => RECOMMENDED_STATUSES.includes(job.status));
+      setRecommended({ status: "ready", jobs, error: "" });
+    } catch (error) {
+      setRecommended((current) => ({ ...current, status: "error", error: getErrorMessage(error) }));
     }
-  };
-
-  useEffect(() => {
-    loadSavedJobs();
   }, []);
 
+  useEffect(() => {
+    let cancelled = false;
+
+    apiRequest("/discovered-jobs")
+      .then((result) => {
+        if (!cancelled) {
+          const jobs = (result.jobs || []).filter((job) => RECOMMENDED_STATUSES.includes(job.status));
+          setRecommended({ status: "ready", jobs, error: "" });
+        }
+      })
+      .catch((error) => {
+        if (!cancelled) {
+          setRecommended({ status: "error", jobs: [], error: getErrorMessage(error) });
+        }
+      });
+
+    apiRequest("/profile")
+      .then((profile) => {
+        if (!cancelled) setPreferences(preferenceSummary(profile));
+      })
+      .catch((error) => {
+        // 404 = no profile yet (so no preferences); otherwise unknown.
+        if (!cancelled) setPreferences(isHttpStatus(error, 404) ? [] : "error");
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // ------------------------------------------------------------ state kept between visits
+
+  useEffect(() => {
+    saveDiscoveryState({
+      tab,
+      filters: filtersByTab,
+      sort: sortByTab,
+      selected: selectedByTab,
+      mobileView,
+      liveJobs: live.jobs,
+      liveSearch: live.search,
+      skippedJobs: skipped,
+      lastRun,
+    });
+  }, [tab, filtersByTab, sortByTab, selectedByTab, mobileView, live, skipped, lastRun]);
+
+  useEffect(
+    () => () => {
+      saveDiscoveryState({ windowScroll: mobileView === "list" ? window.scrollY : windowScroll.current });
+    },
+    [mobileView]
+  );
+
+  // Back on this page: put the list where it was once the jobs are shown.
+  useLayoutEffect(() => {
+    if (restored.current || recommended.status === "loading") {
+      return;
+    }
+
+    restored.current = true;
+
+    if (listRef.current) {
+      listRef.current.scrollTop = initial.listScroll || 0;
+    }
+
+    window.scrollTo(0, initial.windowScroll || 0);
+  }, [recommended.status, initial]);
+
+  // ------------------------------------------------------------ derived lists
+
+  const lists = {
+    recommended: toListJobs(recommended.jobs, "recommended"),
+    live: toListJobs(live.jobs, "live"),
+    skipped: toListJobs(skipped, "skipped"),
+  };
+  const counts = {
+    recommended: recommended.status === "ready" ? recommended.jobs.filter((job) => RECOMMENDED_STATUSES.includes(job.status)).length : null,
+    live: Array.isArray(live.jobs) ? live.jobs.length : null,
+    skipped: Array.isArray(skipped) ? skipped.length : null,
+  };
+
+  const all = lists[tab];
+  const filters = filtersByTab[tab] || DEFAULT_FILTERS;
+  const options = filterOptions(all);
+  const sorts = sortOptions(all, tab);
+  const sort = effectiveSort(sortByTab[tab], tab, all);
+  const visible = sortJobs(filterJobs(all, filters), sort);
+  const remembered = selectedByTab[tab];
+  const selected = visible.find((job) => job.key === remembered) || visible[0] || null;
+
+  // A new job starts at the top of the details panel.
+  useEffect(() => {
+    if (detailRef.current) {
+      detailRef.current.scrollTop = 0;
+    }
+  }, [selected?.key]);
+
+  // ------------------------------------------------------------ handlers
+
+  const setFilters = (next) => setFiltersByTab((current) => ({ ...current, [tab]: next }));
+  const setSort = (next) => setSortByTab((current) => ({ ...current, [tab]: next }));
+
+  const select = (job) => {
+    setSelectedByTab((current) => ({ ...current, [job.tab]: job.key }));
+
+    if (mobileView === "list") {
+      windowScroll.current = window.scrollY;
+    }
+
+    viewChanged.current = mobileView === "list";
+    setMobileView("detail");
+  };
+
+  const backToResults = () => {
+    viewChanged.current = true;
+    setMobileView("list");
+  };
+
+  // Phones: the list comes back where it was, and keyboard / screen
+  // reader focus follows the view (the row that had focus is hidden
+  // while the details are shown).
+  useLayoutEffect(() => {
+    const narrow = window.matchMedia?.("(max-width: 1199px)").matches;
+
+    if (mobileView === "list") {
+      window.scrollTo(0, windowScroll.current || 0);
+    } else if (narrow) {
+      window.scrollTo(0, 0);
+    }
+
+    if (!narrow || !viewChanged.current) {
+      return;
+    }
+
+    viewChanged.current = false;
+
+    if (mobileView === "detail") {
+      detailRef.current?.focus({ preventScroll: true });
+    } else {
+      listRef.current?.querySelector('[aria-current="true"]')?.focus({ preventScroll: true });
+    }
+  }, [mobileView]);
+
+  const changeTab = (next) => {
+    setTab(next);
+    setMobileView("list");
+  };
+
+  const replaceJob = (updated) => {
+    setRecommended((current) => ({
+      ...current,
+      jobs: current.jobs.map((job) => (job.id === updated.id ? { ...job, ...updated } : job)),
+    }));
+  };
+
+  const removeJob = (removed) => {
+    setRecommended((current) => ({ ...current, jobs: current.jobs.filter((job) => job.id !== removed.id) }));
+  };
+
+  const openSaved = (id) => {
+    const key = `job-${id}`;
+    setTab("recommended");
+    setSelectedByTab((current) => ({ ...current, recommended: key }));
+    setFiltersByTab((current) => ({ ...current, recommended: DEFAULT_FILTERS }));
+  };
+
   const previewLiveJobs = async () => {
+    setBusy("preview");
+    setRunError({ message: "", retry: null });
+    setNotice("");
+
     try {
-      setLoadingLiveJobs(true);
-      setError("");
-      setMessage("");
-
       const result = await apiRequest("/jobs/live-preview");
-
-      setLiveJobs(result.jobs || []);
-
       const search = result.search;
-      const searched = search
-        ? ` for "${search.keyword}"${search.where ? ` in ${search.where}` : ""}`
-        : "";
+      const searched = search ? ` for "${search.keyword}"${search.where ? ` in ${search.where}` : ""}` : "";
 
-      setMessage(
-        `${countLabel(result.total_jobs, "live job")} retrieved${searched}. ` +
-          "Preview only - nothing analyzed or saved."
-      );
-    } catch (err) {
-      setError(getErrorMessage(err));
+      setLive({ jobs: result.jobs || [], search: search || null });
+      setTab("live");
+      setMobileView("list");
+      setNotice(`${countLabel(result.total_jobs ?? (result.jobs || []).length, "live job")} retrieved${searched}. Preview only - nothing analyzed or saved.`);
+    } catch (error) {
+      setRunError({ message: getErrorMessage(error), retry: "preview" });
     } finally {
-      setLoadingLiveJobs(false);
+      setBusy(null);
     }
   };
 
   const discoverAndAnalyze = async () => {
+    setBusy("discover");
+    setRunError({ message: "", retry: null });
+    setNotice("");
+
     try {
-      setDiscoveringJobs(true);
-      setError("");
+      const result = await apiRequest("/jobs/live-discover-and-save", { method: "POST" });
 
-      setMessage(
-        "Searching and analyzing jobs against your resume..."
-      );
-
-      const result = await apiRequest(
-        "/jobs/live-discover-and-save",
-        { method: "POST" }
-      );
-
-      setSkippedJobs(result.skipped_jobs || []);
-
-      await loadSavedJobs();
-
-      setMessage(
-        [
-          `Analysis complete. Saved ${countLabel(
-            result.saved_count,
-            "job"
-          )} and skipped ${result.skipped_count ?? 0}.`,
-          planSummary(result.search_plan),
-        ]
-          .filter(Boolean)
-          .join(" ")
-      );
-    } catch (err) {
-      setMessage("");
-      setError(getErrorMessage(err));
+      setSkipped(result.skipped_jobs || []);
+      setLastRun({ summary: discoverySummary(result), planText: planSummary(result.search_plan) });
+      setTab("recommended");
+      setMobileView("list");
+      await loadRecommended();
+    } catch (error) {
+      setRunError({ message: getErrorMessage(error), retry: "discover" });
     } finally {
-      setDiscoveringJobs(false);
+      setBusy(null);
     }
   };
 
-  const moveToApplications = async (job) => {
-    try {
-      setMovingJobId(job.id);
+  const retry = runError.retry === "preview" ? previewLiveJobs : runError.retry === "discover" ? discoverAndAnalyze : null;
 
-      setError("");
+  // ------------------------------------------------------------ list content
 
-      await apiRequest(`/discovered-jobs/${job.id}/apply`, {
-        method: "POST",
-      });
+  let listContent;
 
-      setAnalyzedJobs((currentJobs) =>
-        currentJobs.filter(
-          (currentJob) => currentJob.id !== job.id
-        )
-      );
+  if (tab === "recommended" && recommended.status === "loading") {
+    listContent = <ListSkeleton />;
+  } else if (tab === "recommended" && recommended.status === "error") {
+    listContent = (
+      <EmptyState
+        tone="error"
+        icon={AlertCircle}
+        title="Unable to load recommended jobs"
+        description={recommended.error}
+        action={
+          <Button variant="primary" onClick={loadRecommended}>
+            Try Again
+          </Button>
+        }
+      />
+    );
+  } else if (all.length === 0) {
+    listContent = {
+      recommended: (
+        <EmptyState
+          icon={Sparkles}
+          title="No recommended jobs yet"
+          description="“Discover & Analyze” searches live listings and analyzes new jobs against your resume. It uses AI credits - one analysis per new job."
+        />
+      ),
+      live: (
+        <EmptyState
+          icon={Radar}
+          title={live.jobs === null ? "No live preview yet" : "No live listings found"}
+          description={
+            live.jobs === null
+              ? "“Preview Live Jobs” shows current listings for your search preferences. It only searches the job board - no AI is used."
+              : "The job board returned no listings for this search. Try other preferences on your Profile."
+          }
+          action={
+            <Button variant="secondary" icon={Radar} onClick={previewLiveJobs} disabled={Boolean(busy)}>
+              Preview Live Jobs
+            </Button>
+          }
+        />
+      ),
+      skipped: (
+        <EmptyState
+          icon={SkipForward}
+          title={skipped === null ? "No discovery run yet" : "Nothing was skipped"}
+          description={
+            skipped === null
+              ? "Jobs that “Discover & Analyze” does not save - duplicates, preference conflicts, low scores - are listed here with the reason."
+              : "Every job found in the last run was saved."
+          }
+        />
+      ),
+    }[tab];
+  } else if (visible.length === 0) {
+    listContent = (
+      <EmptyState
+        icon={SearchX}
+        title="No jobs match these filters"
+        description="Try removing a filter or changing the search."
+        action={
+          <Button variant="secondary" onClick={() => setFilters(DEFAULT_FILTERS)}>
+            Clear filters
+          </Button>
+        }
+      />
+    );
+  } else {
+    listContent = (
+      <JobList
+        ref={listRef}
+        jobs={visible}
+        selectedKey={selected?.key}
+        onSelect={select}
+        label={TAB_LABELS[tab]}
+        now={now}
+        onScroll={(event) => saveDiscoveryState({ listScroll: event.currentTarget.scrollTop })}
+      />
+    );
+  }
 
-      setMessage(
-        `${job.title} saved to Applications as "Saved". ` +
-          'Use "Mark as Applied" there after you apply.'
-      );
-    } catch (err) {
-      // 404: job no longer exists. 409: it was already moved.
-      // Either way it should not stay in this list.
-      if (isHttpStatus(err, 404) || isHttpStatus(err, 409)) {
-        setAnalyzedJobs((currentJobs) =>
-          currentJobs.filter(
-            (currentJob) => currentJob.id !== job.id
-          )
-        );
-      }
+  // ------------------------------------------------------------ details
 
-      setError(getErrorMessage(err));
-    } finally {
-      setMovingJobId(null);
-    }
-  };
+  let details = null;
+
+  if (selected?.tab === "recommended") {
+    details = (
+      <SavedJobDetails
+        key={selected.key}
+        job={selected.raw}
+        onUpdated={replaceJob}
+        onSaved={replaceJob}
+        onRemoved={removeJob}
+        onViewApplication={() => onNavigate("applications")}
+        onBack={backToResults}
+        backLabel="Back to results"
+        onEditPreferences={() => onNavigate("profile")}
+      />
+    );
+  } else if (selected) {
+    details = (
+      <JobDetailsPanel
+        key={selected.key}
+        job={selected.raw}
+        tab={selected.tab}
+        onBack={backToResults}
+        backLabel="Back to results"
+        onEditPreferences={() => onNavigate("profile")}
+        onOpenSaved={openSaved}
+      />
+    );
+  }
+
+  const showWorkspace = !(tab === "recommended" && recommended.status !== "ready") && all.length > 0;
 
   return (
-    <div className="page">
-      <div className="page-header">
-        <div>
-          <h1>Discover Jobs</h1>
-          <p>
-            Search live internship opportunities and analyze
-            them against your resume.
-          </p>
+    <div className={`discover-page is-${mobileView}`}>
+      <DiscoverySummary
+        preferences={preferences}
+        onEditPreferences={() => onNavigate("profile")}
+        onPreview={previewLiveJobs}
+        onDiscover={discoverAndAnalyze}
+        previewing={busy === "preview"}
+        discovering={busy === "discover"}
+        error={runError.message}
+        onRetry={retry}
+        lastRun={lastRun?.summary}
+        planText={lastRun?.planText}
+        onDismissRun={() => setLastRun(null)}
+        notice={notice}
+      />
+
+      <div className={`discover-workspace${showWorkspace ? "" : " is-empty"}`}>
+        <div className="discover-list-pane">
+          <DiscoveryTabs active={tab} counts={counts} onChange={changeTab} />
+          {all.length > 0 && (
+            <DiscoveryToolbar
+              filters={filters}
+              onFiltersChange={setFilters}
+              sort={sort}
+              sortOptions={sorts}
+              onSortChange={setSort}
+              onOpenFilters={() => setFiltersOpen(true)}
+              filtersOpen={filtersOpen}
+              shown={visible.length}
+              total={all.length}
+            />
+          )}
+          <div id="discovery-results" className="discover-results" role="tabpanel" aria-labelledby={`discovery-tab-${tab}`}>
+            {listContent}
+          </div>
+        </div>
+
+        <div className="discover-detail-pane" ref={detailRef} tabIndex={-1} aria-label="Job details">
+          {details || (tab === "recommended" && recommended.status === "loading" ? (
+            <JobDetailsSkeleton />
+          ) : (
+            <EmptyState
+              icon={ListFilter}
+              title={visible.length ? "Select a job" : "No job selected"}
+              description={
+                visible.length
+                  ? "Choose a job from the list to see its details and analysis."
+                  : "Job details and analysis appear here when the list has jobs."
+              }
+            />
+          ))}
         </div>
       </div>
 
-      <section className="dashboard-section live-discovery-section">
-        <div className="section-header">
-          <div>
-            <h2>Live Job Discovery</h2>
-
-            <p className="section-description">
-              Preview current listings or let the AI Job Agent
-              analyze opportunities for you.
-            </p>
-          </div>
-
-          <div className="discovery-actions">
-            <button
-              className="preview-button"
-              onClick={previewLiveJobs}
-              disabled={
-                loadingLiveJobs || discoveringJobs
-              }
-            >
-              {loadingLiveJobs
-                ? "Loading..."
-                : "Preview Live Jobs"}
-            </button>
-
-            <button
-              className="discover-button"
-              onClick={discoverAndAnalyze}
-              disabled={
-                discoveringJobs || loadingLiveJobs
-              }
-            >
-              {discoveringJobs
-                ? "Analyzing Jobs..."
-                : "Discover & Analyze Jobs"}
-            </button>
-          </div>
-        </div>
-
-        {message && (
-          <div className="discovery-message">
-            {message}
-          </div>
-        )}
-
-        {error && (
-          <div className="discovery-error">
-            {error}
-          </div>
-        )}
-      </section>
-
-      {analyzedJobs.length > 0 && (
-        <section className="dashboard-section">
-          <div className="section-header">
-            <div>
-              <h2>AI Recommended Jobs</h2>
-
-              <p className="section-description">
-                These opportunities were analyzed against your
-                uploaded resume.
-              </p>
-            </div>
-
-            <span>
-              {analyzedJobs.length} recommended
-            </span>
-          </div>
-
-          <div className="analyzed-job-grid">
-            {analyzedJobs.map((job) => (
-              <article
-                className="analyzed-job-card"
-                key={job.id}
-              >
-                <div className="analyzed-job-header">
-                  <div>
-                    <span
-                      className={`status ${job.status.toLowerCase()}`}
-                    >
-                      {job.status}
-                    </span>
-
-                    <h2>{job.title}</h2>
-
-                    <p className="company">
-                      {job.company}
-                    </p>
-
-                    <p className="location">
-                      {job.location ||
-                        "Location not provided"}
-                    </p>
-                  </div>
-
-                  <div className="analysis-score">
-                    <strong>
-                      {job.match_score ?? 0}%
-                    </strong>
-
-                    <span>Match</span>
-                  </div>
-                </div>
-
-                <PreferenceFit fit={job.preference_fit} />
-
-                {analysisNotice(job) && (
-                  <div
-                    className={`analysis-notice ${analysisNotice(job).kind}`}
-                  >
-                    {analysisNotice(job).text}
-                  </div>
-                )}
-
-                {hasBreakdown(job) && (
-                  <div className="score-breakdown-card">
-                    <h3>Score Breakdown</h3>
-
-                    <div className="score-breakdown-row">
-                      <span>Technical Skills</span>
-                      <strong>
-                        {job.score_breakdown.technical_skills ?? 0} / 40
-                      </strong>
-                    </div>
-
-                    <div className="score-breakdown-row">
-                      <span>Experience & Projects</span>
-                      <strong>
-                        {job.score_breakdown.experience_projects ?? 0} / 25
-                      </strong>
-                    </div>
-
-                    <div className="score-breakdown-row">
-                      <span>Education</span>
-                      <strong>
-                        {job.score_breakdown.education ?? 0} / 15
-                      </strong>
-                    </div>
-
-                    <div className="score-breakdown-row">
-                      <span>Role Relevance</span>
-                      <strong>
-                        {job.score_breakdown.role_relevance ?? 0} / 10
-                      </strong>
-                    </div>
-
-                    <div className="score-breakdown-row">
-                      <span>Preferred Qualifications</span>
-                      <strong>
-                        {job.score_breakdown.preferred_qualifications ?? 0} / 10
-                      </strong>
-                    </div>
-
-                    <div className="score-breakdown-total">
-                      <span>Overall Match</span>
-                      <strong>
-                        {job.match_score ?? 0} / 100
-                      </strong>
-                    </div>
-                  </div>
-                )}
-
-                <div className="analysis-section">
-                  <h3>Matching Skills</h3>
-
-                  {job.matching_skills?.length > 0 ? (
-                    <div className="analysis-skills">
-                      {job.matching_skills.map(
-                        (skill, index) => (
-                          <span
-                            className="matching-skill"
-                            key={`match-${skill}-${index}`}
-                          >
-                            {skill}
-                          </span>
-                        )
-                      )}
-                    </div>
-                  ) : (
-                    <p className="analysis-empty">
-                      No matching skills returned.
-                    </p>
-                  )}
-                </div>
-
-                <div className="analysis-section">
-                  <h3>Missing Skills</h3>
-
-                  {job.missing_skills?.length > 0 ? (
-                    <div className="analysis-skills">
-                      {job.missing_skills.map(
-                        (skill, index) => (
-                          <span
-                            className="missing-skill"
-                            key={`missing-${skill}-${index}`}
-                          >
-                            {skill}
-                          </span>
-                        )
-                      )}
-                    </div>
-                  ) : (
-                    <p className="analysis-empty">
-                      No major missing skills identified.
-                    </p>
-                  )}
-                </div>
-
-                {job.recommendation && (
-                  <div className="ai-recommendation">
-                    <span>AI Recommendation</span>
-
-                    <p>
-                      {job.recommendation}
-                    </p>
-                  </div>
-                )}
-
-                <div className="analyzed-job-footer">
-                  {job.job_url && (
-                    <a
-                      href={job.job_url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="view-job-secondary"
-                    >
-                      View Job
-                    </a>
-                  )}
-
-                  <button
-                    className="view-analysis-button"
-                    onClick={() => onViewJob(job)}
-                  >
-                    View Analysis
-                  </button>
-
-                  <button
-                    className="move-application-button"
-                    onClick={() =>
-                      moveToApplications(job)
-                    }
-                    disabled={
-                      movingJobId === job.id
-                    }
-                  >
-                    {movingJobId === job.id
-                      ? "Moving..."
-                      : "Move to Applications"}
-                  </button>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {skippedJobs.length > 0 && (
-        <section className="dashboard-section">
-          <div className="section-header">
-            <div>
-              <h2>Skipped Jobs</h2>
-              <p className="section-description">
-                Jobs that were not saved after duplicate checking or AI matching.
-              </p>
-            </div>
-
-            <span>
-              {skippedJobs.length} skipped
-            </span>
-          </div>
-
-          <div className="skipped-job-list">
-            {skippedJobs.map((job, index) => (
-              <div
-                className="skipped-job-card"
-                key={`${job.company}-${job.title}-${index}`}
-              >
-                <div className="skipped-job-main">
-                  <div>
-                    <h3>{job.title}</h3>
-
-                    <p className="company">
-                      {job.company}
-                    </p>
-
-                    <p className="location">
-                      {job.location ||
-                        "Location not provided"}
-                    </p>
-                  </div>
-
-                  {job.match_score !== undefined && (
-                    <div className="skipped-score">
-                      {job.match_score}%
-                    </div>
-                  )}
-                </div>
-
-                <div className="skip-reason">
-                  {job.reason}
-                </div>
-
-                {job.job_url && (
-                  <a
-                    href={job.job_url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="view-job-secondary"
-                  >
-                    View Job
-                  </a>
-                )}
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {liveJobs.length > 0 && (
-        <section className="dashboard-section">
-          <div className="section-header">
-            <div>
-              <h2>Live Opportunities</h2>
-              <p className="section-description">
-                Showing {countLabel(liveJobs.length, "current listing")}.
-              </p>
-            </div>
-          </div>
-
-          <div className="discover-job-grid">
-            {liveJobs.map((job, index) => (
-              <article
-                className="discover-job-card"
-                key={`${job.company}-${job.title}-${index}`}
-              >
-                <div className="discover-job-content">
-                  <h3>
-                    {job.title || "Untitled Position"}
-                  </h3>
-
-                  <p className="company">
-                    {job.company ||
-                      "Company not provided"}
-                  </p>
-
-                  <p className="location">
-                    {job.location ||
-                      "Location not provided"}
-                  </p>
-
-                  <PreferenceFit fit={job.preference_fit} />
-                </div>
-
-                <div className="discover-job-actions">
-                  {job.job_url ? (
-                    <a
-                      href={job.job_url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="view-job-button"
-                    >
-                      View Job
-                    </a>
-                  ) : (
-                    <span className="job-link-unavailable">
-                      Link unavailable
-                    </span>
-                  )}
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-      )}
+      <FilterDrawer
+        open={filtersOpen}
+        onClose={() => setFiltersOpen(false)}
+        filters={filters}
+        options={options}
+        onChange={setFilters}
+        shown={visible.length}
+      />
     </div>
   );
 }

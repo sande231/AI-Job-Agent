@@ -19,6 +19,7 @@ Job preferences (Profile page) in live discovery.
 """
 
 import re
+from datetime import datetime
 
 
 MATCH = "match"
@@ -363,6 +364,58 @@ def preference_fit(job, profile):
         "work_arrangement": _arrangement_fit(job, profile, arrangements),
         "employment_type": _employment_fit(job, profile),
         "industry": _industry_fit(job, profile),
+    }
+
+
+def _posted_at(value):
+    """A valid ISO date/time string from the source, else None."""
+    if not isinstance(value, str) or not value.strip():
+        return None
+
+    try:
+        datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+    return value.strip()
+
+
+def posting_facts(job):
+    """
+    What the posting itself says - for display and filtering. Never a
+    guess: a fact the posting does not state is None / [].
+
+    - work_arrangements: Remote / Hybrid / Onsite mentioned in the text
+    - employment_type: "Internship" (the title says so), "Full-time" or
+      "Part-time" (Adzuna's contract details), else None
+    - posted_at: when the source says the ad was posted
+    - salary: {"min", "max", "currency"} stated by the employer, or None
+    - description_is_partial: Adzuna only returns a short snippet
+    """
+    details = job.get("search_details") or {}
+
+    if INTERN_PATTERN.search(job.get("title") or ""):
+        employment = "Internship"
+    elif details.get("contract_time") == "full_time" or details.get("contract_type") == "permanent":
+        employment = "Full-time"
+    elif details.get("contract_time") == "part_time":
+        employment = "Part-time"
+    else:
+        employment = None
+
+    low, high = details.get("salary_min"), details.get("salary_max")
+    salary = (
+        {"min": low, "max": high, "currency": "USD"}
+        if isinstance(low, (int, float)) or isinstance(high, (int, float))
+        else None
+    )
+
+    return {
+        "work_arrangements": detected_arrangements(job),
+        "employment_type": employment,
+        "posted_at": _posted_at(details.get("created")),
+        "salary": salary,
+        "description_is_partial": (job.get("source") or "") == "Adzuna",
     }
 
 

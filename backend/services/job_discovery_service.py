@@ -151,10 +151,38 @@ def search_internships(
                 "category": category_data.get("label"),
                 "contract_time": job.get("contract_time"),
                 "contract_type": job.get("contract_type"),
+                # When the ad was posted (ISO time from Adzuna).
+                "created": job.get("created"),
+                # Only a salary the employer stated: Adzuna also returns
+                # its own estimates (salary_is_predicted = 1), which are
+                # not kept.
+                **stated_salary(job),
             },
         })
 
     return discovered_jobs
+
+def stated_salary(job):
+    """{"salary_min", "salary_max"} from an Adzuna result, or {} when
+    there is no salary or it is Adzuna's prediction."""
+    if str(job.get("salary_is_predicted", "1")).strip() != "0":
+        return {}
+
+    def amount(value):
+        try:
+            number = float(value)
+        except (TypeError, ValueError):
+            return None
+
+        return number if number > 0 else None
+
+    low, high = amount(job.get("salary_min")), amount(job.get("salary_max"))
+
+    if low is None and high is None:
+        return {}
+
+    return {"salary_min": low, "salary_max": high}
+
 
 # Kept for callers of the older name.
 MAX_SEARCH_KEYWORDS = MAX_SEARCHES

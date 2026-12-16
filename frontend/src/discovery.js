@@ -1,0 +1,440 @@
+// Discover Jobs: list items, local filters, sorting and display helpers.
+//
+// Everything here works on data already in the browser. Nothing in this
+// file calls the backend, and nothing guesses: a fact the posting does
+// not state stays null and is shown as unknown.
+
+import { fitItems } from "./preferences.js";
+
+export const TABS = [
+  { id: "recommended", label: "Recommended" },
+  { id: "live", label: "Live Results" },
+  { id: "skipped", label: "Skipped" },
+];
+
+// The AI score breakdown (backend services/ai_service.py, SCORE_LIMITS).
+export const SCORE_PARTS = [
+  { key: "technical_skills", label: "Technical Skills", max: 40 },
+  { key: "experience_projects", label: "Experience & Projects", max: 25 },
+  { key: "education", label: "Education", max: 15 },
+  { key: "role_relevance", label: "Role Relevance", max: 10 },
+  { key: "preferred_qualifications", label: "Preferred Qualifications", max: 10 },
+];
+
+export const ARRANGEMENTS = ["Remote", "Hybrid", "Onsite"];
+export const EMPLOYMENT_TYPES = ["Internship", "Full-time", "Part-time"];
+export const MIN_MATCH_OPTIONS = [0, 50, 60, 70, 80, 90];
+
+export const DEFAULT_FILTERS = Object.freeze({
+  query: "",
+  location: "",
+  arrangements: [],
+  employment: [],
+  minMatch: 0,
+  statuses: [],
+  preference: "any", // any | no-conflicts | all-match
+  skills: [],
+});
+
+const SORTS = {
+  "match-desc": "Highest match",
+  "match-asc": "Lowest match",
+  newest: "Newest posted",
+  recent: "Recently found",
+  company: "Company (A–Z)",
+  source: "Search order",
+};
+
+// Plain names for the preference fields (the profile form's labels are
+// written as questions, e.g. "Remote / hybrid / onsite").
+export const PREFERENCE_NAMES = {
+  job_title: "Job title",
+  location: "Location",
+  work_arrangement: "Work arrangement",
+  employment_type: "Employment type",
+  industry: "Industry",
+};
+
+// ---------------------------------------------------------------- items
+
+function text(value) {
+  return typeof value === "string" ? value.trim() : "";
+}
+
+function scoreOf(raw) {
+  const value = raw?.match_score;
+  return typeof value === "number" && Number.isFinite(value) ? value : null;
+}
+
+function validDate(value) {
+  if (typeof value !== "string" || !value) {
+    return null;
+  }
+
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
+function uniqueSkills(list) {
+  const seen = new Set();
+  const result = [];
+
+  for (const skill of Array.isArray(list) ? list : []) {
+    const name = text(skill);
+    const key = name.toLowerCase();
+
+    if (name && !seen.has(key)) {
+      seen.add(key);
+      result.push(name);
+    }
+  }
+
+  return result;
+}
+
+// "complete" | "score-only" | "none" (same rule as the backend).
+export function analysisKind(raw) {
+  if (raw?.analysis_status === "score_only") return "score-only";
+  if (raw?.analysis_status === "none") return "none";
+  if (raw?.analysis_status === "complete") return "complete";
+
+  const breakdown = raw?.score_breakdown;
+  if (breakdown && typeof breakdown === "object" && Object.keys(breakdown).length > 0) {
+    return "complete";
+  }
+
+  return scoreOf(raw) === null ? "none" : "score-only";
+}
+
+export function skipReasonKind(reason) {
+  const value = text(reason).toLowerCase();
+
+  if (value.startsWith("job already discovered")) return "duplicate";
+  if (value.startsWith("does not fit your preferences")) return "preferences";
+  if (value.startsWith("the posting has no description")) return "no-description";
+  if (value.startsWith("ai analysis failed")) return "ai-failed";
+  if (value.startsWith("match score below")) return "low-score";
+  return "other";
+}
+
+function keyFor(raw, tab, index) {
+  if (tab === "recommended" && raw?.id !== undefined && raw?.id !== null) {
+    return `job-${raw.id}`;
+  }
+
+  const url = text(raw?.job_url).split("?")[0].toLowerCase();
+  return `${tab}-${url || "item"}-${index}`;
+}
+
+// One entry of the job list, built from a backend job of any tab.
+export function toListJob(raw, tab, index = 0) {
+  const facts = raw?.posting_facts || {};
+  const fit = fitItems(raw?.preference_fit).map((item) => ({ ...item, label: PREFERENCE_NAMES[item.key] || item.label }));
+  const matching = uniqueSkills(raw?.matching_skills);
+  const missing = uniqueSkills(raw?.missing_skills);
+
+  return {
+    key: keyFor(raw, tab, index),
+    tab,
+    index,
+    raw,
+    id: raw?.id ?? null,
+    title: text(raw?.title),
+    company: text(raw?.company),
+    location: text(raw?.location),
+    score: scoreOf(raw),
+    status: text(raw?.status),
+    analysis: tab === "live" ? "none" : analysisKind(raw),
+    arrangements: Array.isArray(facts.work_arrangements)
+      ? facts.work_arrangements.filter((value) => ARRANGEMENTS.includes(value))
+      : [],
+    // For display: arrangements the location does not already say.
+    extraArrangements: (Array.isArray(facts.work_arrangements) ? facts.work_arrangements : []).filter(
+      (value) => ARRANGEMENTS.includes(value) && !text(raw?.location).toLowerCase().includes(value.toLowerCase())
+    ),
+    employment: EMPLOYMENT_TYPES.includes(facts.employment_type) ? facts.employment_type : null,
+    postedAt: validDate(facts.posted_at),
+    salary: facts.salary && typeof facts.salary === "object" ? facts.salary : null,
+    partialDescription: facts.description_is_partial === true,
+    matchingSkills: matching,
+    missingSkills: missing,
+    // AI-identified skills of the job (matching first). Empty = unknown.
+    skills: [...matching, ...missing.filter((skill) => !matching.some((m) => m.toLowerCase() === skill.toLowerCase()))],
+    fit,
+    conflicts: fit.filter((item) => item.status === "conflict").map((item) => item.label),
+    reason: text(raw?.reason),
+    reasonKind: tab === "skipped" ? skipReasonKind(raw?.reason) : null,
+  };
+}
+
+export function toListJobs(rawJobs, tab) {
+  return (Array.isArray(rawJobs) ? rawJobs : []).map((raw, index) => toListJob(raw, tab, index));
+}
+
+// ---------------------------------------------------------------- filters
+
+function byFrequency(values) {
+  const counts = new Map();
+
+  for (const value of values) {
+    const key = value.toLowerCase();
+    const entry = counts.get(key) || { name: value, count: 0 };
+    entry.count += 1;
+    counts.set(key, entry);
+  }
+
+  return [...counts.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+}
+
+// Only the choices the current jobs actually have.
+export function filterOptions(jobs) {
+  const list = Array.isArray(jobs) ? jobs : [];
+
+  return {
+    locations: byFrequency(list.map((job) => job.location).filter(Boolean)).map((entry) => entry.name).sort((a, b) => a.localeCompare(b)),
+    arrangements: ARRANGEMENTS.filter((value) => list.some((job) => job.arrangements.includes(value))),
+    employment: EMPLOYMENT_TYPES.filter((value) => list.some((job) => job.employment === value)),
+    statuses: [...new Set(list.map((job) => job.status).filter(Boolean))],
+    hasScores: list.some((job) => job.score !== null),
+    hasFit: list.some((job) => job.fit.length > 0),
+    skills: byFrequency(list.flatMap((job) => job.skills)).slice(0, 30).map((entry) => entry.name),
+  };
+}
+
+function includesText(job, token) {
+  return [job.title, job.company, job.location].some((value) => value.toLowerCase().includes(token));
+}
+
+function sameText(a, b) {
+  return a.toLowerCase() === b.toLowerCase();
+}
+
+export function filterJobs(jobs, filters = DEFAULT_FILTERS) {
+  const f = { ...DEFAULT_FILTERS, ...filters };
+  const tokens = f.query.toLowerCase().split(/\s+/).filter(Boolean);
+
+  return (Array.isArray(jobs) ? jobs : []).filter((job) => {
+    if (tokens.length && !tokens.every((token) => includesText(job, token))) return false;
+    if (f.location && !sameText(job.location, f.location)) return false;
+    if (f.arrangements.length && !job.arrangements.some((value) => f.arrangements.includes(value))) return false;
+    if (f.employment.length && !f.employment.includes(job.employment)) return false;
+    if (f.minMatch > 0 && (job.score === null || job.score < f.minMatch)) return false;
+    if (f.statuses.length && !f.statuses.includes(job.status)) return false;
+    if (f.preference === "no-conflicts" && job.conflicts.length > 0) return false;
+    if (f.preference === "all-match" && (job.fit.length === 0 || job.fit.some((item) => item.status !== "match"))) return false;
+    if (f.skills.length && !f.skills.every((skill) => job.skills.some((name) => sameText(name, skill)))) return false;
+    return true;
+  });
+}
+
+// Removable chips for the filters in use.
+export function activeFilterChips(filters = DEFAULT_FILTERS) {
+  const f = { ...DEFAULT_FILTERS, ...filters };
+  const chips = [];
+  const without = (key, value) => (current) => ({
+    ...current,
+    [key]: current[key].filter((item) => item !== value),
+  });
+
+  if (f.query.trim()) chips.push({ key: "query", label: `“${f.query.trim()}”`, clear: (c) => ({ ...c, query: "" }) });
+  if (f.location) chips.push({ key: "location", label: f.location, clear: (c) => ({ ...c, location: "" }) });
+  for (const value of f.arrangements) chips.push({ key: `arr-${value}`, label: value, clear: without("arrangements", value) });
+  for (const value of f.employment) chips.push({ key: `emp-${value}`, label: value, clear: without("employment", value) });
+  if (f.minMatch > 0) chips.push({ key: "minMatch", label: `${f.minMatch}%+ match`, clear: (c) => ({ ...c, minMatch: 0 }) });
+  for (const value of f.statuses) chips.push({ key: `status-${value}`, label: `Status: ${value}`, clear: without("statuses", value) });
+  if (f.preference === "no-conflicts") chips.push({ key: "pref", label: "No preference conflicts", clear: (c) => ({ ...c, preference: "any" }) });
+  if (f.preference === "all-match") chips.push({ key: "pref", label: "Matches all preferences", clear: (c) => ({ ...c, preference: "any" }) });
+  for (const value of f.skills) chips.push({ key: `skill-${value}`, label: `Skill: ${value}`, clear: without("skills", value) });
+
+  return chips;
+}
+
+export function toggleValue(list, value) {
+  return list.includes(value) ? list.filter((item) => item !== value) : [...list, value];
+}
+
+// ---------------------------------------------------------------- sorting
+
+// The sorts the data supports, for one tab.
+export function sortOptions(jobs, tab) {
+  const list = Array.isArray(jobs) ? jobs : [];
+  const ids = [];
+
+  if (list.some((job) => job.score !== null)) ids.push("match-desc", "match-asc");
+  if (list.some((job) => job.postedAt)) ids.push("newest");
+  if (tab === "recommended") ids.push("recent");
+  ids.push("company");
+  if (tab !== "recommended") ids.push("source");
+
+  return ids.map((id) => ({ id, label: SORTS[id] }));
+}
+
+export function defaultSort(tab, jobs) {
+  const options = sortOptions(jobs, tab).map((option) => option.id);
+
+  if (tab !== "live" && options.includes("match-desc")) return "match-desc";
+  return tab === "recommended" ? "recent" : "source";
+}
+
+// A sort that is still valid for these jobs (falls back to the default).
+export function effectiveSort(sort, tab, jobs) {
+  return sortOptions(jobs, tab).some((option) => option.id === sort) ? sort : defaultSort(tab, jobs);
+}
+
+function nullsLast(a, b, compare) {
+  if (a === null && b === null) return 0;
+  if (a === null) return 1;
+  if (b === null) return -1;
+  return compare(a, b);
+}
+
+export function sortJobs(jobs, sort) {
+  const list = [...(Array.isArray(jobs) ? jobs : [])];
+  const byTitle = (a, b) => a.title.localeCompare(b.title) || a.index - b.index;
+  const compare = {
+    "match-desc": (a, b) => nullsLast(a.score, b.score, (x, y) => y - x) || byTitle(a, b),
+    "match-asc": (a, b) => nullsLast(a.score, b.score, (x, y) => x - y) || byTitle(a, b),
+    newest: (a, b) => nullsLast(a.postedAt, b.postedAt, (x, y) => y - x) || byTitle(a, b),
+    recent: (a, b) => nullsLast(a.id, b.id, (x, y) => y - x) || a.index - b.index,
+    company: (a, b) => (a.company || "￿").localeCompare(b.company || "￿") || byTitle(a, b),
+    source: (a, b) => a.index - b.index,
+  }[sort];
+
+  return compare ? list.sort(compare) : list;
+}
+
+// ---------------------------------------------------------------- display
+
+// Visual label only - the score itself is never changed.
+export function matchCategory(score) {
+  if (typeof score !== "number" || !Number.isFinite(score)) return { label: "Not analyzed", tone: "neutral" };
+  if (score >= 90) return { label: "Excellent match", tone: "success" };
+  if (score >= 75) return { label: "Strong match", tone: "primary" };
+  if (score >= 60) return { label: "Moderate match", tone: "warning" };
+  return { label: "Lower match", tone: "error" };
+}
+
+// Rows for the score bars. value is null when the part was not saved.
+export function breakdownRows(breakdown) {
+  const source = breakdown && typeof breakdown === "object" ? breakdown : {};
+
+  return SCORE_PARTS.map(({ key, label, max }) => {
+    const raw = source[key];
+    const value = typeof raw === "number" && Number.isFinite(raw) ? Math.min(Math.max(raw, 0), max) : null;
+
+    return { key, label, max, value, percent: value === null ? 0 : Math.round((value / max) * 100) };
+  });
+}
+
+const DAY = 24 * 60 * 60 * 1000;
+
+export function postingAge(postedAt, now = new Date()) {
+  if (!(postedAt instanceof Date) || Number.isNaN(postedAt.getTime())) return "";
+
+  const days = Math.floor((now.getTime() - postedAt.getTime()) / DAY);
+
+  if (days < 0) return "";
+  if (days === 0) return "Today";
+  if (days === 1) return "1 day ago";
+  if (days <= 30) return `${days} days ago`;
+  return "Over a month ago";
+}
+
+export function formatDate(date, locale) {
+  return date instanceof Date && !Number.isNaN(date.getTime())
+    ? date.toLocaleDateString(locale, { year: "numeric", month: "short", day: "numeric" })
+    : "";
+}
+
+export function formatSalary(salary, locale = "en-US") {
+  if (!salary) return "";
+
+  const money = (value) =>
+    new Intl.NumberFormat(locale, { style: "currency", currency: salary.currency || "USD", maximumFractionDigits: 0 }).format(value);
+  const low = typeof salary.min === "number" ? salary.min : null;
+  const high = typeof salary.max === "number" ? salary.max : null;
+
+  if (low !== null && high !== null && low !== high) return `${money(low)} – ${money(high)}`;
+  if (low !== null || high !== null) return money(low ?? high);
+  return "";
+}
+
+// Paragraphs and bullet lists from plain posting text.
+export function descriptionBlocks(value) {
+  const blocks = [];
+  const lines = (typeof value === "string" ? value : "").replace(/\r\n?/g, "\n").split("\n");
+  let paragraph = [];
+  let list = null;
+
+  const flushParagraph = () => {
+    if (paragraph.length) {
+      blocks.push({ type: "p", text: paragraph.join(" ") });
+      paragraph = [];
+    }
+  };
+  const flushList = () => {
+    if (list) {
+      blocks.push({ type: "ul", items: list });
+      list = null;
+    }
+  };
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    const bullet = line.match(/^(?:[•●▪◦*-]|\d+[.)])\s+(.*)$/);
+
+    if (!line) {
+      flushParagraph();
+      flushList();
+    } else if (bullet) {
+      flushParagraph();
+      list = list || [];
+      list.push(bullet[1]);
+    } else {
+      flushList();
+      paragraph.push(line);
+    }
+  }
+
+  flushParagraph();
+  flushList();
+  return blocks;
+}
+
+export const LONG_DESCRIPTION = 1200;
+
+// What the last "Discover & Analyze" run did, from its real response.
+export function discoverySummary(result) {
+  const skipped = Array.isArray(result?.skipped_jobs) ? result.skipped_jobs : [];
+  const count = (kind) => skipped.filter((job) => skipReasonKind(job.reason) === kind).length;
+
+  return {
+    checked: typeof result?.jobs_checked === "number" ? result.jobs_checked : null,
+    saved: typeof result?.saved_count === "number" ? result.saved_count : 0,
+    skipped: skipped.length,
+    duplicates: count("duplicate"),
+    changedDescriptions: skipped.filter((job) => /description changed/i.test(job.reason || "")).length,
+    preferences: count("preferences"),
+    noDescription: count("no-description"),
+    aiFailed: count("ai-failed"),
+    lowScore: count("low-score"),
+  };
+}
+
+const PREFERENCE_LABELS = [
+  ["preferred_job_titles", "Titles"],
+  ["preferred_locations", "Locations"],
+  ["work_arrangements", "Work arrangement"],
+  ["employment_types", "Employment"],
+  ["preferred_industries", "Industries"],
+];
+
+// The search preferences the profile has set, for the summary.
+export function preferenceSummary(profile) {
+  if (!profile || typeof profile !== "object") return [];
+
+  return PREFERENCE_LABELS.flatMap(([key, label]) => {
+    const values = uniqueSkills(profile[key]);
+    return values.length ? [{ key, label, values }] : [];
+  });
+}

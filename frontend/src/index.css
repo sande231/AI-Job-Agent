@@ -125,3 +125,8 @@ code {
     scroll-behavior: auto !important;
   }
 }
+
+/* The hidden attribute always wins over a component's display rule. */
+[hidden] {
+  display: none !important;
+}
