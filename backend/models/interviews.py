@@ -88,6 +88,11 @@ class QuestionUpdate(BaseModel):
     answer: Optional[str] = Field(default=None, max_length=20000)
     star: Optional[Dict[str, str]] = None
     practiced: Optional[bool] = None
+    # Questions to ask the interviewer only (category "ask").
+    saved_for_interview: Optional[bool] = None
+    priority: Optional[bool] = None
+    asked: Optional[bool] = None
+    interviewer_response: Optional[str] = Field(default=None, max_length=20000)
 
 
 class GenerateQuestions(BaseModel):

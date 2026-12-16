@@ -125,8 +125,22 @@ def create_interview_tables():
                 CREATE INDEX IF NOT EXISTS idx_interview_questions_application
                 ON interview_questions (application_id)
             """)
+            # Phase 2F.0: questions the candidate asks the interviewer.
+            # ADD COLUMN only - existing rows keep everything.
+            existing = {row[1] for row in connection.execute("PRAGMA table_info(interview_questions)")}
+            for column, definition in ASK_COLUMNS:
+                if column not in existing:
+                    connection.execute(f"ALTER TABLE interview_questions ADD COLUMN {column} {definition}")
     finally:
         connection.close()
+
+
+ASK_COLUMNS = (
+    ("saved_for_interview", "INTEGER NOT NULL DEFAULT 0"),
+    ("priority", "INTEGER NOT NULL DEFAULT 0"),
+    ("asked", "INTEGER NOT NULL DEFAULT 0"),
+    ("interviewer_response", "TEXT NOT NULL DEFAULT ''"),
+)
 
 
 # ---------------------------------------------------------------- rounds: reading
@@ -476,6 +490,7 @@ def save_checklist(application_id, checklist, expected_revision):
 QUESTION_COLUMNS = (
     "id", "application_id", "category", "question", "source", "hint", "ai_suggestion", "ai_warnings",
     "answer", "star", "practiced", "practiced_at", "position", "revision", "created_at", "updated_at",
+    "saved_for_interview", "priority", "asked", "interviewer_response",
 )
 _QUESTION_SELECT = ", ".join(QUESTION_COLUMNS)
 
@@ -485,6 +500,9 @@ def _question(row):
     item["ai_warnings"] = rules.load_json(item["ai_warnings"], [])
     item["star"] = rules.load_json(item["star"], {})
     item["practiced"] = bool(item["practiced"])
+    for flag in ("saved_for_interview", "priority", "asked"):
+        item[flag] = bool(item[flag])
+    item["interviewer_response"] = item["interviewer_response"] or ""
     return item
 
 
@@ -607,6 +625,9 @@ def update_question(question_id, expected_revision, changes):
             if "practiced" in changes:
                 changes["practiced_at"] = stamp if changes["practiced"] else None
                 changes["practiced"] = 1 if changes["practiced"] else 0
+            for flag in ("saved_for_interview", "priority", "asked"):
+                if flag in changes:
+                    changes[flag] = 1 if changes[flag] else 0
 
             if changes:
                 assignments = ", ".join([f"{column} = ?" for column in changes] + ["revision = revision + 1", "updated_at = ?"])

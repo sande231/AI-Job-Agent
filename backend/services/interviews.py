@@ -52,6 +52,7 @@ LIMITS = {
     "hint": 600,
     "ai_suggestion": 3000,
     "answer": 8000,
+    "interviewer_response": 5000,
     "star_part": 2000,
 }
 

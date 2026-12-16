@@ -2831,6 +2831,15 @@ def update_interview_question(question_id: int, body: QuestionUpdate):
                 interview_rules.check_professional_answer(interview_rules.star_text(changes["star"]))
         if "practiced" in fields and body.practiced is not None:
             changes["practiced"] = body.practiced
+        ask_fields = [name for name in ("saved_for_interview", "priority", "asked", "interviewer_response") if name in fields and getattr(body, name) is not None]
+        if ask_fields and current["category"] != "ask":
+            raise interview_rules.InterviewValidationError("Only questions you ask the interviewer can be saved for the interview, prioritised or marked as asked.", code="not_an_ask_question")
+        for name in ("saved_for_interview", "priority", "asked"):
+            if name in ask_fields:
+                changes[name] = getattr(body, name)
+        if "interviewer_response" in ask_fields:
+            # Like interview notes: what the interviewer said, kept as written.
+            changes["interviewer_response"] = interview_rules.clean_text(body.interviewer_response, "interviewer_response")
     except interview_rules.InterviewValidationError as error:
         raise interview_error(error)
 

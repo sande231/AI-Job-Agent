@@ -672,3 +672,40 @@ def test_rows_must_belong_to_a_real_application(client):
     with pytest.raises(interviews_db.NotFound):
         interviews_db.create_round(404, {"interview_type": "other"})
     assert count("interview_rounds") == 0
+
+
+# ---------------------------------------------------------------- Phase 2F.0
+
+def test_questions_to_ask_are_saved_prioritised_asked_and_answered_by_the_interviewer(client):
+    app_id = add_application("Interview")
+    asked = client.post(f"/applications/{app_id}/interview-questions", json={"category": "ask", "question": "How is success measured in this role?"}).json()
+    assert (asked["saved_for_interview"], asked["priority"], asked["asked"], asked["interviewer_response"]) == (False, False, False, "")
+    url = f"/interview-questions/{asked['id']}"
+    saved = client.put(url, json={"expected_revision": asked["revision"], "saved_for_interview": True, "priority": True}).json()
+    assert saved["saved_for_interview"] is True and saved["priority"] is True
+    done = client.put(url, json={"expected_revision": saved["revision"], "asked": True, "interviewer_response": "Shipping one feature per sprint; salary is reviewed yearly."}).json()
+    assert done["asked"] is True
+    assert done["interviewer_response"].startswith("Shipping one feature"), "what the interviewer said is kept as written"
+    assert done["answer"] == "", "no answer is needed for a question you ask"
+
+    behavioral = client.post(f"/applications/{app_id}/interview-questions", json={"category": "behavioral", "question": "Tell me about a deadline."}).json()
+    refused = client.put(f"/interview-questions/{behavioral['id']}", json={"expected_revision": 1, "priority": True})
+    assert refused.status_code == 422 and code(refused) == "not_an_ask_question"
+
+
+def test_older_question_tables_gain_the_ask_columns_and_keep_their_rows(client):
+    app_id = add_application("Interview")
+    question = client.post(f"/applications/{app_id}/interview-questions", json={"category": "ask", "question": "What does a typical day look like?"}).json()
+    client.put(f"/interview-questions/{question['id']}", json={"expected_revision": 1, "answer": "Earlier notes I wrote."})
+    connection = database.get_connection()
+    try:
+        with connection:
+            for column in ("saved_for_interview", "priority", "asked", "interviewer_response"):
+                connection.execute(f"ALTER TABLE interview_questions DROP COLUMN {column}")
+    finally:
+        connection.close()
+    for _ in range(2):
+        interviews_db.create_interview_tables()
+    restored = interviews_db.get_question(question["id"])
+    assert restored["answer"] == "Earlier notes I wrote.", "existing content is preserved"
+    assert (restored["priority"], restored["asked"], restored["interviewer_response"]) == (False, False, "")
