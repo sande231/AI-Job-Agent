@@ -12,14 +12,14 @@ import PrepSection from "./PrepSection";
 // submitted from here. "Mark as Applied" only updates the tracker, after
 // the existing confirmation with the date; opening the posting changes
 // nothing.
-function FinalReviewSection({ application, checklist, materials, missing, answerWarnings, unsaved, analysisJob, onOpenSection, onMarkApplied, now = new Date() }) {
+function FinalReviewSection({ application, checklist, materials, missing, answerWarnings, unsaved, unsavedSections = [], analysisJob, onOpenSection, onMarkApplied, now = new Date() }) {
   const [dialog, setDialog] = useState(null);
   const editable = canPrepare(application);
   const documents = materials.status === "ready" ? materials.documents : [];
   const items = checklist.status === "ready" ? checklist.items : [];
   const values = checklist.status === "ready" ? checklist.values : {};
   const progress = checklistProgress(items, values);
-  const issues = finalReviewIssues({ application, checklistItems: items, checklistValues: values, documents, missing, answerWarnings, unsaved, analysisJob, now });
+  const issues = finalReviewIssues({ application, checklistItems: items, checklistValues: values, documents, missing, answerWarnings, unsaved, unsavedSections, documentsStatus: materials.status, analysisJob, now });
 
   const confirm = async (date) => {
     setDialog((current) => ({ ...current, busy: true, error: "" }));
@@ -60,7 +60,7 @@ function FinalReviewSection({ application, checklist, materials, missing, answer
         <div>
           <dt>Preparation progress</dt>
           <dd>
-            {checklist.status === "ready" ? `${progress.done} of ${progress.total} done (${progress.percent}%)` : "Checklist not loaded"}
+            {checklist.status === "ready" ? `${progress.done} of ${progress.total} done (${progress.percent}%)` : checklist.status === "loading" ? "Loading..." : "Checklist not loaded"}
           </dd>
         </div>
       </dl>
@@ -82,8 +82,20 @@ function FinalReviewSection({ application, checklist, materials, missing, answer
                 );
               })}
             </ul>
+          ) : checklist.status === "loading" ? (
+            <p className="prep-muted" role="status">
+              Loading the checklist...
+            </p>
           ) : (
-            <p className="prep-muted">The checklist could not be loaded.</p>
+            <div className="prep-final-unavailable">
+              <p className="detail-notice tone-warning" role="alert">
+                <AlertTriangle size={16} aria-hidden="true" />
+                <span>The checklist could not be loaded.</span>
+              </p>
+              <Button variant="secondary" size="sm" onClick={checklist.reload}>
+                Try again
+              </Button>
+            </div>
           )}
           {editable && checklist.status === "ready" && values.final_review !== "done" && (
             <Button variant="secondary" size="sm" icon={CheckCircle2} disabled={Boolean(checklist.saving)} onClick={() => checklist.setItem("final_review", "done")}>
@@ -94,7 +106,21 @@ function FinalReviewSection({ application, checklist, materials, missing, answer
 
         <section aria-labelledby="prep-final-docs">
           <h3 id="prep-final-docs">Saved documents</h3>
-          {documents.length ? (
+          {materials.status === "loading" ? (
+            <p className="prep-muted" role="status">
+              Loading saved documents...
+            </p>
+          ) : materials.status === "error" ? (
+            <div className="prep-final-unavailable">
+              <p className="detail-notice tone-warning" role="alert">
+                <AlertTriangle size={16} aria-hidden="true" />
+                <span>Saved documents could not be loaded{materials.error ? `: ${materials.error}` : "."}</span>
+              </p>
+              <Button variant="secondary" size="sm" onClick={materials.reload}>
+                Try again
+              </Button>
+            </div>
+          ) : documents.length ? (
             <ul className="prep-final-list">
               {documents.map((doc) => (
                 <li key={doc.id}>
@@ -106,7 +132,7 @@ function FinalReviewSection({ application, checklist, materials, missing, answer
               ))}
             </ul>
           ) : (
-            <p className="prep-muted">{materials.status === "error" ? "Saved documents could not be loaded." : "No documents saved."}</p>
+            <p className="prep-muted">No documents saved for this application.</p>
           )}
           <Button variant="ghost" size="sm" icon={ArrowRight} onClick={() => onOpenSection("documents")}>
             Open Documents
@@ -127,6 +153,11 @@ function FinalReviewSection({ application, checklist, materials, missing, answer
               <li key={issue.kind} className={`detail-notice tone-${issue.tone}`}>
                 {issue.tone === "warning" ? <AlertTriangle size={16} aria-hidden="true" /> : <Info size={16} aria-hidden="true" />}
                 <span>{issue.text}</span>
+                {issue.links?.map((link) => (
+                  <button key={link.section} type="button" className="link-button" onClick={() => onOpenSection(link.section)}>
+                    {link.label}
+                  </button>
+                ))}
                 {issue.section && (
                   <button type="button" className="link-button" onClick={() => onOpenSection(issue.section)}>
                     Review

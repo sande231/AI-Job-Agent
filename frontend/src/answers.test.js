@@ -106,7 +106,7 @@ test("answer card: warnings prominent, counts, copy, save buttons", async () => 
   const Card = await compileComponent(here("components/preparation/AnswerCard.jsx"));
   const card = answerCard(field("why_this_role"), { documents: [], ai: { why_this_role: "I like salary talks." }, drafts: {} });
   const html = renderToHtml(Card, { card, warnings: [{ field: "why_this_role", topic: "salary", message: "This draft mentions salary." }], editable: true, busy: "", notice: null, onChange: noop, onSave: noop, onMarkReviewed: noop, onReset: noop, onUseSuggestion: noop, onDismissSuggestion: noop });
-  assert.match(html, /class="prep-answer has-warning"/);
+  assert.match(html, /class="prep-answer has-warning is-expanded"/);
   assert.match(html, /Review before using:.*This draft mentions salary\./s);
   assert.match(html, /AI draft - not saved/);
   assert.match(html, /4 words · 20 characters/);

@@ -19,7 +19,7 @@ import {
   sectionsFor,
 } from "./preparation.js";
 import { clearPrepMemory, readPrepMemory, writePrepMemory } from "./prepMemory.js";
-import { compileComponent, renderToHtml } from "./testing/compileComponent.js";
+import { compileComponent, compileModule, renderToHtml } from "./testing/compileComponent.js";
 
 const here = (path) => fileURLToPath(new URL(path, import.meta.url));
 const read = (path) => readFileSync(here(path), "utf8");
@@ -194,8 +194,15 @@ test("checklist component: labelled checkboxes, Not applicable only for optional
   assert.match(html, /<label for="check-4-profile_reviewed">Profile information reviewed<\/label>/);
   assert.equal((html.match(/aria-pressed/g) || []).length, 1, "only the optional item can be marked not applicable");
   assert.match(html, /Needed after all/);
-  assert.match(html, /role="progressbar" aria-label="Preparation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"/);
+  // One progress bar only (in the page header); the checklist shows the count.
+  assert.doesNotMatch(html, /role="progressbar"/);
+  assert.match(html, /<span class="prep-checklist-count">1 of 4 done<\/span>/);
   assert.match(html, /100% does not mean the application was submitted/);
+  const { PrepProgress } = await compileModule(here("components/preparation/ReadinessChecklist.jsx"));
+  const bar = renderToHtml(PrepProgress, { items: ITEMS, values: checklist.values, compact: true });
+  assert.match(bar, /role="progressbar" aria-label="Preparation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"/);
+  // The "Not applicable" control sits beside the text, never inside the label.
+  assert.match(html, /<div class="prep-check-text"><label for="check-4-cover_letter">Cover letter prepared<span class="prep-check-optional"> \(if needed\)<\/span><\/label><span class="prep-check-state">Not applicable<\/span><\/div><button/);
 
   const readOnly = renderToHtml(Checklist, { checklist: { ...checklist, editable: false }, applicationId: 4 });
   assert.equal((readOnly.match(/disabled=""/g) || []).length, ITEMS.length);

@@ -37,6 +37,7 @@ export function PrepProgress({ items, values, compact = false }) {
 // these item states are saved, never any answer text.
 function ReadinessChecklist({ checklist, applicationId }) {
   const { status, items, values, editable, saving, saveError, error, setItem, reload } = checklist;
+  const progress = checklistProgress(items, values);
 
   if (status === "loading") {
     return (
@@ -67,7 +68,10 @@ function ReadinessChecklist({ checklist, applicationId }) {
         <h3 id={`prep-checklist-${applicationId}`}>
           <ListChecks size={16} aria-hidden="true" /> Readiness checklist
         </h3>
-        <PrepProgress items={items} values={values} />
+        {/* The progress bar is in the page header; one bar is enough. */}
+        <span className="prep-checklist-count">
+          {progress.done} of {progress.total} done
+        </span>
       </div>
       <p className="prep-checklist-note">
         Tick items yourself as you finish them. This is about preparation only: 100% does not mean the application was submitted. Apply on the employer&rsquo;s site, then use Mark as Applied.
@@ -94,11 +98,13 @@ function ReadinessChecklist({ checklist, applicationId }) {
                 disabled={!editable || notApplicable || saving === item.id}
                 onChange={(event) => setItem(item.id, event.target.checked ? "done" : "todo")}
               />
-              <label htmlFor={id}>
-                {item.label}
-                {item.optional && <span className="prep-check-optional"> (if needed)</span>}
-              </label>
-              {notApplicable && <span className="prep-check-state">Not applicable</span>}
+              <div className="prep-check-text">
+                <label htmlFor={id}>
+                  {item.label}
+                  {item.optional && <span className="prep-check-optional"> (if needed)</span>}
+                </label>
+                {notApplicable && <span className="prep-check-state">Not applicable</span>}
+              </div>
               {item.optional && editable && (
                 <button
                   type="button"

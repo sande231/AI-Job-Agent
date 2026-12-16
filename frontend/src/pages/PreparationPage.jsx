@@ -88,6 +88,10 @@ function PreparationPage({ applicationId, onBack, onNavigate = () => {}, onViewA
   const letterDirty = isDirty(letterDraft, letterSaved);
   const answersUnsaved = hasUnsavedAnswers(materials.documents, answers.ai, answerDrafts);
   const unsaved = letterDirty || answersUnsaved;
+  const unsavedSections = [
+    letterDirty && { id: "cover-letter", label: "Cover letter" },
+    answersUnsaved && { id: "answers", label: "AI application answers" },
+  ].filter(Boolean);
   useEffect(() => registerUnsaved(`preparation-${applicationId}`, () => unsaved), [applicationId, unsaved]);
   useEffect(() => {
     installPrivateUnloadWarning();
@@ -271,6 +275,7 @@ function PreparationPage({ applicationId, onBack, onNavigate = () => {}, onViewA
               missing={missingPersonal(personalRows(data.profile, overrides))}
               answerWarnings={new Set((answers.warnings || []).map((warning) => warning.field)).size}
               unsaved={unsaved}
+              unsavedSections={unsavedSections}
               analysisJob={data.analysis?.job}
               onOpenSection={openSection}
               onMarkApplied={markApplied}

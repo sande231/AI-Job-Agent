@@ -206,7 +206,7 @@ function CoverLetterSection({ materials, draft, onDraftChange, editable, hasResu
             {letter ? (
               <>
                 <span className={`status-badge tone-${letter.review_state === "reviewed" ? "success" : "warning"}`}>
-                  {letter.review_state === "reviewed" ? "Reviewed" : "Draft - needs your review"}
+                  {letter.review_state === "reviewed" ? (dirty ? "Reviewed version saved" : "Reviewed") : "Draft - needs your review"}
                 </span>
                 <span className="prep-muted">
                   Version {letter.current_version} · {versionSourceLabel(letter.current)} · Last saved {formatTimestamp(letter.updated_at)}
@@ -221,6 +221,13 @@ function CoverLetterSection({ materials, draft, onDraftChange, editable, hasResu
               </span>
             )}
           </div>
+
+          {letter?.review_state === "reviewed" && dirty && (
+            <p className="detail-notice tone-info" role="note">
+              <PenLine size={16} aria-hidden="true" />
+              <span>Your edits are not saved and have not been reviewed. Saving them makes the letter a draft again until you mark it as reviewed; the reviewed version stays in the history.</span>
+            </p>
+          )}
 
           {letter?.current?.source === "ai" && !dirty && (
             <p className="detail-notice tone-ai">

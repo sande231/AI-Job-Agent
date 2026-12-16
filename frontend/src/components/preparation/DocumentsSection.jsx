@@ -123,30 +123,15 @@ function DocumentRow({ doc, application, materials, editable, open, onToggle, on
             </p>
           )}
 
-          <div className="prep-actions">
-            {editing === null ? (
-              <>
-                <CopyButton text={text} what={doc.title} variant="secondary" />
-                <Button variant="secondary" size="sm" icon={Download} onClick={download}>
-                  Download .txt
-                </Button>
-                {exportSlot}
-                {editable && (
+          {editing === null ? (
+            // Grouped so they wrap as units on phones: working on the
+            // document, taking a copy out, and the one destructive action.
+            <div className="prep-doc-actions">
+              {editable && (
+                <div className="prep-action-group" role="group" aria-label="Edit and review">
                   <Button variant="secondary" size="sm" icon={PenLine} onClick={() => setEditing({ text, revision: doc.revision })}>
                     Edit
                   </Button>
-                )}
-                {editable && doc.doc_type === "cover_letter" && (
-                  <Button variant="ghost" size="sm" onClick={() => onOpenSection("cover-letter")}>
-                    Open in the cover letter editor
-                  </Button>
-                )}
-                {editable && doc.doc_type === "answer" && (
-                  <Button variant="ghost" size="sm" onClick={() => onOpenSection("answers")}>
-                    Open with the other answers
-                  </Button>
-                )}
-                {editable && (
                   <Button
                     variant="secondary"
                     size="sm"
@@ -156,25 +141,43 @@ function DocumentRow({ doc, application, materials, editable, open, onToggle, on
                   >
                     {doc.review_state === "reviewed" ? "Mark as draft" : "Mark as reviewed"}
                   </Button>
-                )}
-                <span className="prep-actions-spacer" />
-                {editable && (
+                  {doc.doc_type === "cover_letter" && (
+                    <Button variant="ghost" size="sm" onClick={() => onOpenSection("cover-letter")}>
+                      Open in the cover letter editor
+                    </Button>
+                  )}
+                  {doc.doc_type === "answer" && (
+                    <Button variant="ghost" size="sm" onClick={() => onOpenSection("answers")}>
+                      Open with the other answers
+                    </Button>
+                  )}
+                </div>
+              )}
+              <div className="prep-action-group" role="group" aria-label="Copy and export">
+                <CopyButton text={text} what={doc.title} variant="secondary" />
+                <Button variant="secondary" size="sm" icon={Download} onClick={download}>
+                  Download .txt
+                </Button>
+                {exportSlot}
+              </div>
+              {editable && (
+                <div className="prep-action-group is-danger" role="group" aria-label="Delete">
                   <Button variant="danger" size="sm" icon={Trash2} disabled={Boolean(busy)} onClick={() => setDialog("delete")}>
                     Delete
                   </Button>
-                )}
-              </>
-            ) : (
-              <>
-                <Button variant="primary" size="sm" icon={FilePlus2} disabled={Boolean(busy) || !dirty || !editing.text.trim()} onClick={saveVersion}>
-                  {busy === "save" ? "Saving..." : "Save as new version"}
-                </Button>
-                <Button variant="ghost" size="sm" disabled={Boolean(busy)} onClick={() => (dirty ? setDialog("discard") : setEditing(null))}>
-                  Cancel
-                </Button>
-              </>
-            )}
-          </div>
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className="prep-actions">
+              <Button variant="primary" size="sm" icon={FilePlus2} disabled={Boolean(busy) || !dirty || !editing.text.trim()} onClick={saveVersion}>
+                {busy === "save" ? "Saving..." : "Save as new version"}
+              </Button>
+              <Button variant="ghost" size="sm" disabled={Boolean(busy)} onClick={() => (dirty ? setDialog("discard") : setEditing(null))}>
+                Cancel
+              </Button>
+            </div>
+          )}
 
           <VersionHistory
             document={doc}

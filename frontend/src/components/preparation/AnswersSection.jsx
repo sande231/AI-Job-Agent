@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { AlertCircle, AlertTriangle, CheckCircle2, ListChecks, Sparkles } from "lucide-react";
+import { AlertCircle, AlertTriangle, CheckCircle2, ChevronsDownUp, ChevronsUpDown, ListChecks, Sparkles } from "lucide-react";
 
 import { getErrorMessage } from "../../api";
-import { ANSWER_FIELDS, answerCard, draftsFromAnswers } from "../../answers";
+import { ANSWER_FIELDS, answerCard, defaultExpanded, draftsFromAnswers } from "../../answers";
+import { professionalSaveBlock } from "../../sensitiveTopics";
 import { UNREADABLE_ANSWERS_MESSAGE, requestAiDrafts } from "../../formAssistance";
 import Button from "../ui/Button";
 import ConfirmDialog from "../ui/ConfirmDialog";
@@ -20,11 +21,24 @@ function AnswersSection({ applicationId, materials, answers, onAnswersChange, dr
   const [generating, setGenerating] = useState(false);
   const [generateError, setGenerateError] = useState("");
   const [dialog, setDialog] = useState(null);
+  // Which cards are open. A card that needs attention (unsaved text, a new
+  // AI draft or suggestion, a warning) opens by itself and then stays as
+  // the user leaves it: saving never collapses a card under the cursor.
+  const [expanded, setExpanded] = useState({});
 
   const cards = ANSWER_FIELDS.map((field) => answerCard(field, { documents: materials.documents, ai: answers.ai, drafts }));
   const warningsFor = (key) => (answers.warnings || []).filter((warning) => warning.field === key);
   const warningCount = cards.filter((card) => warningsFor(card.key).length > 0).length;
   const savedCount = cards.filter((card) => card.doc).length;
+  const opening = cards.filter((card) => !(card.key in expanded) && defaultExpanded(card, warningsFor(card.key).length > 0));
+  if (opening.length) {
+    // Adjusting state while rendering (React's pattern for derived state).
+    setExpanded((current) => ({ ...current, ...Object.fromEntries(opening.map((card) => [card.key, true])) }));
+  }
+  const isOpen = (card) => Boolean(expanded[card.key]);
+  const setAll = (open) => setExpanded(Object.fromEntries(cards.map((card) => [card.key, open])));
+  const allOpen = cards.every(isOpen);
+  const allClosed = cards.every((card) => !isOpen(card));
 
   const setNotice = (key, notice) => setNotices((current) => ({ ...current, [key]: notice }));
   const setDraft = (key, draft) => {
@@ -58,6 +72,13 @@ function AnswersSection({ applicationId, materials, answers, onAnswersChange, dr
   };
 
   const save = async (card, reviewState) => {
+    // Checked here first: an answer about a private topic is stopped in
+    // the browser, before any request is sent (the server checks again).
+    const blocked = professionalSaveBlock(card.text);
+    if (blocked) {
+      setNotice(card.key, { tone: "error", text: blocked });
+      return;
+    }
     setBusy((current) => ({ ...current, [card.key]: reviewState }));
     setNotice(card.key, null);
     try {
@@ -179,6 +200,15 @@ function AnswersSection({ applicationId, materials, answers, onAnswersChange, dr
         </p>
       )}
 
+      <div className="prep-answers-expand" role="group" aria-label="Show or hide the answer cards">
+        <Button variant="ghost" size="sm" icon={ChevronsUpDown} disabled={allOpen} onClick={() => setAll(true)}>
+          Expand all
+        </Button>
+        <Button variant="ghost" size="sm" icon={ChevronsDownUp} disabled={allClosed} onClick={() => setAll(false)}>
+          Collapse all
+        </Button>
+      </div>
+
       <div className="prep-answer-list">
         {cards.map((card) =>
           !editable && !card.doc ? null : (
@@ -189,6 +219,8 @@ function AnswersSection({ applicationId, materials, answers, onAnswersChange, dr
               editable={editable}
               busy={busy[card.key]}
               notice={notices[card.key]}
+              expanded={isOpen(card)}
+              onToggle={() => setExpanded((current) => ({ ...current, [card.key]: !isOpen(card) }))}
               onChange={(text) => setDraft(card.key, { text, revision: drafts[card.key]?.revision ?? card.doc?.revision ?? null })}
               onSave={(reviewState) => save(card, reviewState)}
               onMarkReviewed={() => markReviewed(card)}

@@ -196,11 +196,27 @@ export function sectionMarks(items, values, sections) {
 // ---------------------------------------------------------------- final review
 // What still needs attention before the user applies on the employer's
 // site. Facts only; nothing is decided for the user.
-export function finalReviewIssues({ application, checklistItems, checklistValues, documents, missing, answerWarnings = 0, unsaved = false, analysisJob = null, now = new Date() }) {
+// unsavedSections: [{ id, label }] of the sections with unsaved edits,
+// so the review can link straight to them. documentsStatus: "ready",
+// "loading" or "error" - while documents are not loaded, nothing is said
+// about them except that they could not be checked.
+export function finalReviewIssues({ application, checklistItems, checklistValues, documents, missing, answerWarnings = 0, unsaved = false, unsavedSections = [], documentsStatus = "ready", analysisJob = null, now = new Date() }) {
   const issues = [];
+  const sections = Array.isArray(unsavedSections) ? unsavedSections.filter((section) => section?.id) : [];
 
-  if (unsaved) {
+  if (sections.length) {
+    issues.push({
+      tone: "warning",
+      kind: "unsaved",
+      text: `Unsaved changes in ${sections.map((section) => section.label).join(" and ")}. Save or discard them first.`,
+      links: sections.map((section) => ({ section: section.id, label: `Go to ${section.label}` })),
+    });
+  } else if (unsaved) {
     issues.push({ tone: "warning", kind: "unsaved", text: "You have unsaved changes in this workspace. Save or discard them first." });
+  }
+
+  if (documentsStatus === "error") {
+    issues.push({ tone: "warning", kind: "documents-unavailable", section: "documents", text: "Saved documents could not be loaded, so they were not checked. Open Documents to try again." });
   }
 
   const todo = (checklistItems || []).filter((item) => !checklistValues?.[item.id]);

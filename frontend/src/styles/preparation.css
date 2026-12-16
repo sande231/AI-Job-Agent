@@ -732,18 +732,21 @@
 }
 
 .prep-check {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px var(--space-1);
+  /* checkbox | text | "Not applicable" control. The control never takes
+     width from the label: on phones it moves under the text. */
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: var(--space-1-5);
+  row-gap: 2px;
   min-height: 40px;
-  padding: 4px 0;
+  padding: 6px 0;
 }
 
 .prep-check input {
   width: 18px;
   height: 18px;
-  margin: 0;
+  margin: 1px 0 0;
   flex-shrink: 0;
   accent-color: var(--color-primary);
   cursor: pointer;
@@ -753,11 +756,20 @@
   cursor: not-allowed;
 }
 
+.prep-check-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px var(--space-1);
+  min-width: 0;
+}
+
 .prep-check label {
-  flex: 1 1 0;
   min-width: 0;
   color: var(--color-text);
   font-size: var(--text-sm);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
   cursor: pointer;
 }
 
@@ -782,10 +794,20 @@
   color: var(--color-text-secondary);
   font-size: 11px;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .prep-check-na {
+  justify-self: end;
   font-size: var(--text-xs, 12px);
+  white-space: nowrap;
+}
+
+.prep-checklist-count {
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 1279px) {
@@ -799,17 +821,37 @@
     max-width: none;
   }
 
+  .prep-checklist-list {
+    gap: 0;
+  }
+
   .prep-check {
     min-height: 44px;
+    padding: var(--space-1) 0;
+    column-gap: var(--space-1-5);
+  }
+
+  .prep-check + .prep-check {
+    border-top: 1px solid var(--color-border);
   }
 
   .prep-check input {
     width: 22px;
     height: 22px;
+    margin-top: 0;
   }
 
+  .prep-check label {
+    font-size: var(--text-base);
+    padding-top: 1px;
+  }
+
+  /* Under the text, aligned with it, as a full-height touch target. */
   .prep-check-na {
+    grid-column: 2;
+    justify-self: start;
     min-height: 44px;
+    padding: 0;
   }
 
   .prep-checklist {
@@ -1552,5 +1594,142 @@
   @page {
     size: letter;
     margin: 1in;
+  }
+}
+
+/* ---------------------------------------------------------------
+   Phase 2E.0: collapsible answer cards, grouped document actions
+   --------------------------------------------------------------- */
+
+.prep-answers-expand {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-1);
+  margin-bottom: calc(var(--space-1) * -1);
+}
+
+.prep-answer-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--text-md);
+}
+
+.prep-answer-toggle {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  min-height: 32px;
+  padding: 4px 4px 4px 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.prep-answer-toggle:hover {
+  color: var(--color-primary);
+}
+
+.prep-answer-toggle:focus-visible {
+  border-radius: var(--radius-sm);
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.prep-answer-chevron {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--color-text-muted);
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.prep-answer.is-collapsed .prep-answer-chevron {
+  transform: rotate(-90deg);
+}
+
+.prep-answer-preview {
+  margin: 0;
+  padding-left: 24px;
+  overflow: hidden;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.prep-answer-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.prep-answer-body[hidden] {
+  display: none;
+}
+
+.prep-doc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+}
+
+.prep-action-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.prep-action-group.is-danger {
+  margin-left: auto;
+}
+
+@media (max-width: 767px) {
+  .prep-answer-toggle {
+    min-height: 44px;
+  }
+
+  .prep-answers-expand {
+    justify-content: stretch;
+    margin-bottom: 0;
+  }
+
+  .prep-answers-expand .btn {
+    flex: 1 1 0;
+    justify-content: center;
+    min-height: 44px;
+  }
+
+  /* One group per row, two buttons per line, so related actions stay
+     together and nothing is squeezed. */
+  .prep-doc-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-1-5);
+  }
+
+  .prep-action-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .prep-action-group .btn,
+  .prep-action-group .copy-button,
+  .prep-action-group .copy-button .btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
+  }
+
+  .prep-action-group.is-danger {
+    margin-left: 0;
+    padding-top: var(--space-1-5);
+    border-top: 1px solid var(--color-border);
   }
 }

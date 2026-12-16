@@ -54,6 +54,40 @@ export const CARD_STATE_LABELS = {
   reviewed: { label: "Reviewed", tone: "success" },
 };
 
+// What the card's badge says, and an explanation when a saved state and
+// unsaved edits could be confused (e.g. "Reviewed" while the text in the
+// editor is no longer the reviewed one).
+export function cardStatus(card) {
+  const base = CARD_STATE_LABELS[card.state] || CARD_STATE_LABELS.empty;
+
+  if (card.dirty && card.state === "reviewed") {
+    return {
+      label: "Reviewed version saved",
+      tone: "success",
+      note: "Your edits below are not saved and have not been reviewed. Save as draft keeps them as a draft; Save as reviewed marks the new text as reviewed.",
+    };
+  }
+
+  if (card.dirty && card.state === "saved") {
+    return { ...base, note: "Your edits below are not saved yet." };
+  }
+
+  return { ...base, note: "" };
+}
+
+// A short one-line preview for a collapsed card.
+export function cardPreview(text, max = 110) {
+  const value = String(text ?? "").replace(/\s+/g, " ").trim();
+  if (!value) return "";
+  return value.length > max ? `${value.slice(0, max - 1).trimEnd()}…` : value;
+}
+
+// Cards open by default: those that need attention (unsaved edits, a new
+// suggestion, a warning) or are still empty while editable.
+export function defaultExpanded(card, hasWarning = false) {
+  return Boolean(card.dirty || card.suggestion || card.unsavedAi || hasWarning);
+}
+
 // Unsaved work in the answer cards: typed changes, or AI drafts that
 // were generated (and paid for) but not saved yet.
 export function hasUnsavedAnswers(documents, ai, drafts) {
