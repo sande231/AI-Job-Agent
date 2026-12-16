@@ -1476,6 +1476,167 @@ goes to the Interviews page.
    when the drawer closes (the drawer says so).
 6. Interviews and Profile still use the older styles (Phase 2D+).
 
+## Phase 2D (2026-12-16): application preparation workspace and saved materials
+
+Same branch `phase2-ui-redesign`, local only. Commits: `c79ac19` (2D.0
+Phase 2C polish), `8685227` (2D.1 workspace), `e3963d0` (2D.2 storage +
+checklist), `19481a0` (2D.3 cover letter editor), `c65e513` (2D.4 AI
+answers + private questions), `3a841e4` (2D.5 documents + final review),
+`ed9dbb2` (2D.6 Word/PDF export), plus this note. Interviews and Profile
+were not redesigned. Scoring, stored scores, recommendations and the
+application lifecycle rules are unchanged.
+
+**2D.0 polish.** Phone chip overlap, truncated sort labels and next
+actions fixed; Board navigation buttons; Mark as Applied shown once in
+the drawer; AI analysis collapsible (`components/ui/Disclosure.jsx`);
+Submitted counts explained (`submittedBreakdown`). Filter choices
+(statuses, bands, dates; never the search text) are remembered in
+`localStorage` key `applications.filters.v1`. This replaces Phase 2C
+known issue 3.
+
+**Workspace** (`pages/PreparationPage.jsx`, `components/preparation/`).
+Opened from the next-action button, the drawer or the board for Saved /
+Preparing applications; submitted applications open it read-only
+("View saved materials"). Header: title, company, location, match,
+deadline, status, posting link, Back, preparation progress. Sections:
+Overview (+ readiness checklist), Personal information, Resume review,
+Cover letter, AI application answers, Private questions, Documents,
+Final review. Desktop side nav, phone `<select>`. Opening the
+workspace or the posting never changes the status and never calls the
+AI.
+
+- *Checklist:* 4 required items (profile, resume, requirements, final
+  review) and 4 optional ones (cover letter, answers, private questions,
+  documents) that can be "Not applicable". Labelled "preparation
+  progress"; 100% never means submitted. Only the tick is stored.
+- *Personal information:* from the saved profile, with source
+  (profile / edited here / missing), copy buttons and a Profile link.
+  Edits are temporary, per application, in tab memory; the profile is
+  never overwritten.
+- *Resume review:* only the saved analysis; a notice when the job
+  description is short (< 400 characters); no invented gaps, no ATS score.
+- *Cover letter:* generate (confirmed, "may use AI credits"), write your
+  own, edit with counts, Save draft, Save as new version, Mark reviewed,
+  version history with restore, regenerate (confirmed; unsaved edits are
+  saved as a version first), unsaved indicator and leave prompt, 16px
+  text on phones. Contact details are put back locally
+  (`restore_personal_details`). An AI failure keeps the user's text.
+- *AI answers:* 8 cards (professional questions only). One confirmed
+  request for all 8 (`POST /applications/{id}/form-assistance`, no
+  body). Each card has edit, copy, counts, state (AI draft not saved /
+  draft / reviewed), explicit save, reset (confirmed), and "Use this
+  draft / Keep mine" when a new suggestion arrives. Review warnings are
+  shown on the card. The AI original is stored separately from the
+  user's text. Answers mentioning private topics are refused by the
+  server (`sensitive_content`) and explained on the card.
+- *Private questions:* work authorization, visa sponsorship, salary,
+  relocation, demographics, legal-attestation notes. Never generated,
+  inferred, prefilled, sent or stored. They live only in a JavaScript
+  `Map` for the tab (`prepMemory.js`), with a Clear button (confirmed)
+  and a warning before reload or close. Attestations are notes only;
+  the app never agrees to anything.
+- *Documents:* every saved document with type, version, source, review
+  state, timestamps and an "outdated" flag when the job or profile
+  changed since it was written (fingerprints). Open, edit as new
+  version, copy, restore, Download .txt, delete (confirmed). Cover
+  letters also export as Word (.docx) and Print / Save as PDF.
+- *Final review:* job facts, checklist tasks, documents, missing
+  information, open warnings, posting link, and Mark as Applied through
+  the existing dialog (disabled while there are unsaved edits). No
+  automatic submission.
+
+**Exports** (`frontend/src/documentExport.js`). Business-letter layout:
+sender block (the personal information shown in the workspace), date,
+employer, letter; US Letter, 1-inch margins. The .docx comes from a
+small dependency-free writer (stored zip with CRC-32 + WordprocessingML);
+PDF uses the browser's print dialog showing only the letter (built with
+text nodes). Exports use the saved version, are made in the browser (no
+request, no AI) and cannot include private answers.
+
+**Database** (new tables only, `backend/database/materials.py`;
+created with `CREATE TABLE IF NOT EXISTS` at backend start-up; existing
+tables and rows untouched):
+
+```text
+application_documents          id, application_id, doc_type, slot, title,
+                               review_state, current_version, revision,
+                               created_at, updated_at
+                               UNIQUE (application_id, doc_type, slot)
+application_document_versions  id, document_id, version, content, source
+                               (ai / user / restored), restored_from,
+                               profile_fingerprint, job_fingerprint,
+                               created_at, updated_at
+                               UNIQUE (document_id, version)
+application_preparation        application_id (PK), checklist (JSON of
+                               item -> done / not_applicable), revision,
+                               updated_at
+```
+
+- Allowed types (`services/application_materials.py`): `cover_letter`
+  (20,000 chars), `resume_suggestions` (10,000), `answer` (5,000; slot
+  must be one of the 8 draftable fields). Private field names are
+  refused (`private_field_rejected`). Text is NFC-normalised with
+  control characters removed. No raw AI payloads are stored.
+- Optimistic concurrency: every write sends `expected_revision`; a
+  stale one gets 409 (`document_conflict` / `checklist_conflict`) and
+  the UI keeps the user's text and offers to load the latest. Earlier
+  versions are kept; restore makes a new version.
+- Writes are allowed only while the application is Saved / Preparing
+  (409 `preparation_closed`); saved materials stay readable afterwards.
+- Deleting an application deletes its materials in the same transaction
+  (the response reports `deleted_documents`; the confirmation says so).
+
+**Endpoints** (`backend/main.py`, models in `backend/models/materials.py`,
+`extra="forbid"`):
+
+```text
+GET    /applications/{id}/documents
+POST   /applications/{id}/documents                     (201; 409 document_exists)
+GET    /applications/{id}/documents/{doc_id}            (with versions)
+PUT    /applications/{id}/documents/{doc_id}            (expected_revision)
+POST   /applications/{id}/documents/{doc_id}/restore
+DELETE /applications/{id}/documents/{doc_id}?confirm=true  (400 without confirm)
+POST   /applications/{id}/documents/generate-cover-letter  (explicit; one at a
+       time per application, 409 generation_in_progress; failure changes nothing)
+GET    /applications/{id}/preparation
+PUT    /applications/{id}/preparation                   (expected_revision)
+```
+
+**Backup.** Before the schema work:
+`/Users/sandeep/AI-Job-Agent-backups/applications.db.20261215-234047.before-phase2d`
+(integrity ok, row counts and full dump hash equal to the original).
+All development used throw-away test databases; the real database was
+re-checked read-only afterwards and was unchanged (no new tables yet:
+they appear the next time the real backend starts).
+
+**Checks.** Backend 662 tests (56 new in `test_application_materials.py`);
+frontend 324 tests; oxlint (2 older warnings only); Vite build; `npm
+audit` 0 vulnerabilities. Browser checks on a test backend with a fake
+AI: workspace 24, checklist 16, cover letter 34, answers + private 36
+(network capture: no private text in any request, storage, cookie,
+IndexedDB, cache, server log, AI prompt or database file), documents +
+final review 25, exports / widths / keyboard 17 (375-1920, no sideways
+scroll in any section), Phase 2C regression 31, WCAG AA contrast on
+every section (desktop and phone).
+Screenshots (synthetic data, outside the repo):
+`/Users/sandeep/AI-Job-Agent-review/phase2d-screenshots-2026-12-16/`.
+
+**Known issues after Phase 2D**
+
+1. AI answers regenerate all 8 together (`/form-assistance` has no
+   per-question mode); saved answers are never overwritten, the new text
+   appears as a suggestion.
+2. Private answers are lost on reload or close by design (a warning is
+   shown first).
+3. `FormAssistancePanel.jsx` is no longer used (kept with its test);
+   the drawer's older "Generate materials" section still produces
+   unsaved materials and now points to the workspace. Remove both in a
+   cleanup step.
+4. PDF export goes through the browser's print dialog (the user picks
+   "Save as PDF"); there is no direct PDF download.
+5. Phase 2C issues 1, 2, 4 and 6 still apply; issue 5 is resolved by
+   saved materials.
+
 # 29. Immediate Next Task
 
 Before changing anything, inspect these files:
