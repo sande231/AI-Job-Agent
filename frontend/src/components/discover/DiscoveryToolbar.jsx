@@ -7,7 +7,7 @@ import Button from "../ui/Button";
 // Search box, Filters button, sort, result count and active-filter chips.
 // Everything here filters the jobs already loaded - it never searches
 // the job board or calls the AI.
-function DiscoveryToolbar({ filters, onFiltersChange, sort, sortOptions, onSortChange, onOpenFilters, shown, total, filtersOpen }) {
+function DiscoveryToolbar({ filters, onFiltersChange, sort, sortOptions, onSortChange, onOpenFilters, shown, total, filtersOpen, staleNote = "" }) {
   const chips = activeFilterChips(filters);
   const panelFilters = chips.filter((chip) => chip.key !== "query").length;
 
@@ -20,7 +20,7 @@ function DiscoveryToolbar({ filters, onFiltersChange, sort, sortOptions, onSortC
           <input
             type="search"
             value={filters.query}
-            placeholder="Search title, company or location"
+            placeholder="Search jobs"
             onChange={(event) => onFiltersChange({ ...filters, query: event.target.value })}
           />
         </label>
@@ -43,6 +43,7 @@ function DiscoveryToolbar({ filters, onFiltersChange, sort, sortOptions, onSortC
       <div className="toolbar-row is-status">
         <p className="results-count" role="status" aria-live="polite">
           {shown === total ? countLabel(total, "job") : `${shown} of ${countLabel(total, "job")}`}
+          {staleNote && <span className="stale-pill">{staleNote}</span>}
         </p>
         <label className="sort-field">
           <span className="sort-label">Sort by</span>

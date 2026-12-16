@@ -30,6 +30,7 @@ function JobListItem({ job, selected, onSelect, onKeyDown, now }) {
         onClick={() => onSelect(job)}
         onKeyDown={onKeyDown}
         data-job-key={job.key}
+        title={`${job.title || "Untitled position"} - ${job.company || "Company not provided"}`}
       >
         <CompanyMark company={job.company} />
         <span className="job-row-main">

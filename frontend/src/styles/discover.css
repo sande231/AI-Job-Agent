@@ -510,6 +510,32 @@
   text-overflow: ellipsis;
 }
 
+/* The selected or keyboard-focused row shows its whole title and
+   company (hover shows them in the row's tooltip). */
+.job-row.is-selected .job-row-title,
+.job-row:focus-visible .job-row-title {
+  display: block;
+  overflow: visible;
+}
+
+.job-row.is-selected .job-row-company,
+.job-row:focus-visible .job-row-company {
+  white-space: normal;
+}
+
+.stale-pill {
+  display: inline-block;
+  margin-left: var(--space-1);
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid var(--color-warning-border);
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 20px;
+}
+
 .job-row-company {
   color: var(--color-text);
   font-size: var(--text-sm);
@@ -856,6 +882,49 @@
 
 .jd-section-title svg {
   color: var(--color-ai);
+}
+
+/* Collapsible sections (phones) */
+.jd-section.is-collapsible .jd-section-title {
+  flex: 1;
+}
+
+.jd-section-toggle {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 44px;
+  margin: -6px 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.jd-section-toggle:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-sm);
+}
+
+.jd-section-summary {
+  color: var(--color-warning);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.jd-section-chevron {
+  margin-left: auto;
+  color: var(--color-text-secondary) !important;
+  transition: transform var(--duration-fast, 150ms) ease;
+}
+
+.jd-section-chevron.is-open {
+  transform: rotate(180deg);
 }
 
 /* Match summary */

@@ -125,8 +125,8 @@ function DiscoverySummary({
         <div className="run-progress" role="status">
           <Loader2 className="spin" size={16} aria-hidden="true" />
           {discovering
-            ? "Searching the job board and analyzing new jobs against your resume. This can take a minute."
-            : "Loading live listings from the job board..."}
+            ? "Searching the job board and analyzing new jobs against your resume. This can take a minute. The lists below show your earlier results until it finishes."
+            : "Loading live listings from the job board. Live Results shows the earlier preview until it finishes."}
         </div>
       )}
 
@@ -144,7 +144,8 @@ function DiscoverySummary({
 
       {notice && !busy && <p className="run-notice" role="status">{notice}</p>}
 
-      {lastRun && !busy && <RunSummary summary={lastRun} planText={planText} onDismiss={onDismissRun} />}
+      {/* An older run's success summary never sits next to a newer failure. */}
+      {lastRun && !busy && !error && <RunSummary summary={lastRun} planText={planText} onDismiss={onDismissRun} />}
     </section>
   );
 }

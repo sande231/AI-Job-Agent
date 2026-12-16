@@ -603,3 +603,88 @@ test("no external logos are fetched", () => {
   const mark = read("components/discover/CompanyMark.jsx");
   assert.doesNotMatch(mark, /<img|clearbit|logo\.|favicon/i);
 });
+
+// ---------------------------------------------------------------- Phase 2C step 0
+
+test("filter choices survive a reload; the search text never does", async () => {
+  const { prefsToStore, sanitizePrefs } = await import("./discoveryStore.js");
+  const { readPref, writePref } = await import("./localPrefs.js");
+  const memory = new Map();
+  const store = { getItem: (k) => (memory.has(k) ? memory.get(k) : null), setItem: (k, v) => memory.set(k, v) };
+
+  const filters = {
+    recommended: { ...DEFAULT_FILTERS, query: "my private search", arrangements: ["Remote"], minMatch: 70 },
+    live: DEFAULT_FILTERS,
+    skipped: DEFAULT_FILTERS,
+  };
+  writePref("discover.filters.v1", prefsToStore(filters, { recommended: "company", live: null, skipped: null }), store);
+
+  const raw = [...memory.values()][0];
+  assert.doesNotMatch(raw, /my private search/);
+  assert.doesNotMatch(raw, /"query"/);
+
+  const back = readPref("discover.filters.v1", sanitizePrefs, null, store);
+  assert.deepEqual(back.filters.recommended.arrangements, ["Remote"]);
+  assert.equal(back.filters.recommended.minMatch, 70);
+  assert.equal(back.filters.recommended.query, "");
+  assert.equal(back.sort.recommended, "company");
+});
+
+test("damaged or unexpected stored preferences fall back to the defaults", async () => {
+  const { sanitizePrefs, sanitizeFilters } = await import("./discoveryStore.js");
+  const { readPref } = await import("./localPrefs.js");
+  const store = (value) => ({ getItem: () => value, setItem() {} });
+
+  assert.equal(readPref("x", sanitizePrefs, "fallback", store("{not json")), "fallback");
+  assert.equal(readPref("x", sanitizePrefs, "fallback", store(null)), "fallback");
+  assert.equal(readPref("x", sanitizePrefs, "fallback", null), "fallback");
+
+  const odd = sanitizeFilters({ arrangements: ["Remote", "Moon base", 4], minMatch: 33, preference: "evil", skills: "SQL", query: "x" });
+  assert.deepEqual(odd.arrangements, ["Remote"]);
+  assert.equal(odd.minMatch, 0);
+  assert.equal(odd.preference, "any");
+  assert.deepEqual(odd.skills, []);
+  assert.equal(odd.query, "");
+  assert.equal(sanitizePrefs({ sort: { recommended: "drop table" } }, null).sort.recommended, null);
+});
+
+test("a stale success summary is hidden while a newer run has failed", async () => {
+  const DiscoverySummary = await compileComponent(here("components/discover/DiscoverySummary.jsx"));
+  const lastRun = { checked: 4, saved: 2, skipped: 2, duplicates: 1, changedDescriptions: 0, preferences: 1, noDescription: 0, aiFailed: 0, lowScore: 0 };
+  const base = { preferences: [], onPreview: noop, onDiscover: noop, lastRun, onDismissRun: noop };
+
+  assert.match(renderToHtml(DiscoverySummary, base), /Discovery complete/);
+  const failed = renderToHtml(DiscoverySummary, { ...base, error: "The job search service could not be reached.", onRetry: noop });
+  assert.match(failed, /could not be reached/);
+  assert.doesNotMatch(failed, /Discovery complete/);
+
+  const busy = renderToHtml(DiscoverySummary, { ...base, discovering: true });
+  assert.match(busy, /earlier results until it finishes/);
+});
+
+test("the toolbar is compact and marks earlier results while a run is busy", async () => {
+  const DiscoveryToolbar = await compileComponent(here("components/discover/DiscoveryToolbar.jsx"));
+  const props = { filters: DEFAULT_FILTERS, onFiltersChange: noop, sort: "match-desc", sortOptions: [], onSortChange: noop, onOpenFilters: noop, shown: 3, total: 3 };
+  assert.match(renderToHtml(DiscoveryToolbar, props), /placeholder="Search jobs"/);
+  assert.match(renderToHtml(DiscoveryToolbar, { ...props, staleNote: "Previous results - updating" }), /stale-pill">Previous results - updating/);
+});
+
+test("truncated titles are available in full (tooltip and accessible name)", async () => {
+  const JobListItem = await compileComponent(here("components/discover/JobListItem.jsx"));
+  const long = toListJob(savedJob({ title: "Machine Learning Engineering Intern - Clinical Decision Support Platform (Summer 2027)" }), "recommended");
+  const html = renderToHtml(JobListItem, { job: long, selected: false, onSelect: noop });
+  assert.match(html, /title="Machine Learning Engineering Intern - Clinical Decision Support Platform \(Summer 2027\) - Example Cloud"/);
+  assert.match(read("styles/discover.css"), /\.job-row:focus-visible \.job-row-title/);
+});
+
+test("collapsible sections keep their content mounted and announce their state", async () => {
+  const DetailSection = await compileComponent(here("components/discover/DetailSection.jsx"));
+  const closed = renderToHtml(DetailSection, { title: "AI Insights", collapsible: true, defaultOpen: false, summary: "1 conflict" }, "kept text");
+  assert.match(closed, /aria-expanded="false"/);
+  assert.match(closed, /<div id="[^"]+" hidden="">kept text<\/div>/);
+  assert.match(closed, /1 conflict/);
+
+  const desktop = renderToHtml(DetailSection, { title: "AI Insights" }, "kept text");
+  assert.doesNotMatch(desktop, /aria-expanded|hidden=""/);
+  assert.match(read("components/discover/JobDetailsPanel.jsx"), /collapsible=\{phone\}/);
+});

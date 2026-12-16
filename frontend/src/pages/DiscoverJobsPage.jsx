@@ -24,6 +24,7 @@ import {
   toListJobs,
 } from "../discovery";
 import { getDiscoveryState, saveDiscoveryState } from "../discoveryStore";
+import { WIDE_QUERY, useMediaQuery } from "../useMediaQuery";
 import { planSummary } from "../preferences";
 import { countLabel } from "../text";
 
@@ -46,6 +47,24 @@ function ListSkeleton() {
       ))}
     </div>
   );
+}
+
+// Scroll the list (only the list) so a row is fully visible.
+function revealRow(container, key) {
+  const row = container?.querySelector(`[data-job-key="${CSS.escape(key)}"]`);
+
+  if (!row) {
+    return;
+  }
+
+  const top = row.getBoundingClientRect().top - container.getBoundingClientRect().top + container.scrollTop;
+  const bottom = top + row.offsetHeight;
+
+  if (top < container.scrollTop) {
+    container.scrollTop = Math.max(top - 8, 0);
+  } else if (bottom > container.scrollTop + container.clientHeight) {
+    container.scrollTop = bottom - container.clientHeight + 8;
+  }
 }
 
 // Discover Jobs: live search actions, the job list (Recommended / Live
@@ -180,6 +199,32 @@ function DiscoverJobsPage({ onNavigate = () => {} }) {
   const visible = sortJobs(filterJobs(all, filters), sort);
   const remembered = selectedByTab[tab];
   const selected = visible.find((job) => job.key === remembered) || visible[0] || null;
+
+  // While a run is in progress the lists still show the earlier results.
+  const staleNote =
+    (busy === "discover" && tab !== "live") || (busy === "preview" && tab === "live" && Array.isArray(live.jobs))
+      ? "Previous results - updating"
+      : "";
+
+  // Wide screens: the selected job is always in view in the list - when
+  // the page is restored, and when a phone/tablet layout becomes wide.
+  // (Not on a click: selecting a job never moves the list.)
+  const wide = useMediaQuery(WIDE_QUERY);
+  const preferencesLoaded = preferences !== null;
+  const selectedKeyRef = useRef(null);
+  const currentKey = selected?.key ?? null;
+
+  useLayoutEffect(() => {
+    selectedKeyRef.current = currentKey;
+  });
+
+  useLayoutEffect(() => {
+    if (wide && restored.current && selectedKeyRef.current) {
+      revealRow(listRef.current, selectedKeyRef.current);
+    }
+    // Again once the preferences above the list have loaded: they change
+    // the list's height.
+  }, [wide, recommended.status, preferencesLoaded]);
 
   // A new job starts at the top of the details panel.
   useEffect(() => {
@@ -449,6 +494,7 @@ function DiscoverJobsPage({ onNavigate = () => {} }) {
               filtersOpen={filtersOpen}
               shown={visible.length}
               total={all.length}
+              staleNote={staleNote}
             />
           )}
           <div id="discovery-results" className="discover-results" role="tabpanel" aria-labelledby={`discovery-tab-${tab}`}>

@@ -1,4 +1,3 @@
-import { useId } from "react";
 import {
   AlertTriangle,
   ArrowLeft,
@@ -19,31 +18,16 @@ import { formatDate, formatSalary, matchCategory, postingAge, toListJob } from "
 import Button from "../ui/Button";
 import { SkeletonBlock } from "../ui/LoadingSkeleton";
 import StatusBadge from "../ui/StatusBadge";
+import { PHONE_QUERY, useMediaQuery } from "../../useMediaQuery";
 import AIInsights from "./AIInsights";
 import CompanyMark from "./CompanyMark";
+import Section from "./DetailSection";
 import JobActions from "./JobActions";
 import JobDescription from "./JobDescription";
 import MatchScoreRing from "./MatchScoreRing";
 import PreferenceMatch from "./PreferenceMatch";
 import ScoreBreakdown from "./ScoreBreakdown";
 import SkillsAnalysis from "./SkillsAnalysis";
-
-function Section({ title, icon: Icon, children, actions }) {
-  const id = useId();
-
-  return (
-    <section className="jd-section" aria-labelledby={id}>
-      <div className="jd-section-header">
-        <h3 id={id} className="jd-section-title">
-          {Icon && <Icon size={18} aria-hidden="true" />}
-          {title}
-        </h3>
-        {actions}
-      </div>
-      {children}
-    </section>
-  );
-}
 
 const NOTICE_TONE = { outdated: "warning", "score-only": "info", none: "info", "unknown-age": "neutral" };
 
@@ -122,6 +106,9 @@ function JobDetailsPanel({
   onOpenSaved,
 }) {
   const item = toListJob(job, tab);
+  // Phones: the longer analysis sections can be folded away.
+  const phone = useMediaQuery(PHONE_QUERY);
+  const fitText = item.conflicts.length ? `${item.conflicts.length} ${item.conflicts.length === 1 ? "conflict" : "conflicts"}` : "";
   const isSaved = tab === "recommended" && item.id !== null;
   const notice = isSaved ? analysisNotice(job) : null;
   const caption = isSaved ? analysisCaption(job) : "";
@@ -263,7 +250,7 @@ function JobDetailsPanel({
 
       {/* C. Score breakdown */}
       {isSaved && (
-        <Section title="Score Breakdown">
+        <Section title="Score Breakdown" collapsible={phone}>
           {complete ? (
             <ScoreBreakdown breakdown={job.score_breakdown} score={item.score} />
           ) : (
@@ -274,25 +261,25 @@ function JobDetailsPanel({
 
       {/* D. Skills */}
       {isSaved && (
-        <Section title="Skills Analysis">
+        <Section title="Skills Analysis" collapsible={phone}>
           <SkillsAnalysis matching={item.matchingSkills} missing={item.missingSkills} available={complete} />
         </Section>
       )}
 
       {/* E. Insights */}
       {isSaved && complete && (
-        <Section title="AI Insights" icon={Sparkles}>
+        <Section title="AI Insights" icon={Sparkles} collapsible={phone} defaultOpen={false}>
           <AIInsights job={job} />
         </Section>
       )}
 
       {/* G. Preferences */}
-      <Section title="Preference Compatibility">
+      <Section title="Preference Compatibility" collapsible={phone} defaultOpen={false} summary={fitText}>
         <PreferenceMatch fit={job?.preference_fit} onEditPreferences={onEditPreferences} />
       </Section>
 
       {/* F. Description */}
-      <Section title="Job Description">
+      <Section title="Job Description" collapsible={phone}>
         <JobDescription
           text={job?.description}
           partial={item.partialDescription}
