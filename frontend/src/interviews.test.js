@@ -240,6 +240,7 @@ test("dates are shown without inventing a time", () => {
   assert.equal(relativeText(applicationMoment("2026-12-17"), NOW), "tomorrow");
   assert.equal(relativeText(roundMoment({ scheduled_at: "2026-12-16 17:30:00" }, ""), NOW), "in 3 hours");
   assert.equal(relativeText(roundMoment({ scheduled_at: "2026-12-16 14:40:00" }, ""), NOW), "20 minutes ago");
+  assert.equal(relativeText(roundMoment({ scheduled_at: "2026-12-17 10:00:00" }, ""), NOW), "tomorrow", "hours only on the same day");
   assert.equal(hasPassed(applicationMoment("2026-12-16"), NOW), false);
   assert.equal(roundMoment({ scheduled_at: "2026-02-30 10:00:00" }, "").invalid, true);
 });

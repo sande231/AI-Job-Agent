@@ -248,13 +248,13 @@ export function originalZoneText(moment) {
   return `${formatTime(display)} in ${moment.zone.replace(/_/g, " ")}`;
 }
 
-// "in 3 days", "in 4 hours", "today", "2 days ago". Date-only interviews
-// are counted in days only (no hours are invented).
+// "in 3 days", "tomorrow", "in 4 hours" (same day only), "2 days ago".
+// Date-only interviews are counted in days only (no hours are invented).
 export function relativeText(moment, now = new Date()) {
   if (!moment || moment.invalid) return "";
   const days = Math.round((startOfDay(moment.date) - startOfDay(now)) / DAY);
 
-  if (!moment.hasTime || Math.abs(days) >= 2) {
+  if (!moment.hasTime || days !== 0) {
     if (days === 0) return "today";
     if (days === 1) return "tomorrow";
     if (days === -1) return "yesterday";

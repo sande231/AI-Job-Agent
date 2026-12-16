@@ -139,6 +139,7 @@
 
 .iv-group-count {
   margin-left: var(--space-1);
+  color: var(--color-text-secondary);
   padding: 0 8px;
   border-radius: var(--radius-full);
   background: var(--color-subtle);
@@ -548,7 +549,7 @@
 }
 
 .iv-change dt {
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   font-weight: 600;
 }
 
@@ -811,7 +812,7 @@
 
 .iq-filter-count {
   margin-left: 4px;
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
 }
 
 .iq-list {
@@ -1177,6 +1178,24 @@
 /* ---------- Phones ---------- */
 
 @media (max-width: 767px) {
+  /* All five counts stay visible (no sideways scrolling). */
+  .app-summary.iv-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .iv-summary .app-summary-item {
+    min-width: 0;
+  }
+
+  .iv-summary .app-summary-label {
+    overflow-wrap: anywhere;
+  }
+
   .iv-skeleton-grid {
     grid-template-columns: 1fr;
   }
