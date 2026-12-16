@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { CalendarX2, ChevronLeft, ChevronRight } from "lucide-react";
 
-import { WEEKDAYS, addMonths, formatTime, itemCompany, itemsByDay, monthGrid, monthLabel, monthStart, moveFocus, parseDayKey } from "../../interviews";
+import { WEEKDAYS, addMonths, calendarEvent, itemsByDay, monthGrid, monthLabel, monthStart, moveFocus, parseDayKey } from "../../interviews";
 import { countLabel } from "../../text";
 import Button from "../ui/Button";
 import EmptyState from "../ui/EmptyState";
@@ -9,20 +9,25 @@ import InterviewCard from "./InterviewCard";
 
 const SHOWN_PER_DAY = 2;
 
-function chipText(item) {
-  const time = item.moment.hasTime ? formatTime(item.moment.date) : "All day";
-  return `${time} ${itemCompany(item)}`;
+// The day's label for screen readers names every interview in full.
+function dayLabel(date, dayItems, isToday) {
+  const text = date.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+  const list = dayItems.map((item) => calendarEvent(item).full).join("; ");
+  return `${text}${isToday ? ", today" : ""}${dayItems.length ? `, ${countLabel(dayItems.length, "interview")}: ${list}` : ", no interviews"}`;
 }
 
-function dayLabel(date, count, isToday) {
-  const text = date.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
-  return `${text}${isToday ? ", today" : ""}${count ? `, ${countLabel(count, "interview")}` : ", no interviews"}`;
-}
+const LEGEND = [
+  { tone: "", label: "Scheduled" },
+  { tone: "is-completed", label: "Completed" },
+  { tone: "is-cancelled", label: "Cancelled (crossed out)" },
+  { tone: "is-untimed", label: "Time not set (dashed)" },
+];
 
 // Month calendar and the agenda of the selected day. Arrow keys move
 // between days (Home/End: week, PageUp/PageDown: month, with Shift: year);
-// moving past the month turns the page. A date without a time is shown
-// as "All day" - never at an invented time.
+// moving past the month turns the page. A date without a time says
+// "Time not set" - never "all day" and never an invented time. Hovering
+// or focusing a day shows every interview on it in full.
 function InterviewCalendar({ items, month, onMonthChange, selected, onSelect, now, onOpen, onAction, isBusy, phone }) {
   const gridRef = useRef(null);
   const focusNext = useRef(false);
@@ -105,9 +110,10 @@ function InterviewCalendar({ items, month, onMonthChange, selected, onSelect, no
                   const dayItems = byDay.get(cell.key) || [];
                   const isSelected = cell.key === selected;
                   const extra = dayItems.length - SHOWN_PER_DAY;
+                  const events = dayItems.map(calendarEvent);
                   return (
                     <td key={cell.key} role="gridcell" aria-selected={isSelected} className={`iv-day${cell.inMonth ? "" : " is-outside"}${cell.isToday ? " is-today" : ""}${isSelected ? " is-selected" : ""}${dayItems.length ? " has-items" : ""}`}>
-                      <button type="button" className="iv-day-button" data-day={cell.key} tabIndex={isSelected ? 0 : -1} aria-label={dayLabel(cell.date, dayItems.length, cell.isToday)} aria-current={cell.isToday ? "date" : undefined} onClick={() => choose(cell.key)}>
+                      <button type="button" className="iv-day-button" data-day={cell.key} tabIndex={isSelected ? 0 : -1} aria-label={dayLabel(cell.date, dayItems, cell.isToday)} aria-current={cell.isToday ? "date" : undefined} onClick={() => choose(cell.key)}>
                         <span className="iv-day-number" aria-hidden="true">
                           {cell.day}
                         </span>
@@ -115,21 +121,34 @@ function InterviewCalendar({ items, month, onMonthChange, selected, onSelect, no
                           dayItems.length > 0 && (
                             <span className="iv-day-dots" aria-hidden="true">
                               {dayItems.slice(0, 3).map((item) => (
-                                <span key={item.key} className={`iv-dot${item.state === "cancelled" ? " is-cancelled" : ""}`} />
+                                <span key={item.key} className={`iv-dot${item.state === "cancelled" ? " is-cancelled" : ""}${item.state === "completed" ? " is-completed" : ""}${item.moment?.hasTime ? "" : " is-untimed"}`} />
                               ))}
                             </span>
                           )
                         ) : (
                           <span className="iv-day-items" aria-hidden="true">
-                            {dayItems.slice(0, SHOWN_PER_DAY).map((item) => (
-                              <span key={item.key} className={`iv-chip${item.state === "cancelled" ? " is-cancelled" : ""}${item.state === "completed" ? " is-completed" : ""}`}>
-                                {chipText(item)}
+                            {dayItems.slice(0, SHOWN_PER_DAY).map((item, index) => (
+                              <span key={item.key} className={`iv-chip${item.state === "cancelled" ? " is-cancelled" : ""}${item.state === "completed" ? " is-completed" : ""}${events[index].hasTime ? "" : " is-untimed"}`} title={events[index].full}>
+                                <span className="iv-chip-time">{events[index].time}</span>
+                                <span className="iv-chip-name">{events[index].company}</span>
                               </span>
                             ))}
                             {extra > 0 && <span className="iv-chip-more">+{extra} more</span>}
                           </span>
                         )}
                       </button>
+                      {!phone && dayItems.length > 0 && (
+                        <div className="iv-day-popover" aria-hidden="true">
+                          <strong>{cell.date.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}</strong>
+                          <ul>
+                            {events.map((event, index) => (
+                              <li key={dayItems[index].key} className={event.state ? `is-${event.state}` : ""}>
+                                {event.full}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
                     </td>
                   );
                 })}
@@ -137,8 +156,16 @@ function InterviewCalendar({ items, month, onMonthChange, selected, onSelect, no
             ))}
           </tbody>
         </table>
+        <ul className="iv-legend" aria-label="What the calendar colors mean">
+          {LEGEND.map((entry) => (
+            <li key={entry.label}>
+              <span className={`iv-legend-swatch iv-chip ${entry.tone}`} aria-hidden="true" />
+              {entry.label}
+            </li>
+          ))}
+        </ul>
         <p className="iv-calendar-hint">
-          Use the arrow keys to move between days. {undated > 0 && `${countLabel(undated, "interview")} without a usable date ${undated === 1 ? "is" : "are"} only in the List view.`}
+          Use the arrow keys to move between days; hover or focus a day to see its interviews in full. {undated > 0 && `${countLabel(undated, "interview")} without a usable date ${undated === 1 ? "is" : "are"} only in the List view.`}
         </p>
       </section>
 

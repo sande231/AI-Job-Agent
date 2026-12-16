@@ -26,7 +26,7 @@ import Button from "../ui/Button";
 import ConfirmDialog from "../ui/ConfirmDialog";
 import CopyButton from "../ui/CopyButton";
 import StatusBadge from "../ui/StatusBadge";
-import { ItemWhen, PrepMeter, StateBadge } from "./InterviewBits";
+import { ItemWhen, LongText, PrepMeter, StateBadge } from "./InterviewBits";
 
 function Fact({ label, children }) {
   return (
@@ -220,7 +220,7 @@ function InterviewDrawer({ item, allItems, emailEnabled, now, busy, onClose, onE
 
           {round?.notes && (
             <DetailSection title="Notes" icon={NotebookPen}>
-              <p className="iv-pre">{round.notes}</p>
+              <LongText text={round.notes} />
             </DetailSection>
           )}
 
@@ -230,7 +230,7 @@ function InterviewDrawer({ item, allItems, emailEnabled, now, busy, onClose, onE
                 <Fact label="State">{stateLabel(round.state)}</Fact>
                 <Fact label="Outcome">{round.outcome ? outcomeLabel(round.outcome) : passed ? "Not recorded yet" : "After the interview"}</Fact>
                 <Fact label="Follow up on">{followUp ? formatDayLabel(followUp, now) : missing}</Fact>
-                <Fact label="Next steps">{round.next_steps ? <span className="iv-pre">{round.next_steps}</span> : missing}</Fact>
+                <Fact label="Next steps">{round.next_steps ? <LongText text={round.next_steps} lines={4} /> : missing}</Fact>
               </dl>
               {item.state === "scheduled" && !passed && <p className="detail-muted">You can record the outcome once the interview time has passed. It is never marked as completed for you.</p>}
             </DetailSection>

@@ -22,6 +22,17 @@ import {
   prepNextSteps,
   questionStats,
   recordAnswer,
+  askStats,
+  sortAskQuestions,
+  answerAndNext,
+  currentQuestionId,
+  goTo,
+  pauseSession,
+  previousQuestion,
+  questionSeconds,
+  resumeSession,
+  setPracticeText,
+  skipAndNext,
   requirementLines,
   sessionSummary,
   skillsInDescription,
@@ -62,18 +73,49 @@ test("private topics are stopped before saving; ordinary answers are not", () =>
 
 test("practice sessions record facts only - no score", () => {
   const questions = [q(1), q(2, { practiced: true }), q(3, { category: "technical" }), q(4, { category: "ask" })];
-  assert.deepEqual(practiceQuestions(questions, "unpracticed").map((item) => item.id), [1, 3, 4]);
+  assert.deepEqual(practiceQuestions(questions, "unpracticed").map((item) => item.id), [1, 3], "questions you ask are not answered");
+  assert.deepEqual(practiceQuestions(questions, "all").map((item) => item.id), [1, 2, 3]);
+  assert.deepEqual(practiceQuestions(questions, "ask").map((item) => item.id), [4], "rehearsed in their own set");
   assert.deepEqual(practiceQuestions(questions, "technical").map((item) => item.id), [3]);
   let session = startSession(questions, "all", 60, 0);
   session = recordAnswer(session, "practiced", 30_000);
   session = recordAnswer(session, "skipped", 35_000);
   session = recordAnswer(session, "practiced", 125_000);
-  const summary = sessionSummary(finishSession(session));
-  assert.deepEqual(summary, { inSet: 4, seen: 3, practiced: 2, skipped: 1, notReached: 1, totalSeconds: 125, averageSeconds: 60, overTime: 1, practicedIds: [1, 3] });
+  const summary = sessionSummary(finishSession(session, 125_000));
+  assert.deepEqual(summary, { inSet: 3, practiced: 2, skipped: 1, notReached: 0, totalSeconds: 125, averageSeconds: 60, overTime: 1, practicedIds: [1, 3], newlyPracticedIds: [1, 3], skippedIds: [2], practicedBefore: 1 });
   assert.ok(!Object.keys(summary).some((key) => /score|rating|grade|percent/i.test(key)));
   assert.equal(formatDuration(125), "2 min 05 s");
   const done = recordAnswer(recordAnswer(startSession([q(1)], "all", 0, 0), "practiced", 1000), "practiced", 2000);
-  assert.equal(done.entries.length, 1, "nothing recorded after the last question");
+  assert.equal(done.finished, true);
+  assert.equal(done.entries[1].seconds, 1, "nothing recorded after the last question");
+});
+
+test("practice: previous / next / skip keep typed answers; pause stops the clock; skipped questions again", () => {
+  const questions = [q(1), q(2), q(3, { practiced: true })];
+  let session = startSession(questions, "all", 60, 0);
+  session = setPracticeText(session, 1, "My first try.");
+  session = skipAndNext(session, 10_000);
+  session = setPracticeText(session, 2, "Second.");
+  session = previousQuestion(session, 15_000);
+  assert.equal(currentQuestionId(session), 1);
+  assert.equal(session.entries[1].text, "My first try.", "going back keeps what was typed");
+  assert.equal(session.entries[2].text, "Second.");
+  assert.equal(session.entries[1].outcome, "skipped", "Previous does not change an outcome");
+  session = pauseSession(session, 20_000);
+  assert.equal(questionSeconds(session, 90_000), 15, "paused time is not counted");
+  session = resumeSession(session, 90_000);
+  assert.equal(questionSeconds(session, 95_000), 20);
+  session = answerAndNext(session, 95_000);
+  assert.equal(session.entries[1].outcome, "practiced", "a skipped question can be answered later");
+  session = goTo(session, 2, 100_000);
+  session = finishSession(session, 400_000);
+  assert.equal(session.entries[3].seconds, 300);
+  assert.equal(session.entries[1].text, "My first try.", "running over the time never clears text");
+  const summary = sessionSummary(session);
+  assert.deepEqual([summary.practiced, summary.skipped, summary.notReached, summary.practicedBefore], [1, 0, 2, 1]);
+  const again = startSession(questions, "all", 0, 0, { ids: [2], texts: { 2: "Second." } });
+  assert.deepEqual(again.order, [2]);
+  assert.equal(again.entries[2].text, "Second.", "practising skipped questions again keeps their text");
 });
 
 test("research: requirement lines quoted, skills matched as whole words, nothing invented", () => {
@@ -125,7 +167,8 @@ test("practice mode renders setup with an optional timer and no microphone", asy
   assert.match(html, /Practice mode/);
   assert.match(html, /No timer/);
   assert.match(html, /there is no microphone and no score/);
-  assert.match(html, /Start practice \(2 questions\)/);
+  assert.match(html, /Start practice \(1 question\)/, "questions you ask are left out of the answered set");
+  assert.match(html, /Questions to ask \(rehearse asking them\) \(1\)/);
   const source = code("components/interviewPrep/PracticeMode.jsx");
   assert.doesNotMatch(source, /getUserMedia|SpeechRecognition|MediaRecorder|api\(|fetch\(/);
 });
@@ -174,4 +217,17 @@ test("the workspace keeps unsaved text in memory only and asks before leaving", 
   const hook = code("useInterviewPrep.js");
   assert.match(hook, /expected_revision/);
   assert.doesNotMatch(code("pages/InterviewPrepPage.jsx"), /prep\.generate|draftThankYou/, "opening the page never calls the AI");
+});
+
+test("questions to ask: save for interview, priority, asked and the interviewer's response - no answer box", async () => {
+  const Ask = await compileComponent(here("components/interviewPrep/AskQuestionCard.jsx"));
+  const question = q(9, { category: "ask", saved_for_interview: true, priority: true, asked: false, interviewer_response: "", answer: "Notes from before." });
+  const html = renderToHtml(Ask, { question, draft: null, onDraft: noop, expanded: true, onToggle: noop, editable: true, onUpdate: noop, onDelete: noop, busy: false });
+  for (const text of ["Save for interview", "Priority", "Asked", "The interviewer&#x27;s response", "Your earlier notes", "Notes from before."]) assert.ok(html.includes(text), text);
+  assert.match(html, /aria-pressed="true"[^>]*>.*?Save for interview/s);
+  assert.doesNotMatch(html, /My answer|STAR/, "nothing to answer for a question you ask");
+  assert.deepEqual(askStats([question, q(10, { category: "ask" }), q(11)]), { total: 2, saved: 1, priority: 1, asked: 0 });
+  assert.deepEqual(sortAskQuestions([q(1, { category: "ask" }), q(2, { category: "ask", saved_for_interview: true }), q(3, { category: "ask", priority: true })]).map((item) => item.id), [3, 2, 1]);
+  assert.deepEqual(questionStats([question, q(11, { answer: "x" })]).total, 1, "progress counts only questions you answer");
+  assert.equal(draftChanged(question, { interviewer_response: "They said yes." }), true, "an unsaved response counts as unsaved");
 });

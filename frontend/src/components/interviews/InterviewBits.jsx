@@ -1,3 +1,4 @@
+import { useId, useState } from "react";
 import { Ban, CheckCircle2, Clock, Globe2 } from "lucide-react";
 
 import { formatWhen, hasPassed, originalZoneText, outcomeLabel, OUTCOMES, prepProgress, relativeText } from "../../interviews";
@@ -71,5 +72,26 @@ export function ItemWhen({ item, now, withRelative = true }) {
         )}
       </span>
     </span>
+  );
+}
+
+// Long text (notes, next steps) shows its first lines with Show more /
+// Show less, so a long note does not push everything else away.
+export function LongText({ text, lines = 6 }) {
+  const [open, setOpen] = useState(false);
+  const value = String(text || "");
+  const long = value.length > 360 || value.split("\n").length > lines;
+  const id = useId();
+  return (
+    <div className={`iv-longtext${long && !open ? " is-clamped" : ""}`} style={{ "--iv-lines": lines }}>
+      <p id={id} className="iv-pre">
+        {value}
+      </p>
+      {long && (
+        <button type="button" className="iv-longtext-toggle" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
+          {open ? "Show less" : "Show more"}
+        </button>
+      )}
+    </div>
   );
 }

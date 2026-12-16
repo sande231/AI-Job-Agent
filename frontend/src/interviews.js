@@ -221,6 +221,38 @@ export function isToday(moment, now = new Date()) {
 
 const DAY_FORMAT = { weekday: "short", month: "short", day: "numeric" };
 
+// One wording everywhere for a date saved without a time. Such an
+// interview is never shown as "all day" or at an invented time.
+export const TIME_NOT_SET = "Time not set";
+
+// "10 AM", "2:15 PM" - short enough for a calendar cell.
+export function compactTime(date, locale = "en-US") {
+  const minutes = date.getMinutes();
+  return date.toLocaleTimeString(locale, minutes ? { hour: "numeric", minute: "2-digit" } : { hour: "numeric" });
+}
+
+const STATE_WORDS = { cancelled: "cancelled", completed: "completed" };
+
+// What a calendar cell shows for one interview, and the full text for
+// its tooltip and the day's screen-reader label.
+export function calendarEvent(item) {
+  const hasTime = Boolean(item.moment?.hasTime);
+  const time = hasTime ? compactTime(item.moment.date) : TIME_NOT_SET;
+  const company = itemCompany(item);
+  const title = item.application?.title || "";
+  const type = item.round ? INTERVIEW_TYPES.find((t) => t.value === item.round.interview_type)?.label : "";
+  const state = STATE_WORDS[item.state] || "";
+  const fullTime = hasTime ? formatTime(item.moment.date) : TIME_NOT_SET;
+  const details = [title, type && type !== "Other" ? type : ""].filter(Boolean).join(", ");
+  return {
+    time,
+    hasTime,
+    company,
+    state,
+    full: `${fullTime} - ${company}${details ? ` (${details})` : ""}${state ? `, ${state}` : ""}`,
+  };
+}
+
 export function formatTime(date, locale = "en-US") {
   return date.toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit" });
 }
@@ -230,12 +262,12 @@ export function formatDayLabel(date, now = new Date(), locale = "en-US") {
   return date.toLocaleDateString(locale, options);
 }
 
-// "Tue, Dec 22, 2:00 PM" / "Tue, Dec 22 · time not set" / "Date not scheduled".
+// "Tue, Dec 22, 2:00 PM" / "Tue, Dec 22 · Time not set" / "Date not scheduled".
 export function formatWhen(moment, now = new Date()) {
   if (!moment) return "Date not scheduled";
   if (moment.invalid) return `Saved as "${moment.original}" (not a date this app can read)`;
   const dayText = formatDayLabel(moment.date, now);
-  return moment.hasTime ? `${dayText}, ${formatTime(moment.date)}` : `${dayText} · time not set`;
+  return moment.hasTime ? `${dayText}, ${formatTime(moment.date)}` : `${dayText} · ${TIME_NOT_SET}`;
 }
 
 // "11:00 AM in America/Los_Angeles" when the time was entered in another zone.
@@ -344,6 +376,18 @@ export function roundName(item) {
   if (!item.round) return item.kind === "external" ? "Date saved on the application" : "Interview";
   const name = text(item.round.round_label);
   return item.roundCount > 1 || name ? `Round ${item.round.round_number}${name ? `: ${name}` : ""}` : "Interview";
+}
+
+// The interview type, unless the round's name already says it ("Round 2:
+// Technical interview" is not followed by "Technical" again) or it is
+// only "Other".
+export function extraTypeLabel(round) {
+  if (!round) return "";
+  const label = typeLabel(round.interview_type);
+  if (!label || round.interview_type === "other") return "";
+  const name = text(round.round_label).toLowerCase();
+  const words = label.toLowerCase().split(/[^a-z]+/).filter((word) => word.length > 2);
+  return words.length && words.every((word) => name.includes(word)) ? "" : label;
 }
 
 export function meetingText(item) {
@@ -785,7 +829,7 @@ export function reminderInfo(item, emailEnabled) {
     return { tone: "success", text: `A 24-hour email reminder was sent for this date (${sent[0].sent_at} UTC).` };
   }
   if (!emailEnabled) {
-    return { tone: "neutral", text: "Email reminders are off (ENABLE_EMAIL_SCHEDULER in backend/.env). No reminder will be sent." };
+    return { tone: "neutral", text: "Email reminders are turned off, so no reminder will be sent for this interview." };
   }
-  return { tone: "info", text: "When the email scheduler is on, one reminder is emailed about 24 hours before the interview on the application's saved date." };
+  return { tone: "info", text: "One reminder email is sent about 24 hours before the interview, using the date saved on the application." };
 }

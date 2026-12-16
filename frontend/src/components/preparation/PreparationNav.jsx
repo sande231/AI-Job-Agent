@@ -5,6 +5,9 @@ import { useId } from "react";
 // everything typed in the others.
 function PreparationNav({ sections, current, onSelect, marks = {} }) {
   const selectId = useId();
+  // The select shows one section; name the other sections with unsaved
+  // edits in full below it (a phone cuts long option text).
+  const unsavedElsewhere = sections.filter((section) => section.id !== current && marks[section.id]?.tone === "warning").map((section) => section.label);
 
   return (
     <nav className="prep-nav" aria-label="Preparation sections">
@@ -35,8 +38,11 @@ function PreparationNav({ sections, current, onSelect, marks = {} }) {
       </ol>
 
       <div className="prep-nav-select">
-        <label htmlFor={selectId}>Section</label>
-        <select id={selectId} value={current} onChange={(event) => onSelect(event.target.value)}>
+        <div className="prep-nav-select-head">
+          <label htmlFor={selectId}>Section</label>
+          {marks[current] && <span className={`prep-nav-mark tone-${marks[current].tone}`}>{marks[current].label}</span>}
+        </div>
+        <select id={selectId} value={current} aria-describedby={unsavedElsewhere.length ? `${selectId}-note` : undefined} onChange={(event) => onSelect(event.target.value)}>
           {sections.map((section, index) => (
             <option key={section.id} value={section.id}>
               {index + 1}. {section.label}
@@ -44,6 +50,11 @@ function PreparationNav({ sections, current, onSelect, marks = {} }) {
             </option>
           ))}
         </select>
+        {unsavedElsewhere.length > 0 && (
+          <p id={`${selectId}-note`} className="prep-nav-select-note">
+            Unsaved changes in {unsavedElsewhere.join(", ")}.
+          </p>
+        )}
       </div>
     </nav>
   );

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AlertCircle, SearchX } from "lucide-react";
 
-import { PREP_SECTIONS, SECTION_CATEGORIES, checklistProgress, draftChanged, focusRound, notesChanged, notesForm, questionStats, questionsFor, sanitizeSection } from "../interviewPrep";
+import { askStats, PREP_SECTIONS, SECTION_CATEGORIES, checklistProgress, draftChanged, focusRound, notesChanged, notesForm, questionStats, questionsFor, sanitizeSection } from "../interviewPrep";
 import { recall, remember } from "../pageMemory";
 import { registerUnsaved } from "../unsavedChanges";
 import { useInterviewPrep } from "../useInterviewPrep";
@@ -59,7 +59,9 @@ function InterviewPrepPage({ applicationId, roundId = null, onBack, onViewAnalys
   const round = data ? focusRound(data.rounds, chosenRound) : null;
   const notesFormValue = notes && notes.roundId === round?.id ? notes.form : notesForm(round);
   const draftsChanged = data ? data.questions.some((question) => draftChanged(question, drafts[question.id])) : false;
-  const unsaved = draftsChanged || notesChanged(round, notesFormValue);
+  // Text typed in practice mode counts as unsaved too (kept in memory only).
+  const [practiceText, setPracticeText] = useState(false);
+  const unsaved = draftsChanged || notesChanged(round, notesFormValue) || (Boolean(practice) && practiceText);
   useEffect(() => registerUnsaved(`interview-prep-${applicationId}`, () => unsaved), [applicationId, unsaved]);
 
   const openSection = (id) => {
@@ -125,7 +127,10 @@ function InterviewPrepPage({ applicationId, roundId = null, onBack, onViewAnalys
     const list = questionsFor(data.questions, SECTION_CATEGORIES[id]);
     const stats = questionStats(list);
     if (list.some((question) => draftChanged(question, drafts[question.id]))) marks[id] = { tone: "warning", label: "Unsaved" };
-    else if (stats.total) marks[id] = { tone: stats.answered === stats.total ? "success" : "neutral", label: `${stats.answered}/${stats.total}` };
+    else if (id === "ask") {
+      const ask = askStats(list);
+      if (ask.total) marks[id] = { tone: ask.saved ? "success" : "neutral", label: `${ask.saved} saved` };
+    } else if (stats.total) marks[id] = { tone: stats.answered === stats.total ? "success" : "neutral", label: `${stats.answered}/${stats.total}` };
   }
   marks.checklist = { tone: progress.done === progress.total && progress.total ? "success" : "neutral", label: `${progress.done}/${progress.total}` };
   if (notesChanged(round, notesFormValue)) marks.notes = { tone: "warning", label: "Unsaved" };
@@ -150,7 +155,23 @@ function InterviewPrepPage({ applicationId, roundId = null, onBack, onViewAnalys
 
   let body;
   if (practice) {
-    body = <PracticeMode questions={data.questions} initialSet={practice.set} editable={editable} onSavePracticed={savePracticed} onClose={() => setPractice(null)} />;
+    body = (
+      <PracticeMode
+        questions={data.questions}
+        initialSet={practice.set}
+        editable={editable}
+        onSavePracticed={savePracticed}
+        onSaveAnswer={(question, text) => {
+          const latest = prep.data.questions.find((item) => item.id === question.id);
+          return latest ? prep.updateQuestion(latest, { answer: text }) : Promise.resolve({ ok: false, error: "This question was deleted." });
+        }}
+        onTextChange={setPracticeText}
+        onClose={() => {
+          setPractice(null);
+          setPracticeText(false);
+        }}
+      />
+    );
   } else if (section === "overview") {
     body = <OverviewSection data={data} round={round} now={now} onOpen={openSection} onPractice={(set) => setPractice({ set })} />;
   } else if (section === "research") {
@@ -185,6 +206,36 @@ function InterviewPrepPage({ applicationId, roundId = null, onBack, onViewAnalys
     body = <NotesSection key={round?.id || "none"} round={round} form={notesFormValue} onFormChange={setNotesForm} editable={editable} prep={prep} now={now} />;
   }
 
+  // Practising: a focused view without the workspace header and menu.
+  if (practice) {
+    return (
+      <div className="prep-page iq-page is-practicing">
+        <p className="iq-practice-context">
+          Practicing for <strong>{application.title || "Untitled position"}</strong>
+          {application.company ? ` at ${application.company}` : ""}
+        </p>
+        {prep.error && (
+          <p className="detail-notice tone-warning" role="alert">
+            <AlertCircle size={16} aria-hidden="true" /> {prep.error}
+          </p>
+        )}
+        <div className="prep-content iq-practice-content" ref={contentRef}>
+          {body}
+        </div>
+        <ConfirmDialog
+          open={leaveAsk}
+          title="Leave without saving?"
+          message="You have unsaved answers, notes or practice text. They are kept only on this page and will be lost."
+          confirmLabel="Leave and discard"
+          cancelLabel="Stay"
+          tone="danger"
+          onConfirm={leave}
+          onCancel={() => setLeaveAsk(false)}
+        />
+      </div>
+    );
+  }
+
   return (
     <div className="prep-page iq-page">
       <InterviewPrepHeader
@@ -215,7 +266,7 @@ function InterviewPrepPage({ applicationId, roundId = null, onBack, onViewAnalys
       <ConfirmDialog
         open={leaveAsk}
         title="Leave without saving?"
-        message="You have unsaved answers or notes. They are kept only on this page and will be lost."
+        message="You have unsaved answers, notes or practice text. They are kept only on this page and will be lost."
         confirmLabel="Leave and discard"
         cancelLabel="Stay"
         tone="danger"

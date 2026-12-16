@@ -125,7 +125,10 @@ test("section navigation: list with aria-current plus a labelled select for phon
   const html = renderToHtml(Nav, { sections: PREP_SECTIONS, current: "personal", onSelect: noop });
   assert.match(html, /<nav class="prep-nav" aria-label="Preparation sections">/);
   assert.match(html, /is-current" aria-current="step">.*Personal information/);
-  assert.match(html, /<label for="([^"]+)">Section<\/label><select id="\1">/);
+  assert.match(html, /<label for="([^"]+)">Section<\/label><\/div><select id="\1"/);
+  const marked = renderToHtml(Nav, { sections: PREP_SECTIONS, current: "personal", onSelect: noop, marks: { personal: { tone: "warning", label: "Unsaved" }, answers: { tone: "warning", label: "Unsaved" } } });
+  assert.match(marked, /Section<\/label><span class="prep-nav-mark tone-warning">Unsaved<\/span>/, "the current section's mark sits outside the select");
+  assert.match(marked, /Unsaved changes in AI application answers\./, "other unsaved sections are named in full");
   assert.equal((html.match(/<option/g) || []).length, PREP_SECTIONS.length);
 });
 

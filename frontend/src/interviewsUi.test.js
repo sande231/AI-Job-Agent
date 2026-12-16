@@ -35,7 +35,7 @@ function sample() {
   );
 }
 
-test("calendar: month grid, today, '+N more', date-only shown as all day, keyboard focus", async () => {
+test("calendar: month grid, today, '+N more', date-only says Time not set, full details on focus, legend", async () => {
   const Calendar = await compileComponent(here("components/interviews/InterviewCalendar.jsx"));
   const html = renderToHtml(Calendar, { items: sample(), month: monthStart(NOW), onMonthChange: noop, selected: "2026-12-20", onSelect: noop, now: NOW, onOpen: noop, onAction: noop, isBusy: () => false, phone: false });
   assert.match(html, /role="grid"/);
@@ -43,9 +43,14 @@ test("calendar: month grid, today, '+N more', date-only shown as all day, keyboa
   assert.equal((html.match(/role="gridcell"/g) || []).length, 42);
   assert.match(html, /aria-current="date"/, "today is marked");
   assert.match(html, /\+1 more/, "three interviews on one day: two shown, then +1 more");
-  assert.match(html, /All day Example Co 5/, "a date without a time is never given one");
+  assert.match(html, /is-untimed" title="Time not set - Example Co 5[^"]*"><span class="iv-chip-time">Time not set<\/span><span class="iv-chip-name">Example Co 5<\/span>/, "a date without a time is never given one");
+  assert.doesNotMatch(html, /All day|all day/i, "never shown as an all-day interview");
+  assert.match(html, /class="iv-day-popover" aria-hidden="true">/, "hover or focus shows the day in full");
+  assert.match(html, /aria-label="What the calendar colors mean"/);
+  for (const label of ["Scheduled", "Completed", "Cancelled \\(crossed out\\)", "Time not set \\(dashed\\)"]) assert.match(html, new RegExp(label));
   assert.equal((html.match(/tabindex="0"/g) || []).length, 1, "one focusable day (roving focus)");
-  assert.match(html, /aria-label="Sunday, December 20, 2026, 3 interviews"/);
+  assert.match(html, /aria-label="Sunday, December 20, 2026, 3 interviews: 9:00 AM - Example Co 1 \(Data Intern 1\); 11:00 AM - Example Co 2 \(Data Intern 2\); 3:30 PM - Example Co 3 \(Data Intern 3\)"/, "the day's label names every interview");
+  assert.match(html, /aria-label="[^"]*: Time not set - Example Co 5/, "and says when a time is not set");
   assert.match(html, /Previous month/);
   assert.match(html, /Today/);
   // The agenda of the selected day lists all three.
@@ -68,7 +73,7 @@ test("list: groups in order, a past interview asks for its outcome (never 'compl
   assert.match(html, /Meeting link \(meet\.example\.org\)/, "only the host is shown on the card");
   assert.doesNotMatch(html, /meet\.example\.org\/room/);
   assert.match(html, /4 of 9 prep tasks/);
-  assert.match(html, /Fri, Dec 18 · time not set/);
+  assert.match(html, /Fri, Dec 18 · Time not set/);
 });
 
 test("summary cards explain how each number is counted", async () => {
@@ -88,7 +93,8 @@ test("details drawer: facts, reminder info, confirmed actions, no automatic link
   const upcoming = renderToHtml(Drawer, { ...props, item: items.find((item) => item.key === "r11") });
   assert.match(upcoming, /role="dialog"/);
   assert.match(upcoming, /rel="noopener noreferrer"/, "the user's own link opens only on click, in a new tab");
-  assert.match(upcoming, /Email reminders are off/);
+  assert.match(upcoming, /Email reminders are turned off/);
+  assert.doesNotMatch(upcoming, /ENABLE_EMAIL_SCHEDULER|backend\/\.env/, "no developer settings in user messages");
   assert.match(upcoming, /You can record the outcome once the interview time has passed/);
   assert.doesNotMatch(upcoming, /Record outcome</, "no outcome before the interview");
   assert.match(upcoming, /Cancel interview/);

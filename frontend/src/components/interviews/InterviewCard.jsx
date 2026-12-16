@@ -1,6 +1,6 @@
 import { MapPin, Video } from "lucide-react";
 
-import { itemCompany, itemTitle, meetingText, nextAction, roundName, safeMeetingLink, typeLabel } from "../../interviews";
+import { extraTypeLabel, itemCompany, itemTitle, meetingText, nextAction, roundName, safeMeetingLink } from "../../interviews";
 import CompanyMark from "../discover/CompanyMark";
 import Button from "../ui/Button";
 import { ItemWhen, PrepMeter, StateBadge } from "./InterviewBits";
@@ -26,10 +26,10 @@ function InterviewCard({ item, now, onOpen, onAction, busy = false, compact = fa
           {itemCompany(item)}
           <span aria-hidden="true"> · </span>
           {roundName(item)}
-          {item.round && (
+          {extraTypeLabel(item.round) && (
             <>
               <span aria-hidden="true"> · </span>
-              {typeLabel(item.round.interview_type)}
+              {extraTypeLabel(item.round)}
             </>
           )}
         </p>

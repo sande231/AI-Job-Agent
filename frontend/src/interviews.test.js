@@ -26,6 +26,8 @@ import {
   nextAction,
   relativeText,
   reminderInfo,
+  extraTypeLabel,
+  typeLabel,
   removeChip,
   rescheduleSummary,
   roundMoment,
@@ -232,7 +234,7 @@ test("midnight boundaries in the local time zone", () => {
 
 test("dates are shown without inventing a time", () => {
   assert.equal(formatWhen(null, NOW), "Date not scheduled");
-  assert.equal(formatWhen(applicationMoment("2026-12-18"), NOW), "Fri, Dec 18 · time not set");
+  assert.equal(formatWhen(applicationMoment("2026-12-18"), NOW), "Fri, Dec 18 · Time not set");
   assert.equal(formatWhen(roundMoment({ scheduled_at: "2026-12-18 14:00:00" }, ""), NOW), "Fri, Dec 18, 2:00 PM");
   assert.equal(formatWhen(applicationMoment("2027-01-04 09:00"), NOW), "Mon, Jan 4, 2027, 9:00 AM");
   assert.match(formatWhen(applicationMoment("soon"), NOW), /not a date this app can read/);
@@ -289,5 +291,12 @@ test("reminder information comes from the reminder log only", () => {
   const item = sample().find((entry) => entry.key === "r12");
   assert.equal(reminderInfo({ ...item, reminders: [] }, false).tone, "neutral");
   assert.match(reminderInfo({ ...item, reminders: [{ interview_date: `${key(1)} 09:00:00`, reminder_type: "24_hour", sent_at: "2026-12-16 09:00:00" }] }, true).text, /was sent/);
-  assert.match(reminderInfo({ ...item, reminders: [] }, true).text, /about 24 hours before/);
+  assert.match(reminderInfo({ ...item, reminders: [] }, true).text, /about 24 hours before/); assert.doesNotMatch(reminderInfo({ ...item, reminders: [] }, false).text, /ENABLE_|\.env|scheduler/);
+});
+
+test("a type already named by the round is not repeated", () => {
+  assert.equal(extraTypeLabel({ round_label: "Technical interview", interview_type: "technical" }), "");
+  assert.equal(extraTypeLabel({ round_label: "Recruiter call", interview_type: "phone" }), typeLabel("phone"));
+  assert.equal(extraTypeLabel({ round_label: "", interview_type: "other" }), "");
+  assert.equal(extraTypeLabel(null), "");
 });

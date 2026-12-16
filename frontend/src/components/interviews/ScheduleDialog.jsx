@@ -70,6 +70,8 @@ function ScheduleDialog({ mode, initial, round = null, application = null, sched
   const dirty = JSON.stringify(form) !== JSON.stringify(initial);
 
   const options = schedulableOptions(schedulable);
+  // A phone's select cannot show a long title in full: say it below.
+  const chosenOption = options.find((option) => String(option.id) === String(form.applicationId));
   const chosen = mode === "create" ? schedulable.find((entry) => String(entry.id) === String(form.applicationId)) || null : application;
   const statusNotice = mode === "edit" ? "" : statusChangeNotice(chosen);
   const creating = mode !== "edit";
@@ -190,7 +192,7 @@ function ScheduleDialog({ mode, initial, round = null, application = null, sched
           </p>
 
           {mode === "create" ? (
-            <Field id={`${id}-applicationId`} label="Application" error={visibleErrors.applicationId} hint={options.length ? "Only applications you have submitted are listed." : ""}>
+            <Field id={`${id}-applicationId`} label="Application" error={visibleErrors.applicationId} hint={chosenOption ? `Selected: ${chosenOption.label} (${chosenOption.status})` : options.length ? "Only applications you have submitted are listed." : ""}>
               <select {...input("applicationId", { hint: true })} data-autofocus>
                 <option value="">Choose an application</option>
                 {options.map((option) => (

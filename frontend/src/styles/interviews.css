@@ -169,7 +169,7 @@
 }
 
 .iv-day {
-  height: 104px;
+  height: 116px;
   padding: 0;
   border: 1px solid var(--color-border);
   vertical-align: top;
@@ -235,17 +235,29 @@
 }
 
 .iv-chip {
-  overflow: hidden;
-  padding: 1px 6px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 2px 6px;
   border-left: 3px solid var(--color-primary);
   border-radius: 4px;
   background: var(--color-primary-soft);
   color: var(--color-primary-active);
   font-size: 11px;
-  font-weight: 600;
-  line-height: 18px;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.iv-chip-time {
+  font-weight: 700;
   white-space: nowrap;
+}
+
+.iv-chip-name {
+  overflow: hidden;
+  font-weight: 500;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .iv-chip.is-completed {
@@ -259,6 +271,13 @@
   background: var(--color-subtle);
   color: var(--color-text-secondary);
   text-decoration: line-through;
+}
+
+/* Date saved without a time: dashed, never shown as "all day". */
+.iv-chip.is-untimed {
+  border: 1px dashed currentColor;
+  border-left-width: 3px;
+  border-left-style: dashed;
 }
 
 .iv-chip-more {
@@ -281,6 +300,97 @@
 
 .iv-dot.is-cancelled {
   background: var(--color-border-strong);
+}
+
+.iv-dot.is-completed {
+  background: var(--color-success);
+}
+
+.iv-dot.is-untimed {
+  border: 1.5px solid var(--color-primary);
+  background: transparent;
+}
+
+/* Every interview of a day, in full, on hover or keyboard focus. */
+.iv-day {
+  position: relative;
+}
+
+.iv-day-popover {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% - 6px);
+  left: 6px;
+  display: none;
+  width: max(240px, 160%);
+  max-width: 320px;
+  padding: var(--space-1) var(--space-1-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-lg, 0 8px 24px rgb(15 23 42 / 0.16));
+  color: var(--color-text);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+.iv-grid tr > td:nth-child(n + 5) .iv-day-popover {
+  right: 6px;
+  left: auto;
+}
+
+.iv-grid tbody tr:nth-child(n + 5) .iv-day-popover {
+  top: auto;
+  bottom: calc(100% - 6px);
+}
+
+.iv-day-popover ul {
+  display: grid;
+  gap: 4px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.iv-day-popover li.is-cancelled {
+  color: var(--color-text-secondary);
+  text-decoration: line-through;
+}
+
+@media (hover: hover) {
+  .iv-day:hover .iv-day-popover {
+    display: block;
+  }
+}
+
+.iv-day:has(.iv-day-button:focus-visible) .iv-day-popover {
+  display: block;
+}
+
+.iv-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-0-5) var(--space-2);
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  list-style: none;
+}
+
+.iv-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.iv-legend-swatch.iv-chip {
+  display: inline-block;
+  width: 18px;
+  height: 12px;
+  padding: 0;
+  text-decoration: none;
 }
 
 .iv-calendar-hint {
@@ -1100,7 +1210,8 @@
 
 .iq-summary {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  /* Six facts: 3 x 2 on wide screens, 2 x 3 on phones - none sits alone. */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-1-5);
   width: 100%;
   margin: 0;
@@ -1274,4 +1385,188 @@
     min-width: 0;
     width: 100%;
   }
+}
+
+/* ---------- Focused practice (Phase 2F.0) ---------- */
+
+.iq-page.is-practicing {
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.iq-practice-context {
+  margin: 0 0 var(--space-1-5);
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.iq-practice-top {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  margin-bottom: calc(var(--space-1) * -1);
+}
+
+.iq-practice.is-running .field {
+  width: 100%;
+}
+
+.iq-practice-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-0-5);
+}
+
+.iq-timer.is-paused {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-active);
+}
+
+.iq-practice-controls {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: var(--space-1);
+  width: 100%;
+  padding-top: var(--space-1-5);
+  border-top: 1px solid var(--color-border);
+}
+
+.iq-summary-title {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-base);
+}
+
+.iq-overall {
+  width: 100%;
+  margin: 0;
+  padding: var(--space-1) var(--space-1-5);
+  border-radius: var(--radius-md);
+  background: var(--color-subtle);
+  font-size: var(--text-sm);
+}
+
+.iq-session-list {
+  display: grid;
+  gap: var(--space-1);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.iq-session-item {
+  padding: var(--space-1) var(--space-1-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.iq-session-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.iq-session-question {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.iq-session-text summary {
+  margin-top: var(--space-0-5);
+  color: var(--color-primary);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.iq-session-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+@media (max-width: 767px) {
+  .iq-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* The question controls stay reachable above the bottom navigation. */
+  .iq-practice-controls {
+    position: sticky;
+    bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom));
+    z-index: 5;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0 calc(var(--space-2) * -1) calc(var(--space-2) * -1);
+    padding: var(--space-1) var(--space-2) var(--space-1-5);
+    width: calc(100% + var(--space-2) * 2);
+    background: var(--color-card);
+    box-shadow: 0 -6px 16px rgb(15 23 42 / 0.08);
+  }
+
+  .iq-session-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .iq-session-row .detail-muted {
+    grid-column: 2;
+  }
+}
+
+/* ---------- Long text, drawer header, round select (Phase 2F.0) ---------- */
+
+.iv-longtext.is-clamped .iv-pre {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--iv-lines, 6);
+}
+
+.iv-longtext-toggle {
+  margin-top: 4px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.iv-longtext-toggle:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* A long title never runs under the close button. */
+.iv-drawer .app-drawer-heading {
+  padding-right: 52px;
+}
+
+.iq-round-chosen {
+  display: block;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+
+.iq-round-select .field-input {
+  max-width: 100%;
+}
+
+.iq-ask-flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.iq-ask-earlier {
+  padding: var(--space-1) var(--space-1-5);
+  border-radius: var(--radius-md);
+  background: var(--color-subtle);
+}
+
+.iq-ask-card.is-priority {
+  border-left: 3px solid var(--color-warning);
 }

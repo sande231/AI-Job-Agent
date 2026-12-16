@@ -1,6 +1,6 @@
 import { AlertCircle, ArrowLeft, ArrowRight, BellRing, CalendarClock, ExternalLink, FileText, ListChecks, MapPin, Play, Search, Video } from "lucide-react";
 
-import { formatWhen, originalZoneText, outcomeLabel, reminderInfo, relativeText, roundMoment, safeMeetingLink, typeLabel, hasPassed } from "../../interviews";
+import { formatDayLabel, formatWhen, originalZoneText, outcomeLabel, reminderInfo, relativeText, roundMoment, safeMeetingLink, typeLabel, hasPassed } from "../../interviews";
 import { PREP_SECTIONS, RESEARCH_PROMPTS, questionStats, prepNextSteps, requirementLines, skillsInDescription } from "../../interviewPrep";
 import { initials } from "../../ui";
 import Button from "../ui/Button";
@@ -54,15 +54,20 @@ export function InterviewPrepHeader({ application, round, rounds, onRound, now, 
           <div className="prep-header-actions">
             <label className="iq-round-select">
               <span className="field-label">Interview round</span>
-              <select className="field-input" value={round?.id || ""} onChange={(event) => onRound(Number(event.target.value))}>
+              <select className="field-input" value={round?.id || ""} aria-describedby="iq-round-chosen" onChange={(event) => onRound(Number(event.target.value))}>
                 {choices.map((item) => (
                   <option key={item.id} value={item.id}>
-                    Round {item.round_number}
-                    {item.round_label ? `: ${item.round_label}` : ""} - {formatWhen(roundMoment(item), now)}
-                    {item.state === "cancelled" ? " (cancelled)" : ""}
+                    {roundOptionText(item, now)}
                   </option>
                 ))}
               </select>
+              {round && (
+                <span id="iq-round-chosen" className="field-hint iq-round-chosen">
+                  {round.round_label ? `${round.round_label} · ` : ""}
+                  {formatWhen(roundMoment(round), now)}
+                  {round.state === "cancelled" ? " · cancelled" : ""}
+                </span>
+              )}
             </label>
           </div>
         )}
@@ -70,6 +75,14 @@ export function InterviewPrepHeader({ application, round, rounds, onRound, now, 
       {progress}
     </header>
   );
+}
+
+// Short enough for a phone's select; the full name and time are shown
+// below it.
+function roundOptionText(item, now) {
+  const moment = roundMoment(item);
+  const day = moment && !moment.invalid ? formatDayLabel(moment.date, now) : "no date";
+  return `Round ${item.round_number} · ${day}${item.state === "cancelled" ? " (cancelled)" : ""}`;
 }
 
 // ---------------------------------------------------------------- overview

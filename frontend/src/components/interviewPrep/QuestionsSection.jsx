@@ -1,11 +1,12 @@
 import { useId, useState } from "react";
 import { AlertTriangle, ChevronsDownUp, ChevronsUpDown, ListPlus, MessageSquarePlus, Play, Sparkles } from "lucide-react";
 
-import { AI_NOT_SENT, AI_SENT, CATEGORY_LABELS, LIMITS, draftChanged, questionStats, questionsFor } from "../../interviewPrep";
+import { AI_NOT_SENT, AI_SENT, CATEGORY_LABELS, LIMITS, askStats, draftChanged, questionStats, questionsFor, sortAskQuestions } from "../../interviewPrep";
 import Button from "../ui/Button";
 import EmptyState from "../ui/EmptyState";
 import PrepSection from "../preparation/PrepSection";
 import AiConfirmDialog from "./AiConfirmDialog";
+import AskQuestionCard from "./AskQuestionCard";
 import QuestionCard from "./QuestionCard";
 
 const PAGE = 30;
@@ -19,6 +20,10 @@ function QuestionsSection({ id, title, description, categories, prep, drafts, on
   const formId = useId();
   const questions = questionsFor(prep.data.questions, categories);
   const stats = questionStats(questions);
+  // Questions the candidate asks the interviewer: no answers, own counts.
+  const asking = categories.length === 1 && categories[0] === "ask";
+  const ask = askStats(questions);
+  const practicable = asking ? ask.total : stats.total;
   const [filter, setFilter] = useState("");
   const [expanded, setExpanded] = useState(() => new Set());
   const [limit, setLimit] = useState(PAGE);
@@ -28,7 +33,11 @@ function QuestionsSection({ id, title, description, categories, prep, drafts, on
   const [aiOpen, setAiOpen] = useState(false);
   const [aiError, setAiError] = useState("");
 
-  const shown = filter ? questions.filter((question) => question.category === filter) : questions;
+  const shown = asking
+    ? sortAskQuestions(filter === "saved" ? questions.filter((question) => question.saved_for_interview) : filter === "open" ? questions.filter((question) => !question.asked) : questions)
+    : filter
+      ? questions.filter((question) => question.category === filter)
+      : questions;
   // Cards with unsaved text always stay open.
   const isOpen = (question) => expanded.has(question.id) || draftChanged(question, drafts[question.id]);
   const toggle = (question) =>
@@ -89,9 +98,9 @@ function QuestionsSection({ id, title, description, categories, prep, drafts, on
       title={title}
       description={description}
       actions={
-        stats.total > 0 ? (
+        practicable > 0 ? (
           <Button variant="secondary" size="sm" icon={Play} onClick={() => onPractice(id)}>
-            Practice these
+            {asking ? "Rehearse asking these" : "Practice these"}
           </Button>
         ) : null
       }
@@ -99,7 +108,9 @@ function QuestionsSection({ id, title, description, categories, prep, drafts, on
       {children}
 
       <p className="iq-stats" aria-live="polite">
-        {stats.total} question{stats.total === 1 ? "" : "s"} · {stats.answered} with an answer · {stats.practiced} practiced
+        {asking
+          ? `${ask.total} question${ask.total === 1 ? "" : "s"} · ${ask.saved} saved for the interview · ${ask.priority} priority · ${ask.asked} asked`
+          : `${stats.total} question${stats.total === 1 ? "" : "s"} · ${stats.answered} with an answer · ${stats.practiced} practiced`}
       </p>
 
       {editable && (
@@ -118,7 +129,10 @@ function QuestionsSection({ id, title, description, categories, prep, drafts, on
               <label className="field-label" htmlFor={`${formId}-text`}>
                 Add your own question
               </label>
-              <input id={`${formId}-text`} className="field-input" type="text" maxLength={LIMITS.question} value={newText} onChange={(event) => setNewText(event.target.value)} placeholder="For example: Tell me about a time you disagreed with a teammate." />
+              <input id={`${formId}-text`} className="field-input" type="text" maxLength={LIMITS.question} value={newText} onChange={(event) => setNewText(event.target.value)} placeholder="Type a question" aria-describedby={`${formId}-example`} />
+              <span id={`${formId}-example`} className="field-hint">
+                {asking ? "Example: What does success look like in the first three months?" : "Example: Tell me about a time you disagreed with a teammate."}
+              </span>
             </div>
             {categories.length > 1 && (
               <div className="field">
@@ -153,6 +167,20 @@ function QuestionsSection({ id, title, description, categories, prep, drafts, on
       ) : (
         <>
           <div className="iq-toolbar">
+            {asking && (
+              <div className="iq-filter" role="group" aria-label="Show questions">
+                {[
+                  { id: "", label: "All", count: questions.length },
+                  { id: "saved", label: "Saved for interview", count: ask.saved },
+                  { id: "open", label: "Not asked yet", count: ask.total - ask.asked },
+                ].map((option) => (
+                  <button key={option.id || "all"} type="button" className={`filter-chip is-toggle${filter === option.id ? " is-active" : ""}`} aria-pressed={filter === option.id} onClick={() => setFilter(option.id)}>
+                    {option.label}
+                    <span className="iq-filter-count">{option.count}</span>
+                  </button>
+                ))}
+              </div>
+            )}
             {categories.length > 1 && (
               <div className="iq-filter" role="group" aria-label="Show question type">
                 {[{ id: "", label: "All" }, ...categories.map((category) => ({ id: category, label: CATEGORY_LABELS[category] }))].map((option) => (
@@ -175,6 +203,23 @@ function QuestionsSection({ id, title, description, categories, prep, drafts, on
           <ul className="iq-list">
             {shown.slice(0, limit).map((question) => (
               <li key={question.id}>
+                {question.category === "ask" ? (
+                  <AskQuestionCard
+                    question={question}
+                    draft={drafts[question.id]}
+                    onDraft={(draft) => onDraft(question.id, draft)}
+                    expanded={isOpen(question)}
+                    onToggle={() => toggle(question)}
+                    editable={editable}
+                    busy={prep.isPending(`q-${question.id}`)}
+                    onUpdate={(changes) => prep.updateQuestion(question, changes)}
+                    onDelete={async () => {
+                      const result = await prep.deleteQuestion(question);
+                      if (result.ok) onDraft(question.id, null);
+                      return result;
+                    }}
+                  />
+                ) : (
                 <QuestionCard
                   question={question}
                   draft={drafts[question.id]}
@@ -195,6 +240,7 @@ function QuestionsSection({ id, title, description, categories, prep, drafts, on
                     return result;
                   }}
                 />
+                )}
               </li>
             ))}
           </ul>

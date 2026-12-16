@@ -47,7 +47,7 @@ export const STAR_PARTS = [
   { id: "result", label: "Result", hint: "What happened? Use only real results; leave a [placeholder] if you need to check a number." },
 ];
 
-export const LIMITS = { question: 300, answer: 8000, star_part: 2000, notes: 5000, questions_asked: 5000, topics_to_improve: 5000, next_steps: 2000, thank_you_draft: 5000 };
+export const LIMITS = { question: 300, answer: 8000, interviewer_response: 5000, star_part: 2000, notes: 5000, questions_asked: 5000, topics_to_improve: 5000, next_steps: 2000, thank_you_draft: 5000 };
 
 export function sectionIndex(id) {
   const index = PREP_SECTIONS.findIndex((section) => section.id === id);
@@ -103,8 +103,10 @@ export function cleanStar(star) {
   return result;
 }
 
+// Progress counts questions the candidate answers; questions to ask the
+// interviewer have no answer and are counted by askStats instead.
 export function questionStats(questions) {
-  const list = questions || [];
+  const list = (questions || []).filter((question) => question.category !== "ask");
   return {
     total: list.length,
     answered: list.filter(hasAnswer).length,
@@ -114,8 +116,25 @@ export function questionStats(questions) {
 }
 
 // A draft differs from what is saved (text or STAR).
+export function askStats(questions) {
+  const list = (questions || []).filter((question) => question.category === "ask");
+  return {
+    total: list.length,
+    saved: list.filter((question) => question.saved_for_interview).length,
+    priority: list.filter((question) => question.priority).length,
+    asked: list.filter((question) => question.asked).length,
+  };
+}
+
+// Priority first, then saved for the interview, then the rest (stable).
+export function sortAskQuestions(questions) {
+  const rank = (question) => (question.priority ? 0 : question.saved_for_interview ? 1 : 2);
+  return [...(questions || [])].sort((a, b) => rank(a) - rank(b));
+}
+
 export function draftChanged(question, draft) {
   if (!draft) return false;
+  if ((draft.interviewer_response ?? question.interviewer_response ?? "") !== (question.interviewer_response ?? "")) return true;
   if ((draft.answer ?? question.answer ?? "") !== (question.answer ?? "")) return true;
   return JSON.stringify(cleanStar(draft.star ?? question.star)) !== JSON.stringify(cleanStar(question.star));
 }
@@ -184,11 +203,11 @@ export function skillsInDescription(skills, description) {
 // ---------------------------------------------------------------- practice
 
 export const PRACTICE_SETS = [
-  { id: "all", label: "All questions" },
+  { id: "all", label: "All questions you answer" },
   { id: "unpracticed", label: "Not practiced yet" },
   { id: "behavioral", label: "Behavioral" },
   { id: "technical", label: "Technical & role-specific" },
-  { id: "ask", label: "Questions to ask" },
+  { id: "ask", label: "Questions to ask (rehearse asking them)" },
 ];
 
 export const TIMER_CHOICES = [
@@ -198,46 +217,107 @@ export const TIMER_CHOICES = [
   { id: 180, label: "3 minutes" },
 ];
 
+// Questions to ask the interviewer are not answered by the candidate, so
+// they are only practiced in their own set.
 export function practiceQuestions(questions, set) {
   const list = questions || [];
-  if (set === "unpracticed") return list.filter((question) => !question.practiced);
+  const answered = list.filter((question) => question.category !== "ask");
+  if (set === "unpracticed") return answered.filter((question) => !question.practiced);
   if (SECTION_CATEGORIES[set]) return questionsFor(list, SECTION_CATEGORIES[set]);
-  return list;
+  return answered;
 }
 
-// A practice session lives in memory only. Each entry: {id, seconds,
-// outcome: "practiced" | "skipped"}.
-export function startSession(questions, set, timer = 0, startedAt = Date.now()) {
-  return { set, timer, order: practiceQuestions(questions, set).map((question) => question.id), index: 0, entries: [], startedAt, questionStartedAt: startedAt, finished: false };
+// A practice session lives in this page's memory only: it is never
+// stored or sent. entries: {questionId: {outcome: null | "practiced" |
+// "skipped", seconds, text}}. text is what the candidate typed while
+// practising; moving between questions keeps it, and running out of
+// time never clears it.
+export function startSession(questions, set, timer = 0, startedAt = Date.now(), { ids, texts } = {}) {
+  const known = new Set((questions || []).map((question) => question.id));
+  const order = ids ? ids.filter((id) => known.has(id)) : practiceQuestions(questions, set).map((question) => question.id);
+  const entries = Object.fromEntries(order.map((id) => [id, { outcome: null, seconds: 0, text: texts?.[id] || "" }]));
+  const practicedBefore = (questions || []).filter((question) => question.practiced && order.includes(question.id)).map((question) => question.id);
+  return { set, timer, order, index: 0, entries, startedAt, questionStartedAt: startedAt, paused: false, finished: order.length === 0, practicedBefore };
 }
 
+export function currentQuestionId(session) {
+  return session.order[session.index];
+}
+
+// Seconds spent on the current question (all visits), paused time excluded.
+export function questionSeconds(session, now = Date.now()) {
+  const entry = session.entries[currentQuestionId(session)];
+  const base = entry?.seconds || 0;
+  if (session.paused || session.finished) return base;
+  return base + Math.max(0, Math.floor((now - session.questionStartedAt) / 1000));
+}
+
+function commitTime(session, now) {
+  const id = currentQuestionId(session);
+  if (session.finished || session.paused || id === undefined) return { ...session, questionStartedAt: now };
+  const add = Math.max(0, Math.round((now - session.questionStartedAt) / 1000));
+  const entry = session.entries[id];
+  return { ...session, entries: { ...session.entries, [id]: { ...entry, seconds: entry.seconds + add } }, questionStartedAt: now };
+}
+
+// Move to another question; outcome (optional) is recorded for the one
+// being left. Going past the last question finishes the session.
+export function goTo(session, index, now = Date.now(), outcome = null) {
+  if (session.finished) return session;
+  let next = commitTime(session, now);
+  const id = currentQuestionId(next);
+  if (outcome && id !== undefined) next = { ...next, entries: { ...next.entries, [id]: { ...next.entries[id], outcome } } };
+  if (index >= next.order.length) return { ...next, finished: true, paused: false };
+  return { ...next, index: Math.max(0, index), questionStartedAt: now };
+}
+
+export const answerAndNext = (session, now = Date.now()) => goTo(session, session.index + 1, now, "practiced");
+export const skipAndNext = (session, now = Date.now()) => goTo(session, session.index + 1, now, "skipped");
+export const previousQuestion = (session, now = Date.now()) => goTo(session, session.index - 1, now);
+
+// Kept for older callers: answer or skip, then go on.
 export function recordAnswer(session, outcome, at = Date.now()) {
-  if (session.finished || session.index >= session.order.length) return session;
-  const seconds = Math.max(0, Math.round((at - session.questionStartedAt) / 1000));
-  const entries = [...session.entries, { id: session.order[session.index], seconds, outcome }];
-  const index = session.index + 1;
-  return { ...session, entries, index, questionStartedAt: at, finished: index >= session.order.length };
+  return goTo(session, session.index + 1, at, outcome);
 }
 
-export function finishSession(session) {
-  return { ...session, finished: true };
+export function pauseSession(session, now = Date.now()) {
+  if (session.paused || session.finished) return session;
+  return { ...commitTime(session, now), paused: true };
 }
 
-// Facts only: counts and time. No score.
+export function resumeSession(session, now = Date.now()) {
+  return session.paused ? { ...session, paused: false, questionStartedAt: now } : session;
+}
+
+export function setPracticeText(session, id, text) {
+  if (!session.entries[id]) return session;
+  return { ...session, entries: { ...session.entries, [id]: { ...session.entries[id], text: String(text ?? "") } } };
+}
+
+export function finishSession(session, now = Date.now()) {
+  if (session.finished) return session;
+  return { ...commitTime(session, now), finished: true, paused: false };
+}
+
+// Facts only: counts and time for THIS session. No score. Questions
+// already marked practiced before the session are reported separately
+// and are not counted again.
 export function sessionSummary(session) {
-  const practiced = session.entries.filter((entry) => entry.outcome === "practiced");
-  const totalSeconds = session.entries.reduce((sum, entry) => sum + entry.seconds, 0);
-  const overTime = session.timer ? practiced.filter((entry) => entry.seconds > session.timer).length : 0;
+  const list = session.order.map((id) => ({ id, ...session.entries[id] }));
+  const practiced = list.filter((entry) => entry.outcome === "practiced");
+  const before = new Set(session.practicedBefore || []);
   return {
-    inSet: session.order.length,
-    seen: session.entries.length,
+    inSet: list.length,
     practiced: practiced.length,
-    skipped: session.entries.filter((entry) => entry.outcome === "skipped").length,
-    notReached: session.order.length - session.entries.length,
-    totalSeconds,
+    skipped: list.filter((entry) => entry.outcome === "skipped").length,
+    notReached: list.filter((entry) => !entry.outcome).length,
+    totalSeconds: list.reduce((sum, entry) => sum + entry.seconds, 0),
     averageSeconds: practiced.length ? Math.round(practiced.reduce((sum, entry) => sum + entry.seconds, 0) / practiced.length) : 0,
-    overTime,
+    overTime: session.timer ? practiced.filter((entry) => entry.seconds > session.timer).length : 0,
     practicedIds: practiced.map((entry) => entry.id),
+    newlyPracticedIds: practiced.filter((entry) => !before.has(entry.id)).map((entry) => entry.id),
+    skippedIds: list.filter((entry) => entry.outcome === "skipped").map((entry) => entry.id),
+    practicedBefore: before.size,
   };
 }
 
