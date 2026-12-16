@@ -1,7 +1,8 @@
 # AI Job Agent — Project Handoff
 
-> **Status (2026-12-16): Phase 2F is complete** on `phase2-ui-redesign`
-> (local only), waiting for visual review; see "Phase 2F" below.
+> **Status (2026-12-16): Phase 2G in progress** on `phase2-ui-redesign`
+> (local only); see the "Phase 2G" progress log below. Phase 2F is
+> complete.
 > Earlier status: **(2026-12-15): Phase 1 is complete** on the local branch
 > `safety-fixes` (not pushed, not merged). Start with §30, "Phase 1
 > complete": results, test rules, review findings and the proposed
@@ -1834,6 +1835,28 @@ Screenshots (synthetic data, outside the repo):
 6. Fixed in Phase 2F: the Profile "Missing" style is now above AA
    contrast.
 7. Phase 2D known issues 1-5 still apply.
+
+## Phase 2G (in progress, 2026-12-16): polish, correctness, cleanup, GitHub readiness
+
+Progress log (updated after each step so an interrupted session can
+resume). Branch `phase2-ui-redesign`, local only. Start: `be8806c`,
+clean tree; baseline 787 backend / 400 frontend tests pass, lint 0,
+build OK (main chunk 474.65 kB).
+
+- [x] 1. Backups: `~/AI-Job-Agent-backups/AI-Job-Agent-all-branches.20261216-184217.before-phase2g.bundle`
+  (all branches; verified; restored to a temp clone, HEAD and tree
+  match) and `applications.db.20261216-184230.before-phase2g` (SQLite
+  backup API from a read-only connection; integrity_check ok).
+- [ ] 2. Profile correctness (empty state, dates)
+- [ ] 3. AI factual accuracy
+- [ ] 4. Resume import duplicates and wording
+- [ ] 5. Success, error and unsaved states
+- [ ] 6. Interview count consistency
+- [ ] 7-8. Mobile and desktop polish
+- [ ] 9. Preference audit
+- [ ] 10. Legacy cleanup
+- [ ] 11-13. Privacy, workflow regression, performance and accessibility
+- [ ] 14-16. Full tests, screenshots, GitHub readiness
 
 ## Phase 2F (2026-12-16): Profile & Resume redesign
 
