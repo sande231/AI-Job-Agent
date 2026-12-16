@@ -1637,6 +1637,202 @@ Screenshots (synthetic data, outside the repo):
 5. Phase 2C issues 1, 2, 4 and 6 still apply; issue 5 is resolved by
    saved materials.
 
+## Phase 2E (2026-12-16): Interviews page and interview preparation
+
+Same branch `phase2-ui-redesign`, local only. Commits: `2747a50` (2E.0
+Phase 2D polish), `e2dbfff` and `f1fc6d7` (2E.8 backend storage and
+endpoints), `98616b2` (2E.1-2E.2 interview logic), `20e719c` (2E.1-2E.3
+Interviews page), `7cdd546` (2E.4-2E.7 preparation workspace),
+`4220762` (delete confirmations mention interview records), `e038809`
+and `b4c6970` (2E.9 fixes from the browser checks), plus this note.
+Profile was not redesigned. Gmail, email sending and the reminder
+scheduler are unchanged.
+
+**2E.0 polish (Phase 2D).** One checklist progress bar; 'Not applicable'
+rows no longer squeeze labels; AI answer cards collapse, with Expand all
+and Collapse all; reviewed text with unsaved edits says so; Final review
+links to sections with unsaved changes and shows loading and failure
+states; document actions grouped for phones; answers that mention
+private topics are stopped in the browser before any save request
+(`frontend/src/sensitiveTopics.js`, same patterns as the backend).
+
+**Interviews page** (`pages/InterviewsPage.jsx`,
+`components/interviews/`, logic in `frontend/src/interviews.js`, data
+in `useInterviews.js`). Real data only.
+
+- *Summary cards:* Upcoming, Today, Next 7 days, Past, Needs attention.
+  Each filters the list; "How are these counted?" explains them. On
+  phones they wrap into a grid.
+- *Toolbar:* search (company or position; kept in memory, never
+  stored), filters (type, state, preparation, show cancelled), sort
+  (soonest, latest, company, least prepared), Calendar / List,
+  Schedule interview. View and sort are stored in `localStorage` key
+  `jobAgent.interviews.view.v1`; filter choices in
+  `jobAgent.interviews.filters.v1` (never the search text).
+- *Calendar:* month grid (42 cells), previous / next / Today, selected
+  day with an agenda, indicators and "+N more", keyboard navigation
+  (arrows, Home / End, PageUp / PageDown). Phones default to the list.
+- *List:* groups Today, Tomorrow, Upcoming, Past, Date not scheduled.
+  Each card shows the next action (prepare, record outcome, add the
+  date, notes and follow-up).
+- *Dates:* a date without a time is shown as "time not set". No time
+  is invented. Each round keeps its IANA time zone. Times are shown in
+  the browser's zone, with the original time when the zones differ.
+  DST gaps are warned about, and invalid dates are flagged instead of
+  guessed. Past interviews are never completed automatically: they show
+  "Outcome not recorded" under Needs attention.
+- *Details drawer* (full screen on phones): when and where, link (open
+  or copy only, never opened automatically), interviewers, notes,
+  outcome, reschedule history, rounds of the same application.
+  Actions: prepare, edit / reschedule (old and new time shown before
+  saving), cancel (confirmed; status unchanged), delete (confirmed),
+  add another round.
+- *Schedule form:* only submitted applications can be picked. Saved and
+  Preparing are never offered, and the page says why. If the
+  application's status will change to Interview, the form says so and
+  asks first. Nothing is sent: no emails, calendar invites or links.
+
+**Preparation workspace** (`pages/InterviewPrepPage.jsx`,
+`components/interviewPrep/`, logic in `frontend/src/interviewPrep.js`,
+data in `useInterviewPrep.js`). Opened from an interview, with the
+round chosen in the header. Opening it only reads. Sections:
+
+1. Overview: the interview, practice progress, next steps.
+2. Job & company research: requirement lines quoted from the saved
+   description, research prompts (no facts are fetched or invented),
+   the user's skills named in the job.
+3. Resume & skills review: the Phase 2D review plus resume questions.
+4. Behavioral, 5. Technical & role-specific, 6. Questions to ask:
+   free common questions, the user's own questions, optional AI
+   suggestions. Answers are written by the user, with a STAR helper.
+   AI suggestions are kept apart and are only added below the user's
+   text on request. Numbers that are not in the resume are flagged.
+   Private topics are stopped before saving. Each question has Save,
+   Discard and Mark as practiced.
+7. Interview checklist: ticks are saved in order, with revisions.
+8. Notes & follow-up, per round: notes, questions asked, topics to
+   improve, outcome (only after the interview; status unchanged),
+   follow-up date, next steps, an optional thank-you note. The AI draft
+   of the note is shown but not saved, never replaces the user's note
+   and is never sent.
+
+Practice mode: one question at a time, an optional timer, the saved
+answer on request, and a summary of counts and times only (no score).
+It works from questions already loaded.
+
+Every AI request first asks for confirmation. The dialog says it uses
+AI credits, what is sent and what is never sent. Unsaved text stays in
+page memory only, and leaving asks first.
+
+**Database** (new tables only, `backend/database/interviews.py`; created
+with `CREATE TABLE IF NOT EXISTS` at start-up and safe to run again;
+existing tables and rows untouched; `PRAGMA foreign_keys = ON` for these
+writes):
+
+```text
+interview_rounds        id, application_id, round_number, round_label,
+                        interview_type, scheduled_at, time_zone,
+                        duration_minutes, location, meeting_link,
+                        interviewer_details, notes, state, outcome,
+                        questions_asked, topics_to_improve,
+                        follow_up_date, next_steps, thank_you_draft,
+                        schedule_history (JSON, up to 20 entries with
+                        both time zones), revision, created_at, updated_at
+                        UNIQUE (application_id, round_number)
+interview_preparation   application_id (PK), checklist (JSON), revision,
+                        updated_at
+interview_questions     id, application_id, category, question,
+                        question_key, source (starter / user / ai), hint,
+                        ai_suggestion, ai_warnings, answer, star (JSON),
+                        practiced, practiced_at, position, revision,
+                        created_at, updated_at
+                        UNIQUE (application_id, category, question_key)
+```
+
+- `applications.interview_date` mirrors the current round. It is
+  updated in the same transaction, so the dashboard, the reminder
+  scheduler and the Applications page keep working unchanged.
+- An older interview date without rounds is shown as its own item. It
+  is kept, or replaced only when the user says so. A date that matches
+  no round is never cleared.
+- Every write sends `expected_revision`. A stale one gets 409 and the
+  UI keeps the user's text. Field limits are in
+  `services/interviews.py` (`LIMITS`); there are at most 200 questions
+  per application. Unknown fields are refused (`extra="forbid"`).
+- Deleting an application deletes its rounds, preparation and
+  questions in the same transaction. The confirmations say so.
+
+**Endpoints** (`backend/main.py`, models in `backend/models/interviews.py`):
+
+```text
+GET    /interviews                                   (rounds + applications)
+POST   /applications/{id}/interviews                 (201; confirm_status_change
+                                                       needed for Applied -> Interview)
+PUT    /interviews/{round_id}                        (expected_revision; reschedule
+                                                       adds history)
+POST   /interviews/{round_id}/cancel                 (confirmed; status unchanged)
+DELETE /interviews/{round_id}?confirm=true
+POST   /applications/{id}/interviews/sync-date       (keep or replace an older date)
+GET    /applications/{id}/interview-prep
+PUT    /applications/{id}/interview-prep/checklist   (expected_revision)
+POST   /applications/{id}/interview-questions        (201)
+POST   /applications/{id}/interview-questions/starter   (free, no AI)
+PUT    /interview-questions/{question_id}            (expected_revision)
+DELETE /interview-questions/{question_id}?confirm=true&expected_revision=N
+POST   /applications/{id}/interview-questions/generate  (AI; one at a time,
+                                                       409 generation_in_progress)
+POST   /interviews/{round_id}/thank-you/generate     (AI draft; not stored)
+```
+
+`PUT /applications/{id}/interview` (existing) now reschedules the
+current round when rounds exist.
+
+**Privacy.** AI prompts receive only the job and the redacted profile.
+They never receive notes, meeting links, locations, interviewer
+details, round names or the user's answers. The browser stores only UI
+preferences: no search text, notes or answers. Nothing private goes
+into URLs or logs.
+
+**Checks.** Backend 708 tests (46 new in `test_interviews.py`);
+frontend 364 tests (`interviews.test.js`, `interviewPrep.test.js`,
+`interviewsUi.test.js`); oxlint (only the older ProfilePage warning);
+Vite build; `npm audit` 0 vulnerabilities.
+
+Browser checks ran on a temporary backend with synthetic data, a fake
+AI and outbound connections blocked (none were attempted):
+
+- All 25 screenshot steps passed on desktop (1440) and phone (390).
+- An audit for overflow, unnamed controls, unlabelled fields, duplicate
+  ids and WCAG AA contrast ran on every step and at widths 375, 390,
+  430, 768, 1024, 1280, 1440 and 1920.
+- Calendar keyboard navigation was tested at every width.
+- Empty, loading, error and 160-interview datasets were checked.
+- The Phase 2A-2D regression covered Dashboard, Discover, Applications
+  (drawer) and the 2D workspace. It found one older Profile contrast
+  issue (see below).
+- Network capture: every request went to the local app; there was no
+  private text in URLs, storage or the 8 captured AI prompts.
+- The real database checksum was unchanged throughout.
+
+Screenshots (synthetic data, outside the repo):
+`/Users/sandeep/AI-Job-Agent-review/phase2e-screenshots-2026-12-16/`.
+
+**Known issues after Phase 2E**
+
+1. Reminders still use the application's interview date (the current
+   round) through the existing scheduler. Per-round reminder settings
+   are not built.
+2. No calendar export (.ics) and no calendar sync, by design for this
+   phase.
+3. Company research gives prompts only. Nothing is looked up online.
+4. The older `POST /applications/{id}/interview-prep` endpoint and
+   `generate_interview_preparation` are kept but no longer used by the
+   UI. Remove them in a cleanup step.
+5. Practice mode is text only (no voice) and gives no scores, by design.
+6. Profile page: one text style ("Missing") is 4.34:1 contrast, below
+   AA. This predates Phase 2E; Profile was not to be changed yet.
+7. Phase 2D known issues 1-5 still apply.
+
 # 29. Immediate Next Task
 
 Before changing anything, inspect these files:
