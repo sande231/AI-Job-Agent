@@ -102,6 +102,9 @@ def create_all_tables():
     from database.materials import create_application_materials_tables
     create_application_materials_tables()
 
+    from database.interviews import create_interview_tables
+    create_interview_tables()
+
 
 @pytest.fixture
 def client(main_module, tmp_path, monkeypatch):

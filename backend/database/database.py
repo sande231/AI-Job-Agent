@@ -416,10 +416,13 @@ def delete_application_from_db(
 ):
     """
     Delete one application row. Its stored materials (documents, their
-    versions and the preparation checklist, Phase 2D) are removed in the
-    same transaction, so nothing is left behind and nothing half-deleted.
-    Nothing else (e.g. the saved job analysis) is touched.
+    versions and the preparation checklist, Phase 2D) and its interviews
+    (rounds, interview checklist and practice questions, Phase 2E) are
+    removed in the same transaction, so nothing is left behind and
+    nothing half-deleted. Nothing else (e.g. the saved job analysis) is
+    touched.
     """
+    from database.interviews import delete_interviews_in
     from database.materials import delete_materials_in
 
     connection = get_connection()
@@ -436,6 +439,7 @@ def delete_application_from_db(
 
             if deleted_rows:
                 delete_materials_in(connection, application_id)
+                delete_interviews_in(connection, application_id)
     finally:
         connection.close()
 

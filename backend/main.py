@@ -4,6 +4,7 @@ from pydantic import ValidationError
 from fastapi.middleware.cors import CORSMiddleware
 import sqlite3
 import threading
+from contextlib import contextmanager
 from datetime import date, datetime
 from typing import Optional
 
@@ -75,6 +76,8 @@ from services.ai_service import (
     generate_application_materials,
     generate_interview_preparation,
     generate_application_form_answers,
+    generate_interview_questions,
+    generate_thank_you_note,
 )
 from services.ats_detector import detect_ats_platform
 from services.apply_adapters import get_adapter_for_url
@@ -119,6 +122,19 @@ from models.materials import (
     GenerateCoverLetter,
 )
 from database import materials as materials_db
+from database import interviews as interviews_db
+from services import interviews as interview_rules
+from models.interviews import (
+    GenerateQuestions,
+    InterviewChecklistUpdate,
+    QuestionCreate,
+    QuestionUpdate,
+    RoundCancel,
+    RoundCreate,
+    RoundUpdate,
+    StarterQuestions,
+    SyncDate,
+)
 from services.application_materials import (
     CHECKLIST_ITEMS,
     MaterialsValidationError,
@@ -231,6 +247,7 @@ create_processed_emails_table()
 create_interview_reminders_table()
 create_discovered_jobs_table()
 materials_db.create_application_materials_tables()
+interviews_db.create_interview_tables()
 
 
 # =========================================================
@@ -904,6 +921,7 @@ def delete_application(application_id: int):
     # Its saved materials (documents, versions, checklist) are deleted in
     # the same transaction; the frontend says so before asking to confirm.
     documents = materials_db.count_documents(application_id)
+    interview_rounds = interviews_db.count_rounds(application_id)
     deleted_rows = delete_application_from_db(
         application_id
     )
@@ -915,6 +933,7 @@ def delete_application(application_id: int):
         "message": "Application deleted",
         "application_id": application_id,
         "deleted_documents": documents,
+        "deleted_interviews": interview_rounds,
     }
 
 
@@ -2328,6 +2347,27 @@ def set_application_interview(
         "Interview",
     )
 
+    # With interview rounds (Phase 2E), this reschedules the current
+    # round, so the rounds and the application never disagree.
+    rounds = [item for item in interviews_db.rounds_for(application_id) if item["state"] != "cancelled"]
+
+    if rounds:
+        target = interview_rules.current_round(rounds) or max(rounds, key=lambda item: item["round_number"])
+        try:
+            interviews_db.update_round(target["id"], target["revision"], {"scheduled_at": update.interview_date, "time_zone": None})
+        except interviews_db.Conflict:
+            raise interview_conflict()
+
+        return {
+            "message": "Interview scheduled successfully",
+            "application_id": application_id,
+            "company": application["company"],
+            "title": application["title"],
+            "status": "Interview",
+            "interview_date": update.interview_date,
+            "round_id": target["id"],
+        }
+
     updated_rows = update_application_interview_date(
         application_id,
         update.interview_date,
@@ -2345,6 +2385,585 @@ def set_application_interview(
         "status": "Interview",
         "interview_date": update.interview_date,
     }
+
+
+# =========================================================
+# INTERVIEWS (Phase 2E)
+# Rounds, the interview readiness checklist and practice questions.
+# applications.interview_date stays in step with the rounds (see
+# database/interviews.py), so the dashboard, reminders and Applications
+# keep working as before. Nothing here sends email, contacts anyone or
+# changes an application's status without the user's confirmation.
+# =========================================================
+
+# Applications with an interview AI request running now (one at a time).
+_interview_generating = set()
+_interview_generating_lock = threading.Lock()
+
+INTERVIEW_TYPE_LABELS = {
+    "phone_screen": "Phone screen",
+    "video": "Video call",
+    "onsite": "On-site",
+    "technical": "Technical",
+    "behavioral": "Behavioral",
+    "panel": "Panel",
+    "case": "Case study",
+    "other": "Other",
+}
+
+
+def interview_error(error):
+    return ValidationFailedError(error.message, code=error.code, details=error.details)
+
+
+def interview_conflict(what="interview"):
+    return ConflictError(
+        f"This {what} was changed in another tab or window since you opened it. "
+        "Nothing was saved: reload it, then apply your change again.",
+        code=f"{what.replace(' ', '_')}_conflict",
+    )
+
+
+def require_interview_allowed(application, action="schedule an interview"):
+    """Interviews belong to applications that were really submitted."""
+    if is_submitted(application):
+        return
+
+    if application["status"] in NOT_SUBMITTED_STATUSES:
+        raise ConflictError(
+            f"This job is not marked as applied yet (status {application['status']}). "
+            f"Use 'Mark as Applied' first, then {action}.",
+            code="mark_as_applied_first",
+        )
+
+    raise ConflictError(
+        f"You can only {action} for an application that was submitted. "
+        f"This one is marked {application['status']}.",
+        code="interview_not_allowed",
+    )
+
+
+def require_round(round_id):
+    try:
+        item = interviews_db.get_round(round_id)
+    except interviews_db.NotFound:
+        raise NotFoundError("This interview does not exist. It may have been deleted.", code="interview_not_found")
+
+    return item, require_application(item["application_id"])
+
+
+def describe_round(item):
+    return {key: item[key] for key in interviews_db.ROUND_COLUMNS}
+
+
+def interview_application(application):
+    keys = ("id", "title", "company", "status", "location", "job_url", "interview_date", "date_applied", "deadline", "match_score")
+    return {key: application.get(key) for key in keys}
+
+
+def round_changes(body, current=None):
+    """Validated column -> value changes from a create or update body."""
+    fields = body.model_fields_set
+    changes = {}
+
+    try:
+        if "scheduled_date" in fields or "scheduled_time" in fields:
+            changes["scheduled_at"] = interview_rules.schedule_value(body.scheduled_date, body.scheduled_time)
+        if "time_zone" in fields:
+            changes["time_zone"] = interview_rules.valid_time_zone(body.time_zone)
+        if "interview_type" in fields and body.interview_type is not None:
+            if body.interview_type not in interview_rules.INTERVIEW_TYPES:
+                raise interview_rules.InterviewValidationError("Unknown interview type.", code="invalid_interview_type")
+            changes["interview_type"] = body.interview_type
+        if "duration_minutes" in fields:
+            changes["duration_minutes"] = body.duration_minutes
+        if "meeting_link" in fields:
+            changes["meeting_link"] = interview_rules.clean_meeting_link(body.meeting_link)
+        for field in ("round_label", "location", "interviewer_details", "notes", "questions_asked", "topics_to_improve", "next_steps", "thank_you_draft"):
+            if field in fields and hasattr(body, field):
+                changes[field] = interview_rules.clean_text(getattr(body, field), field)
+        if "follow_up_date" in fields:
+            value = body.follow_up_date
+            changes["follow_up_date"] = interview_rules.parse_day(value, "follow-up date").strftime("%Y-%m-%d") if value and value.strip() else None
+        if "outcome" in fields:
+            value = (body.outcome or "").strip() or None
+            if value is not None and value not in interview_rules.OUTCOMES:
+                raise interview_rules.InterviewValidationError("Unknown outcome.", code="invalid_outcome")
+            changes["outcome"] = value
+    except interview_rules.InterviewValidationError as error:
+        raise interview_error(error)
+
+    return changes
+
+
+@app.get("/interviews")
+def list_interviews():
+    """
+    Everything the Interviews page shows, read-only: applications with
+    an interview (status Interview, a saved date, or rounds), their
+    rounds, preparation progress, practice counts and reminders already
+    sent. Plus the applications an interview can be scheduled for.
+    """
+    applications = get_applications_from_db()
+    with_rounds = interviews_db.application_ids_with_rounds()
+    relevant = [
+        application for application in applications
+        if application["status"] == "Interview" or application.get("interview_date") or application["id"] in with_rounds
+    ]
+    ids = [application["id"] for application in relevant]
+    checklists = interviews_db.checklist_values(ids)
+
+    return {
+        "applications": [interview_application(application) for application in relevant],
+        "rounds": [describe_round(item) for item in interviews_db.list_rounds(ids)],
+        "preparation": {
+            str(application_id): interview_rules.checklist_progress(checklists.get(application_id, {}))
+            for application_id in ids
+        },
+        "practice": {str(key): value for key, value in interviews_db.question_counts(ids).items()},
+        "reminders": {str(key): value for key, value in interviews_db.sent_reminders(ids).items()},
+        "schedulable": [
+            {key: application.get(key) for key in ("id", "title", "company", "status", "interview_date")}
+            for application in applications
+            if is_submitted(application)
+        ],
+        "not_applied_count": sum(1 for application in applications if application["status"] in NOT_SUBMITTED_STATUSES),
+        "email_reminders": {"enabled": is_email_scheduler_enabled()},
+    }
+
+
+@app.post("/applications/{application_id}/interviews", status_code=201)
+def create_interview_round(application_id: int, body: RoundCreate):
+    application = require_application(application_id)
+    require_interview_allowed(application)
+    changes = round_changes(body)
+    changes.setdefault("interview_type", "other")
+    existing = interviews_db.rounds_for(application_id)
+    legacy = application.get("interview_date")
+    keep = None
+    forget = None
+    new_value = interview_rules.local_wall_time(changes.get("scheduled_at"), changes.get("time_zone")) if changes.get("scheduled_at") else None
+
+    # The application already has a date without details (an older
+    # record or an email update), and this round is a different date.
+    if not existing and legacy and not interview_rules.same_moment(legacy, new_value):
+        if body.existing_date is None:
+            raise ConflictError(
+                "This application already has an interview date saved without details. "
+                "Keep it as its own earlier round, or replace it with this one.",
+                code="existing_interview_date",
+            )
+        if body.existing_date == "keep":
+            keep = interview_rules.legacy_schedule(legacy)
+            if keep is None:
+                raise ConflictError(
+                    "The interview date saved on this application cannot be read, so it cannot be kept as a round. Replace it instead.",
+                    code="existing_date_unreadable",
+                )
+        else:
+            forget = legacy
+
+    status_change = application["status"] != "Interview"
+
+    if status_change and not body.confirm_status_change:
+        raise ConflictError(
+            f"Scheduling an interview changes this application's status from {application['status']} to Interview. Confirm to continue.",
+            code="status_change_confirmation_required",
+        )
+
+    try:
+        round_id, before, after = interviews_db.create_round(
+            application_id, changes, set_status="Interview" if status_change else None, keep_existing=keep, forget_date=forget,
+        )
+    except interviews_db.NotFound:
+        raise application_not_found(application_id)
+
+    return {
+        "message": "Interview saved. Nothing was sent to anyone.",
+        "round": describe_round(interviews_db.get_round(round_id)),
+        "application": {
+            "id": application_id,
+            "previous_status": application["status"],
+            "status": "Interview" if status_change else application["status"],
+            "previous_interview_date": before,
+            "interview_date": after,
+        },
+    }
+
+
+@app.put("/interviews/{round_id}")
+def update_interview_round(round_id: int, body: RoundUpdate):
+    current, application = require_round(round_id)
+    require_interview_allowed(application, "change an interview")
+    changes = round_changes(body, current)
+    fields = body.model_fields_set
+    state = body.state if "state" in fields and body.state else None
+    scheduled_at = changes.get("scheduled_at", current["scheduled_at"])
+    time_zone = changes.get("time_zone", current["time_zone"])
+
+    if current["state"] == "cancelled" and state != "scheduled" and ("scheduled_at" in changes or "time_zone" in changes):
+        raise ConflictError("This interview was cancelled. Restore it before changing its date.", code="interview_cancelled")
+
+    if state == "completed":
+        if current["state"] == "cancelled":
+            raise ConflictError("A cancelled interview cannot be marked as completed. Restore it first.", code="interview_cancelled")
+        if not scheduled_at or not interview_rules.has_happened(scheduled_at, time_zone):
+            raise ConflictError(
+                "This interview has not happened yet, so it cannot be marked as completed.",
+                code="interview_not_happened_yet",
+            )
+        changes["state"] = "completed"
+    elif state == "scheduled":
+        changes["state"] = "scheduled"
+        # An outcome belongs to a completed interview only.
+        changes["outcome"] = None
+
+    if changes.get("outcome") and changes.get("state", current["state"]) != "completed":
+        raise ConflictError("Record the outcome after marking the interview as completed.", code="outcome_needs_completed")
+
+    try:
+        item, before, after = interviews_db.update_round(round_id, body.expected_revision, changes)
+    except interviews_db.Conflict:
+        raise interview_conflict()
+    except interviews_db.NotFound:
+        raise NotFoundError("This interview does not exist. It may have been deleted.", code="interview_not_found")
+
+    return {
+        "round": describe_round(item),
+        "application": {"id": application["id"], "status": application["status"], "previous_interview_date": before, "interview_date": after},
+    }
+
+
+@app.post("/interviews/{round_id}/cancel")
+def cancel_interview_round(round_id: int, body: RoundCancel):
+    current, application = require_round(round_id)
+    require_interview_allowed(application, "cancel an interview")
+
+    if not body.confirm:
+        raise BadRequestError("Cancelling an interview needs your confirmation.", code="confirmation_required")
+
+    if current["state"] == "cancelled":
+        raise ConflictError("This interview is already cancelled.", code="interview_cancelled")
+
+    try:
+        item, before, after = interviews_db.update_round(round_id, body.expected_revision, {"state": "cancelled", "outcome": None})
+    except interviews_db.Conflict:
+        raise interview_conflict()
+
+    return {
+        "message": "Interview cancelled. The application status was not changed and nobody was contacted.",
+        "round": describe_round(item),
+        "application": {"id": application["id"], "status": application["status"], "previous_interview_date": before, "interview_date": after},
+    }
+
+
+@app.delete("/interviews/{round_id}")
+def delete_interview_round(round_id: int, expected_revision: int = Query(ge=1), confirm: bool = False):
+    current, application = require_round(round_id)
+
+    if not confirm:
+        raise BadRequestError(
+            "Deleting an interview removes it and its notes. Confirm to delete it.",
+            code="confirmation_required",
+        )
+
+    try:
+        _, before, after = interviews_db.delete_round(round_id, expected_revision)
+    except interviews_db.Conflict:
+        raise interview_conflict()
+    except interviews_db.NotFound:
+        raise NotFoundError("This interview does not exist. It may have been deleted.", code="interview_not_found")
+
+    return {
+        "message": "Interview deleted.",
+        "round_id": round_id,
+        "application": {"id": application["id"], "status": application["status"], "previous_interview_date": before, "interview_date": after},
+    }
+
+
+@app.post("/applications/{application_id}/interviews/sync-date")
+def sync_interview_date(application_id: int, body: SyncDate):
+    """The user chose the rounds' date over a different one on the application."""
+    application = require_application(application_id)
+    require_interview_allowed(application, "change an interview")
+
+    if not body.confirm:
+        raise BadRequestError("Changing the saved interview date needs your confirmation.", code="confirmation_required")
+
+    before, after = interviews_db.sync_application_date(application_id)
+    return {"application": {"id": application_id, "previous_interview_date": before, "interview_date": after}}
+
+
+# ---------------------------------------------------------------- preparation
+
+def interview_checklist(application_id):
+    stored = interviews_db.get_checklist(application_id)
+
+    try:
+        values = interview_rules.validate_checklist(stored["checklist"])
+    except interview_rules.InterviewValidationError:
+        values = {}
+
+    return {
+        "items": list(interview_rules.CHECKLIST_ITEMS),
+        "checklist": values,
+        "revision": stored["revision"],
+        "updated_at": stored["updated_at"],
+        "progress": interview_rules.checklist_progress(values),
+    }
+
+
+@app.get("/applications/{application_id}/interview-prep")
+def get_interview_prep(application_id: int):
+    """Read-only: opening the workspace never changes anything or calls the AI."""
+    application = require_application(application_id)
+    job = find_job_for_application(application, get_discovered_jobs_from_db())
+
+    return {
+        "application": {
+            **interview_application(application),
+            "description": application.get("description") or "",
+            "analysis_job_id": job["id"] if job else None,
+        },
+        "editable": is_submitted(application),
+        "rounds": [describe_round(item) for item in interviews_db.rounds_for(application_id)],
+        "checklist": interview_checklist(application_id),
+        "questions": interviews_db.list_questions(application_id),
+        "categories": list(interview_rules.QUESTION_CATEGORIES),
+        "reminders": interviews_db.sent_reminders([application_id]).get(application_id, []),
+        "email_reminders": {"enabled": is_email_scheduler_enabled()},
+    }
+
+
+@app.put("/applications/{application_id}/interview-prep/checklist")
+def update_interview_checklist(application_id: int, body: InterviewChecklistUpdate):
+    application = require_application(application_id)
+    require_interview_allowed(application, "update the interview checklist")
+
+    try:
+        values = interview_rules.validate_checklist(body.checklist)
+    except interview_rules.InterviewValidationError as error:
+        raise interview_error(error)
+
+    try:
+        interviews_db.save_checklist(application_id, values, body.expected_revision)
+    except interviews_db.Conflict:
+        raise ConflictError("The checklist was changed in another tab or window. Reload it and try again.", code="checklist_conflict")
+
+    return interview_checklist(application_id)
+
+
+def require_question(question_id):
+    try:
+        question = interviews_db.get_question(question_id)
+    except interviews_db.NotFound:
+        raise NotFoundError("This question does not exist. It may have been deleted.", code="question_not_found")
+
+    return question, require_application(question["application_id"])
+
+
+@app.post("/applications/{application_id}/interview-questions", status_code=201)
+def add_interview_question(application_id: int, body: QuestionCreate):
+    application = require_application(application_id)
+    require_interview_allowed(application, "add practice questions")
+
+    try:
+        category = interview_rules.validate_category(body.category)
+        question = interview_rules.clean_text(body.question, "question", required=True)
+        hint = interview_rules.clean_text(body.hint, "hint")
+    except interview_rules.InterviewValidationError as error:
+        raise interview_error(error)
+
+    try:
+        added, skipped = interviews_db.add_questions(application_id, [{"category": category, "question": question, "hint": hint, "source": "user"}])
+    except interviews_db.TooMany:
+        raise ConflictError("This interview already has the maximum number of questions.", code="too_many_questions")
+
+    if not added:
+        raise ConflictError("This question is already in the list.", code="question_exists")
+
+    return interviews_db.get_question(added[0])
+
+
+@app.post("/applications/{application_id}/interview-questions/starter")
+def add_starter_questions(application_id: int, body: StarterQuestions = Body(default=StarterQuestions())):
+    """Free common practice questions (no AI). Existing ones are skipped."""
+    application = require_application(application_id)
+    require_interview_allowed(application, "add practice questions")
+    wanted = set(body.categories or interview_rules.QUESTION_CATEGORIES)
+
+    if not wanted <= set(interview_rules.QUESTION_CATEGORIES):
+        raise ValidationFailedError("Unknown question category.", code="invalid_category")
+
+    items = [
+        {"category": category, "question": question, "hint": hint, "source": "starter"}
+        for category, question, hint in interview_rules.STARTER_QUESTIONS
+        if category in wanted
+    ]
+
+    try:
+        added, skipped = interviews_db.add_questions(application_id, items)
+    except interviews_db.TooMany:
+        raise ConflictError("This interview already has the maximum number of questions.", code="too_many_questions")
+
+    return {"added": len(added), "skipped": skipped, "questions": interviews_db.list_questions(application_id)}
+
+
+@app.put("/interview-questions/{question_id}")
+def update_interview_question(question_id: int, body: QuestionUpdate):
+    current, application = require_question(question_id)
+    require_interview_allowed(application, "change practice answers")
+    fields = body.model_fields_set
+    changes = {}
+
+    try:
+        if "question" in fields and body.question is not None:
+            if current["source"] != "user":
+                raise interview_rules.InterviewValidationError("Only questions you added yourself can be reworded.", code="question_not_editable")
+            changes["question"] = interview_rules.clean_text(body.question, "question", required=True)
+        if "answer" in fields and body.answer is not None:
+            changes["answer"] = interview_rules.clean_text(body.answer, "answer")
+            if changes["answer"]:
+                interview_rules.check_professional_answer(changes["answer"])
+        if "star" in fields:
+            changes["star"] = interview_rules.clean_star(body.star)
+            if changes["star"]:
+                interview_rules.check_professional_answer(interview_rules.star_text(changes["star"]))
+        if "practiced" in fields and body.practiced is not None:
+            changes["practiced"] = body.practiced
+    except interview_rules.InterviewValidationError as error:
+        raise interview_error(error)
+
+    try:
+        return interviews_db.update_question(question_id, body.expected_revision, changes)
+    except interviews_db.Conflict:
+        raise ConflictError(
+            "This answer was changed in another tab or window. Your text was not saved: copy it, reload, then apply it again.",
+            code="question_conflict",
+        )
+
+
+@app.delete("/interview-questions/{question_id}")
+def delete_interview_question(question_id: int, expected_revision: int = Query(ge=1), confirm: bool = False):
+    current, application = require_question(question_id)
+    require_interview_allowed(application, "remove practice questions")
+
+    if not confirm:
+        raise BadRequestError("Deleting a question also deletes your answer to it. Confirm to delete it.", code="confirmation_required")
+
+    try:
+        interviews_db.delete_question(question_id, expected_revision)
+    except interviews_db.Conflict:
+        raise ConflictError("This question was changed in another tab or window. Reload and try again.", code="question_conflict")
+
+    return {"message": "Question deleted.", "question_id": question_id}
+
+
+@contextmanager
+def one_interview_request(key):
+    with _interview_generating_lock:
+        if key in _interview_generating:
+            raise ConflictError("An AI request for this interview is already running. Wait for it to finish.", code="generation_in_progress")
+        _interview_generating.add(key)
+
+    try:
+        yield
+    finally:
+        with _interview_generating_lock:
+            _interview_generating.discard(key)
+
+
+@app.post("/applications/{application_id}/interview-questions/generate")
+def generate_interview_questions_endpoint(application_id: int, body: GenerateQuestions = Body(default=GenerateQuestions())):
+    """
+    Uses AI credits: one request, only when the user confirms. New
+    questions are ADDED; existing questions and every saved answer stay
+    as they are. If the AI fails, nothing is stored.
+    """
+    application = require_application(application_id)
+    require_interview_allowed(application, "prepare for an interview")
+    categories = list(dict.fromkeys(body.categories or interview_rules.QUESTION_CATEGORIES))
+
+    if not set(categories) <= set(interview_rules.QUESTION_CATEGORIES):
+        raise ValidationFailedError("Unknown question category.", code="invalid_category")
+
+    interview_type = ""
+
+    if body.round_id is not None:
+        item, owner = require_round(body.round_id)
+        if owner["id"] != application_id:
+            raise NotFoundError("This interview does not belong to this application.", code="interview_not_found")
+        # Only the type (a fixed label) - never the free-text round name,
+        # notes, links or interviewer details.
+        interview_type = INTERVIEW_TYPE_LABELS.get(item["interview_type"], "")
+
+    saved_profile = require_candidate_profile()
+    candidate_text = resume_text_for_ai(saved_profile)
+
+    with one_interview_request(("questions", application_id)):
+        result = generate_interview_questions(
+            resume_text=candidate_text,
+            job_title=application["title"],
+            company=application["company"],
+            job_description=application["description"],
+            categories=categories,
+            interview_type=interview_type,
+        )
+
+        if result.get("error"):
+            raise ai_response_unusable()
+
+        questions, dropped = interview_rules.sanitize_generated_questions(result, candidate_text, categories)
+
+        if not questions:
+            raise ai_response_unusable()
+
+        try:
+            added, skipped = interviews_db.add_questions(application_id, [{**question, "source": "ai"} for question in questions])
+        except interviews_db.TooMany:
+            raise ConflictError("This interview already has the maximum number of questions. Delete some first.", code="too_many_questions")
+
+    return {
+        "message": "Practice questions added - review every suggestion before you use it.",
+        "added": len(added),
+        "skipped": skipped,
+        "dropped": dropped,
+        "questions": interviews_db.list_questions(application_id),
+    }
+
+
+@app.post("/interviews/{round_id}/thank-you/generate")
+def generate_thank_you_endpoint(round_id: int):
+    """
+    Uses AI credits. Returns a draft only - it is not stored and never
+    sent. Only the job title, company and interview type are used.
+    """
+    item, application = require_round(round_id)
+    require_interview_allowed(application, "draft a thank-you note")
+
+    with one_interview_request(("thank-you", round_id)):
+        result = generate_thank_you_note(
+            job_title=application["title"],
+            company=application["company"],
+            interview_type=INTERVIEW_TYPE_LABELS.get(item["interview_type"], ""),
+        )
+
+    if result.get("error"):
+        raise ai_response_unusable()
+
+    try:
+        subject = interview_rules.clean_text(str(result.get("subject") or ""), "round_label")
+        body = interview_rules.clean_text(result["body"], "thank_you_draft", required=True)
+    except interview_rules.InterviewValidationError:
+        raise ai_response_unusable()
+
+    if interview_rules.sensitive_topics(body):
+        raise ai_response_unusable()
+
+    # [Candidate Name] is filled in here, locally; the AI never saw it.
+    filled = restore_personal_details({"subject": subject, "body": body}, load_candidate_profile())
+
+    return {"round_id": round_id, "subject": filled["subject"], "body": filled["body"], "stored": False}
 
 
 @app.get("/dashboard")
