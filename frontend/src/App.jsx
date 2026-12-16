@@ -13,7 +13,6 @@ import {
 import DashboardPage from "./pages/DashboardPage";
 import DiscoverJobsPage from "./pages/DiscoverJobsPage";
 import ApplicationsPage from "./pages/ApplicationsPage";
-import ProfilePage from "./pages/ProfilePage";
 import JobDetailsPage from "./pages/JobDetailsPage";
 import PreparationPage from "./pages/PreparationPage";
 import { recall, remember, restoreScroll } from "./pageMemory";
@@ -23,6 +22,7 @@ import LoadingSkeleton from "./components/ui/LoadingSkeleton";
 // Loaded when first opened (keeps the first download small).
 const InterviewsPage = lazy(() => import("./pages/InterviewsPage"));
 const InterviewPrepPage = lazy(() => import("./pages/InterviewPrepPage"));
+const ProfilePage = lazy(() => import("./pages/ProfilePage"));
 
 const BACK_LABELS = {
   preparation: "Back to preparation",

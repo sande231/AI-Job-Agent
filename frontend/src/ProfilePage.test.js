@@ -368,3 +368,9 @@ test("a pending resume review is not reported as unsaved changes", () => {
   assert.match(page, /marks\.resume = \{ tone: "info", label: "Review" \}/);
   assert.match(read("./components/preparation/PreparationNav.jsx"), /tone === "warning"/);
 });
+
+test("the Profile page is loaded on demand, like the Interviews pages", () => {
+  const app = read("./App.jsx");
+  assert.match(app, /const ProfilePage = lazy\(\(\) => import\("\.\/pages\/ProfilePage"\)\)/);
+  assert.doesNotMatch(app, /^import ProfilePage/m);
+});
