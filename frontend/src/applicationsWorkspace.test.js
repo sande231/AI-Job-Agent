@@ -97,6 +97,25 @@ test("cards: long titles keep a tooltip; key date and next action come from stor
   assert.match(missing, /Add the date you applied/);
 });
 
+test("board: lifecycle columns with icon, label and count; cards draggable unless saving", async () => {
+  const Board = await compileComponent(here("components/applications/ApplicationBoard.jsx"));
+  const legacy = { id: 14, title: "Legacy Tracker Intern", company: "Old Records Inc", status: "Pending Review", match_score: 55 };
+  const html = renderToHtml(Board, {
+    applications: [SAVED, MANUAL, APPLIED_NO_DATE, INTERVIEW, legacy], now: NOW, isPending: (id) => id === 7, selectedId: null,
+    onOpen: noop, onMove: noop, onDelete: noop,
+  });
+
+  const columns = [...html.matchAll(/data-status="([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(columns, ["Saved", "Preparing", "Applied", "Assessment", "Interview", "Offer", "Rejected", "Withdrawn", "Older status"]);
+  assert.match(html, /<\/svg>Saved<\/h3><span class="board-column-count" aria-label="2 applications">2<\/span>/);
+  assert.equal((html.match(/No applications/g) || []).length, 5, "empty columns (Preparing, Assessment, Offer, Rejected, Withdrawn) say so");
+  assert.equal((html.match(/draggable="true"/g) || []).length, 4);
+  assert.match(html, /app-card is-board is-busy" aria-busy="true" draggable="false"/);
+  // Status badges only where the column does not already say it.
+  assert.equal((html.match(/class="status-badge /g) || []).length, 1);
+  assert.match(html, /use the card&#x27;s actions menu and choose Move to/);
+});
+
 // ---------------------------------------------------------------- dialogs
 
 test("Mark as Applied: says nothing is sent, today by default, no future dates", async () => {

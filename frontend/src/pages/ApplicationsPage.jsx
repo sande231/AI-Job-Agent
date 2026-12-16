@@ -14,6 +14,7 @@ import {
   sortApplications,
 } from "../applications";
 import AddApplicationDialog from "../components/applications/AddApplicationDialog";
+import ApplicationBoard from "../components/applications/ApplicationBoard";
 import ApplicationCard from "../components/applications/ApplicationCard";
 import ApplicationDetailsDrawer from "../components/applications/ApplicationDetailsDrawer";
 import ApplicationFilters from "../components/applications/ApplicationFilters";
@@ -35,8 +36,8 @@ import { PHONE_QUERY, useMediaQuery } from "../useMediaQuery";
 
 const PREFS_KEY = "applications.view.v1";
 const DEFAULT_PREFS = { view: "table", sort: DEFAULT_SORT };
-const PAGE_VIEWS = VIEWS.filter((view) => view.id !== "board");
-const PHONE_VIEWS = PAGE_VIEWS.filter((view) => view.id !== "table");
+const PAGE_VIEWS = VIEWS;
+const PHONE_VIEWS = VIEWS.filter((view) => view.id !== "table");
 const MESSAGE_ICONS = { success: CheckCircle2, error: AlertTriangle, warning: AlertTriangle, info: Info };
 
 function LoadingState() {
@@ -63,7 +64,7 @@ function LoadingState() {
   );
 }
 
-// Applications: every tracked application as a table or a compact list,
+// Applications: every tracked application as a table, a board or a list,
 // with summary counts, search, filters, sorting and a details drawer.
 //
 // - Nothing here calls the AI on its own. Loading, searching, filtering,
@@ -256,7 +257,9 @@ function ApplicationsPage({ onViewAnalysis, onNavigate = () => {}, link = null }
 
     content = (
       <>
-        {view === "table" ? (
+        {view === "board" ? (
+          <ApplicationBoard applications={visible} isPending={data.isPending} selectedId={details?.id} {...shared} />
+        ) : view === "table" ? (
           <ApplicationTable
             applications={paged.items}
             sort={prefs.sort}
@@ -274,7 +277,7 @@ function ApplicationsPage({ onViewAnalysis, onNavigate = () => {}, link = null }
             ))}
           </ul>
         )}
-        <Pagination {...paged} total={visible.length} onPage={setPage} />
+        {view !== "board" && <Pagination {...paged} total={visible.length} onPage={setPage} />}
       </>
     );
   }

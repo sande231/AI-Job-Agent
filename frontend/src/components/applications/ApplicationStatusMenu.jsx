@@ -27,19 +27,43 @@ function ApplicationStatusMenu({ application, busy = false, onOpen, onMove, onDe
 
   // Place the menu next to its button (fixed, so table and board
   // scrolling never clip it), above the button when there is no room.
-  useLayoutEffect(() => {
-    if (!open || !menuRef.current || !buttonRef.current) {
-      return;
+  // Returns false when the button is no longer on screen.
+  const place = () => {
+    const menuEl = menuRef.current;
+    const buttonEl = buttonRef.current;
+
+    if (!menuEl || !buttonEl) {
+      return false;
     }
 
-    const button = buttonRef.current.getBoundingClientRect();
-    const menu = menuRef.current.getBoundingClientRect();
+    const button = buttonEl.getBoundingClientRect();
+    const menu = menuEl.getBoundingClientRect();
+
+    if (button.bottom < 0 || button.top > window.innerHeight || button.right < 0 || button.left > window.innerWidth) {
+      return false;
+    }
+
     const below = window.innerHeight - button.bottom;
     const top = below >= menu.height + 8 || button.top < menu.height + 8 ? button.bottom + 4 : button.top - menu.height - 4;
     const left = Math.min(Math.max(8, button.right - menu.width), window.innerWidth - menu.width - 8);
 
-    Object.assign(menuRef.current.style, { top: `${Math.max(8, top)}px`, left: `${left}px`, visibility: "visible" });
-    menuRef.current.querySelector('[role="menuitem"]:not([aria-disabled="true"])')?.focus();
+    Object.assign(menuEl.style, { top: `${Math.max(8, top)}px`, left: `${left}px`, visibility: "visible" });
+    return true;
+  };
+
+  const placeRef = useRef(place);
+
+  useEffect(() => {
+    placeRef.current = place;
+  });
+
+  useLayoutEffect(() => {
+    if (!open) {
+      return;
+    }
+
+    placeRef.current();
+    menuRef.current?.querySelector('[role="menuitem"]:not([aria-disabled="true"])')?.focus({ preventScroll: true });
   }, [open]);
 
   useEffect(() => {
@@ -52,8 +76,11 @@ function ApplicationStatusMenu({ application, busy = false, onOpen, onMove, onDe
         setOpen(false);
       }
     };
+    // Scrolling the page, table or board moves the menu with its button;
+    // it closes only when the button has left the screen.
     const onScroll = (event) => {
-      if (!menuRef.current?.contains(event.target)) setOpen(false);
+      if (menuRef.current?.contains(event.target)) return;
+      if (!placeRef.current()) setOpen(false);
     };
 
     document.addEventListener("pointerdown", onPointer);

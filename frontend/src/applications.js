@@ -419,6 +419,19 @@ export function boardColumns(applications) {
   return columns;
 }
 
+// What dropping `application` on a board column would do, for the drop
+// highlight: "allowed", "confirm" (a dialog asks first), "blocked" (the
+// backend would refuse; also any older-status column) or "same".
+export function boardDropState(application, column) {
+  if (!application) return null;
+  if (column.legacy) return "blocked";
+  const plan = planStatusChange(application, column.status);
+  if (plan.type === "none") return "same";
+  if (plan.type === "blocked") return "blocked";
+  if (plan.type === "direct") return "allowed";
+  return "confirm";
+}
+
 // ---------------------------------------------------------------- next action
 
 // What to do next, from the stored data only (never invented dates or

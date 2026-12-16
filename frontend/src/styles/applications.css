@@ -845,6 +845,154 @@ button.next-action-item:focus-visible {
   min-width: 0;
 }
 
+/* ---------- Board ---------- */
+
+/* Scrolls sideways inside itself; the page never does. */
+.app-board-wrap {
+  min-width: 0;
+}
+
+.app-board {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1-5);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding-bottom: var(--space-1);
+  scroll-snap-type: x proximity;
+}
+
+.board-column {
+  display: flex;
+  flex: 0 0 272px;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  min-height: 160px;
+  padding: var(--space-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-subtle);
+  scroll-snap-align: start;
+  transition: border-color var(--duration-fast) var(--ease-standard), background var(--duration-fast) var(--ease-standard);
+}
+
+.board-column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+  padding: 4px 6px;
+}
+
+.board-column-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-sm);
+  font-weight: 650;
+}
+
+.board-column-title svg {
+  color: var(--color-text-secondary);
+}
+
+.board-column-count {
+  min-width: 24px;
+  padding: 0 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: 20px;
+  text-align: center;
+}
+
+.board-cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.board-cards > li {
+  min-width: 0;
+}
+
+.board-empty {
+  padding: var(--space-2) var(--space-1);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  text-align: center;
+}
+
+.board-more {
+  align-self: center;
+  font-size: var(--text-xs);
+}
+
+.app-card.is-board {
+  gap: 6px;
+  padding: var(--space-1) 44px var(--space-1) var(--space-1);
+}
+
+.app-card.is-board .app-card-title {
+  font-size: var(--text-sm);
+}
+
+.app-card.is-board[draggable="true"] {
+  cursor: grab;
+}
+
+.app-card.is-board[draggable="true"]:active {
+  cursor: grabbing;
+}
+
+/* While dragging: where the card may go, and where it may not. */
+.app-board.is-dragging .board-column.drop-allowed,
+.app-board.is-dragging .board-column.drop-confirm {
+  border-style: dashed;
+  border-color: var(--color-primary-border);
+}
+
+.app-board.is-dragging .board-column.is-over.drop-allowed,
+.app-board.is-dragging .board-column.is-over.drop-confirm {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+.app-board.is-dragging .board-column.drop-blocked {
+  opacity: 0.6;
+}
+
+.board-drop-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--color-card);
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.board-drop-hint.is-confirm {
+  color: var(--color-primary-active);
+}
+
+.board-column.is-legacy {
+  border-color: var(--color-warning-border);
+}
+
 /* ---------- Pagination ---------- */
 
 .pagination {
@@ -1474,6 +1622,12 @@ textarea.field-input {
     min-width: 0;
   }
 
+  .view-switch-option {
+    min-width: 44px;
+    justify-content: center;
+  }
+
+  .view-switch-label,
   .app-sort .sort-label {
     position: absolute;
     width: 1px;
@@ -1534,6 +1688,22 @@ textarea.field-input {
 
   .pagination .btn {
     min-height: 44px;
+  }
+
+  /* Board: one column at a time, swiped sideways inside the board. */
+  .app-board {
+    margin: 0 calc(var(--space-2) * -1);
+    padding: 0 var(--space-2) var(--space-1);
+    scroll-padding: 0 var(--space-2);
+    scroll-snap-type: x mandatory;
+  }
+
+  .board-column {
+    flex-basis: min(84vw, 320px);
+  }
+
+  .app-card.is-board {
+    padding-right: 52px;
   }
 
   /* Details: full screen, above the bottom navigation. */

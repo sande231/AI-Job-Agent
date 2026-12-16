@@ -9,6 +9,7 @@ import {
   activeChips,
   appliedDateError,
   boardColumns,
+  boardDropState,
   daysUntil,
   filterApplications,
   filtersForLink,
@@ -339,4 +340,18 @@ test("the card's key date comes from stored data, in order of urgency", () => {
   assert.deepEqual([keyDate(APPS[4], NOW).text, keyDate(APPS[4], NOW).tone], ["Applied date not recorded", "warning"]);
   assert.equal(keyDate(APPS[1], NOW), null, "nothing stored, nothing shown");
   assert.equal(keyDate(APPS[8], NOW).text, "Applied Nov 15", "a past interview is not upcoming");
+});
+
+test("board drops follow the same rules as the menus", () => {
+  const column = (status, legacy = false) => ({ status, legacy });
+  assert.equal(boardDropState(APPS[0], column("Interview")), "blocked", "Saved cannot skip Mark as Applied");
+  assert.equal(boardDropState(APPS[0], column("Applied")), "confirm", "Mark as Applied dialog");
+  assert.equal(boardDropState(APPS[0], column("Preparing")), "allowed");
+  assert.equal(boardDropState(APPS[0], column("Saved")), "same");
+  assert.equal(boardDropState(APPS[3], column("Saved")), "confirm", "clearing the date asks first");
+  assert.equal(boardDropState(APPS[3], column("Withdrawn")), "confirm");
+  assert.equal(boardDropState(APPS[3], column("Interview")), "allowed");
+  assert.equal(boardDropState(APPS[3], column("Older status", true)), "blocked", "never into older statuses");
+  assert.equal(boardDropState(APPS[13], column("Saved")), "confirm", "older statuses can move, after asking");
+  assert.equal(boardDropState(null, column("Saved")), null);
 });
