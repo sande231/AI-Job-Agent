@@ -91,9 +91,12 @@ test("cards start with a one-line summary; details open on request", async () =>
   assert.ok(!noConflict.includes("Conflicts:"));
 });
 
-test("the job details page opens the fit details; cards do not", () => {
+test("job details show preference fit; list rows only name conflicts", () => {
   const read = (path) => readFileSync(fileURLToPath(new URL(path, import.meta.url)), "utf8");
 
-  assert.match(read("./pages/JobDetailsPage.jsx"), /<PreferenceFit fit=\{currentJob\.preference_fit\} defaultOpen \/>/);
-  assert.equal((read("./pages/DiscoverJobsPage.jsx").match(/<PreferenceFit fit=\{job\.preference_fit\} \/>/g) || []).length, 2);
+  // Phase 2B: the details panel (Discover, Dashboard, Applications) shows
+  // every preference; the compact list rows only show conflicts.
+  assert.match(read("./components/discover/JobDetailsPanel.jsx"), /<PreferenceMatch fit=\{job\?\.preference_fit\}/);
+  assert.match(read("./components/discover/JobListItem.jsx"), /Conflicts: \{job\.conflicts\.join/);
+  assert.doesNotMatch(read("./components/discover/JobListItem.jsx"), /PreferenceMatch|PreferenceFit/);
 });

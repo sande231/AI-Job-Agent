@@ -206,10 +206,17 @@ AI-Job-Agent/
         ├── App.jsx              page state, navigation, Refresh, profile name
         ├── App.css              styles of the older pages
         ├── index.css            reset + base type (uses the tokens)
-        ├── styles/              tokens.css, ui.css, layout.css, dashboard.css
+        ├── styles/              tokens.css, ui.css, layout.css, dashboard.css,
+        │                        discover.css
         ├── ui.js                initials, firstName, statusTone
         ├── dashboardData.js     dashboard loading + metrics (real data only)
         ├── useReducedMotion.js  prefers-reduced-motion hook
+        ├── discovery.js         Discover list items, search, filters, sorts,
+        │                        display helpers (pure, never calls the API)
+        ├── discoveryStore.js    Discover state kept while visiting other pages
+        ├── useSavedJob.js       one saved job: load, reanalyze, save
+        ├── useDialogFocus.js    focus trap / Escape for drawers and sheets
+        ├── pageMemory.js        "Back" returns to the same filter and scroll
         │
         ├── api.js               every backend call + safe error messages
         ├── analysis.js          AI analysis display helpers
@@ -226,6 +233,8 @@ AI-Job-Agent/
         │   ├── layout/          AppLayout, Sidebar, TopHeader, MobileNavigation,
         │   │                    BrandMark, ConnectionStatus, navigation.js
         │   ├── dashboard/       charts (lazy), widgets, skeleton
+        │   ├── discover/        Discover list, toolbar, filters, tabs, summary,
+        │   │                    job details panel and its sections
         │   ├── FormAssistancePanel.jsx
         │   └── profile/         ProfileSectionCard, SkillsCard, ResumeReviewPanel
         │
@@ -494,8 +503,10 @@ Features include:
 The frontend includes:
 
 ```text
-DiscoverJobsPage.jsx
-JobDetailsPage.jsx
+DiscoverJobsPage.jsx      list + details workspace (Phase 2B)
+JobDetailsPage.jsx        the same details panel, opened from the
+                          Dashboard or Applications
+components/discover/      see "Phase 2B" at the end of this file
 ```
 
 ---
@@ -2391,4 +2402,126 @@ source-map-js) that existed before this change; not fixed here.
 5. Recharts adds ~117 kB gzipped, loaded only with the Dashboard.
 6. The Activity chart counts `date_applied` only; applications without
    a date are reported under the chart, not guessed.
+
+## Phase 2B (2026-12-15): job discovery and AI job analysis redesign
+
+Same branch `phase2-ui-redesign`, local only. Commits: dependency
+remediation (vite 8.4.4, source-map-js 1.3.0), discovery layout and
+filters, job details and AI analysis, mobile improvements and
+verification. Applications, Interviews and Profile were not
+redesigned. No scoring, stored score, recommendation, lifecycle or
+database change.
+
+**Backend (additive only, no schema change, no new routes)**
+
+- `posting_facts` on every job the frontend lists (saved jobs via
+  `describe_job`, live preview, and skipped jobs in the
+  Discover & Analyze response): `work_arrangements` (existing
+  detector), `employment_type` (Internship from the title, Full-time /
+  Part-time from Adzuna's contract fields, else null), `posted_at`
+  (valid ISO only), `salary` (only when Adzuna says it is NOT
+  predicted; USD), `description_is_partial` (Adzuna gives excerpts).
+- New jobs' `search_details` also store Adzuna's `created` date and a
+  stated salary (`stated_salary()`); older jobs show these as unknown.
+- Skipped jobs in `/jobs/live-discover-and-save` now carry
+  `preference_fit` and `posting_facts`.
+- 5 new tests in `test_job_preferences.py` (unknown stays unknown,
+  estimated salaries dropped, API returns the facts, no AI prompts).
+
+**Discover page** (`pages/DiscoverJobsPage.jsx`,
+`components/discover/`, `discovery.js`, `styles/discover.css`)
+
+- From 1200px: master-detail, list ~38% / details ~62%, each pane
+  scrolls on its own (the page does not). Below 1200px (tablets,
+  1024px laptops with the sidebar open, phones): list, then a
+  dedicated details view with "Back to results"; focus moves into
+  the details and back to the same row; the list scroll position is
+  kept. The page's own title and Refresh were removed (the shared
+  header has them).
+- Summary card: compact preference chips (first 4 + "+N more",
+  expandable, Edit link); Preview Live Jobs ("Job search only · no
+  AI") and Discover & Analyze ("Uses AI credits · one analysis per new
+  job"); progress text without percentages; errors with Try again;
+  run summary from the real response (checked / saved / skipped,
+  duplicates, changed descriptions, preference skips, AI failures).
+- Tabs with counts: Recommended (Discovered + Review), Live Results,
+  Skipped (with each job's reason; duplicates link to the saved
+  analysis).
+- Toolbar: search (title, company, location; every word must match),
+  Filters (drawer on desktop, bottom sheet on phones: location,
+  arrangement, employment type, minimum match, status, preference
+  compatibility, required skills - each offered only when the jobs
+  have that information), sort (highest / lowest match, newest posted
+  only when dates exist, recently found, company, search order),
+  results count, removable chips, Clear filters. Default: highest
+  match. A job missing a fact is excluded only while that filter is
+  on. Searching, filtering, sorting and selecting never call the API.
+- List rows: initials (no external logos), title, company, location /
+  arrangement / type / age, match %, status, conflicts, up to 3
+  skills.
+- State (tab, filters, sort, selection, live results, scroll) is kept
+  in memory while visiting other pages (`discoveryStore.js`); a reload
+  starts fresh.
+
+**Job details panel** (`JobDetailsPanel.jsx`, also used by
+`JobDetailsPage.jsx`)
+
+- Header facts (salary only when stated by the employer, posting
+  date, source), View Original Job, Save to Applications.
+- Match ring (`role=img`, labels Excellent 90+, Strong 75+, Moderate
+  60+, Lower, Not analyzed - visual only), analysis date and model,
+  outdated / unknown-age / score-only notices kept, reanalyze button
+  (Get Full Analysis / Update Analysis / Reanalyze Job) marked "Uses
+  AI credits".
+- Score bars /40 /25 /15 /10 /10 (schema in `ai_service.py`); a part
+  that was not saved says so. Skills: matching (green), missing
+  (amber); an unavailable analysis says "not available", never "no
+  missing skills".
+- AI Insights (recommendation, strengths, areas to improve,
+  suggestions, why this score), Preference Compatibility (Matches /
+  Conflicts / Not confirmed, reasons on demand), description in
+  paragraphs and lists, collapsed when long, excerpt notice for Adzuna.
+- Opening a job only reads `GET /discovered-jobs/{id}`; the panel is
+  remounted per job and ignores responses for another job
+  (`acceptsResponse`), so quick selection never shows the wrong job.
+- Saving creates a Saved application with no applied date; then
+  "Saved to Applications" + View Application, counts update, 409 shows
+  "Already in Applications". Opened from Applications: no save button.
+- Back from details returns to the Dashboard / Applications at the
+  same scroll position and (Applications) the same status filter.
+
+**Results**
+
+- Frontend tests: 221 passed (new `discover.test.js`, 42 tests).
+- Backend tests: 606 passed. Lint: 0 errors, 3 warnings (older
+  `set-state-in-effect` on Profile, Interviews, Applications).
+  Build passes. `npm audit`: 0 vulnerabilities.
+- Browser checks (temporary copy, synthetic data, fake AI and job
+  board, isolated databases): 76 desktop checks and 38 mobile /
+  width / scenario checks, all passing - search, filter combinations,
+  sorts, empty results, missing information, score-only, outdated,
+  keyboard (list arrows, tabs, drawer focus trap), slow older response
+  never shown, save + duplicate refusal, Saved with no applied date,
+  live preview, Discover & Analyze summary and Skipped tab, job-board
+  outage + retry, backend offline + retry, loading skeletons, Dashboard
+  and Applications round trips, 120 jobs, 375-1920px without
+  horizontal overflow, 44px touch targets, WCAG AA contrast, no
+  console errors. Browsing, searching, filtering and opening jobs made
+  zero AI calls (prompt log).
+- Screenshots (synthetic data, outside the repo):
+  `/Users/sandeep/AI-Job-Agent-review/phase2b-screenshots-2026-12-15/`
+  (`before/`, `after/`, README.txt).
+
+**Known issues after Phase 2B**
+
+1. Posting date and salary exist only for jobs found after this
+   change (older rows did not store them); "Newest posted" sorts
+   undated jobs last.
+2. Adzuna descriptions are excerpts; the panel says so and links to
+   the original. Required-skills filtering uses the AI-identified
+   skills, so it only covers analyzed jobs.
+3. `components/PreferenceFit.jsx` is no longer used by any page (kept
+   with its tests; can be removed in cleanup).
+4. Discover state is in memory only; a browser reload resets it.
+5. Applications, Interviews and Profile still use the older styles.
 
