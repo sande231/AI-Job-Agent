@@ -4,6 +4,7 @@ import { AlertCircle, AlertTriangle, CheckCircle2, Download, FilePlus2, FileText
 import { getErrorMessage } from "../../api";
 import { documentFileName, downloadText } from "../../documentExport";
 import { DOC_TYPE_LABELS, countsText, formatTimestamp, outdatedText, versionSourceLabel } from "../../materials";
+import { unresolvedPlaceholders } from "../../text";
 import { registerUnsaved } from "../../unsavedChanges";
 import Button from "../ui/Button";
 import ConfirmDialog from "../ui/ConfirmDialog";
@@ -61,10 +62,13 @@ function DocumentRow({ doc, application, materials, editable, open, onToggle, on
     if (ok) setEditing(null);
   };
 
+  const holes = unresolvedPlaceholders(text);
   const download = () => {
     downloadText(documentFileName(doc, application), text);
     setNotice({ tone: "success", text: "Plain-text file downloaded." });
   };
+  // A document with [placeholders] is only downloaded after asking.
+  const startDownload = () => (holes.length ? setDialog("placeholders") : download());
 
   return (
     <li className={`prep-doc${open ? " is-open" : ""}`} data-document={doc.id}>
@@ -155,7 +159,7 @@ function DocumentRow({ doc, application, materials, editable, open, onToggle, on
               )}
               <div className="prep-action-group" role="group" aria-label="Copy and export">
                 <CopyButton text={text} what={doc.title} variant="secondary" />
-                <Button variant="secondary" size="sm" icon={Download} onClick={download}>
+                <Button variant="secondary" size="sm" icon={Download} onClick={startDownload}>
                   Download .txt
                 </Button>
                 {exportSlot}
@@ -189,6 +193,18 @@ function DocumentRow({ doc, application, materials, editable, open, onToggle, on
         </div>
       )}
 
+      <ConfirmDialog
+        open={dialog === "placeholders"}
+        title="This document still has placeholders"
+        message={`Replace these before you use it: ${holes.join(", ")}. Download anyway?`}
+        confirmLabel="Download anyway"
+        cancelLabel="Go back and edit"
+        onConfirm={() => {
+          setDialog(null);
+          download();
+        }}
+        onCancel={() => setDialog(null)}
+      />
       <ConfirmDialog
         open={dialog === "delete"}
         tone="danger"

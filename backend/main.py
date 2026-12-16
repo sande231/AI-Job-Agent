@@ -38,6 +38,7 @@ from errors import (
     NotFoundError,
     ServiceNotConfiguredError,
     ValidationFailedError,
+    ai_claims_unsupported,
     ai_response_unusable,
     application_not_found,
     discovered_job_not_found,
@@ -100,7 +101,7 @@ from services.candidate_profile import (
 )
 from models.profile_edit import SECTION_MODELS, PersonalSection, ResumeImportDecision
 from models.profile_records import V2_SECTION_MODELS, SummarySuggestionRequest
-from services.claim_guard import guard_personal_claims, replacement_warning
+from services.claim_guard import guard_lines, guard_personal_claims, replacement_warning
 from services.ai_candidate import private_values_for_ai
 from services.privacy import redact_personal_details
 from services.skill_catalog import catalog as skill_catalog
@@ -155,6 +156,7 @@ from services.application_materials import (
     profile_fingerprint,
     validate_checklist,
     validate_document,
+    check_no_placeholders,
     validate_review_state,
 )
 
@@ -360,6 +362,63 @@ def contact_fields_for_forms(profile):
             missing.append(field)
 
     return fields, missing
+
+
+def job_context_text(application):
+    """What the AI may mention but never claim as the candidate's past."""
+    return "\n".join(str(application.get(key) or "") for key in ("title", "company", "description"))
+
+
+def guarded_materials(materials, profile, application):
+    """
+    Cover letter and resume suggestions without unsupported personal
+    claims (whole sentences removed), plus a warning for the user.
+    """
+    supported = candidate_text_for_ai(profile)
+    context = job_context_text(application)
+    removed = []
+    result = dict(materials)
+
+    if isinstance(result.get("cover_letter"), str):
+        result["cover_letter"], gone = guard_personal_claims(result["cover_letter"], supported, context)
+        removed.extend(gone)
+
+    if isinstance(result.get("resume_suggestions"), list):
+        lines = [str(item) for item in result["resume_suggestions"] if str(item).strip()]
+        # Suggestions speak to the candidate: "you" is the candidate.
+        result["resume_suggestions"], gone = guard_lines(lines, supported, context, second_person=True)
+        removed.extend(gone)
+
+    warning = replacement_warning(removed)
+    return result, [warning] if warning else []
+
+
+def guarded_form_answers(answers, profile, application):
+    """
+    Suggested form answers without unsupported personal claims. Answers
+    marked for the user's own input (USER_INPUT_REQUIRED) are untouched.
+    """
+    supported = candidate_text_for_ai(profile)
+    context = job_context_text(application)
+    removed = []
+
+    def guard(value):
+        if isinstance(value, str):
+            if value == USER_INPUT_REQUIRED:
+                return value
+            text, gone = guard_personal_claims(value, supported, context)
+            removed.extend(gone)
+            return text
+        if isinstance(value, list):
+            # An item that was nothing but an unsupported claim goes away.
+            return [item for item in (guard(entry) for entry in value) if not (isinstance(item, str) and not item.strip())]
+        if isinstance(value, dict):
+            return {key: guard(item) for key, item in value.items()}
+        return value
+
+    result = guard(answers) if isinstance(answers, dict) else answers
+    warning = replacement_warning(removed)
+    return result, [warning] if warning else []
 
 
 def require_usable_ai_result(result):
@@ -697,8 +756,13 @@ def suggest_summary(body: SummarySuggestionRequest = Body(default=SummarySuggest
     if interview_rules.sensitive_topics(result["summary"]):
         raise ai_response_unusable()
 
+    # Unsupported personal claims are removed sentence by sentence; the
+    # user's own draft counts as support.
     suggestion, replacements = guard_personal_claims(result["summary"], f"{candidate_text}\n{draft}")
     warning = replacement_warning(replacements)
+
+    if not (suggestion or "").strip():
+        raise ai_claims_unsupported()
 
     return {
         "suggestion": suggestion,
@@ -840,12 +904,14 @@ def generate_application_materials_endpoint(application_id: int):
         )
     )
 
+    materials, claim_warnings = guarded_materials(materials, saved_profile, application)
     # e.g. sign the cover letter with the saved name - done here,
     # after the AI call, so the AI never saw it.
     materials = restore_personal_details(materials, saved_profile)
 
     return {
         "message": "Application materials generated successfully",
+        "warnings": claim_warnings,
         "application_id": application_id,
         "title": application["title"],
         "company": application["company"],
@@ -906,6 +972,7 @@ def generate_form_assistance(application_id: int):
         )
     )
 
+    answers, claim_warnings = guarded_form_answers(answers, saved_profile, application)
     answers = restore_personal_details(answers, saved_profile)
     contact_fields, missing_contact_fields = contact_fields_for_forms(
         saved_profile
@@ -919,6 +986,7 @@ def generate_form_assistance(application_id: int):
         "contact_fields": contact_fields,
         "missing_contact_fields": missing_contact_fields,
         "answers": answers,
+        "warnings": claim_warnings,
     }
 
 
@@ -1214,6 +1282,8 @@ def create_application_document(application_id: int, body: DocumentCreate):
     try:
         doc_type, slot, content = validate_document(body.doc_type, body.slot, body.content)
         review_state = validate_review_state(body.review_state)
+        if review_state == "reviewed":
+            check_no_placeholders(content)
         versions = []
 
         if body.ai_original is not None and body.ai_original.strip():
@@ -1262,6 +1332,8 @@ def update_application_document(application_id: int, document_id: int, body: Doc
         if body.content is not None:
             _, _, content = validate_document(existing["doc_type"], existing["slot"], body.content)
         review_state = validate_review_state(body.review_state) if body.review_state is not None else None
+        if review_state == "reviewed":
+            check_no_placeholders(content if content is not None else (existing.get("current") or {}).get("content"))
     except MaterialsValidationError as error:
         raise materials_error(error)
 
@@ -1346,11 +1418,16 @@ def generate_cover_letter_document(application_id: int, body: GenerateCoverLette
                 job_description=application["description"],
             )
         )
+        # Personal claims the profile does not support are removed before
+        # anything is stored.
+        materials, claim_warnings = guarded_materials(materials, saved_profile, application)
         # Contact details and the signature are filled in here, locally -
         # the AI only ever saw placeholders.
         materials = restore_personal_details(materials, saved_profile)
 
         letter_text = materials.get("cover_letter")
+        if claim_warnings and isinstance(letter_text, str) and not letter_text.strip():
+            raise ai_claims_unsupported()
         if not isinstance(letter_text, str) or not letter_text.strip():
             raise ai_response_unusable()
 
@@ -1381,6 +1458,7 @@ def generate_cover_letter_document(application_id: int, body: GenerateCoverLette
     return {
         "message": "Cover letter generated - review it before using it.",
         "application_id": application_id,
+        "warnings": claim_warnings,
         "documents": [load_document(application_id, document_id, fingerprints) for document_id in saved.values()],
         "skills_to_emphasize": [
             str(item).strip() for item in (materials.get("skills_to_emphasize") or []) if str(item).strip()
@@ -3107,7 +3185,9 @@ def generate_interview_questions_endpoint(application_id: int, body: GenerateQue
         if result.get("error"):
             raise ai_response_unusable()
 
-        questions, dropped = interview_rules.sanitize_generated_questions(result, candidate_text, categories)
+        questions, dropped = interview_rules.sanitize_generated_questions(
+            result, candidate_text, categories, context_text=job_context_text(application),
+        )
 
         if not questions:
             raise ai_response_unusable()
@@ -3154,10 +3234,21 @@ def generate_thank_you_endpoint(round_id: int):
     if interview_rules.sensitive_topics(body):
         raise ai_response_unusable()
 
-    # [Candidate Name] is filled in here, locally; the AI never saw it.
-    filled = restore_personal_details({"subject": subject, "body": body}, load_candidate_profile())
+    # The AI saw only the job, so any claim about the candidate's past
+    # that the profile does not support is removed.
+    profile = load_candidate_profile()
+    body, removed = guard_personal_claims(body, candidate_text_for_ai(profile) if profile else "", job_context_text(application))
+    if not body.strip():
+        raise ai_claims_unsupported()
+    warning = replacement_warning(removed)
 
-    return {"round_id": round_id, "subject": filled["subject"], "body": filled["body"], "stored": False}
+    # [Candidate Name] is filled in here, locally; the AI never saw it.
+    filled = restore_personal_details({"subject": subject, "body": body}, profile)
+
+    return {
+        "round_id": round_id, "subject": filled["subject"], "body": filled["body"], "stored": False,
+        "warnings": [warning] if warning else [],
+    }
 
 
 @app.get("/dashboard")

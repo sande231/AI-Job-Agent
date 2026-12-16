@@ -62,7 +62,9 @@ function AnswersSection({ applicationId, materials, answers, onAnswersChange, dr
       const response = await requestAiDrafts(api, applicationId);
       const result = draftsFromAnswers(response?.answers);
       if (!result) throw new Error(UNREADABLE_ANSWERS_MESSAGE);
-      onAnswersChange({ ai: result.ai, warnings: result.warnings, generatedAt: new Date().toISOString() });
+      // claimWarnings: sentences the server removed because the profile
+      // does not show them (kept in memory with the drafts).
+      onAnswersChange({ ai: result.ai, warnings: result.warnings, claimWarnings: Array.isArray(response?.warnings) ? response.warnings : [], generatedAt: new Date().toISOString() });
     } catch (error) {
       // Everything already in the cards stays as it was.
       setGenerateError(getErrorMessage(error));
@@ -180,6 +182,12 @@ function AnswersSection({ applicationId, materials, answers, onAnswersChange, dr
           </span>
         </p>
       )}
+      {(answers.claimWarnings || []).map((warning, index) => (
+        <p key={index} className="detail-notice tone-warning">
+          <AlertCircle size={16} aria-hidden="true" />
+          <span>{warning.message}</span>
+        </p>
+      ))}
       {generateError && (
         <p className="app-message tone-error" role="alert">
           <AlertCircle size={16} aria-hidden="true" />

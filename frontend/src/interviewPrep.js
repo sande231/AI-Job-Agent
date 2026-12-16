@@ -9,6 +9,7 @@
 //   company (none are fetched or generated).
 
 import { findSensitiveTopics } from "./sensitiveTopics.js";
+import { unresolvedPlaceholders } from "./text.js";
 
 export const PREP_SECTIONS = [
   { id: "overview", label: "Overview" },
@@ -150,8 +151,9 @@ export function answerSaveBlock(text) {
   return "";
 }
 
+// Placeholders left in an answer (shared rule: text.js).
 export function placeholders(text) {
-  return [...new Set(String(text || "").match(/\[[^\]\n]{2,60}\]/g) || [])];
+  return unresolvedPlaceholders(text);
 }
 
 // ---------------------------------------------------------------- research

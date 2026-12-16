@@ -425,14 +425,16 @@ def unverified_numbers(text, resume_text):
     return found
 
 
-def sanitize_generated_questions(result, resume_text, allowed_categories=QUESTION_CATEGORIES, per_category=5):
+def sanitize_generated_questions(result, resume_text, allowed_categories=QUESTION_CATEGORIES, per_category=5, context_text=""):
     """
     The AI's questions, made safe to store:
     - only known categories and plain text within the limits,
     - no question or suggestion about a private topic (dropped),
-    - personal claims the resume and profile do not support (results,
-      numbers, employers, degrees, certifications, awards, length of
-      experience) are replaced with placeholders, with a warning.
+    - sentences with personal claims the resume and profile do not
+      support (results, numbers, employers, titles, degrees,
+      certifications, awards, length of experience, leadership,
+      technologies, dates) are removed, with a warning. The job
+      (context_text) may be mentioned but is never evidence.
       Technical facts ("COUNT(*) > 1") are not changed.
     Returns (questions, dropped_count).
     """
@@ -479,9 +481,9 @@ def sanitize_generated_questions(result, resume_text, allowed_categories=QUESTIO
         seen.add(key)
         counts[category] = counts.get(category, 0) + 1
         warnings = []
-        # Personal results, employers, degrees and the like that the
-        # candidate's material does not support become placeholders.
-        suggestion, replacements = guard_personal_claims(suggestion, resume_text)
+        # Sentences claiming results, employers, degrees and the like that
+        # the candidate's material does not support are removed.
+        suggestion, replacements = guard_personal_claims(suggestion, resume_text, context_text)
         warning = replacement_warning(replacements)
 
         if warning:

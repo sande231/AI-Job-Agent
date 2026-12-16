@@ -142,6 +142,16 @@ def ai_response_unusable():
     )
 
 
+def ai_claims_unsupported():
+    """Everything the AI wrote was a claim the profile does not support."""
+    return ExternalServiceError(
+        "The AI's suggestion only contained claims your resume and profile "
+        "do not show, so nothing is shown. Nothing was changed. Try again, "
+        "or write it yourself.",
+        code="ai_claims_unsupported",
+    )
+
+
 # =========================================================
 # RESPONSE BUILDER
 # =========================================================

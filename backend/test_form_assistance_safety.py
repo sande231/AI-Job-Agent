@@ -291,3 +291,28 @@ def test_form_assistance_endpoint_returns_only_safe_answers(
 
     assert "gender" not in answers
     assert answers["user_input_required"] == SENSITIVE_FORM_FIELDS
+
+
+def test_form_answers_drop_invented_personal_claims(monkeypatch, main_module):
+    from fastapi.testclient import TestClient
+
+    invented = {
+        **UNSAFE_AI_ANSWERS,
+        "relevant_experience": "I built a FastAPI job tracker. It cut costs by 45% at Initech.",
+        "strengths": ["Learns new frameworks quickly", "I managed a team of eight engineers."],
+    }
+    _use_fake_ai(monkeypatch, json.dumps(invented))
+    monkeypatch.setattr(
+        main_module, "get_application_by_id",
+        lambda application_id: {"id": application_id, "title": "Software Engineering Intern", "company": "Example Tech", "description": "Python, FastAPI", "status": "Saved"},
+    )
+    monkeypatch.setattr(main_module, "load_candidate_profile", lambda: {"name": "Test User", "resume_text": "Built a FastAPI job tracker in Python."})
+
+    response = TestClient(main_module.app).post("/applications/7/form-assistance")
+    assert response.status_code == 200
+    body = response.json()
+    assert body["answers"]["relevant_experience"] == "I built a FastAPI job tracker."
+    assert body["answers"]["strengths"] == ["Learns new frameworks quickly"]
+    for field in SENSITIVE_FORM_FIELDS:
+        assert body["answers"][field] == USER_INPUT_REQUIRED
+    assert body["warnings"][0]["removed"] == 2

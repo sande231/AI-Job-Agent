@@ -41,6 +41,7 @@ import {
   finishSession,
   withChecklistState,
 } from "./interviewPrep.js";
+import { unresolvedPlaceholders } from "./text.js";
 import { compileComponent, renderToHtml } from "./testing/compileComponent.js";
 
 const here = (path) => fileURLToPath(new URL(path, import.meta.url));
@@ -230,4 +231,9 @@ test("questions to ask: save for interview, priority, asked and the interviewer'
   assert.deepEqual(sortAskQuestions([q(1, { category: "ask" }), q(2, { category: "ask", saved_for_interview: true }), q(3, { category: "ask", priority: true })]).map((item) => item.id), [3, 2, 1]);
   assert.deepEqual(questionStats([question, q(11, { answer: "x" })]).total, 1, "progress counts only questions you answer");
   assert.equal(draftChanged(question, { interviewer_response: "They said yes." }), true, "an unsaved response counts as unsaved");
+});
+
+test("placeholders follow the shared rule (same as the server)", () => {
+  assert.deepEqual(unresolvedPlaceholders("Dear [Hiring Manager], I cut costs by [your real result]."), ["[Hiring Manager]", "[your real result]"]);
+  assert.deepEqual(unresolvedPlaceholders("See [my site](https://example.org), arr[0] and [x]."), []);
 });

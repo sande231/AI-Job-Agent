@@ -642,3 +642,74 @@ def test_deleting_an_application_works_on_a_database_without_material_tables(tmp
     database.create_database()
     app_id = add_application()
     assert database.delete_application_from_db(app_id) == 1
+
+
+# ---------------------------------------------------------
+# Phase 2G: AI materials never keep invented personal claims
+# ---------------------------------------------------------
+
+INVENTED_LETTER = (
+    "Dear Hiring Manager,\n\nI am applying for the Backend Intern role at Example Tech. "
+    "I built a FastAPI job tracker in Python. It cut response times by 60% for 3,000 users. "
+    "During my internship at Initech I led a team of five engineers.\n\nSincerely,\n[Candidate Name]"
+)
+
+
+def test_cover_letter_drops_invented_claims_and_keeps_real_ones(client, profile, fake_ai):
+    fake_ai({**GOOD_MATERIALS, "cover_letter": INVENTED_LETTER, "resume_suggestions": ["Lead with the FastAPI project", "Say you increased revenue by 20%"]})
+    app_id = add_application()
+    response = client.post(f"/applications/{app_id}/documents/generate-cover-letter", json={})
+    assert response.status_code == 200
+    body = response.json()
+    letter = next(d for d in body["documents"] if d["doc_type"] == "cover_letter")["current"]["content"]
+
+    assert "I am applying for the Backend Intern role at Example Tech." in letter  # the target may be named
+    assert "I built a FastAPI job tracker in Python." in letter  # a real fact
+    for invented in ("60%", "3,000", "Initech", "led a team", "cut response times"):
+        assert invented not in letter, invented
+    assert letter.endswith("Jordan Sample")  # signature filled in locally
+
+    suggestions = next(d for d in body["documents"] if d["doc_type"] == "resume_suggestions")["current"]["content"]
+    assert "FastAPI project" in suggestions and "20%" not in suggestions
+
+    warning = body["warnings"][0]
+    assert warning["kind"] == "claim_removed" and warning["removed"] == 3
+    assert "It cut response times by 60% for 3,000 users." in warning["sentences"]
+
+
+def test_cover_letter_of_only_invented_claims_is_not_stored(client, profile, fake_ai):
+    fake_ai({**GOOD_MATERIALS, "cover_letter": "I worked at Initech for five years and saved $2M."})
+    app_id = add_application()
+    response = client.post(f"/applications/{app_id}/documents/generate-cover-letter", json={})
+    assert response.status_code == 502
+    assert code(response) == "ai_claims_unsupported"
+    assert table_rows("application_documents") == []
+
+
+def test_claimed_job_title_and_target_company_as_past_employer_are_removed():
+    from services.claim_guard import guard_personal_claims
+
+    text, removed = guard_personal_claims(
+        "I worked at Example Tech as a Backend Intern last year. I am excited about the Backend Intern role at Example Tech.",
+        "Built a FastAPI job tracker in Python.",
+        "Backend Intern\nExample Tech\nPython, FastAPI and SQL.",
+    )
+    assert text == "I am excited about the Backend Intern role at Example Tech."
+    assert removed[0]["kinds"][:2] == ["organization", "title"]
+
+
+def test_a_document_with_placeholders_cannot_be_marked_reviewed(client, profile):
+    app_id = add_application()
+    response = create(client, app_id, content="Dear [Hiring Manager], I cut costs by [your real result].", review_state="reviewed")
+    assert response.status_code == 422
+    assert code(response) == "unresolved_placeholders"
+    assert details(response)[0]["placeholders"] == ["[Hiring Manager]", "[your real result]"]
+
+    draft = create(client, app_id, content="Dear [Hiring Manager], hello.").json()  # a draft may keep them
+    url = f"/applications/{app_id}/documents/{draft['id']}"
+    refused = client.put(url, json={"expected_revision": draft["revision"], "review_state": "reviewed"})
+    assert code(refused) == "unresolved_placeholders"
+    assert client.get(url).json()["review_state"] == "draft"
+
+    fixed = client.put(url, json={"expected_revision": draft["revision"], "content": "Dear Ms. Lee, hello.", "review_state": "reviewed"})
+    assert fixed.status_code == 200 and fixed.json()["review_state"] == "reviewed"

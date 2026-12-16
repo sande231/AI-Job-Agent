@@ -103,3 +103,14 @@ test("exports are local and only for saved cover letters; private answers are no
   assert.doesNotMatch(exportSection, /private/i);
   assert.match(code("components/preparation/CoverLetterSection.jsx"), /renderExport\(letter, dirty \? "Save your changes first: exports use the saved version\." : ""\)/);
 });
+
+test("exports ask first when [placeholders] are left in the text", async () => {
+  const { readFileSync } = await import("node:fs");
+  const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
+  for (const file of ["./components/preparation/LetterExportButtons.jsx", "./components/preparation/DocumentsSection.jsx"]) {
+    const source = read(file);
+    assert.match(source, /unresolvedPlaceholders\(/, file);
+    assert.match(source, /still has placeholders/, file);
+    assert.match(source, /Go back and edit/, file);
+  }
+});

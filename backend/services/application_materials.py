@@ -172,6 +172,24 @@ def validate_document(doc_type, slot, content):
     return doc_type, slot, text
 
 
+def check_no_placeholders(content):
+    """
+    A document marked as reviewed must not still contain bracketed
+    placeholders from an AI draft ("[your real result]", "[Company]").
+    """
+    from services.claim_guard import unresolved_placeholders
+
+    found = unresolved_placeholders(content)
+    if found:
+        shown = ", ".join(found[:5]) + (" and more" if len(found) > 5 else "")
+        raise MaterialsValidationError(
+            f"Replace or remove the placeholders in square brackets first: {shown}. "
+            "Then mark it as reviewed.",
+            code="unresolved_placeholders",
+            details=[{"field": "content", "placeholders": found}],
+        )
+
+
 def validate_review_state(value):
     if value not in REVIEW_STATES:
         raise MaterialsValidationError("Review state must be draft or reviewed.", code="invalid_review_state")

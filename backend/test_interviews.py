@@ -57,7 +57,7 @@ class FakeAI:
 GOOD_QUESTIONS = {
     "questions": [
         {"category": "behavioral", "question": "Tell me about a time you used SQL to solve a problem.", "hint": "Use STAR.", "suggested_answer": "Situation: [your real example]. Result: used by 12 students."},
-        {"category": "technical", "question": "How would you index a slow query?", "hint": "Explain your steps.", "suggested_answer": "I improved speed by 40% [check this]."},
+        {"category": "technical", "question": "How would you index a slow query?", "hint": "Explain your steps.", "suggested_answer": "Add an index on the column you filter by, then compare the query plan. I improved speed by 40% [check this]."},
         {"category": "behavioral", "question": "Do you need visa sponsorship?", "hint": "", "suggested_answer": "No."},
         {"category": "unknown", "question": "Ignored category?", "hint": "", "suggested_answer": ""},
         {"category": "ask", "question": "What does success look like in the first months?", "hint": "", "suggested_answer": "Shows interest."},
@@ -547,11 +547,12 @@ def test_generation_adds_questions_and_never_touches_saved_answers(client, profi
     assert "Do you need visa sponsorship?" not in questions, "private topics are dropped"
     technical = questions["How would you index a slow query?"]
     assert technical["source"] == "ai" and technical["answer"] == ""
-    # An unsupported personal result is replaced, not just flagged.
-    assert technical["ai_suggestion"].startswith("I improved speed by [your real result]")
-    assert "40%" not in technical["ai_suggestion"]
-    assert technical["ai_warnings"][0]["kind"] == "claim_replaced"
-    assert "40%" in technical["ai_warnings"][0]["message"]
+    # The sentence with the unsupported personal result is removed whole;
+    # the general technical advice stays.
+    assert technical["ai_suggestion"] == "Add an index on the column you filter by, then compare the query plan."
+    assert "40%" not in technical["ai_suggestion"] and "improved speed" not in technical["ai_suggestion"]
+    assert technical["ai_warnings"][0]["kind"] == "claim_removed"
+    assert "I improved speed by 40% [check this]." in technical["ai_warnings"][0]["message"]
 
     prompt = ai.prompts[0]
     for private in (PRIVATE_NOTE, "SECRET-PASSCODE", PRIVATE_LOCATION, PRIVATE_INTERVIEWER, "PRIVATE-LABEL", "PRIVATE-ANSWER", PROFILE["email"], PROFILE["phone"], "Riley Synthetic"):
@@ -607,19 +608,34 @@ def test_thank_you_draft_is_generic_local_and_not_stored(client, profile, fake_a
         assert private not in prompt, private
 
 
+def test_thank_you_draft_drops_invented_claims_about_the_candidate(client, profile, fake_ai):
+    fake_ai({"subject": "Thank you", "body": (
+        "Dear [Interviewer name],\nThank you for the conversation about the Data Intern role. "
+        "My three years of experience at Initech make me a strong fit.\nBest,\n[Candidate Name]"
+    )})
+    app_id = add_application("Interview")
+    item = schedule(client, app_id).json()["round"]
+    body = client.post(f"/interviews/{item['id']}/thank-you/generate").json()
+    assert "Initech" not in body["body"] and "three years" not in body["body"]
+    assert "Thank you for the conversation about the Data Intern role." in body["body"]
+    assert body["warnings"][0]["kind"] == "claim_removed"
+
+
 def test_sanitizer_rules():
     kept, dropped = rules.sanitize_generated_questions(
         {"questions": [
-            {"category": "intro", "question": "Q1?", "suggested_answer": "In 2024 I built it."},
+            {"category": "intro", "question": "Q1?", "suggested_answer": "In 2024 I built it. In 2019 I led it."},
             {"category": "intro", "question": "q1", "suggested_answer": ""},
             {"category": "intro", "question": "x" * 400},
             {"category": "ask", "question": "Will you sponsor?"},
             "junk",
         ]},
-        "resume",
+        "resume: course project, 2024",
     )
     assert [item["question"] for item in kept] == ["Q1?"]
-    assert kept[0]["ai_warnings"] == [], "years are dates, not claims"
+    # A year the resume shows is fine; an unsupported one is a claim.
+    assert kept[0]["ai_suggestion"] == "In 2024 I built it."
+    assert kept[0]["ai_warnings"][0]["sentences"] == ["In 2019 I led it."]
     assert dropped == 4
     assert rules.unverified_numbers("Saved $2,000 and 15% time; 12 users", "used by 12 students") == ["$2,000", "15%"]
     assert rules.sanitize_generated_questions("nope", "") == ([], 0)

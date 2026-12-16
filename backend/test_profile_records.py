@@ -645,9 +645,19 @@ def test_summary_suggestion_replaces_invented_claims(client, fake_ai):
     fake_ai({"summary": "I increased revenue by 45% at Google. I build Python tools."})
     response = client.post("/profile/summary/suggest", json={"confirm": True, "text": ""})
     body = response.json()
-    assert "45%" not in body["suggestion"]
-    assert "[your real result]" in body["suggestion"]
-    assert body["warnings"][0]["kind"] == "claim_replaced"
+    assert body["suggestion"] == "I build Python tools."
+    assert body["warnings"][0]["kind"] == "claim_removed"
+    assert body["warnings"][0]["sentences"] == ["I increased revenue by 45% at Google."]
+
+
+def test_summary_suggestion_with_only_invented_claims_changes_nothing(client, fake_ai):
+    with_profile(client)
+    put(client, "summary", {"career_goal": "Keep me"})
+    fake_ai({"summary": "I led a team of 40 engineers at Google for five years."})
+    response = client.post("/profile/summary/suggest", json={"confirm": True, "text": "Keep me"})
+    assert response.status_code == 502
+    assert response.json()["error"]["code"] == "ai_claims_unsupported"
+    assert profile(client)["career_goal"] == "Keep me"
 
 
 def test_summary_suggestion_failure_keeps_text(client, fake_ai):

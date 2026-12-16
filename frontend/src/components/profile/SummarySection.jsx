@@ -170,7 +170,7 @@ function SummarySection({ profile, onSave, onReload, onDirty, api = apiRequest }
                 {ai.warnings.map((warning) => (
                   <p key={warning.kind} className="detail-notice tone-warning">{warning.message}</p>
                 ))}
-                <p className="profile-field-help">Check every word. Placeholders in [brackets] mark claims you need to replace with real facts or remove.</p>
+                <p className="profile-field-help">Check every word. Sentences claiming things your resume and profile do not show are removed (listed above), but this check cannot catch everything - only keep what is true.</p>
                 <div className="profile-edit-actions">
                   <Button size="sm" onClick={() => setAi((current) => ({ ...current, suggestion: null }))}>Dismiss</Button>
                   <Button size="sm" onClick={() => { setText(ai.suggestion); setAi((current) => ({ ...current, suggestion: null })); }}>Edit it first</Button>

@@ -78,7 +78,8 @@ function CoverLetterSection({ materials, draft, onDraftChange, editable, hasResu
 
   const generate = async () => {
     setDialog(null);
-    await run(
+    let warnings = [];
+    const ok = await run(
       "generate",
       async () => {
         let revision = letter?.revision;
@@ -87,12 +88,17 @@ function CoverLetterSection({ materials, draft, onDraftChange, editable, hasResu
           const saved = await materials.update(letter.id, { expected_revision: baseRevision(), content: text, new_version: true });
           revision = saved.revision;
         }
-        await materials.generateCoverLetter(revision);
+        const data = await materials.generateCoverLetter(revision);
+        warnings = Array.isArray(data?.warnings) ? data.warnings : [];
         onDraftChange(null);
         setWriting(false);
       },
       "New AI draft ready. Review and edit it before using it; earlier versions are in the history.",
     );
+    // Sentences the server removed (claims your profile does not show).
+    if (ok && warnings.length) {
+      setNotice({ tone: "warning", text: `New AI draft ready. ${warnings.map((warning) => warning.message).join(" ")} Review and edit it before using it.` });
+    }
   };
 
   const setReview = (state) =>
@@ -262,7 +268,7 @@ function CoverLetterSection({ materials, draft, onDraftChange, editable, hasResu
 
           {notice && (
             <div className={`app-message tone-${notice.tone}`} role={notice.tone === "error" ? "alert" : "status"}>
-              {notice.tone === "error" ? <AlertCircle size={16} aria-hidden="true" /> : <CheckCircle2 size={16} aria-hidden="true" />}
+              {notice.tone === "success" ? <CheckCircle2 size={16} aria-hidden="true" /> : <AlertCircle size={16} aria-hidden="true" />}
               <span>{notice.text}</span>
               {notice.conflict && (
                 <Button variant="secondary" size="sm" onClick={() => setDialog({ type: "load-latest" })}>
