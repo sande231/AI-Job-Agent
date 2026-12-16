@@ -21,6 +21,7 @@ import {
   todayIso,
 } from "../lifecycle";
 import FormAssistancePanel from "../components/FormAssistancePanel";
+import { recall, remember } from "../pageMemory";
 
 function ApplicationsPage({ onViewAnalysis }) {
   const narrowScreen = useNarrowScreen();
@@ -41,7 +42,10 @@ function ApplicationsPage({ onViewAnalysis }) {
   const [applicationMaterials, setApplicationMaterials] =
     useState({});
 
-  const [statusFilter, setStatusFilter] = useState("All");
+  // Kept while the app is open, so "Back" from a job's analysis returns
+  // to the same filter.
+  const [statusFilter, setStatusFilterState] = useState(() => recall("applications:statusFilter", "All"));
+  const setStatusFilter = (value) => setStatusFilterState(remember("applications:statusFilter", value));
   const [appliedDates, setAppliedDates] = useState({});
   const [markingAppliedId, setMarkingAppliedId] = useState(null);
   const [correctingDateId, setCorrectingDateId] = useState(null);

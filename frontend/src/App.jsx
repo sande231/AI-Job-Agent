@@ -7,7 +7,6 @@ import { activeNavItem, pageTitle } from "./components/layout/navigation";
 
 import {
   apiRequest,
-  getErrorMessage,
   isHttpStatus,
 } from "./api";
 
@@ -17,12 +16,13 @@ import ApplicationsPage from "./pages/ApplicationsPage";
 import InterviewsPage from "./pages/InterviewsPage";
 import ProfilePage from "./pages/ProfilePage";
 import JobDetailsPage from "./pages/JobDetailsPage";
+import { recall, remember, restoreScroll } from "./pageMemory";
 import { confirmLeave } from "./unsavedChanges";
 
 const BACK_LABELS = {
-  discover: "← Back to Discover Jobs",
-  applications: "← Back to Applications",
-  dashboard: "← Back to Dashboard",
+  discover: "Back to Discover Jobs",
+  applications: "Back to Applications",
+  dashboard: "Back to Dashboard",
 };
 
 function App() {
@@ -84,39 +84,21 @@ function App() {
     };
   }, [activePage, refreshKey]);
 
+  // "Back" from the job details page returns to the same place on the
+  // page it was opened from.
   const openJobDetails = (job, origin) => {
+    remember(`scroll:${origin}`, window.scrollY);
+    window.scrollTo(0, 0);
     setSelectedJob(job);
     setDetailsOrigin(origin);
     setActivePage("job-details");
-  };
-
-  const moveJobToApplications = async (job) => {
-    try {
-      await apiRequest(
-        `/discovered-jobs/${job.id}/apply`,
-        { method: "POST" }
-      );
-    } catch (error) {
-      // 409 = already in Applications: still go there.
-      if (!isHttpStatus(error, 409)) {
-        alert(getErrorMessage(error));
-        return;
-      }
-    }
-
-    setSelectedJob(null);
-    setActivePage("applications");
   };
 
   const renderPage = () => {
     switch (activePage) {
       case "discover":
         return (
-          <DiscoverJobsPage
-            onViewJob={(job) =>
-              openJobDetails(job, "discover")
-            }
-          />
+          <DiscoverJobsPage onNavigate={navigate} />
         );
 
       case "job-details":
@@ -124,14 +106,12 @@ function App() {
           <JobDetailsPage
             job={selectedJob}
             backLabel={BACK_LABELS[detailsOrigin] || BACK_LABELS.discover}
-            onBack={() =>
-              setActivePage(detailsOrigin)
-            }
-            onMoveToApplications={
-              detailsOrigin === "applications"
-                ? undefined
-                : moveJobToApplications
-            }
+            onBack={() => {
+              setActivePage(detailsOrigin);
+              restoreScroll(recall(`scroll:${detailsOrigin}`, 0));
+            }}
+            allowSave={detailsOrigin !== "applications"}
+            onNavigate={navigate}
           />
         );
 
