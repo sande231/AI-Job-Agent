@@ -1833,6 +1833,19 @@ Screenshots (synthetic data, outside the repo):
    AA. This predates Phase 2E; Profile was not to be changed yet.
 7. Phase 2D known issues 1-5 still apply.
 
+## Phase 2F (in progress, 2026-12-16): Profile & Resume redesign
+
+Progress log (updated after each step, so an interrupted session can
+resume). Branch `phase2-ui-redesign`, local only.
+
+- [x] 2F.0 Phase 2E review fixes - `3f1fcf8` (AI claim guard:
+  `backend/services/claim_guard.py`), `a31d9a2` (questions-to-ask
+  columns), `920e03e` (calendar, phone layout, practice mode, questions
+  to ask, polish).
+- [ ] 2F.1-2F.12 Profile redesign (backend structured profile, then UI)
+- [ ] 2F.13-2F.16 integration, compatibility, responsive checks, tests
+- [ ] Screenshots, final handoff notes
+
 # 29. Immediate Next Task
 
 Before changing anything, inspect these files:
