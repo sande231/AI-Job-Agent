@@ -1496,3 +1496,61 @@
     justify-content: center;
   }
 }
+
+/* ---------------------------------------------------------------
+   Phase 2D.6: printing a cover letter (Print / Save as PDF)
+   Only the letter is printed; everything else is hidden.
+   --------------------------------------------------------------- */
+
+#prep-print-root {
+  display: none;
+}
+
+@media print {
+  html.printing-letter body > *:not(#prep-print-root) {
+    display: none !important;
+  }
+
+  html.printing-letter body {
+    background: #fff;
+  }
+
+  html.printing-letter #prep-print-root {
+    display: block;
+    max-width: 6.5in;
+    margin: 0 auto;
+    color: #000;
+    font-family: "Inter", Calibri, Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.45;
+  }
+
+  #prep-print-root p {
+    margin: 0;
+    orphans: 3;
+    widows: 3;
+  }
+
+  #prep-print-root .print-letter-sender {
+    margin-bottom: 18pt;
+  }
+
+  #prep-print-root .is-name {
+    font-size: 14pt;
+    font-weight: 700;
+  }
+
+  #prep-print-root .print-letter-date,
+  #prep-print-root .print-letter-recipient {
+    margin-bottom: 14pt;
+  }
+
+  #prep-print-root .print-letter-paragraph {
+    margin-bottom: 10pt;
+  }
+
+  @page {
+    size: letter;
+    margin: 1in;
+  }
+}

@@ -17,7 +17,7 @@ const AI_NOTE = "Uses AI credits";
 // confirmed action; if it fails, the text in the editor stays as it was.
 // The editor's unsaved text lives in the workspace's memory (`draft`),
 // never in browser storage.
-function CoverLetterSection({ materials, draft, onDraftChange, editable, hasResume, onEditProfile }) {
+function CoverLetterSection({ materials, draft, onDraftChange, editable, hasResume, onEditProfile, renderExport = () => null }) {
   const editorId = useId();
   const countsId = useId();
   const [busy, setBusy] = useState("");
@@ -286,10 +286,12 @@ function CoverLetterSection({ materials, draft, onDraftChange, editable, hasResu
                 </Button>
               )}
               {!letter && <CopyButton text={text} what="cover letter" />}
+              {letter && renderExport(letter, dirty ? "Save your changes first: exports use the saved version." : "")}
               <span className="prep-actions-spacer" />
               {generateButton(letter ? "Regenerate" : "Generate draft")}
             </div>
           )}
+          {!editable && letter && <div className="prep-actions">{renderExport(letter, "")}</div>}
           {editable && (
             <p className="prep-ai-note" id={`${editorId}-ai`}>
               <Sparkles size={14} aria-hidden="true" /> {letter ? "Regenerate" : "Generate"} uses AI credits and asks first. Saving, copying and editing are free. Your name and contact details are filled in on this computer, not by the AI.

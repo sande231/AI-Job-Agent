@@ -14,6 +14,8 @@ import AnswersSection from "../components/preparation/AnswersSection";
 import CoverLetterSection from "../components/preparation/CoverLetterSection";
 import DocumentsSection from "../components/preparation/DocumentsSection";
 import FinalReviewSection from "../components/preparation/FinalReviewSection";
+import LetterExportButtons from "../components/preparation/LetterExportButtons";
+import { documentFileName } from "../documentExport";
 import OverviewSection, { NextSectionButton } from "../components/preparation/OverviewSection";
 import PersonalInfoSection from "../components/preparation/PersonalInfoSection";
 import PreparationHeader from "../components/preparation/PreparationHeader";
@@ -106,6 +108,22 @@ function PreparationPage({ applicationId, onBack, onNavigate = () => {}, onViewA
     } finally {
       setStatusBusy(false);
     }
+  };
+
+  // Cover letter exports (Word, print / PDF): the sender block uses the
+  // personal information shown in this workspace. Never private answers.
+  const renderLetterExport = (doc, disabledReason = "") => {
+    if (doc?.doc_type !== "cover_letter") return null;
+    const contact = Object.fromEntries(personalRows(data.profile, overrides).map((row) => [row.key, row.value]));
+    return (
+      <LetterExportButtons
+        content={doc.current?.content}
+        contact={contact}
+        company={data.application?.company}
+        fileName={documentFileName(doc, data.application, "docx")}
+        disabledReason={disabledReason}
+      />
+    );
   };
 
   // Only after the user confirmed the date in the existing dialog.
@@ -216,6 +234,7 @@ function PreparationPage({ applicationId, onBack, onNavigate = () => {}, onViewA
               editable={canPrepare(application) && materials.editable}
               hasResume={Boolean(data.profile?.has_resume)}
               onEditProfile={() => onNavigate("profile")}
+              renderExport={renderLetterExport}
             />
           )}
           {current === "answers" && (
@@ -241,6 +260,7 @@ function PreparationPage({ applicationId, onBack, onNavigate = () => {}, onViewA
               editable={canPrepare(application) && materials.editable}
               onOpenSection={openSection}
               editsRef={documentEdits}
+              renderExport={(doc) => renderLetterExport(doc)}
             />
           )}
           {current === "final" && (
