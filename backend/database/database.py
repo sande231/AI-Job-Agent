@@ -800,9 +800,12 @@ def save_resume_import(resume_text, extracted, filename, created_at, file_size=N
 
     try:
         with connection:
+            # A replaced upload is never used again: its text (which
+            # includes contact details) is not kept.
             connection.execute("""
                 UPDATE resume_imports
-                SET status = 'replaced', resolved_at = ?
+                SET status = 'replaced', resolved_at = ?,
+                    resume_text = '', extracted = '{}'
                 WHERE status = 'pending'
             """, (created_at,))
 
@@ -860,12 +863,29 @@ def resolve_resume_import(import_id, status, resolved_at):
 
     try:
         with connection:
+            # Once decided, the upload's text is not needed any more (the
+            # applied text is in the profile): only name, date and decision
+            # stay for the history.
             cursor = connection.execute("""
                 UPDATE resume_imports
-                SET status = ?, resolved_at = ?
+                SET status = ?, resolved_at = ?, resume_text = '', extracted = '{}'
                 WHERE id = ? AND status = 'pending'
             """, (status, resolved_at, import_id))
             return cursor.rowcount
+    finally:
+        connection.close()
+
+
+def clear_resolved_import_texts():
+    """Delete the text kept from earlier, already decided uploads."""
+    connection = get_connection()
+
+    try:
+        with connection:
+            return connection.execute("""
+                UPDATE resume_imports SET resume_text = '', extracted = '{}'
+                WHERE status != 'pending' AND (resume_text != '' OR extracted != '{}')
+            """).rowcount
     finally:
         connection.close()
 

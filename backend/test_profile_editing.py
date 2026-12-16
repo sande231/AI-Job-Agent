@@ -589,7 +589,7 @@ def test_skill_catalog_endpoint(uploaded):
     assert response.status_code == 200
     assert "PostgreSQL" in names
     assert len(names) == len(set(names))
-    assert {"name": "PostgreSQL", "aliases": ["Postgres"]} in response.json()["skills"]
+    assert {"name": "PostgreSQL", "aliases": ["Postgres"], "category": "databases"} in response.json()["skills"]
 
 
 @pytest.mark.parametrize("text", [

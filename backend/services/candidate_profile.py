@@ -667,6 +667,8 @@ def remove_resume(expected_version):
     fields stay exactly as they are. Saved analyses are flagged as
     possibly outdated, because the AI is given the resume text.
     """
+    from database.database import clear_resolved_import_texts
+
     now = now_utc()
     upsert_resume_profile({
         "resume_text": "",
@@ -676,6 +678,7 @@ def remove_resume(expected_version):
         "updated_at": now,
         "ai_profile_updated_at": now,
     }, expected_version=expected_version)
+    clear_resolved_import_texts()
 
 
 # ---------------------------------------------------------

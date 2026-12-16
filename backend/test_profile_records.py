@@ -730,3 +730,44 @@ def test_unit_derived_text_helpers():
     assert records.compose_location("Pune", None, "India") == "Pune, India"
     assert records.similar("Built an AI resume project with FastAPI", "built an ai resume project, with fastapi")
     assert not records.similar("Weather dashboard", "Course planner")
+
+
+def import_rows():
+    connection = sqlite3.connect(database.DATABASE_NAME)
+    try:
+        return connection.execute("SELECT status, resume_text, extracted FROM resume_imports ORDER BY id").fetchall()
+    finally:
+        connection.close()
+
+
+def test_decided_uploads_do_not_keep_their_text(client):
+    with_profile(client)
+    upload(client, FULL_RESUME + ["Skills: Docker"], name="second.pdf")
+    upload(client, FULL_RESUME + ["Skills: Kubernetes"], name="third.pdf")
+    rows = import_rows()
+    assert rows[0][0] == "replaced" and rows[0][1] == "" and rows[0][2] == "{}"
+    assert rows[1][0] == "pending" and EMAIL in rows[1][1]
+
+    review = pending(client)
+    assert client.post(f"/profile/resume-import/{review['import_id']}/discard").status_code == 200
+    assert import_rows()[1] == ("discarded", "", "{}")
+
+
+def test_removing_the_resume_clears_text_of_older_uploads(client):
+    with_profile(client)
+    connection = sqlite3.connect(database.DATABASE_NAME)
+    try:
+        # An upload decided by an older version (text still kept).
+        connection.execute(
+            "INSERT INTO resume_imports (created_at, filename, resume_text, extracted, status) VALUES (?, ?, ?, ?, 'applied')",
+            ("2026-01-01T00:00:00+00:00", "old.pdf", f"{NAME} {EMAIL}", json.dumps({"email": EMAIL})),
+        )
+        connection.commit()
+    finally:
+        connection.close()
+
+    response = client.post("/profile/resume/remove", params={"confirm": True, "expected_version": version_of(client)})
+    assert response.status_code == 200
+    assert all(row[1] == "" and row[2] == "{}" for row in import_rows())
+    # History still lists it, without text.
+    assert client.get("/profile/resume").json()["uploads"][0]["filename"] == "old.pdf"

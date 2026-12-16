@@ -475,8 +475,14 @@ def update_profile_section(
 
 @app.get("/skills/catalog")
 def skills_catalog():
-    """Known skills for searchable suggestions (no AI, no database)."""
-    return {"skills": skill_catalog()}
+    """Known skills for searchable suggestions (no AI, no database),
+    each with the category it is shown under by default."""
+    from services.profile_records import default_skill_category
+
+    return {"skills": [
+        {**item, "category": default_skill_category(item["name"])}
+        for item in skill_catalog()
+    ]}
 
 
 def require_pending_import(import_id):
