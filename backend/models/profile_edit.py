@@ -108,6 +108,46 @@ def clean_url(value, field):
     return text
 
 
+def check_person_name(value):
+    text = _clean_text(value, 100)
+
+    if text is None:
+        raise ValueError("is required")
+
+    if "@" in text or "://" in text or re.search(r"\d{3}", text):
+        raise ValueError("should be your name only, not contact details")
+
+    return text
+
+
+def check_email_value(value):
+    text = _clean_text(value, 254)
+
+    if text is None:
+        raise ValueError("is required")
+
+    if not EMAIL_RE.match(text):
+        raise ValueError("is not a valid email address")
+
+    return text
+
+
+def check_phone_value(value):
+    """International numbers are fine: +, spaces, dots, dashes, brackets,
+    an extension; 7 to 15 digits."""
+    text = _clean_text(value, 40)
+
+    if text is None:
+        return None
+
+    digits = re.sub(r"\D", "", text)
+
+    if not PHONE_CHARS_RE.match(text) or not 7 <= len(digits) <= 15:
+        raise ValueError("is not a valid phone number")
+
+    return text
+
+
 class _Section(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -124,43 +164,17 @@ class PersonalSection(_Section):
     @field_validator("name", mode="before")
     @classmethod
     def check_name(cls, value):
-        text = _clean_text(value, 100)
-
-        if text is None:
-            raise ValueError("is required")
-
-        if "@" in text or "://" in text or re.search(r"\d{3}", text):
-            raise ValueError("should be your name only, not contact details")
-
-        return text
+        return check_person_name(value)
 
     @field_validator("email", mode="before")
     @classmethod
     def check_email(cls, value):
-        text = _clean_text(value, 254)
-
-        if text is None:
-            raise ValueError("is required")
-
-        if not EMAIL_RE.match(text):
-            raise ValueError("is not a valid email address")
-
-        return text
+        return check_email_value(value)
 
     @field_validator("phone", mode="before")
     @classmethod
     def check_phone(cls, value):
-        text = _clean_text(value, 40)
-
-        if text is None:
-            return None
-
-        digits = re.sub(r"\D", "", text)
-
-        if not PHONE_CHARS_RE.match(text) or not 7 <= len(digits) <= 15:
-            raise ValueError("is not a valid phone number")
-
-        return text
+        return check_phone_value(value)
 
     @field_validator("location", mode="before")
     @classmethod
@@ -307,11 +321,37 @@ class SkillDecision(_Section):
         return text
 
 
+class ImportItemDecision(_Section):
+    """Add one record found in the new resume (education, experience, project)."""
+
+    field: Literal["education", "experience", "projects"]
+    key: str
+
+    @field_validator("key", mode="before")
+    @classmethod
+    def check_key(cls, value):
+        text = _clean_text(value, 64)
+
+        if text is None:
+            raise ValueError("is required")
+
+        return text
+
+
+class FieldEdit(_Section):
+    """'Edit manually': the user's own value for a field the resume changed."""
+
+    field: Literal["name", "email", "phone", "linkedin_url", "github_url", "portfolio_url"]
+    value: Optional[str]
+
+
 class ResumeImportDecision(_Section):
     """Which changes from a re-uploaded resume the user accepts."""
 
     accept_fields: list[str] = []
     accept_skills: list[SkillDecision] = []
+    accept_items: list[ImportItemDecision] = []
+    edited_fields: list[FieldEdit] = []
 
     @field_validator("accept_fields")
     @classmethod

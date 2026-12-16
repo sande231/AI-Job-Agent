@@ -38,6 +38,7 @@ from services.experience_extractor import extract_experience
 from services.job_analysis import now_utc
 from services.profile_extractor import extract_basic_profile
 from services.project_extractor import extract_projects
+from services import profile_records as records
 from services.skill_catalog import (
     dedupe_skills,
     detect_skills,
@@ -80,12 +81,17 @@ TEXT_FIELDS = (
     "name", "email", "phone", "location",
     "linkedin_url", "github_url", "portfolio_url",
     "headline", "career_goal", "education", "expected_graduation",
+    # Phase 2F
+    "preferred_name", "city", "region", "country", "website_url",
+    "experience_level",
 )
 
 LIST_FIELDS = (
     "skills", "experience", "projects", "certifications", "languages",
     "preferred_job_titles", "employment_types", "preferred_locations",
     "work_arrangements", "preferred_industries",
+    # Phase 2F
+    "preferred_technologies", "excluded_keywords", "career_areas",
 )
 
 PROFILE_FIELDS = TEXT_FIELDS + LIST_FIELDS
@@ -112,6 +118,15 @@ FIELD_LABELS = {
     "preferred_locations": "Preferred locations",
     "work_arrangements": "Remote, hybrid or onsite",
     "preferred_industries": "Preferred industries",
+    "preferred_name": "Preferred name",
+    "city": "City",
+    "region": "State or region",
+    "country": "Country",
+    "website_url": "Personal website",
+    "experience_level": "Experience level",
+    "preferred_technologies": "Preferred technologies",
+    "excluded_keywords": "Excluded keywords",
+    "career_areas": "Career areas",
 }
 
 # Fields the resume extractor can fill in. Everything else is only ever
@@ -267,6 +282,8 @@ def _stored_state():
 
     profile = normalize_profile(row)
     sources = effective_sources(profile, row.get("field_sources"))
+    _carry_extras(profile, row)
+    profile["resume_text"] = row.get("resume_text") or ""
 
     return (
         profile,
@@ -312,8 +329,22 @@ def load_candidate_profile():
     profile["updated_at"] = row.get("updated_at")
     profile["version"] = row.get("version") or 0
     profile["ai_profile_updated_at"] = row.get("ai_profile_updated_at")
+    _carry_extras(profile, row)
 
     return profile
+
+
+# Stored as they are (not cleaned like the text fields).
+EXTRA_COLUMNS = (
+    "education_entries", "experience_entries", "project_entries",
+    "certification_entries", "skill_meta", "resume_filename",
+    "resume_uploaded_at", "resume_file_size",
+)
+
+
+def _carry_extras(profile, row):
+    for column in EXTRA_COLUMNS:
+        profile[column] = row.get(column)
 
 
 def _skill_sources_by_key(skill_sources):
@@ -342,45 +373,9 @@ def skill_details(profile):
     return details
 
 
-COMPLETENESS_ITEMS = (
-    ("name", "Full name"),
-    ("email", "Email"),
-    ("phone", "Phone"),
-    ("location", "Location"),
-    ("linkedin_url", "LinkedIn"),
-    ("headline", "Professional headline"),
-    ("career_goal", "Career objective"),
-    ("education", "Education"),
-    ("expected_graduation", "Expected graduation"),
-    ("skills", "At least 3 technical skills"),
-    ("experience_or_projects", "Work experience or projects"),
-    ("preferred_job_titles", "Preferred job titles"),
-    ("employment_types", "Internship or full-time"),
-    ("work_arrangements", "Remote, hybrid or onsite"),
-    ("resume", "An uploaded resume"),
-)
-
-
 def completeness(profile):
-    def done(key):
-        if key == "skills":
-            return len(profile.get("skills") or []) >= 3
-        if key == "experience_or_projects":
-            return bool(profile.get("experience") or profile.get("projects"))
-        if key == "resume":
-            return bool((profile.get("resume_text") or "").strip())
-        return not _is_missing(profile.get(key))
-
-    missing = [label for key, label in COMPLETENESS_ITEMS if not done(key)]
-    total = len(COMPLETENESS_ITEMS)
-    completed = total - len(missing)
-
-    return {
-        "percent": round(100 * completed / total),
-        "completed": completed,
-        "total": total,
-        "missing": missing,
-    }
+    """Transparent and deterministic: see services/profile_records.py."""
+    return records.completeness(profile)
 
 
 def public_profile(profile):
@@ -399,7 +394,40 @@ def public_profile(profile):
     result["version"] = profile.get("version") or 0
     result["pending_resume_import"] = get_pending_resume_import() is not None
 
+    # Phase 2F: structured records (or the old lines shown as entries),
+    # location parts, skill categories and resume details.
+    result["records_saved"] = {}
+    for kind, column in records.ENTRY_COLUMNS.items():
+        entries, structured = records.entries_for(profile, kind)
+        result[column] = entries
+        result["records_saved"][kind] = structured
+    result["location_parts"] = location_parts(profile)
+    result["skill_categories"] = records.skill_categories(profile.get("skills"), profile.get("skill_meta"))
+    result["language_details"] = ((profile.get("skill_meta") or {}).get("languages") or {})
+    result["resume"] = resume_details(profile)
+
     return result
+
+
+def location_parts(profile):
+    """City, region and country: saved parts, or the old line split up."""
+    if any(profile.get(part) for part in ("city", "region", "country")):
+        return {part: profile.get(part) for part in ("city", "region", "country")}
+    return records.split_location(profile.get("location"))
+
+
+def resume_details(profile):
+    """What is known about the resume on file. The original file is never kept."""
+    text = profile.get("resume_text") or ""
+    return {
+        "has_text": bool(text.strip()),
+        "filename": profile.get("resume_filename"),
+        "uploaded_at": profile.get("resume_uploaded_at"),
+        "file_size": profile.get("resume_file_size"),
+        "characters": len(text.strip()),
+        "words": len(text.split()),
+        "original_file_stored": False,
+    }
 
 
 def to_resume_profile(profile):
@@ -497,6 +525,13 @@ def save_profile_section(section, values, expected_version=None):
             profile["skills"], values["skills"], skill_sources, resume_text,
         )
 
+    # The older sections write the old fields directly. Saved records are
+    # kept where they still match a line, so nothing structured is lost.
+    update.update(_records_after_legacy_edit(profile, changed, values))
+
+    if "location" in changed:
+        update.update({"city": None, "region": None, "country": None})
+
     now = now_utc()
     update["field_sources"] = {f: s for f, s in sources.items() if s}
     update["updated_at"] = now
@@ -507,6 +542,140 @@ def save_profile_section(section, values, expected_version=None):
     upsert_resume_profile(update, expected_version=expected_version)
 
     return changed
+
+
+def _records_after_legacy_edit(profile, changed, values):
+    update = {}
+
+    for kind, column in records.ENTRY_COLUMNS.items():
+        if profile.get(column) is None:
+            continue  # never saved as records: shown from the old fields
+
+        fields = ("education", "expected_graduation") if kind == "education" else (kind,)
+
+        if not any(field in changed for field in fields):
+            continue
+
+        entries = records.clean_entries(kind, profile.get(column))
+
+        if kind == "education":
+            same = records.derived_fields("education", entries)["education"] == values.get("education")
+            update[column] = entries if same and "expected_graduation" not in changed else None
+            continue
+
+        texts = {"experience": records.experience_text, "projects": records.project_text, "certifications": records.certification_text}[kind]
+        kept = []
+
+        for index, line in enumerate(values.get(kind) or []):
+            match = next((entry for entry in entries if texts(entry) == line and entry not in kept), None)
+            kept.append(match or records.new_legacy_entry(kind, line))
+
+        update[column] = kept
+
+    return update
+
+
+# ---------------------------------------------------------
+# Phase 2F sections
+# ---------------------------------------------------------
+
+V2_PLAIN_FIELDS = {
+    "identity": ("name", "preferred_name", "headline", "email", "phone",
+                 "linkedin_url", "github_url", "portfolio_url", "website_url"),
+    "summary": ("career_goal",),
+    "job_preferences": ("preferred_job_titles", "employment_types", "experience_level",
+                        "preferred_locations", "work_arrangements", "preferred_industries",
+                        "preferred_technologies", "excluded_keywords", "career_areas"),
+}
+
+
+def save_v2_section(section, body, expected_version=None):
+    """
+    Save one Phase 2F section (already validated: `body` is the model).
+    Only values that really changed are written and marked "manual".
+    Records sections also write the old fields derived from the records,
+    in the same write. Returns the changed field names.
+    """
+    profile, sources, skill_sources, resume_text = _stored_state()
+    update = {}
+    changed = []
+
+    def put(field, value):
+        if not _same(field, profile.get(field), value):
+            update[field] = value
+            changed.append(field)
+            if field in PROFILE_FIELDS:
+                sources[field] = SOURCE_MANUAL
+
+    if section in V2_PLAIN_FIELDS:
+        values = body.model_dump()
+        for field in V2_PLAIN_FIELDS[section]:
+            put(field, values.get(field))
+
+    if section == "identity":
+        values = body.model_dump()
+        before = location_parts(profile)
+        after = {part: values.get(part) for part in ("city", "region", "country")}
+        if before != after:
+            # The single location line other features use follows the parts.
+            for part, value in after.items():
+                update[part] = value
+                sources[part] = SOURCE_MANUAL
+            put("location", records.compose_location(after["city"], after["region"], after["country"]))
+            changed.extend(part for part in after if part not in changed)
+
+    if section in records.ENTRY_COLUMNS:
+        column = records.ENTRY_COLUMNS[section]
+        entries = body.records()
+        current, structured = records.entries_for(profile, section)
+        if not structured or entries != current:
+            update[column] = entries
+            changed.append(column)
+            for field, value in records.derived_fields(section, entries).items():
+                put(field, value)
+
+    if section == "skillset":
+        put("skills", body.skills)
+        put("languages", body.languages)
+        meta = body.meta()
+        if meta != (profile.get("skill_meta") or {"skills": {}, "languages": {}}):
+            update["skill_meta"] = meta
+            changed.append("skill_meta")
+        if "skills" in update:
+            update["skill_sources"] = _skill_sources_after_edit(
+                profile["skills"], body.skills, skill_sources, resume_text,
+            )
+
+    if not update:
+        return []
+
+    now = now_utc()
+    update["field_sources"] = {f: s for f, s in sources.items() if s}
+    update["updated_at"] = now
+
+    if any(field in AI_RELEVANT_FIELDS for field in changed):
+        update["ai_profile_updated_at"] = now
+
+    upsert_resume_profile(update, expected_version=expected_version)
+
+    return changed
+
+
+def remove_resume(expected_version):
+    """
+    Remove the saved resume text (and its file details). The profile
+    fields stay exactly as they are. Saved analyses are flagged as
+    possibly outdated, because the AI is given the resume text.
+    """
+    now = now_utc()
+    upsert_resume_profile({
+        "resume_text": "",
+        "resume_filename": None,
+        "resume_uploaded_at": None,
+        "resume_file_size": None,
+        "updated_at": now,
+        "ai_profile_updated_at": now,
+    }, expected_version=expected_version)
 
 
 # ---------------------------------------------------------
@@ -529,12 +698,22 @@ def extract_profile_from_resume(resume_text):
     return {field: extracted[field] for field in EXTRACTED_FIELDS}
 
 
-def save_first_resume(resume_text, extracted):
+def _file_details(file_info, now):
+    file_info = file_info or {}
+    return {
+        "resume_filename": file_info.get("filename"),
+        "resume_file_size": file_info.get("size"),
+        "resume_uploaded_at": now,
+    }
+
+
+def save_first_resume(resume_text, extracted, file_info=None):
     """No profile yet: save the extracted values directly."""
     now = now_utc()
 
     values = {field: extracted.get(field) for field in EXTRACTED_FIELDS}
     values["resume_text"] = resume_text
+    values.update(_file_details(file_info, now))
     values["field_sources"] = {
         field: SOURCE_RESUME
         for field in EXTRACTED_FIELDS
@@ -626,15 +805,31 @@ def import_changes(extracted):
             "reason": "Not found in the new resume.",
         })
 
-    return {"fields": fields, "skills": skills, "kept": kept}
+    # Records (education, experience, projects): new ones can be added one
+    # by one; current records are never removed or changed by an import.
+    items = {}
+    for kind in ("education", "experience", "projects"):
+        lines = extracted.get(kind)
+        if isinstance(lines, str):
+            lines = [lines]
+        entries, _ = records.entries_for(profile, kind)
+        items[kind] = records.import_items(kind, lines or [], entries)
+
+    return {"fields": fields, "skills": skills, "kept": kept, "items": items}
 
 
 def has_changes(changes):
-    return bool(changes["fields"] or changes["skills"])
+    new_records = any(
+        item["duplicate_of"] is None
+        for items in (changes.get("items") or {}).values()
+        for item in items
+    )
+    return bool(changes["fields"] or changes["skills"] or new_records)
 
 
 def apply_import(
     resume_text, extracted, accept_fields, accept_skills, expected_version=None,
+    accept_items=None, edited_fields=None, file_info=None,
 ):
     """
     Use the new resume text plus only the accepted changes. Changes are
@@ -651,14 +846,51 @@ def apply_import(
         for item in accept_skills or []
     }
 
-    update = {"resume_text": resume_text}
+    now = now_utc()
+    update = {"resume_text": resume_text, **_file_details(file_info, now)}
     applied = []
+    edits = {item["field"]: item["value"] for item in edited_fields or []}
 
     for change in changes["fields"]:
-        if change["field"] in accept_fields:
-            update[change["field"]] = change["proposed"]
-            sources[change["field"]] = SOURCE_RESUME
-            applied.append(change["field"])
+        field = change["field"]
+
+        if field in edits:
+            # "Edit manually": the user's own value (already validated).
+            update[field] = edits[field]
+            sources[field] = SOURCE_MANUAL
+            applied.append(field)
+        elif field in accept_fields:
+            if field in records.ENTRY_COLUMNS and profile.get(records.ENTRY_COLUMNS[field]) is not None:
+                # Saved records: replace only those that are still the
+                # resume's own lines; records the user wrote are kept.
+                entries = records.clean_entries(field, profile[records.ENTRY_COLUMNS[field]])
+                own = [entry for entry in entries if not entry.get("legacy_text") or _entry_has_details(field, entry)]
+                lines = change["proposed"] if isinstance(change["proposed"], list) else [change["proposed"]]
+                new_entries = own + [records.new_legacy_entry(field, line) for line in lines if line]
+                update[records.ENTRY_COLUMNS[field]] = new_entries
+                update.update(records.derived_fields(field, new_entries))
+            else:
+                update[field] = change["proposed"]
+            sources[field] = SOURCE_RESUME
+            applied.append(field)
+
+    # Records chosen one by one are added after the current ones.
+    chosen = {(item["field"], item["key"]) for item in accept_items or []}
+    for kind, items in (changes.get("items") or {}).items():
+        picked = [item for item in items if (kind, item["key"]) in chosen]
+        if not picked:
+            continue
+        column = records.ENTRY_COLUMNS[kind]
+        if column in update:
+            entries = update[column]
+        else:
+            entries, _ = records.entries_for(profile, kind)
+        entries = list(entries) + [records.new_legacy_entry(kind, item["text"]) for item in picked]
+        update[column] = entries
+        update.update(records.derived_fields(kind, entries))
+        sources[kind] = sources.get(kind) or SOURCE_RESUME
+        if kind not in applied:
+            applied.append(kind)
 
     skills = list(profile["skills"])
     new_skill_sources = dict(skill_sources)
@@ -690,7 +922,6 @@ def apply_import(
         if sources.get("skills") is None and update["skills"]:
             sources["skills"] = SOURCE_RESUME
 
-    now = now_utc()
     update["field_sources"] = {f: s for f, s in sources.items() if s}
     update["updated_at"] = now
 
@@ -700,3 +931,12 @@ def apply_import(
     upsert_resume_profile(update, expected_version=expected_version)
 
     return applied
+
+
+def _entry_has_details(kind, entry):
+    keys = {
+        "education": ("school", "degree", "field_of_study"),
+        "experience": ("title", "organization"),
+        "projects": ("name",),
+    }[kind]
+    return any(entry.get(key) for key in keys)

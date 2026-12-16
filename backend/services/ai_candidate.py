@@ -23,6 +23,7 @@ triggers a new (paid) AI call by itself.
 """
 
 import json
+import re
 
 from services.candidate_profile import SKILL_DISMISSED
 from services.contact_extractor import extract_contact_info
@@ -112,6 +113,26 @@ def private_values_for_ai(profile):
 
     if isinstance(location, str) and location.strip():
         values.append((location.strip(), LOCATION_PLACEHOLDER))
+
+    # Phase 2F: preferred name, personal website and the location parts.
+    preferred = profile.get("preferred_name")
+    if isinstance(preferred, str) and len(preferred.strip()) >= 2:
+        values.append((preferred.strip(), "[Candidate Name]"))
+
+    website = profile.get("website_url")
+    if isinstance(website, str) and website.strip():
+        values.append((website.strip(), "[website]"))
+        bare = re.sub(r"^https?://(www\.)?", "", website.strip()).rstrip("/")
+        if bare:
+            values.append((bare, "[website]"))
+
+    # City and full region/country names only: a two-letter region such
+    # as "MD" is too common to remove safely (the full line above already
+    # covers "Baltimore, MD").
+    for part in ("city", "region", "country"):
+        value = profile.get(part)
+        if isinstance(value, str) and len(value.strip()) >= 3:
+            values.append((value.strip(), LOCATION_PLACEHOLDER))
 
     return values
 

@@ -802,6 +802,12 @@ def test_profile_always_has_every_field(client):
         "preferred_locations", "work_arrangements", "preferred_industries",
         "sources", "skill_details", "completeness", "has_resume",
         "updated_at", "pending_resume_import", "version",
+        # Phase 2F: profile redesign.
+        "preferred_name", "city", "region", "country", "website_url",
+        "experience_level", "preferred_technologies", "excluded_keywords",
+        "career_areas", "education_entries", "experience_entries",
+        "project_entries", "certification_entries", "records_saved",
+        "location_parts", "skill_categories", "language_details", "resume",
     }
     assert profile["skills"] == []
     assert "resume_text" not in profile

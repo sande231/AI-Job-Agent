@@ -2,6 +2,7 @@ from fastapi import Body, FastAPI, UploadFile, File, Query
 from fastapi.exceptions import RequestValidationError
 from pydantic import ValidationError
 from fastapi.middleware.cors import CORSMiddleware
+import io
 import sqlite3
 import threading
 from contextlib import contextmanager
@@ -78,6 +79,7 @@ from services.ai_service import (
     generate_application_form_answers,
     generate_interview_questions,
     generate_thank_you_note,
+    suggest_profile_summary,
 )
 from services.ats_detector import detect_ats_platform
 from services.apply_adapters import get_adapter_for_url
@@ -90,10 +92,16 @@ from services.candidate_profile import (
     import_changes,
     load_candidate_profile,
     public_profile,
+    remove_resume,
     save_first_resume,
     save_profile_section,
+    save_v2_section,
 )
-from models.profile_edit import SECTION_MODELS, ResumeImportDecision
+from models.profile_edit import SECTION_MODELS, PersonalSection, ResumeImportDecision
+from models.profile_records import V2_SECTION_MODELS, SummarySuggestionRequest
+from services.claim_guard import guard_personal_claims, replacement_warning
+from services.ai_candidate import private_values_for_ai
+from services.privacy import redact_personal_details
 from services.skill_catalog import catalog as skill_catalog
 from services.privacy import restore_personal_details
 from services.ai_candidate import ai_profile_fingerprint, candidate_text_for_ai
@@ -163,6 +171,7 @@ from database.database import (
     get_resume_profile_from_db,
     resolve_resume_import,
     save_resume_import,
+    list_resume_imports,
     get_application_summary,
     get_upcoming_events,
     create_processed_emails_table,
@@ -431,7 +440,7 @@ def update_profile_section(
     409 if the profile changed since expected_version.
     Never calls the AI.
     """
-    model = SECTION_MODELS.get(section)
+    model = SECTION_MODELS.get(section) or V2_SECTION_MODELS.get(section)
 
     if model is None:
         raise NotFoundError(
@@ -440,12 +449,17 @@ def update_profile_section(
         )
 
     try:
-        values = model.model_validate(body).model_dump()
+        validated = model.model_validate(body)
     except ValidationError as error:
         raise RequestValidationError(error.errors())
 
     try:
-        changed = save_profile_section(section, values, expected_version)
+        if section in SECTION_MODELS:
+            changed = save_profile_section(section, validated.model_dump(), expected_version)
+        else:
+            # Phase 2F sections (identity, summary, education, experience,
+            # projects, certifications, skillset, job_preferences).
+            changed = save_v2_section(section, validated, expected_version)
     except ProfileVersionConflict:
         raise profile_changed_elsewhere()
 
@@ -483,6 +497,7 @@ def describe_pending_import(pending):
         "import_id": pending["id"],
         "filename": pending["filename"],
         "created_at": pending["created_at"],
+        "file_size": pending.get("file_size"),
         **import_changes(pending["extracted"]),
     }
 
@@ -512,6 +527,7 @@ def apply_resume_import(
     409 if the profile changed since the review was shown.
     """
     pending = require_pending_import(import_id)
+    edits = validated_import_edits(decision.edited_fields)
 
     try:
         applied = apply_import(
@@ -520,6 +536,9 @@ def apply_resume_import(
             decision.accept_fields,
             [item.model_dump() for item in decision.accept_skills],
             expected_version=expected_version,
+            accept_items=[item.model_dump() for item in decision.accept_items],
+            edited_fields=edits,
+            file_info={"filename": pending.get("filename"), "size": pending.get("file_size")},
         )
     except ProfileVersionConflict:
         raise profile_changed_elsewhere()
@@ -533,6 +552,27 @@ def apply_resume_import(
     }
 
 
+def validated_import_edits(edited_fields):
+    """'Edit manually' values, checked with the Personal section's rules."""
+    if not edited_fields:
+        return []
+
+    current = load_candidate_profile() or {}
+    body = {field: current.get(field) for field in PersonalSection.model_fields}
+    body["name"] = body.get("name") or "Placeholder Name"
+    body["email"] = body.get("email") or "placeholder@example.com"
+
+    for edit in edited_fields:
+        body[edit.field] = edit.value
+
+    try:
+        cleaned = PersonalSection.model_validate(body).model_dump()
+    except ValidationError as error:
+        raise RequestValidationError(error.errors())
+
+    return [{"field": edit.field, "value": cleaned[edit.field]} for edit in edited_fields]
+
+
 @app.post("/profile/resume-import/{import_id}/discard")
 def discard_resume_import(import_id: int):
     """Keep the current resume and profile exactly as they are."""
@@ -541,6 +581,109 @@ def discard_resume_import(import_id: int):
 
     return {
         "message": "The new resume was discarded. Nothing was changed.",
+    }
+
+
+@app.get("/profile/resume")
+def profile_resume():
+    """
+    The resume on file: the text extracted from the uploaded PDF and the
+    file's details. The original file itself is never stored, so it
+    cannot be shown or downloaded. Earlier uploads are listed without
+    their text. Reads only.
+    """
+    saved = load_candidate_profile()
+
+    if saved is None:
+        raise NotFoundError(
+            "No resume profile yet. Upload a PDF resume to create one.",
+            code="profile_not_found",
+        )
+
+    return {
+        **public_profile(saved)["resume"],
+        "text": saved.get("resume_text") or "",
+        "uploads": list_resume_imports(),
+        "supported_formats": ["PDF"],
+        "max_file_size": MAX_RESUME_BYTES,
+    }
+
+
+@app.post("/profile/resume/remove")
+def remove_profile_resume(confirm: bool = False, expected_version: int = EXPECTED_VERSION):
+    """
+    Remove the saved resume text. Every profile field stays as it is.
+    Needs confirm=true. Saved analyses may be flagged as outdated.
+    """
+    if not confirm:
+        raise BadRequestError(
+            "Removing the resume text needs confirmation. Your profile fields are kept.",
+            code="confirmation_required",
+        )
+
+    if load_candidate_profile() is None:
+        raise NotFoundError("No resume profile yet.", code="profile_not_found")
+
+    try:
+        remove_resume(expected_version)
+    except ProfileVersionConflict:
+        raise profile_changed_elsewhere()
+
+    return {
+        "message": "The resume text was removed. Your profile fields were not changed.",
+        "profile": public_profile(load_candidate_profile()),
+    }
+
+
+@app.post("/profile/summary/suggest")
+def suggest_summary(body: SummarySuggestionRequest = Body(default=SummarySuggestionRequest())):
+    """
+    Uses AI credits: one request, only with confirm=true. Returns a
+    suggested summary - nothing is saved, and the current summary is
+    never changed here. The AI gets the candidate material without the
+    name, contact details, location, links or job preferences.
+    Unsupported personal claims are replaced with placeholders.
+    """
+    if not body.confirm:
+        raise BadRequestError(
+            "Asking the AI for a summary uses AI credits and needs your confirmation.",
+            code="confirmation_required",
+        )
+
+    saved = load_candidate_profile()
+
+    if saved is None:
+        raise NotFoundError(
+            "No profile yet. Add your details or upload a resume first.",
+            code="profile_not_found",
+        )
+
+    candidate_text = candidate_text_for_ai(saved)
+    draft = redact_personal_details(body.text or "", private_values_for_ai(saved))
+
+    if not candidate_text.strip() and not draft.strip():
+        raise BadRequestError(
+            "Add some education, skills, experience or projects first, so the suggestion has facts to use.",
+            code="not_enough_profile",
+        )
+
+    with one_interview_request(("summary", 0)):
+        result = suggest_profile_summary(candidate_text, draft, saved.get("headline") or "")
+
+    if result.get("error"):
+        raise ai_response_unusable()
+
+    if interview_rules.sensitive_topics(result["summary"]):
+        raise ai_response_unusable()
+
+    suggestion, replacements = guard_personal_claims(result["summary"], f"{candidate_text}\n{draft}")
+    warning = replacement_warning(replacements)
+
+    return {
+        "suggestion": suggestion,
+        "warnings": [warning] if warning else [],
+        "stored": False,
+        "message": "A suggestion only - your summary is unchanged until you save it.",
     }
 
 
@@ -1369,6 +1512,10 @@ def reanalyze_discovered_job(job_id: int, force: bool = False):
     }
 
 
+# The largest resume upload accepted (checked on the server).
+MAX_RESUME_BYTES = 5 * 1024 * 1024
+
+
 @app.post("/upload-resume")
 def upload_resume(
     file: UploadFile = File(...)
@@ -1384,9 +1531,26 @@ def upload_resume(
             code="invalid_file_type",
         )
 
+    # Checked on the server too: size and the file's real contents.
+    content = file.file.read(MAX_RESUME_BYTES + 1)
+
+    if len(content) > MAX_RESUME_BYTES:
+        raise BadRequestError(
+            f"This file is larger than {MAX_RESUME_BYTES // (1024 * 1024)} MB. Export a smaller PDF and try again.",
+            code="file_too_large",
+        )
+
+    if not content.lstrip()[:5] == b"%PDF-":
+        raise BadRequestError(
+            "This file is not a PDF, even though its name or type says so. Export your resume as a PDF and try again.",
+            code="invalid_file_type",
+        )
+
+    file_info = {"filename": file.filename, "size": len(content)}
+
     try:
         resume_text = extract_text_from_pdf(
-            file.file
+            io.BytesIO(content)
         )
     except PyPdfError:
         raise BadRequestError(
@@ -1408,7 +1572,7 @@ def upload_resume(
 
     # First resume: save it directly.
     if get_resume_profile_from_db() is None:
-        save_first_resume(resume_text, extracted)
+        save_first_resume(resume_text, extracted, file_info)
 
         return {
             "filename": file.filename,
@@ -1423,7 +1587,7 @@ def upload_resume(
     changes = import_changes(extracted)
 
     if not has_changes(changes):
-        apply_import(resume_text, extracted, [], [])
+        apply_import(resume_text, extracted, [], [], file_info=file_info)
 
         return {
             "filename": file.filename,
@@ -1437,7 +1601,7 @@ def upload_resume(
         }
 
     import_id = save_resume_import(
-        resume_text, extracted, file.filename, now_utc(),
+        resume_text, extracted, file.filename, now_utc(), len(content),
     )
 
     return {

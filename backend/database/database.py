@@ -456,6 +456,19 @@ PROFILE_TEXT_COLUMNS = (
     "linkedin_url", "github_url", "portfolio_url",
     "location", "headline", "expected_graduation",
     "updated_at", "ai_profile_updated_at",
+    # Phase 2F
+    "preferred_name", "city", "region", "country", "website_url",
+    "experience_level", "resume_filename", "resume_uploaded_at",
+)
+
+# Integer columns (Phase 2F).
+PROFILE_INT_COLUMNS = ("resume_file_size",)
+
+# Structured records (Phase 2F), JSON lists. NULL means "never saved as
+# records": the old text fields are shown as entries instead.
+PROFILE_ENTRY_COLUMNS = (
+    "education_entries", "experience_entries", "project_entries",
+    "certification_entries",
 )
 
 # Columns stored as JSON lists.
@@ -464,10 +477,12 @@ PROFILE_LIST_COLUMNS = (
     "certifications", "languages",
     "preferred_job_titles", "employment_types", "preferred_locations",
     "work_arrangements", "preferred_industries",
+    # Phase 2F
+    "preferred_technologies", "excluded_keywords", "career_areas",
 )
 
 # Columns stored as JSON objects.
-PROFILE_DICT_COLUMNS = ("field_sources", "skill_sources")
+PROFILE_DICT_COLUMNS = ("field_sources", "skill_sources", "skill_meta")
 
 # Added in Phase 1, step 7 (ADD COLUMN only - old rows keep their data).
 PROFILE_EXTRA_COLUMNS = (
@@ -477,6 +492,18 @@ PROFILE_EXTRA_COLUMNS = (
     "work_arrangements", "preferred_industries",
     "field_sources", "skill_sources",
     "updated_at", "ai_profile_updated_at",
+)
+
+# Added in Phase 2F (ADD COLUMN only).
+PROFILE_2F_COLUMNS = (
+    ("preferred_name", "TEXT"), ("city", "TEXT"), ("region", "TEXT"),
+    ("country", "TEXT"), ("website_url", "TEXT"), ("experience_level", "TEXT"),
+    ("resume_filename", "TEXT"), ("resume_uploaded_at", "TEXT"),
+    ("resume_file_size", "INTEGER"),
+    ("education_entries", "TEXT"), ("experience_entries", "TEXT"),
+    ("project_entries", "TEXT"), ("certification_entries", "TEXT"),
+    ("preferred_technologies", "TEXT"), ("excluded_keywords", "TEXT"),
+    ("career_areas", "TEXT"), ("skill_meta", "TEXT"),
 )
 
 # NOT NULL columns of the original table and their empty value.
@@ -524,7 +551,7 @@ def create_resume_profile_table():
         # Raised by every profile write; edits must name the version
         # they started from (two tabs cannot overwrite each other).
         ("profile_version", "INTEGER NOT NULL DEFAULT 0"),
-    ]
+    ] + list(PROFILE_2F_COLUMNS)
 
     for column_name, column_type in new_columns:
         try:
@@ -627,6 +654,14 @@ def get_resume_profile_from_db():
     for column in PROFILE_DICT_COLUMNS:
         profile[column] = _load_json_dict(stored.get(column))
 
+    for column in PROFILE_INT_COLUMNS:
+        value = stored.get(column)
+        profile[column] = value if isinstance(value, int) else None
+
+    for column in PROFILE_ENTRY_COLUMNS:
+        value = stored.get(column)
+        profile[column] = None if value is None else _load_json_list(value)
+
     profile["version"] = stored.get("profile_version") or 0
 
     return profile
@@ -650,7 +685,8 @@ def upsert_resume_profile(values, expected_version=None):
     """
     allowed = (
         set(PROFILE_TEXT_COLUMNS) | set(PROFILE_LIST_COLUMNS)
-        | set(PROFILE_DICT_COLUMNS) | {"resume_text"}
+        | set(PROFILE_DICT_COLUMNS) | set(PROFILE_INT_COLUMNS)
+        | set(PROFILE_ENTRY_COLUMNS) | {"resume_text"}
     )
     unknown = set(values) - allowed
 
@@ -660,7 +696,10 @@ def upsert_resume_profile(values, expected_version=None):
     encoded = {}
 
     for column, value in values.items():
-        if column in PROFILE_LIST_COLUMNS or column in PROFILE_DICT_COLUMNS:
+        if column in PROFILE_ENTRY_COLUMNS:
+            # None is stored as NULL: "show the old text fields as entries".
+            value = None if value is None else json.dumps(value)
+        elif column in PROFILE_LIST_COLUMNS or column in PROFILE_DICT_COLUMNS:
             value = json.dumps(value if value is not None else (
                 [] if column in PROFILE_LIST_COLUMNS else {}
             ))
@@ -744,11 +783,15 @@ def create_resume_imports_table():
                     resolved_at TEXT
                 )
             """)
+            # Phase 2F: the uploaded file's size (ADD COLUMN only).
+            columns = {row[1] for row in connection.execute("PRAGMA table_info(resume_imports)")}
+            if "file_size" not in columns:
+                connection.execute("ALTER TABLE resume_imports ADD COLUMN file_size INTEGER")
     finally:
         connection.close()
 
 
-def save_resume_import(resume_text, extracted, filename, created_at):
+def save_resume_import(resume_text, extracted, filename, created_at, file_size=None):
     """
     Store a newly uploaded resume for review. An older import still
     pending is marked 'replaced' (kept, not deleted).
@@ -765,9 +808,9 @@ def save_resume_import(resume_text, extracted, filename, created_at):
 
             cursor = connection.execute("""
                 INSERT INTO resume_imports
-                    (created_at, filename, resume_text, extracted, status)
-                VALUES (?, ?, ?, ?, 'pending')
-            """, (created_at, filename, resume_text, json.dumps(extracted)))
+                    (created_at, filename, resume_text, extracted, status, file_size)
+                VALUES (?, ?, ?, ?, 'pending', ?)
+            """, (created_at, filename, resume_text, json.dumps(extracted), file_size))
 
             return cursor.lastrowid
     finally:
@@ -793,6 +836,22 @@ def get_pending_resume_import():
     pending = dict(row)
     pending["extracted"] = _load_json_dict(pending["extracted"])
     return pending
+
+
+def list_resume_imports(limit=20):
+    """Earlier uploads waiting for review or decided (no resume text)."""
+    connection = get_connection()
+
+    try:
+        rows = connection.execute("""
+            SELECT id, created_at, filename, status, resolved_at, file_size
+            FROM resume_imports ORDER BY id DESC LIMIT ?
+        """, (limit,)).fetchall()
+    finally:
+        connection.close()
+
+    keys = ("id", "created_at", "filename", "status", "resolved_at", "file_size")
+    return [dict(zip(keys, row)) for row in rows]
 
 
 def resolve_resume_import(import_id, status, resolved_at):

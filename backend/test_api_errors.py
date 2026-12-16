@@ -820,10 +820,20 @@ def test_upload_non_pdf_is_400(client):
 def test_upload_damaged_pdf_is_400(client):
     response = client.post(
         "/upload-resume",
-        files={"file": ("resume.pdf", b"not really a pdf", "application/pdf")},
+        files={"file": ("resume.pdf", b"%PDF-1.4\nthis pdf is damaged", "application/pdf")},
     )
 
     assert_error(response, 400, "unreadable_pdf")
+
+
+def test_upload_that_is_not_really_a_pdf_is_400(client):
+    # Named and typed as a PDF, but the contents are not (checked on the server).
+    response = client.post(
+        "/upload-resume",
+        files={"file": ("resume.pdf", b"not really a pdf", "application/pdf")},
+    )
+
+    assert_error(response, 400, "invalid_file_type")
 
 
 def test_upload_pdf_without_text_keeps_existing_profile(client):
