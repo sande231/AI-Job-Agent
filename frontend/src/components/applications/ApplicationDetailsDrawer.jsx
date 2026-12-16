@@ -25,6 +25,7 @@ import {
   isLegacyStatus,
   isSubmitted,
   moveOptions,
+  nextActions,
   parseDateTime,
   todayIso,
 } from "../../applications";
@@ -272,10 +273,13 @@ function ApplicationDetailsDrawer({
               </div>
             </div>
           </div>
-          <div className="app-drawer-next">
-            <span className="app-drawer-next-label">Next</span>
-            <ApplicationNextAction application={application} now={now} all onAction={jumpTo} />
-          </div>
+          {/* Mark as Applied has its own button under Status and dates. */}
+          {nextActions(application, now).some((action) => action.kind !== "mark-applied") && (
+            <div className="app-drawer-next">
+              <span className="app-drawer-next-label">Next</span>
+              <ApplicationNextAction application={application} now={now} all onAction={jumpTo} exclude={["mark-applied"]} />
+            </div>
+          )}
         </header>
 
         <div className="app-drawer-body" ref={bodyRef}>

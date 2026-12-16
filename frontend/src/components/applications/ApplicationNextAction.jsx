@@ -7,8 +7,8 @@ const ICONS = { warning: AlertTriangle, ai: Sparkles };
 // The next step for an application, worked out from its status and the
 // dates already stored (see nextActions). Nothing is invented: no
 // deadline, reply or interview that is not in the record.
-function ApplicationNextAction({ application, now, onAction, all = false, hideDetail = false }) {
-  const actions = nextActions(application, now);
+function ApplicationNextAction({ application, now, onAction, all = false, hideDetail = false, exclude = [] }) {
+  const actions = nextActions(application, now).filter((action) => !exclude.includes(action.kind));
   const shown = all ? actions : actions.slice(0, 1);
 
   return (

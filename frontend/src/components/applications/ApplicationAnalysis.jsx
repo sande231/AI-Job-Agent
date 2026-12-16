@@ -9,6 +9,7 @@ import MatchScoreRing from "../discover/MatchScoreRing";
 import ScoreBreakdown from "../discover/ScoreBreakdown";
 import SkillsAnalysis from "../discover/SkillsAnalysis";
 import Button from "../ui/Button";
+import Disclosure from "../ui/Disclosure";
 import { SkeletonBlock } from "../ui/LoadingSkeleton";
 
 const NOTICE_TONE = { outdated: "warning", "score-only": "info", none: "info", "unknown-age": "neutral" };
@@ -46,9 +47,9 @@ function LinkedAnalysis({ jobId, onViewAnalysis }) {
   const complete = item.analysis === "complete";
 
   return (
-    <div className="app-analysis">
+    <div className="app-analysis is-compact">
       <div className="match-summary">
-        <MatchScoreRing score={item.score} size={80} stroke={8} />
+        <MatchScoreRing score={item.score} size={56} stroke={6} />
         <div className="match-summary-text">
           <p className={`match-category tone-${category.tone}`}>{category.label}</p>
           {item.analysis === "score-only" && <p className="detail-muted">Only a match score was saved.</p>}
@@ -67,11 +68,25 @@ function LinkedAnalysis({ jobId, onViewAnalysis }) {
         </p>
       )}
 
-      {complete && <ScoreBreakdown breakdown={job.score_breakdown} score={item.score} />}
+      {/* Folded by default so the drawer stays short; nothing is lost. */}
+      {complete && (
+        <Disclosure title="Score breakdown" summary={`${item.score}% overall`}>
+          <ScoreBreakdown breakdown={job.score_breakdown} score={item.score} />
+        </Disclosure>
+      )}
 
-      <SkillsAnalysis matching={item.matchingSkills} missing={item.missingSkills} available={complete} />
+      <Disclosure
+        title="Skills"
+        summary={complete ? `${item.matchingSkills.length} matching · ${item.missingSkills.length} missing` : "Not available"}
+      >
+        <SkillsAnalysis matching={item.matchingSkills} missing={item.missingSkills} available={complete} />
+      </Disclosure>
 
-      {complete && <AIInsights job={job} />}
+      {complete && (
+        <Disclosure title="AI insights" summary="Recommendation, strengths, gaps">
+          <AIInsights job={job} />
+        </Disclosure>
+      )}
 
       {onViewAnalysis && (
         <Button size="sm" variant="secondary" icon={ExternalLink} onClick={onViewAnalysis}>

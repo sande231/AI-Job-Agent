@@ -652,3 +652,57 @@ export function sanitizeViewPrefs(value, fallback) {
 
   return { view, sort };
 }
+
+// ---------------------------------------------------------------- Phase 2D.0
+
+// What the "Submitted" total is made of: every sent application counted
+// once, under the stage it is in now (Withdrawn only when it had been
+// sent). Saved and Preparing are never part of it.
+export function submittedBreakdown(applications) {
+  const list = Array.isArray(applications) ? applications.filter(isSubmitted) : [];
+  const parts = [];
+
+  for (const status of ["Applied", "Assessment", "Interview", "Offer", "Rejected", "Withdrawn"]) {
+    const count = list.filter((application) => application.status === status).length;
+
+    if (count > 0) {
+      parts.push({ status, label: status === "Withdrawn" ? "Withdrawn after applying" : status, count });
+    }
+  }
+
+  return { total: list.length, parts };
+}
+
+// Filter choices kept between visits (localStorage). Only the choices
+// themselves: never the search text, which can name companies or people.
+export function sanitizeFilterPrefs(value, fallback = DEFAULT_FILTERS) {
+  if (!value || typeof value !== "object") {
+    return { ...fallback };
+  }
+
+  const pick = (key, options) => (options.some((option) => option.id === value[key]) ? value[key] : DEFAULT_FILTERS[key]);
+  const day = (key) => (typeof value[key] === "string" && parseDay(value[key]) ? value[key] : "");
+  const statuses = Array.isArray(value.statuses)
+    ? [...new Set(value.statuses.filter((status) => typeof status === "string" && status.length > 0 && status.length <= 40))].slice(0, 20)
+    : [];
+
+  return {
+    ...DEFAULT_FILTERS,
+    statuses,
+    submitted: value.submitted === true,
+    match: pick("match", MATCH_OPTIONS),
+    appliedFrom: day("appliedFrom"),
+    appliedTo: day("appliedTo"),
+    deadline: pick("deadline", DEADLINE_OPTIONS),
+    interview: pick("interview", INTERVIEW_OPTIONS),
+    missingDate: value.missingDate === true,
+    needsReview: value.needsReview === true,
+  };
+}
+
+// The stored form of the filters: the same, minus the search text.
+export function filterPrefsToStore(filters) {
+  const stored = sanitizeFilterPrefs(filters);
+  delete stored.query;
+  return stored;
+}

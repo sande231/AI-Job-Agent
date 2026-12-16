@@ -12,6 +12,8 @@ import {
   planStatusChange,
   sanitizeViewPrefs,
   sortApplications,
+  filterPrefsToStore,
+  sanitizeFilterPrefs,
 } from "../applications";
 import AddApplicationDialog from "../components/applications/AddApplicationDialog";
 import ApplicationBoard from "../components/applications/ApplicationBoard";
@@ -35,6 +37,7 @@ import { useApplications } from "../useApplications";
 import { PHONE_QUERY, useMediaQuery } from "../useMediaQuery";
 
 const PREFS_KEY = "applications.view.v1";
+const FILTERS_KEY = "applications.filters.v1";
 const DEFAULT_PREFS = { view: "table", sort: DEFAULT_SORT };
 const PAGE_VIEWS = VIEWS;
 const PHONE_VIEWS = VIEWS.filter((view) => view.id !== "table");
@@ -73,8 +76,8 @@ function LoadingState() {
 // - Status changes follow the lifecycle rules (applications.js mirrors
 //   the backend; the backend has the last word). Saved/Preparing reach
 //   Applied only through "Mark as Applied", which the user confirms.
-// - Only the chosen view and sort are kept in the browser (localPrefs);
-//   filters are kept in memory while the app is open.
+// - The chosen view, sort and filter choices are kept in the browser
+//   (localPrefs); the search text only in memory while the app is open.
 function ApplicationsPage({ onViewAnalysis, onNavigate = () => {}, link = null }) {
   const data = useApplications();
   const phone = useMediaQuery(PHONE_QUERY);
@@ -84,7 +87,9 @@ function ApplicationsPage({ onViewAnalysis, onNavigate = () => {}, link = null }
   // then stay while the app is open; otherwise the last filters return.
   const [filters, setFiltersState] = useState(() => {
     const linked = link ? filtersForLink(link) : null;
-    return linked ? remember("applications:filters", linked) : recall("applications:filters", DEFAULT_FILTERS);
+    if (linked) return remember("applications:filters", linked);
+    const stored = readPref(FILTERS_KEY, sanitizeFilterPrefs, DEFAULT_FILTERS);
+    return recall("applications:filters", stored);
   });
   const [page, setPage] = useState(1);
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -100,6 +105,7 @@ function ApplicationsPage({ onViewAnalysis, onNavigate = () => {}, link = null }
 
   const setFilters = (next) => {
     setFiltersState(remember("applications:filters", next));
+    writePref(FILTERS_KEY, filterPrefsToStore(next));
     setPage(1);
   };
 

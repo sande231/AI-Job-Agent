@@ -10,6 +10,9 @@ import {
   appliedDateError,
   boardColumns,
   boardDropState,
+  filterPrefsToStore,
+  sanitizeFilterPrefs,
+  submittedBreakdown,
   daysUntil,
   filterApplications,
   filtersForLink,
@@ -354,4 +357,35 @@ test("board drops follow the same rules as the menus", () => {
   assert.equal(boardDropState(APPS[3], column("Older status", true)), "blocked", "never into older statuses");
   assert.equal(boardDropState(APPS[13], column("Saved")), "confirm", "older statuses can move, after asking");
   assert.equal(boardDropState(null, column("Saved")), null);
+});
+
+test("Submitted breakdown: each sent application once, under its current stage", () => {
+  const apps = [
+    { id: 1, status: "Saved" },
+    { id: 2, status: "Preparing" },
+    { id: 3, status: "Applied", date_applied: "2026-12-01" },
+    { id: 4, status: "Interview" },
+    { id: 5, status: "Interview" },
+    { id: 6, status: "Withdrawn", date_applied: "2026-11-01" },
+    { id: 7, status: "Withdrawn" },
+  ];
+  const result = submittedBreakdown(apps);
+  assert.equal(result.total, 4);
+  assert.deepEqual(result.parts.map((part) => `${part.label}:${part.count}`), ["Applied:1", "Interview:2", "Withdrawn after applying:1"]);
+  assert.equal(result.parts.reduce((sum, part) => sum + part.count, 0), result.total, "no double counting");
+  assert.deepEqual(submittedBreakdown(null), { total: 0, parts: [] });
+});
+
+test("stored filter choices: known values only, and never the search text", () => {
+  const stored = filterPrefsToStore({ query: "Contoso", statuses: ["Saved", 4, "x".repeat(50)], match: "70", deadline: "bogus", appliedFrom: "2026-01-02", appliedTo: "not a date", missingDate: true, needsReview: "yes" });
+  assert.equal("query" in stored, false);
+  assert.deepEqual(stored.statuses, ["Saved"]);
+  assert.equal(stored.match, "70");
+  assert.equal(stored.deadline, "any");
+  assert.equal(stored.appliedFrom, "2026-01-02");
+  assert.equal(stored.appliedTo, "");
+  assert.equal(stored.missingDate, true);
+  assert.equal(stored.needsReview, false);
+  assert.equal(sanitizeFilterPrefs(null).query, "");
+  assert.equal(sanitizeFilterPrefs({ query: "Secret Corp" }).query, "", "an old entry with text is ignored");
 });

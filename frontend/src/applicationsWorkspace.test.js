@@ -253,9 +253,11 @@ test("no browser alert/confirm dialogs and no browser storage in the workspace",
     assert.doesNotMatch(source, /\balert\(|window\.confirm|window\.prompt/, file);
     assert.doesNotMatch(source, /localStorage|sessionStorage|indexedDB|document\.cookie/, file);
   }
-  // Only the view and sort are kept (via localPrefs), never filters or text.
+  // View, sort and filter choices are kept (via localPrefs); the search
+  // text never is (filterPrefsToStore drops it).
   const page = read("./pages/ApplicationsPage.jsx");
-  assert.equal((page.match(/writePref\(/g) || []).length, 1);
+  assert.equal((page.match(/writePref\(/g) || []).length, 2);
+  assert.match(page, /writePref\(FILTERS_KEY, filterPrefsToStore\(next\)\);/);
   assert.match(page, /const next = \{ \.\.\.current, \.\.\.patch \};\n      writePref\(PREFS_KEY, next\);/);
   assert.match(page, /savePrefs\(\{ view: id \}\)/);
   assert.match(page, /savePrefs\(\{ sort \}\)/);
@@ -334,11 +336,50 @@ test("Dashboard cards and the pipeline chart open matching application filters",
   assert.match(app, /link=\{applicationsLink\}/);
   // A link replaces the remembered filters; without one they return.
   const page = read("./pages/ApplicationsPage.jsx");
-  assert.match(page, /return linked \? remember\("applications:filters", linked\) : recall\("applications:filters", DEFAULT_FILTERS\);/);
+  assert.match(page, /if \(linked\) return remember\("applications:filters", linked\);/);
+  assert.match(page, /const stored = readPref\(FILTERS_KEY, sanitizeFilterPrefs, DEFAULT_FILTERS\);\n    return recall\("applications:filters", stored\);/);
 });
 
 test("phones: screen-reader hints stay inside the scrolling summary chips (no page-wide overflow)", () => {
   const css = read("./styles/applications.css");
   assert.match(css, /\.app-summary-item \{\n  position: relative;/);
   assert.match(css, /\.app-table \.match-pill,\n\.app-card \.match-pill \{\n  position: relative;/);
+});
+
+// ---------------------------------------------------------------- Phase 2D.0 polish
+
+test("summary explains what Submitted counts, by stage, without double counting", async () => {
+  const Summary = await compileComponent(here("components/applications/ApplicationSummary.jsx"));
+  const closed = renderToHtml(Summary, { applications: [SAVED, MANUAL, APPLIED_NO_DATE, INTERVIEW], filters: { statuses: [] }, onSelect: noop });
+  assert.match(closed, /aria-expanded="false"[^>]*>.*?How is Submitted counted\?/);
+  assert.match(closed, /class="app-summary-explainer" hidden="">/);
+  assert.match(closed, /Submitted \(2\)<\/strong> counts every application you have sent, once, under the stage it is in now: <span>Applied 1<\/span><span> · Interview 1<\/span>/);
+  assert.match(closed, /not extra ones\. Saved and Preparing are not included/);
+
+  const active = renderToHtml(Summary, { applications: [SAVED, APPLIED_NO_DATE], filters: { statuses: [], submitted: true }, onSelect: noop });
+  assert.doesNotMatch(active, /How is Submitted counted/, "no toggle while the explanation is shown anyway");
+  assert.match(active, /class="app-summary-explainer">/);
+});
+
+test("drawer: Mark as Applied only once (not repeated in Next); analysis folds into sections", async () => {
+  const drawer = read("./components/applications/ApplicationDetailsDrawer.jsx");
+  assert.match(drawer, /exclude=\{\["mark-applied"\]\}/);
+  const analysis = read("./components/applications/ApplicationAnalysis.jsx");
+  assert.match(analysis, /<MatchScoreRing score=\{item\.score\} size=\{56\} stroke=\{6\} \/>/);
+  for (const title of ["Score breakdown", "Skills", "AI insights"]) {
+    assert.match(analysis, new RegExp(`<Disclosure\\s+title="${title}"`));
+  }
+  const Disclosure = await compileComponent(here("components/ui/Disclosure.jsx"));
+  const html = renderToHtml(Disclosure, { title: "Skills", summary: "3 matching · 1 missing" }, "inside");
+  assert.match(html, /<button type="button" class="disclosure-toggle" aria-expanded="false" aria-controls="([^"]+)">.*<\/button><\/h4><div id="\1" class="disclosure-body" hidden="">inside<\/div>/);
+});
+
+test("board: a column strip with Previous / Next shows the board continues sideways", async () => {
+  const Board = await compileComponent(here("components/applications/ApplicationBoard.jsx"));
+  const html = renderToHtml(Board, { applications: [SAVED, MANUAL, INTERVIEW], now: NOW, isPending: () => false, selectedId: null, onOpen: noop, onMove: noop, onDelete: noop });
+  assert.match(html, /<nav class="board-nav" aria-label="Board columns">/);
+  assert.match(html, /aria-label="Previous column"[^>]*disabled=""|disabled=""[^>]*aria-label="Previous column"/);
+  assert.match(html, /class="board-nav-chip[^"]*"[^>]*>Saved<span class="board-nav-count">2<\/span>/);
+  assert.equal((html.match(/class="board-nav-chip/g) || []).length, 8);
+  assert.match(html, /class="app-board-wrap more-right"/);
 });
