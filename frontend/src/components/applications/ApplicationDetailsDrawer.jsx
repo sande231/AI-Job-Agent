@@ -36,7 +36,6 @@ import { useDialogFocus } from "../../useDialogFocus";
 import CompanyMark from "../discover/CompanyMark";
 import Section from "../discover/DetailSection";
 import JobDescription from "../discover/JobDescription";
-import FormAssistancePanel from "../FormAssistancePanel";
 import Button from "../ui/Button";
 import ConfirmDialog from "../ui/ConfirmDialog";
 import StatusBadge from "../ui/StatusBadge";
@@ -47,7 +46,7 @@ import MatchBadge from "./MatchBadge";
 
 // Where each next action takes you inside the drawer.
 const ACTION_TARGETS = {
-  prepare: ["preparation", "[data-prepare-toggle]"],
+  prepare: ["preparation", "[data-open-workspace]"],
   notes: ["notes", "[data-notes-input], [data-notes-edit]"],
   interview: ["interview", "[data-interview-input]"],
   "interview-prep": ["interview", "[data-interview-prep]"],
@@ -103,7 +102,6 @@ function ApplicationDetailsDrawer({
   onRequestMove,
   onRequestMarkApplied,
   onRequestDelete,
-  onMarkPreparing,
   onSaveNotes,
   onCorrectDate,
   onScheduleInterview,
@@ -121,7 +119,6 @@ function ApplicationDetailsDrawer({
   const [notesDraft, setNotesDraft] = useState(() => (initialAction === "notes" ? stored : null));
   const [notesState, setNotesState] = useState({ saving: false, error: "", saved: false });
   const [discardOpen, setDiscardOpen] = useState(false);
-  const [openPanelId, setOpenPanelId] = useState(null);
   const [appliedDate, setAppliedDate] = useState("");
   const [dateState, setDateState] = useState({ error: "", saved: "" });
   const [interviewInput, setInterviewInput] = useState(() => interviewInputValue(application.interview_date));
@@ -183,12 +180,6 @@ function ApplicationDetailsDrawer({
     }
 
     setFocusTarget((current) => ({ action, n: (current?.n || 0) + 1 }));
-  };
-
-  // Only shows/hides the panel. Opening it changes nothing on the
-  // server (no status change, no AI request).
-  const togglePreparePanel = (applicationId) => {
-    setOpenPanelId((current) => (current === applicationId ? null : applicationId));
   };
 
   const saveNotes = async (notes) => {
@@ -415,33 +406,17 @@ function ApplicationDetailsDrawer({
             </Section>
           </div>
 
-          {/* D. Preparation (Form Assistance is unchanged; Phase 2D) */}
+          {/* D. Preparation: everything lives in the preparation workspace (Phase 2D) */}
           {notApplied && (
             <div data-section="preparation">
               <Section title="Preparation" icon={ClipboardList}>
+                <p className="detail-muted">
+                  Personal information, resume review, cover letter, answer drafts, private questions and the readiness checklist are in the preparation workspace. Opening it changes nothing and uses no AI credits.
+                </p>
                 {onOpenPreparation && (
                   <Button variant="primary" icon={ClipboardList} onClick={() => onOpenPreparation(application)} data-open-workspace>
                     Open preparation workspace
                   </Button>
-                )}
-                <p className="detail-muted">
-                  Draft answers for the application form. Private answers stay in this browser tab's memory and are never sent to the AI.
-                </p>
-                <Button
-                  variant="secondary"
-                  onClick={() => togglePreparePanel(application.id)}
-                  aria-expanded={openPanelId === application.id}
-                  data-prepare-toggle
-                >
-                  {openPanelId === application.id ? "Hide Preparation" : "Prepare Application"}
-                </Button>
-                {openPanelId === application.id && notApplied && (
-                  <FormAssistancePanel
-                    application={application}
-                    onClose={() => setOpenPanelId(null)}
-                    onMarkPreparing={onMarkPreparing}
-                    markingPreparing={busy}
-                  />
                 )}
               </Section>
             </div>
@@ -522,6 +497,15 @@ function ApplicationDetailsDrawer({
                   One AI request each time you press it.
                 </span>
               </div>
+              {notApplied && onOpenPreparation && (
+                <p className="detail-muted">
+                  Drafts here are not saved. To keep, edit and version a cover letter, use the{" "}
+                  <button type="button" className="link-button" onClick={() => onOpenPreparation(application)}>
+                    preparation workspace
+                  </button>
+                  .
+                </p>
+              )}
               {materialsState.error && (
                 <p className="detail-notice tone-error" role="alert">
                   <AlertTriangle size={16} aria-hidden="true" />

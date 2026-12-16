@@ -113,5 +113,6 @@ test("editor: empty state, outdated warning, read-only, load error", async () =>
 test("workspace keeps editor text in memory and warns before leaving", () => {
   const page = code("pages/PreparationPage.jsx");
   assert.match(page, /const \[letterDraft, setLetterDraft\] = useState\(null\);/);
-  assert.match(page, /registerUnsaved\(`preparation-\$\{applicationId\}`, \(\) => letterDirty\)/);
+  assert.match(page, /const unsaved = letterDirty \|\| answersUnsaved;/);
+  assert.match(page, /registerUnsaved\(`preparation-\$\{applicationId\}`, \(\) => unsaved\)/);
 });

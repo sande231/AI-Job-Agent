@@ -16,6 +16,8 @@ export const PREP_SECTIONS = [
   { id: "personal", label: "Personal information", editableOnly: true },
   { id: "resume", label: "Resume review" },
   { id: "cover-letter", label: "Cover letter" },
+  { id: "answers", label: "AI application answers" },
+  { id: "private", label: "Private questions", editableOnly: true },
 ];
 
 export function canPrepare(application) {

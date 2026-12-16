@@ -3,17 +3,20 @@ import { AlertCircle, CheckCircle2, ClipboardList, SearchX } from "lucide-react"
 
 import { apiRequest, getErrorMessage } from "../api";
 import { canPrepare, sectionIndex, sectionMarks, sectionsFor } from "../preparation";
-import { readPrepMemory, writePrepMemory } from "../prepMemory";
+import { installPrivateUnloadWarning, readPrepMemory, writePrepMemory } from "../prepMemory";
+import { hasUnsavedAnswers } from "../answers";
 import { findDocument, isDirty } from "../materials";
 import { registerUnsaved } from "../unsavedChanges";
 import { useChecklist } from "../useChecklist";
 import { useMaterials } from "../useMaterials";
 import { usePreparation } from "../usePreparation";
+import AnswersSection from "../components/preparation/AnswersSection";
 import CoverLetterSection from "../components/preparation/CoverLetterSection";
 import OverviewSection, { NextSectionButton } from "../components/preparation/OverviewSection";
 import PersonalInfoSection from "../components/preparation/PersonalInfoSection";
 import PreparationHeader from "../components/preparation/PreparationHeader";
 import PreparationNav from "../components/preparation/PreparationNav";
+import PrivateQuestionsSection from "../components/preparation/PrivateQuestionsSection";
 import ReadinessChecklist, { PrepProgress } from "../components/preparation/ReadinessChecklist";
 import ResumeReviewSection from "../components/preparation/ResumeReviewSection";
 import Button from "../components/ui/Button";
@@ -43,6 +46,8 @@ function PreparationPage({ applicationId, onBack, onNavigate = () => {}, onViewA
   // Unsaved editor text, in this page's memory only (lost when the
   // workspace is closed - leaving asks first).
   const [letterDraft, setLetterDraft] = useState(null);
+  const [answers, setAnswers] = useState({ ai: {}, warnings: [], generatedAt: null });
+  const [answerDrafts, setAnswerDrafts] = useState({});
   const [now] = useState(() => new Date());
   const [section, setSectionState] = useState(() => readPrepMemory(applicationId, "section"));
   const [overrides, setOverridesState] = useState(() => readPrepMemory(applicationId, "personal"));
@@ -72,7 +77,12 @@ function PreparationPage({ applicationId, onBack, onNavigate = () => {}, onViewA
 
   const letterSaved = findDocument(materials.documents, "cover_letter")?.current?.content ?? "";
   const letterDirty = isDirty(letterDraft, letterSaved);
-  useEffect(() => registerUnsaved(`preparation-${applicationId}`, () => letterDirty), [applicationId, letterDirty]);
+  const answersUnsaved = hasUnsavedAnswers(materials.documents, answers.ai, answerDrafts);
+  const unsaved = letterDirty || answersUnsaved;
+  useEffect(() => registerUnsaved(`preparation-${applicationId}`, () => unsaved), [applicationId, unsaved]);
+  useEffect(() => {
+    installPrivateUnloadWarning();
+  }, []);
 
   const setOverrides = (next) => setOverridesState(writePrepMemory(applicationId, "personal", next));
 
@@ -185,6 +195,22 @@ function PreparationPage({ applicationId, onBack, onNavigate = () => {}, onViewA
               onEditProfile={() => onNavigate("profile")}
             />
           )}
+          {current === "answers" && (
+            <AnswersSection
+              applicationId={applicationId}
+              materials={materials}
+              answers={answers}
+              onAnswersChange={setAnswers}
+              drafts={answerDrafts}
+              onDraftsChange={setAnswerDrafts}
+              editable={canPrepare(application) && materials.editable}
+              hasResume={Boolean(data.profile?.has_resume)}
+              checklist={checklist}
+              onEditProfile={() => onNavigate("profile")}
+              api={api}
+            />
+          )}
+          {current === "private" && canPrepare(application) && <PrivateQuestionsSection applicationId={applicationId} editable checklist={checklist} />}
           <NextSectionButton sections={sections} current={current} onOpen={openSection} />
         </div>
       </div>

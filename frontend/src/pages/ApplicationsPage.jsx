@@ -397,7 +397,6 @@ function ApplicationsPage({ onViewAnalysis, onNavigate = () => {}, onOpenPrepara
           onRequestMove={requestMove}
           onRequestMarkApplied={requestMarkApplied}
           onRequestDelete={requestDelete}
-          onMarkPreparing={() => data.changeStatus(openApplication, "Preparing")}
           onSaveNotes={data.saveNotes}
           onCorrectDate={data.correctDate}
           onScheduleInterview={data.scheduleInterview}

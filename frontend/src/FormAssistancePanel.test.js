@@ -189,18 +189,13 @@ test("effects only load the profile and keep work", () => {
   }
 });
 
-test("opening the panel does not change the application", () => {
-  const start = drawerSource.indexOf("const togglePreparePanel");
-  const toggle = drawerSource.slice(start, drawerSource.indexOf("\n  };", start));
-  assert.ok(start > 0);
-  assert.ok(toggle.includes("setOpenPanelId"));
-  assert.doesNotMatch(toggle, /apiRequest|fetch|await|status|onRequest|onMark/);
-  // The Prepare button does nothing but toggle the panel.
-  assert.ok(drawerSource.includes("onClick={() => togglePreparePanel(application.id)}"));
-  assert.equal(count(drawerSource, "togglePreparePanel("), 1);
-  // The panel (and its section) is offered only to Saved/Preparing jobs.
+test("the drawer links to the preparation workspace instead of embedding the panel (Phase 2D.4)", () => {
+  // Answer drafts and private questions moved to the workspace.
+  assert.ok(!drawerSource.includes("FormAssistancePanel"));
+  assert.ok(!drawerSource.includes("togglePreparePanel"));
+  assert.ok(drawerSource.includes("onClick={() => onOpenPreparation(application)} data-open-workspace"));
+  // The section (and the link) is offered only to Saved/Preparing jobs.
   assert.ok(drawerSource.includes("const notApplied = canMarkAsApplied(application);"));
-  assert.ok(drawerSource.includes("{openPanelId === application.id && notApplied && ("));
   assert.ok(drawerSource.includes('{notApplied && (\n            <div data-section="preparation">'));
   // The page never renders the panel itself.
   assert.ok(!pageSource.includes("FormAssistancePanel"));

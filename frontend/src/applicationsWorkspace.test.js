@@ -161,8 +161,10 @@ test("drawer, not applied: overview, status, analysis, preparation, interview lo
   assert.match(html, /<option value="Interview" disabled="">Interview - mark as applied first<\/option>/);
   assert.match(html, /Mark the job as applied before scheduling an interview/);
   assert.ok(!html.includes("data-interview-input"));
-  assert.match(html, /Prepare Application/);
-  assert.ok(!html.includes("form-assistance"), "the panel stays closed until asked");
+  // Phase 2D.4: preparation happens in the workspace, not inside the drawer.
+  assert.match(html, /are in the preparation workspace/);
+  assert.ok(!html.includes("form-assistance"));
+  assert.ok(!html.includes("Prepare Application"));
   assert.match(html, /<span class="credit-badge">Uses AI credits<\/span>/);
   assert.match(html, /there is no status history/);
   assert.match(html, /class="danger-zone"/);

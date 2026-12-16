@@ -10,6 +10,8 @@ const SECTION_HINTS = {
   personal: "Your contact details from the profile, ready to copy into the employer's form.",
   resume: "What the saved AI analysis found: matching and missing skills, strengths and gaps.",
   "cover-letter": "Write or generate a draft, edit it and keep every version.",
+  answers: "Drafts for common questions such as \"Why this position?\" - edit, copy and save them.",
+  private: "Work authorization, visa, salary and other questions only you answer. Never saved or sent.",
 };
 
 // Where to start, what is free and what is not, and the job description.
