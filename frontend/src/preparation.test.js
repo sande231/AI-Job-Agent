@@ -7,6 +7,9 @@ import { fileURLToPath } from "node:url";
 import {
   PREP_SECTIONS,
   canPrepare,
+  checklistProgress,
+  sectionMarks,
+  withItemState,
   descriptionNotice,
   mentionedSkills,
   missingPersonal,
@@ -139,4 +142,57 @@ test("resume review: no analysis is never shown as 'nothing missing'", async () 
   for (const text of ["Docker", "No cloud work", "Add a container project", "Important qualification gaps", "Mentions: SQL", "only provided an excerpt"]) {
     assert.ok(ready.includes(text), text);
   }
+});
+
+const ITEMS = [
+  { id: "profile_reviewed", label: "Profile information reviewed", optional: false },
+  { id: "resume_reviewed", label: "Resume reviewed", optional: false },
+  { id: "requirements_reviewed", label: "Job requirements reviewed", optional: false },
+  { id: "cover_letter", label: "Cover letter prepared", optional: true },
+  { id: "final_review", label: "Final application review completed", optional: false },
+];
+
+test("preparation progress: real item states, optional items never penalize", () => {
+  assert.deepEqual(checklistProgress(ITEMS, {}), { done: 0, total: 5, percent: 0 });
+  assert.deepEqual(checklistProgress(ITEMS, { resume_reviewed: "done" }), { done: 1, total: 5, percent: 20 });
+  const allRequired = { profile_reviewed: "done", resume_reviewed: "done", requirements_reviewed: "done", final_review: "done" };
+  assert.deepEqual(checklistProgress(ITEMS, { ...allRequired, cover_letter: "not_applicable" }), { done: 4, total: 4, percent: 100 });
+  assert.deepEqual(withItemState({ a: "done" }, "a", "todo"), {});
+  assert.deepEqual(withItemState({}, "b", "not_applicable"), { b: "not_applicable" });
+});
+
+test("section marks only when every item of that section is settled", () => {
+  assert.deepEqual(sectionMarks(ITEMS, { resume_reviewed: "done" }, PREP_SECTIONS), {});
+  const marks = sectionMarks(ITEMS, { profile_reviewed: "done", resume_reviewed: "done", requirements_reviewed: "done" }, PREP_SECTIONS);
+  assert.deepEqual(Object.keys(marks).sort(), ["personal", "resume"]);
+  assert.equal(marks.personal.label, "Reviewed");
+});
+
+test("checklist: loaded with GET, saved only on a user's tick, item states only", () => {
+  const hook = code("useChecklist.js");
+  assert.equal((hook.match(/method: "PUT"/g) || []).length, 1);
+  assert.match(hook, /const setItem = async \(id, itemState\) => \{/);
+  assert.match(hook, /body: \{ expected_revision: revision\.current, checklist: next \}/);
+  assert.match(hook, /values: before/, "a failed save puts the old state back");
+  assert.doesNotMatch(hook, /localStorage|sessionStorage|answer|content/);
+});
+
+test("checklist component: labelled checkboxes, Not applicable only for optional items, 100% is not 'submitted'", async () => {
+  const Checklist = await compileComponent(here("components/preparation/ReadinessChecklist.jsx"));
+  const checklist = { status: "ready", items: ITEMS, values: { resume_reviewed: "done", cover_letter: "not_applicable" }, editable: true, saving: null, saveError: "", setItem: noop, reload: noop };
+  const html = renderToHtml(Checklist, { checklist, applicationId: 4 });
+  assert.match(html, /<input id="check-4-resume_reviewed" type="checkbox" checked=""/);
+  assert.match(html, /<label for="check-4-profile_reviewed">Profile information reviewed<\/label>/);
+  assert.equal((html.match(/aria-pressed/g) || []).length, 1, "only the optional item can be marked not applicable");
+  assert.match(html, /Needed after all/);
+  assert.match(html, /role="progressbar" aria-label="Preparation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"/);
+  assert.match(html, /100% does not mean the application was submitted/);
+
+  const readOnly = renderToHtml(Checklist, { checklist: { ...checklist, editable: false }, applicationId: 4 });
+  assert.equal((readOnly.match(/disabled=""/g) || []).length, ITEMS.length);
+  assert.doesNotMatch(readOnly, /aria-pressed/);
+
+  const failed = renderToHtml(Checklist, { checklist: { ...checklist, status: "error", error: "Backend offline" }, applicationId: 4 });
+  assert.match(failed, /The checklist could not be loaded: Backend offline/);
+  assert.match(failed, /Try again/);
 });

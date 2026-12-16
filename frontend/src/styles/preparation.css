@@ -634,3 +634,185 @@
     flex: 1 1 auto;
   }
 }
+
+/* ---------------------------------------------------------------
+   Phase 2D.2: readiness checklist and preparation progress
+   --------------------------------------------------------------- */
+
+.prep-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 200px;
+}
+
+.prep-header > .prep-progress {
+  max-width: 420px;
+  padding-top: var(--space-1);
+  border-top: 1px solid var(--color-border);
+}
+
+.prep-progress-text {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+}
+
+.prep-progress-label {
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.prep-progress-value {
+  color: var(--color-text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.prep-progress-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-subtle);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+.prep-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-primary);
+  transition: width 0.2s ease;
+}
+
+.prep-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+}
+
+.prep-checklist-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1-5);
+}
+
+.prep-checklist-head h3 {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  font-size: var(--text-md);
+}
+
+.prep-checklist-head .prep-progress {
+  flex: 0 1 280px;
+}
+
+.prep-checklist-note {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+
+.prep-checklist-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prep-check {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px var(--space-1);
+  min-height: 40px;
+  padding: 4px 0;
+}
+
+.prep-check input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.prep-check input:disabled {
+  cursor: not-allowed;
+}
+
+.prep-check label {
+  flex: 1 1 0;
+  min-width: 0;
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.prep-check.is-done label {
+  color: var(--color-text-secondary);
+}
+
+.prep-check.is-na label {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+
+.prep-check-optional {
+  color: var(--color-text-muted);
+}
+
+.prep-check-state {
+  padding: 1px 6px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-subtle);
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.prep-check-na {
+  font-size: var(--text-xs, 12px);
+}
+
+@media (max-width: 1279px) {
+  .prep-checklist-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .prep-header > .prep-progress {
+    max-width: none;
+  }
+
+  .prep-check {
+    min-height: 44px;
+  }
+
+  .prep-check input {
+    width: 22px;
+    height: 22px;
+  }
+
+  .prep-check-na {
+    min-height: 44px;
+  }
+
+  .prep-checklist {
+    padding: var(--space-1-5);
+  }
+}

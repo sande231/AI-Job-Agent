@@ -2,13 +2,15 @@ import { useEffect, useRef, useState } from "react";
 import { AlertCircle, CheckCircle2, ClipboardList, SearchX } from "lucide-react";
 
 import { apiRequest, getErrorMessage } from "../api";
-import { canPrepare, sectionIndex, sectionsFor } from "../preparation";
+import { canPrepare, sectionIndex, sectionMarks, sectionsFor } from "../preparation";
 import { readPrepMemory, writePrepMemory } from "../prepMemory";
+import { useChecklist } from "../useChecklist";
 import { usePreparation } from "../usePreparation";
 import OverviewSection, { NextSectionButton } from "../components/preparation/OverviewSection";
 import PersonalInfoSection from "../components/preparation/PersonalInfoSection";
 import PreparationHeader from "../components/preparation/PreparationHeader";
 import PreparationNav from "../components/preparation/PreparationNav";
+import ReadinessChecklist, { PrepProgress } from "../components/preparation/ReadinessChecklist";
 import ResumeReviewSection from "../components/preparation/ResumeReviewSection";
 import Button from "../components/ui/Button";
 import EmptyState from "../components/ui/EmptyState";
@@ -32,6 +34,7 @@ function WorkspaceSkeleton() {
 // employer's site; nothing is submitted from here.
 function PreparationPage({ applicationId, onBack, onNavigate = () => {}, onViewAnalysis, api = apiRequest }) {
   const data = usePreparation(applicationId, api);
+  const checklist = useChecklist(applicationId, api);
   const [now] = useState(() => new Date());
   const [section, setSectionState] = useState(() => readPrepMemory(applicationId, "section"));
   const [overrides, setOverridesState] = useState(() => readPrepMemory(applicationId, "personal"));
@@ -123,8 +126,12 @@ function PreparationPage({ applicationId, onBack, onNavigate = () => {}, onViewA
 
   return (
     <div className="prep-page">
-      <h1 className="sr-only">Prepare application: {application.title}</h1>
-      <PreparationHeader application={application} now={now} onBack={onBack}>
+      <PreparationHeader
+        application={application}
+        now={now}
+        onBack={onBack}
+        progress={checklist.status === "ready" ? <PrepProgress items={checklist.items} values={checklist.values} compact /> : null}
+      >
         {application.status === "Saved" && (
           <Button variant="secondary" size="sm" icon={ClipboardList} onClick={markPreparing} disabled={statusBusy}>
             {statusBusy ? "Saving..." : "Mark as Preparing"}
@@ -140,10 +147,10 @@ function PreparationPage({ applicationId, onBack, onNavigate = () => {}, onViewA
       )}
 
       <div className="prep-layout">
-        <PreparationNav sections={sections} current={current} onSelect={openSection} />
+        <PreparationNav sections={sections} current={current} onSelect={openSection} marks={checklist.status === "ready" ? sectionMarks(checklist.items, checklist.values, sections) : {}} />
 
         <div className="prep-content" ref={contentRef}>
-          {current === "overview" && <OverviewSection {...shared} onOpen={openSection} />}
+          {current === "overview" && <OverviewSection {...shared} onOpen={openSection} checklist={<ReadinessChecklist checklist={checklist} applicationId={applicationId} />} />}
           {current === "personal" && canPrepare(application) && (
             <PersonalInfoSection
               applicationId={applicationId}

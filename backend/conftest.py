@@ -99,6 +99,9 @@ def create_all_tables():
     database.create_interview_reminders_table()
     database.create_discovered_jobs_table()
 
+    from database.materials import create_application_materials_tables
+    create_application_materials_tables()
+
 
 @pytest.fixture
 def client(main_module, tmp_path, monkeypatch):

@@ -140,3 +140,50 @@ export function analysisLists(job) {
     recommendation: text(job?.recommendation),
   };
 }
+
+// ---------------------------------------------------------------- checklist
+// The items come from the backend (GET /applications/{id}/preparation);
+// states are "done" or "not_applicable" (absent = to do). Only item
+// states are stored - never the content of an answer.
+
+// Which section each checklist item belongs to (for the section marks).
+export const CHECKLIST_SECTION = {
+  profile_reviewed: "personal",
+  resume_reviewed: "resume",
+  requirements_reviewed: "resume",
+  cover_letter: "cover-letter",
+  answers_reviewed: "answers",
+  private_reviewed: "private",
+  documents_reviewed: "documents",
+  final_review: "final",
+};
+
+// Same rule as the backend: not-applicable items are left out, so
+// skipping an optional item never lowers the progress.
+export function checklistProgress(items, values) {
+  const counted = (items || []).filter((item) => values?.[item.id] !== "not_applicable");
+  const done = counted.filter((item) => values?.[item.id] === "done").length;
+  const total = counted.length;
+  return { done, total, percent: total ? Math.round((done * 100) / total) : 0 };
+}
+
+// A copy of the values with one item changed ("todo" removes it).
+export function withItemState(values, id, state) {
+  const next = { ...(values || {}) };
+  if (state === "todo") delete next[id];
+  else next[id] = state;
+  return next;
+}
+
+// "Done" marks for the section navigation: a section is marked when every
+// checklist item that belongs to it is done or not applicable.
+export function sectionMarks(items, values, sections) {
+  const marks = {};
+  for (const section of sections || []) {
+    const own = (items || []).filter((item) => CHECKLIST_SECTION[item.id] === section.id);
+    if (own.length === 0) continue;
+    const settled = own.every((item) => values?.[item.id] === "done" || values?.[item.id] === "not_applicable");
+    if (settled) marks[section.id] = { tone: "success", label: "Reviewed" };
+  }
+  return marks;
+}

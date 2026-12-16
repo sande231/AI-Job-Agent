@@ -581,7 +581,7 @@ function ApplicationDetailsDrawer({
               <div className="danger-zone">
                 <div>
                   <p className="danger-zone-title">Delete this application</p>
-                  <p className="detail-muted">Removes it, its notes and dates from the tracker. The saved job analysis is kept.</p>
+                  <p className="detail-muted">Removes it, its notes, dates and saved preparation materials from the tracker. The saved job analysis is kept.</p>
                 </div>
                 <Button variant="danger" size="sm" icon={Trash2} onClick={() => onRequestDelete(application)} disabled={busy}>
                   Delete...

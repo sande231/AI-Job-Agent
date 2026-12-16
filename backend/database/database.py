@@ -414,21 +414,30 @@ def update_application_notes(
 def delete_application_from_db(
     application_id,
 ):
+    """
+    Delete one application row. Its stored materials (documents, their
+    versions and the preparation checklist, Phase 2D) are removed in the
+    same transaction, so nothing is left behind and nothing half-deleted.
+    Nothing else (e.g. the saved job analysis) is touched.
+    """
+    from database.materials import delete_materials_in
+
     connection = get_connection()
-    cursor = connection.cursor()
 
-    cursor.execute("""
-        DELETE FROM applications
-        WHERE id = ?
-    """, (
-        application_id,
-    ))
+    try:
+        with connection:
+            cursor = connection.execute("""
+                DELETE FROM applications
+                WHERE id = ?
+            """, (
+                application_id,
+            ))
+            deleted_rows = cursor.rowcount
 
-    connection.commit()
-
-    deleted_rows = cursor.rowcount
-
-    connection.close()
+            if deleted_rows:
+                delete_materials_in(connection, application_id)
+    finally:
+        connection.close()
 
     return deleted_rows
 

@@ -3,6 +3,7 @@ from fastapi.exceptions import RequestValidationError
 from pydantic import ValidationError
 from fastapi.middleware.cors import CORSMiddleware
 import sqlite3
+import threading
 from datetime import date, datetime
 from typing import Optional
 
@@ -110,6 +111,27 @@ from models.application import (
 from models.status_update import StatusUpdate
 from models.interview_update import InterviewUpdate
 from models.notes_update import NotesUpdate
+from models.materials import (
+    ChecklistUpdate,
+    DocumentCreate,
+    DocumentRestore,
+    DocumentUpdate,
+    GenerateCoverLetter,
+)
+from database import materials as materials_db
+from services.application_materials import (
+    CHECKLIST_ITEMS,
+    MaterialsValidationError,
+    checklist_progress,
+    clean_content,
+    document_title,
+    job_fingerprint,
+    outdated_reasons,
+    profile_fingerprint,
+    validate_checklist,
+    validate_document,
+    validate_review_state,
+)
 
 from database.database import (
     create_database,
@@ -208,6 +230,7 @@ create_resume_imports_table()
 create_processed_emails_table()
 create_interview_reminders_table()
 create_discovered_jobs_table()
+materials_db.create_application_materials_tables()
 
 
 # =========================================================
@@ -878,6 +901,9 @@ def update_application_notes_endpoint(
 
 @app.delete("/applications/{application_id}")
 def delete_application(application_id: int):
+    # Its saved materials (documents, versions, checklist) are deleted in
+    # the same transaction; the frontend says so before asking to confirm.
+    documents = materials_db.count_documents(application_id)
     deleted_rows = delete_application_from_db(
         application_id
     )
@@ -888,7 +914,337 @@ def delete_application(application_id: int):
     return {
         "message": "Application deleted",
         "application_id": application_id,
+        "deleted_documents": documents,
     }
+
+
+# =========================================================
+# APPLICATION MATERIALS (Phase 2D)
+# Documents (cover letter, resume suggestions, professional answers),
+# their versions and the preparation checklist. Private answers are never
+# accepted here (see models/materials.py and application_materials.py).
+# =========================================================
+
+PREPARATION_STATUSES = NOT_SUBMITTED_STATUSES  # Saved, Preparing
+
+# Applications with an AI generation running right now (one at a time
+# per application: a double click or a second tab cannot pay twice).
+_generating = set()
+_generating_lock = threading.Lock()
+
+
+def require_preparation_open(application, action="change materials"):
+    """Writes are only allowed while the application is Saved / Preparing."""
+    if application["status"] not in PREPARATION_STATUSES:
+        raise ConflictError(
+            f"You can only {action} while an application is Saved or Preparing. "
+            f"This one is marked {application['status']}; its saved documents stay viewable.",
+            code="preparation_closed",
+        )
+
+
+def materials_error(error):
+    return ValidationFailedError(error.message, code=error.code, details=error.details)
+
+
+def current_fingerprints(application):
+    return {
+        "profile": profile_fingerprint(load_candidate_profile()),
+        "job": job_fingerprint(application),
+    }
+
+
+def describe_document(document, fingerprints):
+    """A stored document for the API, with 'may need review' reasons."""
+    def version_out(version):
+        return {
+            "version": version["version"],
+            "content": version["content"],
+            "source": version["source"],
+            "restored_from": version["restored_from"],
+            "created_at": version["created_at"],
+            "updated_at": version["updated_at"],
+            "outdated_reasons": outdated_reasons(version, fingerprints["profile"], fingerprints["job"]),
+        }
+
+    current = document.get("current")
+    result = {
+        "id": document["id"],
+        "application_id": document["application_id"],
+        "doc_type": document["doc_type"],
+        "slot": document["slot"],
+        "title": document["title"],
+        "review_state": document["review_state"],
+        "current_version": document["current_version"],
+        "revision": document["revision"],
+        "version_count": document["version_count"],
+        "created_at": document["created_at"],
+        "updated_at": document["updated_at"],
+        "current": version_out(current) if current else None,
+    }
+
+    if "versions" in document:
+        result["versions"] = [version_out(version) for version in document["versions"]]
+
+    return result
+
+
+def document_conflict(error):
+    return ConflictError(
+        "This document was changed in another tab or window since you opened it. "
+        "Your text has not been saved: copy it, reload the document, then apply your changes again.",
+        code="document_conflict",
+        details={"revision": error.revision, "updated_at": error.updated_at},
+    )
+
+
+def load_document(application_id, document_id, fingerprints):
+    try:
+        return describe_document(materials_db.get_document(application_id, document_id), fingerprints)
+    except materials_db.DocumentNotFound:
+        raise NotFoundError("This document does not exist for this application.", code="document_not_found")
+
+
+@app.get("/applications/{application_id}/documents")
+def list_application_documents(application_id: int):
+    application = require_application(application_id)
+    fingerprints = current_fingerprints(application)
+
+    return {
+        "application_id": application_id,
+        "editable": application["status"] in PREPARATION_STATUSES,
+        "documents": [describe_document(document, fingerprints) for document in materials_db.list_documents(application_id)],
+    }
+
+
+@app.get("/applications/{application_id}/documents/{document_id}")
+def get_application_document(application_id: int, document_id: int):
+    application = require_application(application_id)
+    return load_document(application_id, document_id, current_fingerprints(application))
+
+
+@app.post("/applications/{application_id}/documents", status_code=201)
+def create_application_document(application_id: int, body: DocumentCreate):
+    application = require_application(application_id)
+    require_preparation_open(application, "save documents")
+
+    try:
+        doc_type, slot, content = validate_document(body.doc_type, body.slot, body.content)
+        review_state = validate_review_state(body.review_state)
+        versions = []
+
+        if body.ai_original is not None and body.ai_original.strip():
+            # The AI original must pass the same checks; if it does not,
+            # only the user's (checked) text is kept.
+            try:
+                _, _, original = validate_document(doc_type, slot, body.ai_original)
+                if original != content:
+                    versions.append((original, "ai"))
+            except MaterialsValidationError:
+                pass
+
+        versions.append((content, "user"))
+    except MaterialsValidationError as error:
+        raise materials_error(error)
+
+    fingerprints = current_fingerprints(application)
+
+    try:
+        document_id = materials_db.create_document(
+            application_id, doc_type, slot, document_title(doc_type, slot), versions, review_state, fingerprints,
+        )
+    except materials_db.DocumentExists as error:
+        raise ConflictError(
+            "This document already exists for this application. Open it and save a new version instead.",
+            code="document_exists",
+            details={"document_id": error.document_id},
+        )
+
+    return load_document(application_id, document_id, fingerprints)
+
+
+@app.put("/applications/{application_id}/documents/{document_id}")
+def update_application_document(application_id: int, document_id: int, body: DocumentUpdate):
+    application = require_application(application_id)
+    require_preparation_open(application, "edit documents")
+    fingerprints = current_fingerprints(application)
+
+    try:
+        existing = materials_db.get_document(application_id, document_id)
+    except materials_db.DocumentNotFound:
+        raise NotFoundError("This document does not exist for this application.", code="document_not_found")
+
+    try:
+        content = None
+        if body.content is not None:
+            _, _, content = validate_document(existing["doc_type"], existing["slot"], body.content)
+        review_state = validate_review_state(body.review_state) if body.review_state is not None else None
+    except MaterialsValidationError as error:
+        raise materials_error(error)
+
+    try:
+        materials_db.update_document(
+            application_id, document_id, body.expected_revision,
+            content=content, review_state=review_state, new_version=body.new_version, fingerprints=fingerprints,
+        )
+    except materials_db.DocumentConflict as error:
+        raise document_conflict(error)
+
+    return load_document(application_id, document_id, fingerprints)
+
+
+@app.post("/applications/{application_id}/documents/{document_id}/restore")
+def restore_application_document(application_id: int, document_id: int, body: DocumentRestore):
+    application = require_application(application_id)
+    require_preparation_open(application, "restore versions")
+    fingerprints = current_fingerprints(application)
+
+    try:
+        materials_db.restore_version(application_id, document_id, body.version, body.expected_revision)
+    except materials_db.DocumentNotFound:
+        raise NotFoundError("That version does not exist for this document.", code="document_not_found")
+    except materials_db.DocumentConflict as error:
+        raise document_conflict(error)
+
+    return load_document(application_id, document_id, fingerprints)
+
+
+@app.delete("/applications/{application_id}/documents/{document_id}")
+def delete_application_document(application_id: int, document_id: int, confirm: bool = False):
+    # Destructive: the client must say the user confirmed it.
+    require_application(application_id)
+
+    if not confirm:
+        raise BadRequestError(
+            "Deleting a document removes all of its versions. Confirm to delete it.",
+            code="confirmation_required",
+        )
+
+    try:
+        materials_db.delete_document(application_id, document_id)
+    except materials_db.DocumentNotFound:
+        raise NotFoundError("This document does not exist for this application.", code="document_not_found")
+
+    return {"message": "Document deleted", "application_id": application_id, "document_id": document_id}
+
+
+@app.post("/applications/{application_id}/documents/generate-cover-letter")
+def generate_cover_letter_document(application_id: int, body: GenerateCoverLetter = Body(default=GenerateCoverLetter())):
+    """
+    Uses AI credits: one request, only when the user presses the button.
+    The result is stored as a NEW version (cover letter and resume
+    suggestions); earlier versions and the user's drafts are kept. If the
+    AI fails, nothing is stored or changed.
+    """
+    application = require_application(application_id)
+    require_preparation_open(application, "generate a cover letter")
+    saved_profile = require_candidate_profile()
+
+    existing = {document["doc_type"]: document for document in materials_db.list_documents(application_id)}
+    letter = existing.get("cover_letter")
+
+    if body.expected_revision is not None and letter is not None and letter["revision"] != body.expected_revision:
+        raise document_conflict(materials_db.DocumentConflict(letter["revision"], letter["updated_at"]))
+
+    with _generating_lock:
+        if application_id in _generating:
+            raise ConflictError(
+                "A cover letter is already being generated for this application. Wait for it to finish.",
+                code="generation_in_progress",
+            )
+        _generating.add(application_id)
+
+    try:
+        materials = require_usable_ai_result(
+            generate_application_materials(
+                resume_text=resume_text_for_ai(saved_profile),
+                job_title=application["title"],
+                company=application["company"],
+                job_description=application["description"],
+            )
+        )
+        # Contact details and the signature are filled in here, locally -
+        # the AI only ever saw placeholders.
+        materials = restore_personal_details(materials, saved_profile)
+
+        letter_text = materials.get("cover_letter")
+        if not isinstance(letter_text, str) or not letter_text.strip():
+            raise ai_response_unusable()
+
+        items = [("cover_letter", "", document_title("cover_letter", ""), clean_content("cover_letter", letter_text))]
+        suggestions = [
+            str(item).strip() for item in (materials.get("resume_suggestions") or []) if str(item).strip()
+        ] if isinstance(materials.get("resume_suggestions"), list) else []
+
+        if suggestions:
+            items.append((
+                "resume_suggestions", "", document_title("resume_suggestions", ""),
+                clean_content("resume_suggestions", "\n".join(suggestions)),
+            ))
+
+        fingerprints = {"profile": profile_fingerprint(saved_profile), "job": job_fingerprint(application)}
+        saved = materials_db.save_generated(
+            application_id, items, fingerprints,
+            expected_revisions={"cover_letter": letter["revision"] if letter and body.expected_revision is not None else None},
+        )
+    except materials_db.DocumentConflict as error:
+        raise document_conflict(error)
+    except MaterialsValidationError:
+        raise ai_response_unusable()
+    finally:
+        with _generating_lock:
+            _generating.discard(application_id)
+
+    return {
+        "message": "Cover letter generated - review it before using it.",
+        "application_id": application_id,
+        "documents": [load_document(application_id, document_id, fingerprints) for document_id in saved.values()],
+        "skills_to_emphasize": [
+            str(item).strip() for item in (materials.get("skills_to_emphasize") or []) if str(item).strip()
+        ] if isinstance(materials.get("skills_to_emphasize"), list) else [],
+    }
+
+
+@app.get("/applications/{application_id}/preparation")
+def get_preparation(application_id: int):
+    application = require_application(application_id)
+    stored = materials_db.get_checklist(application_id)
+
+    try:
+        values = validate_checklist(stored["checklist"])
+    except MaterialsValidationError:
+        values = {}
+
+    return {
+        "application_id": application_id,
+        "editable": application["status"] in PREPARATION_STATUSES,
+        "items": list(CHECKLIST_ITEMS),
+        "checklist": values,
+        "revision": stored["revision"],
+        "updated_at": stored["updated_at"],
+        "progress": checklist_progress(values),
+    }
+
+
+@app.put("/applications/{application_id}/preparation")
+def update_preparation(application_id: int, body: ChecklistUpdate):
+    application = require_application(application_id)
+    require_preparation_open(application, "update the checklist")
+
+    try:
+        values = validate_checklist(body.checklist)
+    except MaterialsValidationError as error:
+        raise materials_error(error)
+
+    try:
+        materials_db.save_checklist(application_id, values, body.expected_revision)
+    except materials_db.ChecklistConflict:
+        raise ConflictError(
+            "The checklist was changed in another tab or window. Reload it and try again.",
+            code="checklist_conflict",
+        )
+
+    return get_preparation(application_id)
 
 @app.post("/discovered-jobs")
 def save_discovered_job(job: DiscoveredJob):

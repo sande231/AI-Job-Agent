@@ -431,7 +431,7 @@ function ApplicationsPage({ onViewAnalysis, onNavigate = () => {}, onOpenPrepara
         title="Delete this application?"
         message={
           dialog?.type === "delete"
-            ? `"${dialog.application.title || "Untitled position"}" at ${dialog.application.company || "an unnamed company"} will be removed with its notes and dates. This cannot be undone. The saved job analysis is kept.`
+            ? `"${dialog.application.title || "Untitled position"}" at ${dialog.application.company || "an unnamed company"} will be removed with its notes, dates and saved preparation materials (cover letters, saved answers, checklist and all their versions). This cannot be undone. The saved job analysis is kept.`
             : ""
         }
         confirmLabel="Delete application"
