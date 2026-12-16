@@ -76,16 +76,23 @@ test("checkConnection asks the backend's light root route", async () => {
 });
 
 test("the sidebar shows the real state, never a fixed 'connected'", async () => {
-  const Sidebar = await compileComponent(here("./components/Sidebar.jsx"));
-  const html = renderToHtml(Sidebar, { activePage: "dashboard", setActivePage: () => {} });
+  const Sidebar = await compileComponent(here("./components/layout/Sidebar.jsx"));
+  const html = renderToHtml(Sidebar, { activeItem: "dashboard", onNavigate: () => {}, profileName: "" });
 
   assert.ok(html.includes('role="status"'));
-  assert.ok(!read("./components/Sidebar.jsx").includes("online-dot"));
-  assert.match(read("./components/Sidebar.jsx"), /useSyncExternalStore\(\s*onConnectionChange,\s*getConnectionState/);
+  assert.ok(html.includes("Checking backend..."), "starts as 'checking', not 'connected'");
+  assert.match(read("./components/layout/useConnectionState.js"), /useSyncExternalStore\(\s*onConnectionChange,\s*getConnectionState/);
+  // One app-wide check loop (start, every 30 s, focus / network changes).
+  const layout = read("./components/layout/AppLayout.jsx");
+  assert.match(layout, /checkConnection\(\)/);
+  assert.match(layout, /setInterval\(check, CONNECTION_CHECK_INTERVAL_MS\)/);
+  for (const event of ["focus", "online", "offline"]) {
+    assert.ok(layout.includes(`window.addEventListener("${event}", check)`), event);
+  }
 });
 
 test("each state has its own text and style", async () => {
-  const { ConnectionStatus } = await compileModule(here("./components/Sidebar.jsx"));
+  const { ConnectionStatus } = await compileModule(here("./components/layout/ConnectionStatus.jsx"));
 
   const text = (state) => renderToHtml(ConnectionStatus, { state });
 
@@ -95,14 +102,18 @@ test("each state has its own text and style", async () => {
   assert.ok(text("disconnected").includes("connection-disconnected"));
   assert.ok(text("checking").includes("Checking backend..."));
   assert.ok(text("nonsense").includes("Checking backend..."));
+  // Collapsed sidebar: dot only, text kept for screen readers.
+  assert.ok(renderToHtml(ConnectionStatus, { state: "connected", compact: true }).includes('<span class="sr-only">Backend connected</span>'));
 });
 
-test("phones show the status only when the backend is unreachable", () => {
-  const css = read("./App.css");
-  const mobile = css.slice(css.indexOf("@media (max-width: 850px)"));
+test("phones and tablets show the status only when the backend is unreachable", () => {
+  assert.match(read("./components/layout/TopHeader.jsx"), /\{connection === "disconnected" && \(/);
 
-  assert.match(mobile, /\.sidebar-footer \{\s*display: none;/);
-  assert.match(mobile, /\.sidebar-footer\.connection-disconnected \{\s*display: flex;/);
+  const css = read("./styles/layout.css");
+  const tablet = css.slice(css.indexOf("@media (max-width: 1023px)"));
+  assert.match(tablet, /\.sidebar \{\s*display: none;/);
+  assert.match(tablet, /\.topbar-connection \{\s*display: inline-flex;/);
+  assert.match(css, /\.topbar-menu-button,\n\.topbar-brand,\n\.topbar-connection \{\s*display: none;/);
 });
 
 // ---------------- collapsible Interview / Notes ----------------

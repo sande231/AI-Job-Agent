@@ -120,10 +120,13 @@ test("loading the page only reads (no AI, no writes)", () => {
   assert.doesNotMatch(profileFiles, /reanalyze|\/form-assistance|generate-materials|interview-prep|ai-match|live-discover|discover-and-save/);
 });
 
-test("sidebar navigation asks before discarding unsaved edits", () => {
-  assert.ok(app.includes("setActivePage={navigate}"));
-  const navigate = app.slice(app.indexOf("const navigate"), app.indexOf("const openJobDetails"));
+test("navigation and the header's Refresh ask before discarding unsaved edits", () => {
+  assert.ok(app.includes("onNavigate={navigate}"));
+  assert.ok(app.includes("onRefresh={refresh}"));
+  const navigate = app.slice(app.indexOf("const navigate"), app.indexOf("const refresh"));
   assert.ok(navigate.includes("confirmLeave()"));
+  const refresh = app.slice(app.indexOf("const refresh"), app.indexOf("useEffect("));
+  assert.ok(refresh.includes("confirmLeave()"));
 });
 
 test("cancel and section edits ask before discarding", () => {

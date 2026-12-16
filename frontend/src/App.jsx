@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import "./App.css";
 
-import Sidebar from "./components/Sidebar";
+import AppLayout from "./components/layout/AppLayout";
+import { activeNavItem, pageTitle } from "./components/layout/navigation";
 
 import {
   apiRequest,
@@ -30,7 +31,14 @@ function App() {
   const [detailsOrigin, setDetailsOrigin] =
     useState("discover");
 
-  // Sidebar navigation asks first if a page has unsaved edits.
+  // Bumped by the header's Refresh: the current page is mounted again,
+  // so it reloads its data (each page loads on mount).
+  const [refreshKey, setRefreshKey] = useState(0);
+
+  // The name for the avatar and greeting ("" = no profile yet).
+  const [profileName, setProfileName] = useState("");
+
+  // Navigation asks first if a page has unsaved edits.
   const navigate = (page) => {
     if (page !== activePage && !confirmLeave()) {
       return;
@@ -38,6 +46,37 @@ function App() {
 
     setActivePage(page);
   };
+
+  const refresh = () => {
+    if (!confirmLeave()) {
+      return;
+    }
+
+    setRefreshKey((key) => key + 1);
+  };
+
+  // Re-read after every page change and refresh, so a name edited on the
+  // Profile page shows up. 404 = no profile yet; on other errors the last
+  // known name is kept (the connection indicator shows the problem).
+  useEffect(() => {
+    let cancelled = false;
+
+    apiRequest("/profile")
+      .then((profile) => {
+        if (!cancelled) {
+          setProfileName(typeof profile?.name === "string" ? profile.name.trim() : "");
+        }
+      })
+      .catch((error) => {
+        if (!cancelled && isHttpStatus(error, 404)) {
+          setProfileName("");
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [activePage, refreshKey]);
 
   const openJobDetails = (job, origin) => {
     setSelectedJob(job);
@@ -120,16 +159,17 @@ function App() {
   };
 
   return (
-    <div className="app">
-      <Sidebar
-        activePage={activePage}
-        setActivePage={navigate}
-      />
-
-      <div className="app-content">
+    <AppLayout
+      activeItem={activeNavItem(activePage, detailsOrigin)}
+      title={pageTitle(activePage)}
+      onNavigate={navigate}
+      onRefresh={refresh}
+      profileName={profileName}
+    >
+      <div key={`${activePage}-${refreshKey}`} className="page-frame">
         {renderPage()}
       </div>
-    </div>
+    </AppLayout>
   );
 }
 
