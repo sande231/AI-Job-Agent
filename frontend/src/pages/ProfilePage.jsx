@@ -168,7 +168,8 @@ function ProfilePage({ api = apiRequest }) {
   for (const item of PROFILE_SECTIONS) {
     if (dirty[item.id]) marks[item.id] = { tone: "warning", label: "Unsaved" };
   }
-  if (review && !marks.resume) marks.resume = { tone: "warning", label: "Review" };
+  // "info", not "warning": the navigation lists warning marks as unsaved edits.
+  if (review && !marks.resume) marks.resume = { tone: "info", label: "Review" };
   for (const [id, column] of [["education", "education_entries"], ["experience", "experience_entries"], ["projects", "project_entries"], ["certifications", "certification_entries"]]) {
     if (!marks[id] && profile?.[column]?.length) marks[id] = { tone: "neutral", label: String(profile[column].length) };
   }

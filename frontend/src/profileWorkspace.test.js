@@ -51,6 +51,7 @@ test("months and periods read naturally", () => {
   assert.equal(periodLabel("2025-01", null, { current: true }), "Jan 2025 – Present");
   assert.equal(periodLabel("2025-01", "2025-06"), "Jan 2025 – Jun 2025");
   assert.equal(periodLabel(null, "2025-06"), "Jun 2025");
+  assert.equal(periodLabel("2024-03", "2024-03"), "Mar 2024");
 });
 
 test("education: an unfinished degree cannot be marked completed", () => {
@@ -168,12 +169,15 @@ test("import review: defaults, keep/use/edit and an accurate summary", () => {
     skills: [{ skill: "Docker", action: "add", recommended: true }],
     items: { projects: [{ key: "projects-0", text: "New", recommended: true }, { key: "projects-1", text: "Dup", recommended: false }] },
   };
+  review.fields.push({ field: "experience", current: ["A"], proposed: ["B"], recommended: true });
+  review.items.experience = [];
   const choices = defaultImportChoices(review);
-  assert.deepEqual(choices.fields, { email: "keep", name: "use", projects: "keep" });
+  // Record lists are never replaced as a whole from the review.
+  assert.deepEqual(choices.fields, { email: "keep", name: "use", projects: "keep", experience: "keep" });
 
   choices.fields.email = "edit";
   choices.edits.email = "  mine@x.org ";
-  choices.fields.projects = "edit"; // not editable: ignored
+  choices.fields.projects = "use"; // record list: not offered, ignored
   const body = importDecisionBody(review, choices);
   assert.deepEqual(body, {
     accept_fields: ["name"],

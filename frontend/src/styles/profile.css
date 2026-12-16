@@ -72,6 +72,10 @@
   font-size: var(--text-sm);
 }
 
+.profile-header-facts li > svg {
+  flex-shrink: 0;
+}
+
 .profile-header-facts li {
   display: inline-flex;
   align-items: center;
@@ -201,13 +205,6 @@
   content: "Saved only · ";
   color: var(--color-warning);
   font-weight: 600;
-}
-
-/* "Missing" badge: AA contrast (was 4.34:1). */
-.profile-source-badge.missing {
-  background: var(--color-subtle);
-  color: var(--color-text-secondary);
-  border: 1px dashed var(--color-text-muted);
 }
 
 .profile-page .profile-edit-actions {
@@ -784,7 +781,7 @@
   border-radius: var(--radius-md);
 }
 
-.profile-resume-actions {
+.profile-page .profile-resume-actions {
   justify-content: flex-start;
 }
 
@@ -1024,6 +1021,11 @@
 }
 
 @media (max-width: 767px) {
+  /* The header stacks here: a flex-basis would become a height. */
+  .profile-page .profile-section-header > div:first-child {
+    flex: 0 0 auto;
+  }
+
   .profile-header {
     padding: var(--space-2);
   }

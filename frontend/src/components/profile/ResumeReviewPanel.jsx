@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import { getErrorMessage } from "../../api";
 import { displayValue, sourceBadge } from "../../profile";
-import { EDITABLE_IMPORT_FIELDS, defaultImportChoices, importDecisionBody, importSummary, wouldClear } from "../../profileWorkspace";
+import { EDITABLE_IMPORT_FIELDS, IMPORT_FIELD_LABELS, defaultImportChoices, importDecisionBody, importSummary, reviewFields, wouldClear } from "../../profileWorkspace";
 import { countLabel } from "../../text";
 import Button from "../ui/Button";
 import ConfirmDialog from "../ui/ConfirmDialog";
@@ -37,7 +37,7 @@ function ResumeReviewPanel({ review, version, onApply, onDiscard }) {
     }
   };
 
-  const fields = review.fields || [];
+  const fields = reviewFields(review);
   const skills = review.skills || [];
   const items = Object.entries(review.items || {}).filter(([, list]) => list.length > 0);
   const kept = review.kept || [];
@@ -58,7 +58,7 @@ function ResumeReviewPanel({ review, version, onApply, onDiscard }) {
 
       {kept.length > 0 && (
         <p className="detail-notice tone-info">
-          Not found in the new resume, so your saved values stay: {kept.map((field) => field.replace(/_/g, " ")).join(", ")}.
+          Not found in the new resume, so your saved values stay: {kept.map((field) => IMPORT_FIELD_LABELS[field] || field.replace(/_/g, " ")).join(", ")}.
         </p>
       )}
       {nothingFound && <p className="detail-notice tone-info">No differences to review. Applying only replaces the saved resume text.</p>}

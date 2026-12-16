@@ -522,6 +522,7 @@ def test_import_offers_new_records_one_by_one_and_flags_duplicates(client):
     assert items, review
     imported = next(item for item in items if "Weather" in item["text"])
     assert imported["recommended"] is True
+    assert imported["text"] == "Weather dashboard in React"  # heading removed
 
     result = apply(client, review["import_id"], {"accept_fields": [], "accept_items": [{"field": "projects", "key": imported["key"]}]})
     assert result.status_code == 200, result.text

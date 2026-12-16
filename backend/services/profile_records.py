@@ -425,7 +425,7 @@ def completeness(profile):
         "items": items,
         "optional": optional,
         "explanation": (
-            f"{total} items count equally; optional items are not counted. "
+            "Every item counts the same; optional items are not counted. "
             "This shows how complete your profile is. It is not a match score, "
             "an ATS score or a prediction of being hired."
         ),
@@ -449,6 +449,9 @@ def similar(a, b):
     return overlap >= 0.8
 
 
+_HEADING = re.compile(r"^(education|work experience|experience|projects?)\s*:\s*", re.IGNORECASE)
+
+
 def import_items(kind, extracted_lines, entries):
     """
     Records found in a new resume, compared with the current ones. Each
@@ -464,7 +467,9 @@ def import_items(kind, extracted_lines, entries):
     existing = [texts[kind](entry) for entry in entries]
     items = []
     seen = set()
-    for index, line in enumerate(extracted_lines or []):
+    for index, raw in enumerate(extracted_lines or []):
+        # The resume reader keeps the heading it found ("Projects: ...").
+        line = _HEADING.sub("", raw or "").strip()
         if not line or _norm(line) in seen:
             continue
         seen.add(_norm(line))

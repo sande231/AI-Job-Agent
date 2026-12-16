@@ -54,7 +54,9 @@ def test_non_numeric_personal_claims_are_replaced():
         "I have three years of experience with SQL."
     )
     kinds = {item["kind"]: item["original"] for item in replaced}
-    assert kinds["organization"] == "Google"
+    organizations = [item["original"] for item in replaced if item["kind"] == "organization"]
+    assert "Google" in organizations
+    assert "State Hackathon" not in text  # covered by the award placeholder
     assert kinds["degree"].startswith("Master")
     assert kinds["certification"] == "AWS Certified Solutions Architect"
     assert kinds["award"].startswith("first place")
@@ -87,3 +89,15 @@ def test_warning_names_what_was_replaced():
 def test_empty_and_non_text_input():
     assert guard("") == ("", [])
     assert guard_personal_claims(None, SUPPORTED) == (None, [])
+
+
+def test_unsupported_place_after_at_is_replaced_but_supported_one_kept():
+    text, replacements = guard_personal_claims(
+        "I improved report speed at Northwind. I study at Example State University. I code with Python.",
+        "Student at Example State University. Skills: Python.",
+    )
+    assert "Northwind" not in text
+    assert "at [organization]" in text
+    assert "at Example State University" in text
+    assert "with Python" in text
+    assert [item["kind"] for item in replacements] == ["organization"]

@@ -76,6 +76,11 @@ _EMPLOYER = re.compile(
     r"\s+(?:as\s+an?\s+[A-Za-z ]{1,30}?\s+)?(?:at|for|with)\s+"
     r"(?P<org>(?!I\b)(?:[A-Z][\w&.'-]*)(?:\s+(?:(?!I\b)[A-Z][\w&.'-]*|of|and|&))*)"
 )
+# "... at Northwind" after any verb: a named place of work or study.
+_AT_ORG = re.compile(
+    r"(?<![A-Za-z])at\s+(?:the\s+)?"
+    r"(?P<org>(?!I\b)[A-Z][\w&.'-]*(?:\s+(?:(?!I\b)[A-Z][\w&.'-]*|of|and|&))*)"
+)
 _DEGREE = re.compile(
     r"\b(?:(?:my|our|a|an|the)\s+)?"
     r"(?P<degree>(?:Bachelor|Master|Associate)(?:'s|’s|s)?(?:\s+degree)?|Ph\.?D\.?|Doctorate|M\.B\.A\.?|MBA|B\.S\.|M\.S\.|B\.A\.|M\.A\.|B\.Sc\.?|M\.Sc\.?|BSc|MSc)"
@@ -143,6 +148,15 @@ def _replace_sentence(sentence, supported, replaced):
         if not _supported(match.group(0), supported):
             add(match, "experience_length")
 
+    def add_org(matches):
+        for match in matches:
+            org = match.group("org").rstrip(".'-")
+            if org and not _supported(org, supported):
+                start = match.start("org")
+                span_end = start + len(org)
+                if not any(not (span_end <= s or start >= e) for s, e, *_ in edits):
+                    edits.append((start, span_end, PLACEHOLDERS["organization"], "organization", org))
+
     for match in _EMPLOYER.finditer(sentence):
         org = match.group("org").rstrip(".'-")
         if org and not _supported(org, supported):
@@ -198,6 +212,10 @@ def _replace_sentence(sentence, supported, replaced):
         if _YEAR.match(token.replace(",", "")) or _digits_supported(token, supported):
             continue
         add(match, "count")
+
+    # Last, so a more specific claim (an award "at the State Hackathon")
+    # keeps its own placeholder.
+    add_org(_AT_ORG.finditer(sentence))
 
     if not edits:
         return sentence

@@ -164,15 +164,16 @@ test("re-upload review: keep, use or edit; manual values are kept by default", (
   assert.ok(html.includes("You entered the current value yourself."));
   assert.ok(html.includes("You cleared this field on purpose."));
   assert.ok(html.includes("You removed this skill earlier."));
-  // Edit manually only for contact fields.
+  // Edit manually only for contact fields; records are offered one by one,
+  // never as a replacement of the whole list.
   assert.ok(html.includes('id="review-field-email-edit"'));
-  assert.ok(!html.includes('id="review-field-projects-edit"'));
+  assert.ok(!html.includes('id="review-field-projects'));
   // New records one by one; likely duplicates are not ticked.
   assert.match(html, /checked="" id="review-item-projects-projects-0"|id="review-item-projects-projects-0"[^>]*checked=""/);
   assert.doesNotMatch(html, /id="review-item-projects-projects-1"[^>]*checked=""/);
   assert.ok(html.includes("Looks like one you already have"));
-  assert.ok(html.includes("portfolio url"));
-  assert.ok(html.includes("Use new resume + 4 selected changes")); // name, projects, 1 item, Docker
+  assert.ok(html.includes("your saved values stay: Portfolio"));
+  assert.ok(html.includes("Use new resume + 3 selected changes")); // name, 1 project, Docker
   assert.ok(html.includes("Discard new resume"));
 });
 
@@ -361,4 +362,9 @@ test("removing records or the resume asks first", () => {
   assert.match(read("./components/profile/RecordsSection.jsx"), /<ConfirmDialog[\s\S]*tone="danger"/);
   assert.match(read("./components/profile/ResumeSection.jsx"), /<ConfirmDialog[\s\S]*tone="danger"/);
   assert.match(read("./components/profile/ResumeReviewPanel.jsx"), /<ConfirmDialog/);
+});
+
+test("a pending resume review is not reported as unsaved changes", () => {
+  assert.match(page, /marks\.resume = \{ tone: "info", label: "Review" \}/);
+  assert.match(read("./components/preparation/PreparationNav.jsx"), /tone === "warning"/);
 });

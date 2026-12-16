@@ -49,6 +49,7 @@ export function currentMonth(today = new Date()) {
 export function periodLabel(start, end, { current = false, openWord = "Present" } = {}) {
   const first = monthLabel(start);
   const last = current ? openWord : monthLabel(end);
+  if (first && last && first === last) return first;
   if (first && last) return `${first} – ${last}`;
   return first ? `From ${first}` : last;
 }
@@ -476,9 +477,31 @@ export function resumeStatus(resume) {
 // Per field: "keep" | "use" | "edit" (edit only for contact fields).
 export const EDITABLE_IMPORT_FIELDS = new Set(["name", "email", "phone", "linkedin_url", "github_url", "portfolio_url"]);
 
+// Records (education, experience, projects) are offered one by one as new
+// entries, never as a replacement of the whole list.
+export function reviewFields(review) {
+  const items = review?.items || {};
+  return (review?.fields || []).filter((change) => !(change.field in items));
+}
+
+export const IMPORT_FIELD_LABELS = {
+  name: "Full name",
+  email: "Email",
+  phone: "Phone",
+  location: "Location",
+  linkedin_url: "LinkedIn",
+  github_url: "GitHub",
+  portfolio_url: "Portfolio",
+  education: "Education",
+  experience: "Experience",
+  projects: "Projects",
+  skills: "Skills",
+};
+
 export function defaultImportChoices(review) {
+  const shown = new Set(reviewFields(review).map((change) => change.field));
   return {
-    fields: Object.fromEntries((review?.fields || []).map((change) => [change.field, change.recommended ? "use" : "keep"])),
+    fields: Object.fromEntries((review?.fields || []).map((change) => [change.field, shown.has(change.field) && change.recommended ? "use" : "keep"])),
     edits: {},
     skills: Object.fromEntries((review?.skills || []).map((change) => [`${change.action}:${change.skill}`, Boolean(change.recommended)])),
     items: Object.fromEntries(
@@ -488,7 +511,7 @@ export function defaultImportChoices(review) {
 }
 
 export function importDecisionBody(review, choices) {
-  const fields = review?.fields || [];
+  const fields = reviewFields(review);
   return {
     accept_fields: fields.filter((change) => choices.fields[change.field] === "use").map((change) => change.field),
     edited_fields: fields
