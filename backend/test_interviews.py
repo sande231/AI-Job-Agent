@@ -291,6 +291,12 @@ def test_reschedule_keeps_history_and_updates_the_application(client):
     assert moved["application"]["interview_date"] == f"{LATER} 09:30:00"
     assert application_row(app_id)[1] == f"{LATER} 09:30:00"
 
+    zoned = add_application("Interview")
+    item = schedule(client, zoned, time_zone="Europe/London").json()["round"]
+    moved = client.put(f"/interviews/{item['id']}", json={"expected_revision": item["revision"], "time_zone": "Asia/Tokyo"}).json()["round"]
+    entry = moved["schedule_history"][0]
+    assert (entry["from_time_zone"], entry["time_zone"]) == ("Europe/London", "Asia/Tokyo"), "both zones are kept"
+
 
 def test_two_tabs_cannot_overwrite_each_other(client):
     app_id = add_application("Interview")

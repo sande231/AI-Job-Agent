@@ -321,6 +321,7 @@ def update_round(round_id, expected_revision, changes):
                     changes.get("scheduled_at", current.get("scheduled_at")),
                     changes.get("time_zone", current.get("time_zone")),
                     stamp,
+                    previous_time_zone=current.get("time_zone"),
                 ))
                 changes["schedule_history"] = json.dumps(history[-rules.HISTORY_LIMIT:])
 

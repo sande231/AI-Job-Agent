@@ -490,8 +490,15 @@ def sanitize_generated_questions(result, resume_text, allowed_categories=QUESTIO
     return kept, dropped
 
 
-def history_entry(previous, new, time_zone, stamp):
-    return {"from": previous, "to": new, "time_zone": time_zone, "changed_at": stamp}
+def history_entry(previous, new, time_zone, stamp, previous_time_zone=None):
+    """One reschedule: the old and new stored values and their time zones."""
+    return {
+        "from": previous,
+        "from_time_zone": previous_time_zone,
+        "to": new,
+        "time_zone": time_zone,
+        "changed_at": stamp,
+    }
 
 
 def load_json(value, fallback):
