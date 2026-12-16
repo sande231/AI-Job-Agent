@@ -1,6 +1,8 @@
 # AI Job Agent — Project Handoff
 
-> **Status (2026-12-15): Phase 1 is complete** on the local branch
+> **Status (2026-12-16): Phase 2F is complete** on `phase2-ui-redesign`
+> (local only), waiting for visual review; see "Phase 2F" below.
+> Earlier status: **(2026-12-15): Phase 1 is complete** on the local branch
 > `safety-fixes` (not pushed, not merged). Start with §30, "Phase 1
 > complete": results, test rules, review findings and the proposed
 > Phase 2 order. Phase 2 has NOT started - wait for the user's go-ahead.
@@ -1829,26 +1831,143 @@ Screenshots (synthetic data, outside the repo):
    `generate_interview_preparation` are kept but no longer used by the
    UI. Remove them in a cleanup step.
 5. Practice mode is text only (no voice) and gives no scores, by design.
-6. Profile page: one text style ("Missing") is 4.34:1 contrast, below
-   AA. This predates Phase 2E; Profile was not to be changed yet.
+6. Fixed in Phase 2F: the Profile "Missing" style is now above AA
+   contrast.
 7. Phase 2D known issues 1-5 still apply.
 
-## Phase 2F (in progress, 2026-12-16): Profile & Resume redesign
+## Phase 2F (2026-12-16): Profile & Resume redesign
 
-Progress log (updated after each step, so an interrupted session can
-resume). Branch `phase2-ui-redesign`, local only.
+Status: complete, waiting for the user's visual review. Branch
+`phase2-ui-redesign`, local only (not pushed, not merged). Phase 2G and
+Phase 3 have not started.
 
-- [x] 2F.0 Phase 2E review fixes - `3f1fcf8` (AI claim guard:
-  `backend/services/claim_guard.py`), `a31d9a2` (questions-to-ask
-  columns), `920e03e` (calendar, phone layout, practice mode, questions
-  to ask, polish).
-- [x] 2F.1-2F.12 Profile redesign - `331633f` + `aa46e68` (backend:
-  structured records, new sections, completeness, resume details,
-  import choices, AI summary suggestion, decided uploads keep no text),
-  `5d632ab` (frontend workspace). 780 backend / 397 frontend tests pass,
-  lint 0 warnings.
-- [ ] 2F.13-2F.16 integration, compatibility, responsive checks, tests
-- [ ] Screenshots, final handoff notes
+**2F.0 Phase 2E review fixes.** AI claim guard
+(`backend/services/claim_guard.py`): personal claims the profile does
+not support (numbers, employers, "at <organization>", degrees,
+certifications, awards, years of experience) are replaced by
+[bracketed placeholders], with a warning. Calendar: status colours, a
+legend, dashed "Time not set", a day popover with every interview.
+Phones: no clipping; summary labels wrap. Practice mode rewritten
+(focused screen, Previous / Answered / Skip / Finish, practice answers
+kept only in memory). Questions to ask: saved for an interview,
+priority, asked, response.
+
+**Profile workspace** (`pages/ProfilePage.jsx`, loaded on demand;
+`components/profile/`, `profileWorkspace.js`, `styles/profile.css`).
+Desktop: summary header, section list, workspace. Phones: compact header
+and a numbered section selector. Eleven sections: Overview, Personal
+information, Professional summary, Education, Experience, Projects,
+Skills, Certifications & achievements, Job preferences, Resume, Privacy
+& data use. Every section stays mounted, so unsaved edits survive
+switching; the list marks sections with unsaved edits, and leaving asks
+first. Drafts live only in memory (no browser storage, no URLs).
+
+- Overview: completeness is 11 equally weighted items, each listed with
+  why it matters; optional items are listed but not counted. "Experience
+  or projects" counts either, so students are not penalized. The text
+  says it is not an ATS score, match score or hiring prediction.
+- Personal information: name, preferred name, headline, email, phone
+  (any country format), city, region, country, LinkedIn, GitHub,
+  portfolio, website. Validated on both sides. No ID, banking,
+  immigration, salary or demographic fields.
+- Summary: counts and guidance. Optional AI suggestion only after a
+  confirmation that mentions AI credits; the draft is redacted, the
+  result runs through the claim guard, is shown beside the user's text
+  and changes nothing until "Use this text" and Save. On failure the
+  text is untouched.
+- Education / Experience / Projects / Certifications: structured
+  records with add, edit, reorder, confirmed removal (projects can be
+  duplicated). Server rules: an in-progress degree cannot be saved as
+  completed with a future date, a current job has no end date, start is
+  not after end. Certifications are not checked externally (the page
+  says so).
+- Skills: categories, several at once, case-insensitive duplicates,
+  search, optional notes. No percentages or ratings.
+- Job preferences: each field says what it really affects. Titles,
+  employment type, locations and work arrangement are used by Discover;
+  industries are a fit check; experience level, technologies, excluded
+  keywords and career areas are "Saved for your reference" only.
+- Resume: PDF only, 5 MB (checked on the server, including the `%PDF-`
+  signature), drag and drop, file facts, text preview, replace,
+  confirmed removal, upload history. The original file is not stored.
+- Import review: for each changed field, Keep existing / Use imported /
+  Edit manually; new record lines are offered one by one, with likely
+  duplicates marked. Nothing changes until confirmed; a value is never
+  replaced by an empty one; values entered by hand are kept by default.
+- Privacy: describes what is stored, what is sent to the AI (never
+  contact details or preferences) and what is not stored.
+
+**Database** (additive only; `backend/database/database.py`).
+`resume_profiles` gains 17 nullable columns (`PROFILE_2F_COLUMNS`:
+preferred_name, city, region, country, website_url, experience_level,
+resume_filename, resume_uploaded_at, resume_file_size, the four
+`*_entries` JSON columns, preferred_technologies, excluded_keywords,
+career_areas, skill_meta). `resume_imports` gains `file_size`. Record
+columns stay NULL until a section is first saved; until then the old
+text fields are shown as records. Each save writes the records and the
+derived old text fields in one write, guarded by `expected_version`
+(stale writes get 409 `profile_changed_elsewhere`). Unchanged older
+entries derive exactly the old text, so saved analyses are not flagged
+as outdated. Checked: an older layout upgrades twice without changing
+values (`test_older_database_layout_upgrades_without_changing_values`),
+and a copy of the real database upgraded in the scratchpad with no
+existing value changed. The real `backend/applications.db` was never
+opened by the app; SHA-256 unchanged
+(`ef8938cc34fe953302334ba1aef1d083699aa542b0e39c6a978c51b35b5ab250`).
+
+**Decision (data minimization).** Once an upload is decided (applied,
+discarded or replaced), its stored resume text and extracted values are
+cleared. Removing the resume also clears the text of older decided
+uploads. Only the pending upload keeps its text until reviewed.
+
+**Endpoints** (`backend/main.py`): `PUT /profile/sections/{section}`
+accepts identity, summary, education, experience, projects,
+certifications, skillset, job_preferences; `GET /profile/resume`;
+`POST /profile/resume/remove?confirm=true`; `POST
+/profile/summary/suggest` (needs `confirm`, returns `stored: false`);
+`/upload-resume` checks size and type; import decisions accept
+`accept_items` and `edited_fields`.
+
+**Integration.** Application prep, interview prep, Discover and the
+Dashboard read the saved profile. Saving never calls the AI; relevant
+edits only mark saved analyses and documents as possibly outdated
+(tests in `test_profile_integration.py`).
+
+**Checks (final).** Backend 787 tests, frontend 400 tests, oxlint 0
+warnings, build OK (main chunk 475 kB, under the 500 kB warning), npm
+audit 0 vulnerabilities. Browser (headless Chrome, temporary backend,
+fake AI, outside network blocked): all Profile steps on desktop and
+phone across 4 data sets; every section and edit mode at 375, 390, 430,
+768, 1024, 1280, 1440 and 1920 px with no overflow, unnamed controls,
+unlabelled fields, duplicate ids or contrast below AA; edit buttons
+never under the phone navigation; keyboard selection moves focus to the
+section heading. The only AI prompts were the confirmed summary
+suggestions; none contained contact details. The Phase 2E pass was
+re-run with no errors. Screenshots and README:
+`/Users/sandeep/AI-Job-Agent-review/phase2f-screenshots-2026-12-16/`.
+
+**Commits.** `3f1fcf8`, `a31d9a2`, `920e03e`, `13cf682` (2F.0);
+`331633f`, `aa46e68` (backend); `5d632ab` (frontend); `fdda676`;
+`e4a882e` (review fixes); `624a002` (integration tests); `b1c1af4`
+(phone summary labels); `50bdf2b` (Profile page loaded on demand); and
+this handoff update.
+
+**Known issues after Phase 2F**
+
+1. Experience level, preferred technologies, excluded keywords and
+   career areas are saved but not used by Discover or matching yet.
+2. Only PDF resumes are supported, and the original file is not kept
+   (by design). Scanned PDFs without a text layer give no text.
+3. Imported record lines arrive as text-only records; dates, school or
+   employer are not split into fields. The user can edit them.
+4. Upload rows decided before Phase 2F keep their text until the resume
+   is next removed (the real database has none).
+5. The version check covers the whole profile, so an edit in another
+   tab to any section asks the user to review before saving.
+6. Checked with automated audits, keyboard focus checks and phone
+   emulation; not yet tested with a screen reader or on real devices.
+7. Phase 2E known issues 1-5 and Phase 2D known issues still apply.
+   Legacy cleanup is left for Phase 2G.
 
 # 29. Immediate Next Task
 
