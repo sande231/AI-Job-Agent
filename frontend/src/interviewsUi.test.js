@@ -155,3 +155,8 @@ test("pages load lazily and the routes exist", () => {
   assert.match(app, /case "interview-prep":/);
   assert.equal(dayKey(new Date(2026, 0, 5)), "2026-01-05");
 });
+
+test("phone summary labels can wrap inside their three-column pills", () => {
+  const css = code("./styles/interviews.css");
+  assert.match(css, /\.iv-summary \.app-summary-label \{[^}]*white-space: normal/);
+});

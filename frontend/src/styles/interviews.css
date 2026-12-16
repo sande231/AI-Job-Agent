@@ -1303,8 +1303,11 @@
     min-width: 0;
   }
 
+  /* The shared label never wraps; in a three-column grid it must. */
   .iv-summary .app-summary-label {
+    white-space: normal;
     overflow-wrap: anywhere;
+    line-height: 1.2;
   }
 
   .iv-skeleton-grid {
