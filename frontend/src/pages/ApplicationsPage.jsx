@@ -80,7 +80,12 @@ function ApplicationsPage({ onViewAnalysis, onNavigate = () => {}, link = null }
   const phone = useMediaQuery(PHONE_QUERY);
   const [now] = useState(() => new Date());
   const [prefs, setPrefs] = useState(() => readPref(PREFS_KEY, (value) => sanitizeViewPrefs(value, DEFAULT_PREFS), DEFAULT_PREFS));
-  const [filters, setFiltersState] = useState(() => (link && filtersForLink(link)) || recall("applications:filters", DEFAULT_FILTERS));
+  // A link from another page (Dashboard) opens matching filters, which
+  // then stay while the app is open; otherwise the last filters return.
+  const [filters, setFiltersState] = useState(() => {
+    const linked = link ? filtersForLink(link) : null;
+    return linked ? remember("applications:filters", linked) : recall("applications:filters", DEFAULT_FILTERS);
+  });
   const [page, setPage] = useState(1);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [reviewOpen, setReviewOpen] = useState(false);

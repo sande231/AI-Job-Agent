@@ -188,7 +188,7 @@ function DashboardPage({ onNavigate = () => {}, onViewJob = () => {} }) {
               value={metric.value}
               hint={metric.hint}
               tone={metric.tone}
-              onClick={() => onNavigate(metric.page)}
+              onClick={() => onNavigate(metric.page, { link: metric.link })}
               actionLabel={PAGE_NAMES[metric.page]}
             />
           ))}
@@ -229,7 +229,10 @@ function DashboardPage({ onNavigate = () => {}, onViewJob = () => {} }) {
             />
           ) : (
             <Suspense fallback={chartFallback}>
-              <PipelineChart rows={distribution.rows} onOpen={() => onNavigate("applications")} />
+              <PipelineChart
+                rows={distribution.rows}
+                onOpen={(entry) => onNavigate("applications", { link: entry?.status || entry?.payload?.status || null })}
+              />
             </Suspense>
           )}
         </DashboardWidget>

@@ -65,6 +65,7 @@ export function primaryMetrics(stats = {}, upcomingCount = 0) {
       value: submitted,
       hint: submitted === 0 ? "None submitted yet" : `${awaiting} awaiting a response`,
       page: "applications",
+      link: "submitted",
       tone: "primary",
     },
     {
@@ -73,6 +74,7 @@ export function primaryMetrics(stats = {}, upcomingCount = 0) {
       value: saved,
       hint: saved === 0 ? "Nothing saved yet" : preparing > 0 ? `${preparing} being prepared` : "Not applied yet",
       page: "applications",
+      link: "not-applied",
       tone: "neutral",
     },
     {
@@ -89,6 +91,7 @@ export function primaryMetrics(stats = {}, upcomingCount = 0) {
       value: formatResponseRate(stats.response_rate),
       hint: submitted > 0 ? `Of ${countLabel(submitted, "submitted application")}` : "Shown once you apply",
       page: "applications",
+      link: "submitted",
       tone: "success",
     },
   ];

@@ -44,12 +44,17 @@ function App() {
   // The name for the avatar and greeting ("" = no profile yet).
   const [profileName, setProfileName] = useState("");
 
+  // A filter link for the Applications page (e.g. "submitted" from a
+  // Dashboard card); see filtersForLink in applications.js.
+  const [applicationsLink, setApplicationsLink] = useState(null);
+
   // Navigation asks first if a page has unsaved edits.
-  const navigate = (page) => {
+  const navigate = (page, { link = null } = {}) => {
     if (page !== activePage && !confirmLeave()) {
       return;
     }
 
+    setApplicationsLink(page === "applications" ? link : null);
     setActivePage(page);
   };
 
@@ -58,6 +63,8 @@ function App() {
       return;
     }
 
+    // A refresh keeps the filters chosen since, not the original link.
+    setApplicationsLink(null);
     setRefreshKey((key) => key + 1);
   };
 
@@ -118,6 +125,7 @@ function App() {
       case "applications":
         return (
           <ApplicationsPage
+            link={applicationsLink}
             onNavigate={navigate}
             onViewAnalysis={(application) =>
               // The details page loads the saved job by id.

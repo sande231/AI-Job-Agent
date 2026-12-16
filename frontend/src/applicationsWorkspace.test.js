@@ -311,3 +311,28 @@ test("stacked dialogs: only the top one handles Escape and Tab", () => {
   assert.match(source, /if \(!isTopDialog\(panel\)\) \{\n        return;\n      \}/);
   assert.match(source, /if \(openDialogs\.length === 0\) \{\n        document\.body\.classList\.remove\("drawer-open"\);/);
 });
+
+// ---------------------------------------------------------------- dashboard links
+
+test("Dashboard cards and the pipeline chart open matching application filters", async () => {
+  const { primaryMetrics } = await import("./dashboardData.js");
+  const { filtersForLink } = await import("./applications.js");
+  const metrics = Object.fromEntries(primaryMetrics({ applications_submitted: 3, not_yet_applied: 2 }, 0).map((metric) => [metric.key, metric]));
+
+  assert.equal(metrics.submitted.link, "submitted");
+  assert.equal(filtersForLink(metrics.submitted.link).submitted, true);
+  assert.deepEqual(filtersForLink(metrics.saved.link).statuses, ["Saved", "Preparing"]);
+  assert.equal(metrics.interviews.page, "interviews", "Interviews keeps its own page (not redesigned yet)");
+
+  const dashboard = read("./pages/DashboardPage.jsx");
+  assert.match(dashboard, /onNavigate\(metric\.page, \{ link: metric\.link \}\)/);
+  assert.match(dashboard, /onNavigate\("applications", \{ link: entry\?\.status/);
+
+  const app = read("./App.jsx");
+  assert.match(app, /const navigate = \(page, \{ link = null \} = \{\}\) => \{\n    if \(page !== activePage && !confirmLeave\(\)\) \{/);
+  assert.match(app, /setApplicationsLink\(page === "applications" \? link : null\);/);
+  assert.match(app, /link=\{applicationsLink\}/);
+  // A link replaces the remembered filters; without one they return.
+  const page = read("./pages/ApplicationsPage.jsx");
+  assert.match(page, /return linked \? remember\("applications:filters", linked\) : recall\("applications:filters", DEFAULT_FILTERS\);/);
+});
