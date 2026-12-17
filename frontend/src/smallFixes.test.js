@@ -136,15 +136,16 @@ test("Applications details fold the long sections, and only on phones", () => {
 // ---------------- score badges and wording ----------------
 
 test("score badges are fixed squares, so they stay circles on phones", () => {
-  const css = read("./App.css");
-
-  for (const [name, size] of [["application-match", 64], ["score", 60], ["analysis-score", 76], ["skipped-score", 58]]) {
-    const rule = css.match(new RegExp(`\\n\\.${name} \\{([^}]*)\\}`))[1];
-    assert.match(rule, new RegExp(`\\bwidth: ${size}px;`), name);
-    assert.match(rule, new RegExp(`\\bheight: ${size}px;`), name);
-    assert.match(rule, /flex: 0 0 auto;/, name);
-    assert.doesNotMatch(rule, /min-width/, name);
-  }
+  // Phase 2B's MatchScoreRing replaced the Phase 1 score badges (their
+  // CSS was removed in Phase 2G.10): one size gives both width and
+  // height, and the ring never shrinks in a flex row.
+  const ring = read("./components/discover/MatchScoreRing.jsx");
+  assert.match(ring, /style=\{\{ width: size, height: size \}\}/);
+  assert.match(ring, /<svg width=\{size\} height=\{size\}/);
+  const css = read("./styles/discover.css");
+  const rule = css.match(/\n\.score-ring \{([^}]*)\}/)[1];
+  assert.match(rule, /flex-shrink: 0;/);
+  assert.doesNotMatch(rule, /min-width/);
 });
 
 test("no '(s)' or fixed plurals next to counts", () => {
