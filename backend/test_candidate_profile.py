@@ -93,7 +93,9 @@ AI_REPLY = json.dumps({
         "technical_skills": 35,
         "experience_projects": 20,
         "education": 10,
-        "role_relevance": 15,
+        # 10 is the maximum; until Phase 3B this fixture used 15, which
+        # was silently clamped. Out-of-range parts are now rejected.
+        "role_relevance": 10,
         "preferred_qualifications": 5,
     },
     "matched_skills": ["Python"],

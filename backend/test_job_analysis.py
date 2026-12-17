@@ -236,12 +236,29 @@ def test_unusable_answers_are_marked_failed(monkeypatch, reply):
     assert result["analysis_failed"] is True
 
 
-def test_scores_are_kept_within_the_rubric(monkeypatch):
+# Phase 3B: impossible values are rejected, never clamped. (Until Phase
+# 3B, 55 of 40 became full marks and -3 became 0.)
+@pytest.mark.parametrize("parts", [
+    {"technical_skills": 55},
+    {"experience_projects": -3},
+    {"education": 15.4},
+    {"role_relevance": -0.1},
+])
+def test_parts_outside_their_range_are_rejected_not_clamped(monkeypatch, parts):
+    fake_ai(monkeypatch, reply=ai_reply(score_breakdown={**BREAKDOWN, **parts}))
+
+    result = ai_service.analyze_resume_and_job("resume", "job")
+
+    assert result["analysis_failed"] is True
+    assert result["match_score"] is None
+
+
+def test_decimal_parts_inside_their_range_are_rounded(monkeypatch):
     fake_ai(monkeypatch, reply=ai_reply(score_breakdown={
-        "technical_skills": 55,
-        "experience_projects": -3,
-        "education": 12.6,
-        "role_relevance": 10,
+        "technical_skills": 40,
+        "experience_projects": 0,
+        "education": 12.5,
+        "role_relevance": 9.4,
         "preferred_qualifications": 10,
     }))
 
@@ -251,22 +268,34 @@ def test_scores_are_kept_within_the_rubric(monkeypatch):
         "technical_skills": 40,
         "experience_projects": 0,
         "education": 13,
-        "role_relevance": 10,
+        "role_relevance": 9,
         "preferred_qualifications": 10,
     }
-    assert result["match_score"] == 73
+    assert result["match_score"] == 72
 
 
-def test_junk_list_items_are_dropped(monkeypatch):
-    fake_ai(monkeypatch, reply=ai_reply(
-        matching_skills=["Python", "", None, 5, "  SQL  "],
-        strengths="not a list",
-    ))
+def test_blank_list_items_are_dropped_and_text_is_trimmed(monkeypatch):
+    fake_ai(monkeypatch, reply=ai_reply(matching_skills=["Python", "", "   ", "  SQL  "]))
 
     result = ai_service.analyze_resume_and_job("resume", "job")
 
     assert result["matching_skills"] == ["Python", "SQL"]
-    assert result["strengths"] == []
+
+
+# Phase 3B: wrong types are rejected. (Until Phase 3B, None and 5 inside a
+# list were dropped and a text "strengths" became [].)
+@pytest.mark.parametrize("changes", [
+    {"matching_skills": ["Python", None]},
+    {"matching_skills": ["Python", 5]},
+    {"strengths": "not a list"},
+    {"missing_skills": {"skill": "Docker"}},
+    {"explanation": ["not", "text"]},
+    {"recommendation": 7},
+])
+def test_wrong_field_types_are_rejected(monkeypatch, changes):
+    fake_ai(monkeypatch, reply=ai_reply(**changes))
+
+    assert ai_service.analyze_resume_and_job("resume", "job")["analysis_failed"] is True
 
 
 def test_failed_analysis_can_never_be_turned_into_database_values():

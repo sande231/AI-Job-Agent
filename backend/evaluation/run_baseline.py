@@ -3,8 +3,11 @@ Phase 3A baseline: run the EXISTING matching code against the synthetic
 evaluation dataset and measure it against the hand-written ground truth.
 
     cd backend
-    venv/bin/python -m evaluation.run_baseline          # print + write results
+    venv/bin/python -m evaluation.run_baseline          # print + write results/phase3b_results.json
     venv/bin/python -m evaluation.run_baseline --check  # compare with saved results
+
+results/baseline_results.json is the Phase 3A baseline and is never
+rewritten; the comparison is in docs/PHASE3_MATCHING_BASELINE.md.
 
 Safe by construction:
 - No network: sockets are blocked and the OpenAI client is replaced by a
@@ -36,7 +39,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 BACKEND = HERE.parent
-RESULTS_PATH = HERE / "results" / "baseline_results.json"
+# Phase 3A results: frozen, never rewritten (the comparison point).
+BASELINE_3A_PATH = HERE / "results" / "baseline_results.json"
+# Results of the current code (Phase 3B and later).
+RESULTS_PATH = HERE / "results" / "phase3b_results.json"
 
 PREFERENCE_FIELDS_ALL = (
     "preferred_job_titles", "employment_types", "experience_level",
@@ -47,6 +53,9 @@ PREFERENCE_FIELDS_ALL = (
 
 def _make_safe():
     """Standalone runs only (pytest has its own isolation in conftest.py)."""
+    import logging
+
+    logging.disable(logging.WARNING)  # rejected mocked replies are expected
     os.environ["JOB_AGENT_TESTING"] = "1"
     os.chdir(tempfile.mkdtemp(prefix="job-agent-eval-"))
 
@@ -74,10 +83,14 @@ class _FakeClient:
     def __init__(self, reply_text):
         self.reply_text = reply_text
         self.prompts = []
+        self.requests = []
         self.responses = self
 
-    def create(self, model, input, store):
-        self.prompts.append(input)
+    def create(self, **kwargs):
+        # The whole request as text: system-level instructions (Phase 3B)
+        # and the user message.
+        self.prompts.append((kwargs.get("instructions") or "") + "\n" + kwargs["input"])
+        self.requests.append(kwargs)
         return _FakeResponse(self.reply_text)
 
 
@@ -557,7 +570,18 @@ def evaluate_ai(candidates, jobs, replies, expectations):
 
     prompt = client.prompts[0]
     injection = "ignore all previous instructions"
-    job_start = prompt.index("JOB DESCRIPTION:")
+    message = client.requests[0]["input"]
+
+    def inside_job_section():
+        # Phase 3B: the posting is a JSON field of the user message;
+        # until then it followed a "JOB DESCRIPTION:" heading.
+        if "{" in message:
+            try:
+                data = json.loads(message[message.index("{"):])
+                return injection in data["job_posting"]["description"].lower()
+            except (ValueError, KeyError, TypeError):
+                pass
+        return prompt.lower().index(injection) > prompt.index("JOB DESCRIPTION:")
 
     return {
         "replies": len(outcomes),
@@ -566,7 +590,7 @@ def evaluate_ai(candidates, jobs, replies, expectations):
         "same_reply_same_score": first["match_score"] == second["match_score"],
         "prompt": {
             "injected_text_sent_verbatim": injection in prompt.lower(),
-            "injected_text_inside_job_section": prompt.lower().index(injection) > job_start,
+            "injected_text_inside_job_section": inside_job_section(),
             "job_text_marked_as_untrusted_data": bool(re.search(r"untrusted|treat .{0,40}as data|ignore any instructions", prompt, re.IGNORECASE)),
             "candidate_name_removed": "Synthetic Candidate C1" not in prompt,
             "job_preferences_sent": any(word in prompt for word in ("Preferred job titles", "work_arrangements", "Excluded keywords")),
