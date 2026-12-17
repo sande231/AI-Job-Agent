@@ -236,6 +236,9 @@ test("questions to ask: save for interview, priority, asked and the interviewer'
 test("placeholders follow the shared rule (same as the server)", () => {
   assert.deepEqual(unresolvedPlaceholders("Dear [Hiring Manager], I cut costs by [your real result]."), ["[Hiring Manager]", "[your real result]"]);
   assert.deepEqual(unresolvedPlaceholders("See [my site](https://example.org), arr[0] and [x]."), []);
+  // Each placeholder is listed once, however often it appears; no text is no placeholders.
+  assert.deepEqual(unresolvedPlaceholders("[Company Name] is great. I love [Company Name]."), ["[Company Name]"]);
+  assert.deepEqual(unresolvedPlaceholders(null), []);
 });
 
 test("practice counts and wording: one rule everywhere, correct plurals", async () => {

@@ -1,6 +1,6 @@
 // Phase 2D: Application Preparation workspace.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
@@ -224,4 +224,31 @@ test("expected graduation is shown and copied as a month name", () => {
   assert.equal(row.source, "profile");
   // A value that is not YYYY-MM is shown as written.
   assert.equal(personalRows({ expected_graduation: "Spring 2027" }).find((item) => item.key === "expected_graduation").value, "Spring 2027");
+});
+
+// Phase 2G.1: replaces the panel-only check removed with FormAssistancePanel
+// in 2G.10 - now for the whole app, including the live preparation workspace.
+test("nothing in the app can submit an application or contact anyone", () => {
+  const files = readdirSync(here("."), { recursive: true })
+    .filter((file) => /\.(js|jsx)$/.test(file) && !/\.test\.js$|^testing\//.test(file));
+  assert.ok(files.length > 50, "all source files are checked");
+  const networkCalls = [];
+  for (const file of files) {
+    const source = code(file);
+    // The only network call is api.js, to the local backend.
+    if (/\bfetch\(|XMLHttpRequest|sendBeacon|new WebSocket|new EventSource/.test(source)) networkCalls.push(file);
+    // No HTML form posts anywhere; every form is handled by the page.
+    for (const form of source.match(/<form\b[^>]*>/g) || []) {
+      assert.doesNotMatch(form, /\saction=|\smethod=/, `${file}: ${form}`);
+      assert.match(form, /onSubmit=\{/, `${file}: a form without a local handler`);
+    }
+    assert.doesNotMatch(source, /mailto:|window\.open\(|location\.(assign|replace)\(|location\.href\s*=/, file);
+    assert.doesNotMatch(source, />\s*(Submit application|Apply now|Send application|Auto-apply|I agree|I accept)\s*</i, file);
+  }
+  assert.deepEqual(networkCalls, ["api.js"]);
+  // The workspace: no checkbox that could read as agreeing to anything, outside the
+  // labelled readiness checklist.
+  for (const file of files.filter((name) => name.startsWith("components/preparation/") && !name.endsWith("ReadinessChecklist.jsx"))) {
+    assert.doesNotMatch(code(file), /type="checkbox"/, file);
+  }
 });
