@@ -7,6 +7,7 @@ import {
   DollarSign,
   Globe,
   Info,
+  ListChecks,
   MapPin,
   Quote,
   RefreshCw,
@@ -19,6 +20,7 @@ import { formatDate, formatSalary, isSavedTab, matchCategory, postingAge, stateC
 import Button from "../ui/Button";
 import { SkeletonBlock } from "../ui/LoadingSkeleton";
 import StatusBadge from "../ui/StatusBadge";
+import { postingRequirements, requirementsSummary } from "../../requirements";
 import { PHONE_QUERY, useMediaQuery } from "../../useMediaQuery";
 import AIInsights from "./AIInsights";
 import CompanyMark from "./CompanyMark";
@@ -26,6 +28,7 @@ import Section from "./DetailSection";
 import JobActions from "./JobActions";
 import JobDescription from "./JobDescription";
 import MatchScoreRing from "./MatchScoreRing";
+import PostingRequirements from "./PostingRequirements";
 import PreferenceMatch from "./PreferenceMatch";
 import ScoreBreakdown from "./ScoreBreakdown";
 import SkillsAnalysis from "./SkillsAnalysis";
@@ -127,6 +130,8 @@ function JobDetailsPanel({
   const complete = item.analysis === "complete";
   const salary = formatSalary(item.salary);
   const age = postingAge(item.postedAt);
+  // Only in a single job's details response (GET /discovered-jobs/{id}).
+  const requirements = postingRequirements(job?.requirements);
 
   return (
     <article className="jd" aria-label={`${item.title || "Untitled position"} details`}>
@@ -297,6 +302,19 @@ function JobDetailsPanel({
                 : ""
             }
           />
+        </Section>
+      )}
+
+      {/* What the posting asks for (Phase 3C): read from its text by fixed
+          rules, shown for checking. It does not change the score. */}
+      {requirements && (
+        <Section
+          title="What the posting asks for"
+          icon={ListChecks}
+          collapsible={phone}
+          summary={requirementsSummary(requirements)}
+        >
+          <PostingRequirements requirements={requirements} />
         </Section>
       )}
 

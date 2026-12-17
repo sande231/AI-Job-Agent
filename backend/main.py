@@ -86,6 +86,7 @@ from services.ai_service import (
 from services import match_policy
 from services.analysis_checks import verify_analysis, without_personal_assumptions
 from services.posting_checks import description_quality, eligibility_statements
+from services.job_requirements import extract_requirements
 from services.ats_detector import detect_ats_platform
 from services.apply_adapters import get_adapter_for_url
 
@@ -358,7 +359,7 @@ def describe_saved_job(job_id, context=None):
     if context is None:
         context = current_analysis_context()
 
-    return describe_job(job, **context)
+    return describe_job(job, **context, with_requirements=True)
 
 
 def contact_fields_for_forms(profile):
@@ -1010,7 +1011,7 @@ def get_application_analysis(application_id: int):
     return {
         "application_id": application_id,
         "discovered_job_id": job["id"],
-        "job": describe_job(job, **current_analysis_context()),
+        "job": describe_job(job, **current_analysis_context(), with_requirements=True),
     }
 
 
@@ -1925,6 +1926,8 @@ def ai_match(job: Job):
         "match_category": category,
         "match_label": match_policy.category_label(category),
         "eligibility_statements": eligibility_statements(job.description),
+        # Read-only (Phase 3C): what the posting asks for, with quotes.
+        "requirements": extract_requirements(job.title, job.description),
     }
 
 

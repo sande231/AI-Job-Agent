@@ -1725,3 +1725,124 @@
 .discover-detail-pane:focus {
   outline: none;
 }
+
+/* Phase 3C: what the posting asks for (read-only, quoted). */
+.posting-requirements {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.skill-group.tone-primary .skill-group-title svg { color: var(--color-primary); }
+
+.skill-chip.tone-primary {
+  border-color: var(--color-primary-border);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-strong);
+}
+
+.skill-chip.tone-neutral {
+  border-color: var(--color-border-strong);
+  background: var(--color-card);
+  color: var(--color-text);
+}
+
+.skill-chip.tone-muted {
+  border-color: var(--color-border);
+  background: var(--color-subtle);
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.req-sources {
+  font-size: var(--text-sm);
+}
+
+.req-sources summary {
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  color: var(--color-primary-strong);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.req-sources summary:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
+
+.req-sources ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.req-source-skill {
+  font-weight: 600;
+}
+
+.req-source-kind,
+.req-fact-note {
+  color: var(--color-text-secondary);
+  font-weight: 400;
+}
+
+.req-sources blockquote,
+.req-fact blockquote {
+  margin: 2px 0 0;
+  padding-left: var(--space-1-5);
+  border-left: 3px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.req-facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1-5);
+  margin: 0;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+
+.req-fact {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: var(--space-1);
+}
+
+.req-fact dt {
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  padding-top: 2px;
+}
+
+.req-fact dd {
+  margin: 0;
+  font-size: var(--text-sm);
+  min-width: 0;
+}
+
+.req-fact-value {
+  font-weight: 600;
+}
+
+.req-ignored {
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 640px) {
+  .req-fact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}

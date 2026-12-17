@@ -18,6 +18,7 @@ import re
 from datetime import datetime, timezone
 
 from services.job_preferences import posting_facts, preference_fit
+from services.job_requirements import extract_requirements
 from services.match_policy import ANALYSIS_VERSION, category_label, match_category
 from services.posting_checks import eligibility_statements
 
@@ -202,7 +203,7 @@ def _profile_changed(job, profile_hash, profile_updated_at):
 
 def describe_job(
     job, current_resume_text, profile_hash=None, profile_updated_at=None,
-    preferences=None,
+    preferences=None, with_requirements=False,
 ):
     """
     A discovered job for the API: the saved row plus
@@ -254,7 +255,20 @@ def describe_job(
     described["preference_fit"] = preference_fit(job, preferences or {})
     described["posting_facts"] = posting_facts(job)
 
+    # What the posting asks for (Phase 3C), read from its own text. Shown
+    # for one job at a time; it does not change the score or the ranking.
+    if with_requirements:
+        described["requirements"] = job_requirements(job)
+
     return described
+
+
+def job_requirements(job):
+    return extract_requirements(
+        job.get("title") or "", job.get("description") or "",
+        job.get("search_details") if isinstance(job.get("search_details"), dict) else None,
+        job.get("location"),
+    )
 
 
 def analysis_state(job, status, reasons):

@@ -359,8 +359,12 @@ def test_saved_analysis_is_returned_complete_and_current(
     assert "analysis_resume_hash" not in job
     assert "analysis_job_hash" not in job
 
+    # The list shows the same saved job. Only the details carry the
+    # posting's extracted requirements (Phase 3C, read-only), so a list
+    # stays light; every other field must be identical.
     listed = client.get("/discovered-jobs").json()["jobs"]
-    assert listed == [job]
+    assert "requirements" in job
+    assert listed == [{key: value for key, value in job.items() if key != "requirements"}]
 
 
 def test_discovery_response_matches_what_was_saved(

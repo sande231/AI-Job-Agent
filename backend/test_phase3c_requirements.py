@@ -298,3 +298,63 @@ def test_a_very_long_posting_is_read_quickly():
     result = extract(text)
     assert time.perf_counter() - start < 1.0
     assert skills(result, "required") == ["Python", "SQL"]
+
+
+# ---------------------------------------------------------------- API
+
+from test_candidate_profile import FULL_RESUME, upload  # noqa: E402
+from test_job_analysis import adzuna_job, discover_one, fake_adzuna, fake_ai  # noqa: E402
+
+STUFFED = (
+    "Help plan community events and write newsletters.\n"
+    "Required: Excel.\n"
+    "We do not use Java.\n"
+    "Tags: Python Java React AWS Docker SQL Kubernetes"
+)
+
+
+def test_job_details_show_what_the_posting_asks_for(client, monkeypatch, main_module):
+    job_id = discover_one(
+        client, monkeypatch, main_module,
+        description="Required: Python, SQL. Kubernetes is a plus. Pay: $30 per hour. We are unable to sponsor visas.",
+    )
+    job = client.get(f"/discovered-jobs/{job_id}").json()["job"]
+    requirements = job["requirements"]
+
+    assert [item["skill"] for item in requirements["skills"]["required"]] == ["Python", "SQL"]
+    assert [item["skill"] for item in requirements["skills"]["preferred"]] == ["Kubernetes"]
+    assert (requirements["salary"]["min"], requirements["salary"]["period"]) == (30, "hour")
+    assert requirements["eligibility"]["sponsorship"] == "no_sponsorship"
+    assert requirements["work_arrangements"] == ["Remote"]
+
+
+def test_requirements_are_read_only_and_leave_score_and_lists_alone(client, monkeypatch, main_module):
+    job_id = discover_one(client, monkeypatch, main_module, description=STUFFED)
+    before = {key: value for key, value in client.get(f"/discovered-jobs/{job_id}").json()["job"].items()
+              if key != "requirements"}
+
+    # Opening the job twice changes nothing, and lists stay as they were.
+    detail = client.get(f"/discovered-jobs/{job_id}").json()["job"]
+    assert {key: value for key, value in detail.items() if key != "requirements"} == before
+    listed = client.get("/discovered-jobs").json()
+    items = listed if isinstance(listed, list) else listed.get("jobs", [])
+    assert items and all("requirements" not in item for item in items)
+
+    requirements = detail["requirements"]
+    assert [item["skill"] for item in requirements["skills"]["required"]] == ["Excel"]
+    assert {item["reason"] for item in requirements["ignored"]} == {"keyword_list", "negated"}
+
+
+def test_ai_match_returns_requirements_next_to_the_unchanged_analysis(client, monkeypatch):
+    upload(client, FULL_RESUME)
+    fake_ai(monkeypatch)
+    response = client.post("/ai-match", json={
+        "title": "Data Intern", "company": "Example Labs",
+        "description": "Required: Python, SQL. Experience with dashboards. Kubernetes is a plus.",
+    })
+
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert [item["skill"] for item in body["requirements"]["skills"]["required"]] == ["Python", "SQL"]
+    assert body["requirements"]["employment_type"]["value"] == "Internship"
+    assert "match_score" in body["ai_analysis"]
