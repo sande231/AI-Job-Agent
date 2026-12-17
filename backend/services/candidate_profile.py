@@ -456,6 +456,24 @@ def to_resume_profile(profile):
 # Editing
 # ---------------------------------------------------------
 
+_URL_FIELDS = {"linkedin_url", "github_url", "portfolio_url", "website_url"}
+
+
+def _comparable(field, value):
+    """
+    A value as compared for "has it changed": case, spacing, a trailing
+    slash or "https://www." and phone punctuation are not changes.
+    """
+    if value is None:
+        return ""
+    text = re.sub(r"\s+", " ", str(value)).strip().casefold()
+    if field in _URL_FIELDS:
+        text = re.sub(r"^(?:https?://)?(?:www\.)?", "", text).rstrip("/")
+    elif field == "phone":
+        text = ("+" if text.startswith("+") else "") + re.sub(r"\D", "", text)
+    return text
+
+
 def _same(field, old, new):
     if field == "skills":
         return [skill_key(s) for s in old or []] == [skill_key(s) for s in new or []]
@@ -464,6 +482,25 @@ def _same(field, old, new):
         return (old or []) == (new or [])
 
     return (old or None) == (new or None)
+
+
+def _same_content(field, old, new):
+    """
+    For resume imports only: is the new resume's value the same content
+    as the saved one? Case, spacing, URL and phone formatting and a
+    "Projects:" heading are not differences. (Saving an edit still uses
+    the exact comparison in _same.)
+    """
+    if field == "skills":
+        return _same(field, old, new)
+
+    if field in LIST_FIELDS:
+        def items(values):
+            values = values if isinstance(values, list) else [values] if values else []
+            return [_comparable(field, records._HEADING.sub("", str(v))) for v in values if str(v or "").strip()]
+        return items(old) == items(new)
+
+    return _comparable(field, old) == _comparable(field, new)
 
 
 def _skill_sources_after_edit(old_skills, new_skills, skill_sources, resume_text):
@@ -747,6 +784,7 @@ def import_changes(extracted):
 
     fields = []
     kept = []
+    unchanged = []
 
     for field in EXTRACTED_FIELDS:
         if field == "skills":
@@ -760,7 +798,10 @@ def import_changes(extracted):
                 kept.append(field)
             continue
 
-        if _same(field, current, proposed):
+        if _same_content(field, current, proposed):
+            # Same content: not a change, even if the saved value was
+            # typed by hand (that is only where it came from).
+            unchanged.append(field)
             continue
 
         fields.append({
@@ -774,8 +815,10 @@ def import_changes(extracted):
 
     stored = _skill_sources_by_key(skill_sources)
     current_keys = {skill_key(s) for s in profile["skills"]}
+    current_aliases = {records.skill_alias_key(s): s for s in profile["skills"]}
     new_skills = extracted.get("skills") or []
     new_keys = {skill_key(s) for s in new_skills}
+    new_aliases = {records.skill_alias_key(s) for s in new_skills}
 
     skills = []
 
@@ -784,22 +827,29 @@ def import_changes(extracted):
             continue
 
         dismissed = stored.get(skill_key(skill)) == SKILL_DISMISSED
+        # "React.js" when "React" is saved: probably the same skill, so it
+        # is shown but not pre-selected.
+        similar_to = current_aliases.get(records.skill_alias_key(skill))
 
         skills.append({
             "skill": skill,
             "action": "add",
-            "recommended": not dismissed,
+            "recommended": not dismissed and similar_to is None,
+            "duplicate_of": similar_to,
             "reason": (
                 "You removed this skill earlier."
-                if dismissed else "Found in the new resume."
+                if dismissed
+                else f"Looks like {similar_to}, which is already in your profile."
+                if similar_to
+                else "Found in the new resume."
             ),
         })
 
     for skill in profile["skills"]:
         key = skill_key(skill)
 
-        if key in new_keys or stored.get(key) == SOURCE_MANUAL:
-            continue  # still supported, or added by hand: never removed
+        if key in new_keys or records.skill_alias_key(skill) in new_aliases or stored.get(key) == SOURCE_MANUAL:
+            continue  # still supported (also as "React.js"), or added by hand: never removed
 
         skills.append({
             "skill": skill,
@@ -818,16 +868,25 @@ def import_changes(extracted):
         entries, _ = records.entries_for(profile, kind)
         items[kind] = records.import_items(kind, lines or [], entries)
 
-    return {"fields": fields, "skills": skills, "kept": kept, "items": items}
+    return {"fields": fields, "skills": skills, "kept": kept, "unchanged": unchanged, "items": items}
+
+
+def content_change_count(changes):
+    """
+    How many real content differences need a decision. Records already in
+    the profile ("exact") and fields with the same content do not count;
+    whole-list record fields are reviewed record by record instead.
+    """
+    items = changes.get("items") or {}
+    field_changes = [change for change in changes["fields"] if change["field"] not in items]
+    records_to_review = [
+        item for group in items.values() for item in group if item.get("match") != "exact"
+    ]
+    return len(field_changes) + len(changes["skills"]) + len(records_to_review)
 
 
 def has_changes(changes):
-    new_records = any(
-        item["duplicate_of"] is None
-        for items in (changes.get("items") or {}).values()
-        for item in items
-    )
-    return bool(changes["fields"] or changes["skills"] or new_records)
+    return content_change_count(changes) > 0
 
 
 def apply_import(
@@ -880,7 +939,9 @@ def apply_import(
     # Records chosen one by one are added after the current ones.
     chosen = {(item["field"], item["key"]) for item in accept_items or []}
     for kind, items in (changes.get("items") or {}).items():
-        picked = [item for item in items if (kind, item["key"]) in chosen]
+        # A record already in the profile word for word is never added
+        # twice; a possible duplicate is added only when the user chose it.
+        picked = [item for item in items if (kind, item["key"]) in chosen and item.get("match") != "exact"]
         if not picked:
             continue
         column = records.ENTRY_COLUMNS[kind]

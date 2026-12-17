@@ -456,19 +456,84 @@ def similar(a, b):
 _HEADING = re.compile(r"^(education|work experience|experience|projects?)\s*:\s*", re.IGNORECASE)
 
 
+# Small words that say nothing about which record it is.
+_STOP_WORDS = {
+    "a", "an", "the", "and", "or", "of", "for", "in", "on", "at", "to", "with", "by", "from",
+    "using", "my", "our", "as", "into", "via", "based", "that", "this", "it", "its",
+}
+
+
+def _tokens(text):
+    """Meaningful words, singular ("summaries" -> "summary")."""
+    words = set()
+    for word in _norm(text).split():
+        if word in _STOP_WORDS or len(word) < 2:
+            continue
+        if len(word) > 4 and word.endswith("ies"):
+            word = word[:-3] + "y"
+        elif len(word) > 3 and word.endswith("s") and not word.endswith("ss"):
+            word = word[:-1]
+        words.add(word)
+    return words
+
+
+_ENTRY_TEXT = {
+    "education": lambda entry: education_text(entry),
+    "experience": lambda entry: experience_text(entry),
+    "projects": lambda entry: project_text(entry),
+    "certifications": lambda entry: certification_text(entry),
+}
+
+
+def record_title(kind, entry):
+    """What a record is called: project name, job title and employer..."""
+    if entry.get("legacy_text"):
+        return _HEADING.sub("", entry["legacy_text"]).strip()
+    parts = {
+        "projects": ("name",),
+        "experience": ("title", "organization"),
+        "education": ("degree", "field_of_study", "school"),
+        "certifications": ("name", "issuer"),
+    }[kind]
+    return " ".join(str(entry.get(part) or "") for part in parts).strip()
+
+
+def match_record(kind, line, entry):
+    """
+    "exact" - the same record (same words after case, punctuation and
+    spacing), "possible" - probably the same record written differently
+    (conservative: the record's whole title appears in the line, or most
+    words are shared), or None.
+    """
+    # Older saved lines may still start with "Experience:" / "Projects:".
+    full = _HEADING.sub("", _ENTRY_TEXT[kind](entry) or "")
+    title = record_title(kind, entry)
+    line_norm = _norm(line)
+    if line_norm and line_norm in {_norm(full), _norm(title)}:
+        return "exact"
+
+    line_words, title_words, full_words = _tokens(line), _tokens(title), _tokens(full)
+    if not line_words:
+        return None
+    # "Survey Reporting Tool" vs "Reporting tool in Python for weekly
+    # survey summaries": every word of the title is in the line.
+    if len(title_words) >= 2 and title_words <= line_words:
+        return "possible"
+    if similar(full, line) or similar(title, line):
+        return "possible"
+    if full_words and len(full_words & line_words) / len(full_words | line_words) >= 0.5:
+        return "possible"
+    return None
+
+
 def import_items(kind, extracted_lines, entries):
     """
     Records found in a new resume, compared with the current ones. Each
-    item: {key, text, duplicate_of (text of the matching record or None),
-    recommended}. Nothing is ever removed; duplicates are not
-    recommended.
+    item: {key, text, match ("exact" / "possible" / None), duplicate_of
+    (the matching record's text), existing ({id, title, text} of that
+    record, for a side-by-side view), recommended}. Only records with no
+    match are pre-selected; nothing is ever removed or merged.
     """
-    texts = {
-        "education": education_text,
-        "experience": experience_text,
-        "projects": project_text,
-    }
-    existing = [texts[kind](entry) for entry in entries]
     items = []
     seen = set()
     for index, raw in enumerate(extracted_lines or []):
@@ -477,9 +542,49 @@ def import_items(kind, extracted_lines, entries):
         if not line or _norm(line) in seen:
             continue
         seen.add(_norm(line))
-        duplicate = next((text for text in existing if similar(text, line)), None)
-        items.append({"key": f"{kind}-{index}", "text": line, "duplicate_of": duplicate, "recommended": duplicate is None})
+        found, level = None, None
+        for entry in entries:
+            result = match_record(kind, line, entry)
+            if result == "exact":
+                found, level = entry, result
+                break
+            if result == "possible" and found is None:
+                found, level = entry, result
+        existing = None
+        if found is not None:
+            existing = {"id": found.get("id"), "title": record_title(kind, found), "text": _HEADING.sub("", _ENTRY_TEXT[kind](found) or "").strip()}
+        items.append({
+            "key": f"{kind}-{index}",
+            "text": line,
+            "match": level,
+            "duplicate_of": existing["text"] if existing else None,
+            "existing": existing,
+            "recommended": level is None,
+        })
     return items
+
+
+# Common short or alternative names for the same skill (conservative).
+_SKILL_ALIASES = {
+    "js": "javascript", "ecmascript": "javascript", "ts": "typescript", "py": "python",
+    "postgres": "postgresql", "psql": "postgresql", "k8s": "kubernetes", "golang": "go",
+    "reactjs": "react", "nodejs": "node", "node": "node", "vuejs": "vue", "nextjs": "next",
+    "expressjs": "express", "mssql": "sql server", "ms sql": "sql server", "gcp": "google cloud",
+    "amazon web services": "aws", "ml": "machine learning", "tf": "tensorflow", "sklearn": "scikit-learn",
+}
+
+
+def skill_alias_key(skill):
+    """The same key for "React", "React.js" and "ReactJS"; "JS" and "JavaScript"."""
+    text = re.sub(r"\s+", " ", str(skill or "").strip().lower())
+    text = re.sub(r"\.?js$", "js", text) if text not in {"js"} else text
+    compact = re.sub(r"[^a-z0-9+#]", "", text)
+    for candidate in (text, compact):
+        if candidate in _SKILL_ALIASES:
+            return _SKILL_ALIASES[candidate]
+    if compact.endswith("js") and len(compact) > 2:
+        return _SKILL_ALIASES.get(compact, compact[:-2])
+    return compact or text
 
 
 def new_legacy_entry(kind, line):

@@ -558,6 +558,84 @@ def test_import_offers_new_records_one_by_one_and_flags_duplicates(client):
     assert profile(client)["resume"]["filename"] == "resume.pdf"
 
 
+SURVEY_PROJECT = {**PROJECT_ENTRY, "name": "Survey Reporting Tool", "description": "Turns raw survey exports into weekly summary reports.", "repo_url": None, "featured": False}
+
+
+def test_possible_duplicate_is_shown_beside_the_existing_record_and_not_preselected(client):
+    with_profile(client)
+    put(client, "projects", {"project_entries": [SURVEY_PROJECT]})
+    upload(client, FULL_RESUME[:-2] + ["Projects: Reporting tool in Python for weekly survey summaries"])
+    review = pending(client)
+    item = review["items"]["projects"][0]
+    assert item["match"] == "possible"
+    assert item["recommended"] is False  # uncertain: the user decides
+    assert item["existing"]["title"] == "Survey Reporting Tool"
+    assert "weekly summary reports" in item["existing"]["text"]
+    assert review["change_count"] >= 1
+
+    # Keeping the existing record (the default) adds nothing and changes nothing.
+    assert apply(client, review["import_id"], {"accept_fields": []}).status_code == 200
+    entries = profile(client)["project_entries"]
+    assert [entry["name"] for entry in entries] == ["Survey Reporting Tool"]
+
+
+def test_possible_duplicate_can_be_added_explicitly_and_nothing_is_merged(client):
+    with_profile(client)
+    put(client, "projects", {"project_entries": [SURVEY_PROJECT]})
+    upload(client, FULL_RESUME[:-2] + ["Projects: Reporting tool in Python for weekly survey summaries"])
+    review = pending(client)
+    key = review["items"]["projects"][0]["key"]
+    assert apply(client, review["import_id"], {"accept_items": [{"field": "projects", "key": key}]}).status_code == 200
+    entries = profile(client)["project_entries"]
+    assert entries[0]["name"] == "Survey Reporting Tool" and entries[0]["description"] == SURVEY_PROJECT["description"]
+    assert entries[1]["legacy_text"] == "Reporting tool in Python for weekly survey summaries"
+
+
+def test_exact_duplicates_are_not_changes_and_are_never_added_twice(client):
+    with_profile(client)
+    upload(client, FULL_RESUME + ["Projects: Weather dashboard in React"])
+    review = pending(client)
+    exact = [item for item in review["items"]["projects"] if item["match"] == "exact"]
+    assert exact and exact[0]["text"] == "Built an AI resume project with FastAPI"
+    assert review["change_count"] == 1  # only the weather dashboard
+    keys = [{"field": "projects", "key": item["key"]} for item in review["items"]["projects"]]
+    assert apply(client, review["import_id"], {"accept_items": keys}).status_code == 200
+    texts = [entry["legacy_text"] for entry in profile(client)["project_entries"]]
+    assert sum("AI resume project" in (text or "") for text in texts) == 1
+
+
+def test_same_content_in_another_format_is_not_a_change(client):
+    with_profile(client)
+    # Same values, different case and formatting; the email typed by hand.
+    put(client, "personal", {**PERSONAL, "email": EMAIL.upper()})
+    reformatted = [NAME, FULL_RESUME[1].replace("linkedin.com/in/jane-doe-dev", "https://www.linkedin.com/in/jane-doe-dev/")] + FULL_RESUME[2:]
+    response = upload(client, reformatted)
+    assert response.json()["review_required"] is False, response.json()
+
+
+def test_skill_written_differently_is_flagged_not_preselected_and_not_removed(client):
+    from services.candidate_profile import import_changes
+
+    with_profile(client)
+    changes = import_changes({"skills": ["Python", "React.js", "SQL", "Machine Learning", "Docker"]})
+    adds = {item["skill"]: item for item in changes["skills"] if item["action"] == "add"}
+    assert adds["React.js"]["recommended"] is False and adds["React.js"]["duplicate_of"] == "React"
+    assert adds["Docker"]["recommended"] is True
+    removals = {item["skill"] for item in changes["skills"] if item["action"] == "remove"}
+    assert "React" not in removals  # still on the resume as "React.js"
+
+
+def test_match_record_levels():
+    survey = records._blank_project({"id": "p1", **SURVEY_PROJECT})
+    assert records.match_record("projects", "Survey Reporting Tool", survey) == "exact"
+    assert records.match_record("projects", "Reporting tool in Python for weekly survey summaries", survey) == "possible"
+    assert records.match_record("projects", "Weather dashboard in React with a public API", survey) is None
+    job = records._blank_experience({"id": "e1", "title": "Data Analyst", "organization": "Northwind"})
+    assert records.match_record("experience", "Data Analyst Intern at Example Health", job) is None
+    assert records.skill_alias_key("JS") == records.skill_alias_key("JavaScript")
+    assert records.skill_alias_key("Java") != records.skill_alias_key("JavaScript")
+
+
 def test_import_edit_manually_uses_the_users_value(client):
     with_profile(client)
     put(client, "personal", {**PERSONAL, "phone": "410-555-0100"})

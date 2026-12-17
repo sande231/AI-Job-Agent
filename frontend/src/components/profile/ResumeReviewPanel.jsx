@@ -39,8 +39,12 @@ function ResumeReviewPanel({ review, version, onApply, onDiscard }) {
 
   const fields = reviewFields(review);
   const skills = review.skills || [];
-  const items = Object.entries(review.items || {}).filter(([, list]) => list.length > 0);
+  const groups = Object.entries(review.items || {}).filter(([, list]) => list.length > 0);
+  // Records already in the profile word for word: shown, never offered.
+  const exact = groups.flatMap(([kind, list]) => list.filter((item) => item.match === "exact").map((item) => ({ kind, item })));
+  const items = groups.map(([kind, list]) => [kind, list.filter((item) => item.match !== "exact")]).filter(([, list]) => list.length > 0);
   const kept = review.kept || [];
+  const unchanged = review.unchanged || [];
   const chosen = importDecisionBody(review, choices);
   const summary = importSummary(chosen);
   const chosenCount = chosen.accept_fields.length + chosen.edited_fields.length + chosen.accept_skills.length + chosen.accept_items.length;
@@ -60,6 +64,23 @@ function ResumeReviewPanel({ review, version, onApply, onDiscard }) {
         <p className="detail-notice tone-info">
           Not found in the new resume, so your saved values stay: {kept.map((field) => IMPORT_FIELD_LABELS[field] || field.replace(/_/g, " ")).join(", ")}.
         </p>
+      )}
+      {unchanged.length > 0 && (
+        <p className="detail-notice tone-info">
+          Already the same in your profile, nothing to do: {unchanged.map((field) => IMPORT_FIELD_LABELS[field] || field.replace(/_/g, " ")).join(", ")}.
+        </p>
+      )}
+      {exact.length > 0 && (
+        <details className="resume-review-exact">
+          <summary>{countLabel(exact.length, "record")} from the new resume {exact.length === 1 ? "is" : "are"} already in your profile</summary>
+          <ul>
+            {exact.map(({ kind, item }) => (
+              <li key={`${kind}:${item.key}`} className="profile-break">
+                {RECORD_LABELS[kind] || kind}: {item.text}
+              </li>
+            ))}
+          </ul>
+        </details>
       )}
       {nothingFound && <p className="detail-notice tone-info">No differences to review. Applying only replaces the saved resume text.</p>}
 
@@ -117,15 +138,45 @@ function ResumeReviewPanel({ review, version, onApply, onDiscard }) {
       {items.map(([kind, list]) => (
         <fieldset className="resume-review-group" key={kind}>
           <legend>New {RECORD_LABELS[kind]?.toLowerCase() || kind} found</legend>
-          <p className="profile-field-help">Ticked items are added after your current ones. Your current entries are never removed or changed here.</p>
+          <p className="profile-field-help">Chosen records are added after your current ones. Your current records are never removed, changed or merged here.</p>
           {list.map((item) => {
             const id = `review-item-${kind}-${item.key}`;
+            const key = `${kind}:${item.key}`;
+            if (item.match === "possible") {
+              // Probably the same record: compare, then keep or add (never merged).
+              const name = `${id}-choice`;
+              return (
+                <div className="resume-review-row resume-review-duplicate" key={item.key}>
+                  <p className="resume-review-note">Possible duplicate - compare before adding.</p>
+                  <div className="resume-review-compare">
+                    <div>
+                      <span className="resume-review-label">In your profile</span>
+                      <strong className="profile-break">{item.existing?.title || item.duplicate_of}</strong>
+                      {item.existing?.text && item.existing.text !== item.existing.title && <span className="profile-break profile-muted">{item.existing.text}</span>}
+                    </div>
+                    <div>
+                      <span className="resume-review-label">In the new resume</span>
+                      <span className="profile-break">{item.text}</span>
+                    </div>
+                  </div>
+                  <div className="resume-review-choices" role="radiogroup" aria-label={`${item.text}: keep or add`}>
+                    <label>
+                      <input type="radio" name={name} checked={!choices.items[key]} onChange={() => setChoices((current) => ({ ...current, items: { ...current.items, [key]: false } }))} />
+                      Keep existing only
+                    </label>
+                    <label>
+                      <input type="radio" name={name} checked={Boolean(choices.items[key])} onChange={() => setChoices((current) => ({ ...current, items: { ...current.items, [key]: true } }))} />
+                      Also add as a new record
+                    </label>
+                  </div>
+                </div>
+              );
+            }
             return (
               <div className="resume-review-row" key={item.key}>
-                <input type="checkbox" id={id} checked={Boolean(choices.items[`${kind}:${item.key}`])} onChange={() => toggle("items", `${kind}:${item.key}`)} />
+                <input type="checkbox" id={id} checked={Boolean(choices.items[key])} onChange={() => toggle("items", key)} />
                 <label htmlFor={id}>
                   <span className="profile-break">{item.text}</span>
-                  {item.duplicate_of && <span className="resume-review-note">Looks like one you already have: {item.duplicate_of}</span>}
                 </label>
               </div>
             );

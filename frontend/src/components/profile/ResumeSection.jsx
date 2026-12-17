@@ -8,7 +8,7 @@ import Button from "../ui/Button";
 import ConfirmDialog from "../ui/ConfirmDialog";
 import CopyButton from "../ui/CopyButton";
 
-const UPLOAD_STATUS = { pending: "Waiting for your review", applied: "Used", discarded: "Discarded", replaced: "Replaced by a later upload" };
+const UPLOAD_STATUS = { pending: "Waiting for your review", applied: "Applied", discarded: "Discarded", replaced: "Replaced by a later upload" };
 
 function formatDate(value) {
   if (!value) return "";
@@ -114,7 +114,7 @@ function ResumeSection({ profile, active, reviewPending, showText = false, onSho
       <div className="profile-resume-grid">
         <div className="profile-resume-current">
           <h3 className="profile-block-title">
-            <FileText size={16} aria-hidden="true" /> Resume on file
+            <FileText size={16} aria-hidden="true" /> Active resume
           </h3>
           {resume.has_text ? (
             <>
@@ -220,7 +220,7 @@ function ResumeSection({ profile, active, reviewPending, showText = false, onSho
           </Button>
           <p className="profile-field-help">
             {reviewPending
-              ? "Finish reviewing the uploaded resume first."
+              ? "A new upload is waiting for your review - finish that first."
               : resume.has_text
                 ? "Your profile does not change until you review the differences."
                 : "The text fills in your profile; you can edit everything afterwards."}
@@ -237,7 +237,7 @@ function ResumeSection({ profile, active, reviewPending, showText = false, onSho
           </div>
           <div>
             <dt>Extracted text</dt>
-            <dd>Stored in the app's database on this computer. Shown above, used for matching and drafts with contact details removed.</dd>
+            <dd>The active resume's text, stored in the app's database on this computer. Shown above, used for matching and drafts with contact details removed.</dd>
           </div>
           <div>
             <dt>Profile sections</dt>
@@ -252,7 +252,7 @@ function ResumeSection({ profile, active, reviewPending, showText = false, onSho
 
       {details?.uploads?.length > 0 && (
         <div className="profile-history">
-          <h3 className="profile-block-title">Earlier uploads</h3>
+          <h3 className="profile-block-title">Previous uploads</h3>
           <ul className="profile-history-list">
             {details.uploads.map((item) => (
               <li key={item.id}>
@@ -263,7 +263,7 @@ function ResumeSection({ profile, active, reviewPending, showText = false, onSho
               </li>
             ))}
           </ul>
-          <p className="profile-field-help">Only the file name, date and decision are listed; the text of earlier uploads is not shown.</p>
+          <p className="profile-field-help">Only the file name, size, date and decision are kept. The text of an upload is deleted once you apply or discard it (uploads decided before this was introduced keep it until you remove your resume).</p>
         </div>
       )}
 

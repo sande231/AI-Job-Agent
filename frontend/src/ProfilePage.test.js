@@ -146,10 +146,17 @@ const REVIEW = {
     { skill: "Docker", action: "add", recommended: true, reason: "Found in the new resume." },
     { skill: "React", action: "add", recommended: false, reason: "You removed this skill earlier." },
   ],
+  unchanged: ["linkedin_url"],
   items: {
     projects: [
-      { key: "projects-0", text: "Weather dashboard in React", duplicate_of: null, recommended: true },
-      { key: "projects-1", text: "Course planner", duplicate_of: "Course Planner (academic project)", recommended: false },
+      { key: "projects-0", text: "Weather dashboard in React", match: null, duplicate_of: null, existing: null, recommended: true },
+      {
+        key: "projects-1", text: "Reporting tool in Python for weekly survey summaries", match: "possible",
+        duplicate_of: "Survey Reporting Tool (Academic project). Turns survey exports into weekly reports.",
+        existing: { id: "prj-1", title: "Survey Reporting Tool", text: "Survey Reporting Tool (Academic project). Turns survey exports into weekly reports." },
+        recommended: false,
+      },
+      { key: "projects-2", text: "Course Planner", match: "exact", duplicate_of: "Course Planner", existing: { id: "prj-2", title: "Course Planner", text: "Course Planner" }, recommended: false },
     ],
   },
 };
@@ -169,10 +176,17 @@ test("re-upload review: keep, use or edit; manual values are kept by default", (
   // never as a replacement of the whole list.
   assert.ok(html.includes('id="review-field-email-edit"'));
   assert.ok(!html.includes('id="review-field-projects'));
-  // New records one by one; likely duplicates are not ticked.
+  // New records one by one; a possible duplicate is shown beside the saved
+  // record with "Keep existing only" chosen; exact ones are only listed.
   assert.match(html, /checked="" id="review-item-projects-projects-0"|id="review-item-projects-projects-0"[^>]*checked=""/);
-  assert.doesNotMatch(html, /id="review-item-projects-projects-1"[^>]*checked=""/);
-  assert.ok(html.includes("Looks like one you already have"));
+  assert.ok(html.includes("Possible duplicate - compare before adding."));
+  assert.ok(html.includes("In your profile") && html.includes("In the new resume"));
+  assert.ok(html.includes("Survey Reporting Tool"));
+  assert.match(html, /checked=""[^>]*\/>\s*Keep existing only|Keep existing only/);
+  assert.doesNotMatch(html, /name="review-item-projects-projects-1-choice"[^>]*checked=""[^>]*\/>\s*Also add/);
+  assert.ok(html.includes("1 record from the new resume is already in your profile"));
+  assert.ok(!html.includes('id="review-item-projects-projects-2"'), "exact duplicates are not offered");
+  assert.ok(html.includes("Already the same in your profile, nothing to do: LinkedIn"));
   assert.ok(html.includes("your saved values stay: Portfolio"));
   assert.ok(html.includes("Use new resume + 3 selected changes")); // name, 1 project, Docker
   assert.ok(html.includes("Discard new resume"));
@@ -249,7 +263,7 @@ test("resume section: file details, extracted text is not the original", () => {
 test("resume section without a resume, and while a review is pending", () => {
   const html = renderToHtml(ResumeSection, { profile: { ...PROFILE, resume: { has_text: false } }, reviewPending: true, api: noop });
   assert.ok(html.includes("No resume text on file"));
-  assert.ok(html.includes("Finish reviewing the uploaded resume first."));
+  assert.ok(html.includes("A new upload is waiting for your review - finish that first."));
   assert.match(html, /<input[^>]*disabled=""[^>]*id="resume-file"|id="resume-file"[^>]*disabled=""/);
 });
 

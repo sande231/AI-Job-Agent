@@ -520,8 +520,9 @@ export function importDecisionBody(review, choices) {
     accept_skills: (review?.skills || [])
       .filter((change) => choices.skills[`${change.action}:${change.skill}`])
       .map((change) => ({ skill: change.skill, action: change.action })),
+    // Records already in the profile ("exact") are never sent.
     accept_items: Object.entries(review?.items || {}).flatMap(([kind, items]) =>
-      items.filter((item) => choices.items[`${kind}:${item.key}`]).map((item) => ({ field: kind, key: item.key }))
+      items.filter((item) => item.match !== "exact" && choices.items[`${kind}:${item.key}`]).map((item) => ({ field: kind, key: item.key }))
     ),
   };
 }
@@ -603,7 +604,8 @@ export const PRIVACY_FACTS = {
   stored: [
     "Your profile: personal information, summary, education, experience, projects, skills, certifications and job preferences.",
     "The text extracted from your latest resume. The PDF file itself is never stored.",
-    "For earlier uploads only the file name, size, date and your decision. Their text is deleted once you decide.",
+    "A new upload waiting for your review keeps its text until you apply or discard it.",
+    "For previous uploads only the file name, size, date and your decision. Their text is deleted once you decide. Uploads decided before this was introduced may still hold their text until you remove your resume, which deletes it.",
     "Applications, documents, answers and interview preparation you save on other pages.",
   ],
   browser: [

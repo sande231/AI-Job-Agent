@@ -89,6 +89,7 @@ from services.candidate_profile import (
     CONTACT_FIELDS,
     apply_import,
     completeness,
+    content_change_count,
     extract_profile_from_resume,
     has_changes,
     import_changes,
@@ -573,12 +574,16 @@ def require_pending_import(import_id):
 
 
 def describe_pending_import(pending):
+    changes = import_changes(pending["extracted"])
     return {
         "import_id": pending["id"],
         "filename": pending["filename"],
         "created_at": pending["created_at"],
         "file_size": pending.get("file_size"),
-        **import_changes(pending["extracted"]),
+        **changes,
+        # Real content differences only (same values and records already
+        # in the profile are not counted).
+        "change_count": content_change_count(changes),
     }
 
 

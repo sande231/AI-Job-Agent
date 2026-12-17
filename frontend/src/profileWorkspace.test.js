@@ -208,3 +208,16 @@ test("the privacy facts name every contact detail as never sent", () => {
     assert.ok(never.toLowerCase().includes(word.toLowerCase()), word);
   }
 });
+
+test("records already in the profile are never sent for adding", async () => {
+  const { importDecisionBody, defaultImportChoices } = await import("./profileWorkspace.js");
+  const review = { fields: [], skills: [], items: { projects: [
+    { key: "p0", text: "New", match: null, recommended: true },
+    { key: "p1", text: "Maybe", match: "possible", recommended: false },
+    { key: "p2", text: "Same", match: "exact", recommended: false },
+  ] } };
+  const choices = defaultImportChoices(review);
+  assert.deepEqual(importDecisionBody(review, choices).accept_items, [{ field: "projects", key: "p0" }]);
+  const all = { ...choices, items: { "projects:p0": true, "projects:p1": true, "projects:p2": true } };
+  assert.deepEqual(importDecisionBody(review, all).accept_items.map((item) => item.key), ["p0", "p1"]);
+});
