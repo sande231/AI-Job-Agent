@@ -4,9 +4,9 @@ AI Job Agent is a full-stack project I am building to make the internship and jo
 
 The idea started from a simple problem: searching for internships, comparing job descriptions with a resume, keeping track of applications, and remembering interviews can become difficult when everything is handled manually.
 
-This project brings those tasks together in one system. The backend can analyze a resume, discover live internship opportunities, calculate job-match scores using AI, track applications, process job-related emails, and manage interview reminders.
+This project brings those tasks together in one system. It is a FastAPI backend with a React frontend that runs on your own computer. It can analyze a resume, discover live internship opportunities, calculate job-match scores using AI, track applications, help prepare application materials and interviews, process job-related emails, and manage interview reminders.
 
-The project is currently under active development.
+The project is under active development. Phase 2 (a redesigned frontend) is complete on the `phase2-ui-redesign` branch; see [docs/RELEASE_NOTES_PHASE2.md](docs/RELEASE_NOTES_PHASE2.md).
 
 ---
 
@@ -25,7 +25,10 @@ AI Job Agent currently supports several parts of the job-search workflow:
 - Interview date tracking
 - Interview reminders
 - Application notes
-- Dashboard data for a future frontend
+- A React frontend: Dashboard, Discover, Applications (table, list and board), Interviews (calendar and list) and Profile
+- An application workspace: checklist, cover letter editor with versions, answer suggestions, documents and export
+- Interview preparation: practice questions, practice mode, notes and follow-up
+- A structured profile with resume import review and a Privacy section
 
 The goal is not to automatically apply to every job. Instead, the system helps identify relevant opportunities and keeps the user in control of the application process.
 
@@ -334,6 +337,13 @@ The dashboard endpoint will be used by the frontend in the next phase of develop
 
 ## Technology Stack
 
+### Frontend
+
+- React 19
+- Vite
+- Recharts (charts)
+- lucide-react (icons)
+
 ### Backend
 
 - Python
@@ -356,7 +366,6 @@ The dashboard endpoint will be used by the frontend in the next phase of develop
 ### Email
 
 - Gmail API
-- Email/SMTP services
 
 ### Automation
 
@@ -366,8 +375,8 @@ The dashboard endpoint will be used by the frontend in the next phase of develop
 
 - Git
 - GitHub
-- Docker
 - VS Code
+- pytest, node:test and oxlint
 
 ---
 
@@ -375,7 +384,7 @@ The dashboard endpoint will be used by the frontend in the next phase of develop
 
 ```text
                     React Frontend
-                    (Next Phase)
+                  (Vite, in browser)
                           │
                           ▼
                    FastAPI Backend
@@ -403,47 +412,38 @@ OpenAI is used for intelligent resume/job analysis, while Adzuna provides live j
 
 ```text
 AI-Job-Agent/
-│
 ├── README.md
-├── .gitignore
+├── PROJECT_HANDOFF.md         detailed development log
+├── docs/                      setup, testing, migrations, privacy, release notes
 │
-└── backend/
-    │
-    ├── main.py
-    ├── requirements.txt
-    │
-    ├── database/
-    │   └── database.py
-    │
-    ├── models/
-    │   ├── application.py
-    │   ├── discovered_job.py
-    │   ├── interview_update.py
-    │   ├── notes_update.py
-    │   ├── resume_profile.py
-    │   └── status_update.py
-    │
-    ├── services/
-    │   ├── ai_service.py
-    │   ├── application_matcher.py
-    │   ├── date_extractor.py
-    │   ├── email_classifier.py
-    │   ├── email_service.py
-    │   ├── experience_extractor.py
-    │   ├── job_discovery_service.py
-    │   ├── profile_extractor.py
-    │   ├── profile_store.py
-    │   ├── project_extractor.py
-    │   ├── reminder_service.py
-    │   ├── scheduler_service.py
-    │   └── skill_extractor.py
-    │
-    └── test_*.py
+├── backend/                   FastAPI + SQLite
+│   ├── main.py                API routes; creates/upgrades the database on start
+│   ├── .env.example           copy to .env
+│   ├── requirements.txt
+│   ├── conftest.py            test isolation (temporary databases, no network)
+│   ├── database/              tables and queries (applications, materials, interviews)
+│   ├── models/                request and response models (Pydantic)
+│   ├── services/              AI, job discovery, profile, resume parsing,
+│   │                          claim guard, interviews, email, reminders
+│   └── test_*.py
+│
+└── frontend/                  React 19 + Vite
+    ├── .env.example           optional backend URL
+    ├── package.json
+    └── src/
+        ├── App.jsx            layout and navigation
+        ├── pages/             Dashboard, Discover, job details, Applications,
+        │                      Interviews, Profile and the preparation workspaces
+        ├── components/        page sections and shared UI
+        ├── styles/            design tokens and page styles
+        └── *.test.js          tests (node:test)
 ```
 
 ---
 
 ## Getting Started
+
+Full instructions are in [docs/SETUP.md](docs/SETUP.md). In short:
 
 ### 1. Clone the repository
 
@@ -476,21 +476,31 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
+### 5. Start the frontend (second terminal)
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+The app opens at `http://localhost:5173`.
+
 ---
 
 ## Environment Variables
 
-Create a `.env` file inside the `backend` directory.
-
-For example:
+Copy `backend/.env.example` to `backend/.env` and fill in your own values:
 
 ```env
 OPENAI_API_KEY=your_openai_api_key
 ADZUNA_APP_ID=your_adzuna_app_id
 ADZUNA_APP_KEY=your_adzuna_app_key
+NOTIFICATION_EMAIL=you@example.com
+ENABLE_EMAIL_SCHEDULER=false
 ```
 
-Additional Gmail/email credentials may be required when using the email features.
+Automatic emails stay off unless `ENABLE_EMAIL_SCHEDULER=true`. Gmail uses `credentials.json` and `token.json` in `backend/` (both ignored by Git). See [docs/SETUP.md](docs/SETUP.md) for details.
 
 **Never commit API keys, passwords, OAuth tokens, or other credentials to GitHub.**
 
@@ -518,6 +528,29 @@ http://127.0.0.1:8000/docs
 
 ---
 
+## Running the Tests
+
+```bash
+cd backend && python -m pytest -q      # 810 tests
+cd frontend && npm test && npm run lint # 388 tests
+```
+
+The backend tests never touch the real database or call OpenAI, Adzuna or Gmail. See [docs/TESTING.md](docs/TESTING.md).
+
+---
+
+## Documentation
+
+- [docs/SETUP.md](docs/SETUP.md): installation and environment variables
+- [docs/TESTING.md](docs/TESTING.md): test commands and safeguards
+- [docs/MIGRATIONS.md](docs/MIGRATIONS.md): how the database is upgraded
+- [docs/PRIVACY.md](docs/PRIVACY.md): what is stored, kept in the browser and sent to the AI
+- [docs/PREFERENCES.md](docs/PREFERENCES.md): what each job preference does
+- [docs/RELEASE_NOTES_PHASE2.md](docs/RELEASE_NOTES_PHASE2.md): Phase 2 changes, known limitations and Phase 3 ideas
+- [PROJECT_HANDOFF.md](PROJECT_HANDOFF.md): detailed development log
+
+---
+
 ## Main API Endpoints
 
 Some of the main endpoints currently include:
@@ -541,7 +574,7 @@ POST   /upload-resume
 GET    /dashboard
 ```
 
-FastAPI's Swagger interface can be used to view and test the available endpoints.
+Phase 2 added endpoints for the profile (`/profile`), interviews (`/interviews`, `/applications/{id}/interviews`) and application preparation (`/applications/{id}/preparation`, `/applications/{id}/documents`). FastAPI's Swagger interface lists all of them and can be used to test them.
 
 ---
 
@@ -615,23 +648,26 @@ Files containing the following information should never be committed:
 - [x] Interview reminders
 - [x] Background scheduling
 - [x] Dashboard API
+- [x] React frontend (Phase 2): Dashboard, Discover, Applications, Interviews, Profile
+- [x] Application preparation workspace and saved materials
+- [x] Interview rounds and interview preparation
+- [x] Structured profile with resume import review
+- [x] Automated tests (backend and frontend)
+- [x] Analytics and visualizations (Dashboard charts)
+- [x] Cover-letter assistance
 
 ### Currently Working On
 
-- [ ] React frontend dashboard
-- [ ] Improving job-search performance
-- [ ] Improving job filtering
-- [ ] Organizing automated tests
+- [ ] Reviewing Phase 2 before merging it
+- [ ] Using the saved job preferences in job filtering
 
 ### Future Improvements
 
 - [ ] User authentication
 - [ ] PostgreSQL database
 - [ ] Cloud deployment
-- [ ] Analytics and visualizations
 - [ ] Calendar integration
 - [ ] Resume tailoring
-- [ ] Cover-letter assistance
 - [ ] Additional job providers
 
 ---
