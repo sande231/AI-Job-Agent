@@ -151,3 +151,37 @@ def job_requirements_phase3c():
 
 def skill_alias_cases_phase3c():
     return _load(GROUND_TRUTH / "skill_alias_cases_phase3c.json")["cases"]
+
+
+# Phase 3C.1. Each set comes in two splits: "dev" may be used while writing
+# rules; "heldout" is frozen (hashes pinned in test_phase3c1_evaluation.py).
+PHASE3C1_SPLITS = ("dev", "heldout")
+
+
+def _phase3c1_split(split):
+    if split not in PHASE3C1_SPLITS:
+        raise ValueError(f"unknown Phase 3C.1 split: {split}")
+    return split
+
+
+def jobs_phase3c1(split):
+    result = []
+
+    for job in _load(DATASET / f"jobs_phase3c1_{_phase3c1_split(split)}.json")["jobs"]:
+        job = dict(job)
+        job["description"] = job_description(job)
+        result.append(job)
+
+    return result
+
+
+def job_requirements_phase3c1(split):
+    return _load(GROUND_TRUTH / f"job_requirements_phase3c1_{_phase3c1_split(split)}.json")["jobs"]
+
+
+def skill_cases_phase3c1(split):
+    return _load(GROUND_TRUTH / f"skill_cases_phase3c1_{_phase3c1_split(split)}.json")["cases"]
+
+
+def requirement_cases_phase3c1(split):
+    return _load(GROUND_TRUTH / f"requirement_cases_phase3c1_{_phase3c1_split(split)}.json")["cases"]

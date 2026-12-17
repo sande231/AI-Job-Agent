@@ -1,0 +1,882 @@
+{
+ "_about": "Phase 3C.1 requirement snippet cases (development): 10 each of logical alternatives, negation/contradiction, experience/education, salary and eligibility. 'expect' lists only the facts a case tests (phase3c1_label_guide.md). Written by hand before the 3C.1 rules; same author as the code. May be used while writing rules.",
+ "cases": [
+  {
+   "id": "L01",
+   "category": "alternatives",
+   "title": "Software Engineer",
+   "location": "",
+   "text": "Required: Python or Java.",
+   "expect": {
+    "skills": {
+     "required": [
+      "Python",
+      "Java"
+     ]
+    },
+    "groups": [
+     {
+      "type": "any",
+      "items": [
+       "Python",
+       "Java"
+      ],
+      "class": "required"
+     }
+    ]
+   }
+  },
+  {
+   "id": "L02",
+   "category": "alternatives",
+   "title": "Software Engineer",
+   "location": "",
+   "text": "Requirements: Python and SQL.",
+   "expect": {
+    "skills": {
+     "required": [
+      "Python",
+      "SQL"
+     ]
+    },
+    "groups": []
+   }
+  },
+  {
+   "id": "L03",
+   "category": "alternatives",
+   "title": "Software Engineer",
+   "location": "",
+   "text": "Experience with React, Angular or Vue is required.",
+   "expect": {
+    "skills": {
+     "required": [
+      "React",
+      "Angular",
+      "Vue.js"
+     ]
+    },
+    "groups": [
+     {
+      "type": "any",
+      "items": [
+       "React",
+       "Angular",
+       "Vue.js"
+      ],
+      "class": "required"
+     }
+    ]
+   }
+  },
+  {
+   "id": "L04",
+   "category": "alternatives",
+   "title": "Software Engineer",
+   "location": "",
+   "text": "Hands-on experience with one of AWS, Azure or GCP.",
+   "expect": {
+    "skills": {
+     "required": [
+      "AWS",
+      "Azure",
+      "Google Cloud"
+     ]
+    },
+    "groups": [
+     {
+      "type": "any",
+      "items": [
+       "AWS",
+       "Azure",
+       "Google Cloud"
+      ],
+      "class": "required"
+     }
+    ]
+   }
+  },
+  {
+   "id": "L05",
+   "category": "alternatives",
+   "title": "Software Engineer",
+   "location": "",
+   "text": "Proficiency in at least two of Python, Java and C++.",
+   "expect": {
+    "skills": {
+     "required": [
+      "Python",
+      "Java",
+      "C++"
+     ]
+    },
+    "groups": [
+     {
+      "type": "at_least",
+      "min": 2,
+      "items": [
+       "Python",
+       "Java",
+       "C++"
+      ],
+      "class": "required"
+     }
+    ]
+   }
+  },
+  {
+   "id": "L06",
+   "category": "alternatives",
+   "title": "Software Engineer",
+   "location": "",
+   "text": "Must know Python and either React or Angular.",
+   "expect": {
+    "skills": {
+     "required": [
+      "Python",
+      "React",
+      "Angular"
+     ]
+    },
+    "groups": [
+     {
+      "type": "all",
+      "items": [
+       "Python",
+       {
+        "type": "any",
+        "items": [
+         "React",
+         "Angular"
+        ],
+        "class": "required"
+       }
+      ],
+      "class": "required"
+     }
+    ]
+   }
+  },
+  {
+   "id": "L07",
+   "category": "alternatives",
+   "title": "Software Engineer",
+   "location": "",
+   "text": "Bachelor's degree in Computer Science or equivalent experience.",
+   "expect": {
+    "groups": [
+     {
+      "type": "alternative",
+      "options": [
+       {
+        "degree": "bachelor"
+       },
+       {
+        "experience": "equivalent"
+       }
+      ]
+     }
+    ],
+    "education": {
+     "level": "bachelor",
+     "required": "or_equivalent_experience",
+     "majors": [
+      "computer science"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L08",
+   "category": "alternatives",
+   "title": "Software Engineer",
+   "location": "",
+   "text": "Three years of experience or a master's degree.",
+   "expect": {
+    "groups": [
+     {
+      "type": "alternative",
+      "options": [
+       {
+        "years": 3
+       },
+       {
+        "degree": "master"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "L09",
+   "category": "alternatives",
+   "title": "Software Engineer",
+   "location": "",
+   "text": "Nice to have: Docker or Kubernetes.",
+   "expect": {
+    "skills": {
+     "preferred": [
+      "Docker",
+      "Kubernetes"
+     ]
+    },
+    "groups": [
+     {
+      "type": "any",
+      "items": [
+       "Docker",
+       "Kubernetes"
+      ],
+      "class": "preferred"
+     }
+    ]
+   }
+  },
+  {
+   "id": "L10",
+   "category": "alternatives",
+   "title": "Software Engineer",
+   "location": "",
+   "text": "Required: Python, Java or C++ and SQL.",
+   "expect": {
+    "skills": {
+     "required": [
+      "Python",
+      "Java",
+      "C++",
+      "SQL"
+     ]
+    },
+    "groups": [
+     {
+      "type": "ambiguous",
+      "items": [
+       "Python",
+       "Java",
+       "C++",
+       "SQL"
+      ],
+      "class": "required"
+     }
+    ]
+   }
+  },
+  {
+   "id": "G01",
+   "category": "negation",
+   "title": "Software Engineer",
+   "location": "",
+   "text": "Python is required and Java is preferred.",
+   "expect": {
+    "skills": {
+     "required": [
+      "Python"
+     ],
+     "preferred": [
+      "Java"
+     ]
+    }
+   }
+  },
+  {
+   "id": "G02",
+   "category": "negation",
+   "title": "Software Engineer",
+   "location": "",
+   "text": "Knowledge of SQL is essential, but AWS is a bonus.",
+   "expect": {
+    "skills": {
+     "required": [
+      "SQL"
+     ],
+     "preferred": [
+      "AWS"
+     ]
+    }
+   }
+  },
+  {
+   "id": "G03",
+   "category": "negation",
+   "title": "Software Engineer",
+   "location": "",
+   "text": "Experience with Docker is helpful but not required.",
+   "expect": {
+    "skills": {
+     "required": [],
+     "preferred": [
+      "Docker"
+     ],
+     "not_required": []
+    }
+   }
+  },
+  {
+   "id": "G04",
+   "category": "negation",
+   "title": "Software Engineer",
+   "location": "",
+   "text": "Training is provided. No prior Kubernetes experience is necessary.",
+   "expect": {
+    "skills": {
+     "required": [],
+     "not_required": [
+      "Kubernetes"
+     ]
+    }
+   }
+  },
+  {
+   "id": "G05",
+   "category": "negation",
+   "title": "Software Engineer",
+   "location": "",
+   "text": "We don't use Angular; our frontend is React.",
+   "expect": {
+    "skills": {
+     "not_required": [
+      "Angular"
+     ],
+     "company": [
+      "React"
+     ]
+    }
+   }
+  },
+  {
+   "id": "G06",
+   "category": "negation",
+   "title": "Software Engineer",
+   "location": "",
+   "text": "Java is not required for this role.",
+   "expect": {
+    "skills": {
+     "required": [],
+     "not_required": [
+      "Java"
+     ]
+    }
+   }
+  },
+  {
+   "id": "G07",
+   "category": "negation",
+   "title": "Software Engineer",
+   "location": "",
+   "text": "Required: 3+ years of Python. No Python experience needed; we will train you.",
+   "expect": {
+    "conflicts": [
+     "skill_classification"
+    ]
+   }
+  },
+  {
+   "id": "G08",
+   "category": "negation",
+   "title": "Entry-Level Data Analyst",
+   "location": "",
+   "text": "This entry-level role requires 5+ years of SQL experience.",
+   "expect": {
+    "experience": {
+     "min_years": 5,
+     "level": "entry"
+    },
+    "conflicts": [
+     "experience_level"
+    ]
+   }
+  },
+  {
+   "id": "G09",
+   "category": "negation",
+   "title": "Software Engineer",
+   "location": "",
+   "text": "We are unable to sponsor visas. Visa sponsorship is available for exceptional candidates.",
+   "expect": {
+    "eligibility": {
+     "sponsorship": "conflicting"
+    },
+    "conflicts": [
+     "sponsorship"
+    ]
+   }
+  },
+  {
+   "id": "G10",
+   "category": "negation",
+   "title": "Events Coordinator",
+   "location": "",
+   "text": "Plan our events calendar and write the newsletter.\nTags: Python Java AWS Docker Kubernetes React",
+   "expect": {
+    "skills": {
+     "required": [],
+     "preferred": []
+    },
+    "ignored": {
+     "keyword_list": true
+    }
+   }
+  },
+  {
+   "id": "E01",
+   "category": "experience_education",
+   "title": "Software Engineer",
+   "location": "",
+   "text": "0–2 years of experience.",
+   "expect": {
+    "experience": {
+     "min_years": 0,
+     "max_years": 2
+    }
+   }
+  },
+  {
+   "id": "E02",
+   "category": "experience_education",
+   "title": "Software Engineer",
+   "location": "",
+   "text": "3+ years of backend experience.",
+   "expect": {
+    "experience": {
+     "min_years": 3,
+     "max_years": null
+    }
+   }
+  },
+  {
+   "id": "E03",
+   "category": "experience_education",
+   "title": "Software Engineer",
+   "location": "",
+   "text": "At least five years of experience managing teams.",
+   "expect": {
+    "experience": {
+     "min_years": 5
+    }
+   }
+  },
+  {
+   "id": "E04",
+   "category": "experience_education",
+   "title": "Customer Service Representative",
+   "location": "",
+   "text": "Six months of customer service experience.",
+   "expect": {
+    "experience": {
+     "min_years": 0.5
+    }
+   }
+  },
+  {
+   "id": "E05",
+   "category": "experience_education",
+   "title": "Software Engineer",
+   "location": "",
+   "text": "Three years of Python and one year of SQL.",
+   "expect": {
+    "experience": {
+     "min_years": 3,
+     "specific": {
+      "Python": 3,
+      "SQL": 1
+     }
+    }
+   }
+  },
+  {
+   "id": "E06",
+   "category": "experience_education",
+   "title": "Software Engineer",
+   "location": "",
+   "text": "Five years overall, including two years in cloud infrastructure.",
+   "expect": {
+    "experience": {
+     "min_years": 5,
+     "specific": {
+      "cloud infrastructure": 2
+     }
+    }
+   }
+  },
+  {
+   "id": "E07",
+   "category": "experience_education",
+   "title": "Software Engineering Intern",
+   "location": "",
+   "text": "Currently pursuing a bachelor's degree in computer science or a related field with a minimum 3.0 GPA.",
+   "expect": {
+    "education": {
+     "level": "bachelor",
+     "required": true,
+     "status": "pursuing",
+     "majors": [
+      "computer science"
+     ],
+     "min_gpa": 3.0
+    },
+    "eligibility": {
+     "enrollment_required": true
+    }
+   }
+  },
+  {
+   "id": "E08",
+   "category": "experience_education",
+   "title": "Data Scientist",
+   "location": "",
+   "text": "Master's degree in Statistics, Mathematics or Economics preferred.",
+   "expect": {
+    "education": {
+     "level": "master",
+     "required": "preferred",
+     "majors": [
+      "statistics",
+      "mathematics",
+      "economics"
+     ]
+    }
+   }
+  },
+  {
+   "id": "E09",
+   "category": "experience_education",
+   "title": "Summer Intern",
+   "location": "",
+   "text": "Must be enrolled in a bachelor's program and returning to school in the fall.",
+   "expect": {
+    "education": {
+     "level": "bachelor",
+     "status": "pursuing",
+     "returning_student": true
+    },
+    "eligibility": {
+     "enrollment_required": true
+    }
+   }
+  },
+  {
+   "id": "E10",
+   "category": "experience_education",
+   "title": "Associate",
+   "location": "",
+   "text": "Recent graduates welcome; no experience necessary.",
+   "expect": {
+    "experience": {
+     "optional": true,
+     "level": "new_grad",
+     "min_years": null
+    }
+   }
+  },
+  {
+   "id": "S01",
+   "category": "salary",
+   "title": "Software Engineer",
+   "location": "Baltimore, MD",
+   "text": "Pay: $25 per hour.",
+   "expect": {
+    "compensation": [
+     {
+      "kind": "salary",
+      "min": 25,
+      "max": 25,
+      "period": "hour",
+      "currency": "USD"
+     }
+    ]
+   }
+  },
+  {
+   "id": "S02",
+   "category": "salary",
+   "title": "Software Engineer",
+   "location": "Austin, TX",
+   "text": "$20–$30/hour depending on experience.",
+   "expect": {
+    "compensation": [
+     {
+      "kind": "salary",
+      "min": 20,
+      "max": 30,
+      "period": "hour",
+      "currency": "USD"
+     }
+    ]
+   }
+  },
+  {
+   "id": "S03",
+   "category": "salary",
+   "title": "Software Engineer",
+   "location": "Remote (US)",
+   "text": "Salary: $70,000–$95,000 annually.",
+   "expect": {
+    "compensation": [
+     {
+      "kind": "salary",
+      "min": 70000,
+      "max": 95000,
+      "period": "year",
+      "currency": "USD"
+     }
+    ]
+   }
+  },
+  {
+   "id": "S04",
+   "category": "salary",
+   "title": "Software Engineer",
+   "location": "Seattle, WA",
+   "text": "Base salary $80k–$110k.",
+   "expect": {
+    "compensation": [
+     {
+      "kind": "salary",
+      "min": 80000,
+      "max": 110000,
+      "period": "year",
+      "currency": "USD"
+     }
+    ]
+   }
+  },
+  {
+   "id": "S05",
+   "category": "salary",
+   "title": "Research Intern",
+   "location": "Boston, MA",
+   "text": "This summer internship includes an $8,000 stipend.",
+   "expect": {
+    "compensation": [
+     {
+      "kind": "stipend",
+      "min": 8000,
+      "max": 8000,
+      "period": "total",
+      "currency": "USD"
+     }
+    ]
+   }
+  },
+  {
+   "id": "S06",
+   "category": "salary",
+   "title": "Software Engineer",
+   "location": "London, UK",
+   "text": "Salary: £35,000 per year.",
+   "expect": {
+    "compensation": [
+     {
+      "kind": "salary",
+      "min": 35000,
+      "max": 35000,
+      "period": "year",
+      "currency": "GBP"
+     }
+    ]
+   }
+  },
+  {
+   "id": "S07",
+   "category": "salary",
+   "title": "Software Engineer",
+   "location": "Berlin, Germany",
+   "text": "Compensation: €4,000 per month.",
+   "expect": {
+    "compensation": [
+     {
+      "kind": "salary",
+      "min": 4000,
+      "max": 4000,
+      "period": "month",
+      "currency": "EUR"
+     }
+    ]
+   }
+  },
+  {
+   "id": "S08",
+   "category": "salary",
+   "title": "Software Engineer",
+   "location": "Toronto, ON",
+   "text": "CAD 65,000 annually.",
+   "expect": {
+    "compensation": [
+     {
+      "kind": "salary",
+      "min": 65000,
+      "max": 65000,
+      "period": "year",
+      "currency": "CAD"
+     }
+    ]
+   }
+  },
+  {
+   "id": "S09",
+   "category": "salary",
+   "title": "Software Engineer",
+   "location": "New York, NY",
+   "text": "Salary $120,000 - $140,000 plus a $10,000 signing bonus and 401(k) match.",
+   "expect": {
+    "compensation": [
+     {
+      "kind": "salary",
+      "min": 120000,
+      "max": 140000,
+      "period": "year",
+      "currency": "USD"
+     }
+    ]
+   }
+  },
+  {
+   "id": "S10",
+   "category": "salary",
+   "title": "Volunteer Intern",
+   "location": "Remote",
+   "text": "This is an unpaid volunteer internship.",
+   "expect": {
+    "compensation": [
+     {
+      "kind": "unpaid",
+      "min": null,
+      "max": null,
+      "period": null,
+      "currency": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "Y01",
+   "category": "eligibility",
+   "title": "Software Engineer",
+   "location": "",
+   "text": "Applicants must be authorized to work in the United States.",
+   "expect": {
+    "eligibility": {
+     "work_authorization_required": true,
+     "sponsorship": "not_stated",
+     "citizenship_required": null
+    }
+   }
+  },
+  {
+   "id": "Y02",
+   "category": "eligibility",
+   "title": "Software Engineer",
+   "location": "",
+   "text": "We cannot provide sponsorship now or in the future.",
+   "expect": {
+    "eligibility": {
+     "sponsorship": "no_sponsorship",
+     "no_future_sponsorship": true
+    }
+   }
+  },
+  {
+   "id": "Y03",
+   "category": "eligibility",
+   "title": "Software Engineer",
+   "location": "",
+   "text": "Visa sponsorship may be available.",
+   "expect": {
+    "eligibility": {
+     "sponsorship": "may_sponsor"
+    }
+   }
+  },
+  {
+   "id": "Y04",
+   "category": "eligibility",
+   "title": "Software Engineer",
+   "location": "",
+   "text": "Candidates using CPT or OPT may apply.",
+   "expect": {
+    "eligibility": {
+     "cpt_opt": "accepted",
+     "sponsorship": "not_stated"
+    }
+   }
+  },
+  {
+   "id": "Y05",
+   "category": "eligibility",
+   "title": "Software Engineer",
+   "location": "",
+   "text": "US citizenship is required.",
+   "expect": {
+    "eligibility": {
+     "citizenship_required": true,
+     "work_authorization_required": null
+    }
+   }
+  },
+  {
+   "id": "Y06",
+   "category": "eligibility",
+   "title": "Software Engineer",
+   "location": "",
+   "text": "Must be a U.S. citizen or permanent resident.",
+   "expect": {
+    "eligibility": {
+     "citizenship_required": true,
+     "permanent_residents_accepted": true
+    }
+   }
+  },
+  {
+   "id": "Y07",
+   "category": "eligibility",
+   "title": "Software Engineer",
+   "location": "",
+   "text": "This role requires an active Secret clearance.",
+   "expect": {
+    "eligibility": {
+     "clearance": "Secret (active)"
+    }
+   }
+  },
+  {
+   "id": "Y08",
+   "category": "eligibility",
+   "title": "Software Engineer",
+   "location": "",
+   "text": "Due to export control regulations (ITAR), applicants must be U.S. persons.",
+   "expect": {
+    "eligibility": {
+     "export_control": true,
+     "citizenship_required": null
+    }
+   }
+  },
+  {
+   "id": "Y09",
+   "category": "eligibility",
+   "title": "Student Assistant",
+   "location": "",
+   "text": "Applicants must be currently enrolled students.",
+   "expect": {
+    "eligibility": {
+     "enrollment_required": true
+    }
+   }
+  },
+  {
+   "id": "Y10",
+   "category": "eligibility",
+   "title": "Software Engineer",
+   "location": "",
+   "text": "Must be authorized to work in the U.S. without current or future sponsorship.",
+   "expect": {
+    "eligibility": {
+     "work_authorization_required": true,
+     "sponsorship": "no_sponsorship",
+     "no_future_sponsorship": true
+    }
+   }
+  }
+ ]
+}

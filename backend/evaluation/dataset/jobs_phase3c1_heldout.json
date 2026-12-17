@@ -1,0 +1,352 @@
+{
+ "_about": "Phase 3C.1 synthetic job postings (HELD OUT): technical and nontechnical families, HTML, short and long postings, boilerplate. Same format as jobs.json, plus 'family'. Written by hand; same author as the code. Frozen before the 3C.1 rules were tuned: hashes pinned in test_matching_baseline.py.",
+ "jobs": [
+  {
+   "id": "K01",
+   "family": "software",
+   "title": "Backend Engineer, Logistics",
+   "company": "Example Freight Grid",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/k01",
+   "description_lines": [
+    "Example Freight Grid is a 120-person logistics startup.",
+    "In this role you'll build GraphQL services in Python with FastAPI and maintain our Redis caches.",
+    "You bring:",
+    "* At least three years of experience shipping production APIs",
+    "* Solid knowledge of PostgreSQL",
+    "* A BS in computer science, or comparable professional experience",
+    "Extra credit: experience with Kafka.",
+    "We're remote-first, but you must live within the United States.",
+    "Base pay: $125,000 to $150,000 per year.",
+    "We are unable to sponsor or take over sponsorship of employment visas at this time."
+   ]
+  },
+  {
+   "id": "K02",
+   "family": "data",
+   "title": "Junior Data Analyst – Public Health",
+   "company": "Example County Health Partners",
+   "location": "Atlanta, GA",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/k02",
+   "description_lines": [
+    "Junior Data Analyst – Public Health",
+    "The basics:",
+    "- Comfortable writing SQL",
+    "- Advanced Excel (pivot tables, lookups)",
+    "- 0-1 years of experience; recent graduates encouraged",
+    "Even better if you have:",
+    "- Experience with R or Python",
+    "- Tableau",
+    "Hours: Monday–Friday, full-time, in our Atlanta, GA office.",
+    "Starting salary $52,000."
+   ]
+  },
+  {
+   "id": "K03",
+   "family": "ai",
+   "title": "ML Platform Engineer",
+   "company": "Example Gradient Works",
+   "location": "Cambridge, MA",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/k03",
+   "description_lines": [
+    "<p><strong>Who we are</strong></p>",
+    "<p>Example Gradient Works builds tools that help hospitals evaluate clinical models. Our platform runs on Google Cloud and is written mostly in Python.</p>",
+    "<p><strong>What you will do</strong></p>",
+    "<ul><li>Design model evaluation pipelines</li><li>Serve models with Docker and Kubernetes</li></ul>",
+    "<p><strong>Must have</strong></p>",
+    "<ul><li>4+ years with Python</li><li>Experience deploying machine learning models</li></ul>",
+    "<p><strong>Good to have</strong></p>",
+    "<ul><li>Vertex AI</li><li>MLflow</li></ul>",
+    "<p>Hybrid (Tuesdays and Thursdays in our Cambridge, MA office). Full-time.</p>",
+    "<p>Compensation: $170K–$200K.</p>"
+   ]
+  },
+  {
+   "id": "K04",
+   "family": "finance",
+   "title": "Seasonal Tax Preparer",
+   "company": "Example Main Street Tax",
+   "location": "Dover, DE",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/k04",
+   "description_lines": [
+    "Seasonal Tax Preparer (January–April)",
+    "Prepare individual returns and explain them to clients in plain language.",
+    "IRS PTIN required before the start date. Prior tax preparation experience is a plus but not required.",
+    "Part-time or full-time schedules. Onsite in Dover, DE.",
+    "$20–$28 per hour based on experience, plus a $500 end-of-season bonus."
+   ]
+  },
+  {
+   "id": "K05",
+   "family": "security",
+   "title": "Security Engineer – Cleared",
+   "company": "Example Bastion Federal",
+   "location": "Fort Meade, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/k05",
+   "description_lines": [
+    "Security Engineer – Cleared",
+    "Active TS/SCI clearance with polygraph required.",
+    "Responsibilities: harden Linux servers, manage identity and access management policies, and tune Splunk alerts.",
+    "Qualifications: 6+ years in network security; experience with vulnerability management tools.",
+    "Applicants must be U.S. citizens.",
+    "Onsite at our Fort Meade, MD facility. Occasional travel (10%)."
+   ]
+  },
+  {
+   "id": "K06",
+   "family": "apprenticeship",
+   "title": "Electrical Apprentice",
+   "company": "Example Keystone Electric",
+   "location": "Lancaster, PA",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/k06",
+   "description_lines": [
+    "Electrical Apprentice – 4-year program",
+    "Earn while you learn: apprentices start at $19/hour with raises every six months.",
+    "Requirements: high school diploma, valid driver's license, ability to lift 60 lbs.",
+    "No prior experience required.",
+    "Must reside within 30 miles of Lancaster, PA.",
+    "Full-time, onsite at job sites."
+   ]
+  },
+  {
+   "id": "K07",
+   "family": "frontend",
+   "title": "Frontend Engineer, Design Systems",
+   "company": "Example Northwind Software",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/k07",
+   "description_lines": [
+    "Frontend Engineer, Design Systems",
+    "You'll own our component library, written in TypeScript with Vue.",
+    "Strong JavaScript is a must; experience with Vue or React would be great.",
+    "We don't expect any backend experience, and Node.js is not required.",
+    "Bonus: accessibility audits.",
+    "Fully remote (Canada or US).",
+    "Salary: $110,000-$130,000 USD."
+   ]
+  },
+  {
+   "id": "K08",
+   "family": "software",
+   "title": "2027 Technology Analyst Program",
+   "company": "Example First Carolina Bank",
+   "location": "Charlotte, NC",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/k08",
+   "description_lines": [
+    "2027 Technology Analyst Program (new graduates)",
+    "For students graduating between May and August 2027 with a bachelor's degree in any STEM field.",
+    "Minimum cumulative GPA: 3.2.",
+    "You'll rotate through teams using Java, SQL and Excel.",
+    "Full-time, starting July 2027. Hybrid in Charlotte, NC.",
+    "Must be authorized to work in the United States. We will not sponsor now or in the future."
+   ]
+  },
+  {
+   "id": "K09",
+   "family": "retail",
+   "title": "Retail Sales Associate",
+   "company": "Example Corner Outfitters",
+   "location": "Towson, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/k09",
+   "description_lines": [
+    "Retail Sales Associate",
+    "Greet customers, run the register and restock shelves.",
+    "Our parent company reported $3.4 billion in revenue last year.",
+    "We offer employee discounts and a 401(k) with a 4% match.",
+    "Flexible part-time hours. Onsite in Towson, MD."
+   ]
+  },
+  {
+   "id": "K10",
+   "family": "data_engineering",
+   "title": "Senior Data Platform Engineer",
+   "company": "Example Tidal Data",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/k10",
+   "description_lines": [
+    "Senior Data Platform Engineer",
+    "Requirements: 7+ years in data engineering, expert SQL, and production experience with Kafka.",
+    "Preferred: Hadoop or Spark.",
+    "Search tags: Snowflake BigQuery Databricks Airflow dbt Python Java Scala",
+    "Remote, US time zones.",
+    "Salary: $175,000 - $205,000 + equity."
+   ]
+  },
+  {
+   "id": "K11",
+   "family": "research",
+   "title": "Undergraduate Research Assistant – Neuroscience Lab",
+   "company": "Example Harbor University",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/k11",
+   "description_lines": [
+    "Undergraduate Research Assistant – Neuroscience Lab",
+    "Run experiments, analyze data in MATLAB and keep lab notebooks.",
+    "Open only to currently enrolled undergraduates with at least two semesters remaining.",
+    "8–12 hours per week, $16/hour.",
+    "Onsite in Baltimore, MD."
+   ]
+  },
+  {
+   "id": "K12",
+   "family": "devops",
+   "title": "Cloud Engineer",
+   "company": "Example Summit Federal IT",
+   "location": "Reston, VA",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/k12",
+   "description_lines": [
+    "Cloud Engineer",
+    "Required: hands-on experience with AWS or Azure, plus Terraform.",
+    "Three years of cloud experience or a master's degree in a related field.",
+    "Nice to have: Kubernetes, CI/CD.",
+    "Hybrid, 3 days in our Reston, VA office.",
+    "$130,000–$150,000 per year."
+   ]
+  },
+  {
+   "id": "K13",
+   "family": "customer_support",
+   "title": "Customer Support Representative",
+   "company": "Example Lakeshore Utilities",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/k13",
+   "description_lines": [
+    "Customer Support Representative — 4-month temporary assignment",
+    "Answer billing questions by phone and email; log calls in Zendesk.",
+    "Strong communication skills required.",
+    "Remote within Ohio, Kentucky or Indiana.",
+    "Pay: $18/hr."
+   ],
+   "search_details": {
+    "contract_type": "permanent"
+   }
+  },
+  {
+   "id": "K14",
+   "family": "software",
+   "title": "Software Engineer (Java)",
+   "company": "Example Thames Trading",
+   "location": "London, UK",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/k14",
+   "description_lines": [
+    "Software Engineer (Java)",
+    "You will build trading tools in Java 21 and Kotlin.",
+    "Essential: 3+ years of Java; Spring Boot.",
+    "Desirable: Kafka.",
+    "Hybrid – 2 days per week in our London office.",
+    "Salary £70,000–£85,000 plus bonus.",
+    "Applicants must have the right to work in the UK; we cannot offer visa sponsorship."
+   ]
+  },
+  {
+   "id": "K15",
+   "family": "education",
+   "title": "Summer Coding Camp Counselor",
+   "company": "Example Bayside Youth Camps",
+   "location": "Annapolis, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/k15",
+   "description_lines": [
+    "Summer Coding Camp Counselor",
+    "Teach kids ages 10–14 to build games in Scratch and Python.",
+    "Must be 18 or older and currently enrolled in college.",
+    "Seasonal (June 15 – August 10).",
+    "Counselors receive a $3,500 stipend for the summer, plus housing.",
+    "Onsite in Annapolis, MD."
+   ]
+  },
+  {
+   "id": "K16",
+   "family": "business",
+   "title": "Business Analyst, Payments",
+   "company": "Example Maple Payments",
+   "location": "Toronto, ON",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/k16",
+   "description_lines": [
+    "Business Analyst, Payments",
+    "Gather requirements, write user stories in Jira and build reports in Power BI.",
+    "2+ years of business analysis experience; SQL is an asset.",
+    "Hybrid in Toronto. Salary: $85,000–$95,000.",
+    "Must be legally entitled to work in Canada."
+   ]
+  },
+  {
+   "id": "K17",
+   "family": "software",
+   "title": "QA Automation Engineer",
+   "company": "Example Triangle Devices",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/k17",
+   "description_lines": [
+    "QA Automation Engineer",
+    "This role is 100% onsite in our Durham, NC lab.",
+    "Write automated tests in Python with Pytest and Selenium.",
+    "Required: 2+ years of test automation experience.",
+    "Contract, 6 months, with possible extension.",
+    "$45–$55/hour."
+   ]
+  },
+  {
+   "id": "K18",
+   "family": "ai",
+   "title": "AI Research Intern",
+   "company": "Example Cascade AI",
+   "location": "Seattle, WA",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/k18",
+   "description_lines": [
+    "AI Research Intern (Summer 2027)",
+    "Work with our research team on retrieval-augmented generation and LLM evaluation.",
+    "Must be pursuing a PhD or master's in computer science or a related field.",
+    "Strong Python and PyTorch; publications preferred.",
+    "Interns on CPT or OPT are eligible, and we sponsor visas for return offers when possible.",
+    "Hybrid in Seattle, WA. $55/hour."
+   ]
+  },
+  {
+   "id": "K19",
+   "family": "business",
+   "title": "Project Coordinator, Construction",
+   "company": "Example Tidewater Builders",
+   "location": "Norfolk, VA",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/k19",
+   "description_lines": [
+    "Project Coordinator, Construction",
+    "Coordinate schedules, budgets and subcontractor meetings for hospital projects worth up to $50 million.",
+    "Requirements: 2 years of project management experience, proficiency in Microsoft 365, excellent communication.",
+    "Relocation to Norfolk, VA is required; the company offers a relocation package.",
+    "Travel to job sites up to 40% of the time.",
+    "Salary $62,000–$70,000 annually."
+   ]
+  },
+  {
+   "id": "K20",
+   "family": "software",
+   "title": "Python Developer",
+   "company": "Example Quick Build LLC",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/k20",
+   "description_lines": [
+    "Python dev needed ASAP. Django + Postgres. $40/hr. 1099 contract."
+   ]
+  }
+ ]
+}

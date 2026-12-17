@@ -1,0 +1,774 @@
+{
+ "_about": "Phase 3C.1 skill-name cases (development): 50 normalization cases (canonical names, aliases, versions) and 25 ambiguous or misleading cases. Labels written by hand following phase3c1_label_guide.md, before the 3C.1 catalog and rules existed. Same author as the code: not an independent evaluation. May be used while writing rules.",
+ "cases": [
+  {
+   "id": "N001",
+   "kind": "normalization",
+   "text": "Strong Python and SQL skills.",
+   "must_detect": [
+    "Python",
+    "SQL"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N002",
+   "kind": "normalization",
+   "text": "Build services in Java 17 with Spring Boot.",
+   "must_detect": [
+    "Java",
+    "Spring Boot"
+   ],
+   "must_not_detect": [],
+   "versions": {
+    "Java": "17"
+   }
+  },
+  {
+   "id": "N003",
+   "kind": "normalization",
+   "text": "Frontend work uses ReactJS, Redux and Tailwind.",
+   "must_detect": [
+    "React",
+    "Redux",
+    "Tailwind CSS"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N004",
+   "kind": "normalization",
+   "text": "Comfortable with TypeScript and modern JS.",
+   "must_detect": [
+    "TypeScript",
+    "JavaScript"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N005",
+   "kind": "normalization",
+   "text": "Experience with Postgres or MySQL.",
+   "must_detect": [
+    "PostgreSQL",
+    "MySQL"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N006",
+   "kind": "normalization",
+   "text": "We deploy on k8s with Terraform.",
+   "must_detect": [
+    "Kubernetes",
+    "Terraform"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N007",
+   "kind": "normalization",
+   "text": "Familiarity with GCP or Amazon Web Services.",
+   "must_detect": [
+    "Google Cloud",
+    "AWS"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N008",
+   "kind": "normalization",
+   "text": "Use sklearn, NumPy and SciPy for modelling.",
+   "must_detect": [
+    "Scikit-learn",
+    "NumPy",
+    "SciPy"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N009",
+   "kind": "normalization",
+   "text": "Streaming pipelines with Apache Kafka and Apache Airflow.",
+   "must_detect": [
+    "Kafka",
+    "Airflow"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N010",
+   "kind": "normalization",
+   "text": "Transform data in dbt and load it into Snowflake.",
+   "must_detect": [
+    "dbt",
+    "Snowflake"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N011",
+   "kind": "normalization",
+   "text": "Analysts query BigQuery and build dashboards in Power BI.",
+   "must_detect": [
+    "BigQuery",
+    "Power BI"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N012",
+   "kind": "normalization",
+   "text": "Notebooks in Jupyter; plots with Matplotlib and Seaborn.",
+   "must_detect": [
+    "Jupyter",
+    "Matplotlib",
+    "Seaborn"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N013",
+   "kind": "normalization",
+   "text": "Train neural networks in PyTorch.",
+   "must_detect": [
+    "Neural Networks",
+    "PyTorch"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N014",
+   "kind": "normalization",
+   "text": "Build retrieval-augmented generation features with embeddings and a vector database.",
+   "must_detect": [
+    "RAG",
+    "Embeddings",
+    "Vector Databases"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N015",
+   "kind": "normalization",
+   "text": "Experience with large language models and model evaluation.",
+   "must_detect": [
+    "LLMs",
+    "Model Evaluation"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N016",
+   "kind": "normalization",
+   "text": "CI/CD with Jenkins and GitHub Actions.",
+   "must_detect": [
+    "CI/CD",
+    "Jenkins",
+    "GitHub Actions"
+   ],
+   "must_not_detect": [
+    "GitHub"
+   ]
+  },
+  {
+   "id": "N017",
+   "kind": "normalization",
+   "text": "Monitor alerts in Splunk and triage incidents in our SIEM.",
+   "must_detect": [
+    "Splunk",
+    "SIEM"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N018",
+   "kind": "normalization",
+   "text": "Capture traffic with Wireshark to support network security reviews.",
+   "must_detect": [
+    "Wireshark",
+    "Network Security"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N019",
+   "kind": "normalization",
+   "text": "Own vulnerability management and incident response playbooks.",
+   "must_detect": [
+    "Vulnerability Management",
+    "Incident Response"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N020",
+   "kind": "normalization",
+   "text": "Experience with identity and access management (IAM).",
+   "must_detect": [
+    "Identity and Access Management"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N021",
+   "kind": "normalization",
+   "text": "Admin experience with Salesforce and ServiceNow.",
+   "must_detect": [
+    "Salesforce",
+    "ServiceNow"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N022",
+   "kind": "normalization",
+   "text": "Document decisions in Confluence and track work in Jira.",
+   "must_detect": [
+    "Confluence",
+    "Jira"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N023",
+   "kind": "normalization",
+   "text": "Daily use of Microsoft 365 and Google Workspace.",
+   "must_detect": [
+    "Microsoft 365",
+    "Google Workspace"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N024",
+   "kind": "normalization",
+   "text": "Strong written communication and project management skills.",
+   "must_detect": [
+    "Communication",
+    "Project Management"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N025",
+   "kind": "normalization",
+   "text": "APIs in ASP.NET on .NET 8.",
+   "must_detect": [
+    "ASP.NET",
+    ".NET"
+   ],
+   "must_not_detect": [],
+   "versions": {
+    ".NET": "8"
+   }
+  },
+  {
+   "id": "N026",
+   "kind": "normalization",
+   "text": "Data stored in DynamoDB and Cassandra.",
+   "must_detect": [
+    "DynamoDB",
+    "Cassandra"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N027",
+   "kind": "normalization",
+   "text": "Experience with Oracle and SQL Server databases.",
+   "must_detect": [
+    "Oracle Database",
+    "SQL Server"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N028",
+   "kind": "normalization",
+   "text": "Use NoSQL stores such as MongoDB and Redis.",
+   "must_detect": [
+    "NoSQL",
+    "MongoDB",
+    "Redis"
+   ],
+   "must_not_detect": [
+    "SQL"
+   ]
+  },
+  {
+   "id": "N029",
+   "kind": "normalization",
+   "text": "Build UIs in Svelte or Vue.",
+   "must_detect": [
+    "Svelte",
+    "Vue.js"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N030",
+   "kind": "normalization",
+   "text": "Style pages with Bootstrap 5, HTML5 and CSS3.",
+   "must_detect": [
+    "Bootstrap",
+    "HTML",
+    "CSS"
+   ],
+   "must_not_detect": [],
+   "versions": {
+    "Bootstrap": "5",
+    "HTML": "5",
+    "CSS": "3"
+   }
+  },
+  {
+   "id": "N031",
+   "kind": "normalization",
+   "text": "Backend in Node.js with Express.",
+   "must_detect": [
+    "Node.js",
+    "Express.js"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N032",
+   "kind": "normalization",
+   "text": "Scripts in Bash on Linux servers.",
+   "must_detect": [
+    "Bash",
+    "Linux"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N033",
+   "kind": "normalization",
+   "text": "Mobile apps in Kotlin and Swift.",
+   "must_detect": [
+    "Kotlin",
+    "Swift"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N034",
+   "kind": "normalization",
+   "text": "Legacy services in PHP and Ruby.",
+   "must_detect": [
+    "PHP",
+    "Ruby"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N035",
+   "kind": "normalization",
+   "text": "Data jobs written in Scala on Databricks.",
+   "must_detect": [
+    "Scala",
+    "Databricks"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N036",
+   "kind": "normalization",
+   "text": "Statistical analysis in R and Python.",
+   "must_detect": [
+    "R",
+    "Python"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N037",
+   "kind": "normalization",
+   "text": "Systems programming in C, C++ and Rust.",
+   "must_detect": [
+    "C",
+    "C++",
+    "Rust"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N038",
+   "kind": "normalization",
+   "text": "Game tools written in C#.",
+   "must_detect": [
+    "C#"
+   ],
+   "must_not_detect": [
+    "C"
+   ]
+  },
+  {
+   "id": "N039",
+   "kind": "normalization",
+   "text": "Experience with Golang microservices.",
+   "must_detect": [
+    "Go"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N040",
+   "kind": "normalization",
+   "text": "Hands-on with Hadoop and Spark clusters.",
+   "must_detect": [
+    "Hadoop",
+    "Spark"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N041",
+   "kind": "normalization",
+   "text": "Build ETL jobs and data pipelines.",
+   "must_detect": [
+    "ETL",
+    "Data Pipelines"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N042",
+   "kind": "normalization",
+   "text": "Dashboards in Tableau and Excel.",
+   "must_detect": [
+    "Tableau",
+    "Excel"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N043",
+   "kind": "normalization",
+   "text": "Deep learning with TensorFlow 2 and Keras.",
+   "must_detect": [
+    "Deep Learning",
+    "TensorFlow",
+    "Keras"
+   ],
+   "must_not_detect": [],
+   "versions": {
+    "TensorFlow": "2"
+   }
+  },
+  {
+   "id": "N044",
+   "kind": "normalization",
+   "text": "NLP and computer vision projects.",
+   "must_detect": [
+    "NLP",
+    "Computer Vision"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N045",
+   "kind": "normalization",
+   "text": "Generative AI prototypes using the OpenAI API.",
+   "must_detect": [
+    "Generative AI",
+    "OpenAI API"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N046",
+   "kind": "normalization",
+   "text": "Containers with Docker on Azure.",
+   "must_detect": [
+    "Docker",
+    "Azure"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N047",
+   "kind": "normalization",
+   "text": "Version control with Git.",
+   "must_detect": [
+    "Git"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N048",
+   "kind": "normalization",
+   "text": "GraphQL and REST APIs for partners.",
+   "must_detect": [
+    "GraphQL",
+    "REST API"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "N049",
+   "kind": "normalization",
+   "text": "Python 3.11 and FastAPI.",
+   "must_detect": [
+    "Python",
+    "FastAPI"
+   ],
+   "must_not_detect": [],
+   "versions": {
+    "Python": "3.11"
+   }
+  },
+  {
+   "id": "N050",
+   "kind": "normalization",
+   "text": "SAP and Excel reporting for finance.",
+   "must_detect": [
+    "SAP",
+    "Excel"
+   ],
+   "must_not_detect": []
+  },
+  {
+   "id": "A001",
+   "kind": "ambiguous",
+   "text": "We need a JavaScript developer.",
+   "must_detect": [
+    "JavaScript"
+   ],
+   "must_not_detect": [
+    "Java"
+   ]
+  },
+  {
+   "id": "A002",
+   "kind": "ambiguous",
+   "text": "Ship React Native apps.",
+   "must_detect": [
+    "React Native"
+   ],
+   "must_not_detect": [
+    "React"
+   ]
+  },
+  {
+   "id": "A003",
+   "kind": "ambiguous",
+   "text": "Experience with NoSQL databases.",
+   "must_detect": [
+    "NoSQL"
+   ],
+   "must_not_detect": [
+    "SQL"
+   ]
+  },
+  {
+   "id": "A004",
+   "kind": "ambiguous",
+   "text": "Write C# services.",
+   "must_detect": [
+    "C#"
+   ],
+   "must_not_detect": [
+    "C",
+    "C++"
+   ]
+  },
+  {
+   "id": "A005",
+   "kind": "ambiguous",
+   "text": "Pipelines in GitHub Actions.",
+   "must_detect": [
+    "GitHub Actions"
+   ],
+   "must_not_detect": [
+    "GitHub"
+   ]
+  },
+  {
+   "id": "A006",
+   "kind": "ambiguous",
+   "text": "Go to the second floor for the interview.",
+   "must_detect": [],
+   "must_not_detect": [
+    "Go"
+   ]
+  },
+  {
+   "id": "A007",
+   "kind": "ambiguous",
+   "text": "Our R&D team reviews proposals.",
+   "must_detect": [],
+   "must_not_detect": [
+    "R"
+   ]
+  },
+  {
+   "id": "A008",
+   "kind": "ambiguous",
+   "text": "Offices across the Rust Belt.",
+   "must_detect": [],
+   "must_not_detect": [
+    "Rust"
+   ]
+  },
+  {
+   "id": "A009",
+   "kind": "ambiguous",
+   "text": "Excel at teamwork and deadlines.",
+   "must_detect": [],
+   "must_not_detect": [
+    "Excel"
+   ]
+  },
+  {
+   "id": "A010",
+   "kind": "ambiguous",
+   "text": "Spark curiosity in young learners.",
+   "must_detect": [],
+   "must_not_detect": [
+    "Spark"
+   ]
+  },
+  {
+   "id": "A011",
+   "kind": "ambiguous",
+   "text": "Improve test coverage and storage costs.",
+   "must_detect": [],
+   "must_not_detect": [
+    "RAG"
+   ]
+  },
+  {
+   "id": "A012",
+   "kind": "ambiguous",
+   "text": "Build ASP.NET pages.",
+   "must_detect": [
+    "ASP.NET"
+   ],
+   "must_not_detect": [
+    ".NET"
+   ]
+  },
+  {
+   "id": "A013",
+   "kind": "ambiguous",
+   "text": "Each node in the graph stores a weight.",
+   "must_detect": [],
+   "must_not_detect": [
+    "Node.js"
+   ]
+  },
+  {
+   "id": "A014",
+   "kind": "ambiguous",
+   "text": "Snowflake-shaped decorations for the winter event.",
+   "must_detect": [],
+   "must_not_detect": [
+    "Snowflake"
+   ]
+  },
+  {
+   "id": "A015",
+   "kind": "ambiguous",
+   "text": "Mr. Jenkins will meet you at reception.",
+   "must_detect": [],
+   "must_not_detect": [
+    "Jenkins"
+   ]
+  },
+  {
+   "id": "A016",
+   "kind": "ambiguous",
+   "text": "Maple sap collection on weekends.",
+   "must_detect": [],
+   "must_not_detect": [
+    "SAP"
+   ]
+  },
+  {
+   "id": "A017",
+   "kind": "ambiguous",
+   "text": "A confluence of market factors drove growth.",
+   "must_detect": [],
+   "must_not_detect": [
+    "Confluence"
+   ]
+  },
+  {
+   "id": "A018",
+   "kind": "ambiguous",
+   "text": "Please express interest by Friday.",
+   "must_detect": [],
+   "must_not_detect": [
+    "Express.js"
+   ]
+  },
+  {
+   "id": "A019",
+   "kind": "ambiguous",
+   "text": "We value a swift response to customers.",
+   "must_detect": [],
+   "must_not_detect": [
+    "Swift"
+   ]
+  },
+  {
+   "id": "A020",
+   "kind": "ambiguous",
+   "text": "Measure 500 ml of solution.",
+   "must_detect": [],
+   "must_not_detect": [
+    "Machine Learning"
+   ]
+  },
+  {
+   "id": "A021",
+   "kind": "ambiguous",
+   "text": "Plan the company bash for December.",
+   "must_detect": [],
+   "must_not_detect": [
+    "Bash"
+   ]
+  },
+  {
+   "id": "A022",
+   "kind": "ambiguous",
+   "text": "Spring break schedules vary.",
+   "must_detect": [],
+   "must_not_detect": [
+    "Spring Boot"
+   ]
+  },
+  {
+   "id": "A023",
+   "kind": "ambiguous",
+   "text": "Pandas at the zoo need daily care.",
+   "must_detect": [],
+   "must_not_detect": [
+    "Pandas"
+   ]
+  },
+  {
+   "id": "A024",
+   "kind": "ambiguous",
+   "text": "Our go-live date is in May.",
+   "must_detect": [],
+   "must_not_detect": [
+    "Go"
+   ]
+  },
+  {
+   "id": "A025",
+   "kind": "ambiguous",
+   "text": "Go is important to us.",
+   "must_detect": [],
+   "must_not_detect": [
+    "Go"
+   ],
+   "ambiguous": [
+    "Go"
+   ]
+  }
+ ]
+}

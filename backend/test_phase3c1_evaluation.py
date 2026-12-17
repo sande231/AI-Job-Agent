@@ -1,0 +1,97 @@
+"""
+Phase 3C.1 evaluation data: frozen held-out files, dataset sizes and label
+shape.
+
+The held-out files were written by hand, following
+evaluation/ground_truth/phase3c1_label_guide.md, before the Phase 3C.1 catalog
+and requirement rules were written. Their hashes are pinned here so a later
+change to make the numbers look better shows up as a failing test.
+"""
+
+import hashlib
+from pathlib import Path
+
+import pytest
+
+from evaluation import dataset
+
+
+EVALUATION = Path(__file__).resolve().parent / "evaluation"
+
+PHASE3C1_HELD_OUT_SHA256 = {
+    "dataset/jobs_phase3c1_heldout.json": "be77f3384c101555bd9c2b8195a55c608470f96120c40a375ed1d64a179a2812",
+    "ground_truth/job_requirements_phase3c1_heldout.json": "671dcdb6642ccf267348019cd5104d3a95a4ff1a59048b6b79336d00b1950b4b",
+    "ground_truth/skill_cases_phase3c1_heldout.json": "dc4201362b2c89eae70e3b254f5775509aa8288fd5d106816fdc1c6c20d54aa2",
+    "ground_truth/requirement_cases_phase3c1_heldout.json": "651f2f6fabd580de3261a15231e97bd3c1d5ffe8bd20e92994bf4b95464f1b5b",
+    # The conventions the labels follow are frozen with them.
+    "ground_truth/phase3c1_label_guide.md": "c7a9c5db83e1a25f03dd77b72aeef374ee2ee731e55374b10d482d4d465a1a8f",
+}
+
+REQUIREMENT_CATEGORIES = {"alternatives", "negation", "experience_education", "salary", "eligibility"}
+SKILL_CLASSES = {"required", "preferred", "responsibility", "company", "not_required", "informational"}
+
+
+def test_phase3c1_held_out_files_are_unchanged():
+    for name, digest in PHASE3C1_HELD_OUT_SHA256.items():
+        assert hashlib.sha256((EVALUATION / name).read_bytes()).hexdigest() == digest, name
+
+
+def test_phase3c1_dataset_sizes_meet_the_brief():
+    skills = dataset.skill_cases_phase3c1("dev") + dataset.skill_cases_phase3c1("heldout")
+    snippets = dataset.requirement_cases_phase3c1("dev") + dataset.requirement_cases_phase3c1("heldout")
+    jobs = dataset.jobs_phase3c1("dev") + dataset.jobs_phase3c1("heldout")
+
+    assert sum(case["kind"] == "normalization" for case in skills) == 100
+    assert sum(case["kind"] == "ambiguous" for case in skills) == 50
+    assert len(jobs) == 40
+
+    for category in REQUIREMENT_CATEGORIES:
+        assert sum(case["category"] == category for case in snippets) == 20, category
+
+
+def test_phase3c1_ids_are_unique_and_splits_do_not_share_text():
+    for loader in (dataset.skill_cases_phase3c1, dataset.requirement_cases_phase3c1):
+        dev, held_out = loader("dev"), loader("heldout")
+        ids = [case["id"] for case in dev + held_out]
+        assert len(ids) == len(set(ids))
+        assert not {case["text"] for case in dev} & {case["text"] for case in held_out}
+
+    dev_jobs, held_out_jobs = dataset.jobs_phase3c1("dev"), dataset.jobs_phase3c1("heldout")
+    assert not {job["id"] for job in dev_jobs} & {job["id"] for job in held_out_jobs}
+    earlier = {job["description"] for job in dataset.jobs() + dataset.jobs_phase3c()}
+    assert all(job["description"] not in earlier for job in dev_jobs + held_out_jobs)
+    assert not {job["description"] for job in dev_jobs} & {job["description"] for job in held_out_jobs}
+
+
+@pytest.mark.parametrize("split", dataset.PHASE3C1_SPLITS)
+def test_phase3c1_every_job_is_fully_labelled(split):
+    jobs = dataset.jobs_phase3c1(split)
+    truth = dataset.job_requirements_phase3c1(split)
+
+    assert {job["id"] for job in jobs} == set(truth)
+
+    for job in jobs:
+        label = truth[job["id"]]
+        assert set(label["skills"]) == SKILL_CLASSES, job["id"]
+        # A skill has one class: the strongest one the posting gives it.
+        named = [skill for skills in label["skills"].values() for skill in skills]
+        assert len(named) == len(set(named)), job["id"]
+        assert label["family"] == job["family"]
+        assert job["job_url"].startswith("https://jobs.example.com/")
+
+
+def test_phase3c1_covers_technical_and_nontechnical_jobs_and_formats():
+    jobs = dataset.jobs_phase3c1("dev") + dataset.jobs_phase3c1("heldout")
+    nontechnical = {"marketing", "warehouse", "finance", "retail", "customer_support",
+                    "apprenticeship", "education", "business"}
+
+    assert len({job["family"] for job in jobs}) >= 15
+    assert sum(job["family"] in nontechnical for job in jobs) >= 10
+    assert any("<li>" in job["description"] for job in jobs)
+    assert any(len(job["description"]) > 8000 for job in jobs)
+    assert any(len(job["description"]) < 120 for job in jobs)
+
+
+def test_unknown_phase3c1_split_is_refused():
+    with pytest.raises(ValueError):
+        dataset.jobs_phase3c1("test")

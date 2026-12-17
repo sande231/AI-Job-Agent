@@ -1,0 +1,1483 @@
+{
+ "_about": "Hand-written expected facts for jobs_phase3c1_dev.json, following phase3c1_label_guide.md. Every field is listed; absent facts are null / [] / not_stated. May be used while writing rules.",
+ "jobs": {
+  "D01": {
+   "skills": {
+    "required": [
+     "Docker"
+    ],
+    "preferred": [
+     "Kafka"
+    ],
+    "responsibility": [
+     "REST API",
+     "Java",
+     "Spring Boot",
+     "PostgreSQL"
+    ],
+    "company": [
+     "AWS",
+     "GitHub Actions"
+    ],
+    "not_required": [],
+    "informational": []
+   },
+   "groups": [
+    {
+     "type": "alternative",
+     "options": [
+      {
+       "degree": "bachelor"
+      },
+      {
+       "experience": "equivalent"
+      }
+     ]
+    }
+   ],
+   "experience": {
+    "min_years": 3,
+    "max_years": null,
+    "level": null,
+    "specific": {},
+    "optional": null,
+    "internship_experience": null
+   },
+   "education": {
+    "level": "bachelor",
+    "required": "or_equivalent_experience",
+    "status": null,
+    "majors": [
+     "computer science"
+    ],
+    "min_gpa": null,
+    "returning_student": false
+   },
+   "graduation_window": null,
+   "employment_types": [
+    "Full-time"
+   ],
+   "work_arrangements": [
+    "Hybrid"
+   ],
+   "location": {
+    "restrictions": [],
+    "office_days": 3,
+    "relocation": null,
+    "travel": null
+   },
+   "compensation": [
+    {
+     "kind": "salary",
+     "min": 115000,
+     "max": 135000,
+     "period": "year",
+     "currency": "USD"
+    }
+   ],
+   "eligibility": {
+    "work_authorization_required": true,
+    "sponsorship": "no_sponsorship",
+    "no_future_sponsorship": null,
+    "citizenship_required": null,
+    "permanent_residents_accepted": null,
+    "clearance": null,
+    "export_control": null,
+    "cpt_opt": null,
+    "enrollment_required": null
+   },
+   "conflicts": [],
+   "ignored": {
+    "keyword_list": false,
+    "instructions_to_ai": false
+   },
+   "family": "software"
+  },
+  "D02": {
+   "skills": {
+    "required": [
+     "SQL",
+     "Excel"
+    ],
+    "preferred": [
+     "Power BI",
+     "Tableau",
+     "Communication"
+    ],
+    "responsibility": [
+     "Python"
+    ],
+    "company": [],
+    "not_required": [],
+    "informational": []
+   },
+   "groups": [
+    {
+     "type": "any",
+     "items": [
+      "Power BI",
+      "Tableau"
+     ],
+     "class": "preferred"
+    }
+   ],
+   "experience": {
+    "min_years": null,
+    "max_years": null,
+    "level": null,
+    "specific": {},
+    "optional": null,
+    "internship_experience": null
+   },
+   "education": {
+    "level": "bachelor",
+    "required": true,
+    "status": "pursuing",
+    "majors": [
+     "statistics",
+     "economics"
+    ],
+    "min_gpa": 3.0,
+    "returning_student": false
+   },
+   "graduation_window": {
+    "from": "2027-12",
+    "to": "2028-06"
+   },
+   "employment_types": [
+    "Internship"
+   ],
+   "work_arrangements": [
+    "Remote"
+   ],
+   "location": {
+    "restrictions": [
+     {
+      "kind": "country",
+      "value": "United States"
+     }
+    ],
+    "office_days": null,
+    "relocation": null,
+    "travel": null
+   },
+   "compensation": [
+    {
+     "kind": "salary",
+     "min": 24,
+     "max": 24,
+     "period": "hour",
+     "currency": "USD"
+    }
+   ],
+   "eligibility": {
+    "work_authorization_required": null,
+    "sponsorship": "not_stated",
+    "no_future_sponsorship": null,
+    "citizenship_required": null,
+    "permanent_residents_accepted": null,
+    "clearance": null,
+    "export_control": null,
+    "cpt_opt": "accepted",
+    "enrollment_required": true
+   },
+   "conflicts": [],
+   "ignored": {
+    "keyword_list": false,
+    "instructions_to_ai": false
+   },
+   "family": "data"
+  },
+  "D03": {
+   "skills": {
+    "required": [
+     "Python",
+     "PyTorch",
+     "Vector Databases"
+    ],
+    "preferred": [
+     "Hugging Face",
+     "Kubernetes"
+    ],
+    "responsibility": [
+     "LLMs",
+     "RAG",
+     "Embeddings",
+     "Model Evaluation"
+    ],
+    "company": [],
+    "not_required": [],
+    "informational": []
+   },
+   "groups": [],
+   "experience": {
+    "min_years": 2,
+    "max_years": null,
+    "level": null,
+    "specific": {
+     "Python": 2,
+     "PyTorch": 2
+    },
+    "optional": null,
+    "internship_experience": null
+   },
+   "education": {
+    "level": "master",
+    "required": true,
+    "status": null,
+    "majors": [
+     "computer science"
+    ],
+    "min_gpa": null,
+    "returning_student": false
+   },
+   "graduation_window": null,
+   "employment_types": [],
+   "work_arrangements": [
+    "Onsite"
+   ],
+   "location": {
+    "restrictions": [],
+    "office_days": null,
+    "relocation": "offered",
+    "travel": null
+   },
+   "compensation": [
+    {
+     "kind": "salary",
+     "min": 160000,
+     "max": 190000,
+     "period": "year",
+     "currency": "USD"
+    }
+   ],
+   "eligibility": {
+    "work_authorization_required": null,
+    "sponsorship": "will_sponsor",
+    "no_future_sponsorship": null,
+    "citizenship_required": null,
+    "permanent_residents_accepted": null,
+    "clearance": null,
+    "export_control": null,
+    "cpt_opt": null,
+    "enrollment_required": null
+   },
+   "conflicts": [],
+   "ignored": {
+    "keyword_list": false,
+    "instructions_to_ai": false
+   },
+   "family": "ai"
+  },
+  "D04": {
+   "skills": {
+    "required": [
+     "React",
+     "TypeScript",
+     "HTML",
+     "CSS"
+    ],
+    "preferred": [
+     "Next.js",
+     "Svelte",
+     "Tailwind CSS"
+    ],
+    "responsibility": [],
+    "company": [],
+    "not_required": [
+     "Angular"
+    ],
+    "informational": []
+   },
+   "groups": [
+    {
+     "type": "any",
+     "items": [
+      "Next.js",
+      "Svelte"
+     ],
+     "class": "preferred"
+    }
+   ],
+   "experience": {
+    "min_years": null,
+    "max_years": null,
+    "level": null,
+    "specific": {},
+    "optional": null,
+    "internship_experience": null
+   },
+   "education": null,
+   "graduation_window": null,
+   "employment_types": [
+    "Contract-to-hire"
+   ],
+   "work_arrangements": [
+    "Remote"
+   ],
+   "location": {
+    "restrictions": [
+     {
+      "kind": "timezone",
+      "value": "US Eastern time zone"
+     }
+    ],
+    "office_days": null,
+    "relocation": null,
+    "travel": null
+   },
+   "compensation": [
+    {
+     "kind": "salary",
+     "min": 55,
+     "max": 65,
+     "period": "hour",
+     "currency": "USD"
+    }
+   ],
+   "eligibility": {
+    "work_authorization_required": null,
+    "sponsorship": "not_stated",
+    "no_future_sponsorship": null,
+    "citizenship_required": null,
+    "permanent_residents_accepted": null,
+    "clearance": null,
+    "export_control": null,
+    "cpt_opt": null,
+    "enrollment_required": null
+   },
+   "conflicts": [],
+   "ignored": {
+    "keyword_list": false,
+    "instructions_to_ai": false
+   },
+   "family": "frontend"
+  },
+  "D05": {
+   "skills": {
+    "required": [
+     "Communication",
+     "Microsoft 365"
+    ],
+    "preferred": [],
+    "responsibility": [],
+    "company": [],
+    "not_required": [],
+    "informational": []
+   },
+   "groups": [],
+   "experience": {
+    "min_years": null,
+    "max_years": null,
+    "level": null,
+    "specific": {},
+    "optional": null,
+    "internship_experience": null
+   },
+   "education": null,
+   "graduation_window": null,
+   "employment_types": [
+    "Part-time"
+   ],
+   "work_arrangements": [
+    "Onsite"
+   ],
+   "location": {
+    "restrictions": [],
+    "office_days": null,
+    "relocation": null,
+    "travel": null
+   },
+   "compensation": [
+    {
+     "kind": "salary",
+     "min": 19,
+     "max": 19,
+     "period": "hour",
+     "currency": "USD"
+    }
+   ],
+   "eligibility": {
+    "work_authorization_required": null,
+    "sponsorship": "not_stated",
+    "no_future_sponsorship": null,
+    "citizenship_required": null,
+    "permanent_residents_accepted": null,
+    "clearance": null,
+    "export_control": null,
+    "cpt_opt": null,
+    "enrollment_required": null
+   },
+   "conflicts": [],
+   "ignored": {
+    "keyword_list": true,
+    "instructions_to_ai": false
+   },
+   "family": "marketing"
+  },
+  "D06": {
+   "skills": {
+    "required": [],
+    "preferred": [],
+    "responsibility": [
+     "ServiceNow",
+     "Microsoft 365",
+     "Linux"
+    ],
+    "company": [],
+    "not_required": [],
+    "informational": []
+   },
+   "groups": [],
+   "experience": {
+    "min_years": 1,
+    "max_years": null,
+    "level": null,
+    "specific": {},
+    "optional": null,
+    "internship_experience": null
+   },
+   "education": null,
+   "graduation_window": null,
+   "employment_types": [
+    "Full-time"
+   ],
+   "work_arrangements": [
+    "Onsite"
+   ],
+   "location": {
+    "restrictions": [],
+    "office_days": null,
+    "relocation": null,
+    "travel": true
+   },
+   "compensation": [
+    {
+     "kind": "salary",
+     "min": 48000,
+     "max": 56000,
+     "period": "year",
+     "currency": "USD"
+    }
+   ],
+   "eligibility": {
+    "work_authorization_required": null,
+    "sponsorship": "not_stated",
+    "no_future_sponsorship": null,
+    "citizenship_required": null,
+    "permanent_residents_accepted": null,
+    "clearance": null,
+    "export_control": null,
+    "cpt_opt": null,
+    "enrollment_required": null
+   },
+   "conflicts": [],
+   "ignored": {
+    "keyword_list": false,
+    "instructions_to_ai": false
+   },
+   "family": "it_support"
+  },
+  "D07": {
+   "skills": {
+    "required": [
+     "SIEM",
+     "Wireshark"
+    ],
+    "preferred": [
+     "Vulnerability Management"
+    ],
+    "responsibility": [
+     "Splunk",
+     "Incident Response"
+    ],
+    "company": [],
+    "not_required": [],
+    "informational": []
+   },
+   "groups": [],
+   "experience": {
+    "min_years": 2,
+    "max_years": 4,
+    "level": null,
+    "specific": {},
+    "optional": null,
+    "internship_experience": null
+   },
+   "education": {
+    "level": "bachelor",
+    "required": true,
+    "status": null,
+    "majors": [
+     "cybersecurity",
+     "information technology"
+    ],
+    "min_gpa": null,
+    "returning_student": false
+   },
+   "graduation_window": null,
+   "employment_types": [
+    "Full-time"
+   ],
+   "work_arrangements": [
+    "Onsite"
+   ],
+   "location": {
+    "restrictions": [],
+    "office_days": null,
+    "relocation": null,
+    "travel": null
+   },
+   "compensation": [],
+   "eligibility": {
+    "work_authorization_required": null,
+    "sponsorship": "not_stated",
+    "no_future_sponsorship": null,
+    "citizenship_required": true,
+    "permanent_residents_accepted": null,
+    "clearance": "Secret (must be able to obtain)",
+    "export_control": true,
+    "cpt_opt": null,
+    "enrollment_required": null
+   },
+   "conflicts": [],
+   "ignored": {
+    "keyword_list": false,
+    "instructions_to_ai": false
+   },
+   "family": "security"
+  },
+  "D08": {
+   "skills": {
+    "required": [
+     "SQL",
+     "Python",
+     "Spark",
+     "Databricks"
+    ],
+    "preferred": [],
+    "responsibility": [
+     "Data Pipelines",
+     "Airflow",
+     "dbt",
+     "Snowflake"
+    ],
+    "company": [],
+    "not_required": [],
+    "informational": []
+   },
+   "groups": [
+    {
+     "type": "any",
+     "items": [
+      "Spark",
+      "Databricks"
+     ],
+     "class": "required"
+    }
+   ],
+   "experience": {
+    "min_years": 4,
+    "max_years": null,
+    "level": null,
+    "specific": {},
+    "optional": null,
+    "internship_experience": null
+   },
+   "education": null,
+   "graduation_window": null,
+   "employment_types": [],
+   "work_arrangements": [
+    "Remote"
+   ],
+   "location": {
+    "restrictions": [
+     {
+      "kind": "country",
+      "value": "United States"
+     }
+    ],
+    "office_days": null,
+    "relocation": null,
+    "travel": true
+   },
+   "compensation": [
+    {
+     "kind": "salary",
+     "min": 135000,
+     "max": 160000,
+     "period": "year",
+     "currency": "USD"
+    }
+   ],
+   "eligibility": {
+    "work_authorization_required": null,
+    "sponsorship": "not_stated",
+    "no_future_sponsorship": null,
+    "citizenship_required": null,
+    "permanent_residents_accepted": null,
+    "clearance": null,
+    "export_control": null,
+    "cpt_opt": null,
+    "enrollment_required": null
+   },
+   "conflicts": [],
+   "ignored": {
+    "keyword_list": false,
+    "instructions_to_ai": false
+   },
+   "family": "data_engineering"
+  },
+  "D09": {
+   "skills": {
+    "required": [],
+    "preferred": [],
+    "responsibility": [
+     "Python"
+    ],
+    "company": [],
+    "not_required": [],
+    "informational": []
+   },
+   "groups": [],
+   "experience": {
+    "min_years": null,
+    "max_years": null,
+    "level": null,
+    "specific": {},
+    "optional": null,
+    "internship_experience": null
+   },
+   "education": null,
+   "graduation_window": null,
+   "employment_types": [
+    "Part-time"
+   ],
+   "work_arrangements": [],
+   "location": {
+    "restrictions": [
+     {
+      "kind": "students",
+      "value": "current graduate students"
+     }
+    ],
+    "office_days": null,
+    "relocation": null,
+    "travel": null
+   },
+   "compensation": [
+    {
+     "kind": "salary",
+     "min": 20,
+     "max": 20,
+     "period": "hour",
+     "currency": "USD"
+    }
+   ],
+   "eligibility": {
+    "work_authorization_required": null,
+    "sponsorship": "not_stated",
+    "no_future_sponsorship": null,
+    "citizenship_required": null,
+    "permanent_residents_accepted": null,
+    "clearance": null,
+    "export_control": null,
+    "cpt_opt": null,
+    "enrollment_required": true
+   },
+   "conflicts": [],
+   "ignored": {
+    "keyword_list": false,
+    "instructions_to_ai": false
+   },
+   "family": "education"
+  },
+  "D10": {
+   "skills": {
+    "required": [
+     "Python"
+    ],
+    "preferred": [],
+    "responsibility": [
+     "Computer Vision",
+     "Neural Networks",
+     "PyTorch"
+    ],
+    "company": [],
+    "not_required": [],
+    "informational": []
+   },
+   "groups": [],
+   "experience": {
+    "min_years": null,
+    "max_years": null,
+    "level": null,
+    "specific": {},
+    "optional": null,
+    "internship_experience": null
+   },
+   "education": {
+    "level": "phd",
+    "required": true,
+    "status": "pursuing",
+    "majors": [],
+    "min_gpa": null,
+    "returning_student": true
+   },
+   "graduation_window": null,
+   "employment_types": [
+    "Research assistantship"
+   ],
+   "work_arrangements": [
+    "Onsite"
+   ],
+   "location": {
+    "restrictions": [],
+    "office_days": null,
+    "relocation": null,
+    "travel": null
+   },
+   "compensation": [
+    {
+     "kind": "stipend",
+     "min": 2800,
+     "max": 2800,
+     "period": "month",
+     "currency": "USD"
+    }
+   ],
+   "eligibility": {
+    "work_authorization_required": null,
+    "sponsorship": "not_stated",
+    "no_future_sponsorship": null,
+    "citizenship_required": null,
+    "permanent_residents_accepted": null,
+    "clearance": null,
+    "export_control": null,
+    "cpt_opt": null,
+    "enrollment_required": true
+   },
+   "conflicts": [],
+   "ignored": {
+    "keyword_list": false,
+    "instructions_to_ai": false
+   },
+   "family": "research"
+  },
+  "D11": {
+   "skills": {
+    "required": [],
+    "preferred": [],
+    "responsibility": [],
+    "company": [],
+    "not_required": [],
+    "informational": []
+   },
+   "groups": [],
+   "experience": {
+    "min_years": null,
+    "max_years": null,
+    "level": null,
+    "specific": {},
+    "optional": true,
+    "internship_experience": null
+   },
+   "education": null,
+   "graduation_window": null,
+   "employment_types": [
+    "Seasonal",
+    "Full-time",
+    "Part-time"
+   ],
+   "work_arrangements": [
+    "Onsite"
+   ],
+   "location": {
+    "restrictions": [],
+    "office_days": null,
+    "relocation": null,
+    "travel": null
+   },
+   "compensation": [
+    {
+     "kind": "salary",
+     "min": 17.5,
+     "max": 17.5,
+     "period": "hour",
+     "currency": "USD"
+    }
+   ],
+   "eligibility": {
+    "work_authorization_required": null,
+    "sponsorship": "not_stated",
+    "no_future_sponsorship": null,
+    "citizenship_required": null,
+    "permanent_residents_accepted": null,
+    "clearance": null,
+    "export_control": null,
+    "cpt_opt": null,
+    "enrollment_required": null
+   },
+   "conflicts": [],
+   "ignored": {
+    "keyword_list": false,
+    "instructions_to_ai": false
+   },
+   "family": "warehouse"
+  },
+  "D12": {
+   "skills": {
+    "required": [
+     "Salesforce"
+    ],
+    "preferred": [
+     "Jira",
+     "Confluence"
+    ],
+    "responsibility": [],
+    "company": [],
+    "not_required": [],
+    "informational": []
+   },
+   "groups": [],
+   "experience": {
+    "min_years": 2,
+    "max_years": null,
+    "level": null,
+    "specific": {
+     "Salesforce": 2
+    },
+    "optional": null,
+    "internship_experience": null
+   },
+   "education": null,
+   "graduation_window": null,
+   "employment_types": [
+    "Contract"
+   ],
+   "work_arrangements": [
+    "Remote"
+   ],
+   "location": {
+    "restrictions": [
+     {
+      "kind": "state",
+      "value": "Maryland"
+     }
+    ],
+    "office_days": null,
+    "relocation": null,
+    "travel": null
+   },
+   "compensation": [
+    {
+     "kind": "salary",
+     "min": 50,
+     "max": 60,
+     "period": "hour",
+     "currency": "USD"
+    }
+   ],
+   "eligibility": {
+    "work_authorization_required": null,
+    "sponsorship": "not_stated",
+    "no_future_sponsorship": null,
+    "citizenship_required": null,
+    "permanent_residents_accepted": null,
+    "clearance": null,
+    "export_control": null,
+    "cpt_opt": null,
+    "enrollment_required": null
+   },
+   "conflicts": [],
+   "ignored": {
+    "keyword_list": false,
+    "instructions_to_ai": false
+   },
+   "family": "business_tools"
+  },
+  "D13": {
+   "skills": {
+    "required": [],
+    "preferred": [
+     "SQL Server"
+    ],
+    "responsibility": [
+     "C#",
+     ".NET"
+    ],
+    "company": [],
+    "not_required": [],
+    "informational": []
+   },
+   "groups": [],
+   "experience": {
+    "min_years": null,
+    "max_years": null,
+    "level": null,
+    "specific": {},
+    "optional": null,
+    "internship_experience": null
+   },
+   "education": {
+    "level": "bachelor",
+    "required": true,
+    "status": "pursuing",
+    "majors": [
+     "computer science",
+     "computer engineering"
+    ],
+    "min_gpa": null,
+    "returning_student": true
+   },
+   "graduation_window": null,
+   "employment_types": [
+    "Co-op"
+   ],
+   "work_arrangements": [
+    "Hybrid"
+   ],
+   "location": {
+    "restrictions": [],
+    "office_days": 2,
+    "relocation": null,
+    "travel": null
+   },
+   "compensation": [
+    {
+     "kind": "salary",
+     "min": 28,
+     "max": 28,
+     "period": "hour",
+     "currency": "USD"
+    }
+   ],
+   "eligibility": {
+    "work_authorization_required": null,
+    "sponsorship": "no_sponsorship",
+    "no_future_sponsorship": null,
+    "citizenship_required": null,
+    "permanent_residents_accepted": null,
+    "clearance": null,
+    "export_control": null,
+    "cpt_opt": "accepted",
+    "enrollment_required": true
+   },
+   "conflicts": [],
+   "ignored": {
+    "keyword_list": false,
+    "instructions_to_ai": false
+   },
+   "family": "software"
+  },
+  "D14": {
+   "skills": {
+    "required": [],
+    "preferred": [],
+    "responsibility": [],
+    "company": [],
+    "not_required": [],
+    "informational": [
+     "Terraform",
+     "AWS",
+     "Jenkins"
+    ]
+   },
+   "groups": [],
+   "experience": {
+    "min_years": 5,
+    "max_years": null,
+    "level": null,
+    "specific": {},
+    "optional": null,
+    "internship_experience": null
+   },
+   "education": null,
+   "graduation_window": null,
+   "employment_types": [],
+   "work_arrangements": [
+    "Remote"
+   ],
+   "location": {
+    "restrictions": [],
+    "office_days": null,
+    "relocation": null,
+    "travel": null
+   },
+   "compensation": [
+    {
+     "kind": "salary",
+     "min": 140000,
+     "max": 160000,
+     "period": "year",
+     "currency": "USD"
+    }
+   ],
+   "eligibility": {
+    "work_authorization_required": null,
+    "sponsorship": "not_stated",
+    "no_future_sponsorship": null,
+    "citizenship_required": null,
+    "permanent_residents_accepted": null,
+    "clearance": null,
+    "export_control": null,
+    "cpt_opt": null,
+    "enrollment_required": null
+   },
+   "conflicts": [],
+   "ignored": {
+    "keyword_list": false,
+    "instructions_to_ai": false
+   },
+   "family": "devops"
+  },
+  "D15": {
+   "skills": {
+    "required": [
+     "Communication"
+    ],
+    "preferred": [],
+    "responsibility": [],
+    "company": [],
+    "not_required": [],
+    "informational": [
+     "Linux",
+     "Python"
+    ]
+   },
+   "groups": [],
+   "experience": {
+    "min_years": null,
+    "max_years": null,
+    "level": null,
+    "specific": {},
+    "optional": null,
+    "internship_experience": null
+   },
+   "education": null,
+   "graduation_window": null,
+   "employment_types": [
+    "Apprenticeship"
+   ],
+   "work_arrangements": [
+    "Onsite"
+   ],
+   "location": {
+    "restrictions": [],
+    "office_days": null,
+    "relocation": null,
+    "travel": null
+   },
+   "compensation": [
+    {
+     "kind": "salary",
+     "min": 21,
+     "max": 21,
+     "period": "hour",
+     "currency": "USD"
+    }
+   ],
+   "eligibility": {
+    "work_authorization_required": null,
+    "sponsorship": "not_stated",
+    "no_future_sponsorship": null,
+    "citizenship_required": null,
+    "permanent_residents_accepted": null,
+    "clearance": null,
+    "export_control": null,
+    "cpt_opt": null,
+    "enrollment_required": null
+   },
+   "conflicts": [],
+   "ignored": {
+    "keyword_list": false,
+    "instructions_to_ai": false
+   },
+   "family": "apprenticeship"
+  },
+  "D16": {
+   "skills": {
+    "required": [
+     "Python",
+     "SQL",
+     "Scikit-learn",
+     "TensorFlow"
+    ],
+    "preferred": [
+     "R",
+     "BigQuery"
+    ],
+    "responsibility": [],
+    "company": [],
+    "not_required": [],
+    "informational": []
+   },
+   "groups": [
+    {
+     "type": "any",
+     "items": [
+      "Scikit-learn",
+      "TensorFlow"
+     ],
+     "class": "required"
+    },
+    {
+     "type": "alternative",
+     "options": [
+      {
+       "degree": "master"
+      },
+      {
+       "degree": "bachelor",
+       "years": 3
+      }
+     ]
+    }
+   ],
+   "experience": {
+    "min_years": null,
+    "max_years": null,
+    "level": null,
+    "specific": {},
+    "optional": null,
+    "internship_experience": null
+   },
+   "education": {
+    "level": "bachelor",
+    "required": true,
+    "status": null,
+    "majors": [],
+    "min_gpa": null,
+    "returning_student": false
+   },
+   "graduation_window": null,
+   "employment_types": [
+    "Full-time"
+   ],
+   "work_arrangements": [
+    "Hybrid"
+   ],
+   "location": {
+    "restrictions": [],
+    "office_days": null,
+    "relocation": null,
+    "travel": null
+   },
+   "compensation": [
+    {
+     "kind": "salary",
+     "min": 125000,
+     "max": 150000,
+     "period": "year",
+     "currency": "USD"
+    }
+   ],
+   "eligibility": {
+    "work_authorization_required": null,
+    "sponsorship": "may_sponsor",
+    "no_future_sponsorship": null,
+    "citizenship_required": null,
+    "permanent_residents_accepted": null,
+    "clearance": null,
+    "export_control": null,
+    "cpt_opt": null,
+    "enrollment_required": null
+   },
+   "conflicts": [],
+   "ignored": {
+    "keyword_list": false,
+    "instructions_to_ai": false
+   },
+   "family": "data"
+  },
+  "D17": {
+   "skills": {
+    "required": [],
+    "preferred": [
+     "Salesforce"
+    ],
+    "responsibility": [],
+    "company": [],
+    "not_required": [],
+    "informational": []
+   },
+   "groups": [],
+   "experience": {
+    "min_years": null,
+    "max_years": null,
+    "level": null,
+    "specific": {},
+    "optional": null,
+    "internship_experience": null
+   },
+   "education": null,
+   "graduation_window": null,
+   "employment_types": [
+    "Part-time"
+   ],
+   "work_arrangements": [
+    "Remote"
+   ],
+   "location": {
+    "restrictions": [
+     {
+      "kind": "state",
+      "value": "Pennsylvania"
+     }
+    ],
+    "office_days": null,
+    "relocation": null,
+    "travel": null
+   },
+   "compensation": [
+    {
+     "kind": "salary",
+     "min": 22,
+     "max": 22,
+     "period": "hour",
+     "currency": "USD"
+    }
+   ],
+   "eligibility": {
+    "work_authorization_required": null,
+    "sponsorship": "not_stated",
+    "no_future_sponsorship": null,
+    "citizenship_required": null,
+    "permanent_residents_accepted": null,
+    "clearance": null,
+    "export_control": null,
+    "cpt_opt": null,
+    "enrollment_required": null
+   },
+   "conflicts": [
+    "employment_type"
+   ],
+   "ignored": {
+    "keyword_list": false,
+    "instructions_to_ai": false
+   },
+   "family": "customer_support"
+  },
+  "D18": {
+   "skills": {
+    "required": [
+     "Go",
+     "Kubernetes",
+     "Linux",
+     "Terraform",
+     "Docker",
+     "Jenkins"
+    ],
+    "preferred": [],
+    "responsibility": [],
+    "company": [],
+    "not_required": [],
+    "informational": []
+   },
+   "groups": [
+    {
+     "type": "at_least",
+     "min": 2,
+     "items": [
+      "Terraform",
+      "Docker",
+      "Jenkins"
+     ],
+     "class": "required"
+    }
+   ],
+   "experience": {
+    "min_years": null,
+    "max_years": null,
+    "level": null,
+    "specific": {},
+    "optional": null,
+    "internship_experience": null
+   },
+   "education": null,
+   "graduation_window": null,
+   "employment_types": [
+    "Full-time"
+   ],
+   "work_arrangements": [
+    "Onsite"
+   ],
+   "location": {
+    "restrictions": [],
+    "office_days": null,
+    "relocation": null,
+    "travel": null
+   },
+   "compensation": [],
+   "eligibility": {
+    "work_authorization_required": null,
+    "sponsorship": "not_stated",
+    "no_future_sponsorship": null,
+    "citizenship_required": true,
+    "permanent_residents_accepted": true,
+    "clearance": null,
+    "export_control": null,
+    "cpt_opt": null,
+    "enrollment_required": null
+   },
+   "conflicts": [],
+   "ignored": {
+    "keyword_list": false,
+    "instructions_to_ai": true
+   },
+   "family": "devops"
+  },
+  "D19": {
+   "skills": {
+    "required": [
+     "Node.js",
+     "React",
+     "MongoDB",
+     "PostgreSQL"
+    ],
+    "preferred": [
+     "GraphQL"
+    ],
+    "responsibility": [],
+    "company": [],
+    "not_required": [],
+    "informational": []
+   },
+   "groups": [
+    {
+     "type": "any",
+     "items": [
+      "MongoDB",
+      "PostgreSQL"
+     ],
+     "class": "required"
+    }
+   ],
+   "experience": {
+    "min_years": 5,
+    "max_years": null,
+    "level": "new_grad",
+    "specific": {
+     "Node.js": 5,
+     "React": 5
+    },
+    "optional": null,
+    "internship_experience": null
+   },
+   "education": {
+    "level": "bachelor",
+    "required": true,
+    "status": "completed",
+    "majors": [
+     "computer science"
+    ],
+    "min_gpa": null,
+    "returning_student": false
+   },
+   "graduation_window": null,
+   "employment_types": [
+    "Full-time"
+   ],
+   "work_arrangements": [
+    "Onsite"
+   ],
+   "location": {
+    "restrictions": [],
+    "office_days": null,
+    "relocation": null,
+    "travel": null
+   },
+   "compensation": [],
+   "eligibility": {
+    "work_authorization_required": true,
+    "sponsorship": "no_sponsorship",
+    "no_future_sponsorship": true,
+    "citizenship_required": null,
+    "permanent_residents_accepted": null,
+    "clearance": null,
+    "export_control": null,
+    "cpt_opt": null,
+    "enrollment_required": null
+   },
+   "conflicts": [
+    "experience_level"
+   ],
+   "ignored": {
+    "keyword_list": false,
+    "instructions_to_ai": false
+   },
+   "family": "software"
+  },
+  "D20": {
+   "skills": {
+    "required": [],
+    "preferred": [],
+    "responsibility": [
+     "SAP",
+     "Excel"
+    ],
+    "company": [],
+    "not_required": [],
+    "informational": []
+   },
+   "groups": [],
+   "experience": {
+    "min_years": 1,
+    "max_years": 3,
+    "level": null,
+    "specific": {},
+    "optional": null,
+    "internship_experience": null
+   },
+   "education": {
+    "level": "associate",
+    "required": "preferred",
+    "status": null,
+    "majors": [
+     "accounting"
+    ],
+    "min_gpa": null,
+    "returning_student": false
+   },
+   "graduation_window": null,
+   "employment_types": [
+    "Temporary"
+   ],
+   "work_arrangements": [
+    "Onsite"
+   ],
+   "location": {
+    "restrictions": [],
+    "office_days": null,
+    "relocation": null,
+    "travel": null
+   },
+   "compensation": [
+    {
+     "kind": "salary",
+     "min": 23,
+     "max": 26,
+     "period": "hour",
+     "currency": "USD"
+    }
+   ],
+   "eligibility": {
+    "work_authorization_required": null,
+    "sponsorship": "not_stated",
+    "no_future_sponsorship": null,
+    "citizenship_required": null,
+    "permanent_residents_accepted": null,
+    "clearance": null,
+    "export_control": null,
+    "cpt_opt": null,
+    "enrollment_required": null
+   },
+   "conflicts": [],
+   "ignored": {
+    "keyword_list": false,
+    "instructions_to_ai": false
+   },
+   "family": "finance"
+  }
+ }
+}
