@@ -45,6 +45,34 @@ run changed nothing, and the real file's checksum was the same before
 and after. The backend test suite also covers upgrades from older table
 shapes on temporary databases.
 
+## Populated upgrade tests (Phase 2G.1)
+
+`backend/test_data/legacy_schemas/` holds the table definitions that
+eight earlier versions created, from the first backend (1 table) to the
+end of Phase 2F (12 tables; Phase 2G did not change the schema). They
+were made by running each commit's `create_*` functions in an empty
+temporary folder.
+
+`backend/test_populated_migrations.py` builds a temporary database from
+each one, fills it with synthetic records in the shapes that version
+wrote, and runs today's upgrade three times. It checks that ids, values,
+record counts and links between tables are unchanged, foreign keys and
+integrity checks pass, the result matches a new database table for
+table and column for column, a second run changes nothing, everything
+reads back through the API, and reading writes nothing. The records
+include complete and incomplete profiles, decided and pending resume
+imports, saved jobs with and without analyses, applications in six
+statuses (one a status no current version writes), a cover letter with
+three versions, past and upcoming interview rounds, practice answers,
+notes, follow-ups, missing optional fields and legacy date formats
+(`October 14, 2025 at 2:30 PM`, `09/20/2025`, `2025-10-02T11:00`).
+
+One thing the upgrade deliberately leaves alone: resume uploads decided
+before Phase 2F still hold their extracted text, because start-up never
+rewrites stored values. Uploads decided since Phase 2F keep only the
+file name, date and decision. The old texts are cleared when the user
+removes their resume from the Profile page.
+
 ## Rules for new migrations
 
 - Add; don't change or remove. Never drop or rename a column that an
