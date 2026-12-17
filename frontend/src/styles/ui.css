@@ -447,3 +447,20 @@ button.ui-stat-card:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
 }
+
+/* Phase 2G.13: on phones every text-style target is at least 24px tall
+   (WCAG 2.2 target size, minimum). Only height changes; the text and
+   layout stay as they are. */
+@media (max-width: 767px) {
+  .link-button,
+  .next-action-item {
+    min-height: 24px;
+    align-items: center;
+  }
+
+  .app-card-open,
+  .iv-card-open {
+    min-height: 24px;
+    padding-block: 2px;
+  }
+}

@@ -125,3 +125,14 @@ test("responsive rules: sidebar from 1024px, drawer below, bottom bar below 768p
   assert.match(css, /safe-area-inset-bottom/);
   assert.match(read("../index.html"), /<title>AI Job Agent<\/title>/);
 });
+
+test("on phones text-style targets are at least 24px tall (WCAG 2.2 target size)", () => {
+  const css = readFileSync(new URL("./styles/ui.css", import.meta.url), "utf8");
+  const block = css.slice(css.indexOf("Phase 2G.13"));
+  for (const selector of [".link-button", ".next-action-item", ".app-card-open", ".iv-card-open"]) assert.ok(block.includes(selector), selector);
+  assert.equal((block.match(/min-height: 24px;/g) || []).length, 2);
+  // Focused fields scroll clear of the sticky bars.
+  const layout = readFileSync(new URL("./styles/layout.css", import.meta.url), "utf8");
+  assert.match(layout, /scroll-padding-top: calc\(var\(--header-height\)/);
+  assert.match(layout, /scroll-padding-bottom: calc\(var\(--bottom-nav-height\)/);
+});
