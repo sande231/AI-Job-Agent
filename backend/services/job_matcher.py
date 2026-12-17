@@ -14,17 +14,23 @@ The response keeps its fields; "recommendation" now uses the app's one
 score policy (services/match_policy.py): Strong / Moderate / Low match.
 The percentage is the share of the given skills the text mentions - a
 keyword count, not a judgement of fit. Sentences that look like
-instructions to an AI (services/posting_checks.py) are ignored. A keyword
-list in an unrelated posting ("keyword stuffing") still counts: telling
-requirements from mentions needs requirement extraction (Phase 3C).
+instructions to an AI (services/posting_checks.py) are ignored.
+
+Phase 3C: known skills are counted only where the posting's extracted
+requirements name them (services/job_requirements.py), so a tag or
+keyword list ("keyword stuffing"), a skill the posting says is not used
+or needed, and injected text no longer count. A skill outside the catalog
+is still matched as a whole word in the text.
 """
 
+from services.job_requirements import extract_requirements, requirement_skills
 from services.match_policy import category_label, match_category
 from services.posting_checks import text_without_suspicious
-from services.skill_catalog import text_supports_skill
+from services.skill_catalog import SKILLS, canonical_skill, text_supports_skill
 
 
 def analyze_job(description: str, user_skills: list[str]):
+    named = set(requirement_skills(extract_requirements("", description or "")))
     # Sentences that look like instructions to an AI are not job text.
     description = text_without_suspicious(description or "")
 
@@ -32,10 +38,13 @@ def analyze_job(description: str, user_skills: list[str]):
     missing_skills = []
 
     for skill in user_skills:
-        if isinstance(skill, str) and skill.strip() and text_supports_skill(description, skill.strip()):
-            matched_skills.append(skill)
-        else:
-            missing_skills.append(skill)
+        name = skill.strip() if isinstance(skill, str) else ""
+        canonical = canonical_skill(name)
+        found = (
+            canonical in named if canonical in SKILLS
+            else bool(name) and text_supports_skill(description, name)
+        )
+        (matched_skills if found else missing_skills).append(skill)
 
     match_percentage = (
         len(matched_skills) / len(user_skills)

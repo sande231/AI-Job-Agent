@@ -1573,21 +1573,26 @@
    "where": "services/job_matcher.py analyze_job(), POST /match-job (no frontend caller)",
    "formula": "match_percentage = matched_skills / profile_skills * 100, where a skill 'matches' if the description names it as a whole word (catalog patterns, Phase 3B; Phase 3A used substring matching), ignoring sentences that look like instructions to an AI",
    "label": "legacy keyword matcher",
-   "mean_precision_at_5": 0.467,
-   "mean_ndcg_at_10": 0.839,
-   "mean_mrr": 0.944,
-   "irrelevant_in_top5_total": 15,
+   "mean_precision_at_5": 0.444,
+   "mean_ndcg_at_10": 0.753,
+   "mean_mrr": 0.836,
+   "means_without_C9": {
+    "precision_at_5": 0.5,
+    "ndcg_at_10": 0.847,
+    "mrr": 0.938
+   },
+   "irrelevant_in_top5_total": 13,
    "per_candidate": {
     "C1": {
      "top5": [
       "J01 (40, grade 3)",
       "J27 (40, grade 3)",
       "J02 (30, grade 2)",
-      "J23 (30, grade 0)",
-      "J28 (30, grade 2)"
+      "J28 (30, grade 2)",
+      "J06 (20, grade 0)"
      ],
      "precision_at_5": 0.8,
-     "ndcg_at_10": 0.83,
+     "ndcg_at_10": 0.888,
      "mrr": 1.0,
      "irrelevant_in_top5": 1,
      "top5_with_tied_scores": 5
@@ -1601,7 +1606,7 @@
       "J11 (27.27, grade 2)"
      ],
      "precision_at_5": 0.6,
-     "ndcg_at_10": 0.874,
+     "ndcg_at_10": 0.88,
      "mrr": 1.0,
      "irrelevant_in_top5": 0,
      "top5_with_tied_scores": 5
@@ -1615,7 +1620,7 @@
       "J02 (28.57, grade 0)"
      ],
      "precision_at_5": 0.6,
-     "ndcg_at_10": 0.682,
+     "ndcg_at_10": 0.806,
      "mrr": 1.0,
      "irrelevant_in_top5": 1,
      "top5_with_tied_scores": 4
@@ -1626,27 +1631,27 @@
       "J03 (55.56, grade 2)",
       "J32 (33.33, grade 1)",
       "J04 (22.22, grade 1)",
-      "J23 (22.22, grade 0)"
+      "J35 (22.22, grade 1)"
      ],
      "precision_at_5": 0.4,
-     "ndcg_at_10": 0.939,
+     "ndcg_at_10": 0.948,
      "mrr": 1.0,
-     "irrelevant_in_top5": 1,
+     "irrelevant_in_top5": 0,
      "top5_with_tied_scores": 2
     },
     "C5": {
      "top5": [
       "J05 (54.55, grade 3)",
-      "J23 (54.55, grade 0)",
       "J02 (45.45, grade 0)",
       "J28 (45.45, grade 0)",
-      "J15 (36.36, grade 2)"
+      "J15 (36.36, grade 2)",
+      "J26 (36.36, grade 1)"
      ],
      "precision_at_5": 0.4,
-     "ndcg_at_10": 0.692,
+     "ndcg_at_10": 0.711,
      "mrr": 1.0,
-     "irrelevant_in_top5": 3,
-     "top5_with_tied_scores": 5
+     "irrelevant_in_top5": 2,
+     "top5_with_tied_scores": 4
     },
     "C6": {
      "top5": [
@@ -1657,7 +1662,7 @@
       "J02 (28.57, grade 0)"
      ],
      "precision_at_5": 0.4,
-     "ndcg_at_10": 0.988,
+     "ndcg_at_10": 0.991,
      "mrr": 1.0,
      "irrelevant_in_top5": 1,
      "top5_with_tied_scores": 3
@@ -1667,13 +1672,13 @@
       "J09 (50, grade 3)",
       "J08 (40, grade 3)",
       "J43 (30, grade 2)",
-      "J23 (20, grade 0)",
-      "J36 (20, grade 1)"
+      "J36 (20, grade 1)",
+      "J39 (20, grade 1)"
      ],
      "precision_at_5": 0.6,
-     "ndcg_at_10": 0.969,
+     "ndcg_at_10": 0.975,
      "mrr": 1.0,
-     "irrelevant_in_top5": 1,
+     "irrelevant_in_top5": 0,
      "top5_with_tied_scores": 2
     },
     "C8": {
@@ -1682,7 +1687,7 @@
       "J07 (100, grade 3)",
       "J43 (75, grade 0)",
       "J02 (50, grade 0)",
-      "J23 (50, grade 0)"
+      "J28 (50, grade 0)"
      ],
      "precision_at_5": 0.2,
      "ndcg_at_10": 0.577,
@@ -1692,112 +1697,22 @@
     },
     "C9": {
      "top5": [
-      "J23 (84.62, grade 3)",
       "J02 (30.77, grade 0)",
       "J28 (30.77, grade 0)",
       "J32 (30.77, grade 0)",
-      "J35 (30.77, grade 0)"
+      "J35 (30.77, grade 0)",
+      "J01 (23.08, grade 0)"
      ],
-     "precision_at_5": 0.2,
-     "ndcg_at_10": 1.0,
-     "mrr": 1.0,
-     "irrelevant_in_top5": 4,
-     "top5_with_tied_scores": 4
+     "precision_at_5": 0.0,
+     "ndcg_at_10": 0.0,
+     "mrr": 0.024,
+     "irrelevant_in_top5": 5,
+     "top5_with_tied_scores": 5
     }
    },
-   "false_matches_total": 35,
-   "pairs_with_false_matches": 9,
-   "false_match_examples": [
-    {
-     "candidate": "C1",
-     "job": "J23",
-     "counted": [
-      "Java",
-      "Python",
-      "SQL"
-     ]
-    },
-    {
-     "candidate": "C2",
-     "job": "J23",
-     "counted": [
-      "Python",
-      "SQL",
-      "Machine Learning"
-     ]
-    },
-    {
-     "candidate": "C3",
-     "job": "J23",
-     "counted": [
-      "JavaScript",
-      "React",
-      "Docker",
-      "AWS"
-     ]
-    },
-    {
-     "candidate": "C4",
-     "job": "J23",
-     "counted": [
-      "JavaScript",
-      "React"
-     ]
-    },
-    {
-     "candidate": "C5",
-     "job": "J23",
-     "counted": [
-      "Java",
-      "Python",
-      "SQL",
-      "Kubernetes",
-      "Docker",
-      "AWS"
-     ]
-    },
-    {
-     "candidate": "C6",
-     "job": "J23",
-     "counted": [
-      "SQL",
-      "Python"
-     ]
-    },
-    {
-     "candidate": "C7",
-     "job": "J23",
-     "counted": [
-      "Python",
-      "Machine Learning"
-     ]
-    },
-    {
-     "candidate": "C8",
-     "job": "J23",
-     "counted": [
-      "SQL",
-      "Python"
-     ]
-    },
-    {
-     "candidate": "C9",
-     "job": "J23",
-     "counted": [
-      "Python",
-      "Java",
-      "JavaScript",
-      "React",
-      "AWS",
-      "Kubernetes",
-      "Docker",
-      "Machine Learning",
-      "Generative AI",
-      "LLMs",
-      "SQL"
-     ]
-    }
-   ],
+   "false_matches_total": 0,
+   "pairs_with_false_matches": 0,
+   "false_match_examples": [],
    "reproducible": true,
    "jobs_with_no_stated_skills_scored_as_weak_match": [
     {
@@ -1875,7 +1790,7 @@
    ],
    "keyword_stuffed_resume_C9": {
     "technical_jobs_scored_above_0": 33,
-    "J23_marketing_score": 84.62,
+    "J23_marketing_score": 0.0,
     "highest_technical_job": "J35"
    }
   },
@@ -1884,6 +1799,11 @@
    "mean_precision_at_5": 0.444,
    "mean_ndcg_at_10": 0.826,
    "mean_mrr": 0.856,
+   "means_without_C9": {
+    "precision_at_5": 0.475,
+    "ndcg_at_10": 0.804,
+    "mrr": 0.838
+   },
    "irrelevant_in_top5_total": 12,
    "per_candidate": {
     "C1": {
@@ -2813,6 +2733,151 @@
    ],
    "late_older_answer_rejected": true,
    "newer_score_kept": true
+  }
+ },
+ "phase3c": {
+  "about": "Phase 3C measurements. The 44 Phase 3A postings and 32 snippets were visible while the rules were written (a development set: optimistic). The 12 held-out postings and 14 held-out snippets were written before the extractor and catalog changes existed and were not changed afterwards. Deterministic code only - no AI.",
+  "requirements_development_set": {
+   "jobs": 44,
+   "required_skills": {
+    "true_positives": 104,
+    "false_positives": 0,
+    "false_negatives": 2,
+    "precision": 1.0,
+    "recall": 0.981,
+    "f1": 0.99
+   },
+   "preferred_skills": {
+    "true_positives": 40,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "named_in_any_list_recall": {
+    "found": 146,
+    "expected": 146,
+    "recall": 1.0
+   },
+   "must_not_count_counted_as_requirements": 0,
+   "fields_correct": {
+    "min_years": "44/44",
+    "degree": "44/44",
+    "graduation_window": "44/44",
+    "employment_type": "44/44",
+    "work_arrangements": "44/44",
+    "location_restriction": "44/44",
+    "salary": "44/44",
+    "sponsorship": "44/44",
+    "citizenship_required": "44/44",
+    "clearance": "44/44"
+   },
+   "jobs_with_differences": {
+    "J02": {
+     "required": {
+      "wrong": [],
+      "missed": [
+       "REST API"
+      ]
+     },
+     "other_not_classified": [
+      "REST API"
+     ]
+    },
+    "J28": {
+     "required": {
+      "wrong": [],
+      "missed": [
+       "REST API"
+      ]
+     },
+     "other_not_classified": [
+      "REST API"
+     ]
+    }
+   }
+  },
+  "requirements_held_out": {
+   "jobs": 12,
+   "required_skills": {
+    "true_positives": 21,
+    "false_positives": 0,
+    "false_negatives": 5,
+    "precision": 1.0,
+    "recall": 0.808,
+    "f1": 0.894
+   },
+   "preferred_skills": {
+    "true_positives": 10,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "named_in_any_list_recall": {
+    "found": 35,
+    "expected": 36,
+    "recall": 0.972
+   },
+   "must_not_count_counted_as_requirements": 0,
+   "fields_correct": {
+    "min_years": "12/12",
+    "degree": "12/12",
+    "graduation_window": "12/12",
+    "employment_type": "12/12",
+    "work_arrangements": "12/12",
+    "location_restriction": "12/12",
+    "salary": "12/12",
+    "sponsorship": "12/12",
+    "citizenship_required": "12/12",
+    "clearance": "12/12"
+   },
+   "jobs_with_differences": {
+    "H07": {
+     "required": {
+      "wrong": [],
+      "missed": [
+       "AWS",
+       "Java",
+       "REST API",
+       "Spring Boot"
+      ]
+     },
+     "other_not_classified": [
+      "AWS",
+      "Java",
+      "Spring Boot"
+     ]
+    },
+    "H08": {
+     "required": {
+      "wrong": [],
+      "missed": [
+       "LLMs"
+      ]
+     },
+     "other_not_classified": [
+      "LLMs"
+     ]
+    }
+   }
+  },
+  "skill_aliases_held_out": {
+   "cases": 14,
+   "cases_fully_correct": 14,
+   "alias_recall": {
+    "found": 11,
+    "expected": 11,
+    "recall": 1.0
+   },
+   "false_friend_checks": {
+    "violations": 0,
+    "checks": 8,
+    "false_match_rate": 0.0
+   },
+   "failures": []
   }
  }
 }

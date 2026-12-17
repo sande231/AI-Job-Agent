@@ -174,6 +174,50 @@ def test_phase3b_headline_numbers():
     assert all(not check["missed"] and not check["extra"] for check in phase3b["posting_checks"].values())
 
 
+# Phase 3C held-out data: written and committed (a83db69) before the
+# extractor and catalog changes; it must not be edited afterwards.
+PHASE3C_HELD_OUT_SHA256 = {
+    "dataset/jobs_phase3c.json": "221276d281c7b8093cf03e8fa531fd00911935553721fa02b186ce50a4e87b99",
+    "ground_truth/job_requirements_phase3c.json": "3afc5b29ca45229347071fcaeb57d6ef3cab9ab6617bfdc40f626e8c90d3cd75",
+    "ground_truth/skill_alias_cases_phase3c.json": "6b0e84d839c813c211412f04c0fed3a69347562cc7eb41f3266b5e4afedf34e2",
+}
+
+
+def test_phase3c_held_out_files_are_unchanged():
+    for name, digest in PHASE3C_HELD_OUT_SHA256.items():
+        assert hashlib.sha256((EVALUATION / name).read_bytes()).hexdigest() == digest, name
+
+
+def test_phase3c_held_out_jobs_are_new_and_fully_labelled():
+    held_out = dataset.jobs_phase3c()
+    truth = dataset.job_requirements_phase3c()
+    development_text = {job["description"] for job in dataset.jobs()}
+
+    assert len(held_out) == 12 and {job["id"] for job in held_out} == set(truth)
+    assert all(job["description"] not in development_text for job in held_out)
+    assert len(dataset.skill_alias_cases_phase3c()) == 14
+
+
+def test_phase3c_headline_numbers():
+    """The Phase 3C figures quoted in docs/PHASE3C_SKILLS_AND_REQUIREMENTS.md."""
+    results = json.loads(RESULTS_PATH.read_text(encoding="utf-8"))
+    phase3c = results["phase3c"]
+    legacy = results["ranking"]["legacy_keyword_matcher"]
+
+    assert results["skill_aliases"]["cases_fully_correct"] == 32
+    assert results["skill_aliases"]["false_friend_checks"]["violations"] == 0
+    assert phase3c["skill_aliases_held_out"]["cases_fully_correct"] == 14
+    assert legacy["false_matches_total"] == 0
+    assert legacy["keyword_stuffed_resume_C9"]["J23_marketing_score"] == 0
+    for key in ("requirements_development_set", "requirements_held_out"):
+        assert phase3c[key]["required_skills"]["precision"] == 1.0
+        assert phase3c[key]["must_not_count_counted_as_requirements"] == 0
+    assert phase3c["requirements_held_out"]["required_skills"]["recall"] == 0.808
+    # Reported, not hidden: without J23's keyword list, the keyword
+    # matcher cannot find C9's one relevant job.
+    assert legacy["per_candidate"]["C9"]["ndcg_at_10"] == 0.0
+
+
 def test_current_results_are_reproduced_exactly():
     saved = json.loads(RESULTS_PATH.read_text(encoding="utf-8"))
 
@@ -389,3 +433,21 @@ def test_legacy_matcher_does_not_count_java_for_a_javascript_job(client):
 
     assert response.json()["matched_skills"] == []
     assert response.headers["Deprecation"] == "true"
+
+
+# Phase 3C: a keyword list, or a skill the posting says it does not use,
+# no longer counts as a match.
+def test_legacy_matcher_ignores_tag_lists_and_negated_skills(client):
+    description = (
+        "Plan trade-show booths and write newsletters for our clients.\n"
+        "We don't use Angular here.\n"
+        "Tags: Python Java React AWS Docker SQL Kubernetes"
+    )
+    response = client.post("/match-job", json={
+        "profile": {"name": "Synthetic Candidate", "education": "", "career_goal": "",
+                    "skills": ["Python", "Angular", "Event planning"]},
+        "job": {"title": "Marketing Coordinator", "company": "Example Events", "description": description},
+    })
+
+    assert response.json()["matched_skills"] == []
+    assert response.json()["match_percentage"] == 0

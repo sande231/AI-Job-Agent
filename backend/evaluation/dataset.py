@@ -131,3 +131,23 @@ def ai_reply_expectations_phase3b():
 
 def reply_groups():
     return _load(GROUND_TRUTH / "reply_groups.json")["groups"]
+
+
+def jobs_phase3c():
+    """Phase 3C held-out postings, written before the extractor existed."""
+    result = []
+
+    for job in _load(DATASET / "jobs_phase3c.json")["jobs"]:
+        job = dict(job)
+        job["description"] = job_description(job)
+        result.append(job)
+
+    return result
+
+
+def job_requirements_phase3c():
+    return _load(GROUND_TRUTH / "job_requirements_phase3c.json")["jobs"]
+
+
+def skill_alias_cases_phase3c():
+    return _load(GROUND_TRUTH / "skill_alias_cases_phase3c.json")["cases"]

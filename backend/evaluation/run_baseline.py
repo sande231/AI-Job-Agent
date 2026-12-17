@@ -434,6 +434,13 @@ def _ranking_metrics(scores_by_candidate, grades, label):
         "mean_precision_at_5": _r(mean(c["precision_at_5"] for c in per_candidate.values())),
         "mean_ndcg_at_10": _r(mean(c["ndcg_at_10"] for c in per_candidate.values())),
         "mean_mrr": _r(mean(c["mrr"] for c in per_candidate.values())),
+        # Shown next to the full means, not instead of them: C9 (keyword-
+        # stuffed resume) has one relevant job, J23, which a keyword
+        # matcher can only find through J23's own keyword list.
+        "means_without_C9": {
+            key: _r(mean(c[key] for cid, c in per_candidate.items() if cid != "C9"))
+            for key in ("precision_at_5", "ndcg_at_10", "mrr")
+        },
         "irrelevant_in_top5_total": sum(c["irrelevant_in_top5"] for c in per_candidate.values()),
         "per_candidate": per_candidate,
     }
@@ -941,6 +948,122 @@ def run():
             "posting_checks": evaluate_posting_checks(jobs, requirements),
             "stale_analysis_scenarios": evaluate_stale_scenarios(),
         },
+        "phase3c": {
+            "about": (
+                "Phase 3C measurements. The 44 Phase 3A postings and 32 snippets were visible while the "
+                "rules were written (a development set: optimistic). The 12 held-out postings and 14 "
+                "held-out snippets were written before the extractor and catalog changes existed and were "
+                "not changed afterwards. Deterministic code only - no AI."
+            ),
+            "requirements_development_set": evaluate_requirements(jobs, requirements),
+            "requirements_held_out": evaluate_requirements(dataset.jobs_phase3c(), dataset.job_requirements_phase3c()),
+            "skill_aliases_held_out": evaluate_alias_cases(dataset.skill_alias_cases_phase3c()),
+        },
+    }
+
+
+# ---------------------------------------------------------------- Phase 3C
+
+REQUIREMENT_FIELDS = ("min_years", "degree", "graduation_window", "employment_type", "work_arrangements",
+                      "location_restriction", "salary", "sponsorship", "citizenship_required", "clearance")
+
+
+def _field_matches(field, found, truth):
+    """One extracted fact against the hand-written answer (see the doc for each rule)."""
+    want = truth[field]
+    if field == "min_years":
+        return (found["min_years"] or {}).get("years") == want
+    if field == "degree":
+        got = found["degree"]
+        return (got is None and want is None) or bool(
+            got and want and got["level"] == want["level"] and got["required"] == want["required"])
+    if field == "graduation_window":
+        got = found["graduation_window"]
+        return (got is None and want is None) or bool(
+            got and want and (got["from"], got["to"]) == (want["from"], want["to"]))
+    if field == "employment_type":
+        return (found["employment_type"] or {}).get("value") == want
+    if field == "work_arrangements":
+        return set(found["work_arrangements"]) == set(want)
+    if field == "location_restriction":
+        # The ground truth paraphrases; the extractor quotes. Stated or not.
+        return (found["location_restriction"] is None) == (want is None)
+    if field == "salary":
+        got = found["salary"]
+        return (got is None and want is None) or bool(
+            got and want and (got["min"], got["max"], got["period"]) == (want["min"], want["max"], want["period"]))
+    eligibility = found["eligibility"]
+    if field == "clearance":
+        got = eligibility["clearance"]
+        return (got is None and want is None) or bool(
+            got and want and want.split(" (")[0].split(" with")[0].lower() in got.lower())
+    return eligibility[field] == want
+
+
+def evaluate_requirements(jobs, requirements):
+    """
+    services/job_requirements.extract_requirements against the hand-written
+    requirements. Skill precision/recall use the catalog-reachable skills
+    (the extractor cannot name a skill outside the catalog); "other"
+    (mentioned, not classified) counts toward neither list.
+    """
+    from evaluation.metrics import prf
+    from services.job_requirements import extract_requirements
+    from services.skill_catalog import SKILLS
+
+    catalog = set(SKILLS)
+    counts = {kind: [0, 0, 0] for kind in ("required", "preferred")}
+    any_found = any_expected = must_not = 0
+    fields = {field: 0 for field in REQUIREMENT_FIELDS}
+    per_job = {}
+
+    for job in jobs:
+        truth = requirements[job["id"]]
+        found = extract_requirements(job["title"], job["description"], job.get("search_details"), job.get("location"))
+        got = {kind: {item["skill"] for item in found["skills"][kind]} for kind in ("required", "preferred", "other")}
+        extra = set(truth.get("acceptable_extra", []))
+        want = {
+            "required": set(truth["required_skills"]) & catalog,
+            "preferred": set(truth["preferred_skills"]) & catalog,
+        }
+        problems = {}
+
+        for kind in ("required", "preferred"):
+            tp, fp, fn = got[kind] & want[kind], got[kind] - want[kind] - extra, want[kind] - got[kind]
+            counts[kind][0] += len(tp)
+            counts[kind][1] += len(fp)
+            counts[kind][2] += len(fn)
+            if fp or fn:
+                problems[kind] = {"wrong": sorted(fp), "missed": sorted(fn)}
+
+        named = got["required"] | got["preferred"] | got["other"]
+        expected = want["required"] | want["preferred"]
+        any_found += len(named & expected)
+        any_expected += len(expected)
+        counted = sorted((got["required"] | got["preferred"]) & set(truth.get("must_not_count", [])))
+        must_not += len(counted)
+        if counted:
+            problems["must_not_count_counted"] = counted
+        if got["other"] & expected:
+            problems["other_not_classified"] = sorted(got["other"] & expected)
+
+        for field in REQUIREMENT_FIELDS:
+            if _field_matches(field, found, truth):
+                fields[field] += 1
+            else:
+                problems[field] = "mismatch"
+
+        if problems:
+            per_job[job["id"]] = problems
+
+    return {
+        "jobs": len(jobs),
+        "required_skills": prf(*counts["required"]),
+        "preferred_skills": prf(*counts["preferred"]),
+        "named_in_any_list_recall": {"found": any_found, "expected": any_expected, "recall": _r(any_found / any_expected) if any_expected else None},
+        "must_not_count_counted_as_requirements": must_not,
+        "fields_correct": {field: f"{value}/{len(jobs)}" for field, value in fields.items()},
+        "jobs_with_differences": per_job,
     }
 
 
@@ -971,6 +1094,15 @@ def summary(results):
         f"new replies {results['phase3b']['pipeline_phase3b_replies']['replies_handled_as_desired']}/{results['phase3b']['pipeline_phase3b_replies']['replies']}",
         f"  posting checks: { {k: (v['missed'], v['extra']) for k, v in results['phase3b']['posting_checks'].items()} }",
     ]
+    for label, key in (("dev", "requirements_development_set"), ("held-out", "requirements_held_out")):
+        q = results["phase3c"][key]
+        lines.append(
+            f"  3C requirements ({label}, {q['jobs']} jobs): required P/R {q['required_skills']['precision']}/{q['required_skills']['recall']}, "
+            f"preferred P/R {q['preferred_skills']['precision']}/{q['preferred_skills']['recall']}, "
+            f"must-not-count {q['must_not_count_counted_as_requirements']}, fields {q['fields_correct']}"
+        )
+    h = results["phase3c"]["skill_aliases_held_out"]
+    lines.append(f"  3C held-out snippets: {h['cases_fully_correct']}/{h['cases']}, violations {h['false_friend_checks']['violations']}")
     return "\n".join(lines)
 
 

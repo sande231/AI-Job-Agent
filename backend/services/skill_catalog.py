@@ -260,6 +260,31 @@ def _spellings(name, aliases, case_sensitive):
     return result
 
 
+def _longer_names():
+    """
+    Longest match (Phase 3C): a spelling that is the start of another
+    skill's spelling ("GitHub" in "GitHub Actions", "React" in "React
+    Native") does not count when the rest of the longer name follows.
+    """
+    spellings = [(name, spelling) for name, (aliases, _) in SKILLS.items() for spelling in (name,) + tuple(aliases)]
+
+    for name, short in spellings:
+        rests = sorted({
+            long[len(short):].strip()
+            for other, long in spellings
+            if other != name and long.lower().startswith(short.lower() + " ")
+        })
+        if rests:
+            parts = [NOT_FOLLOWED_BY[short]] if short in NOT_FOLLOWED_BY else []
+            for rest in rests:
+                part = r"\s+" + re.escape(rest) + r"\b"
+                if part not in parts:
+                    parts.append(part)
+            NOT_FOLLOWED_BY[short] = "|".join(parts)
+
+
+_longer_names()
+
 _PATTERNS = {
     name: _spellings(name, aliases, case_sensitive)
     for name, (aliases, case_sensitive) in SKILLS.items()
