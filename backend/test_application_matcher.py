@@ -20,7 +20,7 @@ APPLICATIONS = [
 
 def test_matches_email_to_correct_application():
     email = {
-        "from": "Example Tech Recruiting <recruiting@exampletech.com>",
+        "from": "Example Tech Recruiting <recruiting@exampletech.example>",
         "subject": "Interview Invitation - AI Intern",
         "snippet": (
             "We would like to interview you for the AI Intern "
@@ -38,7 +38,7 @@ def test_matches_email_to_correct_application():
 
 def test_classifies_interview_email():
     email = {
-        "from": "Example Tech Recruiting <recruiting@exampletech.com>",
+        "from": "Example Tech Recruiting <recruiting@exampletech.example>",
         "subject": "Interview Invitation - AI Intern",
         "snippet": (
             "We would like to interview you for the AI Intern "
@@ -51,7 +51,7 @@ def test_classifies_interview_email():
 
 def test_returns_none_when_no_application_matches():
     email = {
-        "from": "noreply@unrelated.com",
+        "from": "noreply@unrelated.test",
         "subject": "Newsletter",
         "snippet": "Weekly newsletter roundup for our subscribers.",
     }

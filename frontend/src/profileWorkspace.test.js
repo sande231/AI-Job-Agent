@@ -162,7 +162,7 @@ test("resume files: PDF only, at most 5 MB", () => {
 test("import review: defaults, keep/use/edit and an accurate summary", () => {
   const review = {
     fields: [
-      { field: "email", current: "a@x.org", proposed: "b@x.org", recommended: false },
+      { field: "email", current: "a@x.example", proposed: "b@x.example", recommended: false },
       { field: "name", current: "Jane", proposed: "Jane Q", recommended: true },
       { field: "projects", current: ["A"], proposed: [], recommended: false },
     ],
@@ -176,12 +176,12 @@ test("import review: defaults, keep/use/edit and an accurate summary", () => {
   assert.deepEqual(choices.fields, { email: "keep", name: "use", projects: "keep", experience: "keep" });
 
   choices.fields.email = "edit";
-  choices.edits.email = "  mine@x.org ";
+  choices.edits.email = "  mine@x.example ";
   choices.fields.projects = "use"; // record list: not offered, ignored
   const body = importDecisionBody(review, choices);
   assert.deepEqual(body, {
     accept_fields: ["name"],
-    edited_fields: [{ field: "email", value: "mine@x.org" }],
+    edited_fields: [{ field: "email", value: "mine@x.example" }],
     accept_skills: [{ skill: "Docker", action: "add" }],
     accept_items: [{ field: "projects", key: "projects-0" }],
   });
