@@ -1868,7 +1868,14 @@ build OK (main chunk 474.65 kB).
   short labels and collapsible categories; badges per question card at
   most 3; scroll padding; colour / size / radius tokens).
 - [x] 9. Preference audit - `a42e6ee` (docs/PREFERENCES.md).
-- [ ] 10. Legacy cleanup
+- [x] 10. Legacy cleanup - `59db90e`, `f962b07`, `1b18ec9` (removed:
+  FormAssistancePanel + panel-only helpers, Phase 1 PreferenceFit,
+  CollapsiblePanel, panelSummaries, useNarrowScreen, 236 dead CSS rules,
+  2 unused backend imports; kept: POST /applications/{id}/interview-prep
+  (deprecated, Deprecation header), POST /generate-materials (still used
+  by the drawer's "Generate cover letter & tips"), migration code, all
+  dependencies (react-is is a recharts peer). f962b07 alone has one
+  failing test; 1b18ec9 fixes it.)
 - [ ] 11-13. Privacy, workflow regression, performance and accessibility
 - [ ] 14-16. Full tests, screenshots, GitHub readiness
 
