@@ -367,7 +367,9 @@ test("drawer: Mark as Applied only once (not repeated in Next); analysis folds i
   const drawer = read("./components/applications/ApplicationDetailsDrawer.jsx");
   assert.match(drawer, /exclude=\{\["mark-applied"\]\}/);
   const analysis = read("./components/applications/ApplicationAnalysis.jsx");
-  assert.match(analysis, /<MatchScoreRing score=\{item\.score\} size=\{56\} stroke=\{6\} \/>/);
+  // Phase 3B: the compact ring also takes the state label (no score shown
+  // for "Not enough information" / "Needs review").
+  assert.match(analysis, /<MatchScoreRing score=\{item\.score\} category=\{[^}]*\} size=\{56\} stroke=\{6\} \/>/);
   for (const title of ["Score breakdown", "Skills", "AI insights"]) {
     assert.match(analysis, new RegExp(`<Disclosure\\s+title="${title}"`));
   }

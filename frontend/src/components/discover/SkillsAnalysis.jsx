@@ -1,4 +1,4 @@
-import { CheckCircle2, CircleAlert } from "lucide-react";
+import { CheckCircle2, CircleAlert, CircleHelp, Link2 } from "lucide-react";
 
 function SkillGroup({ title, icon: Icon, skills, tone, empty }) {
   return (
@@ -24,8 +24,11 @@ function SkillGroup({ title, icon: Icon, skills, tone, empty }) {
 }
 
 // Matching (green) and missing (amber) skills from a complete analysis.
-// Without one, nothing is claimed either way.
-function SkillsAnalysis({ matching, missing, available }) {
+// Without one, nothing is claimed either way. Matching skills are the
+// verified ones (in your profile and asked for by the posting); "missing"
+// means the posting asks for it and your profile does not show it.
+// related / unverified: AI claims the server did not count as matches.
+function SkillsAnalysis({ matching, missing, available, related = [], unverified = [] }) {
   if (!available) {
     return (
       <p className="detail-muted">
@@ -51,6 +54,41 @@ function SkillsAnalysis({ matching, missing, available }) {
         tone="warning"
         empty="The analysis found no missing skills."
       />
+      {related.length > 0 && (
+        <div className="skill-group tone-neutral">
+          <h4 className="skill-group-title">
+            <Link2 size={16} aria-hidden="true" />
+            Related evidence (not counted as a match)
+          </h4>
+          <ul className="skill-claims">
+            {related.map((claim) => (
+              <li key={claim.skill}>
+                <strong>{claim.skill}</strong>: your profile shows {claim.relatedTo.join(", ")}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {unverified.length > 0 && (
+        <div className="skill-group tone-error">
+          <h4 className="skill-group-title">
+            <CircleHelp size={16} aria-hidden="true" />
+            Unverified AI claims
+            <span className="skill-group-count">{unverified.length}</span>
+          </h4>
+          <p className="detail-muted">The AI said you have these, but your resume and profile do not show them.</p>
+          <ul className="skill-chips">
+            {unverified.map((skill) => (
+              <li key={skill} className="skill-chip tone-error">
+                {skill}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <p className="detail-muted skills-note">
+        “Missing” means the posting asks for it and your profile does not show it - not that you lack it.
+      </p>
     </div>
   );
 }

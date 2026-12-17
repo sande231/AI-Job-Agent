@@ -6,7 +6,9 @@ import EmptyState from "../ui/EmptyState";
 import JobDetailsPanel, { JobDetailsSkeleton } from "./JobDetailsPanel";
 
 const IN_APPLICATIONS = ["Saved", "Applied"];
-const SAVABLE = ["Discovered", "Review"];
+// Every job Discover Jobs keeps may be saved - also one that needs a look
+// or is a Low match: the user decides.
+const SAVABLE = ["Discovered", "Review", "Needs review", "Low match"];
 
 // A saved (discovered) job in the details panel. Render with
 // key={job.id} so every job starts fresh (see useSavedJob).

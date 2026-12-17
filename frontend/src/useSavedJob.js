@@ -24,7 +24,7 @@ export function useSavedJob(job, { onUpdated, onSaved, onRemoved } = {}) {
   const id = job?.id ?? null;
   const [latest, setLatest] = useState(null);
   const [loadState, setLoadState] = useState({ loading: id !== null, error: "" });
-  const [reanalyze, setReanalyze] = useState({ busy: false, message: "", error: "" });
+  const [reanalyze, setReanalyze] = useState({ busy: false, message: "", error: "", kept: false });
   const [save, setSave] = useState({ busy: false, result: null, error: "" });
   const callbacks = useRef({ onUpdated, onSaved, onRemoved });
 
@@ -65,7 +65,7 @@ export function useSavedJob(job, { onUpdated, onSaved, onRemoved } = {}) {
       return;
     }
 
-    setReanalyze({ busy: true, message: "", error: "" });
+    setReanalyze({ busy: true, message: "", error: "", kept: false });
 
     try {
       const result = await apiRequest(`/discovered-jobs/${id}/reanalyze`, { method: "POST" });
@@ -78,12 +78,16 @@ export function useSavedJob(job, { onUpdated, onSaved, onRemoved } = {}) {
       setReanalyze({
         busy: false,
         error: "",
+        kept: false,
         message: result?.reused_saved_analysis
           ? result.message
           : "Job analysis refreshed successfully.",
       });
     } catch (error) {
-      setReanalyze({ busy: false, message: "", error: getErrorMessage(error) });
+      // Failed, unverified (502) or conflicting (409) answers never change
+      // the saved analysis on the server.
+      const kept = isHttpStatus(error, 502) || isHttpStatus(error, 409);
+      setReanalyze({ busy: false, message: "", error: getErrorMessage(error), kept });
     }
   };
 

@@ -1,11 +1,13 @@
-import { ChevronRight, Search } from "lucide-react";
+import { ChevronRight, History, Search } from "lucide-react";
 
 import Button from "../ui/Button";
 import EmptyState from "../ui/EmptyState";
 import StatusBadge from "../ui/StatusBadge";
 
 // Highest-scored discovered jobs (from /dashboard). "View" opens the saved
-// analysis - nothing is analyzed or paid for here.
+// analysis - nothing is analyzed or paid for here. The backend ranks
+// current analyses first; an outdated one is marked, with its label from
+// the same score policy as Discover Jobs (match_label).
 function TopJobs({ jobs, onViewJob, onDiscover }) {
   const list = Array.isArray(jobs) ? jobs : [];
 
@@ -44,7 +46,13 @@ function TopJobs({ jobs, onViewJob, onDiscover }) {
               <span className="item-meta">
                 {job.company}
                 {job.location ? ` · ${job.location}` : ""}
+                {job.match_label ? ` · ${job.match_label}` : ""}
               </span>
+              {job.analysis_outdated === true && (
+                <span className="item-note">
+                  <History size={12} aria-hidden="true" /> Outdated analysis - reanalyze in Discover Jobs
+                </span>
+              )}
             </span>
             <StatusBadge status={job.status} className="item-badge" />
             <ChevronRight className="item-chevron" size={16} aria-hidden="true" />

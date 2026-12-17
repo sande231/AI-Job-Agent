@@ -1,6 +1,6 @@
-import { AlertTriangle } from "lucide-react";
+import { AlertTriangle, History } from "lucide-react";
 
-import { matchCategory, postingAge } from "../../discovery";
+import { isSavedTab, postingAge, stateCategory } from "../../discovery";
 import StatusBadge from "../ui/StatusBadge";
 import CompanyMark from "./CompanyMark";
 
@@ -16,7 +16,7 @@ const SKIP_LABELS = {
 // One compact row of the job list. The whole row is a button; the
 // selected row is marked with aria-current.
 function JobListItem({ job, selected, onSelect, onKeyDown, now }) {
-  const category = matchCategory(job.score);
+  const category = stateCategory(job.state, job.score);
   const age = postingAge(job.postedAt, now);
   const facts = [job.location || "Location not provided", ...job.extraArrangements, job.employment, age].filter(Boolean);
   const tags = job.matchingSkills.slice(0, 3);
@@ -41,6 +41,11 @@ function JobListItem({ job, selected, onSelect, onKeyDown, now }) {
           {job.tab === "skipped" && (
             <span className="job-row-reason">{SKIP_LABELS[job.reasonKind] || SKIP_LABELS.other}</span>
           )}
+          {job.outdated && (
+            <span className="job-row-reason">
+              <History size={13} aria-hidden="true" /> Outdated analysis
+            </span>
+          )}
           {job.conflicts.length > 0 && (
             <span className="job-row-conflict">
               <AlertTriangle size={13} aria-hidden="true" />
@@ -55,13 +60,13 @@ function JobListItem({ job, selected, onSelect, onKeyDown, now }) {
               {job.score}%<span className="sr-only"> match, {category.label}</span>
             </span>
           ) : (
-            job.tab !== "live" && <span className="match-pill is-empty">Not analyzed</span>
+            job.tab !== "live" && <span className="match-pill is-empty">{category.label}</span>
           )}
         </span>
 
-        {(tags.length > 0 || (job.status && job.tab === "recommended")) && (
+        {(tags.length > 0 || (job.status && isSavedTab(job.tab))) && (
           <span className="job-row-foot">
-            {job.status && job.tab === "recommended" && <StatusBadge status={job.status} className="job-row-status" />}
+            {job.status && isSavedTab(job.tab) && <StatusBadge status={job.status} className="job-row-status" />}
             {tags.map((tag) => (
               <span key={tag} className="job-row-tag">
                 {tag}

@@ -23,6 +23,19 @@ function RunSummary({ summary, planText, onDismiss }) {
           {countLabel(summary.saved, "new job")} saved · {summary.skipped} skipped
         </p>
         {details.length > 0 && <p className="run-summary-detail">Skipped: {details.join(", ")}.</p>}
+        {(summary.notEnoughInformation > 0 || summary.needsReview > 0) && (
+          <p className="run-summary-detail">
+            In “Other saved”:{" "}
+            {[
+              summary.notEnoughInformation > 0 &&
+                `${countLabel(summary.notEnoughInformation, "posting")} without enough information to analyze (no AI used)`,
+              summary.needsReview > 0 && `${countLabel(summary.needsReview, "analysis", "analyses")} with claims that could not be verified`,
+            ]
+              .filter(Boolean)
+              .join(", ")}
+            .
+          </p>
+        )}
         {planText && <p className="run-summary-detail">{planText}</p>}
       </div>
       <Button variant="ghost" size="sm" iconOnly icon={X} onClick={onDismiss}>

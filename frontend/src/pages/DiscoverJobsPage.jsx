@@ -14,7 +14,12 @@ import EmptyState from "../components/ui/EmptyState";
 import { SkeletonBlock } from "../components/ui/LoadingSkeleton";
 import {
   DEFAULT_FILTERS,
+  OTHER_SAVED_STATUSES,
+  RECOMMENDED_STATUSES,
+  TABS,
   discoverySummary,
+  isSavedTab,
+  savedTabFor,
   effectiveSort,
   filterJobs,
   filterOptions,
@@ -28,8 +33,19 @@ import { WIDE_QUERY, useMediaQuery } from "../useMediaQuery";
 import { planSummary } from "../preferences";
 import { countLabel } from "../text";
 
-const RECOMMENDED_STATUSES = ["Discovered", "Review"];
-const TAB_LABELS = { recommended: "Recommended jobs", live: "Live results", skipped: "Skipped jobs" };
+const SAVED_STATUSES = [...RECOMMENDED_STATUSES, ...OTHER_SAVED_STATUSES];
+
+// The saved jobs Discover Jobs lists, each with the tab it is shown in
+// (_tab). A job keeps its tab when it is saved to Applications (it stays
+// visible, marked Saved) and moves only when a reanalysis gives it the
+// status of the other tab.
+function savedJobs(result) {
+  return (result.jobs || [])
+    .filter((job) => SAVED_STATUSES.includes(job.status))
+    .map((job) => ({ ...job, _tab: savedTabFor(job.status) }));
+}
+const TAB_LABELS = { recommended: "Recommended jobs", other: "Other saved jobs", live: "Live results", skipped: "Skipped jobs" };
+const TAB_NAMES = Object.fromEntries(TABS.map((entry) => [entry.id, entry.label]));
 
 function ListSkeleton() {
   return (
@@ -103,8 +119,7 @@ function DiscoverJobsPage({ onNavigate = () => {} }) {
   const loadRecommended = useCallback(async () => {
     try {
       const result = await apiRequest("/discovered-jobs");
-      const jobs = (result.jobs || []).filter((job) => RECOMMENDED_STATUSES.includes(job.status));
-      setRecommended({ status: "ready", jobs, error: "" });
+      setRecommended({ status: "ready", jobs: savedJobs(result), error: "" });
     } catch (error) {
       setRecommended((current) => ({ ...current, status: "error", error: getErrorMessage(error) }));
     }
@@ -116,8 +131,7 @@ function DiscoverJobsPage({ onNavigate = () => {} }) {
     apiRequest("/discovered-jobs")
       .then((result) => {
         if (!cancelled) {
-          const jobs = (result.jobs || []).filter((job) => RECOMMENDED_STATUSES.includes(job.status));
-          setRecommended({ status: "ready", jobs, error: "" });
+          setRecommended({ status: "ready", jobs: savedJobs(result), error: "" });
         }
       })
       .catch((error) => {
@@ -180,13 +194,17 @@ function DiscoverJobsPage({ onNavigate = () => {} }) {
 
   // ------------------------------------------------------------ derived lists
 
+  // recommended.jobs holds every saved job with a system status; the two
+  // saved tabs split them by status (services/match_policy.py).
   const lists = {
-    recommended: toListJobs(recommended.jobs, "recommended"),
+    recommended: toListJobs(recommended.jobs.filter((job) => job._tab === "recommended"), "recommended"),
+    other: toListJobs(recommended.jobs.filter((job) => job._tab === "other"), "other"),
     live: toListJobs(live.jobs, "live"),
     skipped: toListJobs(skipped, "skipped"),
   };
   const counts = {
-    recommended: recommended.status === "ready" ? recommended.jobs.filter((job) => RECOMMENDED_STATUSES.includes(job.status)).length : null,
+    recommended: recommended.status === "ready" ? lists.recommended.length : null,
+    other: recommended.status === "ready" ? lists.other.length : null,
     live: Array.isArray(live.jobs) ? live.jobs.length : null,
     skipped: Array.isArray(skipped) ? skipped.length : null,
   };
@@ -285,10 +303,26 @@ function DiscoverJobsPage({ onNavigate = () => {} }) {
   };
 
   const replaceJob = (updated) => {
+    const previous = recommended.jobs.find((job) => job.id === updated.id);
+    const from = previous?._tab;
+    const to = savedTabFor(updated?.status);
+
     setRecommended((current) => ({
       ...current,
-      jobs: current.jobs.map((job) => (job.id === updated.id ? { ...job, ...updated } : job)),
+      jobs: current.jobs.map((job) => (job.id === updated.id ? { ...job, ...updated, _tab: to || job._tab } : job)),
     }));
+
+    // A reanalysis can move a job between the saved tabs (for example a
+    // strong match that is now a Low match): follow it there and say so.
+    if (from && to && from !== to) {
+      const key = `job-${updated.id}`;
+      setTab(to);
+      setSelectedByTab((current) => ({ ...current, [to]: key }));
+      setFiltersByTab((current) => ({ ...current, [to]: DEFAULT_FILTERS }));
+      setNotice(
+        `“${updated.title || "This job"}” is now ${updated.status === "Low match" ? "a Low match" : `“${updated.status}”`} and moved to ${TAB_NAMES[to]}. Its status in Discover Jobs was updated; nothing else changed.`
+      );
+    }
   };
 
   const removeJob = (removed) => {
@@ -297,9 +331,10 @@ function DiscoverJobsPage({ onNavigate = () => {} }) {
 
   const openSaved = (id) => {
     const key = `job-${id}`;
-    setTab("recommended");
-    setSelectedByTab((current) => ({ ...current, recommended: key }));
-    setFiltersByTab((current) => ({ ...current, recommended: DEFAULT_FILTERS }));
+    const target = recommended.jobs.find((job) => job.id === id)?._tab || "recommended";
+    setTab(target);
+    setSelectedByTab((current) => ({ ...current, [target]: key }));
+    setFiltersByTab((current) => ({ ...current, [target]: DEFAULT_FILTERS }));
   };
 
   const previewLiveJobs = async () => {
@@ -349,9 +384,9 @@ function DiscoverJobsPage({ onNavigate = () => {} }) {
 
   let listContent;
 
-  if (tab === "recommended" && recommended.status === "loading") {
+  if (isSavedTab(tab) && recommended.status === "loading") {
     listContent = <ListSkeleton />;
-  } else if (tab === "recommended" && recommended.status === "error") {
+  } else if (isSavedTab(tab) && recommended.status === "error") {
     listContent = (
       <EmptyState
         tone="error"
@@ -372,6 +407,13 @@ function DiscoverJobsPage({ onNavigate = () => {} }) {
           icon={Sparkles}
           title="No recommended jobs yet"
           description="“Discover & Analyze” searches live listings and analyzes new jobs against your resume. It uses AI credits - one analysis per new job."
+        />
+      ),
+      other: (
+        <EmptyState
+          icon={ListFilter}
+          title="No other saved jobs"
+          description="Saved jobs that are not recommended appear here: postings without enough information to analyze, analyses with claims that could not be verified, and jobs whose new analysis is a Low match. Nothing is deleted."
         />
       ),
       live: (
@@ -433,7 +475,7 @@ function DiscoverJobsPage({ onNavigate = () => {} }) {
 
   let details = null;
 
-  if (selected?.tab === "recommended") {
+  if (isSavedTab(selected?.tab)) {
     details = (
       <SavedJobDetails
         key={selected.key}
@@ -461,7 +503,7 @@ function DiscoverJobsPage({ onNavigate = () => {} }) {
     );
   }
 
-  const showWorkspace = !(tab === "recommended" && recommended.status !== "ready") && all.length > 0;
+  const showWorkspace = !(isSavedTab(tab) && recommended.status !== "ready") && all.length > 0;
 
   return (
     <div className={`discover-page is-${mobileView}`}>
@@ -503,7 +545,7 @@ function DiscoverJobsPage({ onNavigate = () => {} }) {
         </div>
 
         <div className="discover-detail-pane" ref={detailRef} tabIndex={-1} aria-label="Job details">
-          {details || (tab === "recommended" && recommended.status === "loading" ? (
+          {details || (isSavedTab(tab) && recommended.status === "loading" ? (
             <JobDetailsSkeleton />
           ) : (
             <EmptyState

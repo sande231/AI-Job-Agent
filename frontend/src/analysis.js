@@ -1,9 +1,11 @@
 // Helpers for showing a job's saved AI analysis.
 
+// One sentence per reason (backend services/job_analysis.py).
 const OUTDATED_REASON_TEXT = {
-  resume_changed: "your resume has changed",
-  job_description_changed: "the job description has changed",
-  profile_changed: "your profile (skills, experience or other details) has changed",
+  resume_changed: "Your resume has changed since this analysis.",
+  job_description_changed: "The job description has changed since this analysis.",
+  profile_changed: "Your profile (skills, experience or other details) has changed since this analysis.",
+  analysis_rules_changed: "This analysis was made with earlier matching rules.",
 };
 
 // True when the job has a saved score breakdown to show.
@@ -17,11 +19,35 @@ export function hasBreakdown(job) {
   );
 }
 
-// A notice about the saved analysis, or null when it is complete and
-// up to date. kind: "outdated" | "score-only" | "none" | "unknown-age"
+// The main notice about the saved analysis, or null when it is valid and
+// up to date. kind: "insufficient" | "unverified" | "score-only" | "none"
+// | "outdated" | "unknown-age". Only one is shown - never a pile of badges.
 export function analysisNotice(job) {
   if (!job) {
     return null;
+  }
+
+  const state = job.analysis_state;
+
+  if (state === "insufficient_information") {
+    const reason = typeof job.analysis_issue?.reason === "string" ? ` ${job.analysis_issue.reason}` : "";
+
+    return {
+      kind: "insufficient",
+      text:
+        "This job description does not contain enough information for a reliable match." +
+        reason +
+        " No AI request was made and no score is shown. The original posting is below - review it yourself.",
+    };
+  }
+
+  if (state === "unverified") {
+    return {
+      kind: "unverified",
+      text:
+        "Some claims could not be verified against your profile, so this analysis has no match label and " +
+        "is not recommended. Review the posting yourself, or reanalyze (one OpenAI request).",
+    };
   }
 
   const status =
@@ -51,15 +77,13 @@ export function analysisNotice(job) {
     : [];
 
   if (job.analysis_outdated && reasons.length > 0) {
-    const why = reasons
-      .map((reason) => OUTDATED_REASON_TEXT[reason] || reason)
-      .join(" and ");
+    const why = reasons.map((reason) => OUTDATED_REASON_TEXT[reason] || "Something it was based on has changed.");
 
     return {
       kind: "outdated",
       text:
-        `This analysis may be outdated: ${why} since it was made. ` +
-        "Reanalyze to update it.",
+        `${[...new Set(why)].join(" ")} The earlier result is kept for reference and is not a current ` +
+        "recommendation. Reanalyze to update it (one OpenAI request).",
     };
   }
 
@@ -73,6 +97,50 @@ export function analysisNotice(job) {
   }
 
   return null;
+}
+
+// Extra notes from the server's checks of the AI's answer (in addition
+// to the main notice). Each: { kind, tone, text }.
+export function checkNotes(job) {
+  const checks = job?.analysis_checks;
+  const notes = [];
+
+  if (!checks || typeof checks !== "object") {
+    return notes;
+  }
+
+  if (checks.injection_suspected) {
+    notes.push({
+      kind: "injection",
+      tone: "warning",
+      text:
+        "This posting contains text that looks like instructions to an AI. It was analyzed as ordinary text " +
+        "and is never shown as a top recommendation - check the posting yourself.",
+    });
+  }
+
+  if (Array.isArray(checks.removed_sentences) && checks.removed_sentences.length > 0) {
+    notes.push({
+      kind: "assumptions",
+      tone: "info",
+      text:
+        "Text that made assumptions about personal circumstances (such as visa or citizenship) was removed " +
+        "from the AI's answer. Only what the posting itself states is shown.",
+    });
+  }
+
+  return notes;
+}
+
+const ELIGIBILITY_TOPICS = {
+  sponsorship: "Visa sponsorship",
+  work_authorization: "Work authorization",
+  citizenship: "Citizenship",
+  clearance: "Security clearance",
+};
+
+export function eligibilityTopic(topic) {
+  return ELIGIBILITY_TOPICS[topic] || "Eligibility";
 }
 
 // "Analyzed Dec 15, 2026, 10:30 AM with gpt-5" (local time), or "".

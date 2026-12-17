@@ -312,15 +312,27 @@ test("100+ synthetic jobs filter and sort quickly and correctly", () => {
 
 // ---------------------------------------------------------------- display helpers
 
+// Phase 3B: one score policy for every screen and the backend
+// (services/match_policy.py). Until then the screens used 90/75/60 with
+// "Excellent" and "Lower" while discovery used 70/55.
 test("match categories are labels only", () => {
-  assert.equal(matchCategory(90).label, "Excellent match");
-  assert.equal(matchCategory(89).label, "Strong match");
-  assert.equal(matchCategory(75).label, "Strong match");
-  assert.equal(matchCategory(74).label, "Moderate match");
-  assert.equal(matchCategory(60).label, "Moderate match");
-  assert.equal(matchCategory(59).label, "Lower match");
+  for (const [score, label] of [
+    [0, "Low match"],
+    [54, "Low match"],
+    [54.5, "Low match"],
+    [55, "Moderate match"],
+    [69, "Moderate match"],
+    [69.99, "Moderate match"],
+    [70, "Strong match"],
+    [74, "Strong match"],
+    [75, "Strong match"],
+    [100, "Strong match"],
+  ]) {
+    assert.equal(matchCategory(score).label, label, String(score));
+  }
   assert.equal(matchCategory(null).label, "Not analyzed");
   assert.equal(matchCategory(Number.NaN).label, "Not analyzed");
+  assert.equal(matchCategory(Number.POSITIVE_INFINITY).label, "Not analyzed");
 });
 
 test("score breakdown uses the saved schema; missing parts stay missing", () => {
@@ -379,7 +391,10 @@ test("discovery summary counts come from the real response", () => {
       { reason: "AI analysis failed - try again later" },
     ],
   });
-  assert.deepEqual(summary, { checked: 6, saved: 2, skipped: 4, duplicates: 2, changedDescriptions: 1, preferences: 1, noDescription: 0, aiFailed: 1, lowScore: 0 });
+  assert.deepEqual(summary, {
+    checked: 6, saved: 2, skipped: 4, duplicates: 2, changedDescriptions: 1, preferences: 1, noDescription: 0,
+    notEnoughInformation: 0, needsReview: 0, aiFailed: 1, lowScore: 0,
+  });
   assert.equal(discoverySummary({}).checked, null, "unknown stays unknown");
 });
 
@@ -517,12 +532,15 @@ test("details panel: score-only job asks for a full analysis and claims nothing"
   assert.doesNotMatch(html, /AI Insights/);
 });
 
-test("details panel: outdated analysis warns and offers Update Analysis", async () => {
+// Phase 3B: the button says "Reanalyze" (until then "Update Analysis") and
+// the earlier result is marked as an earlier analysis.
+test("details panel: outdated analysis warns and offers Reanalyze", async () => {
   const JobDetailsPanel = await compileComponent(here("components/discover/JobDetailsPanel.jsx"));
   const idle = { busy: false, message: "", error: "" };
   const html = renderToHtml(JobDetailsPanel, { job: { ...SAMPLE[2], outdated_reasons: ["resume_changed"] }, tab: "recommended", reanalyze: idle });
-  assert.match(html, /may be outdated/);
-  assert.match(html, /Update Analysis/);
+  assert.match(html, /Your resume has changed since this analysis\./);
+  assert.match(html, />Reanalyze</);
+  assert.match(html, /earlier analysis/);
   assert.match(html, /Conflicts/);
 });
 

@@ -8,9 +8,30 @@ import { fitItems } from "./preferences.js";
 
 export const TABS = [
   { id: "recommended", label: "Recommended" },
+  { id: "other", label: "Other saved" },
   { id: "live", label: "Live Results" },
   { id: "skipped", label: "Skipped" },
 ];
+
+// Saved jobs by their system status (backend services/match_policy.py).
+// Recommended: strong (Discovered) and moderate (Review) matches.
+// Other saved: kept for a look but not recommended - not enough
+// information, claims that could not be verified (Needs review), or a
+// low score after a reanalysis (Low match).
+export const RECOMMENDED_STATUSES = ["Discovered", "Review"];
+export const OTHER_SAVED_STATUSES = ["Needs review", "Low match"];
+export const SAVED_TABS = ["recommended", "other"];
+
+export function isSavedTab(tab) {
+  return SAVED_TABS.includes(tab);
+}
+
+// The saved-jobs tab a status belongs in (null: moved to Applications).
+export function savedTabFor(status) {
+  if (RECOMMENDED_STATUSES.includes(status)) return "recommended";
+  if (OTHER_SAVED_STATUSES.includes(status)) return "other";
+  return null;
+}
 
 // The AI score breakdown (backend services/ai_service.py, SCORE_LIMITS).
 export const SCORE_PARTS = [
@@ -23,7 +44,7 @@ export const SCORE_PARTS = [
 
 export const ARRANGEMENTS = ["Remote", "Hybrid", "Onsite"];
 export const EMPLOYMENT_TYPES = ["Internship", "Full-time", "Part-time"];
-export const MIN_MATCH_OPTIONS = [0, 50, 60, 70, 80, 90];
+export const MIN_MATCH_OPTIONS = [0, 55, 70, 80, 90];
 
 export const DEFAULT_FILTERS = Object.freeze({
   query: "",
@@ -118,12 +139,36 @@ export function skipReasonKind(reason) {
 }
 
 function keyFor(raw, tab, index) {
-  if (tab === "recommended" && raw?.id !== undefined && raw?.id !== null) {
+  if (isSavedTab(tab) && raw?.id !== undefined && raw?.id !== null) {
     return `job-${raw.id}`;
   }
 
   const url = text(raw?.job_url).split("?")[0].toLowerCase();
   return `${tab}-${url || "item"}-${index}`;
+}
+
+const ANALYSIS_STATES = ["not_analyzed", "valid", "insufficient_information", "outdated", "unverified"];
+
+// The backend's analysis_state (services/job_analysis.py), or one worked
+// out from older responses that do not have it.
+export function analysisState(raw) {
+  if (ANALYSIS_STATES.includes(raw?.analysis_state)) return raw.analysis_state;
+
+  const kind = analysisKind(raw);
+  if (kind === "none") return "not_analyzed";
+  if (kind === "score-only" || raw?.analysis_outdated === true) return "outdated";
+  return "valid";
+}
+
+// A score that may be shown and ranked: not for an analysis whose claims
+// could not be verified, nor for a posting without enough information.
+function trustedScore(raw, state) {
+  return state === "unverified" || state === "insufficient_information" ? null : scoreOf(raw);
+}
+
+function claimsOf(raw, status) {
+  const claims = Array.isArray(raw?.analysis_checks?.claims) ? raw.analysis_checks.claims : [];
+  return claims.filter((claim) => claim && claim.status === status && text(claim.skill));
 }
 
 // One entry of the job list, built from a backend job of any tab.
@@ -132,6 +177,9 @@ export function toListJob(raw, tab, index = 0) {
   const fit = fitItems(raw?.preference_fit).map((item) => ({ ...item, label: PREFERENCE_NAMES[item.key] || item.label }));
   const matching = uniqueSkills(raw?.matching_skills);
   const missing = uniqueSkills(raw?.missing_skills);
+  const saved = isSavedTab(tab);
+  const state = saved ? analysisState(raw) : null;
+  const checks = raw?.analysis_checks && typeof raw.analysis_checks === "object" ? raw.analysis_checks : null;
 
   return {
     key: keyFor(raw, tab, index),
@@ -142,9 +190,24 @@ export function toListJob(raw, tab, index = 0) {
     title: text(raw?.title),
     company: text(raw?.company),
     location: text(raw?.location),
-    score: scoreOf(raw),
+    score: saved ? trustedScore(raw, state) : scoreOf(raw),
+    // The saved score even when it is not trusted (details only).
+    savedScore: scoreOf(raw),
     status: text(raw?.status),
     analysis: tab === "live" ? "none" : analysisKind(raw),
+    state,
+    outdated: state === "outdated",
+    injectionSuspected: checks?.injection_suspected === true,
+    // AI claims that were not counted as matches (see analysis_checks).
+    relatedClaims: claimsOf(raw, "related").map((claim) => ({
+      skill: text(claim.skill),
+      relatedTo: uniqueSkills(claim.related_to),
+    })),
+    unverifiedClaims: claimsOf(raw, "unverified").map((claim) => text(claim.skill)),
+    removedAssumptions: Array.isArray(checks?.removed_sentences) ? checks.removed_sentences.length : 0,
+    eligibility: (Array.isArray(raw?.eligibility_statements) ? raw.eligibility_statements : [])
+      .filter((item) => item && text(item.quote))
+      .map((item) => ({ topic: text(item.topic), quote: text(item.quote) })),
     arrangements: Array.isArray(facts.work_arrangements)
       ? facts.work_arrangements.filter((value) => ARRANGEMENTS.includes(value))
       : [],
@@ -262,9 +325,9 @@ export function sortOptions(jobs, tab) {
 
   if (list.some((job) => job.score !== null)) ids.push("match-desc", "match-asc");
   if (list.some((job) => job.postedAt)) ids.push("newest");
-  if (tab === "recommended") ids.push("recent");
+  if (isSavedTab(tab)) ids.push("recent");
   ids.push("company");
-  if (tab !== "recommended") ids.push("source");
+  if (!isSavedTab(tab)) ids.push("source");
 
   return ids.map((id) => ({ id, label: SORTS[id] }));
 }
@@ -273,7 +336,7 @@ export function defaultSort(tab, jobs) {
   const options = sortOptions(jobs, tab).map((option) => option.id);
 
   if (tab !== "live" && options.includes("match-desc")) return "match-desc";
-  return tab === "recommended" ? "recent" : "source";
+  return isSavedTab(tab) ? "recent" : "source";
 }
 
 // A sort that is still valid for these jobs (falls back to the default).
@@ -305,13 +368,27 @@ export function sortJobs(jobs, sort) {
 
 // ---------------------------------------------------------------- display
 
-// Visual label only - the score itself is never changed.
+// The app's one score policy (backend services/match_policy.py): 70-100
+// Strong, 55-69 Moderate, 0-54 Low match. Provisional product
+// thresholds, not probabilities. Visual label only - the score itself is
+// never changed.
+export const STRONG_MIN = 70;
+export const MODERATE_MIN = 55;
+
 export function matchCategory(score) {
   if (typeof score !== "number" || !Number.isFinite(score)) return { label: "Not analyzed", tone: "neutral" };
-  if (score >= 90) return { label: "Excellent match", tone: "success" };
-  if (score >= 75) return { label: "Strong match", tone: "primary" };
-  if (score >= 60) return { label: "Moderate match", tone: "warning" };
-  return { label: "Lower match", tone: "error" };
+  if (score >= STRONG_MIN) return { label: "Strong match", tone: "success" };
+  if (score >= MODERATE_MIN) return { label: "Moderate match", tone: "warning" };
+  return { label: "Low match", tone: "error" };
+}
+
+// The label for a saved job's analysis state. No match label at all when
+// the analysis cannot be trusted or there was not enough to analyze.
+export function stateCategory(state, score) {
+  if (state === "insufficient_information") return { label: "Not enough information", tone: "neutral" };
+  if (state === "unverified") return { label: "Needs review", tone: "warning" };
+  if (state === "failed") return { label: "Analysis failed", tone: "error" };
+  return matchCategory(score);
 }
 
 // Rows for the score bars. value is null when the part was not saved.
@@ -416,6 +493,13 @@ export function discoverySummary(result) {
     changedDescriptions: skipped.filter((job) => /description changed/i.test(job.reason || "")).length,
     preferences: count("preferences"),
     noDescription: count("no-description"),
+    // Saved for a look, without a score: the posting said too little.
+    notEnoughInformation: (Array.isArray(result?.saved_jobs) ? result.saved_jobs : []).filter(
+      (job) => job?.analysis_state === "insufficient_information"
+    ).length,
+    needsReview: (Array.isArray(result?.saved_jobs) ? result.saved_jobs : []).filter(
+      (job) => job?.analysis_state === "unverified"
+    ).length,
     aiFailed: count("ai-failed"),
     lowScore: count("low-score"),
   };

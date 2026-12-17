@@ -295,6 +295,16 @@
   font-size: var(--text-sm);
 }
 
+/* Phase 3B: an outdated analysis among the top jobs. */
+.item-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-warning-strong, var(--color-text-secondary));
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
 .item-chevron {
   flex-shrink: 0;
   color: var(--color-text-muted);

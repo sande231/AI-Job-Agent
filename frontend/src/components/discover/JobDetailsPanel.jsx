@@ -8,13 +8,14 @@ import {
   Globe,
   Info,
   MapPin,
+  Quote,
   RefreshCw,
   SkipForward,
   Sparkles,
 } from "lucide-react";
 
-import { analysisCaption, analysisNotice } from "../../analysis";
-import { formatDate, formatSalary, matchCategory, postingAge, toListJob } from "../../discovery";
+import { analysisCaption, analysisNotice, checkNotes, eligibilityTopic } from "../../analysis";
+import { formatDate, formatSalary, isSavedTab, matchCategory, postingAge, stateCategory, toListJob } from "../../discovery";
 import Button from "../ui/Button";
 import { SkeletonBlock } from "../ui/LoadingSkeleton";
 import StatusBadge from "../ui/StatusBadge";
@@ -29,7 +30,14 @@ import PreferenceMatch from "./PreferenceMatch";
 import ScoreBreakdown from "./ScoreBreakdown";
 import SkillsAnalysis from "./SkillsAnalysis";
 
-const NOTICE_TONE = { outdated: "warning", "score-only": "info", none: "info", "unknown-age": "neutral" };
+const NOTICE_TONE = {
+  outdated: "warning",
+  "score-only": "info",
+  none: "info",
+  "unknown-age": "neutral",
+  insufficient: "neutral",
+  unverified: "warning",
+};
 
 // The reason under its title, without repeating the title
 // ("Job already discovered - its description changed" -> "Its description changed").
@@ -48,7 +56,7 @@ function skipDetail(item) {
 
 function reanalyzeLabel(kind) {
   if (kind === "score-only" || kind === "none") return "Get Full Analysis";
-  if (kind === "outdated") return "Update Analysis";
+  if (kind === "outdated" || kind === "unverified") return "Reanalyze";
   return "Reanalyze Job";
 }
 
@@ -109,10 +117,13 @@ function JobDetailsPanel({
   // Phones: the longer analysis sections can be folded away.
   const phone = useMediaQuery(PHONE_QUERY);
   const fitText = item.conflicts.length ? `${item.conflicts.length} ${item.conflicts.length === 1 ? "conflict" : "conflicts"}` : "";
-  const isSaved = tab === "recommended" && item.id !== null;
+  const isSaved = isSavedTab(tab) && item.id !== null;
   const notice = isSaved ? analysisNotice(job) : null;
+  const notes = isSaved ? checkNotes(job) : [];
   const caption = isSaved ? analysisCaption(job) : "";
-  const category = matchCategory(item.score);
+  const category = isSaved ? stateCategory(item.state, item.score) : matchCategory(item.score);
+  // Nothing to send to the AI: reanalysis would be refused (no AI call).
+  const canReanalyze = item.state !== "insufficient_information";
   const complete = item.analysis === "complete";
   const salary = formatSalary(item.salary);
   const age = postingAge(item.postedAt);
@@ -202,9 +213,12 @@ function JobDetailsPanel({
       {(isSaved || item.score !== null) && (
         <Section title="AI Match Summary" icon={Sparkles}>
           <div className="match-summary">
-            <MatchScoreRing score={item.score} />
+            <MatchScoreRing score={item.score} category={item.score === null ? category : null} />
             <div className="match-summary-text">
-              <p className={`match-category tone-${category.tone}`}>{category.label}</p>
+              <p className={`match-category tone-${category.tone}`}>
+                {category.label}
+                {item.outdated && <span className="match-category-note"> · earlier analysis</span>}
+              </p>
               {item.analysis === "score-only" && <p className="detail-muted">Only a match score was saved.</p>}
               {tab === "skipped" && item.score !== null && (
                 <p className="detail-muted">Score from the last discovery run. This job was not saved.</p>
@@ -223,8 +237,14 @@ function JobDetailsPanel({
               {notice.text}
             </p>
           )}
+          {notes.map((note) => (
+            <p key={note.kind} className={`detail-notice tone-${note.tone}`}>
+              <Info size={16} aria-hidden="true" />
+              {note.text}
+            </p>
+          ))}
 
-          {isSaved && reanalyze && (
+          {isSaved && reanalyze && canReanalyze && (
             <div className="reanalyze-row">
               <Button variant="secondary" icon={RefreshCw} onClick={reanalyze.run} disabled={reanalyze.busy}>
                 {reanalyze.busy ? "Analyzing..." : reanalyzeLabel(notice?.kind)}
@@ -242,7 +262,8 @@ function JobDetailsPanel({
           )}
           {reanalyze?.error && (
             <p className="detail-notice tone-error" role="alert">
-              {reanalyze.error}
+              <strong>Analysis failed.</strong> {reanalyze.error}
+              {reanalyze.kept && " Your saved analysis was not changed."}
             </p>
           )}
         </Section>
@@ -262,7 +283,29 @@ function JobDetailsPanel({
       {/* D. Skills */}
       {isSaved && (
         <Section title="Skills Analysis" collapsible={phone}>
-          <SkillsAnalysis matching={item.matchingSkills} missing={item.missingSkills} available={complete} />
+          <SkillsAnalysis
+            matching={item.matchingSkills}
+            missing={item.missingSkills}
+            available={complete}
+            related={item.relatedClaims}
+            unverified={item.unverifiedClaims}
+          />
+        </Section>
+      )}
+
+      {/* What the posting itself says about eligibility - quoted, never
+          assessed against the candidate. */}
+      {isSaved && item.eligibility.length > 0 && (
+        <Section title="Eligibility stated in the posting" icon={Quote} collapsible={phone}>
+          <ul className="eligibility-quotes">
+            {item.eligibility.map((entry) => (
+              <li key={entry.quote}>
+                <span className="eligibility-topic">{eligibilityTopic(entry.topic)}</span>
+                <blockquote>“{entry.quote}”</blockquote>
+              </li>
+            ))}
+          </ul>
+          <p className="detail-muted">Quoted from the posting. This app does not assess whether it applies to you.</p>
         </Section>
       )}
 

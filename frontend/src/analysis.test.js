@@ -40,7 +40,10 @@ test("outdated analysis names every reason", () => {
   });
 
   assert.equal(notice.kind, "outdated");
-  assert.match(notice.text, /your resume has changed and the job description has changed/);
+  // Phase 3B wording: one plain sentence per reason (until then "your
+  // resume has changed and the job description has changed").
+  assert.match(notice.text, /Your resume has changed since this analysis\. The job description has changed since this analysis\./);
+  assert.match(notice.text, /earlier result is kept for reference and is not a current recommendation/);
 });
 
 test("a profile edit marks the analysis as possibly outdated", () => {
@@ -51,7 +54,7 @@ test("a profile edit marks the analysis as possibly outdated", () => {
   });
 
   assert.equal(notice.kind, "outdated");
-  assert.match(notice.text, /your profile \(skills, experience or other details\) has changed since it was made/);
+  assert.match(notice.text, /Your profile \(skills, experience or other details\) has changed since this analysis/);
   assert.match(notice.text, /Reanalyze to update it/);
 });
 

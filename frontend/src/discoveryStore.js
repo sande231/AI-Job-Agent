@@ -70,9 +70,9 @@ function storePrefs(filters, sort) {
 function initialState(prefs = null) {
   return {
     tab: "recommended",
-    filters: prefs?.filters || { recommended: DEFAULT_FILTERS, live: DEFAULT_FILTERS, skipped: DEFAULT_FILTERS },
-    sort: prefs?.sort || { recommended: null, live: null, skipped: null },
-    selected: { recommended: null, live: null, skipped: null },
+    filters: prefs?.filters || { recommended: DEFAULT_FILTERS, other: DEFAULT_FILTERS, live: DEFAULT_FILTERS, skipped: DEFAULT_FILTERS },
+    sort: prefs?.sort || { recommended: null, other: null, live: null, skipped: null },
+    selected: { recommended: null, other: null, live: null, skipped: null },
     liveJobs: null,
     liveSearch: null,
     skippedJobs: null,

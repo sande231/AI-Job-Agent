@@ -1,8 +1,8 @@
 import { AlertTriangle, Clock, ExternalLink } from "lucide-react";
 
-import { analysisCaption, analysisNotice } from "../../analysis";
+import { analysisCaption, analysisNotice, checkNotes } from "../../analysis";
 import { matchScore } from "../../applications";
-import { matchCategory, toListJob } from "../../discovery";
+import { stateCategory, toListJob } from "../../discovery";
 import { useSavedJob } from "../../useSavedJob";
 import AIInsights from "../discover/AIInsights";
 import MatchScoreRing from "../discover/MatchScoreRing";
@@ -12,7 +12,14 @@ import Button from "../ui/Button";
 import Disclosure from "../ui/Disclosure";
 import { SkeletonBlock } from "../ui/LoadingSkeleton";
 
-const NOTICE_TONE = { outdated: "warning", "score-only": "info", none: "info", "unknown-age": "neutral" };
+const NOTICE_TONE = {
+  outdated: "warning",
+  "score-only": "info",
+  none: "info",
+  "unknown-age": "neutral",
+  insufficient: "neutral",
+  unverified: "warning",
+};
 
 // The saved analysis of the linked job (GET only - never the AI).
 // Updating it is on the full analysis page, where it says it uses AI
@@ -42,14 +49,15 @@ function LinkedAnalysis({ jobId, onViewAnalysis }) {
 
   const item = toListJob(job, "recommended");
   const notice = analysisNotice(job);
+  const notes = checkNotes(job);
   const caption = analysisCaption(job);
-  const category = matchCategory(item.score);
+  const category = stateCategory(item.state, item.score);
   const complete = item.analysis === "complete";
 
   return (
     <div className="app-analysis is-compact">
       <div className="match-summary">
-        <MatchScoreRing score={item.score} size={56} stroke={6} />
+        <MatchScoreRing score={item.score} category={item.score === null ? category : null} size={56} stroke={6} />
         <div className="match-summary-text">
           <p className={`match-category tone-${category.tone}`}>{category.label}</p>
           {item.analysis === "score-only" && <p className="detail-muted">Only a match score was saved.</p>}
@@ -67,6 +75,11 @@ function LinkedAnalysis({ jobId, onViewAnalysis }) {
           {notice.text}
         </p>
       )}
+      {notes.map((note) => (
+        <p key={note.kind} className={`detail-notice tone-${note.tone}`}>
+          {note.text}
+        </p>
+      ))}
 
       {/* Folded by default so the drawer stays short; nothing is lost. */}
       {complete && (
@@ -79,7 +92,13 @@ function LinkedAnalysis({ jobId, onViewAnalysis }) {
         title="Skills"
         summary={complete ? `${item.matchingSkills.length} matching · ${item.missingSkills.length} missing` : "Not available"}
       >
-        <SkillsAnalysis matching={item.matchingSkills} missing={item.missingSkills} available={complete} />
+        <SkillsAnalysis
+          matching={item.matchingSkills}
+          missing={item.missingSkills}
+          available={complete}
+          related={item.relatedClaims}
+          unverified={item.unverifiedClaims}
+        />
       </Disclosure>
 
       {complete && (

@@ -42,6 +42,9 @@ const STATUS_TONES = {
   withdrawn: "neutral",
   discovered: "primary",
   review: "warning",
+  // Phase 3B system statuses of a saved discovered job.
+  needsreview: "neutral",
+  lowmatch: "neutral",
 };
 
 export function statusTone(status) {
