@@ -19,6 +19,18 @@ Detection rules (to avoid false matches):
   "Excel at teamwork", "Rust Belt" and "Node in a linked list" do not.
 - A skill is only reported if the resume text supports it. Nothing is
   guessed from job titles, schools or other details.
+
+Phase 3C.1 additions:
+- More skills (databases, data engineering, AI, security, business
+  tools), each with a CATEGORY.
+- skill_mentions(): every mention with its offsets, how it was written
+  (the canonical name or an alias), an explicit version ("Python 3.11")
+  and whether it is ambiguous: a context-only name written like the
+  technology but with nothing around it to confirm it ("Go is
+  important to us."). An ambiguous mention is reported, never counted.
+- skill_relation(have, need): "same", "supports" (directional:
+  PostgreSQL supports SQL; SQL does not prove PostgreSQL), "related"
+  (similar tools, no credit) or None.
 """
 
 import re
@@ -57,15 +69,19 @@ SKILLS = {
     "Vite": ((), True),
     "Tailwind CSS": (("Tailwind",), False),
     "Redux": ((), True),
+    "Bootstrap": ((), True),
+    "Svelte": (("SvelteKit",), False),
     # Backend
     "Node.js": (("NodeJS", "Node"), True),
-    "Express.js": (("ExpressJS",), False),
+    "Express.js": (("ExpressJS", "Express"), False),
     "FastAPI": ((), False),
     "Flask": ((), True),
     "Django": ((), False),
     "Spring Boot": ((), False),
     "REST API": (("REST APIs", "RESTful API", "RESTful APIs", "RESTful"), False),
     "GraphQL": ((), False),
+    "ASP.NET": (("ASP.NET Core", "ASP.NET MVC"), False),
+    ".NET": ((".NET Core", ".NET Framework", "dotnet"), False),
     # Data / ML / AI
     "Machine Learning": (("ML",), False),
     "Deep Learning": ((), False),
@@ -80,7 +96,9 @@ SKILLS = {
     "PyTorch": ((), False),
     "Keras": ((), False),
     "Scikit-learn": (("sklearn", "scikit learn"), False),
-    "Pandas": ((), True),
+    "Pandas": ((), False),
+    "SciPy": ((), False),
+    "Seaborn": ((), False),
     "NumPy": ((), False),
     "Matplotlib": ((), False),
     "Jupyter": ((), False),
@@ -90,11 +108,25 @@ SKILLS = {
     "Gemini": ((), True),
     "Google ADK": ((), False),
     "Vertex AI": ((), False),
+    "Neural Networks": (("Neural Network", "Neural Nets"), False),
+    "Embeddings": (("Vector Embeddings", "Text Embeddings"), False),
+    "Vector Databases": (("Vector Database", "Vector DB", "Vector DBs", "Vector Store", "Vector Stores"), False),
+    "Model Evaluation": (("Model Evaluations",), False),
     "Data Analysis": ((), False),
     "Tableau": ((), False),
     "Power BI": ((), False),
     "Excel": ((), True),
     "Spark": (("Apache Spark", "PySpark"), True),
+    # Data engineering
+    "Kafka": (("Apache Kafka",), True),
+    "Airflow": (("Apache Airflow",), True),
+    "Hadoop": (("Apache Hadoop",), False),
+    "dbt": (("data build tool",), True),
+    "Snowflake": ((), True),
+    "Databricks": ((), False),
+    "BigQuery": (("Google BigQuery",), False),
+    "ETL": (("Extract, Transform, Load", "Extract-Transform-Load"), True),
+    "Data Pipelines": (("Data Pipeline",), False),
     # Databases
     "MySQL": ((), False),
     "PostgreSQL": (("Postgres",), False),
@@ -102,6 +134,12 @@ SKILLS = {
     "MongoDB": ((), False),
     "Redis": ((), False),
     "Firebase": ((), False),
+    "Oracle Database": (("Oracle", "Oracle DB"), False),
+    "SQL Server": (("Microsoft SQL Server", "MS SQL Server", "MSSQL"), False),
+    "DynamoDB": (("Amazon DynamoDB",), False),
+    "Cassandra": (("Apache Cassandra",), True),
+    "NoSQL": ((), False),
+    "Relational Databases": (("Relational Database", "RDBMS"), False),
     # Cloud / DevOps
     "AWS": (("Amazon Web Services",), False),
     "Google Cloud": (("GCP", "Google Cloud Platform"), False),
@@ -112,6 +150,22 @@ SKILLS = {
     "CI/CD": ((), False),
     "GitHub Actions": ((), False),
     "Linux": ((), False),
+    "Jenkins": ((), True),
+    # Security
+    "Network Security": ((), False),
+    "Vulnerability Management": ((), False),
+    "SIEM": ((), True),
+    "Splunk": ((), False),
+    "Wireshark": ((), False),
+    "Identity and Access Management": (("Identity & Access Management", "Identity Management", "IAM"), False),
+    "Incident Response": ((), False),
+    # Business tools
+    "Salesforce": (("Salesforce CRM", "SFDC"), False),
+    "SAP": (("SAP ERP", "SAP S/4HANA", "S/4HANA"), True),
+    "ServiceNow": ((), False),
+    "Confluence": ((), True),
+    "Microsoft 365": (("Office 365", "O365", "M365", "Microsoft Office", "MS Office"), False),
+    "Google Workspace": (("G Suite", "GSuite"), False),
     # Tools / practice
     "Git": ((), True),
     "GitHub": ((), False),
@@ -125,6 +179,8 @@ SKILLS = {
     "Data Structures": ((), False),
     "Algorithms": ((), False),
     "Object-Oriented Programming": (("OOP",), False),
+    "Communication": (("Communication Skills", "Written Communication", "Verbal Communication"), False),
+    "Project Management": ((), False),
 }
 
 
@@ -154,12 +210,23 @@ def canonical_skill(name):
 # Aliases whose case rule differs from their skill's (Phase 3C).
 # "ML" only in capitals ("5 ml" is not Machine Learning); "golang",
 # "gen AI" and "retrieval-augmented generation" in any case.
-ALIAS_CASE_SENSITIVE = {"ML": True, "Golang": False, "Gen AI": False, "Retrieval-Augmented Generation": False}
+ALIAS_CASE_SENSITIVE = {
+    "ML": True, "Golang": False, "Gen AI": False, "Retrieval-Augmented Generation": False,
+    # Phase 3C.1: "Express" and "Oracle" are also an ordinary word and a
+    # company; "IAM" and "SFDC" only in capitals.
+    "Express": True, "Oracle": True, "IAM": True, "SFDC": True,
+}
 
 # Names that are also short or ordinary words: only counted in a skill
 # context (see the module docstring). Keyed by the spelling, so the alias
 # "Node" is context-only while "Node.js" is not.
-CONTEXT_ONLY = {"C", "R", "Go", "Spark", "Excel", "Rust", "Node"}
+CONTEXT_ONLY = {
+    "C", "R", "Go", "Spark", "Excel", "Rust", "Node",
+    # Phase 3C.1: also ordinary words or names ("bootstrap a startup",
+    # "Mr. Jenkins", "Snowflake-shaped", "communication from leadership",
+    # "pandas at the zoo", "worked at Oracle").
+    "Bootstrap", "Jenkins", "Snowflake", "Cassandra", "Communication", "Pandas", "Express", "Oracle",
+}
 
 # A name that is the start of a different, longer skill: "React" inside
 # "React Native" is not React (Phase 3B).
@@ -173,7 +240,9 @@ def _pattern(spelling, case_sensitive, not_followed_by=""):
     # a trailing "+"/"#" must not be followed by another one (C vs C++).
     # "&" after a name is not a boundary either ("R&D").
     escaped = re.escape(spelling)
-    tail = r"(?![\w+#&]|\.\w)" + (f"(?!{not_followed_by})" if not_followed_by else "")
+    # A version may follow a name that ends in "+" or "#" directly ("C++17").
+    word_after = r"[A-Za-z_+#&]" if spelling[-1] in "+#" else r"[\w+#&]"
+    tail = r"(?!" + word_after + r"|\.\w)" + (f"(?!{not_followed_by})" if not_followed_by else "")
 
     return re.compile(
         r"(?<![\w+#.&])" + escaped + tail,
@@ -192,12 +261,16 @@ _LABEL = (
 )
 
 _BEFORE = re.compile(
-    r"(?i:\b(?:in|with|using|uses?|used|including|like|of|microsoft|ms|apache|advanced|proficient|"
-    r"expert|intermediate|basic|strong|knowledge\s+of)\s+)$"
+    r"(?i:\b(?:in|into|with|using|uses?|used|including|like|of|microsoft|ms|apache|advanced|proficient|"
+    r"expert|intermediate|basic|strong|excellent|effective|knowledge\s+of)\s+)$"
 )
 _AFTER = re.compile(
     r"^\s+(?i:skills?|programming|language|developers?|development|code|scripts?|scripting|spreadsheets?|"
-    r"formulas?|workbooks?|jobs?|pipelines?|clusters?|services?|apis?|backends?|experience)\b"
+    r"formulas?|workbooks?|jobs?|pipelines?|clusters?|services?|apis?|backends?|experience|"
+    r"data\s+warehouses?|warehouses?|databases?|db|ecosystem|framework|librar(?:y|ies)|administration|"
+    r"dashboards?|reporting|queries|tooling|certification|"
+    # Requirement wording right after the name: "Spark is a plus".
+    r"(?:is|are)\s+(?:a\s+plus|required|preferred|a\s+must|essential|nice\s+to\s+have))\b"
 )
 _JOIN_BEFORE = re.compile(r"([\w.+#]+(?:\s+[\w.+#]+){0,2})\s*(?:,|/|&|\band\b|\bor\b)\s*$", re.IGNORECASE)
 _JOIN_AFTER = re.compile(r"^\s*(?:,|/|&|\band\b|\bor\b)\s*([\w.+#]+(?:\s+[\w.+#]+){0,2})", re.IGNORECASE)
@@ -247,7 +320,7 @@ def _in_context(text, start, end, name):
 
 
 def _spellings(name, aliases, case_sensitive):
-    """[(pattern, needs_context)] for a skill and its aliases."""
+    """[(pattern, needs_context, spelling)] for a skill and its aliases."""
     result = []
 
     for spelling in (name,) + tuple(aliases):
@@ -255,6 +328,7 @@ def _spellings(name, aliases, case_sensitive):
         result.append((
             _pattern(spelling, sensitive, NOT_FOLLOWED_BY.get(spelling, "")),
             spelling in CONTEXT_ONLY,
+            spelling,
         ))
 
     return result
@@ -291,8 +365,13 @@ _PATTERNS = {
 }
 
 
-def _mentions(text, name):
-    for pattern, needs_context in _PATTERNS[name]:
+def _mentions(text, name, lower=None):
+    lower = text.lower() if lower is None else lower
+
+    for pattern, needs_context, spelling in _PATTERNS[name]:
+        # A cheap check first: most skills are not in most texts.
+        if spelling.lower() not in lower:
+            continue
         for match in pattern.finditer(text):
             if not needs_context or _in_context(text, match.start(), match.end(), name):
                 return True
@@ -302,8 +381,9 @@ def _mentions(text, name):
 def detect_skills(text):
     """Catalog skills that the text supports, in catalog order."""
     text = text or ""
+    lower = text.lower()
 
-    return [name for name in SKILLS if _mentions(text, name)]
+    return [name for name in SKILLS if _mentions(text, name, lower)]
 
 
 def text_supports_skill(text, name):
@@ -336,8 +416,211 @@ def dedupe_skills(names):
 def catalog():
     """For the frontend's searchable suggestions."""
     return [
-        {"name": name, "aliases": list(aliases)}
+        {"name": name, "aliases": list(aliases), "category": CATEGORY[name]}
         for name, (aliases, _) in sorted(
             SKILLS.items(), key=lambda item: item[0].lower()
         )
     ]
+
+
+# ---------------------------------------------------------------- Phase 3C.1
+
+CATEGORIES = {
+    "language": ["Python", "Java", "JavaScript", "TypeScript", "C", "C++", "C#", "Go", "Rust", "Kotlin", "Swift",
+                 "Ruby", "PHP", "R", "MATLAB", "Scala", "SQL", "Bash", "HTML", "CSS"],
+    "frontend": ["React", "React Native", "Next.js", "Vue.js", "Angular", "Vite", "Tailwind CSS", "Redux",
+                 "Bootstrap", "Svelte"],
+    "backend": ["Node.js", "Express.js", "FastAPI", "Flask", "Django", "Spring Boot", "REST API", "GraphQL",
+                "ASP.NET", ".NET"],
+    "database": ["MySQL", "PostgreSQL", "SQLite", "MongoDB", "Redis", "Firebase", "Oracle Database", "SQL Server",
+                 "DynamoDB", "Cassandra", "NoSQL", "Relational Databases"],
+    "data_engineering": ["Spark", "Kafka", "Airflow", "Hadoop", "dbt", "Snowflake", "Databricks", "BigQuery", "ETL",
+                         "Data Pipelines"],
+    "data_science": ["Pandas", "NumPy", "SciPy", "Matplotlib", "Seaborn", "Jupyter", "Data Analysis", "Tableau",
+                     "Power BI", "Excel", "Scikit-learn"],
+    "ai_ml": ["Machine Learning", "Deep Learning", "Neural Networks", "Generative AI", "AI Agents", "LLMs", "RAG",
+              "Prompt Engineering", "NLP", "Computer Vision", "TensorFlow", "PyTorch", "Keras", "OpenAI API",
+              "LangChain", "Hugging Face", "Gemini", "Google ADK", "Vertex AI", "Embeddings", "Vector Databases",
+              "Model Evaluation"],
+    "cloud_devops": ["AWS", "Google Cloud", "Azure", "Docker", "Kubernetes", "Terraform", "CI/CD", "GitHub Actions",
+                     "Linux", "Jenkins", "Git", "GitHub"],
+    "security": ["Network Security", "Vulnerability Management", "SIEM", "Splunk", "Wireshark",
+                 "Identity and Access Management", "Incident Response"],
+    "business_tools": ["Jira", "Confluence", "Figma", "Salesforce", "SAP", "ServiceNow", "Microsoft 365",
+                       "Google Workspace", "Postman"],
+    "practice": ["Unit Testing", "Pytest", "Jest", "Agile", "Data Structures", "Algorithms",
+                 "Object-Oriented Programming", "Communication", "Project Management"],
+}
+
+CATEGORY = {name: category for category, names in CATEGORIES.items() for name in names}
+
+# Directional: knowing the key is evidence for each value, not the other
+# way round. PostgreSQL is a relational SQL database, so it supports "SQL"
+# and "Relational Databases"; "SQL" alone does not prove PostgreSQL.
+SUPPORTS = {
+    "PostgreSQL": ("SQL", "Relational Databases"),
+    "MySQL": ("SQL", "Relational Databases"),
+    "SQLite": ("SQL", "Relational Databases"),
+    "SQL Server": ("SQL", "Relational Databases"),
+    "Oracle Database": ("SQL", "Relational Databases"),
+    "MongoDB": ("NoSQL",),
+    "DynamoDB": ("NoSQL",),
+    "Cassandra": ("NoSQL",),
+    "Redis": ("NoSQL",),
+    "TypeScript": ("JavaScript",),
+    "Next.js": ("React",),
+    "React Native": ("React",),
+    "Redux": ("React",),
+    "Express.js": ("Node.js",),
+    "Spring Boot": ("Java",),
+    "Django": ("Python",),
+    "Flask": ("Python",),
+    "FastAPI": ("Python",),
+    "Pandas": ("Python",),
+    "NumPy": ("Python",),
+    "SciPy": ("Python",),
+    "Matplotlib": ("Python",),
+    "Seaborn": ("Python",),
+    "Scikit-learn": ("Python", "Machine Learning"),
+    "PyTorch": ("Deep Learning", "Neural Networks"),
+    "TensorFlow": ("Deep Learning", "Neural Networks"),
+    "Keras": ("Deep Learning", "Neural Networks"),
+    "Deep Learning": ("Machine Learning",),
+    "Neural Networks": ("Machine Learning",),
+    "NLP": ("Machine Learning",),
+    "Computer Vision": ("Machine Learning",),
+    "LLMs": ("Generative AI",),
+    "RAG": ("LLMs",),
+    "LangChain": ("LLMs",),
+    "OpenAI API": ("LLMs",),
+    "ASP.NET": (".NET",),
+    "Tailwind CSS": ("CSS",),
+    "Bootstrap": ("CSS",),
+    "GitHub Actions": ("CI/CD",),
+    "Jenkins": ("CI/CD",),
+    "GitHub": ("Git",),
+    "Airflow": ("Data Pipelines",),
+    "dbt": ("SQL", "Data Pipelines"),
+    "ETL": ("Data Pipelines",),
+    "Splunk": ("SIEM",),
+    "Wireshark": ("Network Security",),
+    "Tableau": ("Data Analysis",),
+    "Power BI": ("Data Analysis",),
+}
+
+# Symmetric: similar tools. Related is a hint, never credit for the other.
+RELATED = [
+    {"AWS", "Azure", "Google Cloud"},
+    {"React", "Vue.js", "Angular", "Svelte"},
+    {"Docker", "Kubernetes"},
+    {"TensorFlow", "PyTorch", "Keras"},
+    {"PostgreSQL", "MySQL", "SQLite", "SQL Server", "Oracle Database"},
+    {"MongoDB", "DynamoDB", "Cassandra", "Firebase"},
+    {"Tableau", "Power BI"},
+    {"Jira", "Confluence"},
+    {"Java", "Kotlin", "Scala"},
+    {"C", "C++"},
+    {"Flask", "Django", "FastAPI"},
+    {"Snowflake", "BigQuery", "Databricks"},
+    {"Spark", "Hadoop", "Databricks"},
+    {"Jenkins", "GitHub Actions"},
+    {"Microsoft 365", "Google Workspace"},
+    {"Salesforce", "ServiceNow"},
+    {"LLMs", "NLP"},
+    {"Embeddings", "Vector Databases", "RAG"},
+]
+
+
+def _supported_by(name):
+    """Everything the skill supports, following the arrows (PostgreSQL -> SQL)."""
+    seen, todo = set(), list(SUPPORTS.get(name, ()))
+
+    while todo:
+        other = todo.pop()
+        if other not in seen:
+            seen.add(other)
+            todo.extend(SUPPORTS.get(other, ()))
+    return seen
+
+
+def skill_relation(have, need):
+    """
+    How a skill someone has relates to one a posting names:
+    "same", "supports" (have is evidence for need), "related" (similar,
+    no credit) or None. Directional: skill_relation("PostgreSQL", "SQL")
+    is "supports"; skill_relation("SQL", "PostgreSQL") is "related" at
+    most, never "supports".
+    """
+    have, need = canonical_skill(have), canonical_skill(need)
+
+    if skill_key(have) == skill_key(need):
+        return "same"
+    if need in _supported_by(have):
+        return "supports"
+    if any(have in family and need in family for family in RELATED) or have in _supported_by(need):
+        return "related"
+    return None
+
+
+# "HTML5" is HTML version 5.
+_VERSION_IN_SPELLING = {"HTML5": "5", "CSS3": "3"}
+_VERSION = re.compile(
+    r"\s?v?(\d{1,4}(?:\.\d{1,3}){0,2})(?!\d|,\d)(?!\s*(?:\+|[-–]\s*\d|years?\b|yrs?\b|months?\b|%|k\b))"
+)
+
+
+def _version(text, spelling, end):
+    if spelling in _VERSION_IN_SPELLING:
+        return _VERSION_IN_SPELLING[spelling]
+    found = _VERSION.match(text, end)
+    return found.group(1) if found else None
+
+
+def skill_mentions(text):
+    """
+    Every catalog skill the text names, in reading order:
+    [{"skill", "start", "end", "text", "match", "version", "ambiguous",
+    "category"}].
+
+    - match: "exact" (the canonical name) or "alias".
+    - version: the version written with it ("Java 17" -> "17"), or None.
+    - ambiguous: a context-only name ("Go", "Spark", "Jenkins") written as
+      the technology is written but with nothing around it to confirm it.
+      Reported so it is not silently lost, never counted as a skill.
+    - A name inside a longer one (C in C++, GitHub in GitHub Actions) is
+      not reported (longest match).
+    """
+    text = text or ""
+    lower = text.lower()
+    found = []
+
+    for name in SKILLS:
+        for pattern, needs_context, spelling in _PATTERNS[name]:
+            if spelling.lower() not in lower:
+                continue
+            for match in pattern.finditer(text):
+                start, end = match.start(), match.end()
+                ambiguous = False
+                if needs_context and not _in_context(text, start, end, name):
+                    # Only a name written exactly like the technology is
+                    # worth reporting; "go" or "spark" in lower case is a
+                    # word.
+                    if match.group(0) != spelling:
+                        continue
+                    ambiguous = True
+                found.append({
+                    "skill": name, "start": start, "end": end, "text": match.group(0),
+                    "match": "exact" if spelling == name else "alias",
+                    "version": _version(text, spelling, end),
+                    "ambiguous": ambiguous, "category": CATEGORY[name],
+                })
+
+    # Longest match: drop a mention inside a longer one ("Oracle" inside
+    # "Oracle DB", "SQL Server" inside "Microsoft SQL Server").
+    found.sort(key=lambda m: (m["start"], -(m["end"] - m["start"])))
+    result = []
+    for mention in found:
+        if any(other["start"] <= mention["start"] and mention["end"] <= other["end"] for other in result):
+            continue
+        result.append(mention)
+    return result

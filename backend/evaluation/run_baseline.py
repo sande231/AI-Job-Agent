@@ -44,8 +44,10 @@ BACKEND = HERE.parent
 BASELINE_3A_PATH = HERE / "results" / "baseline_results.json"
 # Phase 3B results: frozen since Phase 3C began.
 BASELINE_3B_PATH = HERE / "results" / "phase3b_results.json"
-# Results of the current code (Phase 3C and later).
-RESULTS_PATH = HERE / "results" / "phase3c_results.json"
+# Phase 3C results: frozen since Phase 3C.1 began (2490710).
+BASELINE_3C_PATH = HERE / "results" / "phase3c_results.json"
+# Results of the current code (Phase 3C.1 and later).
+RESULTS_PATH = HERE / "results" / "phase3c1_results.json"
 
 PREFERENCE_FIELDS_ALL = (
     "preferred_job_titles", "employment_types", "experience_level",
@@ -319,8 +321,11 @@ def evaluate_jobs(jobs, requirements):
     for job in jobs:
         truth = requirements[job["id"]]
         found = set(detect_skills(job["description"]))
-        expected = set(truth["required_skills"]) | set(truth["preferred_skills"]) | set(truth.get("mentioned_skills", []))
-        ignore = set(truth.get("acceptable_extra", []))
+        # Label names are compared by their catalog spelling (Phase 3C.1:
+        # "Network security" is the catalog's "Network Security" now).
+        expected = _canonical(truth["required_skills"]) | _canonical(truth["preferred_skills"]) | _canonical(
+            truth.get("mentioned_skills", []))
+        ignore = _canonical(truth.get("acceptable_extra", []))
         compared = compare_sets(found, expected, ignore)
         reachable = expected & catalog
         reach = compare_sets(found, reachable, ignore)
@@ -331,13 +336,13 @@ def evaluate_jobs(jobs, requirements):
         tp_reach += len(reach["true_positives"])
         fn_reach += len(reach["false_negatives"])
 
-        counted = sorted(found & set(truth.get("must_not_count", [])))
+        counted = sorted(found & _canonical(truth.get("must_not_count", [])))
         if counted:
             stuffing.append({"job": job["id"], "flags": truth["flags"], "counted_as_skills": counted})
 
         if truth["preferred_skills"]:
             jobs_with_preferred += 1
-            if found & set(truth["preferred_skills"]):
+            if found & _canonical(truth["preferred_skills"]):
                 preferred_treated_as_required += 1
 
         facts = posting_facts(_job_for_app(job))
@@ -465,8 +470,8 @@ def evaluate_ranking(candidates, jobs, requirements, grades):
             legacy_scores[cid][job["id"]] = result["match_percentage"]
 
             allowed = (
-                set(truth["required_skills"]) | set(truth["preferred_skills"])
-                | set(truth.get("mentioned_skills", [])) | set(truth.get("acceptable_extra", []))
+                _canonical(truth["required_skills"]) | _canonical(truth["preferred_skills"])
+                | _canonical(truth.get("mentioned_skills", [])) | _canonical(truth.get("acceptable_extra", []))
             )
             wrong = [s for s in result["matched_skills"] if canonical_skill(s) not in allowed]
             if wrong:
@@ -1021,10 +1026,10 @@ def evaluate_requirements(jobs, requirements):
         truth = requirements[job["id"]]
         found = extract_requirements(job["title"], job["description"], job.get("search_details"), job.get("location"))
         got = {kind: {item["skill"] for item in found["skills"][kind]} for kind in ("required", "preferred", "other")}
-        extra = set(truth.get("acceptable_extra", []))
+        extra = _canonical(truth.get("acceptable_extra", []))
         want = {
-            "required": set(truth["required_skills"]) & catalog,
-            "preferred": set(truth["preferred_skills"]) & catalog,
+            "required": _canonical(truth["required_skills"]) & catalog,
+            "preferred": _canonical(truth["preferred_skills"]) & catalog,
         }
         problems = {}
 
@@ -1040,7 +1045,7 @@ def evaluate_requirements(jobs, requirements):
         expected = want["required"] | want["preferred"]
         any_found += len(named & expected)
         any_expected += len(expected)
-        counted = sorted((got["required"] | got["preferred"]) & set(truth.get("must_not_count", [])))
+        counted = sorted((got["required"] | got["preferred"]) & _canonical(truth.get("must_not_count", [])))
         must_not += len(counted)
         if counted:
             problems["must_not_count_counted"] = counted

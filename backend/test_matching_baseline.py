@@ -30,7 +30,7 @@ import pytest
 
 from evaluation import dataset
 
-from evaluation.run_baseline import BASELINE_3A_PATH, BASELINE_3B_PATH, RESULTS_PATH, run
+from evaluation.run_baseline import BASELINE_3A_PATH, BASELINE_3B_PATH, BASELINE_3C_PATH, RESULTS_PATH, run
 from services import ai_service
 from test_candidate_profile import FULL_RESUME, assert_no_personal_details, upload
 from test_job_analysis import adzuna_job, ai_reply, discover_one, fake_adzuna, fake_ai
@@ -145,6 +145,15 @@ def test_phase3b_results_file_is_preserved():
     assert hashlib.sha256(BASELINE_3B_PATH.read_bytes()).hexdigest() == PHASE3B_RESULTS_SHA256
 
 
+# SHA-256 of results/phase3c_results.json as committed at the end of
+# Phase 3C (2490710). Frozen since Phase 3C.1 began.
+PHASE3C_RESULTS_SHA256 = "056f2180acc998baf6d052f97fcfbc963263d65e0907e1e590486f1f1ea89e7b"
+
+
+def test_phase3c_results_file_is_preserved():
+    assert hashlib.sha256(BASELINE_3C_PATH.read_bytes()).hexdigest() == PHASE3C_RESULTS_SHA256
+
+
 def test_phase3b_regression_replies_are_complete_and_independent():
     replies = dataset.ai_replies_phase3b()
     expectations = dataset.ai_reply_expectations_phase3b()
@@ -200,7 +209,7 @@ def test_phase3c_held_out_jobs_are_new_and_fully_labelled():
 
 def test_phase3c_headline_numbers():
     """The Phase 3C figures quoted in docs/PHASE3C_SKILLS_AND_REQUIREMENTS.md."""
-    results = json.loads(RESULTS_PATH.read_text(encoding="utf-8"))
+    results = json.loads(BASELINE_3C_PATH.read_text(encoding="utf-8"))
     phase3c = results["phase3c"]
     legacy = results["ranking"]["legacy_keyword_matcher"]
 

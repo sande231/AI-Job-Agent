@@ -422,7 +422,8 @@ def evaluate_skill_cases(split):
         })
         entry["cases"] += 1
         found = _mentions(case["text"])
-        names = {name for name, _, _ in found}
+        # An ambiguous mention is reported, not detected (label guide).
+        names = {name for name, _, ambiguous in found if not ambiguous}
         versions = {name: version for name, version, _ in found if version}
         flagged = {name for name, _, ambiguous in found if ambiguous}
         problems = []
