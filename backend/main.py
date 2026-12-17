@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 import io
 import sqlite3
 import threading
-from contextlib import contextmanager
+from contextlib import asynccontextmanager, contextmanager
 from datetime import date
 from typing import Optional
 
@@ -221,7 +221,23 @@ from services.job_analysis import (
 )
 
 
-app = FastAPI()
+@asynccontextmanager
+async def lifespan(app):
+    """
+    Start-up and shut-down (FastAPI's lifespan; replaces the deprecated
+    on_event hooks, same behaviour). The tables are created or upgraded
+    when this module is imported (see below), so they always exist
+    before the scheduler starts. start_scheduler() does nothing unless
+    ENABLE_EMAIL_SCHEDULER=true and never adds its jobs twice.
+    """
+    start_scheduler()
+    try:
+        yield
+    finally:
+        stop_scheduler()
+
+
+app = FastAPI(lifespan=lifespan)
 
 
 # Must come BEFORE CORSMiddleware so error responses keep CORS headers.
@@ -242,16 +258,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-@app.on_event("startup")
-def startup_event():
-    start_scheduler()
-
-
-@app.on_event("shutdown")
-def shutdown_event():
-    stop_scheduler()
-
 
 create_database()
 create_resume_profile_table()

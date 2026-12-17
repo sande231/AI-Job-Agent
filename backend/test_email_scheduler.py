@@ -502,3 +502,42 @@ def test_no_email_address_hardcoded_in_backend_code():
     ]
 
     assert offenders == []
+
+
+def test_lifespan_starts_once_and_stops_once_per_server_run(monkeypatch, main_module):
+    """
+    Phase 2G.1: FastAPI's lifespan replaced the deprecated on_event hooks.
+    Each server run starts the scheduler once and stops it once, in that
+    order, and no on_event handler is left to run a second time.
+    """
+    from fastapi.testclient import TestClient
+
+    calls = []
+    monkeypatch.setattr(main_module, "start_scheduler", lambda: calls.append("start"))
+    monkeypatch.setattr(main_module, "stop_scheduler", lambda: calls.append("stop"))
+
+    with TestClient(main_module.app):
+        assert calls == ["start"]
+    assert calls == ["start", "stop"]
+
+    with TestClient(main_module.app):
+        pass
+    assert calls == ["start", "stop", "start", "stop"]
+
+    assert main_module.app.router.on_startup == []
+    assert main_module.app.router.on_shutdown == []
+
+
+def test_restarting_the_enabled_scheduler_never_duplicates_jobs(monkeypatch, main_module, fresh_scheduler, fake_send):
+    from fastapi.testclient import TestClient
+
+    monkeypatch.setenv("ENABLE_EMAIL_SCHEDULER", "true")
+    monkeypatch.setenv("NOTIFICATION_EMAIL", TEST_EMAIL)
+    monkeypatch.setattr(main_module, "scheduler", fresh_scheduler)
+
+    for _ in range(2):
+        with TestClient(main_module.app) as client:
+            assert client.get("/scheduler/status").json()["total_jobs"] == 2
+        assert fresh_scheduler.running is False
+
+    fake_send.assert_not_called()
