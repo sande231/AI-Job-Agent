@@ -1,32 +1,26 @@
 # AI Job Agent — Project Handoff
 
-> **Resumed and re-verified (2026-12-17, evening).** Development was
-> paused after Phase 3B and resumed at the user's request. No Phase 3B task
-> was left unfinished. On resuming:
-> - the tree was clean; the latest commit was the pause note `b8e8ba2`;
-> - `main` and `origin/main` are still `55ef9ab`;
-> - the real database fingerprint is unchanged (`ef8938cc34fe9533`).
->
-> Re-run:
-> - backend: 1032 passed, 0 expected failures;
-> - `run_baseline --check`: unchanged;
-> - frontend: 406 passed;
-> - oxlint: 0;
-> - build: OK (493.74 kB main chunk).
+> **Status (2026-12-17, late): Phase 3C (skill intelligence and job
+> requirement extraction) is complete** on `phase2-ui-redesign`. It is local
+> only (not pushed, not merged) and waits for the user's review.
+> - Phase 3D has NOT started.
+> - `main` and `origin/main` are still `55ef9ab`.
+> - The real database fingerprint is unchanged (`ef8938cc34fe9533`).
+> - See the "Phase 3C" section below and
+>   `docs/PHASE3C_SKILLS_AND_REQUIREMENTS.md`.
 >
 > Remaining, in order:
-> 1. **User review of Phase 3B.**
-> 2. **Phase 3C, only after approval.** See `docs/PHASE3B_RELIABILITY.md`
->    §13.
+> 1. **User review of Phase 3C**, including the screenshots in
+>    `~/AI-Job-Agent-review/phase3c-screenshots-2026-12-17/`.
+> 2. **Phase 3D, only after approval.** Project vs paid-work evidence and
+>    using the extracted requirements in matching
+>    (`docs/PHASE3C_SKILLS_AND_REQUIREMENTS.md` §9).
 > 3. **Optional backup bundle, if asked.**
-> 4. **Later:** project vs paid-work evidence (Phase 3D).
 >
 > Nothing pushed; publication stays postponed.
 
-> **Status (2026-12-17): Phase 3B (matching correctness, AI safeguards and
-> analysis reliability) is complete** on `phase2-ui-redesign` (local only:
-> not pushed, not merged), waiting for the user's review. Phase 3C has NOT
-> started. GitHub publication is postponed by the user; nothing has been
+> Earlier status (2026-12-17): **Phase 3B (matching correctness, AI safeguards and
+> analysis reliability) is complete** and was approved by the user. GitHub publication is postponed by the user; nothing has been
 > published. See the "Phase 3B" section below and
 > `docs/PHASE3B_RELIABILITY.md`.
 > Earlier status: **Phase 3A (job matching and AI accuracy audit)** was
@@ -1966,6 +1960,75 @@ lists; Phase 3 ideas are in the same file. For the user to decide: the
 personal email address in older commits on `main`/`origin/main`
 (rewriting history needs a force push), and running `npm ci` in
 `frontend/` so the local Vite matches the lockfile (8.4.4).
+
+## Phase 3C (2026-12-17): skill intelligence and job requirement extraction
+
+The user approved Phase 3C with no detailed spec. Its scope came from
+`docs/PHASE3_IMPLEMENTATION_PLAN.md` §2.2-2.3 and
+`docs/PHASE3B_RELIABILITY.md` §13. Same safety rules as 3B. Full write-up:
+`docs/PHASE3C_SKILLS_AND_REQUIREMENTS.md`.
+
+- [x] 1. Held-out data first - `a83db69`:
+  - 12 postings (H01-H12) with hand-written requirements and 14 skill
+    snippets (B01-B14);
+  - committed before any code change;
+  - hashes pinned in a test;
+  - measured on the unchanged code: snippets 9/14.
+- [x] 2. Skill names - `fca5192`:
+  - aliases (ML, golang, Gen AI, unit tests);
+  - context rules for C / R / Go / Spark / Excel / Rust / Node;
+  - development snippets 32/32 and false friends 0/24 (3B: 22/32, 4/24);
+  - held-out snippets 14/14.
+- [x] 3. Requirement extractor - `42c30bb`:
+  - `services/job_requirements.py`: required / preferred / other skills
+    with quotes, years, degree, graduation window, employment, arrangement,
+    location limit, salary, eligibility statements, and ignored text
+    (keyword lists, negated skills, instructions to AI);
+  - catalog longest match;
+  - the legacy `/match-job` counts only extracted requirements: false
+    matches 35 → 0;
+  - evaluation section `phase3c` (development and held out reported
+    separately).
+- [x] 4. API and Job Details - `4d378d1`:
+  - `requirements` in the job details, application analysis and
+    `/ai-match` responses (not in lists);
+  - read-only section "What the posting asks for";
+  - no score, ranking or status change; no AI call.
+- [x] 5. Screenshots and fixes - `e33be7d`:
+  - quotes keep their label and drop the bullet;
+  - bulleted preferred lists are honoured for years and degree;
+  - keyword lines really excluded from facts;
+  - neutral folded summary on phones.
+  - 13 screenshots (desktop 6, mobile 7) in
+    `~/AI-Job-Agent-review/phase3c-screenshots-2026-12-17/`.
+- [x] 6. Docs: this section, `docs/PHASE3C_SKILLS_AND_REQUIREMENTS.md`,
+  §11 of `docs/PHASE3_MATCHING_BASELINE.md`, TESTING, PRIVACY and the
+  evaluation README.
+
+Key facts for later phases:
+
+- **Extractor results:**
+  - development: required P/R 1.0 / 0.981, every fact 44/44;
+  - held out: required P/R 1.0 / **0.808** (duty-sentence skills are
+    "other", never guessed as required), every fact 12/12;
+  - 0 must-not-count skills counted.
+- **One held-out number was seen before its fix.** Held-out preferred
+  precision was 0.909 on the first run (GitHub inside GitHub Actions). The
+  longest-match rule came after that. The `42c30bb` message overstates
+  "not changed after"; this is recorded in the doc.
+- **Legacy matcher nDCG@10:** 0.817 → 0.753, entirely because of C9. J23
+  was found only through its own tag list. Without C9 it went 0.819 →
+  0.847. No grade was changed.
+- **What still does not use the extractor:**
+  - the list labels (`posting_facts`): employment 18/44, salary 1/4;
+  - the AI prompt;
+  - ranking.
+  All of these are 3D candidates; measure first.
+- **Legacy endpoints are kept** (`/match-job` and the deprecated
+  interview-prep route). Do not remove them without asking.
+- **Final checks:** backend 1159 passed, 0 xfail; frontend 417 passed;
+  lint 0; build OK (main chunk 500.54 kB, gzip 147.69; CSS 170.81 kB);
+  `run_baseline --check` unchanged.
 
 ## Phase 3B (2026-12-17): matching correctness, AI safeguards, reliability
 

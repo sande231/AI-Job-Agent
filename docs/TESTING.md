@@ -12,9 +12,9 @@ npm run lint      # oxlint
 npm run build     # also catches import and syntax errors
 ```
 
-Results at the end of Phase 3B (2026-12-17): backend 1032 passed and 0
-xfailed, with no warnings; frontend 406 passed; lint has no warnings; the
-build succeeds. (End of Phase 3A: 875 passed and 8 xfailed, 390 passed.
+Results at the end of Phase 3C (2026-12-17): backend 1159 passed and 0
+xfailed; frontend 417 passed; lint has no warnings; the build succeeds.
+(End of Phase 3B: 1032 passed, 406 passed. End of Phase 3A: 875 passed and 8 xfailed, 390 passed.
 End of Phase 2G.1: 866 passed, 390 passed.)
 
 Phase 3A added `backend/test_matching_baseline.py` and the offline
@@ -62,6 +62,28 @@ temporary database, a fake AI with scripted answers per job, and outbound
 connections blocked). They are kept outside the repository, in
 `~/AI-Job-Agent-review/phase3b-screenshots-2026-12-17/`, which has its own
 README.
+
+Phase 3C added:
+
+- `backend/test_phase3c_skills.py`: aliases, the context rules for short
+  names (C, R, Go, Spark, Excel, Rust, Node) and ordinary-word negatives.
+- `backend/test_phase3c_requirements.py`: the requirement extractor (rules
+  on short synthetic phrases) and the API fields (details, application
+  analysis, `/ai-match`; lists stay without them; no score change).
+- `frontend/src/phase3c.test.js`: "What the posting asks for" in Job
+  Details.
+- In `test_matching_baseline.py`:
+  - the frozen 3B results and the held-out evaluation files are
+    hash-pinned;
+  - the 3C headline numbers are asserted.
+- The evaluation writes `results/phase3c_results.json`. It measures the
+  development set and the held-out set separately.
+
+Screenshots for Phase 3C:
+
+- Folder: `~/AI-Job-Agent-review/phase3c-screenshots-2026-12-17/` (outside
+  the repository).
+- Setup: a temporary database, a fake AI and outbound connections blocked.
 
 Phase 2G.1 added:
 

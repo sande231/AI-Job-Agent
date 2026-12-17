@@ -263,7 +263,7 @@ comparison are in [PHASE3_MATCHING_BASELINE.md](PHASE3_MATCHING_BASELINE.md)
   - "Related" skill families are a short, hand-written list.
 - **Not tested:** real devices and screen readers.
 
-## 13. Next: Phase 3C (not started)
+## 13. Next: Phase 3C (done - see [PHASE3C_SKILLS_AND_REQUIREMENTS.md](PHASE3C_SKILLS_AND_REQUIREMENTS.md))
 
 From the implementation plan, with what 3B left behind:
 

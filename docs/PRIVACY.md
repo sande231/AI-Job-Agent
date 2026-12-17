@@ -63,6 +63,13 @@ applies to you." To tell whether an analysis is outdated, the app stores
 SHA-256 fingerprints of the resume, profile facts and job description, not
 copies of the text. See [PHASE3B_RELIABILITY.md](PHASE3B_RELIABILITY.md).
 
+Phase 3C adds "What the posting asks for" to Job Details:
+
+- It is read from the posting's text by fixed rules on your computer: no
+  AI, nothing stored.
+- It uses only the posting, never your resume or profile.
+- It does not repeat or interpret the eligibility statements.
+
 AI text is a draft. A guard removes whole sentences that claim things
 your profile does not support (for example, years of experience or
 skills you have not listed). Written drafts (summary, cover letter,

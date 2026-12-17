@@ -371,3 +371,47 @@ There are also tests for:
 
 Phase 3B behaviour itself is covered in `backend/test_phase3b_reliability.py`.
 
+
+## 11. Phase 3C results (2026-12-17)
+
+Source: `backend/evaluation/results/phase3c_results.json`, written by the
+same script.
+
+- **Frozen files:**
+  - `phase3b_results.json` is frozen. Its SHA-256 starts
+    `c9085e5012ad7054` and is pinned in
+    `test_phase3b_results_file_is_preserved`.
+  - The 3A file stays frozen as before.
+- **Dataset:** the 3A dataset, labels and expected answers did not change.
+- **New held-out data (12 postings, 14 snippets):**
+  - written and committed before any 3C code change;
+  - hashes pinned in `test_phase3c_held_out_files_are_unchanged`;
+  - reported separately from the development set.
+
+Full details are in `docs/PHASE3C_SKILLS_AND_REQUIREMENTS.md`.
+
+| Measure | 3A | 3B | 3C |
+|---|---|---|---|
+| Alias snippets fully correct (development) | 21 / 32 | 22 / 32 | 32 / 32 |
+| False-friend violations (development) | 5 / 24 | 4 / 24 | 0 / 24 |
+| Held-out snippets fully correct | - | 9 / 14 (measured before 3C) | 14 / 14 |
+| Job skills, catalog probe, P / R | 0.899 / 0.840 | 0.906 / 0.852 | 0.908 / 0.876 |
+| Requirement extractor: required P / R, development | - | - | 1.0 / 0.981 |
+| Requirement extractor: required P / R, held out | - | - | 1.0 / 0.808 |
+| Requirement extractor: 10 facts, development / held out | - | - | 44 / 44 and 12 / 12 each |
+| Legacy matcher false matches | 124 | 35 | 0 |
+| Legacy matcher P@5 / nDCG@10 / MRR | 0.400 / 0.833 / 0.944 | 0.444 / 0.817 / 0.944 | 0.444 / 0.753 / 0.836 |
+| The same without C9 | - | 0.500 / 0.819 / 0.938 | 0.500 / 0.847 / 0.938 |
+| Employment type / salary (list labels, `posting_facts`) | 18 / 44, 1 / 4 | 18 / 44, 1 / 4 | unchanged (the extractor is only in Job Details) |
+| AI replies, full path (3A set / 3B set) | - | 20 / 20, 14 / 14 | unchanged |
+
+**Why the legacy nDCG fell.** It falls only because of C9. The keyword-
+stuffed marketing resume's one relevant job, J23, is a marketing posting.
+A keyword matcher could only find J23 through J23's own tag list, which is
+now ignored. For the other 8 candidates nDCG rose from 0.819 to 0.847, and
+irrelevant top-5 jobs fell from 15 to 13. No grade was changed.
+
+**Held-out note.** One rule (longest match: "GitHub Actions" is not also
+"GitHub") was added after the first held-out run showed that false
+positive: preferred precision 0.909 → 1.0. The other held-out numbers are
+from the first run.
