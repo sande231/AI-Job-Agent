@@ -217,13 +217,16 @@ def _is_keyword_list(text):
 
 def _lines_with_sections(text):
     """
-    [(line, section, labelled)] where section is "required", "preferred",
-    "keywords" or None. A heading line on its own sets the section for the
-    bullet lines under it; prose that is not a bullet ends the section. A
-    label with text after it ("Preferred: Go") applies to that line only.
+    [(line, section, labelled, label)] where section is "required",
+    "preferred", "keywords" or None, and label is the heading or label as
+    written ("Nice to have:"), kept for quotes. A heading line on its own
+    sets the section for the bullet lines under it; prose that is not a
+    bullet ends the section. A label with text after it ("Preferred: Go")
+    applies to that line only.
     """
     result = []
     section = None
+    section_label = ""
 
     for raw in text.splitlines():
         line = raw.strip()
@@ -241,23 +244,25 @@ def _lines_with_sections(text):
                 else "required"
             )
             rest = body[heading.end():].strip()
+            written = body[:heading.end()].strip().rstrip(":") + ":"
             if rest:
-                result.append((rest, kind, True))
+                result.append((rest, kind, True, written))
                 if not bullet:
                     section = None
             else:
-                section = kind
+                section, section_label = kind, written
             continue
 
         if not bullet:
             section = None
-        result.append((body, section, False))
+        result.append((body, section, False, section_label if section else ""))
 
     return result
 
 
 def _quote(text):
-    text = " ".join(text.split())
+    # The posting's words, without a leading list bullet.
+    text = _BULLET.sub("", " ".join(text.split()))
     return text if len(text) <= 240 else text[:237].rstrip() + "..."
 
 
@@ -275,9 +280,9 @@ def _skills(text, suspicious):
                 return
         found[kind][skill] = quote
 
-    for line, section, labelled in _lines_with_sections(text):
+    for line, section, labelled, label in _lines_with_sections(text):
         if section == "keywords" or (not labelled and section is None and _is_keyword_list(line)):
-            ignored.append({"reason": "keyword_list", "text": _quote(line)})
+            ignored.append({"reason": "keyword_list", "text": _quote(f"{label} {line}" if label else line)})
             continue
 
         for sentence in sentences(line):
@@ -302,8 +307,10 @@ def _skills(text, suspicious):
                     kind = "required"
                 else:
                     kind = "other"
+                # The label belongs in the quote ("Nice to have: Docker").
+                quote = f"{label} {sentence}" if label and line.startswith(sentence) else sentence
                 for skill in names:
-                    add(kind, skill, _quote(sentence))
+                    add(kind, skill, _quote(quote))
 
     # A skill named anywhere as required stays required, wherever else it
     # appears; one that is also negated somewhere is reported once.
@@ -338,7 +345,7 @@ def _min_years(usable, preferred_sentences):
             if re.search(r"\b\d+[- ]year\b", match.group(0)) and not re.search(r"years", match.group(0), re.IGNORECASE):
                 if re.match(r"\s*(?:degree|program|old)", rest, re.IGNORECASE):
                     continue
-            if sentence in preferred_sentences or _PREFERRED_CUE.search(rest[:40]):
+            if _quote(sentence) in preferred_sentences or _PREFERRED_CUE.search(rest[:40]):
                 continue
             if re.search(r"\bper\s*$|\ba\s*$", before[-6:]):
                 continue
@@ -359,7 +366,7 @@ def _degree(usable, preferred_sentences):
             level = min(levels, key=lambda name: _LEVEL_ORDER[name])
             if _EQUIVALENT.search(clause):
                 required = "or_equivalent_experience"
-            elif sentence in preferred_sentences or _PREFERRED_CUE.search(clause):
+            elif _quote(sentence) in preferred_sentences or _PREFERRED_CUE.search(clause):
                 required = "preferred"
             else:
                 required = True
@@ -509,14 +516,17 @@ def extract_requirements(title, description, search_details=None, location=None)
     suspicious = set(suspicious_sentences(text))
     skills, ignored = _skills(text, suspicious)
 
-    keyword_lines = {item["text"] for item in ignored if item["reason"] == "keyword_list"}
+    # Facts are read from the posting's sentences, without instructions
+    # to an AI and without keyword lists. Sentences are compared as
+    # quotes (no bullet, single spaces).
+    keyword_lines = [item["text"] for item in ignored if item["reason"] == "keyword_list"]
     usable = [
         sentence for sentence in sentences(text)
-        if sentence not in suspicious and _quote(sentence) not in keyword_lines
+        if sentence not in suspicious and not any(_quote(sentence) in line for line in keyword_lines)
     ]
     preferred_sentences = {
-        sentence
-        for line, section, _ in _lines_with_sections(text) if section == "preferred"
+        _quote(sentence)
+        for line, section, _, _ in _lines_with_sections(text) if section == "preferred"
         for sentence in sentences(line)
     }
 

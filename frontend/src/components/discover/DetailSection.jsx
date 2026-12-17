@@ -4,7 +4,18 @@ import { ChevronDown } from "lucide-react";
 // A titled section of a details panel. With `collapsible` (phones) the
 // title is a button that shows or hides the content; the content stays
 // mounted, so nothing typed in it is lost while it is closed.
-function DetailSection({ title, icon: Icon, children, actions, collapsible = false, defaultOpen = true, summary = "", id }) {
+// summaryTone: "warning" (e.g. "1 conflict") or "neutral" (a plain count).
+function DetailSection({
+  title,
+  icon: Icon,
+  children,
+  actions,
+  collapsible = false,
+  defaultOpen = true,
+  summary = "",
+  summaryTone = "warning",
+  id,
+}) {
   const headingId = useId();
   const contentId = useId();
   const [open, setOpen] = useState(defaultOpen);
@@ -24,7 +35,7 @@ function DetailSection({ title, icon: Icon, children, actions, collapsible = fal
             >
               {Icon && <Icon size={18} aria-hidden="true" />}
               <span>{title}</span>
-              {!open && summary && <span className="jd-section-summary">{summary}</span>}
+              {!open && summary && <span className={`jd-section-summary${summaryTone === "neutral" ? " is-neutral" : ""}`}>{summary}</span>}
               <ChevronDown size={18} aria-hidden="true" className={`jd-section-chevron${open ? " is-open" : ""}`} />
             </button>
           ) : (

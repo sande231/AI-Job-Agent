@@ -313,6 +313,7 @@ function JobDetailsPanel({
           icon={ListChecks}
           collapsible={phone}
           summary={requirementsSummary(requirements)}
+          summaryTone="neutral"
         >
           <PostingRequirements requirements={requirements} />
         </Section>

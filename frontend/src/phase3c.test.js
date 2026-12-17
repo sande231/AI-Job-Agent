@@ -193,3 +193,10 @@ test("details: opening a job still makes no request - the section only displays 
   const helpers = readFileSync(here("./requirements.js"), "utf8");
   assert.doesNotMatch(helpers, /apiRequest|fetch\(/);
 });
+
+test("details: on phones the folded section's count is neutral, not a warning", () => {
+  const source = readFileSync(here("./components/discover/JobDetailsPanel.jsx"), "utf8");
+  assert.match(source, /summary=\{requirementsSummary\(requirements\)\}\s*summaryTone="neutral"/);
+  const css = readFileSync(here("./styles/discover.css"), "utf8");
+  assert.match(css, /\.jd-section-summary\.is-neutral\s*\{\s*color: var\(--color-text-secondary\);/);
+});

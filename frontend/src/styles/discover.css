@@ -920,6 +920,10 @@
   font-weight: 600;
 }
 
+.jd-section-summary.is-neutral {
+  color: var(--color-text-secondary);
+}
+
 .jd-section-chevron {
   margin-left: auto;
   color: var(--color-text-secondary) !important;

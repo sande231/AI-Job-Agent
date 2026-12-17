@@ -358,3 +358,28 @@ def test_ai_match_returns_requirements_next_to_the_unchanged_analysis(client, mo
     assert [item["skill"] for item in body["requirements"]["skills"]["required"]] == ["Python", "SQL"]
     assert body["requirements"]["employment_type"]["value"] == "Internship"
     assert "match_score" in body["ai_analysis"]
+
+
+# ---------------------------------------------------------------- quotes
+
+def test_quotes_keep_the_label_and_drop_the_bullet():
+    result = extract("Nice to have:\n- Docker\n- 1+ years with Spark\nRequired: Python, SQL.")
+    quotes = {item["skill"]: item["quote"] for kind in ("required", "preferred") for item in result["skills"][kind]}
+    assert quotes["Docker"] == "Nice to have: Docker"
+    assert quotes["Python"] == "Required: Python, SQL."
+    assert extract("What you'll need:\n- 2+ years of experience with Go")["min_years"]["quote"] == (
+        "2+ years of experience with Go"
+    )
+
+
+def test_a_bulleted_preferred_list_is_preferred_for_years_and_degree_too():
+    result = extract("Nice to have:\n- 5+ years of experience with Kubernetes\n- A Master's degree in Computer Science")
+    assert result["min_years"] is None
+    assert result["degree"]["required"] == "preferred"
+
+
+def test_keyword_lines_are_not_read_for_facts():
+    result = extract("Plan events.\nKeywords: Python, 5+ years experience, $200K salary, Docker, AWS")
+    assert result["min_years"] is None
+    assert result["salary"] is None
+    assert result["ignored"][0]["text"].startswith("Keywords:")
