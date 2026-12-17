@@ -3,7 +3,7 @@
   "rules": {
     "work_arrangement_conflict": "The posting states one or more work arrangements and none of them is one the candidate chose.",
     "employment_type_conflict": "The candidate chose exactly one employment type (Internship or Full-time) and the posting's known employment type is a different one.",
-    "experience_level_conflict": "Candidate level Internship or Entry level: the posting requires 3+ years or its title says Senior. Candidate level Senior: the posting is an internship or its title says Junior, New Grad or Entry-Level."
+    "experience_level_conflict": "Candidate level student or entry (the stored codes): the posting requires 3+ years or its title says Senior. Candidate level senior: the posting is an internship or its title says Junior, New Grad or Entry-Level."
   },
   "excluded_keyword_hits": {
     "C1": ["J05", "J12", "J13"],

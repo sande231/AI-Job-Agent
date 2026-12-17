@@ -591,9 +591,11 @@ def _experience_conflict(candidate, job, truth):
     level = candidate["profile"]["experience_level"]
     title = job["title"].lower()
 
-    if level in ("Internship", "Entry level"):
+    # Stored codes: student, entry, early_career, mid, senior
+    # (models/profile_records.py EXPERIENCE_LEVELS).
+    if level in ("student", "entry"):
         return (truth["min_years"] or 0) >= 3 or "senior" in title
-    if level == "Senior":
+    if level == "senior":
         return truth["employment_type"] == "Internship" or any(w in title for w in ("junior", "new grad", "entry-level"))
     return False
 
