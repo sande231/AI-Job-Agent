@@ -105,6 +105,9 @@ function DiscoverJobsPage({ onNavigate = () => {} }) {
   const [busy, setBusy] = useState(null);
   const [runError, setRunError] = useState({ message: "", retry: null });
   const [notice, setNotice] = useState("");
+  // The same "moved to another tab" notice, for the details view on
+  // narrow screens (where the page summary is hidden).
+  const [moved, setMoved] = useState({ key: "", text: "" });
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [now] = useState(() => new Date());
 
@@ -319,9 +322,9 @@ function DiscoverJobsPage({ onNavigate = () => {} }) {
       setTab(to);
       setSelectedByTab((current) => ({ ...current, [to]: key }));
       setFiltersByTab((current) => ({ ...current, [to]: DEFAULT_FILTERS }));
-      setNotice(
-        `“${updated.title || "This job"}” is now ${updated.status === "Low match" ? "a Low match" : `“${updated.status}”`} and moved to ${TAB_NAMES[to]}. Its status in Discover Jobs was updated; nothing else changed.`
-      );
+      const text = `“${updated.title || "This job"}” is now ${updated.status === "Low match" ? "a Low match" : `“${updated.status}”`} and moved to ${TAB_NAMES[to]}. Its status in Discover Jobs was updated; nothing else changed.`;
+      setNotice(text);
+      setMoved({ key, text });
     }
   };
 
@@ -545,6 +548,11 @@ function DiscoverJobsPage({ onNavigate = () => {} }) {
         </div>
 
         <div className="discover-detail-pane" ref={detailRef} tabIndex={-1} aria-label="Job details">
+          {moved.text && moved.key === selected?.key && (
+            <p className="detail-notice tone-info discover-move-notice" role="status">
+              {moved.text}
+            </p>
+          )}
           {details || (isSavedTab(tab) && recommended.status === "loading" ? (
             <JobDetailsSkeleton />
           ) : (

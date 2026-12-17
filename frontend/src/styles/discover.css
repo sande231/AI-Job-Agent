@@ -1578,6 +1578,18 @@
   }
 }
 
+/* A reanalysis moved the job to another tab: said in the page summary on
+   wide screens, and above the details on narrow ones. */
+.discover-move-notice {
+  margin-bottom: var(--space-2);
+}
+
+@media (min-width: 1200px) {
+  .discover-move-notice {
+    display: none;
+  }
+}
+
 /* ---------- Narrow screens: list, then a dedicated details view ---------- */
 
 @media (max-width: 1199px) {

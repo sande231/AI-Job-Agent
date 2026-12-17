@@ -262,8 +262,10 @@ function JobDetailsPanel({
           )}
           {reanalyze?.error && (
             <p className="detail-notice tone-error" role="alert">
-              <strong>Analysis failed.</strong> {reanalyze.error}
-              {reanalyze.kept && " Your saved analysis was not changed."}
+              <span>
+                <strong>Analysis failed.</strong> {reanalyze.error}
+                {reanalyze.kept && " Your saved analysis was not changed."}
+              </span>
             </p>
           )}
         </Section>
@@ -289,6 +291,11 @@ function JobDetailsPanel({
             available={complete}
             related={item.relatedClaims}
             unverified={item.unverifiedClaims}
+            unavailableText={
+              item.state === "insufficient_information"
+                ? "The posting does not say enough about the job to compare skills."
+                : ""
+            }
           />
         </Section>
       )}

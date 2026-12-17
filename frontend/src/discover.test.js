@@ -261,7 +261,10 @@ test("active filter chips each clear only their own filter", () => {
 
 test("sorts: highest and lowest match keep unscored jobs last", () => {
   assert.deepEqual(titles(sortJobs(jobs(), "match-desc")), ["Data Pipeline Intern", "Backend Platform Intern", "Software Engineer", "Older Score-only Intern", ""]);
-  assert.deepEqual(titles(sortJobs(jobs(), "match-asc")), ["Older Score-only Intern", "Software Engineer", "Backend Platform Intern", "Data Pipeline Intern", ""]);
+  // Phase 3B: current analyses rank before outdated ones in both
+  // directions (until then the outdated "Older Score-only Intern" and
+  // "Software Engineer" came first here because their scores are lowest).
+  assert.deepEqual(titles(sortJobs(jobs(), "match-asc")), ["Backend Platform Intern", "Data Pipeline Intern", "Older Score-only Intern", "Software Engineer", ""]);
 });
 
 test("sorts: newest posted puts undated jobs last; company puts missing last", () => {

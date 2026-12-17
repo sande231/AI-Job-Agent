@@ -351,12 +351,17 @@ function nullsLast(a, b, compare) {
   return compare(a, b);
 }
 
+// Score sorts rank current analyses first, then outdated ones (kept for
+// reference, never shown as fresh), then jobs without a score - the same
+// order as the Dashboard's top jobs.
+const scoreRank = (job) => (job.score === null ? 2 : job.outdated ? 1 : 0);
+
 export function sortJobs(jobs, sort) {
   const list = [...(Array.isArray(jobs) ? jobs : [])];
   const byTitle = (a, b) => a.title.localeCompare(b.title) || a.index - b.index;
   const compare = {
-    "match-desc": (a, b) => nullsLast(a.score, b.score, (x, y) => y - x) || byTitle(a, b),
-    "match-asc": (a, b) => nullsLast(a.score, b.score, (x, y) => x - y) || byTitle(a, b),
+    "match-desc": (a, b) => scoreRank(a) - scoreRank(b) || nullsLast(a.score, b.score, (x, y) => y - x) || byTitle(a, b),
+    "match-asc": (a, b) => scoreRank(a) - scoreRank(b) || nullsLast(a.score, b.score, (x, y) => x - y) || byTitle(a, b),
     newest: (a, b) => nullsLast(a.postedAt, b.postedAt, (x, y) => y - x) || byTitle(a, b),
     recent: (a, b) => nullsLast(a.id, b.id, (x, y) => y - x) || a.index - b.index,
     company: (a, b) => (a.company || "￿").localeCompare(b.company || "￿") || byTitle(a, b),
@@ -386,7 +391,8 @@ export function matchCategory(score) {
 // the analysis cannot be trusted or there was not enough to analyze.
 export function stateCategory(state, score) {
   if (state === "insufficient_information") return { label: "Not enough information", tone: "neutral" };
-  if (state === "unverified") return { label: "Needs review", tone: "warning" };
+  // Not "Needs review": that is already the job's status badge.
+  if (state === "unverified") return { label: "Unverified claims", tone: "warning" };
   if (state === "failed") return { label: "Analysis failed", tone: "error" };
   return matchCategory(score);
 }

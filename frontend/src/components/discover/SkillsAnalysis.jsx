@@ -28,12 +28,12 @@ function SkillGroup({ title, icon: Icon, skills, tone, empty }) {
 // verified ones (in your profile and asked for by the posting); "missing"
 // means the posting asks for it and your profile does not show it.
 // related / unverified: AI claims the server did not count as matches.
-function SkillsAnalysis({ matching, missing, available, related = [], unverified = [] }) {
+function SkillsAnalysis({ matching, missing, available, related = [], unverified = [], unavailableText = "" }) {
   if (!available) {
     return (
       <p className="detail-muted">
-        Skills analysis is not available for this job yet. Get the full analysis to see which skills match and
-        which are missing.
+        {unavailableText ||
+          "Skills analysis is not available for this job yet. Get the full analysis to see which skills match and which are missing."}
       </p>
     );
   }

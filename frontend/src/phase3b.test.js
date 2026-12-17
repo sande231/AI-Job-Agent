@@ -103,6 +103,8 @@ const OUTDATED = job({
   outdated_reasons: ["resume_changed", "analysis_rules_changed"],
 });
 
+const OUTDATED_HIGH = job({ id: 11, title: "B", match_score: 90, analysis_state: "outdated", analysis_outdated: true, outdated_reasons: ["job_description_changed"] });
+
 // ---------------------------------------------------------------- tabs and states
 
 test("saved jobs are split into Recommended and Other saved by status", () => {
@@ -130,9 +132,16 @@ test("an untrusted or missing score is never shown, ranked or filtered as a scor
   assert.deepEqual(filterJobs(items, { minMatch: 55 }).map((item) => item.id), [7]);
 });
 
+test("score sorts rank current analyses before outdated ones, as the Dashboard does", () => {
+  const items = toListJobs([job({ id: 1, title: "A", match_score: 60 }), OUTDATED_HIGH, job({ id: 3, title: "C", match_score: 72 }), INSUFFICIENT], "recommended");
+
+  assert.deepEqual(sortJobs(items, "match-desc").map((item) => item.id), [3, 1, 11, 8]);
+  assert.deepEqual(sortJobs(items, "match-asc").map((item) => item.id), [1, 3, 11, 8]);
+});
+
 test("each state has its own label and never a normal match label when it cannot be trusted", () => {
   assert.equal(stateCategory("insufficient_information", null).label, "Not enough information");
-  assert.equal(stateCategory("unverified", null).label, "Needs review");
+  assert.equal(stateCategory("unverified", null).label, "Unverified claims", "not a second \"Needs review\" next to the status");
   assert.equal(stateCategory("failed", null).label, "Analysis failed");
   assert.equal(stateCategory("outdated", 72).label, "Strong match");
   assert.equal(stateCategory("valid", 54).label, "Low match");
@@ -187,6 +196,8 @@ test("details: not enough information shows no score and no reanalyze button, an
   assert.match(html, /does not contain enough information for a reliable match/);
   assert.doesNotMatch(html, /Uses AI credits/);
   assert.match(html, /Software intern\. Apply now\./);
+  assert.match(html, /The posting does not say enough about the job to compare skills\./);
+  assert.doesNotMatch(html, /Get the full analysis/);
   assert.doesNotMatch(html, /Low match/);
 });
 
@@ -194,6 +205,7 @@ test("details: unverified claims are shown, the score is not", () => {
   const html = renderToHtml(JobDetailsPanel, { job: UNVERIFIED, tab: "other", reanalyze: idle });
 
   assert.match(html, /Needs review/);
+  assert.match(html, /aria-label="Match score: unverified claims"/);
   assert.match(html, /Unverified AI claims/);
   assert.match(html, /Kubernetes/);
   assert.match(html, /Related evidence \(not counted as a match\)/);
@@ -250,4 +262,16 @@ test("dashboard: an outdated top job is marked and uses the same label", () => {
 
   assert.equal((html.match(/Outdated analysis/g) || []).length, 1);
   assert.equal((html.match(/Strong match/g) || []).length, 2);
+});
+
+test("a job moved by a reanalysis is announced in the details view on narrow screens too", async () => {
+  const { readFileSync } = await import("node:fs");
+  const page = readFileSync(here("./pages/DiscoverJobsPage.jsx"), "utf8");
+  const css = readFileSync(here("./styles/discover.css"), "utf8");
+
+  // Same text as the page summary, shown only for the job that moved.
+  assert.match(page, /setMoved\(\{ key, text \}\)/);
+  assert.match(page, /moved\.key === selected\?\.key/);
+  // Hidden where the page summary is visible, so it is never said twice.
+  assert.match(css, /@media \(min-width: 1200px\) \{\s*\.discover-move-notice \{\s*display: none;/);
 });
