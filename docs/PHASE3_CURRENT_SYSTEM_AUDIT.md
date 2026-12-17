@@ -328,7 +328,7 @@ xfail tests mark the ones that can be shown with a single request.
   the AI, not what comes back in an analysis.
 - **A6. The deprecated interview-prep endpoint has no claim guard** (see
   §11).
-- **A7. Long postings are sent in full.** The 30,000-character synthetic
+- **A7. Long postings are sent in full.** The 26,000-character synthetic
   posting gives a prompt of about 30,000 characters. There is no trimming of
   boilerplate, so cost grows with posting length.
 
