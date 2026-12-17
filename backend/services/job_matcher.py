@@ -13,15 +13,20 @@ items), any other skill as a whole word.
 The response keeps its fields; "recommendation" now uses the app's one
 score policy (services/match_policy.py): Strong / Moderate / Low match.
 The percentage is the share of the given skills the text mentions - a
-keyword count, not a judgement of fit.
+keyword count, not a judgement of fit. Sentences that look like
+instructions to an AI (services/posting_checks.py) are ignored. A keyword
+list in an unrelated posting ("keyword stuffing") still counts: telling
+requirements from mentions needs requirement extraction (Phase 3C).
 """
 
 from services.match_policy import category_label, match_category
+from services.posting_checks import text_without_suspicious
 from services.skill_catalog import text_supports_skill
 
 
 def analyze_job(description: str, user_skills: list[str]):
-    description = description or ""
+    # Sentences that look like instructions to an AI are not job text.
+    description = text_without_suspicious(description or "")
 
     matched_skills = []
     missing_skills = []

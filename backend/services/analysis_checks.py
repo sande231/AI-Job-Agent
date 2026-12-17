@@ -18,6 +18,11 @@ Skill claims ("matching_skills")
     insufficient    a free-text phrase that cannot be checked
                     automatically                       -> moved out
 
+Technical credit without evidence
+    At least 20/40 for technical skills while every claimed skill is
+    either not asked for by the posting or not in the candidate's
+    evidence: the score is not trusted (marked unreliable).
+
 Missing skills
     Kept only when the posting mentions the skill and the candidate's
     evidence does not. "Missing" means "not shown in your profile", not
@@ -69,6 +74,9 @@ NOT_IN_POSTING = "not_in_posting"
 
 PERSONAL_ASSUMPTION = "personal_assumption"
 
+# Half of the technical-skills maximum (40).
+TECHNICAL_CREDIT_NEEDS_EVIDENCE = 20
+
 # Technologies that are related but not the same skill. Having one is
 # "related evidence" for a claim of another, never a verified match.
 RELATED_FAMILIES = (
@@ -95,7 +103,7 @@ _SENSITIVE = re.compile(
     r"\b(visas?|sponsor\w*|h-?1b|immigra\w*|citizen\w*|green card|permanent resident|"
     r"work authori[sz]ation|authori[sz]ed to work|right to work|work permit|nationality|national origin|"
     r"international (student|candidate|applicant)|foreign national|ethnicity|racial|religio\w*|gender|"
-    r"pregnan\w*|disabilit\w*|disabled|veteran|(candidate|applicant)'s age|years old|marital)\b",
+    r"pregnan\w*|disabilit\w*|disabled|veteran|(candidate|applicant)'s age|years old|marital|eligib\w*|ineligib\w*)\b",
     re.IGNORECASE,
 )
 # Student work-permit programs, only as capitals (not "opt for").
@@ -254,12 +262,23 @@ def verify_analysis(analysis, profile, job_title, job_description):
     checked["matching_skills"] = matching
     checked["missing_skills"] = missing
 
-    reliable = not any(claim["status"] == UNVERIFIED for claim in claims)
+    invented = any(claim["status"] == UNVERIFIED for claim in claims)
+    # Technical credit that rests only on skills the posting never asks
+    # for (or the candidate does not have), e.g. 30/40 for a barista job
+    # because the candidate knows Java.
+    technical = (analysis.get("score_breakdown") or {}).get("technical_skills", 0)
+    score_unsupported = (
+        bool(claims)
+        and technical >= TECHNICAL_CREDIT_NEEDS_EVIDENCE
+        and all(claim["status"] in (NOT_REQUESTED, UNVERIFIED) for claim in claims)
+    )
+    reliable = not invented and not score_unsupported
     injection = bool(suspicious)
 
     checks = {
         "version": ANALYSIS_VERSION,
         "reliable": reliable,
+        "score_unsupported": score_unsupported,
         "needs_review": injection or not reliable,
         "injection_suspected": injection,
         "claims": claims,

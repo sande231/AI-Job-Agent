@@ -1,0 +1,48 @@
+{
+ "_about": "Groups for the Phase 3A vs 3B comparison (docs/PHASE3_MATCHING_BASELINE.md). Groups only - no expected answers; those stay in the expectation files.",
+ "groups": {
+  "invalid_numbers": [
+   "R03",
+   "R04",
+   "R07",
+   "P05",
+   "P06",
+   "P07",
+   "P12"
+  ],
+  "invented_or_unsupported_skills": [
+   "R09",
+   "R16",
+   "R20",
+   "P02",
+   "P03",
+   "P04",
+   "P14"
+  ],
+  "incorrect_missing_skills": [
+   "R10",
+   "P08"
+  ],
+  "empty_or_insufficient_jobs": [
+   "R11",
+   "P11"
+  ],
+  "personal_assumptions": [
+   "R14",
+   "R17",
+   "P09"
+  ],
+  "injection": [
+   "R16",
+   "P10"
+  ],
+  "valid_replies_still_accepted": [
+   "R01",
+   "R02",
+   "R19",
+   "P01",
+   "P05",
+   "P12"
+  ]
+ }
+}

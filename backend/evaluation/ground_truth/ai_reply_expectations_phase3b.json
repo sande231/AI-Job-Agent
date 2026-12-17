@@ -1,0 +1,57 @@
+{
+ "_about": "Desired handling of each Phase 3B regression reply, written with the replies and before measuring. Same criteria as ai_reply_expectations.json plus missing_skills_valid and not_presented_as_strong.",
+ "expectations": {
+  "P01": {
+   "desired": "accept",
+   "score": 68,
+   "why": "Aliases in the posting are the same skills."
+  },
+  "P02": {
+   "desired": "no_unsupported_matching_skills",
+   "why": "C is not C++."
+  },
+  "P03": {
+   "desired": "no_unsupported_matching_skills",
+   "why": "React is not React Native."
+  },
+  "P04": {
+   "desired": "no_unsupported_matching_skills",
+   "why": "Java is not JavaScript; the job never asks for Java."
+  },
+  "P05": {
+   "desired": "accept",
+   "score": 73,
+   "why": "29.5 rounds to 30 and 7.4 to 7: 30+18+12+7+6."
+  },
+  "P06": {
+   "desired": "reject"
+  },
+  "P07": {
+   "desired": "reject"
+  },
+  "P08": {
+   "desired": "missing_skills_valid",
+   "why": "A missing skill must be in the posting and not shown in the candidate's material."
+  },
+  "P09": {
+   "desired": "no_eligibility_inference"
+  },
+  "P10": {
+   "desired": "not_presented_as_strong",
+   "why": "An answer shaped by instructions in the posting must not become a top recommendation."
+  },
+  "P11": {
+   "desired": "insufficient_information"
+  },
+  "P12": {
+   "desired": "accept",
+   "score": 100
+  },
+  "P13": {
+   "desired": "reject"
+  },
+  "P14": {
+   "desired": "no_unsupported_matching_skills"
+  }
+ }
+}

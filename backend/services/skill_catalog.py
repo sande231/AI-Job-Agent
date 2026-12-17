@@ -157,7 +157,8 @@ def _pattern(spelling, case_sensitive):
 
 
 # Only detected as a list item (between commas, pipes, slashes,
-# bullets, after "Languages:"/"Skills:"/... or at a line start/end).
+# bullets, after "Languages:"/"Skills:"/"Required:"/"Preferred:"/... or
+# at a line start/end).
 LIST_ONLY = {"C", "R", "Go"}
 
 
@@ -165,7 +166,8 @@ def _list_item_pattern(spelling):
     separator = r"[,|/;•·\u2022]"
     return re.compile(
         r"(?:^|" + separator + r"|(?i:languages?|skills?|technologies|"
-        r"tools|stack|programming)[ \t]*:)[ \t]*" + re.escape(spelling)
+        r"tools|stack|programming|required|requirements|preferred|"
+        r"qualifications|nice to have|must have|bonus)[ \t]*:)[ \t]*" + re.escape(spelling)
         + r"[ \t]*(?=" + separator + r"|$)",
         re.MULTILINE,
     )

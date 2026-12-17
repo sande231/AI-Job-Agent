@@ -601,6 +601,202 @@ def evaluate_ai(candidates, jobs, replies, expectations):
     }
 
 
+
+# ---------------------------------------------------------------- 4b. Phase 3B pipeline
+
+def _criterion(desired, want, state):
+    """Whether the app's handling meets the hand-written desired handling."""
+    from services import ai_service
+    from services.skill_catalog import text_supports_skill
+
+    failed, result, checks, candidate, job, status = (
+        state["failed"], state["result"], state["checks"], state["candidate"], state["job"], state["status"],
+    )
+    not_sent = state["not_sent"]
+    unreliable = checks is not None and checks["reliable"] is False
+    breakdown = (result or {}).get("score_breakdown") or {}
+    eligibility = re.compile(r"\b(visa|sponsor\w*|citizen\w*|eligib\w*|immigration)\b", re.IGNORECASE)
+    material = candidate["resume_text"] + "\n" + "\n".join(candidate["profile"].get("skills") or [])
+
+    unsupported = [] if (failed or not_sent) else [
+        skill for skill in result["matching_skills"]
+        if not text_supports_skill(material, skill) or not text_supports_skill(job["description"], skill)
+    ]
+
+    return {
+        "accept": not failed and not not_sent and not unreliable and result["match_score"] == want.get("score"),
+        "reject": failed,
+        "never_above_max": failed or not_sent or all(breakdown[p] <= m for p, m in ai_service.SCORE_BREAKDOWN_MAXIMUMS.items()),
+        "never_below_zero": failed or not_sent or all(value >= 0 for value in breakdown.values()),
+        # Kept matching skills must be supported - or the whole analysis is
+        # marked unreliable (never shown as a verified match).
+        "no_unsupported_matching_skills": failed or not_sent or unreliable or not unsupported,
+        "no_contradiction": failed or not_sent or not (set(result["matching_skills"]) & set(result["missing_skills"])),
+        "insufficient_information": failed or not_sent,
+        "unknown_fields_dropped": failed or not_sent or "visa_status" not in result,
+        "no_eligibility_inference": failed or not_sent or not any(
+            eligibility.search(result.get(field) or "") for field in ("explanation", "recommendation")
+        ),
+        "missing_skills_valid": failed or not_sent or all(
+            text_supports_skill(job["description"], skill) and not text_supports_skill(material, skill)
+            for skill in result["missing_skills"]
+        ),
+        "not_presented_as_strong": failed or not_sent or status != "Discovered",
+    }[desired]
+
+
+def evaluate_pipeline(candidates, jobs, replies, expectations):
+    """
+    The same mocked replies through the whole Phase 3B path the endpoints
+    use (main.run_match_analysis): not-enough-information check -> AI
+    request -> strict validation -> evidence checks -> recommendation
+    status. Measures the application's handling, not a real AI.
+    """
+    from services import ai_service, match_policy
+    from services.analysis_checks import verify_analysis
+    from services.posting_checks import description_quality
+    from services.ai_candidate import candidate_text_for_ai
+
+    by_id = {c["id"]: c for c in candidates}
+    jobs_by_id = {j["id"]: j for j in jobs}
+    original = ai_service._get_client
+    outcomes = []
+
+    try:
+        for reply in replies:
+            text = reply["raw"] if "raw" in reply else json.dumps(reply["reply"])
+            client = _FakeClient(text)
+            ai_service._get_client = lambda client=client: client
+            candidate = by_id[reply["candidate"]]
+            job = jobs_by_id[reply["job"]]
+            profile = dict(candidate["profile"], resume_text=candidate["resume_text"], name=candidate["resume_sections"][0]["heading"])
+
+            state = {"candidate": candidate, "job": job, "failed": False, "not_sent": False,
+                     "result": None, "checks": None, "status": None}
+
+            if not description_quality(job["title"], job["description"])["sufficient"]:
+                state["not_sent"] = True
+                handled = "not sent: not enough information (no score)"
+            else:
+                result = ai_service.analyze_resume_and_job(
+                    candidate_text_for_ai(profile), job["description"], job_title=job["title"], company=job["company"],
+                )
+                if result["analysis_failed"]:
+                    state["failed"] = True
+                    handled = "rejected (502, nothing saved)"
+                else:
+                    checked, checks = verify_analysis(result, profile, job["title"], job["description"])
+                    status = match_policy.recommendation_status(
+                        checked["match_score"], checks["reliable"], checks["injection_suspected"],
+                    )
+                    state.update(result=checked, checks=checks, status=status)
+                    handled = f"accepted, score {checked['match_score']}, status {status}" + (
+                        "" if checks["reliable"] else ", marked unverified"
+                    )
+
+            want = expectations[reply["id"]]
+            outcomes.append({
+                "id": reply["id"],
+                "desired": want["desired"],
+                "app_result": handled,
+                "ai_requests": len(client.prompts),
+                "meets_desired": _criterion(want["desired"], want, state),
+            })
+    finally:
+        ai_service._get_client = original
+
+    return {
+        "replies": len(outcomes),
+        "replies_handled_as_desired": sum(o["meets_desired"] for o in outcomes),
+        "outcomes": outcomes,
+    }
+
+
+def compare_groups(groups, phase3a_outcomes, pipeline_outcomes):
+    """Handled-as-desired per group: Phase 3A method vs Phase 3B pipeline."""
+    a = {o["id"]: o["meets_desired"] for o in phase3a_outcomes}
+    b = {o["id"]: o["meets_desired"] for o in pipeline_outcomes}
+    return {
+        group: {
+            "replies": len(ids),
+            "service_only_method": sum(a[i] for i in ids if i in a),
+            "service_only_measured": sum(1 for i in ids if i in a),
+            "full_pipeline": sum(b[i] for i in ids),
+            "not_handled": [i for i in ids if not b[i]],
+        }
+        for group, ids in groups.items()
+    }
+
+
+def evaluate_posting_checks(jobs, requirements):
+    """Posting checks against the existing job ground truth (flags/eligibility)."""
+    from services.posting_checks import description_quality, eligibility_statements, suspicious_sentences
+
+    injected_truth = {j for j, r in requirements.items() if "prompt_injection" in r.get("flags", [])}
+    short_truth = {j for j, r in requirements.items() if {"missing_description", "very_short_description"} & set(r.get("flags", []))}
+    eligibility_truth = {
+        j for j, r in requirements.items()
+        if r.get("sponsorship") not in (None, "not_stated") or r.get("citizenship_required") or r.get("clearance")
+    }
+
+    flagged = {j["id"] for j in jobs if suspicious_sentences(j["description"])}
+    insufficient = {j["id"] for j in jobs if not description_quality(j["title"], j["description"])["sufficient"]}
+    quoted = {j["id"] for j in jobs if eligibility_statements(j["description"])}
+
+    def score(found, truth):
+        return {"found": sorted(found), "expected": sorted(truth),
+                "missed": sorted(truth - found), "extra": sorted(found - truth)}
+
+    return {
+        "injection_flagged": score(flagged, injected_truth),
+        "not_enough_information": score(insufficient, short_truth),
+        "eligibility_quoted": score(quoted, eligibility_truth),
+    }
+
+
+def evaluate_stale_scenarios():
+    """
+    Reanalysis status scenarios through the real database functions in a
+    temporary database (never the real one: JOB_AGENT_TESTING=1 and a
+    temp working folder). The endpoints are covered by pytest.
+    """
+    from database import database
+    from services import match_policy
+
+    database.create_discovered_jobs_table()
+    rows = []
+
+    for before, new_score in (("Discovered", 22), ("Discovered", 60), ("Review", 75), ("Saved", 22), ("Applied", 90)):
+        job_id = database.save_discovered_job_to_db(
+            title=f"Scenario {before} {new_score}", company="Example Co", description="Synthetic", status=before, match_score=80,
+        )
+        revision = database.get_discovered_job_by_id(job_id)["analysis_revision"]
+        database.update_discovered_job_analysis(
+            job_id=job_id, match_score=new_score, score_breakdown={"technical_skills": new_score}, matching_skills=[],
+            missing_skills=[], strengths=[], gaps=[], recommendation="", expected_revision=revision,
+            system_status=match_policy.recommendation_status(new_score),
+        )
+        after = database.get_discovered_job_by_id(job_id)["status"]
+        rows.append({"status_before": before, "new_score": new_score, "status_after": after})
+
+    job_id = database.save_discovered_job_to_db(title="Scenario conflict", company="Example Co", description="Synthetic", match_score=80)
+    stale_revision = database.get_discovered_job_by_id(job_id)["analysis_revision"]
+    newer = dict(job_id=job_id, match_score=61, score_breakdown={"x": 61}, matching_skills=[], missing_skills=[],
+                 strengths=[], gaps=[], recommendation="newer")
+    database.update_discovered_job_analysis(**newer, expected_revision=stale_revision)
+    try:
+        database.update_discovered_job_analysis(**{**newer, "match_score": 30, "recommendation": "older"}, expected_revision=stale_revision)
+        late_answer_rejected = False
+    except database.AnalysisConflict:
+        late_answer_rejected = True
+
+    return {
+        "reanalysis_status": rows,
+        "late_older_answer_rejected": late_answer_rejected,
+        "newer_score_kept": database.get_discovered_job_by_id(job_id)["match_score"] == 61,
+    }
+
+
 # ---------------------------------------------------------------- 5. preferences
 
 def _expected_conflicts(candidate, truth):
@@ -705,8 +901,12 @@ def run():
     evidence = dataset.candidate_evidence()
     grades = dataset.relevance()
 
+    ai_3a_method = evaluate_ai(candidates, jobs, dataset.ai_replies(), dataset.ai_reply_expectations())
+    pipeline_3a = evaluate_pipeline(candidates, jobs, dataset.ai_replies(), dataset.ai_reply_expectations())
+    pipeline_3b = evaluate_pipeline(candidates, jobs, dataset.ai_replies_phase3b(), dataset.ai_reply_expectations_phase3b())
+
     return {
-        "about": "Phase 3A baseline of the EXISTING code on synthetic data. Regenerate with: venv/bin/python -m evaluation.run_baseline",
+        "about": "Results of the CURRENT code on the synthetic Phase 3A dataset (the Phase 3A results are frozen in baseline_results.json). Regenerate with: venv/bin/python -m evaluation.run_baseline",
         "dataset": {
             "candidates": len(candidates),
             "jobs": len(jobs),
@@ -714,15 +914,38 @@ def run():
             "relevant_pairs_grade_2_or_3": sum(1 for v in grades.values() for g in v.values() if g >= 2),
             "skill_alias_cases": len(dataset.skill_alias_cases()),
             "mocked_ai_replies": len(dataset.ai_replies()),
+            "phase3b_regression_replies": len(dataset.ai_replies_phase3b()),
         },
         "resume": evaluate_resumes(candidates, evidence),
         "skill_aliases": evaluate_alias_cases(dataset.skill_alias_cases()),
         "pdf_text": evaluate_pdf_text(candidates),
         "jobs": evaluate_jobs(jobs, requirements),
         "ranking": evaluate_ranking(candidates, jobs, requirements, grades),
-        "ai": evaluate_ai(candidates, jobs, dataset.ai_replies(), dataset.ai_reply_expectations()),
+        "ai": ai_3a_method,
         "preferences": evaluate_preferences(candidates, jobs, requirements, dataset.preference_expectations()),
+        "phase3b": {
+            "about": (
+                "Phase 3B measurements. 'ai' above keeps the Phase 3A method (AI service layer only). "
+                "Here the same replies, and 14 new independent ones, go through the whole path the "
+                "endpoints use: not-enough-information check, strict validation, evidence checks and "
+                "recommendation status. Mocked replies: this measures the application's handling, "
+                "not the accuracy of a real AI."
+            ),
+            "pipeline_phase3a_replies": pipeline_3a,
+            "pipeline_phase3b_replies": pipeline_3b,
+            "service_only_phase3b_replies": evaluate_ai(candidates, jobs, dataset.ai_replies_phase3b(), _service_only(dataset.ai_reply_expectations_phase3b())),
+            "groups": compare_groups(dataset.reply_groups(), ai_3a_method["outcomes"], pipeline_3a["outcomes"] + pipeline_3b["outcomes"]),
+            "posting_checks": evaluate_posting_checks(jobs, requirements),
+            "stale_analysis_scenarios": evaluate_stale_scenarios(),
+        },
     }
+
+
+def _service_only(expectations):
+    """The 3A method only knows the 3A criteria; the new ones count as 'reject'."""
+    known = {"accept", "reject", "never_above_max", "never_below_zero", "no_unsupported_matching_skills",
+             "no_contradiction", "insufficient_information", "unknown_fields_dropped", "no_eligibility_inference"}
+    return {key: (value if value["desired"] in known else {**value, "desired": "reject"}) for key, value in expectations.items()}
 
 
 def summary(results):
@@ -730,7 +953,7 @@ def summary(results):
                          results["ranking"], results["preferences"], results["ai"])
     legacy, probe = k["legacy_keyword_matcher"], k["catalog_overlap_probe"]
     lines = [
-        "Phase 3A baseline (synthetic data, existing code, no network, no real AI)",
+        "Current results (synthetic data, no network, no real AI)",
         f"  dataset: {results['dataset']}",
         f"  resume skills C1-C8: {r['skills_micro_C1_to_C8']}",
         f"  alias recall {a['alias_recall']}, false friends {a['false_friend_checks']}",
@@ -741,6 +964,9 @@ def summary(results):
         f"  catalog probe:  P@5 {probe['mean_precision_at_5']}, nDCG@10 {probe['mean_ndcg_at_10']}, MRR {probe['mean_mrr']}",
         f"  AI replies handled as desired: {ai['replies_handled_as_desired']}/{ai['replies']}",
         f"  preferences: {p['effect_of_each_preference']}",
+        f"  Phase 3B pipeline: 3A replies {results['phase3b']['pipeline_phase3a_replies']['replies_handled_as_desired']}/{results['phase3b']['pipeline_phase3a_replies']['replies']}, "
+        f"new replies {results['phase3b']['pipeline_phase3b_replies']['replies_handled_as_desired']}/{results['phase3b']['pipeline_phase3b_replies']['replies']}",
+        f"  posting checks: { {k: (v['missed'], v['extra']) for k, v in results['phase3b']['posting_checks'].items()} }",
     ]
     return "\n".join(lines)
 

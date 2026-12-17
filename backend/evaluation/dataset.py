@@ -118,3 +118,16 @@ def preference_expectations():
 
 def ai_reply_expectations():
     return _load(GROUND_TRUTH / "ai_reply_expectations.json")["expectations"]
+
+
+def ai_replies_phase3b():
+    """Phase 3B regression replies (independent of the Phase 3A ones)."""
+    return _load(DATASET / "ai_replies_phase3b.json")["replies"]
+
+
+def ai_reply_expectations_phase3b():
+    return _load(GROUND_TRUTH / "ai_reply_expectations_phase3b.json")["expectations"]
+
+
+def reply_groups():
+    return _load(GROUND_TRUTH / "reply_groups.json")["groups"]

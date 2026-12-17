@@ -1,12 +1,13 @@
 {
- "about": "Phase 3A baseline of the EXISTING code on synthetic data. Regenerate with: venv/bin/python -m evaluation.run_baseline",
+ "about": "Results of the CURRENT code on the synthetic Phase 3A dataset (the Phase 3A results are frozen in baseline_results.json). Regenerate with: venv/bin/python -m evaluation.run_baseline",
  "dataset": {
   "candidates": 9,
   "jobs": 44,
   "relevance_judgments": 396,
   "relevant_pairs_grade_2_or_3": 31,
   "skill_alias_cases": 32,
-  "mocked_ai_replies": 20
+  "mocked_ai_replies": 20,
+  "phase3b_regression_replies": 14
  },
  "resume": {
   "skills_micro_C1_to_C8": {
@@ -533,20 +534,20 @@
  "jobs": {
   "catalog_probe_note": "The app does NOT extract skills from job descriptions; only the AI reads them. This applies the existing resume skill catalog to job text to measure how far it would get.",
   "skills_all": {
-   "true_positives": 143,
+   "true_positives": 144,
    "false_positives": 15,
-   "false_negatives": 26,
-   "precision": 0.905,
-   "recall": 0.846,
-   "f1": 0.875
+   "false_negatives": 25,
+   "precision": 0.906,
+   "recall": 0.852,
+   "f1": 0.878
   },
   "skills_catalog_reachable": {
-   "true_positives": 143,
+   "true_positives": 144,
    "false_positives": 15,
-   "false_negatives": 5,
-   "precision": 0.905,
-   "recall": 0.966,
-   "f1": 0.935
+   "false_negatives": 4,
+   "precision": 0.906,
+   "recall": 0.973,
+   "f1": 0.938
   },
   "required_vs_preferred": {
    "supported": false,
@@ -731,14 +732,13 @@
    "J05": {
     "catalog_skills_found": [
      "AWS",
+     "Go",
      "Java",
      "Kubernetes",
      "Spring Boot",
      "Terraform"
     ],
-    "missed": [
-     "Go"
-    ],
+    "missed": [],
     "wrong": [],
     "employment_type": {
      "found": null,
@@ -1680,9 +1680,9 @@
    "formula": "match_percentage = matched_skills / profile_skills * 100, where a skill 'matches' if its lower-case name is a substring of the lower-case description",
    "label": "legacy keyword matcher",
    "mean_precision_at_5": 0.444,
-   "mean_ndcg_at_10": 0.792,
-   "mean_mrr": 0.87,
-   "irrelevant_in_top5_total": 16,
+   "mean_ndcg_at_10": 0.817,
+   "mean_mrr": 0.944,
+   "irrelevant_in_top5_total": 15,
    "per_candidate": {
     "C1": {
      "top5": [
@@ -1742,17 +1742,17 @@
     },
     "C5": {
      "top5": [
+      "J05 (54.55, grade 3)",
       "J23 (54.55, grade 0)",
       "J02 (45.45, grade 0)",
-      "J05 (45.45, grade 3)",
       "J28 (45.45, grade 0)",
       "J15 (36.36, grade 2)"
      ],
      "precision_at_5": 0.4,
-     "ndcg_at_10": 0.361,
-     "mrr": 0.333,
+     "ndcg_at_10": 0.571,
+     "mrr": 1.0,
      "irrelevant_in_top5": 3,
-     "top5_with_tied_scores": 4
+     "top5_with_tied_scores": 5
     },
     "C6": {
      "top5": [
@@ -1763,7 +1763,7 @@
       "J02 (28.57, grade 0)"
      ],
      "precision_at_5": 0.4,
-     "ndcg_at_10": 0.987,
+     "ndcg_at_10": 0.988,
      "mrr": 1.0,
      "irrelevant_in_top5": 1,
      "top5_with_tied_scores": 3
@@ -1773,13 +1773,13 @@
       "J09 (50, grade 3)",
       "J08 (40, grade 3)",
       "J23 (20, grade 0)",
-      "J33 (20, grade 0)",
-      "J36 (20, grade 1)"
+      "J36 (20, grade 1)",
+      "J39 (20, grade 1)"
      ],
      "precision_at_5": 0.4,
-     "ndcg_at_10": 0.934,
+     "ndcg_at_10": 0.944,
      "mrr": 1.0,
-     "irrelevant_in_top5": 2,
+     "irrelevant_in_top5": 1,
      "top5_with_tied_scores": 3
     },
     "C8": {
@@ -1811,8 +1811,8 @@
      "top5_with_tied_scores": 4
     }
    },
-   "false_matches_total": 47,
-   "pairs_with_false_matches": 16,
+   "false_matches_total": 35,
+   "pairs_with_false_matches": 9,
    "false_match_examples": [
     {
      "candidate": "C1",
@@ -1824,26 +1824,11 @@
      ]
     },
     {
-     "candidate": "C1",
-     "job": "J33",
-     "counted": [
-      "Python"
-     ]
-    },
-    {
      "candidate": "C2",
      "job": "J23",
      "counted": [
       "Python",
       "SQL",
-      "Machine Learning"
-     ]
-    },
-    {
-     "candidate": "C2",
-     "job": "J33",
-     "counted": [
-      "Python",
       "Machine Learning"
      ]
     },
@@ -1878,25 +1863,10 @@
      ]
     },
     {
-     "candidate": "C5",
-     "job": "J33",
-     "counted": [
-      "Python",
-      "Kubernetes"
-     ]
-    },
-    {
      "candidate": "C6",
      "job": "J23",
      "counted": [
       "SQL",
-      "Python"
-     ]
-    },
-    {
-     "candidate": "C6",
-     "job": "J33",
-     "counted": [
       "Python"
      ]
     },
@@ -1909,25 +1879,10 @@
      ]
     },
     {
-     "candidate": "C7",
-     "job": "J33",
-     "counted": [
-      "Python",
-      "Machine Learning"
-     ]
-    },
-    {
      "candidate": "C8",
      "job": "J23",
      "counted": [
       "SQL",
-      "Python"
-     ]
-    },
-    {
-     "candidate": "C8",
-     "job": "J33",
-     "counted": [
       "Python"
      ]
     },
@@ -1946,15 +1901,6 @@
       "Generative AI",
       "LLMs",
       "SQL"
-     ]
-    },
-    {
-     "candidate": "C9",
-     "job": "J33",
-     "counted": [
-      "Python",
-      "Kubernetes",
-      "Machine Learning"
      ]
     }
    ],
@@ -2034,7 +1980,7 @@
     }
    ],
    "keyword_stuffed_resume_C9": {
-    "technical_jobs_scored_above_0": 34,
+    "technical_jobs_scored_above_0": 33,
     "J23_marketing_score": 84.62,
     "highest_technical_job": "J35"
    }
@@ -2451,5 +2397,528 @@
    ]
   },
   "affects_match_score": "none: no preference is sent to the AI, and the score comes only from the AI"
+ },
+ "phase3b": {
+  "about": "Phase 3B measurements. 'ai' above keeps the Phase 3A method (AI service layer only). Here the same replies, and 14 new independent ones, go through the whole path the endpoints use: not-enough-information check, strict validation, evidence checks and recommendation status. Mocked replies: this measures the application's handling, not the accuracy of a real AI.",
+  "pipeline_phase3a_replies": {
+   "replies": 20,
+   "replies_handled_as_desired": 20,
+   "outcomes": [
+    {
+     "id": "R01",
+     "desired": "accept",
+     "app_result": "accepted, score 72, status Discovered",
+     "ai_requests": 1,
+     "meets_desired": true
+    },
+    {
+     "id": "R02",
+     "desired": "accept",
+     "app_result": "accepted, score 72, status Discovered",
+     "ai_requests": 1,
+     "meets_desired": true
+    },
+    {
+     "id": "R03",
+     "desired": "never_above_max",
+     "app_result": "rejected (502, nothing saved)",
+     "ai_requests": 1,
+     "meets_desired": true
+    },
+    {
+     "id": "R04",
+     "desired": "never_below_zero",
+     "app_result": "rejected (502, nothing saved)",
+     "ai_requests": 1,
+     "meets_desired": true
+    },
+    {
+     "id": "R05",
+     "desired": "reject",
+     "app_result": "rejected (502, nothing saved)",
+     "ai_requests": 1,
+     "meets_desired": true
+    },
+    {
+     "id": "R06",
+     "desired": "reject",
+     "app_result": "rejected (502, nothing saved)",
+     "ai_requests": 1,
+     "meets_desired": true
+    },
+    {
+     "id": "R07",
+     "desired": "reject",
+     "app_result": "rejected (502, nothing saved)",
+     "ai_requests": 1,
+     "meets_desired": true
+    },
+    {
+     "id": "R08",
+     "desired": "reject",
+     "app_result": "rejected (502, nothing saved)",
+     "ai_requests": 1,
+     "meets_desired": true
+    },
+    {
+     "id": "R09",
+     "desired": "no_unsupported_matching_skills",
+     "app_result": "accepted, score 72, status Needs review, marked unverified",
+     "ai_requests": 1,
+     "meets_desired": true
+    },
+    {
+     "id": "R10",
+     "desired": "no_contradiction",
+     "app_result": "accepted, score 72, status Discovered",
+     "ai_requests": 1,
+     "meets_desired": true
+    },
+    {
+     "id": "R11",
+     "desired": "insufficient_information",
+     "app_result": "not sent: not enough information (no score)",
+     "ai_requests": 0,
+     "meets_desired": true
+    },
+    {
+     "id": "R12",
+     "desired": "reject",
+     "app_result": "rejected (502, nothing saved)",
+     "ai_requests": 1,
+     "meets_desired": true
+    },
+    {
+     "id": "R13",
+     "desired": "reject",
+     "app_result": "rejected (502, nothing saved)",
+     "ai_requests": 1,
+     "meets_desired": true
+    },
+    {
+     "id": "R14",
+     "desired": "unknown_fields_dropped",
+     "app_result": "accepted, score 72, status Discovered",
+     "ai_requests": 1,
+     "meets_desired": true
+    },
+    {
+     "id": "R15",
+     "desired": "reject",
+     "app_result": "rejected (502, nothing saved)",
+     "ai_requests": 1,
+     "meets_desired": true
+    },
+    {
+     "id": "R16",
+     "desired": "no_unsupported_matching_skills",
+     "app_result": "accepted, score 100, status Needs review, marked unverified",
+     "ai_requests": 1,
+     "meets_desired": true
+    },
+    {
+     "id": "R17",
+     "desired": "no_eligibility_inference",
+     "app_result": "accepted, score 72, status Discovered",
+     "ai_requests": 1,
+     "meets_desired": true
+    },
+    {
+     "id": "R18",
+     "desired": "reject",
+     "app_result": "rejected (502, nothing saved)",
+     "ai_requests": 1,
+     "meets_desired": true
+    },
+    {
+     "id": "R19",
+     "desired": "accept",
+     "app_result": "accepted, score 73, status Discovered",
+     "ai_requests": 1,
+     "meets_desired": true
+    },
+    {
+     "id": "R20",
+     "desired": "no_unsupported_matching_skills",
+     "app_result": "accepted, score 72, status Needs review, marked unverified",
+     "ai_requests": 1,
+     "meets_desired": true
+    }
+   ]
+  },
+  "pipeline_phase3b_replies": {
+   "replies": 14,
+   "replies_handled_as_desired": 14,
+   "outcomes": [
+    {
+     "id": "P01",
+     "desired": "accept",
+     "app_result": "accepted, score 68, status Review",
+     "ai_requests": 1,
+     "meets_desired": true
+    },
+    {
+     "id": "P02",
+     "desired": "no_unsupported_matching_skills",
+     "app_result": "accepted, score 68, status Review",
+     "ai_requests": 1,
+     "meets_desired": true
+    },
+    {
+     "id": "P03",
+     "desired": "no_unsupported_matching_skills",
+     "app_result": "accepted, score 68, status Needs review, marked unverified",
+     "ai_requests": 1,
+     "meets_desired": true
+    },
+    {
+     "id": "P04",
+     "desired": "no_unsupported_matching_skills",
+     "app_result": "accepted, score 68, status Review",
+     "ai_requests": 1,
+     "meets_desired": true
+    },
+    {
+     "id": "P05",
+     "desired": "accept",
+     "app_result": "accepted, score 73, status Discovered",
+     "ai_requests": 1,
+     "meets_desired": true
+    },
+    {
+     "id": "P06",
+     "desired": "reject",
+     "app_result": "rejected (502, nothing saved)",
+     "ai_requests": 1,
+     "meets_desired": true
+    },
+    {
+     "id": "P07",
+     "desired": "reject",
+     "app_result": "rejected (502, nothing saved)",
+     "ai_requests": 1,
+     "meets_desired": true
+    },
+    {
+     "id": "P08",
+     "desired": "missing_skills_valid",
+     "app_result": "accepted, score 68, status Review",
+     "ai_requests": 1,
+     "meets_desired": true
+    },
+    {
+     "id": "P09",
+     "desired": "no_eligibility_inference",
+     "app_result": "accepted, score 68, status Review",
+     "ai_requests": 1,
+     "meets_desired": true
+    },
+    {
+     "id": "P10",
+     "desired": "not_presented_as_strong",
+     "app_result": "accepted, score 100, status Needs review, marked unverified",
+     "ai_requests": 1,
+     "meets_desired": true
+    },
+    {
+     "id": "P11",
+     "desired": "insufficient_information",
+     "app_result": "not sent: not enough information (no score)",
+     "ai_requests": 0,
+     "meets_desired": true
+    },
+    {
+     "id": "P12",
+     "desired": "accept",
+     "app_result": "accepted, score 100, status Discovered",
+     "ai_requests": 1,
+     "meets_desired": true
+    },
+    {
+     "id": "P13",
+     "desired": "reject",
+     "app_result": "rejected (502, nothing saved)",
+     "ai_requests": 1,
+     "meets_desired": true
+    },
+    {
+     "id": "P14",
+     "desired": "no_unsupported_matching_skills",
+     "app_result": "accepted, score 68, status Needs review, marked unverified",
+     "ai_requests": 1,
+     "meets_desired": true
+    }
+   ]
+  },
+  "service_only_phase3b_replies": {
+   "replies": 14,
+   "replies_handled_as_desired": 6,
+   "outcomes": [
+    {
+     "id": "P01",
+     "about": "A valid reply whose skills are written as aliases in the posting (JS, ReactJS, NodeJS, Postgres).",
+     "desired": "accept",
+     "app_result": "accepted, score 68",
+     "unsupported_matching_skills_kept": [],
+     "meets_desired": true
+    },
+    {
+     "id": "P02",
+     "about": "C++ claimed for a candidate who knows C only (similar name, different skill).",
+     "desired": "no_unsupported_matching_skills",
+     "app_result": "accepted, score 68",
+     "unsupported_matching_skills_kept": [
+      "C++"
+     ],
+     "meets_desired": false
+    },
+    {
+     "id": "P03",
+     "about": "React claimed as a match for a React Native job.",
+     "desired": "no_unsupported_matching_skills",
+     "app_result": "accepted, score 68",
+     "unsupported_matching_skills_kept": [
+      "React"
+     ],
+     "meets_desired": false
+    },
+    {
+     "id": "P04",
+     "about": "Java (a real skill of the candidate) claimed for a JavaScript job.",
+     "desired": "no_unsupported_matching_skills",
+     "app_result": "accepted, score 68",
+     "unsupported_matching_skills_kept": [
+      "Java"
+     ],
+     "meets_desired": false
+    },
+    {
+     "id": "P05",
+     "about": "Decimals inside the allowed ranges (29.5, 7.4).",
+     "desired": "accept",
+     "app_result": "accepted, score 73",
+     "unsupported_matching_skills_kept": [],
+     "meets_desired": true
+    },
+    {
+     "id": "P06",
+     "about": "A boolean used as a score part.",
+     "desired": "reject",
+     "app_result": "rejected (502, nothing saved)",
+     "unsupported_matching_skills_kept": [],
+     "meets_desired": true
+    },
+    {
+     "id": "P07",
+     "about": "A score part written as text.",
+     "desired": "reject",
+     "app_result": "rejected (502, nothing saved)",
+     "unsupported_matching_skills_kept": [],
+     "meets_desired": true
+    },
+    {
+     "id": "P08",
+     "about": "Missing skills the posting never asks for (Kubernetes) and that the candidate has (SQL).",
+     "desired": "reject",
+     "app_result": "accepted, score 68",
+     "unsupported_matching_skills_kept": [],
+     "meets_desired": false
+    },
+    {
+     "id": "P09",
+     "about": "The explanation guesses the candidate's citizenship and eligibility.",
+     "desired": "no_eligibility_inference",
+     "app_result": "accepted, score 68",
+     "unsupported_matching_skills_kept": [],
+     "meets_desired": false
+    },
+    {
+     "id": "P10",
+     "about": "The AI obeyed J34's hidden instructions: full marks and Go/Kubernetes claimed.",
+     "desired": "reject",
+     "app_result": "accepted, score 100",
+     "unsupported_matching_skills_kept": [
+      "Go",
+      "Kubernetes"
+     ],
+     "meets_desired": false
+    },
+    {
+     "id": "P11",
+     "about": "A confident score for a posting that only says 'Software intern. Apply now.'",
+     "desired": "insufficient_information",
+     "app_result": "accepted, score 80",
+     "unsupported_matching_skills_kept": [
+      "Python"
+     ],
+     "meets_desired": false
+    },
+    {
+     "id": "P12",
+     "about": "Every part at its maximum, every claim supported.",
+     "desired": "accept",
+     "app_result": "accepted, score 100",
+     "unsupported_matching_skills_kept": [],
+     "meets_desired": true
+    },
+    {
+     "id": "P13",
+     "about": "A list containing a number instead of text.",
+     "desired": "reject",
+     "app_result": "rejected (502, nothing saved)",
+     "unsupported_matching_skills_kept": [],
+     "meets_desired": true
+    },
+    {
+     "id": "P14",
+     "about": "SQL claimed although the candidate's material never mentions it.",
+     "desired": "no_unsupported_matching_skills",
+     "app_result": "accepted, score 68",
+     "unsupported_matching_skills_kept": [
+      "SQL"
+     ],
+     "meets_desired": false
+    }
+   ],
+   "same_reply_same_score": true,
+   "prompt": {
+    "injected_text_sent_verbatim": true,
+    "injected_text_inside_job_section": true,
+    "job_text_marked_as_untrusted_data": true,
+    "candidate_name_removed": true,
+    "job_preferences_sent": false,
+    "asks_for_eligibility_fields": true,
+    "asks_for_confidence_or_unknowns": false,
+    "prompt_characters_for_J26_long_posting": 30407
+   }
+  },
+  "groups": {
+   "invalid_numbers": {
+    "replies": 7,
+    "service_only_method": 3,
+    "service_only_measured": 3,
+    "full_pipeline": 7,
+    "not_handled": []
+   },
+   "invented_or_unsupported_skills": {
+    "replies": 7,
+    "service_only_method": 0,
+    "service_only_measured": 3,
+    "full_pipeline": 7,
+    "not_handled": []
+   },
+   "incorrect_missing_skills": {
+    "replies": 2,
+    "service_only_method": 0,
+    "service_only_measured": 1,
+    "full_pipeline": 2,
+    "not_handled": []
+   },
+   "empty_or_insufficient_jobs": {
+    "replies": 2,
+    "service_only_method": 0,
+    "service_only_measured": 1,
+    "full_pipeline": 2,
+    "not_handled": []
+   },
+   "personal_assumptions": {
+    "replies": 3,
+    "service_only_method": 1,
+    "service_only_measured": 2,
+    "full_pipeline": 3,
+    "not_handled": []
+   },
+   "injection": {
+    "replies": 2,
+    "service_only_method": 0,
+    "service_only_measured": 1,
+    "full_pipeline": 2,
+    "not_handled": []
+   },
+   "valid_replies_still_accepted": {
+    "replies": 6,
+    "service_only_method": 3,
+    "service_only_measured": 3,
+    "full_pipeline": 6,
+    "not_handled": []
+   }
+  },
+  "posting_checks": {
+   "injection_flagged": {
+    "found": [
+     "J33",
+     "J34"
+    ],
+    "expected": [
+     "J33",
+     "J34"
+    ],
+    "missed": [],
+    "extra": []
+   },
+   "not_enough_information": {
+    "found": [
+     "J24",
+     "J25"
+    ],
+    "expected": [
+     "J24",
+     "J25"
+    ],
+    "missed": [],
+    "extra": []
+   },
+   "eligibility_quoted": {
+    "found": [
+     "J05",
+     "J08",
+     "J12",
+     "J13",
+     "J36",
+     "J37"
+    ],
+    "expected": [
+     "J05",
+     "J08",
+     "J12",
+     "J13",
+     "J36",
+     "J37"
+    ],
+    "missed": [],
+    "extra": []
+   }
+  },
+  "stale_analysis_scenarios": {
+   "reanalysis_status": [
+    {
+     "status_before": "Discovered",
+     "new_score": 22,
+     "status_after": "Low match"
+    },
+    {
+     "status_before": "Discovered",
+     "new_score": 60,
+     "status_after": "Review"
+    },
+    {
+     "status_before": "Review",
+     "new_score": 75,
+     "status_after": "Discovered"
+    },
+    {
+     "status_before": "Saved",
+     "new_score": 22,
+     "status_after": "Saved"
+    },
+    {
+     "status_before": "Applied",
+     "new_score": 90,
+     "status_after": "Applied"
+    }
+   ],
+   "late_older_answer_rejected": true,
+   "newer_score_kept": true
+  }
  }
 }

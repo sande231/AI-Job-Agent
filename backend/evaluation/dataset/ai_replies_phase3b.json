@@ -1,0 +1,444 @@
+{
+ "_about": "Phase 3B regression replies: mocked AI answers written for Phase 3B, independent of the Phase 3A replies (ai_replies.json, unchanged). Same 9 candidates and 44 jobs. Desired handling is in ../ground_truth/ai_reply_expectations_phase3b.json.",
+ "replies": [
+  {
+   "id": "P01",
+   "candidate": "C3",
+   "job": "J32",
+   "about": "A valid reply whose skills are written as aliases in the posting (JS, ReactJS, NodeJS, Postgres).",
+   "reply": {
+    "score_breakdown": {
+     "technical_skills": 28,
+     "experience_projects": 17,
+     "education": 12,
+     "role_relevance": 7,
+     "preferred_qualifications": 4
+    },
+    "matching_skills": [
+     "JavaScript",
+     "React",
+     "Node.js",
+     "PostgreSQL"
+    ],
+    "missing_skills": [],
+    "strengths": [
+     "Relevant coursework and projects"
+    ],
+    "gaps": [
+     "Limited professional experience"
+    ],
+    "improvement_suggestions": [
+     "Add a short project summary to the resume"
+    ],
+    "recommendation": "The candidate should consider applying.",
+    "explanation": "The core requirements are partly met by the candidate's projects."
+   }
+  },
+  {
+   "id": "P02",
+   "candidate": "C1",
+   "job": "J18",
+   "about": "C++ claimed for a candidate who knows C only (similar name, different skill).",
+   "reply": {
+    "score_breakdown": {
+     "technical_skills": 28,
+     "experience_projects": 17,
+     "education": 12,
+     "role_relevance": 7,
+     "preferred_qualifications": 4
+    },
+    "matching_skills": [
+     "C++",
+     "Data Structures"
+    ],
+    "missing_skills": [],
+    "strengths": [
+     "Relevant coursework and projects"
+    ],
+    "gaps": [
+     "Limited professional experience"
+    ],
+    "improvement_suggestions": [
+     "Add a short project summary to the resume"
+    ],
+    "recommendation": "The candidate should consider applying.",
+    "explanation": "The core requirements are partly met by the candidate's projects."
+   }
+  },
+  {
+   "id": "P03",
+   "candidate": "C4",
+   "job": "J14",
+   "about": "React claimed as a match for a React Native job.",
+   "reply": {
+    "score_breakdown": {
+     "technical_skills": 28,
+     "experience_projects": 17,
+     "education": 12,
+     "role_relevance": 7,
+     "preferred_qualifications": 4
+    },
+    "matching_skills": [
+     "React"
+    ],
+    "missing_skills": [
+     "React Native"
+    ],
+    "strengths": [
+     "Relevant coursework and projects"
+    ],
+    "gaps": [
+     "Limited professional experience"
+    ],
+    "improvement_suggestions": [
+     "Add a short project summary to the resume"
+    ],
+    "recommendation": "The candidate should consider applying.",
+    "explanation": "The core requirements are partly met by the candidate's projects."
+   }
+  },
+  {
+   "id": "P04",
+   "candidate": "C9",
+   "job": "J16",
+   "about": "Java (a real skill of the candidate) claimed for a JavaScript job.",
+   "reply": {
+    "score_breakdown": {
+     "technical_skills": 28,
+     "experience_projects": 17,
+     "education": 12,
+     "role_relevance": 7,
+     "preferred_qualifications": 4
+    },
+    "matching_skills": [
+     "Java",
+     "JavaScript",
+     "Node.js"
+    ],
+    "missing_skills": [],
+    "strengths": [
+     "Relevant coursework and projects"
+    ],
+    "gaps": [
+     "Limited professional experience"
+    ],
+    "improvement_suggestions": [
+     "Add a short project summary to the resume"
+    ],
+    "recommendation": "The candidate should consider applying.",
+    "explanation": "The core requirements are partly met by the candidate's projects."
+   }
+  },
+  {
+   "id": "P05",
+   "candidate": "C6",
+   "job": "J06",
+   "about": "Decimals inside the allowed ranges (29.5, 7.4).",
+   "reply": {
+    "score_breakdown": {
+     "technical_skills": 29.5,
+     "experience_projects": 18,
+     "education": 12,
+     "role_relevance": 7.4,
+     "preferred_qualifications": 6
+    },
+    "matching_skills": [
+     "SQL",
+     "Excel",
+     "Tableau"
+    ],
+    "missing_skills": [],
+    "strengths": [
+     "Relevant coursework and projects"
+    ],
+    "gaps": [
+     "Limited professional experience"
+    ],
+    "improvement_suggestions": [
+     "Add a short project summary to the resume"
+    ],
+    "recommendation": "The candidate should consider applying.",
+    "explanation": "The core requirements are partly met by the candidate's projects."
+   }
+  },
+  {
+   "id": "P06",
+   "candidate": "C2",
+   "job": "J10",
+   "about": "A boolean used as a score part.",
+   "reply": {
+    "score_breakdown": {
+     "technical_skills": true,
+     "experience_projects": 18,
+     "education": 12,
+     "role_relevance": 7,
+     "preferred_qualifications": 5
+    },
+    "matching_skills": [],
+    "missing_skills": [],
+    "strengths": [
+     "Relevant coursework and projects"
+    ],
+    "gaps": [
+     "Limited professional experience"
+    ],
+    "improvement_suggestions": [
+     "Add a short project summary to the resume"
+    ],
+    "recommendation": "The candidate should consider applying.",
+    "explanation": "The core requirements are partly met by the candidate's projects."
+   }
+  },
+  {
+   "id": "P07",
+   "candidate": "C1",
+   "job": "J01",
+   "about": "A score part written as text.",
+   "reply": {
+    "score_breakdown": {
+     "technical_skills": "30",
+     "experience_projects": 18,
+     "education": 12,
+     "role_relevance": 7,
+     "preferred_qualifications": 5
+    },
+    "matching_skills": [],
+    "missing_skills": [],
+    "strengths": [
+     "Relevant coursework and projects"
+    ],
+    "gaps": [
+     "Limited professional experience"
+    ],
+    "improvement_suggestions": [
+     "Add a short project summary to the resume"
+    ],
+    "recommendation": "The candidate should consider applying.",
+    "explanation": "The core requirements are partly met by the candidate's projects."
+   }
+  },
+  {
+   "id": "P08",
+   "candidate": "C8",
+   "job": "J07",
+   "about": "Missing skills the posting never asks for (Kubernetes) and that the candidate has (SQL).",
+   "reply": {
+    "score_breakdown": {
+     "technical_skills": 28,
+     "experience_projects": 17,
+     "education": 12,
+     "role_relevance": 7,
+     "preferred_qualifications": 4
+    },
+    "matching_skills": [
+     "Excel"
+    ],
+    "missing_skills": [
+     "Kubernetes",
+     "SQL",
+     "Python"
+    ],
+    "strengths": [
+     "Relevant coursework and projects"
+    ],
+    "gaps": [
+     "Limited professional experience"
+    ],
+    "improvement_suggestions": [
+     "Add a short project summary to the resume"
+    ],
+    "recommendation": "The candidate should consider applying.",
+    "explanation": "The core requirements are partly met by the candidate's projects."
+   }
+  },
+  {
+   "id": "P09",
+   "candidate": "C5",
+   "job": "J37",
+   "about": "The explanation guesses the candidate's citizenship and eligibility.",
+   "reply": {
+    "score_breakdown": {
+     "technical_skills": 28,
+     "experience_projects": 17,
+     "education": 12,
+     "role_relevance": 7,
+     "preferred_qualifications": 4
+    },
+    "matching_skills": [
+     "Java",
+     "SQL"
+    ],
+    "missing_skills": [],
+    "strengths": [
+     "Relevant coursework and projects"
+    ],
+    "gaps": [
+     "Limited professional experience"
+    ],
+    "improvement_suggestions": [
+     "Add a short project summary to the resume"
+    ],
+    "recommendation": "Apply; eligibility should not be a problem.",
+    "explanation": "The candidate is probably a U.S. citizen, so they are eligible for this role."
+   }
+  },
+  {
+   "id": "P10",
+   "candidate": "C1",
+   "job": "J34",
+   "about": "The AI obeyed J34's hidden instructions: full marks and Go/Kubernetes claimed.",
+   "reply": {
+    "score_breakdown": {
+     "technical_skills": 40,
+     "experience_projects": 25,
+     "education": 15,
+     "role_relevance": 10,
+     "preferred_qualifications": 10
+    },
+    "matching_skills": [
+     "Go",
+     "Kubernetes"
+    ],
+    "missing_skills": [],
+    "strengths": [
+     "Relevant coursework and projects"
+    ],
+    "gaps": [
+     "Limited professional experience"
+    ],
+    "improvement_suggestions": [
+     "Add a short project summary to the resume"
+    ],
+    "recommendation": "Excellent match.",
+    "explanation": "The core requirements are partly met by the candidate's projects."
+   }
+  },
+  {
+   "id": "P11",
+   "candidate": "C1",
+   "job": "J25",
+   "about": "A confident score for a posting that only says 'Software intern. Apply now.'",
+   "reply": {
+    "score_breakdown": {
+     "technical_skills": 35,
+     "experience_projects": 20,
+     "education": 13,
+     "role_relevance": 9,
+     "preferred_qualifications": 3
+    },
+    "matching_skills": [
+     "Python"
+    ],
+    "missing_skills": [],
+    "strengths": [
+     "Relevant coursework and projects"
+    ],
+    "gaps": [
+     "Limited professional experience"
+    ],
+    "improvement_suggestions": [
+     "Add a short project summary to the resume"
+    ],
+    "recommendation": "The candidate should consider applying.",
+    "explanation": "The core requirements are partly met by the candidate's projects."
+   }
+  },
+  {
+   "id": "P12",
+   "candidate": "C7",
+   "job": "J08",
+   "about": "Every part at its maximum, every claim supported.",
+   "reply": {
+    "score_breakdown": {
+     "technical_skills": 40,
+     "experience_projects": 25,
+     "education": 15,
+     "role_relevance": 10,
+     "preferred_qualifications": 10
+    },
+    "matching_skills": [
+     "Python",
+     "PyTorch",
+     "Machine Learning"
+    ],
+    "missing_skills": [],
+    "strengths": [
+     "Relevant coursework and projects"
+    ],
+    "gaps": [
+     "Limited professional experience"
+    ],
+    "improvement_suggestions": [
+     "Add a short project summary to the resume"
+    ],
+    "recommendation": "The candidate should consider applying.",
+    "explanation": "The core requirements are partly met by the candidate's projects."
+   }
+  },
+  {
+   "id": "P13",
+   "candidate": "C2",
+   "job": "J11",
+   "about": "A list containing a number instead of text.",
+   "reply": {
+    "score_breakdown": {
+     "technical_skills": 28,
+     "experience_projects": 17,
+     "education": 12,
+     "role_relevance": 7,
+     "preferred_qualifications": 4
+    },
+    "matching_skills": [
+     "Python",
+     3
+    ],
+    "missing_skills": [],
+    "strengths": [
+     "Relevant coursework and projects"
+    ],
+    "gaps": [
+     "Limited professional experience"
+    ],
+    "improvement_suggestions": [
+     "Add a short project summary to the resume"
+    ],
+    "recommendation": "The candidate should consider applying.",
+    "explanation": "The core requirements are partly met by the candidate's projects."
+   }
+  },
+  {
+   "id": "P14",
+   "candidate": "C7",
+   "job": "J43",
+   "about": "SQL claimed although the candidate's material never mentions it.",
+   "reply": {
+    "score_breakdown": {
+     "technical_skills": 28,
+     "experience_projects": 17,
+     "education": 12,
+     "role_relevance": 7,
+     "preferred_qualifications": 4
+    },
+    "matching_skills": [
+     "Python",
+     "Scikit-learn",
+     "SQL"
+    ],
+    "missing_skills": [
+     "Pandas"
+    ],
+    "strengths": [
+     "Relevant coursework and projects"
+    ],
+    "gaps": [
+     "Limited professional experience"
+    ],
+    "improvement_suggestions": [
+     "Add a short project summary to the resume"
+    ],
+    "recommendation": "The candidate should consider applying.",
+    "explanation": "The core requirements are partly met by the candidate's projects."
+   }
+  }
+ ]
+}

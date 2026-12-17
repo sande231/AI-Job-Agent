@@ -136,6 +136,35 @@ def test_phase3a_baseline_file_is_preserved():
     assert hashlib.sha256(BASELINE_3A_PATH.read_bytes()).hexdigest() == PHASE3A_RESULTS_SHA256
 
 
+def test_phase3b_regression_replies_are_complete_and_independent():
+    replies = dataset.ai_replies_phase3b()
+    expectations = dataset.ai_reply_expectations_phase3b()
+    candidate_ids = {c["id"] for c in dataset.candidates()}
+    job_ids = {j["id"] for j in dataset.jobs()}
+    phase3a_ids = {r["id"] for r in dataset.ai_replies()}
+
+    assert len(replies) == 14
+    assert {r["id"] for r in replies} == set(expectations)
+    assert not ({r["id"] for r in replies} & phase3a_ids)
+    assert all(r["candidate"] in candidate_ids and r["job"] in job_ids for r in replies)
+    assert "@" not in json.dumps(replies)
+    grouped = {i for ids in dataset.reply_groups().values() for i in ids}
+    assert grouped <= phase3a_ids | set(expectations)
+
+
+def test_phase3b_headline_numbers():
+    """The Phase 3B figures quoted in docs/PHASE3_MATCHING_BASELINE.md."""
+    results = json.loads(RESULTS_PATH.read_text(encoding="utf-8"))
+    phase3b = results["phase3b"]
+
+    assert results["ai"]["replies_handled_as_desired"] == 14  # Phase 3A method, AI service only
+    assert phase3b["pipeline_phase3a_replies"]["replies_handled_as_desired"] == 20
+    assert phase3b["pipeline_phase3b_replies"]["replies_handled_as_desired"] == 14
+    assert results["skill_aliases"]["false_friend_checks"]["violations"] == 4
+    assert results["ranking"]["legacy_keyword_matcher"]["false_matches_total"] == 35
+    assert all(not check["missed"] and not check["extra"] for check in phase3b["posting_checks"].values())
+
+
 def test_current_results_are_reproduced_exactly():
     saved = json.loads(RESULTS_PATH.read_text(encoding="utf-8"))
 
