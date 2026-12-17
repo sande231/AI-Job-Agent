@@ -237,3 +237,22 @@ test("placeholders follow the shared rule (same as the server)", () => {
   assert.deepEqual(unresolvedPlaceholders("Dear [Hiring Manager], I cut costs by [your real result]."), ["[Hiring Manager]", "[your real result]"]);
   assert.deepEqual(unresolvedPlaceholders("See [my site](https://example.org), arr[0] and [x]."), []);
 });
+
+test("practice counts and wording: one rule everywhere, correct plurals", async () => {
+  const { practiceProgressText, practicedBeforeText, plural, questionStats } = await import("./interviewPrep.js");
+  const questions = [
+    { id: 1, category: "behavioral", answer: "Mine", practiced: true },
+    { id: 2, category: "technical", answer: "" },
+    { id: 3, category: "ask", answer: "Noted", practiced: true },
+  ];
+  assert.deepEqual(questionStats(questions), { total: 2, answered: 1, practiced: 1, fromAi: 0 });
+  assert.equal(practiceProgressText({ total: 2, answered: 1, practiced: 1 }), "1 of 2 practice questions answered, 1 practiced.");
+  assert.equal(practiceProgressText({ total: 1, answered: 0, practiced: 0 }), "0 of 1 practice question answered, 0 practiced.");
+  assert.equal(practiceProgressText(null), "No practice questions saved yet.");
+  assert.match(practicedBeforeText(1), /^1 question was already marked as practiced/);
+  assert.match(practicedBeforeText(1), /marking it again/);
+  assert.match(practicedBeforeText(3), /^3 questions were already marked as practiced/);
+  assert.equal(practicedBeforeText(0), "");
+  assert.equal(plural(1, "question"), "1 question");
+  assert.equal(plural(0, "question"), "0 questions");
+});

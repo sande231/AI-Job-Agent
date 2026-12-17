@@ -27,6 +27,7 @@ import ConfirmDialog from "../ui/ConfirmDialog";
 import CopyButton from "../ui/CopyButton";
 import StatusBadge from "../ui/StatusBadge";
 import { ItemWhen, LongText, PrepMeter, StateBadge } from "./InterviewBits";
+import { practiceProgressText } from "../../interviewPrep";
 
 function Fact({ label, children }) {
   return (
@@ -239,7 +240,7 @@ function InterviewDrawer({ item, allItems, emailEnabled, now, busy, onClose, onE
           <DetailSection title="Preparation" icon={ClipboardList}>
             <PrepMeter item={item} />
             <p className="detail-muted">
-              {practice?.total ? `${practice.answered} of ${practice.total} practice questions have an answer; ${practice.practiced} practiced.` : "No practice questions saved yet."}
+              {practiceProgressText(practice)}
             </p>
             <Button variant="secondary" size="sm" onClick={() => onPrepare(item, "overview")}>
               Open interview preparation

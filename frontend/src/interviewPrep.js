@@ -116,6 +116,28 @@ export function questionStats(questions) {
   };
 }
 
+// "1 question" / "3 questions".
+export function plural(count, word) {
+  return `${count} ${word}${count === 1 ? "" : "s"}`;
+}
+
+// The practice progress line used on the Interviews page; the numbers
+// come from the same rule as questionStats (questions for the
+// interviewer are not counted).
+export function practiceProgressText(practice) {
+  if (!practice?.total) return "No practice questions saved yet.";
+  return `${practice.answered} of ${plural(practice.total, "practice question")} answered, ${practice.practiced} practiced.`;
+}
+
+// "1 question was already ..." / "3 questions were already ...".
+export function practicedBeforeText(count) {
+  const n = Number(count) || 0;
+  if (n <= 0) return "";
+  return n === 1
+    ? "1 question was already marked as practiced before this session; marking it again changes nothing."
+    : `${n} questions were already marked as practiced before this session; marking them again changes nothing.`;
+}
+
 // A draft differs from what is saved (text or STAR).
 export function askStats(questions) {
   const list = (questions || []).filter((question) => question.category === "ask");
@@ -344,8 +366,8 @@ export function prepNextSteps({ checklist, questions, round }) {
   const todo = (checklist?.items || []).filter((item) => !values[item.id]);
   const stats = questionStats(questions);
   if (stats.total === 0) steps.push({ section: "behavioral", text: "Add practice questions (free common questions, your own, or AI suggestions)." });
-  else if (stats.answered < stats.total) steps.push({ section: "behavioral", text: `Write answers for ${stats.total - stats.answered} of ${stats.total} practice questions.` });
-  if (stats.total > 0 && stats.practiced < stats.total) steps.push({ section: "practice", text: `Practice out loud: ${stats.total - stats.practiced} questions not practiced yet.` });
+  else if (stats.answered < stats.total) steps.push({ section: "behavioral", text: `Write answers for ${stats.total - stats.answered} of ${plural(stats.total, "practice question")}.` });
+  if (stats.total > 0 && stats.practiced < stats.total) steps.push({ section: "practice", text: `Practice out loud: ${plural(stats.total - stats.practiced, "question")} not practiced yet.` });
   for (const item of todo.slice(0, 3)) steps.push({ section: item.section === "overview" ? "checklist" : item.section, text: item.label });
   if (round && round.state === "completed" && !String(round.next_steps || "").trim()) steps.push({ section: "notes", text: "Write down the next steps from the interview." });
   return steps;

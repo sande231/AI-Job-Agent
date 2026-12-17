@@ -520,6 +520,24 @@ def test_answers_star_practice_and_privacy(client):
     assert count("interview_questions") == 0
 
 
+def test_practice_counts_leave_out_questions_for_the_interviewer(client):
+    """The Interviews page and the preparation workspace use one rule:
+    questions for the interviewer ("ask") are not practice questions."""
+    app_id = add_application("Interview")
+    client.post(f"/applications/{app_id}/interview-questions/starter", json={"categories": ["intro", "ask"]})
+    questions = interviews_db.list_questions(app_id)
+    practice = [item for item in questions if item["category"] != "ask"]
+    asks = [item for item in questions if item["category"] == "ask"]
+    assert practice and asks
+    first = practice[0]
+    client.put(f"/interview-questions/{first['id']}", json={"expected_revision": first["revision"], "answer": "My answer.", "practiced": True})
+    # An answer to an "ask" question is not practice progress.
+    client.put(f"/interview-questions/{asks[0]['id']}", json={"expected_revision": asks[0]["revision"], "answer": "Noted.", "practiced": True})
+
+    counts = client.get("/interviews").json()["practice"][str(app_id)]
+    assert counts == {"total": len(practice), "answered": 1, "practiced": 1}
+
+
 def test_only_your_own_questions_can_be_reworded(client):
     app_id = add_application("Interview")
     client.post(f"/applications/{app_id}/interview-questions/starter", json={"categories": ["intro"]})

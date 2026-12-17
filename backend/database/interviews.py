@@ -520,6 +520,10 @@ def list_questions(application_id):
 
 
 def question_counts(application_ids):
+    """Practice-question progress per application: total, answered and
+    practiced. Questions for the interviewer ("ask") are not practice
+    questions, so they are left out - the same rule as the preparation
+    workspace (frontend questionStats), so both show the same numbers."""
     ids = list(application_ids)
     if not ids:
         return {}
@@ -530,7 +534,7 @@ def question_counts(application_ids):
         rows = connection.execute(
             f"""
             SELECT application_id, COUNT(*), SUM(practiced), SUM(CASE WHEN TRIM(answer) <> '' OR star <> '{{}}' THEN 1 ELSE 0 END)
-            FROM interview_questions WHERE application_id IN ({marks}) GROUP BY application_id
+            FROM interview_questions WHERE application_id IN ({marks}) AND category <> 'ask' GROUP BY application_id
             """,
             ids,
         ).fetchall()

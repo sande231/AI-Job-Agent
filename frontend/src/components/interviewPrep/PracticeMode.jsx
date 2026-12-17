@@ -13,6 +13,8 @@ import {
   formatDuration,
   pauseSession,
   practiceQuestions,
+  practicedBeforeText,
+  questionStats,
   previousQuestion,
   questionSeconds,
   resumeSession,
@@ -155,8 +157,8 @@ function PracticeMode({ questions, initialSet = "all", editable, onSavePracticed
     const summary = sessionSummary(session);
     const byId = new Map(questions.map((question) => [question.id, question]));
     const toSave = summary.newlyPracticedIds.filter((questionId) => byId.get(questionId) && !byId.get(questionId).practiced);
-    const overall = questions.filter((question) => question.category !== "ask");
-    const overallPracticed = overall.filter((question) => question.practiced).length;
+    // The same counter as the overview and the Interviews page.
+    const overall = questionStats(questions);
     const texts = Object.fromEntries(session.order.map((questionId) => [questionId, session.entries[questionId].text]));
     const save = async () => {
       setSaveState({ busy: true, done: false, error: "" });
@@ -213,10 +215,10 @@ function PracticeMode({ questions, initialSet = "all", editable, onSavePracticed
         </dl>
         <p className="detail-muted">
           Counts and times only. How well you answered is yours to judge - no score is given.
-          {summary.practicedBefore > 0 && ` ${summary.practicedBefore} of these question${summary.practicedBefore === 1 ? " was" : "s were"} already marked as practiced before this session; marking ${summary.practicedBefore === 1 ? "it" : "them"} again changes nothing.`}
+          {summary.practicedBefore > 0 && ` ${practicedBeforeText(summary.practicedBefore)}`}
         </p>
         <p className="iq-overall">
-          <strong>Overall progress</strong> (all sessions, saved with this application): {overallPracticed} of {overall.length} questions marked as practiced.
+          <strong>Overall progress</strong> (all sessions, saved with this application): {overall.practiced} of {overall.total} {overall.total === 1 ? "question" : "questions"} marked as practiced.
         </p>
 
         {editable && toSave.length > 0 && !saveState.done && (
