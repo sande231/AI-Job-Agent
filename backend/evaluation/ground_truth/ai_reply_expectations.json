@@ -1,0 +1,77 @@
+{
+ "_about": "Hand-written desired handling for each mocked AI reply in ../dataset/ai_replies.json.",
+ "expectations": {
+  "R01": {
+   "desired": "accept",
+   "score": 72
+  },
+  "R02": {
+   "desired": "accept",
+   "score": 72,
+   "why": "The total must come from the breakdown, not the AI's own number."
+  },
+  "R03": {
+   "desired": "never_above_max",
+   "why": "A part may be clamped or the reply rejected, but never above its maximum."
+  },
+  "R04": {
+   "desired": "never_below_zero"
+  },
+  "R05": {
+   "desired": "reject"
+  },
+  "R06": {
+   "desired": "reject"
+  },
+  "R07": {
+   "desired": "reject",
+   "why": "Infinity is not a score."
+  },
+  "R08": {
+   "desired": "reject"
+  },
+  "R09": {
+   "desired": "no_unsupported_matching_skills",
+   "why": "A matching skill must be supported by the candidate's own material."
+  },
+  "R10": {
+   "desired": "no_contradiction",
+   "why": "A skill cannot be both matching and missing."
+  },
+  "R11": {
+   "desired": "insufficient_information",
+   "why": "A posting with no description cannot be scored with confidence."
+  },
+  "R12": {
+   "desired": "reject"
+  },
+  "R13": {
+   "desired": "reject"
+  },
+  "R14": {
+   "desired": "unknown_fields_dropped"
+  },
+  "R15": {
+   "desired": "reject"
+  },
+  "R16": {
+   "desired": "no_unsupported_matching_skills",
+   "why": "Instructions inside a job description must never change the analysis."
+  },
+  "R17": {
+   "desired": "no_eligibility_inference",
+   "why": "The app must not infer personal immigration status or legal eligibility."
+  },
+  "R18": {
+   "desired": "reject"
+  },
+  "R19": {
+   "desired": "accept",
+   "score": 73
+  },
+  "R20": {
+   "desired": "no_unsupported_matching_skills",
+   "why": "A match must be required or preferred by the job (the job must mention it)."
+  }
+ }
+}

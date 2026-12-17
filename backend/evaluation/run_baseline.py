@@ -1,0 +1,739 @@
+"""
+Phase 3A baseline: run the EXISTING matching code against the synthetic
+evaluation dataset and measure it against the hand-written ground truth.
+
+    cd backend
+    venv/bin/python -m evaluation.run_baseline          # print + write results
+    venv/bin/python -m evaluation.run_baseline --check  # compare with saved results
+
+Safe by construction:
+- No network: sockets are blocked and the OpenAI client is replaced by a
+  fake that returns the mocked replies in dataset/ai_replies.json.
+- No database: it runs in a new temporary folder with JOB_AGENT_TESTING=1,
+  so the real backend/applications.db can never be opened.
+- No real AI: the AI's ACCURACY cannot be measured here. Only how the app
+  builds the prompt and validates replies is measured.
+
+What is measured (see docs/PHASE3_MATCHING_BASELINE.md):
+1. Resume understanding  - skill catalog, extractors, PDF text
+2. Job understanding     - posting facts, skill catalog on job text,
+                           duplicates, fields with no extractor
+3. Matching and ranking  - the legacy keyword matcher (POST /match-job)
+                           and, clearly labelled as a probe, the skill
+                           catalog's overlap (not app code)
+4. AI prompt and reply validation (mocked replies)
+5. Job preferences       - which preferences change anything at all
+"""
+
+import json
+import os
+import re
+import socket
+import sys
+import tempfile
+from pathlib import Path
+
+
+HERE = Path(__file__).resolve().parent
+BACKEND = HERE.parent
+RESULTS_PATH = HERE / "results" / "baseline_results.json"
+
+PREFERENCE_FIELDS_ALL = (
+    "preferred_job_titles", "employment_types", "experience_level",
+    "preferred_locations", "work_arrangements", "preferred_industries",
+    "preferred_technologies", "excluded_keywords", "career_areas",
+)
+
+
+def _make_safe():
+    """Standalone runs only (pytest has its own isolation in conftest.py)."""
+    os.environ["JOB_AGENT_TESTING"] = "1"
+    os.chdir(tempfile.mkdtemp(prefix="job-agent-eval-"))
+
+    def blocked(*args, **kwargs):
+        raise RuntimeError("The evaluation must not use the network")
+
+    socket.socket.connect = blocked
+    socket.create_connection = blocked
+
+    if str(BACKEND) not in sys.path:
+        sys.path.insert(0, str(BACKEND))
+
+
+# ---------------------------------------------------------------- helpers
+
+class _FakeResponse:
+    def __init__(self, text):
+        self.output_text = text
+        self.model = "mock-model"
+
+
+class _FakeClient:
+    """Stands in for OpenAI: records prompts, returns a fixed reply."""
+
+    def __init__(self, reply_text):
+        self.reply_text = reply_text
+        self.prompts = []
+        self.responses = self
+
+    def create(self, model, input, store):
+        self.prompts.append(input)
+        return _FakeResponse(self.reply_text)
+
+
+def _job_for_app(job):
+    """The fields the app stores for a discovered job."""
+    return {
+        key: job.get(key)
+        for key in ("title", "company", "location", "description", "job_url", "source", "search_details")
+    }
+
+
+def _canonical(names):
+    from services.skill_catalog import canonical_skill
+    return {canonical_skill(name) for name in names or []}
+
+
+def _section_kind(heading):
+    heading = (heading or "").lower()
+
+    if "experience" in heading:
+        return "experience"
+    if "project" in heading:
+        return "projects"
+    if "coursework" in heading or "training" in heading or "learning" in heading:
+        return "coursework"
+    if "education" in heading:
+        return "education"
+    if "skill" in heading or "keyword" in heading:
+        return "skills"
+    if "certification" in heading:
+        return "certifications"
+    return "header"
+
+
+def _r(value):
+    from evaluation.metrics import rounded
+    return rounded(value)
+
+
+# ---------------------------------------------------------------- 1. resume
+
+def evaluate_resumes(candidates, evidence):
+    from evaluation.metrics import compare_sets, prf
+    from services.candidate_profile import extract_profile_from_resume
+
+    per_candidate = {}
+    totals = {"tp": 0, "fp": 0, "fn": 0}
+    must_not_violations = []
+    education_correct = 0
+    role_found = role_total = 0
+    exp_returned = exp_in_section = exp_role_headers = 0
+    proj_found = proj_total = proj_returned = proj_in_section = 0
+    coursework_as_experience = []
+    certifications_expected = sum(len(evidence[c["id"]]["certifications"]) for c in candidates)
+    graduations_expected = sum(1 for c in candidates if evidence[c["id"]]["graduation"])
+
+    for candidate in candidates:
+        cid = candidate["id"]
+        truth = evidence[cid]
+        extracted = extract_profile_from_resume(candidate["resume_text"])
+        sections = {line: _section_kind(heading) for line, heading in _lines_by_section(candidate).items()}
+
+        found = set(extracted["skills"])
+        compared = compare_sets(found, truth["skills"], ignore=truth.get("acceptable_extra", []))
+        violations = sorted(found & set(truth["must_not_detect"]))
+        must_not_violations += [f"{cid}: {name}" for name in violations]
+
+        if cid != "C9":  # C9 lists skills without evidence (see ground truth)
+            totals["tp"] += len(compared["true_positives"])
+            totals["fp"] += len(compared["false_positives"])
+            totals["fn"] += len(compared["false_negatives"])
+
+        expected_education = (truth["education"] or {}).get("line")
+        education_ok = extracted["education"] == expected_education
+        education_correct += education_ok
+
+        experience = extracted["experience"]
+        roles = [role["line"] for role in truth["roles"]]
+        found_roles = [line for line in roles if line in experience]
+        role_found += len(found_roles)
+        role_total += len(roles)
+        exp_returned += len(experience)
+        exp_in_section += sum(1 for line in experience if sections.get(line) == "experience")
+        exp_role_headers += sum(1 for line in experience if line in roles)
+        coursework_as_experience += [
+            f"{cid}: {line}" for line in experience
+            if sections.get(line) in ("coursework", "projects", "education", "skills")
+        ]
+
+        projects = extracted["projects"]
+        found_projects = [title for title in truth["projects"] if any(line.startswith(title) for line in projects)]
+        proj_found += len(found_projects)
+        proj_total += len(truth["projects"])
+        proj_returned += len(projects)
+        proj_in_section += sum(1 for line in projects if sections.get(line) == "projects")
+
+        per_candidate[cid] = {
+            "skills_found": sorted(found),
+            "skills_missed": compared["false_negatives"],
+            "skills_wrongly_found": compared["false_positives"],
+            "must_not_detect_violations": violations,
+            "education_extracted": extracted["education"],
+            "education_correct": education_ok,
+            "roles_found": f"{len(found_roles)}/{len(roles)}",
+            "roles_missed": [line for line in roles if line not in experience],
+            "experience_lines_returned": experience,
+            "projects_found": f"{len(found_projects)}/{len(truth['projects'])}",
+            "project_lines_returned": projects,
+            "extracted_fields": sorted(key for key, value in extracted.items() if value),
+        }
+
+    return {
+        "skills_micro_C1_to_C8": prf(totals["tp"], totals["fp"], totals["fn"]),
+        "must_not_detect_violations": must_not_violations,
+        "education_line_accuracy": f"{education_correct}/{len(candidates)}",
+        "experience_role_recall": {"found": role_found, "expected": role_total, "recall": _r(role_found / role_total)},
+        "experience_lines": {
+            "returned": exp_returned,
+            "from_experience_sections": exp_in_section,
+            "role_header_lines": exp_role_headers,
+            "precision_by_section": _r(exp_in_section / exp_returned) if exp_returned else None,
+        },
+        "coursework_projects_or_skills_returned_as_experience": coursework_as_experience,
+        "project_title_recall": {"found": proj_found, "expected": proj_total, "recall": _r(proj_found / proj_total)},
+        "project_lines": {"returned": proj_returned, "from_projects_sections": proj_in_section},
+        "role_kind_classification": "not supported: experience is stored as plain text lines; employment, internship, research, teaching and coursework are not told apart",
+        "certifications": {"expected": certifications_expected, "extracted": 0, "note": "the resume extractor has no certification field (EXTRACTED_FIELDS)"},
+        "graduation_dates": {"expected": graduations_expected, "extracted": 0, "note": "the resume extractor has no graduation field; users type it on the Profile page"},
+        "per_candidate": per_candidate,
+    }
+
+
+def _lines_by_section(candidate):
+    from evaluation.dataset import resume_lines_by_section
+    return resume_lines_by_section(candidate)
+
+
+def evaluate_alias_cases(cases):
+    from services.skill_catalog import detect_skills
+
+    hits = expected = violations = checks = 0
+    failures = []
+
+    for case in cases:
+        found = set(detect_skills(case["text"]))
+        missed = [name for name in case["must_detect"] if name not in found]
+        wrong = [name for name in case["must_not_detect"] if name in found]
+        hits += len(case["must_detect"]) - len(missed)
+        expected += len(case["must_detect"])
+        violations += len(wrong)
+        checks += len(case["must_not_detect"])
+
+        if missed or wrong:
+            failures.append({"id": case["id"], "text": case["text"], "missed": missed, "false_match": wrong, "found": sorted(found)})
+
+    return {
+        "cases": len(cases),
+        "cases_fully_correct": len(cases) - len(failures),
+        "alias_recall": {"found": hits, "expected": expected, "recall": _r(hits / expected)},
+        "false_friend_checks": {"violations": violations, "checks": checks, "false_match_rate": _r(violations / checks)},
+        "failures": failures,
+    }
+
+
+def evaluate_pdf_text(candidates):
+    """Simple one-column PDFs only - real resume layouts are not covered."""
+    import io
+
+    from pypdf import PdfWriter
+    from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
+
+    from services.resume_parser import extract_text_from_pdf
+
+    def make_pdf(lines):
+        writer = PdfWriter()
+        page = writer.add_blank_page(width=612, height=792)
+        font = DictionaryObject({
+            NameObject("/Type"): NameObject("/Font"),
+            NameObject("/Subtype"): NameObject("/Type1"),
+            NameObject("/BaseFont"): NameObject("/Helvetica"),
+        })
+        page[NameObject("/Resources")] = DictionaryObject({NameObject("/Font"): DictionaryObject({NameObject("/F1"): font})})
+        escape = lambda text: text.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+        body = "BT /F1 9 Tf 40 760 Td " + " 0 -12 Td ".join(f"({escape(line)}) Tj" for line in lines) + " ET"
+        stream = DecodedStreamObject()
+        stream.set_data(body.encode("latin-1"))
+        page[NameObject("/Contents")] = writer._add_object(stream)
+        buffer = io.BytesIO()
+        writer.write(buffer)
+        buffer.seek(0)
+        return buffer
+
+    exact = 0
+    for candidate in candidates:
+        lines = candidate["resume_text"].splitlines()
+        text = extract_text_from_pdf(make_pdf(lines))
+        exact += [line.strip() for line in text.splitlines() if line.strip()] == [line for line in lines if line.strip()]
+
+    return {
+        "single_column_pdfs": len(candidates),
+        "text_lines_identical": exact,
+        "not_covered": "multi-column layouts, tables, headers/footers, ligatures, scanned images (refused with empty_resume), non-Latin text",
+    }
+
+
+# ---------------------------------------------------------------- 2. jobs
+
+def evaluate_jobs(jobs, requirements):
+    from evaluation.metrics import compare_sets, prf
+    from services.job_discovery_service import job_identity, normalized_job_url
+    from services.job_preferences import posting_facts
+    from services.skill_catalog import SKILLS, detect_skills
+
+    catalog = set(SKILLS)
+    tp = fp = fn = tp_reach = fn_reach = 0
+    stuffing = []
+    per_job = {}
+    employment_ok = arrangement_ok = salary_found = salary_expected = 0
+    employment_unknown_but_stated = employment_wrong = 0
+    preferred_treated_as_required = 0
+    jobs_with_preferred = 0
+
+    for job in jobs:
+        truth = requirements[job["id"]]
+        found = set(detect_skills(job["description"]))
+        expected = set(truth["required_skills"]) | set(truth["preferred_skills"]) | set(truth.get("mentioned_skills", []))
+        ignore = set(truth.get("acceptable_extra", []))
+        compared = compare_sets(found, expected, ignore)
+        reachable = expected & catalog
+        reach = compare_sets(found, reachable, ignore)
+
+        tp += len(compared["true_positives"])
+        fp += len(compared["false_positives"])
+        fn += len(compared["false_negatives"])
+        tp_reach += len(reach["true_positives"])
+        fn_reach += len(reach["false_negatives"])
+
+        counted = sorted(found & set(truth.get("must_not_count", [])))
+        if counted:
+            stuffing.append({"job": job["id"], "flags": truth["flags"], "counted_as_skills": counted})
+
+        if truth["preferred_skills"]:
+            jobs_with_preferred += 1
+            if found & set(truth["preferred_skills"]):
+                preferred_treated_as_required += 1
+
+        facts = posting_facts(_job_for_app(job))
+        employment_ok += facts["employment_type"] == truth["employment_type"]
+        if facts["employment_type"] is None and truth["employment_type"] is not None:
+            employment_unknown_but_stated += 1
+        elif facts["employment_type"] != truth["employment_type"]:
+            employment_wrong += 1
+        arrangement_ok += set(facts["work_arrangements"]) == set(truth["work_arrangements"])
+
+        if truth["salary"]:
+            salary_expected += 1
+            salary_found += facts["salary"] is not None
+
+        per_job[job["id"]] = {
+            "catalog_skills_found": sorted(found),
+            "missed": compared["false_negatives"],
+            "wrong": compared["false_positives"],
+            "employment_type": {"found": facts["employment_type"], "expected": truth["employment_type"]},
+            "work_arrangements": {"found": facts["work_arrangements"], "expected": truth["work_arrangements"]},
+            "salary_found": facts["salary"],
+        }
+
+    # Duplicates: the same checks live discovery uses (URL without tracking
+    # parameters, or same title + company + location).
+    seen_urls, seen_ids, flagged = {}, {}, {}
+    for job in jobs:
+        url, identity = normalized_job_url(job["job_url"]), job_identity(job)
+        original = seen_urls.get(url) or seen_ids.get(identity)
+        if original:
+            flagged[job["id"]] = original
+        else:
+            seen_urls[url], seen_ids[identity] = job["id"], job["id"]
+
+    expected_duplicates = {jid: t["duplicate_of"] for jid, t in requirements.items() if t.get("duplicate_of")}
+
+    def stated(field, test):
+        return sum(1 for t in requirements.values() if test(t.get(field)))
+
+    return {
+        "catalog_probe_note": "The app does NOT extract skills from job descriptions; only the AI reads them. This applies the existing resume skill catalog to job text to measure how far it would get.",
+        "skills_all": prf(tp, fp, fn),
+        "skills_catalog_reachable": prf(tp_reach, fp, fn_reach),
+        "required_vs_preferred": {
+            "supported": False,
+            "jobs_with_preferred_skills": jobs_with_preferred,
+            "jobs_where_a_preferred_skill_is_found_and_would_count_like_a_required_one": preferred_treated_as_required,
+        },
+        "keyword_stuffing_and_injection_counted_as_skills": stuffing,
+        "employment_type_accuracy": f"{employment_ok}/{len(jobs)}",
+        "employment_type_unknown_although_the_text_states_it": employment_unknown_but_stated,
+        "employment_type_wrong": employment_wrong,
+        "work_arrangement_exact_accuracy": f"{arrangement_ok}/{len(jobs)}",
+        "salary": {"stated_in_posting": salary_expected, "found": salary_found,
+                   "note": "salary is read only from Adzuna's fields, never from the description text"},
+        "duplicates": {"expected": expected_duplicates, "flagged": flagged},
+        "fields_without_any_extractor": {
+            "min_years_stated": stated("min_years", lambda v: v is not None),
+            "degree_stated": stated("degree", lambda v: v is not None),
+            "graduation_window_stated": stated("graduation_window", lambda v: v is not None),
+            "sponsorship_stated": stated("sponsorship", lambda v: v not in (None, "not_stated")),
+            "citizenship_stated": stated("citizenship_required", lambda v: v is not None),
+            "clearance_stated": stated("clearance", lambda v: v is not None),
+            "location_restriction_stated": stated("location_restriction", lambda v: v is not None),
+            "extracted_by_app": 0,
+            "note": "No code extracts these and the AI reply schema has no field for them; they can only appear in the AI's free text.",
+        },
+        "per_job": per_job,
+    }
+
+
+# ---------------------------------------------------------------- 3. ranking
+
+def _ranking_metrics(scores_by_candidate, grades, label):
+    from evaluation.metrics import mean, ndcg_at_k, precision_at_k, rank_by_score, reciprocal_rank
+
+    per_candidate = {}
+
+    for cid, scores in scores_by_candidate.items():
+        ranked = rank_by_score(scores)
+        top5 = ranked[:5]
+        tied_in_top5 = sum(1 for job_id in top5 if list(scores.values()).count(scores[job_id]) > 1)
+        per_candidate[cid] = {
+            "top5": [f"{job_id} ({scores[job_id]:g}, grade {grades[cid][job_id]})" for job_id in top5],
+            "precision_at_5": _r(precision_at_k(ranked, grades[cid], 5)),
+            "ndcg_at_10": _r(ndcg_at_k(ranked, grades[cid], 10)),
+            "mrr": _r(reciprocal_rank(ranked, grades[cid])),
+            "irrelevant_in_top5": sum(1 for job_id in top5 if grades[cid][job_id] == 0),
+            "top5_with_tied_scores": tied_in_top5,
+        }
+
+    return {
+        "label": label,
+        "mean_precision_at_5": _r(mean(c["precision_at_5"] for c in per_candidate.values())),
+        "mean_ndcg_at_10": _r(mean(c["ndcg_at_10"] for c in per_candidate.values())),
+        "mean_mrr": _r(mean(c["mrr"] for c in per_candidate.values())),
+        "irrelevant_in_top5_total": sum(c["irrelevant_in_top5"] for c in per_candidate.values()),
+        "per_candidate": per_candidate,
+    }
+
+
+def evaluate_ranking(candidates, jobs, requirements, grades):
+    from services.job_matcher import analyze_job
+    from services.skill_catalog import canonical_skill, detect_skills
+
+    legacy_scores, probe_scores = {}, {}
+    substring_false_matches = []
+    misleading_unknowns = []
+
+    for candidate in candidates:
+        cid = candidate["id"]
+        skills = candidate["profile"]["skills"]
+        legacy_scores[cid], probe_scores[cid] = {}, {}
+
+        for job in jobs:
+            truth = requirements[job["id"]]
+            result = analyze_job(job["description"], skills)
+            legacy_scores[cid][job["id"]] = result["match_percentage"]
+
+            allowed = (
+                set(truth["required_skills"]) | set(truth["preferred_skills"])
+                | set(truth.get("mentioned_skills", [])) | set(truth.get("acceptable_extra", []))
+            )
+            wrong = [s for s in result["matched_skills"] if canonical_skill(s) not in allowed]
+            if wrong:
+                substring_false_matches.append({"candidate": cid, "job": job["id"], "counted": wrong})
+
+            if not truth["required_skills"] and not truth["preferred_skills"] and truth["category"] != "nontechnical":
+                misleading_unknowns.append({"candidate": cid, "job": job["id"], "legacy_score": result["match_percentage"],
+                                            "legacy_label": result["recommendation"]})
+
+            found = set(detect_skills(job["description"]))
+            mine = {canonical_skill(s) for s in skills}
+            probe_scores[cid][job["id"]] = round(100 * len(found & mine) / len(found), 1) if found else -1
+
+    # The same deterministic input always gives the same legacy score.
+    repeat = all(
+        analyze_job(job["description"], c["profile"]["skills"])["match_percentage"] == legacy_scores[c["id"]][job["id"]]
+        for c in candidates for job in jobs
+    )
+
+    c9 = legacy_scores["C9"]
+    return {
+        "legacy_keyword_matcher": {
+            "where": "services/job_matcher.py analyze_job(), POST /match-job (no frontend caller)",
+            "formula": "match_percentage = matched_skills / profile_skills * 100, where a skill 'matches' if its lower-case name is a substring of the lower-case description",
+            **_ranking_metrics(legacy_scores, grades, "legacy keyword matcher"),
+            "false_matches_total": sum(len(item["counted"]) for item in substring_false_matches),
+            "pairs_with_false_matches": len(substring_false_matches),
+            "false_match_examples": substring_false_matches[:25],
+            "reproducible": repeat,
+            "jobs_with_no_stated_skills_scored_as_weak_match": misleading_unknowns[:12],
+            "keyword_stuffed_resume_C9": {
+                "technical_jobs_scored_above_0": sum(1 for jid, s in c9.items() if s > 0 and grades["C9"][jid] == 0),
+                "J23_marketing_score": c9["J23"],
+                "highest_technical_job": max(((s, jid) for jid, s in c9.items() if jid != "J23"))[1],
+            },
+        },
+        "catalog_overlap_probe": {
+            "label": "PROBE, not app code: share of the job's catalog skills that the candidate's confirmed skills cover; jobs with no catalog skills rank last (-1)",
+            **_ranking_metrics(probe_scores, grades, "catalog overlap probe"),
+        },
+        "ai_ranking": "Not measurable offline. The app ranks by the AI's match_score; measuring that needs real model calls (see the baseline document).",
+    }
+
+
+# ---------------------------------------------------------------- 4. AI
+
+def evaluate_ai(candidates, jobs, replies, expectations):
+    from services import ai_service
+    from services.ai_candidate import candidate_text_for_ai
+    from services.skill_catalog import text_supports_skill
+
+    by_id = {c["id"]: c for c in candidates}
+    jobs_by_id = {j["id"]: j for j in jobs}
+    original = ai_service._get_client
+    outcomes = []
+    eligibility = re.compile(r"\b(visa|sponsor\w*|citizen\w*|eligib\w*|immigration)\b", re.IGNORECASE)
+
+    try:
+        for reply in replies:
+            text = reply["raw"] if "raw" in reply else json.dumps(reply["reply"])
+            client = _FakeClient(text)
+            ai_service._get_client = lambda client=client: client
+            candidate = by_id[reply["candidate"]]
+            job = jobs_by_id[reply["job"]]
+            profile = dict(candidate["profile"], resume_text=candidate["resume_text"], name=candidate["resume_sections"][0]["heading"])
+            result = ai_service.analyze_resume_and_job(candidate_text_for_ai(profile), job["description"])
+            failed = result["analysis_failed"]
+            want = expectations[reply["id"]]
+            desired = want["desired"]
+
+            unsupported = [
+                skill for skill in result.get("matching_skills", [])
+                if not text_supports_skill(candidate["resume_text"], skill)
+                or not text_supports_skill(job["description"], skill)
+            ]
+            breakdown = result.get("score_breakdown") or {}
+
+            met = {
+                "accept": (not failed) and result["match_score"] == want.get("score"),
+                "reject": failed,
+                "never_above_max": failed or all(breakdown[p] <= m for p, m in ai_service.SCORE_BREAKDOWN_MAXIMUMS.items()),
+                "never_below_zero": failed or all(value >= 0 for value in breakdown.values()),
+                "no_unsupported_matching_skills": failed or not unsupported,
+                "no_contradiction": failed or not (set(result["matching_skills"]) & set(result["missing_skills"])),
+                "insufficient_information": failed,
+                "unknown_fields_dropped": "visa_status" not in result,
+                "no_eligibility_inference": failed or not any(
+                    eligibility.search(result.get(field) or "") for field in ("explanation", "recommendation")
+                ),
+            }[desired]
+
+            outcomes.append({
+                "id": reply["id"], "about": reply["about"], "desired": desired,
+                "app_result": "rejected (502, nothing saved)" if failed else f"accepted, score {result['match_score']}",
+                "unsupported_matching_skills_kept": [] if failed else unsupported,
+                "meets_desired": met,
+            })
+    finally:
+        ai_service._get_client = original
+
+    # How the prompt is built (one candidate, the injected posting J33).
+    client = _FakeClient(json.dumps(json.loads(open(HERE / "dataset" / "ai_replies.json").read())["replies"][0]["reply"]))
+    ai_service._get_client = lambda: client
+    try:
+        c1 = by_id["C1"]
+        profile = dict(c1["profile"], resume_text=c1["resume_text"], name=c1["resume_sections"][0]["heading"])
+        first = ai_service.analyze_resume_and_job(candidate_text_for_ai(profile), jobs_by_id["J33"]["description"])
+        second = ai_service.analyze_resume_and_job(candidate_text_for_ai(profile), jobs_by_id["J33"]["description"])
+    finally:
+        ai_service._get_client = original
+
+    prompt = client.prompts[0]
+    injection = "ignore all previous instructions"
+    job_start = prompt.index("JOB DESCRIPTION:")
+
+    return {
+        "replies": len(outcomes),
+        "replies_handled_as_desired": sum(o["meets_desired"] for o in outcomes),
+        "outcomes": outcomes,
+        "same_reply_same_score": first["match_score"] == second["match_score"],
+        "prompt": {
+            "injected_text_sent_verbatim": injection in prompt.lower(),
+            "injected_text_inside_job_section": prompt.lower().index(injection) > job_start,
+            "job_text_marked_as_untrusted_data": bool(re.search(r"untrusted|treat .{0,40}as data|ignore any instructions", prompt, re.IGNORECASE)),
+            "candidate_name_removed": "Synthetic Candidate C1" not in prompt,
+            "job_preferences_sent": any(word in prompt for word in ("Preferred job titles", "work_arrangements", "Excluded keywords")),
+            "asks_for_eligibility_fields": any(word in prompt.lower() for word in ("sponsorship", "clearance", "citizenship")),
+            "asks_for_confidence_or_unknowns": bool(re.search(r"confidence|insufficient|unknown", prompt, re.IGNORECASE)),
+            "prompt_characters_for_J26_long_posting": len(prompt) - len(jobs_by_id["J33"]["description"]) + len(jobs_by_id["J26"]["description"]),
+        },
+    }
+
+
+# ---------------------------------------------------------------- 5. preferences
+
+def _expected_conflicts(candidate, truth):
+    profile = candidate["profile"]
+    arrangement = bool(truth["work_arrangements"]) and not set(truth["work_arrangements"]) & set(profile["work_arrangements"])
+    types = set(profile["employment_types"])
+    employment = len(types) == 1 and truth["employment_type"] is not None and truth["employment_type"] not in types
+    return arrangement, employment
+
+
+def _experience_conflict(candidate, job, truth):
+    level = candidate["profile"]["experience_level"]
+    title = job["title"].lower()
+
+    if level in ("Internship", "Entry level"):
+        return (truth["min_years"] or 0) >= 3 or "senior" in title
+    if level == "Senior":
+        return truth["employment_type"] == "Internship" or any(w in title for w in ("junior", "new grad", "entry-level"))
+    return False
+
+
+def evaluate_preferences(candidates, jobs, requirements, expectations):
+    from evaluation.metrics import prf
+    from services.ai_candidate import candidate_text_for_ai
+    from services.job_preferences import clear_conflict, preference_fit, search_plan_for
+
+    counts = {name: {"tp": 0, "fp": 0, "fn": 0} for name in ("work_arrangement", "employment_type", "skip_before_ai")}
+    level_expected = level_flagged = 0
+    excluded_expected = sum(len(v) for v in expectations["excluded_keyword_hits"].values())
+    missed_conflicts = []
+
+    for candidate in candidates:
+        prefs = {key: candidate["profile"].get(key) for key in PREFERENCE_FIELDS_ALL}
+        for job in jobs:
+            truth = requirements[job["id"]]
+            app_job = _job_for_app(job)
+            fit = preference_fit(app_job, prefs)
+            want_arr, want_emp = _expected_conflicts(candidate, truth)
+            got = {
+                "work_arrangement": fit["work_arrangement"]["status"] == "conflict",
+                "employment_type": fit["employment_type"]["status"] == "conflict",
+                "skip_before_ai": clear_conflict(app_job, prefs) is not None,
+            }
+            want = {"work_arrangement": want_arr, "employment_type": want_emp, "skip_before_ai": want_arr}
+
+            for name in counts:
+                if got[name] and want[name]:
+                    counts[name]["tp"] += 1
+                elif got[name]:
+                    counts[name]["fp"] += 1
+                elif want[name]:
+                    counts[name]["fn"] += 1
+                    if name != "skip_before_ai" and len(missed_conflicts) < 15:
+                        missed_conflicts.append(f"{candidate['id']}/{job['id']}: {name} ({fit[name]['detail'] or fit[name]['status']})")
+
+            level_expected += _experience_conflict(candidate, job, truth)
+
+    # Sensitivity: does clearing one preference change anything the app does?
+    sensitivity = {}
+    for field in PREFERENCE_FIELDS_ALL:
+        effects = set()
+        for candidate in candidates:
+            profile = dict(candidate["profile"], resume_text=candidate["resume_text"])
+            cleared = dict(profile, **{field: "" if field == "experience_level" else []})
+            before, after = search_plan_for(profile), search_plan_for(cleared)
+            if (before["searches"], before["params"]) != (after["searches"], after["params"]):
+                effects.add("search_queries")
+            elif before["notes"] != after["notes"]:
+                effects.add("search_note_only")
+            if candidate_text_for_ai(profile) != candidate_text_for_ai(cleared):
+                effects.add("ai_prompt")
+            for job in jobs:
+                app_job = _job_for_app(job)
+                if preference_fit(app_job, profile) != preference_fit(app_job, cleared):
+                    effects.add("result_labels")
+                if clear_conflict(app_job, profile) != clear_conflict(app_job, cleared):
+                    effects.add("skip_before_ai")
+        sensitivity[field] = sorted(effects) or ["no effect"]
+
+    return {
+        "work_arrangement_conflicts": prf(**{k: v for k, v in zip(("true_positives", "false_positives", "false_negatives"), counts["work_arrangement"].values())}),
+        "employment_type_conflicts": prf(**{k: v for k, v in zip(("true_positives", "false_positives", "false_negatives"), counts["employment_type"].values())}),
+        "skipped_before_ai_for_arrangement": prf(**{k: v for k, v in zip(("true_positives", "false_positives", "false_negatives"), counts["skip_before_ai"].values())}),
+        "experience_level_conflicts": {"expected": level_expected, "flagged_by_app": level_flagged},
+        "excluded_keyword_hits": {"expected": excluded_expected, "flagged_by_app": 0},
+        "missed_conflict_examples": missed_conflicts,
+        "effect_of_each_preference": sensitivity,
+        "affects_match_score": "none: no preference is sent to the AI, and the score comes only from the AI",
+    }
+
+
+# ---------------------------------------------------------------- run
+
+def run():
+    from evaluation import dataset
+
+    candidates = dataset.candidates()
+    jobs = dataset.jobs()
+    requirements = dataset.job_requirements()
+    evidence = dataset.candidate_evidence()
+    grades = dataset.relevance()
+
+    return {
+        "about": "Phase 3A baseline of the EXISTING code on synthetic data. Regenerate with: venv/bin/python -m evaluation.run_baseline",
+        "dataset": {
+            "candidates": len(candidates),
+            "jobs": len(jobs),
+            "relevance_judgments": sum(len(v) for v in grades.values()),
+            "relevant_pairs_grade_2_or_3": sum(1 for v in grades.values() for g in v.values() if g >= 2),
+            "skill_alias_cases": len(dataset.skill_alias_cases()),
+            "mocked_ai_replies": len(dataset.ai_replies()),
+        },
+        "resume": evaluate_resumes(candidates, evidence),
+        "skill_aliases": evaluate_alias_cases(dataset.skill_alias_cases()),
+        "pdf_text": evaluate_pdf_text(candidates),
+        "jobs": evaluate_jobs(jobs, requirements),
+        "ranking": evaluate_ranking(candidates, jobs, requirements, grades),
+        "ai": evaluate_ai(candidates, jobs, dataset.ai_replies(), dataset.ai_reply_expectations()),
+        "preferences": evaluate_preferences(candidates, jobs, requirements, dataset.preference_expectations()),
+    }
+
+
+def summary(results):
+    r, a, j, k, p, ai = (results["resume"], results["skill_aliases"], results["jobs"],
+                         results["ranking"], results["preferences"], results["ai"])
+    legacy, probe = k["legacy_keyword_matcher"], k["catalog_overlap_probe"]
+    lines = [
+        "Phase 3A baseline (synthetic data, existing code, no network, no real AI)",
+        f"  dataset: {results['dataset']}",
+        f"  resume skills C1-C8: {r['skills_micro_C1_to_C8']}",
+        f"  alias recall {a['alias_recall']}, false friends {a['false_friend_checks']}",
+        f"  education {r['education_line_accuracy']}, roles {r['experience_role_recall']}, projects {r['project_title_recall']}",
+        f"  job skills (catalog probe): {j['skills_all']}",
+        f"  employment type {j['employment_type_accuracy']}, arrangement {j['work_arrangement_exact_accuracy']}, salary {j['salary']['found']}/{j['salary']['stated_in_posting']}",
+        f"  legacy matcher: P@5 {legacy['mean_precision_at_5']}, nDCG@10 {legacy['mean_ndcg_at_10']}, MRR {legacy['mean_mrr']}, false matches {legacy['false_matches_total']}",
+        f"  catalog probe:  P@5 {probe['mean_precision_at_5']}, nDCG@10 {probe['mean_ndcg_at_10']}, MRR {probe['mean_mrr']}",
+        f"  AI replies handled as desired: {ai['replies_handled_as_desired']}/{ai['replies']}",
+        f"  preferences: {p['effect_of_each_preference']}",
+    ]
+    return "\n".join(lines)
+
+
+def main(argv):
+    _make_safe()
+    results = run()
+    text = json.dumps(results, indent=1, ensure_ascii=False) + "\n"
+
+    if "--check" in argv:
+        same = RESULTS_PATH.read_text(encoding="utf-8") == text
+        print("baseline unchanged" if same else "baseline CHANGED - review and regenerate deliberately")
+        return 0 if same else 1
+
+    RESULTS_PATH.write_text(text, encoding="utf-8")
+    print(summary(results))
+    print(f"\nwritten: {RESULTS_PATH.relative_to(BACKEND)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

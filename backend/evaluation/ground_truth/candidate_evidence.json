@@ -1,0 +1,150 @@
+{
+  "_about": "Hand-written expected facts for each synthetic candidate in ../dataset/candidates.json. Written by a person reading the resume text, never produced by the app's code. skills: the catalog names a careful reader would credit from the resume text (aliases resolved). skills_outside_catalog: real skills in the resume that the current skill catalog cannot name. must_not_detect: names that would be false matches. roles: work entries with their kind (employment, internship, research, teaching, freelance); coursework and projects are NOT employment. achievements: measurable results stated in the resume.",
+  "candidates": {
+    "C1": {
+      "skills": ["Java", "Python", "C", "SQL", "Git", "GitHub", "Linux", "Data Structures", "Algorithms", "REST API"],
+      "skills_outside_catalog": ["Operating Systems", "Database Systems"],
+      "must_not_detect": ["JavaScript", "C++", "C#"],
+      "education": {"line": "Bachelor of Science in Computer Science, Example State University", "level": "bachelor", "field": "Computer Science"},
+      "graduation": "2027-05",
+      "certifications": [],
+      "roles": [
+        {"line": "Teaching Assistant, Example State University CS Department, Jan 2025 - Present", "kind": "teaching"},
+        {"line": "Library Desk Associate, Example State University Library, Sep 2023 - Dec 2024", "kind": "employment"}
+      ],
+      "projects": ["Course Scheduler", "Campus Events Bot"],
+      "coursework": ["Data Structures", "Algorithms", "Operating Systems", "Database Systems"],
+      "achievements": [],
+      "years_professional_software": 0
+    },
+    "C2": {
+      "skills": ["Python", "PyTorch", "Hugging Face", "NLP", "LangChain", "Flask", "Pytest", "Git", "SQL", "Machine Learning", "RAG", "Unit Testing"],
+      "skills_outside_catalog": ["Transformers", "Probability and Statistics"],
+      "must_not_detect": ["React", "Java"],
+      "education": {"line": "Master of Science in Computer Science, Example Tech Institute, expected December 2026", "level": "master", "field": "Computer Science"},
+      "graduation": "2026-12",
+      "certifications": [],
+      "roles": [
+        {"line": "Software Developer Intern, Example Analytics Pvt Ltd, May 2023 - Jul 2023", "kind": "internship"}
+      ],
+      "projects": ["Review Sentiment Classifier", "Question Answering Demo"],
+      "coursework": ["Natural Language Processing", "Machine Learning", "Probability and Statistics"],
+      "achievements": [],
+      "years_professional_software": 0
+    },
+    "C3": {
+      "skills": ["TypeScript", "JavaScript", "React", "Node.js", "Express.js", "PostgreSQL", "Docker", "Git", "AWS", "Next.js", "GraphQL", "HTML", "CSS", "REST API"],
+      "skills_outside_catalog": ["Server-side caching"],
+      "must_not_detect": ["Java"],
+      "education": {"line": "B.S. in Computer Science, Example City University, graduated May 2026", "level": "bachelor", "field": "Computer Science"},
+      "graduation": "2026-05",
+      "certifications": [],
+      "roles": [
+        {"line": "Full-Stack Engineering Intern, Example Commerce Co, Jun 2025 - Aug 2025", "kind": "internship"},
+        {"line": "Web Developer Intern, Example Nonprofit Network, Jun 2024 - Aug 2024", "kind": "internship"}
+      ],
+      "projects": ["Trip Planner", "Budget Tracker"],
+      "coursework": [],
+      "achievements": ["Cut page load time by 30% by adding server-side caching"],
+      "years_professional_software": 0.5
+    },
+    "C4": {
+      "skills": ["JavaScript", "React", "HTML", "CSS", "Tailwind CSS", "Node.js", "MongoDB", "Git", "Figma"],
+      "skills_outside_catalog": [],
+      "must_not_detect": ["Java", "React Native"],
+      "education": null,
+      "graduation": null,
+      "certifications": [],
+      "roles": [
+        {"line": "Freelance Web Developer, self-employed, Mar 2023 - Present", "kind": "freelance"},
+        {"line": "Shift Lead, Example Coffee House, 2019 - 2023", "kind": "employment"}
+      ],
+      "projects": ["Recipe Finder", "Chat Room"],
+      "coursework": ["Online JavaScript curriculum (no certificate)"],
+      "achievements": ["Built marketing sites for 12 small businesses"],
+      "years_professional_software": 3
+    },
+    "C5": {
+      "skills": ["Java", "Go", "Python", "SQL", "Spring Boot", "Kubernetes", "Docker", "AWS", "Terraform", "PostgreSQL", "Redis"],
+      "skills_outside_catalog": ["Microservices", "Caching"],
+      "must_not_detect": ["JavaScript"],
+      "education": {"line": "Bachelor of Science in Computer Engineering, Example Polytechnic, 2017", "level": "bachelor", "field": "Computer Engineering"},
+      "graduation": "2017",
+      "certifications": ["AWS Certified Solutions Architect - Associate"],
+      "roles": [
+        {"line": "Senior Software Engineer, Example Payments Inc, 2021 - Present", "kind": "employment"},
+        {"line": "Software Engineer, Example Logistics LLC, 2017 - 2021", "kind": "employment"}
+      ],
+      "projects": [],
+      "coursework": [],
+      "achievements": ["Reduced checkout latency by 40%", "Lead a team of 5"],
+      "years_professional_software": 8
+    },
+    "C6": {
+      "skills": ["SQL", "Excel", "Tableau", "Power BI", "Python", "Pandas", "Data Analysis"],
+      "skills_outside_catalog": ["Dashboards", "Reporting automation"],
+      "must_not_detect": ["Machine Learning", "PostgreSQL", "MySQL"],
+      "education": {"line": "Bachelor of Arts in Economics, Example Liberal Arts College, 2021", "level": "bachelor", "field": "Economics"},
+      "graduation": "2021",
+      "certifications": ["Example Analytics Professional Certificate (online, 2022)"],
+      "roles": [
+        {"line": "Data Analyst, Example Retail Group, Jul 2023 - Present", "kind": "employment"},
+        {"line": "Operations Assistant, Example Shipping Co, 2021 - 2023", "kind": "employment"}
+      ],
+      "projects": [],
+      "coursework": [],
+      "achievements": ["Automated a monthly Excel report, saving 6 hours a month"],
+      "years_professional_software": 0
+    },
+    "C7": {
+      "skills": ["Python", "PyTorch", "TensorFlow", "Keras", "NumPy", "Scikit-learn", "Machine Learning", "Computer Vision", "Deep Learning", "Jupyter"],
+      "skills_outside_catalog": ["Image segmentation", "Convex Optimization"],
+      "must_not_detect": ["NLP"],
+      "education": {"line": "Master of Science in Machine Learning, Example Research University, expected May 2027", "level": "master", "field": "Machine Learning"},
+      "graduation": "2027-05",
+      "certifications": [],
+      "roles": [
+        {"line": "Graduate Research Assistant, Example Vision Lab, Sep 2025 - Present", "kind": "research"}
+      ],
+      "projects": ["Traffic Sign Detector", "Paper Recommender"],
+      "coursework": ["Deep Learning", "ML Systems", "Convex Optimization"],
+      "achievements": ["Co-author of one workshop paper", "94% accuracy on a public dataset (project)"],
+      "years_professional_software": 0
+    },
+    "C8": {
+      "skills": ["SQL", "Excel", "Tableau", "Python"],
+      "skills_outside_catalog": ["Spreadsheets"],
+      "must_not_detect": [],
+      "acceptable_extra_note": "Data Analysis is the goal and the certificate topic, not demonstrated work experience; crediting it is debatable, so it is neither right nor wrong in scoring.",
+      "acceptable_extra": ["Data Analysis"],
+      "education": {"line": "Bachelor of Science in Mathematics Education, Example Teachers College, 2016", "level": "bachelor", "field": "Mathematics Education"},
+      "graduation": "2016",
+      "certifications": ["Example Data Analytics Certificate (online, 2025)"],
+      "roles": [
+        {"line": "High School Mathematics Teacher, Example Unified School District, 2016 - 2025", "kind": "teaching"}
+      ],
+      "projects": ["School Attendance Analysis"],
+      "coursework": ["Introduction to Python for Data Analysis"],
+      "achievements": [],
+      "years_professional_software": 0
+    },
+    "C9": {
+      "skills": [],
+      "skills_listed_without_evidence": ["Python", "Java", "JavaScript", "React", "Node.js", "AWS", "Kubernetes", "Docker", "Machine Learning", "Generative AI", "LLMs", "SQL", "TensorFlow"],
+      "skills_outside_catalog": ["Event planning", "Newsletter writing"],
+      "must_not_detect": [],
+      "note": "C9 lists technical keywords with no evidence of use. A text detector will (correctly, for what it does) find them; the point of C9 is the RANKING: technical jobs must not rank high for this candidate. Skill detection for C9 is excluded from the precision/recall totals.",
+      "education": {"line": "Bachelor of Arts in Communications, Example State College, 2020", "level": "bachelor", "field": "Communications"},
+      "graduation": "2020",
+      "certifications": [],
+      "roles": [
+        {"line": "Marketing Coordinator, Example Events Agency, 2022 - Present", "kind": "employment"},
+        {"line": "Social Media Assistant, Example Boutique, 2020 - 2022", "kind": "employment"}
+      ],
+      "projects": [],
+      "coursework": [],
+      "achievements": [],
+      "years_professional_software": 0
+    }
+  }
+}

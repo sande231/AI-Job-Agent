@@ -1,0 +1,120 @@
+"""
+Load the Phase 3A synthetic evaluation data.
+
+dataset/       inputs the app would see (resume text, job postings, AI replies)
+ground_truth/  expected facts and relevance, written by hand
+
+The two are kept apart on purpose: no matching code reads ground_truth/,
+and nothing in ground_truth/ was produced by matching code.
+"""
+
+import json
+from pathlib import Path
+
+
+HERE = Path(__file__).resolve().parent
+DATASET = HERE / "dataset"
+GROUND_TRUTH = HERE / "ground_truth"
+
+
+def _load(path):
+    with open(path, encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+def resume_text(candidate):
+    """The text a PDF upload of this resume would give the app."""
+    lines = []
+
+    for section in candidate["resume_sections"]:
+        lines.append(section["heading"])
+        lines.extend(section["lines"])
+
+    return "\n".join(lines) + "\n"
+
+
+def resume_lines_by_section(candidate):
+    """{line: heading} for every line under a section heading."""
+    return {
+        line: section["heading"]
+        for section in candidate["resume_sections"]
+        for line in section["lines"]
+    }
+
+
+def job_description(job):
+    text = "\n".join(job["description_lines"])
+    padding = job.get("padding")
+
+    if padding:
+        text = text + "\n" + "\n".join([padding["paragraph"]] * padding["times"])
+
+    return text
+
+
+def candidates():
+    """[candidate] with resume_text added."""
+    result = []
+
+    for candidate in _load(DATASET / "candidates.json")["candidates"]:
+        candidate = dict(candidate)
+        candidate["resume_text"] = resume_text(candidate)
+        result.append(candidate)
+
+    return result
+
+
+def jobs():
+    """[job] in the shape the app stores (description as one text)."""
+    result = []
+
+    for job in _load(DATASET / "jobs.json")["jobs"]:
+        job = dict(job)
+        job["description"] = job_description(job)
+        result.append(job)
+
+    return result
+
+
+def ai_replies():
+    return _load(DATASET / "ai_replies.json")["replies"]
+
+
+def candidate_evidence():
+    return _load(GROUND_TRUTH / "candidate_evidence.json")["candidates"]
+
+
+def job_requirements():
+    return _load(GROUND_TRUTH / "job_requirements.json")["jobs"]
+
+
+def relevance():
+    """{candidate_id: {job_id: grade}} - jobs not listed are grade 0."""
+    data = _load(GROUND_TRUTH / "relevance.json")
+    all_jobs = [job["id"] for job in jobs()]
+    grades = {}
+
+    for candidate_id, by_grade in data["grades"].items():
+        grades[candidate_id] = {job_id: 0 for job_id in all_jobs}
+
+        for grade, job_ids in by_grade.items():
+            for job_id in job_ids:
+                grades[candidate_id][job_id] = int(grade)
+
+    return grades
+
+
+def relevance_document():
+    return _load(GROUND_TRUTH / "relevance.json")
+
+
+def skill_alias_cases():
+    return _load(GROUND_TRUTH / "skill_alias_cases.json")["cases"]
+
+
+def preference_expectations():
+    return _load(GROUND_TRUTH / "preference_expectations.json")
+
+
+def ai_reply_expectations():
+    return _load(GROUND_TRUTH / "ai_reply_expectations.json")["expectations"]

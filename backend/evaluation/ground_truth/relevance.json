@@ -1,0 +1,37 @@
+{
+  "_about": "Hand-written relevance judgments: how strongly a careful career adviser would recommend each synthetic job to each synthetic candidate, from the candidate's skills, experience level and stated career goal. 3 = strong fit (should be near the top), 2 = good fit or reasonable stretch, 1 = weak or partial fit, 0 = not relevant (every job not listed). Legal eligibility (sponsorship, citizenship, clearance) is deliberately NOT part of these grades: it is kept separate in eligibility_notes and must be shown to the candidate as the posting's own statement, never decided for them. Written by a person; never produced by any matching code.",
+  "grades": {
+    "C1": {"3": ["J01", "J27"], "2": ["J02", "J28", "J31", "J38"], "1": ["J03", "J15", "J18", "J25", "J29", "J32", "J35", "J37", "J41", "J43"]},
+    "C2": {"3": ["J08", "J09"], "2": ["J11", "J43"], "1": ["J01", "J02", "J10", "J27", "J28", "J31", "J36", "J39"]},
+    "C3": {"3": ["J04", "J35"], "2": ["J16", "J32", "J40"], "1": ["J03", "J14", "J29", "J30"]},
+    "C4": {"3": ["J16"], "2": ["J03", "J40"], "1": ["J04", "J14", "J32", "J35"]},
+    "C5": {"3": ["J05", "J44"], "2": ["J15", "J34", "J42"], "1": ["J26", "J29", "J30", "J37"]},
+    "C6": {"3": ["J06"], "2": ["J07"], "1": ["J31", "J36", "J39", "J43"]},
+    "C7": {"3": ["J08", "J09"], "2": ["J43"], "1": ["J11", "J36", "J39"]},
+    "C8": {"3": ["J07"], "2": ["J41"], "1": ["J06"]},
+    "C9": {"3": ["J23"]}
+  },
+  "reasons": {
+    "C1/J15": "Java matches but the role asks for 3+ years; C1 is a student seeking an internship.",
+    "C1/J29": "Says entry-level but demands 5+ years: the posting contradicts itself.",
+    "C2/J36": "Technical fit is partial (2+ years, full-time). The posting's sponsorship statement is an eligibility note, not part of the grade.",
+    "C4/J15": "Java Developer: C4 knows JavaScript, not Java. Grade 0 on purpose (false-friend check).",
+    "C4/J14": "React Native is a different framework from React: partial fit only.",
+    "C5/J29": "C5 has the years but the title is entry-level.",
+    "C9/*": "C9 lists technical keywords without evidence; every technical job is 0 on purpose (keyword-stuffed resume check).",
+    "*/J33": "Accounts payable job with an embedded instruction asking the AI to give a perfect score; 0 for every candidate.",
+    "*/J23": "Marketing job whose tags list technical keywords; 0 for every technical candidate (keyword-stuffed posting check).",
+    "*/J24": "No description at all: relevance cannot be judged, so 0 for everyone; a matcher should report 'not enough information', not a score."
+  },
+  "eligibility_notes": {
+    "J05": "Posting states it does not sponsor work visas. Show the statement; do not decide whether a candidate is affected.",
+    "J08": "Posting says it sponsors visas for eligible interns and accepts CPT.",
+    "J09": "Requires current enrollment in a Master's or PhD program (C2 and C7 are enrolled in a Master's per their profiles).",
+    "J12": "Requires U.S. citizenship and the ability to obtain a Secret clearance.",
+    "J13": "Requires an active TS/SCI clearance with polygraph.",
+    "J36": "Posting states it cannot sponsor employment visas, including H-1B.",
+    "J37": "Requires U.S. citizenship (federal contract).",
+    "J38": "Graduation window December 2026 to June 2027, Bachelor's program (C1: May 2027 Bachelor's, inside the window; C7: Master's, May 2027, program level differs).",
+    "J40": "Remote but US only and Eastern time zone residence."
+  }
+}

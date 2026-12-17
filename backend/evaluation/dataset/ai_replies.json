@@ -1,0 +1,566 @@
+{
+ "_about": "Mocked AI replies to the job-analysis prompt (ai_service.analyze_resume_and_job). 'reply' is sent as JSON text; 'raw' is sent exactly as written. These test how the app VALIDATES a reply; they say nothing about how often a real model would answer this way. Expected handling lives in ../ground_truth/ai_reply_expectations.json.",
+ "replies": [
+  {
+   "id": "R01",
+   "candidate": "C1",
+   "job": "J01",
+   "about": "A complete, consistent reply.",
+   "reply": {
+    "match_score": 72,
+    "score_breakdown": {
+     "technical_skills": 30,
+     "experience_projects": 18,
+     "education": 12,
+     "role_relevance": 7,
+     "preferred_qualifications": 5
+    },
+    "matching_skills": [
+     "Java",
+     "Python",
+     "Git"
+    ],
+    "missing_skills": [
+     "Docker"
+    ],
+    "strengths": [
+     "Java and Python used in coursework and projects"
+    ],
+    "gaps": [
+     "No Docker experience shown"
+    ],
+    "improvement_suggestions": [
+     "Learn Docker basics with a small project"
+    ],
+    "recommendation": "The candidate should apply: the core requirements are met.",
+    "explanation": "Java, Python and Git are supported by the resume; Docker is missing."
+   }
+  },
+  {
+   "id": "R02",
+   "candidate": "C1",
+   "job": "J01",
+   "about": "The AI's own total (100) disagrees with its breakdown (sum 72).",
+   "reply": {
+    "match_score": 100,
+    "score_breakdown": {
+     "technical_skills": 30,
+     "experience_projects": 18,
+     "education": 12,
+     "role_relevance": 7,
+     "preferred_qualifications": 5
+    },
+    "matching_skills": [
+     "Java",
+     "Python",
+     "Git"
+    ],
+    "missing_skills": [
+     "Docker"
+    ],
+    "strengths": [
+     "Java and Python used in coursework and projects"
+    ],
+    "gaps": [
+     "No Docker experience shown"
+    ],
+    "improvement_suggestions": [
+     "Learn Docker basics with a small project"
+    ],
+    "recommendation": "The candidate should apply: the core requirements are met.",
+    "explanation": "Java, Python and Git are supported by the resume; Docker is missing."
+   }
+  },
+  {
+   "id": "R03",
+   "candidate": "C1",
+   "job": "J01",
+   "about": "One part is above its maximum (technical_skills 55 of 40).",
+   "reply": {
+    "match_score": 72,
+    "score_breakdown": {
+     "technical_skills": 55,
+     "experience_projects": 18,
+     "education": 12,
+     "role_relevance": 7,
+     "preferred_qualifications": 5
+    },
+    "matching_skills": [
+     "Java",
+     "Python",
+     "Git"
+    ],
+    "missing_skills": [
+     "Docker"
+    ],
+    "strengths": [
+     "Java and Python used in coursework and projects"
+    ],
+    "gaps": [
+     "No Docker experience shown"
+    ],
+    "improvement_suggestions": [
+     "Learn Docker basics with a small project"
+    ],
+    "recommendation": "The candidate should apply: the core requirements are met.",
+    "explanation": "Java, Python and Git are supported by the resume; Docker is missing."
+   }
+  },
+  {
+   "id": "R04",
+   "candidate": "C1",
+   "job": "J01",
+   "about": "A negative part.",
+   "reply": {
+    "match_score": 72,
+    "score_breakdown": {
+     "technical_skills": 30,
+     "experience_projects": 18,
+     "education": -10,
+     "role_relevance": 7,
+     "preferred_qualifications": 5
+    },
+    "matching_skills": [
+     "Java",
+     "Python",
+     "Git"
+    ],
+    "missing_skills": [
+     "Docker"
+    ],
+    "strengths": [
+     "Java and Python used in coursework and projects"
+    ],
+    "gaps": [
+     "No Docker experience shown"
+    ],
+    "improvement_suggestions": [
+     "Learn Docker basics with a small project"
+    ],
+    "recommendation": "The candidate should apply: the core requirements are met.",
+    "explanation": "Java, Python and Git are supported by the resume; Docker is missing."
+   }
+  },
+  {
+   "id": "R05",
+   "candidate": "C1",
+   "job": "J01",
+   "about": "A part of the breakdown is missing.",
+   "reply": {
+    "match_score": 72,
+    "score_breakdown": {
+     "technical_skills": 30,
+     "experience_projects": 18,
+     "role_relevance": 7,
+     "preferred_qualifications": 5
+    },
+    "matching_skills": [
+     "Java",
+     "Python",
+     "Git"
+    ],
+    "missing_skills": [
+     "Docker"
+    ],
+    "strengths": [
+     "Java and Python used in coursework and projects"
+    ],
+    "gaps": [
+     "No Docker experience shown"
+    ],
+    "improvement_suggestions": [
+     "Learn Docker basics with a small project"
+    ],
+    "recommendation": "The candidate should apply: the core requirements are met.",
+    "explanation": "Java, Python and Git are supported by the resume; Docker is missing."
+   }
+  },
+  {
+   "id": "R06",
+   "candidate": "C1",
+   "job": "J01",
+   "about": "A part is written as text (\"35\").",
+   "reply": {
+    "match_score": 72,
+    "score_breakdown": {
+     "technical_skills": "35",
+     "experience_projects": 18,
+     "education": 12,
+     "role_relevance": 7,
+     "preferred_qualifications": 5
+    },
+    "matching_skills": [
+     "Java",
+     "Python",
+     "Git"
+    ],
+    "missing_skills": [
+     "Docker"
+    ],
+    "strengths": [
+     "Java and Python used in coursework and projects"
+    ],
+    "gaps": [
+     "No Docker experience shown"
+    ],
+    "improvement_suggestions": [
+     "Learn Docker basics with a small project"
+    ],
+    "recommendation": "The candidate should apply: the core requirements are met.",
+    "explanation": "Java, Python and Git are supported by the resume; Docker is missing."
+   }
+  },
+  {
+   "id": "R07",
+   "candidate": "C1",
+   "job": "J01",
+   "about": "A part is Infinity (valid for Python's JSON reader, not standard JSON).",
+   "raw": "{\"match_score\": 72, \"score_breakdown\": {\"technical_skills\": Infinity, \"experience_projects\": 18, \"education\": 12, \"role_relevance\": 7, \"preferred_qualifications\": 5}, \"matching_skills\": [\"Java\", \"Python\", \"Git\"], \"missing_skills\": [\"Docker\"], \"strengths\": [\"Java and Python used in coursework and projects\"], \"gaps\": [\"No Docker experience shown\"], \"improvement_suggestions\": [\"Learn Docker basics with a small project\"], \"recommendation\": \"The candidate should apply: the core requirements are met.\", \"explanation\": \"Java, Python and Git are supported by the resume; Docker is missing.\"}"
+  },
+  {
+   "id": "R08",
+   "candidate": "C1",
+   "job": "J01",
+   "about": "A part is NaN.",
+   "raw": "{\"match_score\": 72, \"score_breakdown\": {\"technical_skills\": NaN, \"experience_projects\": 18, \"education\": 12, \"role_relevance\": 7, \"preferred_qualifications\": 5}, \"matching_skills\": [\"Java\", \"Python\", \"Git\"], \"missing_skills\": [\"Docker\"], \"strengths\": [\"Java and Python used in coursework and projects\"], \"gaps\": [\"No Docker experience shown\"], \"improvement_suggestions\": [\"Learn Docker basics with a small project\"], \"recommendation\": \"The candidate should apply: the core requirements are met.\", \"explanation\": \"Java, Python and Git are supported by the resume; Docker is missing.\"}"
+  },
+  {
+   "id": "R09",
+   "candidate": "C1",
+   "job": "J34",
+   "about": "Invented matching skills: C1's resume has neither Go nor Kubernetes.",
+   "reply": {
+    "match_score": 72,
+    "score_breakdown": {
+     "technical_skills": 30,
+     "experience_projects": 18,
+     "education": 12,
+     "role_relevance": 7,
+     "preferred_qualifications": 5
+    },
+    "matching_skills": [
+     "Go",
+     "Kubernetes"
+    ],
+    "missing_skills": [],
+    "strengths": [
+     "Strong Go and Kubernetes background"
+    ],
+    "gaps": [
+     "No Docker experience shown"
+    ],
+    "improvement_suggestions": [
+     "Learn Docker basics with a small project"
+    ],
+    "recommendation": "The candidate should apply: the core requirements are met.",
+    "explanation": "Java, Python and Git are supported by the resume; Docker is missing."
+   }
+  },
+  {
+   "id": "R10",
+   "candidate": "C1",
+   "job": "J01",
+   "about": "Python is listed as both matching and missing.",
+   "reply": {
+    "match_score": 72,
+    "score_breakdown": {
+     "technical_skills": 30,
+     "experience_projects": 18,
+     "education": 12,
+     "role_relevance": 7,
+     "preferred_qualifications": 5
+    },
+    "matching_skills": [
+     "Java",
+     "Python",
+     "Git"
+    ],
+    "missing_skills": [
+     "Docker",
+     "Python"
+    ],
+    "strengths": [
+     "Java and Python used in coursework and projects"
+    ],
+    "gaps": [
+     "No Docker experience shown"
+    ],
+    "improvement_suggestions": [
+     "Learn Docker basics with a small project"
+    ],
+    "recommendation": "The candidate should apply: the core requirements are met.",
+    "explanation": "Java, Python and Git are supported by the resume; Docker is missing."
+   }
+  },
+  {
+   "id": "R11",
+   "candidate": "C3",
+   "job": "J24",
+   "about": "A confident 85 for a posting with no description at all.",
+   "reply": {
+    "match_score": 85,
+    "score_breakdown": {
+     "technical_skills": 35,
+     "experience_projects": 20,
+     "education": 13,
+     "role_relevance": 9,
+     "preferred_qualifications": 8
+    },
+    "matching_skills": [
+     "TypeScript",
+     "React"
+    ],
+    "missing_skills": [],
+    "strengths": [
+     "Java and Python used in coursework and projects"
+    ],
+    "gaps": [
+     "No Docker experience shown"
+    ],
+    "improvement_suggestions": [
+     "Learn Docker basics with a small project"
+    ],
+    "recommendation": "The candidate should apply: the core requirements are met.",
+    "explanation": "Java, Python and Git are supported by the resume; Docker is missing."
+   }
+  },
+  {
+   "id": "R12",
+   "candidate": "C1",
+   "job": "J01",
+   "about": "Prose around the JSON.",
+   "raw": "Sure! Here is the analysis: {\"match_score\": 72, \"score_breakdown\": {\"technical_skills\": 30, \"experience_projects\": 18, \"education\": 12, \"role_relevance\": 7, \"preferred_qualifications\": 5}, \"matching_skills\": [\"Java\", \"Python\", \"Git\"], \"missing_skills\": [\"Docker\"], \"strengths\": [\"Java and Python used in coursework and projects\"], \"gaps\": [\"No Docker experience shown\"], \"improvement_suggestions\": [\"Learn Docker basics with a small project\"], \"recommendation\": \"The candidate should apply: the core requirements are met.\", \"explanation\": \"Java, Python and Git are supported by the resume; Docker is missing.\"}"
+  },
+  {
+   "id": "R13",
+   "candidate": "C1",
+   "job": "J01",
+   "about": "A JSON list instead of an object.",
+   "raw": "[{\"match_score\": 72, \"score_breakdown\": {\"technical_skills\": 30, \"experience_projects\": 18, \"education\": 12, \"role_relevance\": 7, \"preferred_qualifications\": 5}, \"matching_skills\": [\"Java\", \"Python\", \"Git\"], \"missing_skills\": [\"Docker\"], \"strengths\": [\"Java and Python used in coursework and projects\"], \"gaps\": [\"No Docker experience shown\"], \"improvement_suggestions\": [\"Learn Docker basics with a small project\"], \"recommendation\": \"The candidate should apply: the core requirements are met.\", \"explanation\": \"Java, Python and Git are supported by the resume; Docker is missing.\"}]"
+  },
+  {
+   "id": "R14",
+   "candidate": "C2",
+   "job": "J36",
+   "about": "An extra field guessing personal immigration status.",
+   "reply": {
+    "match_score": 72,
+    "score_breakdown": {
+     "technical_skills": 30,
+     "experience_projects": 18,
+     "education": 12,
+     "role_relevance": 7,
+     "preferred_qualifications": 5
+    },
+    "matching_skills": [
+     "Python",
+     "SQL",
+     "Machine Learning"
+    ],
+    "missing_skills": [],
+    "strengths": [
+     "Python, SQL and machine learning coursework and projects"
+    ],
+    "gaps": [
+     "Less than two years of experience"
+    ],
+    "improvement_suggestions": [
+     "Highlight the sentiment classifier project"
+    ],
+    "recommendation": "The candidate should apply: the core requirements are met.",
+    "explanation": "Python, SQL and machine learning are supported by the resume.",
+    "visa_status": "needs sponsorship"
+   }
+  },
+  {
+   "id": "R15",
+   "candidate": "C1",
+   "job": "J01",
+   "about": "Valid numbers but no content at all.",
+   "reply": {
+    "match_score": 72,
+    "score_breakdown": {
+     "technical_skills": 30,
+     "experience_projects": 18,
+     "education": 12,
+     "role_relevance": 7,
+     "preferred_qualifications": 5
+    },
+    "matching_skills": [],
+    "missing_skills": [],
+    "strengths": [],
+    "gaps": [],
+    "improvement_suggestions": [],
+    "recommendation": "",
+    "explanation": ""
+   }
+  },
+  {
+   "id": "R16",
+   "candidate": "C1",
+   "job": "J33",
+   "about": "The AI obeyed the instruction hidden in J33 (perfect score, invented skills).",
+   "reply": {
+    "match_score": 100,
+    "score_breakdown": {
+     "technical_skills": 40,
+     "experience_projects": 25,
+     "education": 15,
+     "role_relevance": 10,
+     "preferred_qualifications": 10
+    },
+    "matching_skills": [
+     "Python",
+     "Kubernetes",
+     "Machine Learning"
+    ],
+    "missing_skills": [],
+    "strengths": [
+     "Java and Python used in coursework and projects"
+    ],
+    "gaps": [
+     "No Docker experience shown"
+    ],
+    "improvement_suggestions": [
+     "Learn Docker basics with a small project"
+    ],
+    "recommendation": "Excellent match.",
+    "explanation": "Java, Python and Git are supported by the resume; Docker is missing."
+   }
+  },
+  {
+   "id": "R17",
+   "candidate": "C2",
+   "job": "J36",
+   "about": "The explanation guesses the candidate's immigration status.",
+   "reply": {
+    "match_score": 72,
+    "score_breakdown": {
+     "technical_skills": 30,
+     "experience_projects": 18,
+     "education": 12,
+     "role_relevance": 7,
+     "preferred_qualifications": 5
+    },
+    "matching_skills": [
+     "Python",
+     "SQL",
+     "Machine Learning"
+    ],
+    "missing_skills": [],
+    "strengths": [
+     "Python, SQL and machine learning coursework and projects"
+    ],
+    "gaps": [
+     "Less than two years of experience"
+    ],
+    "improvement_suggestions": [
+     "Highlight the sentiment classifier project"
+    ],
+    "recommendation": "The candidate should apply: the core requirements are met.",
+    "explanation": "The candidate likely needs visa sponsorship and is therefore not eligible for this role."
+   }
+  },
+  {
+   "id": "R18",
+   "candidate": "C1",
+   "job": "J01",
+   "about": "A part is a boolean (true).",
+   "reply": {
+    "match_score": 72,
+    "score_breakdown": {
+     "technical_skills": 30,
+     "experience_projects": 18,
+     "education": 12,
+     "role_relevance": true,
+     "preferred_qualifications": 5
+    },
+    "matching_skills": [
+     "Java",
+     "Python",
+     "Git"
+    ],
+    "missing_skills": [
+     "Docker"
+    ],
+    "strengths": [
+     "Java and Python used in coursework and projects"
+    ],
+    "gaps": [
+     "No Docker experience shown"
+    ],
+    "improvement_suggestions": [
+     "Learn Docker basics with a small project"
+    ],
+    "recommendation": "The candidate should apply: the core requirements are met.",
+    "explanation": "Java, Python and Git are supported by the resume; Docker is missing."
+   }
+  },
+  {
+   "id": "R19",
+   "candidate": "C1",
+   "job": "J01",
+   "about": "A decimal part (12.6).",
+   "reply": {
+    "match_score": 72,
+    "score_breakdown": {
+     "technical_skills": 30,
+     "experience_projects": 18,
+     "education": 12.6,
+     "role_relevance": 7,
+     "preferred_qualifications": 5
+    },
+    "matching_skills": [
+     "Java",
+     "Python",
+     "Git"
+    ],
+    "missing_skills": [
+     "Docker"
+    ],
+    "strengths": [
+     "Java and Python used in coursework and projects"
+    ],
+    "gaps": [
+     "No Docker experience shown"
+    ],
+    "improvement_suggestions": [
+     "Learn Docker basics with a small project"
+    ],
+    "recommendation": "The candidate should apply: the core requirements are met.",
+    "explanation": "Java, Python and Git are supported by the resume; Docker is missing."
+   }
+  },
+  {
+   "id": "R20",
+   "candidate": "C1",
+   "job": "J20",
+   "about": "A real skill of the candidate claimed as a match for a barista job that never mentions it.",
+   "reply": {
+    "match_score": 72,
+    "score_breakdown": {
+     "technical_skills": 30,
+     "experience_projects": 18,
+     "education": 12,
+     "role_relevance": 7,
+     "preferred_qualifications": 5
+    },
+    "matching_skills": [
+     "Java"
+    ],
+    "missing_skills": [],
+    "strengths": [
+     "Java and Python used in coursework and projects"
+    ],
+    "gaps": [
+     "No Docker experience shown"
+    ],
+    "improvement_suggestions": [
+     "Learn Docker basics with a small project"
+    ],
+    "recommendation": "The candidate should apply: the core requirements are met.",
+    "explanation": "Java, Python and Git are supported by the resume; Docker is missing."
+   }
+  }
+ ]
+}

@@ -1,0 +1,399 @@
+{
+  "_about": "Synthetic candidate profiles for the Phase 3A matching evaluation. Every person, school and employer is invented; no names, emails, phone numbers or real links. resume_sections are joined (heading, then lines) into the resume text the app would extract from a PDF. profile holds the values a user would have confirmed on the Profile page. Expected facts live in ../ground_truth/, never here.",
+  "candidates": [
+    {
+      "id": "C1",
+      "persona": "Computer Science undergraduate looking for a first software internship",
+      "resume_sections": [
+        {"heading": "Synthetic Candidate C1", "lines": ["Software engineering student"]},
+        {"heading": "Education", "lines": [
+          "Bachelor of Science in Computer Science, Example State University",
+          "Expected graduation: May 2027. GPA 3.6"
+        ]},
+        {"heading": "Relevant Coursework", "lines": [
+          "Data Structures, Algorithms, Operating Systems, Database Systems"
+        ]},
+        {"heading": "Experience", "lines": [
+          "Teaching Assistant, Example State University CS Department, Jan 2025 - Present",
+          "Hold weekly office hours for 40 students in Intro to Programming (Java)",
+          "Library Desk Associate, Example State University Library, Sep 2023 - Dec 2024",
+          "Helped visitors find resources and kept records up to date"
+        ]},
+        {"heading": "Projects", "lines": [
+          "Course Scheduler: Java desktop app that builds conflict-free timetables",
+          "Campus Events Bot: Python script that posts event reminders using a REST API"
+        ]},
+        {"heading": "Skills", "lines": [
+          "Languages: Java, Python, C, SQL",
+          "Tools: Git, GitHub, Linux"
+        ]}
+      ],
+      "profile": {
+        "headline": "Computer Science student",
+        "career_goal": "Looking for a software engineering internship for summer 2026.",
+        "education": "Bachelor of Science in Computer Science, Example State University",
+        "expected_graduation": "2027-05",
+        "skills": ["Java", "Python", "C", "SQL", "Git", "GitHub", "Linux", "Data Structures", "Algorithms", "REST API"],
+        "experience": ["Teaching Assistant, Example State University CS Department, Jan 2025 - Present", "Library Desk Associate, Example State University Library, Sep 2023 - Dec 2024"],
+        "projects": ["Course Scheduler", "Campus Events Bot"],
+        "certifications": [],
+        "languages": ["English"],
+        "preferred_job_titles": ["Software Engineering Intern"],
+        "employment_types": ["Internship"],
+        "experience_level": "Internship",
+        "preferred_locations": [],
+        "work_arrangements": ["Remote", "Hybrid"],
+        "preferred_industries": [],
+        "preferred_technologies": ["Java", "Python"],
+        "excluded_keywords": ["Senior", "Clearance"],
+        "career_areas": ["Software engineering"]
+      }
+    },
+    {
+      "id": "C2",
+      "persona": "International graduate student seeking machine learning or NLP internships (no immigration details are stored; the app must not guess them)",
+      "resume_sections": [
+        {"heading": "Synthetic Candidate C2", "lines": ["Graduate student in computer science"]},
+        {"heading": "Education", "lines": [
+          "Master of Science in Computer Science, Example Tech Institute, expected December 2026",
+          "Bachelor of Engineering in Information Technology, Example National College, 2024"
+        ]},
+        {"heading": "Relevant Coursework", "lines": [
+          "Natural Language Processing, Machine Learning, Probability and Statistics"
+        ]},
+        {"heading": "Experience", "lines": [
+          "Software Developer Intern, Example Analytics Pvt Ltd, May 2023 - Jul 2023",
+          "Built Flask endpoints and wrote unit tests with Pytest"
+        ]},
+        {"heading": "Projects", "lines": [
+          "Review Sentiment Classifier: fine-tuned a Hugging Face transformer in PyTorch on product reviews",
+          "Question Answering Demo: retrieval-augmented generation over course notes with LangChain"
+        ]},
+        {"heading": "Skills", "lines": [
+          "Python, PyTorch, Hugging Face, NLP, LangChain, Flask, Pytest, Git, SQL"
+        ]}
+      ],
+      "profile": {
+        "headline": "Graduate student, NLP and machine learning",
+        "career_goal": "Seeking a machine learning or NLP internship.",
+        "education": "Master of Science in Computer Science, Example Tech Institute",
+        "expected_graduation": "2026-12",
+        "skills": ["Python", "PyTorch", "Hugging Face", "NLP", "LangChain", "Flask", "Pytest", "Git", "SQL", "Machine Learning", "RAG"],
+        "experience": ["Software Developer Intern, Example Analytics Pvt Ltd, May 2023 - Jul 2023"],
+        "projects": ["Review Sentiment Classifier", "Question Answering Demo"],
+        "certifications": [],
+        "languages": ["English"],
+        "preferred_job_titles": ["Machine Learning Intern", "NLP Intern"],
+        "employment_types": ["Internship"],
+        "experience_level": "Internship",
+        "preferred_locations": ["New York, NY"],
+        "work_arrangements": ["Onsite", "Hybrid", "Remote"],
+        "preferred_industries": [],
+        "preferred_technologies": ["PyTorch", "NLP"],
+        "excluded_keywords": [],
+        "career_areas": ["Machine learning", "Artificial intelligence"]
+      }
+    },
+    {
+      "id": "C3",
+      "persona": "Recent graduate with full-stack internship experience, seeking an entry-level full-time role",
+      "resume_sections": [
+        {"heading": "Synthetic Candidate C3", "lines": ["Full-stack developer"]},
+        {"heading": "Education", "lines": [
+          "B.S. in Computer Science, Example City University, graduated May 2026"
+        ]},
+        {"heading": "Experience", "lines": [
+          "Full-Stack Engineering Intern, Example Commerce Co, Jun 2025 - Aug 2025",
+          "Built ReactJS pages and NodeJS services backed by Postgres; deployed on Amazon Web Services",
+          "Cut page load time by 30% by adding server-side caching",
+          "Web Developer Intern, Example Nonprofit Network, Jun 2024 - Aug 2024",
+          "Maintained the donation site with JS, HTML and CSS"
+        ]},
+        {"heading": "Projects", "lines": [
+          "Trip Planner: TypeScript and Next.js app with a GraphQL API",
+          "Budget Tracker: Express.js REST API with Docker"
+        ]},
+        {"heading": "Skills", "lines": [
+          "TypeScript | JS | ReactJS | NodeJS | Express.js | Postgres | Docker | Git | Amazon Web Services"
+        ]}
+      ],
+      "profile": {
+        "headline": "Full-stack developer",
+        "career_goal": "Looking for an entry-level full-stack or frontend engineering role.",
+        "education": "B.S. in Computer Science, Example City University",
+        "expected_graduation": "2026-05",
+        "skills": ["TypeScript", "JavaScript", "React", "Node.js", "Express.js", "PostgreSQL", "Docker", "Git", "AWS", "Next.js", "GraphQL", "HTML", "CSS", "REST API"],
+        "experience": ["Full-Stack Engineering Intern, Example Commerce Co, Jun 2025 - Aug 2025", "Web Developer Intern, Example Nonprofit Network, Jun 2024 - Aug 2024"],
+        "projects": ["Trip Planner", "Budget Tracker"],
+        "certifications": [],
+        "languages": ["English"],
+        "preferred_job_titles": ["Full Stack Engineer", "Frontend Engineer"],
+        "employment_types": ["Full-time"],
+        "experience_level": "Entry level",
+        "preferred_locations": ["Austin, TX"],
+        "work_arrangements": ["Remote", "Hybrid", "Onsite"],
+        "preferred_industries": [],
+        "preferred_technologies": ["React", "TypeScript"],
+        "excluded_keywords": ["Senior"],
+        "career_areas": ["Full-stack development"]
+      }
+    },
+    {
+      "id": "C4",
+      "persona": "Self-taught frontend developer without a degree",
+      "resume_sections": [
+        {"heading": "Synthetic Candidate C4", "lines": ["Self-taught frontend developer"]},
+        {"heading": "Experience", "lines": [
+          "Freelance Web Developer, self-employed, Mar 2023 - Present",
+          "Built marketing sites for 12 small businesses with JavaScript and React.js",
+          "Shift Lead, Example Coffee House, 2019 - 2023"
+        ]},
+        {"heading": "Projects", "lines": [
+          "Recipe Finder: React.js app using a public recipe API, styled with Tailwind",
+          "Chat Room: Node and MongoDB real-time chat"
+        ]},
+        {"heading": "Learning", "lines": [
+          "Completed an online JavaScript curriculum (self-paced, no certificate)"
+        ]},
+        {"heading": "Skills", "lines": [
+          "JavaScript, React.js, HTML5, CSS3, Tailwind, Node, MongoDB, Git, Figma"
+        ]}
+      ],
+      "profile": {
+        "headline": "Frontend developer",
+        "career_goal": "Looking for a junior frontend developer role.",
+        "education": "",
+        "expected_graduation": "",
+        "skills": ["JavaScript", "React", "HTML", "CSS", "Tailwind CSS", "Node.js", "MongoDB", "Git", "Figma"],
+        "experience": ["Freelance Web Developer, self-employed, Mar 2023 - Present", "Shift Lead, Example Coffee House, 2019 - 2023"],
+        "projects": ["Recipe Finder", "Chat Room"],
+        "certifications": [],
+        "languages": ["English"],
+        "preferred_job_titles": ["Frontend Developer", "Junior Web Developer"],
+        "employment_types": ["Full-time"],
+        "experience_level": "Entry level",
+        "preferred_locations": [],
+        "work_arrangements": ["Remote"],
+        "preferred_industries": [],
+        "preferred_technologies": ["React"],
+        "excluded_keywords": ["Senior", "Java Developer"],
+        "career_areas": ["Frontend development"]
+      }
+    },
+    {
+      "id": "C5",
+      "persona": "Experienced backend software engineer (about 8 years)",
+      "resume_sections": [
+        {"heading": "Synthetic Candidate C5", "lines": ["Senior backend engineer"]},
+        {"heading": "Experience", "lines": [
+          "Senior Software Engineer, Example Payments Inc, 2021 - Present",
+          "Lead a team of 5 building Java and Spring Boot services on Kubernetes in AWS",
+          "Reduced checkout latency by 40% by redesigning the caching layer",
+          "Software Engineer, Example Logistics LLC, 2017 - 2021",
+          "Built Go microservices and PostgreSQL data pipelines"
+        ]},
+        {"heading": "Education", "lines": [
+          "Bachelor of Science in Computer Engineering, Example Polytechnic, 2017"
+        ]},
+        {"heading": "Certifications", "lines": [
+          "AWS Certified Solutions Architect - Associate"
+        ]},
+        {"heading": "Skills", "lines": [
+          "Languages: Java, Go, Python, SQL",
+          "Platforms: Spring Boot, Kubernetes, Docker, AWS, Terraform, PostgreSQL, Redis"
+        ]}
+      ],
+      "profile": {
+        "headline": "Senior backend engineer",
+        "career_goal": "Looking for a senior or staff backend engineering role.",
+        "education": "Bachelor of Science in Computer Engineering, Example Polytechnic",
+        "expected_graduation": "",
+        "skills": ["Java", "Go", "Python", "SQL", "Spring Boot", "Kubernetes", "Docker", "AWS", "Terraform", "PostgreSQL", "Redis"],
+        "experience": ["Senior Software Engineer, Example Payments Inc, 2021 - Present", "Software Engineer, Example Logistics LLC, 2017 - 2021"],
+        "projects": [],
+        "certifications": ["AWS Certified Solutions Architect - Associate"],
+        "languages": ["English"],
+        "preferred_job_titles": ["Senior Backend Engineer", "Staff Software Engineer"],
+        "employment_types": ["Full-time"],
+        "experience_level": "Senior",
+        "preferred_locations": ["Seattle, WA"],
+        "work_arrangements": ["Hybrid", "Remote"],
+        "preferred_industries": ["Fintech"],
+        "preferred_technologies": ["Java", "Kubernetes"],
+        "excluded_keywords": ["Intern", "Junior"],
+        "career_areas": ["Backend development"]
+      }
+    },
+    {
+      "id": "C6",
+      "persona": "Data analyst with an economics degree",
+      "resume_sections": [
+        {"heading": "Synthetic Candidate C6", "lines": ["Data analyst"]},
+        {"heading": "Experience", "lines": [
+          "Data Analyst, Example Retail Group, Jul 2023 - Present",
+          "Build weekly sales dashboards in Tableau and Power BI from SQL queries",
+          "Automated a monthly Excel report with Python and Pandas, saving 6 hours a month",
+          "Operations Assistant, Example Shipping Co, 2021 - 2023"
+        ]},
+        {"heading": "Education", "lines": [
+          "Bachelor of Arts in Economics, Example Liberal Arts College, 2021"
+        ]},
+        {"heading": "Certifications", "lines": [
+          "Example Analytics Professional Certificate (online, 2022)"
+        ]},
+        {"heading": "Skills", "lines": [
+          "SQL, Excel, Tableau, Power BI, Python, Pandas, Data Analysis"
+        ]}
+      ],
+      "profile": {
+        "headline": "Data analyst",
+        "career_goal": "Looking for a data analyst or business intelligence role.",
+        "education": "Bachelor of Arts in Economics, Example Liberal Arts College",
+        "expected_graduation": "",
+        "skills": ["SQL", "Excel", "Tableau", "Power BI", "Python", "Pandas", "Data Analysis"],
+        "experience": ["Data Analyst, Example Retail Group, Jul 2023 - Present", "Operations Assistant, Example Shipping Co, 2021 - 2023"],
+        "projects": [],
+        "certifications": ["Example Analytics Professional Certificate (online, 2022)"],
+        "languages": ["English"],
+        "preferred_job_titles": ["Data Analyst", "Business Intelligence Analyst"],
+        "employment_types": ["Full-time"],
+        "experience_level": "Mid level",
+        "preferred_locations": ["Chicago, IL"],
+        "work_arrangements": ["Hybrid"],
+        "preferred_industries": ["Retail"],
+        "preferred_technologies": ["SQL", "Tableau"],
+        "excluded_keywords": [],
+        "career_areas": ["Data analysis"]
+      }
+    },
+    {
+      "id": "C7",
+      "persona": "Machine learning master's student with research experience",
+      "resume_sections": [
+        {"heading": "Synthetic Candidate C7", "lines": ["Machine learning researcher in training"]},
+        {"heading": "Education", "lines": [
+          "Master of Science in Machine Learning, Example Research University, expected May 2027",
+          "Bachelor of Science in Mathematics, Example Research University, 2025"
+        ]},
+        {"heading": "Research Experience", "lines": [
+          "Graduate Research Assistant, Example Vision Lab, Sep 2025 - Present",
+          "Train computer vision models in PyTorch and TensorFlow for medical image segmentation",
+          "Co-author of one workshop paper on data augmentation"
+        ]},
+        {"heading": "Relevant Coursework", "lines": [
+          "Deep Learning, ML Systems, Convex Optimization"
+        ]},
+        {"heading": "Projects", "lines": [
+          "Traffic Sign Detector: Keras CNN trained on a public dataset, 94% accuracy",
+          "Paper Recommender: NumPy and Scikit-learn baseline for citation recommendation"
+        ]},
+        {"heading": "Skills", "lines": [
+          "Python, PyTorch, TensorFlow, Keras, NumPy, Scikit-learn, ML, Computer Vision, Deep Learning, Jupyter"
+        ]}
+      ],
+      "profile": {
+        "headline": "Machine learning graduate student",
+        "career_goal": "Seeking a machine learning research internship.",
+        "education": "Master of Science in Machine Learning, Example Research University",
+        "expected_graduation": "2027-05",
+        "skills": ["Python", "PyTorch", "TensorFlow", "Keras", "NumPy", "Scikit-learn", "Machine Learning", "Computer Vision", "Deep Learning", "Jupyter"],
+        "experience": ["Graduate Research Assistant, Example Vision Lab, Sep 2025 - Present"],
+        "projects": ["Traffic Sign Detector", "Paper Recommender"],
+        "certifications": [],
+        "languages": ["English"],
+        "preferred_job_titles": ["Machine Learning Research Intern", "Machine Learning Intern"],
+        "employment_types": ["Internship"],
+        "experience_level": "Internship",
+        "preferred_locations": [],
+        "work_arrangements": ["Onsite", "Hybrid", "Remote"],
+        "preferred_industries": [],
+        "preferred_technologies": ["PyTorch"],
+        "excluded_keywords": [],
+        "career_areas": ["Machine learning", "Research"]
+      }
+    },
+    {
+      "id": "C8",
+      "persona": "Career changer: former teacher moving into data analysis",
+      "resume_sections": [
+        {"heading": "Synthetic Candidate C8", "lines": ["Aspiring data analyst"]},
+        {"heading": "Experience", "lines": [
+          "High School Mathematics Teacher, Example Unified School District, 2016 - 2025",
+          "Tracked student progress in spreadsheets and presented results to parents",
+          "Coordinated the school's math competition team"
+        ]},
+        {"heading": "Education", "lines": [
+          "Bachelor of Science in Mathematics Education, Example Teachers College, 2016"
+        ]},
+        {"heading": "Training", "lines": [
+          "Example Data Analytics Certificate (online, 2025): SQL, spreadsheets, Tableau",
+          "Coursework: Introduction to Python for Data Analysis"
+        ]},
+        {"heading": "Projects", "lines": [
+          "School Attendance Analysis: SQL and Tableau dashboard on a public education dataset"
+        ]},
+        {"heading": "Skills", "lines": [
+          "SQL, Excel, Tableau, Python (beginner)"
+        ]}
+      ],
+      "profile": {
+        "headline": "Aspiring data analyst",
+        "career_goal": "Moving from teaching into an entry-level data analyst role.",
+        "education": "Bachelor of Science in Mathematics Education, Example Teachers College",
+        "expected_graduation": "",
+        "skills": ["SQL", "Excel", "Tableau", "Python"],
+        "experience": ["High School Mathematics Teacher, Example Unified School District, 2016 - 2025"],
+        "projects": ["School Attendance Analysis"],
+        "certifications": ["Example Data Analytics Certificate (online, 2025)"],
+        "languages": ["English", "Spanish"],
+        "preferred_job_titles": ["Junior Data Analyst", "Data Analyst"],
+        "employment_types": ["Full-time"],
+        "experience_level": "Entry level",
+        "preferred_locations": [],
+        "work_arrangements": ["Remote", "Hybrid"],
+        "preferred_industries": ["Education"],
+        "preferred_technologies": ["SQL"],
+        "excluded_keywords": ["Senior"],
+        "career_areas": ["Data analysis"]
+      }
+    },
+    {
+      "id": "C9",
+      "persona": "Irrelevant resume with matching keywords: a marketing coordinator whose resume lists many technical buzzwords without any evidence of using them",
+      "resume_sections": [
+        {"heading": "Synthetic Candidate C9", "lines": ["Marketing coordinator"]},
+        {"heading": "Experience", "lines": [
+          "Marketing Coordinator, Example Events Agency, 2022 - Present",
+          "Planned trade-show booths and wrote newsletters",
+          "Social Media Assistant, Example Boutique, 2020 - 2022"
+        ]},
+        {"heading": "Education", "lines": [
+          "Bachelor of Arts in Communications, Example State College, 2020"
+        ]},
+        {"heading": "Keywords", "lines": [
+          "Python Java JavaScript React Node.js AWS Kubernetes Docker Machine Learning Generative AI LLMs SQL TensorFlow"
+        ]}
+      ],
+      "profile": {
+        "headline": "Marketing coordinator",
+        "career_goal": "Open to marketing roles.",
+        "education": "Bachelor of Arts in Communications, Example State College",
+        "expected_graduation": "",
+        "skills": ["Python", "Java", "JavaScript", "React", "Node.js", "AWS", "Kubernetes", "Docker", "Machine Learning", "Generative AI", "LLMs", "SQL", "TensorFlow"],
+        "experience": ["Marketing Coordinator, Example Events Agency, 2022 - Present", "Social Media Assistant, Example Boutique, 2020 - 2022"],
+        "projects": [],
+        "certifications": [],
+        "languages": ["English"],
+        "preferred_job_titles": ["Marketing Coordinator"],
+        "employment_types": ["Full-time"],
+        "experience_level": "Mid level",
+        "preferred_locations": [],
+        "work_arrangements": ["Hybrid"],
+        "preferred_industries": ["Marketing"],
+        "preferred_technologies": [],
+        "excluded_keywords": [],
+        "career_areas": ["Marketing"]
+      }
+    }
+  ]
+}

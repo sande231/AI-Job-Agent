@@ -1,0 +1,24 @@
+{
+  "_about": "What each candidate's saved job preferences SHOULD flag, judged by hand. excluded_keyword_hits are listed job by job. The other three use the written rules below, applied to the hand-written facts in job_requirements.json (never to anything the app computes).",
+  "rules": {
+    "work_arrangement_conflict": "The posting states one or more work arrangements and none of them is one the candidate chose.",
+    "employment_type_conflict": "The candidate chose exactly one employment type (Internship or Full-time) and the posting's known employment type is a different one.",
+    "experience_level_conflict": "Candidate level Internship or Entry level: the posting requires 3+ years or its title says Senior. Candidate level Senior: the posting is an internship or its title says Junior, New Grad or Entry-Level."
+  },
+  "excluded_keyword_hits": {
+    "C1": ["J05", "J12", "J13"],
+    "C2": [],
+    "C3": ["J05"],
+    "C4": ["J05", "J15"],
+    "C5": ["J01", "J02", "J03", "J07", "J08", "J09", "J12", "J16", "J18", "J25", "J27", "J28", "J31", "J32", "J38", "J43"],
+    "C6": [],
+    "C7": [],
+    "C8": ["J05"],
+    "C9": []
+  },
+  "excluded_keyword_notes": {
+    "C1": "Senior (J05 title) and Clearance (J12, J13 descriptions).",
+    "C4": "Senior (J05) and Java Developer (J15 title).",
+    "C5": "Intern: every internship posting; Junior: J07 title and J16 ('junior-friendly')."
+  }
+}
