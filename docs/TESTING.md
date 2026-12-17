@@ -12,8 +12,23 @@ npm run lint      # oxlint
 npm run build     # also catches import and syntax errors
 ```
 
-Results at the end of Phase 2G (2026-12-16): backend 810 passed;
-frontend 389 passed; lint has no warnings; the build succeeds.
+Results at the end of Phase 2G.1 (2026-12-16): backend 866 passed with
+no warnings; frontend 390 passed; lint has no warnings; the build
+succeeds.
+
+Phase 2G.1 added:
+
+- `backend/test_populated_migrations.py`: temporary databases built from
+  all 8 historical schemas in `backend/test_data/legacy_schemas/`, filled
+  with synthetic records and upgraded three times (see
+  [MIGRATIONS.md](MIGRATIONS.md)).
+- `backend/test_ai_privacy_matrix.py`: each AI feature's exact request,
+  recorded by a fake AI client and checked against its privacy contract,
+  plus invented-claim removal for the six text features (see
+  [PRIVACY.md](PRIVACY.md)).
+- Lifespan tests in `backend/test_email_scheduler.py` and an app-wide
+  "nothing can submit an application or contact anyone" check in
+  `frontend/src/preparation.test.js`.
 
 ## Safety built into the backend tests
 

@@ -531,8 +531,8 @@ http://127.0.0.1:8000/docs
 ## Running the Tests
 
 ```bash
-cd backend && python -m pytest -q      # 810 tests
-cd frontend && npm test && npm run lint # 389 tests
+cd backend && python -m pytest -q      # 866 tests
+cd frontend && npm test && npm run lint # 390 tests
 ```
 
 The backend tests never touch the real database or call OpenAI, Adzuna or Gmail. See [docs/TESTING.md](docs/TESTING.md).
@@ -547,6 +547,7 @@ The backend tests never touch the real database or call OpenAI, Adzuna or Gmail.
 - [docs/PRIVACY.md](docs/PRIVACY.md): what is stored, kept in the browser and sent to the AI
 - [docs/PREFERENCES.md](docs/PREFERENCES.md): what each job preference does
 - [docs/RELEASE_NOTES_PHASE2.md](docs/RELEASE_NOTES_PHASE2.md): Phase 2 changes, known limitations and Phase 3 ideas
+- [docs/PUBLISHING.md](docs/PUBLISHING.md): how to publish to GitHub without exposing a private email address
 - [PROJECT_HANDOFF.md](PROJECT_HANDOFF.md): detailed development log
 
 ---

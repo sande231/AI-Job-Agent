@@ -54,7 +54,8 @@ browser and sent to the AI.
 
 ## Numbers at the end of Phase 2
 
-- Tests: backend 810 passed; frontend 389 passed; lint has no warnings.
+- Tests: backend 866 passed with no warnings; frontend 390 passed; lint
+  has no warnings (Phase 2G.1).
 - Build: main JS 476.7 kB (140.0 kB gzip). CSS 167.5 kB, down from
   180.6 kB at the start of 2G. Pages and charts load lazily.
 - 400 applications with 160 interviews (production build, desktop
@@ -89,8 +90,10 @@ browser and sent to the AI.
 13. Tested with automated audits, keyboard checks and phone-size
     emulation in Chrome. Not tested on real phones or tablets, with
     screen readers, or in Safari or Firefox.
-14. FastAPI reports that `@app.on_event` is deprecated (4 test
-    warnings). It still works.
+14. Resume uploads decided before Phase 2F still hold their extracted
+    text in the local database until you remove your resume (start-up
+    never rewrites stored data). Newer decided uploads keep only the
+    file name, size, date and decision.
 
 ## Recommendations for Phase 3
 
@@ -98,18 +101,21 @@ In rough order of value:
 
 1. **Review and merge.** Look at the Phase 2G screenshots, then merge
    `phase2-ui-redesign` into `main` when you are happy with it.
-2. **Decide on the history email.** An earlier commit on `main` (already
-   on GitHub) has a personal email address in two backend files. It is
-   gone from the current code. Removing it from history means rewriting
-   history and force-pushing, so that is your decision.
+2. **Decide on the history email and how to publish.** An earlier
+   commit on `main` (already on GitHub) has a personal email address in
+   two backend files. It is gone from the current code. Removing it from
+   history means rewriting history and force-pushing, so that is your
+   decision. The unpublished commits carry a university address; see
+   [PUBLISHING.md](PUBLISHING.md) for a plan that publishes without it
+   and without a force push.
 3. **Use the saved preferences.** Use the four reserved preferences in
    Discover filtering and ranking, or remove them from the form.
 4. **Per-round reminders and .ics export**, keeping the rule that
    nothing is sent without the user's consent.
 5. **Test on real devices and with a screen reader** (VoiceOver on
    iPhone and Mac, TalkBack on Android). Check in Safari and Firefox.
-6. **Move start-up to FastAPI's lifespan handler** to clear the
-   deprecation warnings.
+6. ~~Move start-up to FastAPI's lifespan handler~~ (done in Phase 2G.1;
+   no deprecation warnings left).
 7. **Status history** for applications (when each status changed).
 8. **Retire `POST /applications/{id}/interview-prep`** once nothing
    uses it. It is deprecated now.

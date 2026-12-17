@@ -1,9 +1,10 @@
 # AI Job Agent — Project Handoff
 
-> **Status (2026-12-16): Phase 2G is complete** on `phase2-ui-redesign`
+> **Status (2026-12-16): Phase 2G.1 is complete** on `phase2-ui-redesign`
 > (local only: not pushed, not merged), waiting for the user's review.
 > Phase 3 has NOT started, and nothing has been published. See the
-> "Phase 2G" section below and `docs/RELEASE_NOTES_PHASE2.md`.
+> "Phase 2G.1" and "Phase 2G" sections below, `docs/RELEASE_NOTES_PHASE2.md`
+> and, before any publication, `docs/PUBLISHING.md`.
 > Earlier status: **(2026-12-15): Phase 1 is complete** on the local branch
 > `safety-fixes` (not pushed, not merged). Start with §30, "Phase 1
 > complete": results, test rules, review findings and the proposed
@@ -1935,6 +1936,72 @@ lists; Phase 3 ideas are in the same file. For the user to decide: the
 personal email address in older commits on `main`/`origin/main`
 (rewriting history needs a force push), and running `npm ci` in
 `frontend/` so the local Vite matches the lockfile (8.4.4).
+
+## Phase 2G.1 (2026-12-16): final verification, privacy, publication prep
+
+Approved scope: verify, fix only what the checks find, prepare (not
+perform) publication. Start: `149e2b0`, clean tree. Real database
+checksum unchanged throughout (`ef8938cc34fe9533...`).
+
+- [x] 1. Dependencies: `npm ci` in `frontend/` (user-requested): Vite
+  8.2.2 -> 8.4.4, as the lockfile pins; `npm ls --all` clean; all 109
+  lockfile entries match the installed versions. Main chunk 485.29 kB
+  (gzip 143.00), CSS 167.55 kB (gzip 26.01).
+- [x] 2. Populated migrations - `9043623`: the 8 historical schemas
+  (`backend/test_data/legacy_schemas/`, from `7a8a76d` to `aa46e68`;
+  Phase 2G did not change the schema) filled with synthetic records
+  (6 to 29 rows in 1 to 12 tables), complete and incomplete profiles,
+  upgraded three times: ids, values, counts and links unchanged, foreign
+  keys and integrity OK, same shape as a new database, idempotent, API
+  reads everything, reads write nothing (16 cases + 1). A deliberate
+  data-loss change made 8 of them fail (then reverted). Finding: uploads
+  decided before Phase 2F keep their text until the resume is removed
+  (documented; start-up never rewrites data).
+- [x] 3. AI privacy - `e4dd8a6`, `05a5de4`: `backend/test_ai_privacy_matrix.py`
+  records each AI feature's exact request (6 text features + the
+  deprecated preparation + job analysis). **Found and fixed:** a
+  sentence about visas, sponsorship, work authorization or salary
+  expectations typed into the resume text or career objective was sent
+  to the AI by every feature that sends the candidate text.
+  `services/privacy.py` now replaces such sentences with `[personal
+  detail removed]` (narrow patterns; ordinary experience such as "salary
+  dashboard" is kept). Contact details, links, location, preferences,
+  notes, saved answers, interview notes, interviewer details, meeting
+  links, round names and practice answers were already excluded. Claim
+  guard: invented achievements removed with a warning in all six text
+  features; technical explanations and the user's own facts kept.
+- [x] 4. Frontend coverage - `8e58f5c`: 400 -> 389 was 28 test names
+  removed and 17 added (one of each is a rename): 23 tests of the
+  deleted FormAssistancePanel files, 2 of CollapsiblePanel /
+  useNarrowScreen, 2 PreferenceFit tests replaced by one PreferenceMatch
+  test; 16 new tests. (The Phase 2G report said 26; the correct count is
+  27 removed.) Gap found: "no submit, apply or agree control" was only
+  tested on the deleted panel - now an app-wide test (one fetch call, to
+  the local API; no form posts; no mailto or window.open; no
+  submit/apply/agree labels). Node coverage of the plain modules: lines
+  71.06% -> 70.96%, branches 58.28% -> 57.76% (deleted code changes the
+  denominator; JSX components are compiled to temp files and cannot be
+  compared). text.js branch gap closed (100%).
+- [x] 5. FastAPI warnings - `9a8dff2`: lifespan handler replaces
+  `on_event`; tables still created at import (before start-up),
+  scheduler started once and stopped on shutdown; real uvicorn run in a
+  temp folder confirmed it (2 jobs, stopped after shutdown). 0 warnings.
+- [x] 6. Git email privacy (read-only): 89 unpublished commits, all
+  with the university address as author and committer (global
+  user.email; no repository setting); 0 in messages, trailers or
+  tracked files. Personal mailbox: 13 public commits (metadata), in the
+  files of 11 of them and still in `backend/main.py` and
+  `backend/services/scheduler_service.py` on `main` / `origin/main`.
+  Plan in `docs/PUBLISHING.md` (consolidated noreply commit on a new
+  branch from `origin/main`, fast-forward, no force push). Not created.
+- [x] 7. Backup: a new all-branches bundle in `~/AI-Job-Agent-backups/`
+  is made after the last commit of this phase (see the final report).
+- [x] 8. Final run: backend 866 passed, 0 warnings; frontend 390
+  passed; oxlint 0; build OK.
+
+Demo for the user's visual review (between steps 2 and 3, on request):
+temporary database with synthetic data, fake AI, network blocked, ports
+8010/5173; stopped afterwards. 5 fake-AI calls, 0 blocked connections.
 
 ## Phase 2F (2026-12-16): Profile & Resume redesign
 
