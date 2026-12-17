@@ -1195,7 +1195,7 @@
    the header and as a badge beside the selector. Warnings ("Unsaved")
    keep their badge. */
 @media (max-width: 767px) {
-  .profile-header-percent {
+  .profile-header-facts li.profile-header-percent {
     display: none;
   }
 
@@ -1252,5 +1252,37 @@
 @media (prefers-reduced-motion: reduce) {
   .profile-skill-details > summary::before {
     transition: none;
+  }
+}
+
+/* Phones: a shorter profile header. The eyebrow repeats the page title
+   in the top bar; the decorative initials give way below 480px; the two
+   main actions share a row. Every fact stays. */
+@media (max-width: 767px) {
+  .profile-header .prep-eyebrow {
+    display: none;
+  }
+
+  .profile-header {
+    gap: var(--space-1-5);
+    padding: var(--space-1-5) var(--space-2);
+  }
+
+  .profile-header-facts {
+    font-size: var(--text-xs);
+  }
+
+  .profile-header-actions > .btn {
+    flex: 1 1 120px;
+  }
+}
+
+@media (max-width: 479px) {
+  .profile-avatar {
+    display: none;
+  }
+
+  .profile-name {
+    font-size: var(--text-lg);
   }
 }

@@ -1824,3 +1824,29 @@
     grid-column: 1 / -1;
   }
 }
+
+/* Phones: the round selector on one row. Its hint repeats the type and
+   time shown just above, so it is hidden visually (it stays the
+   select's description for screen readers). */
+@media (max-width: 767px) {
+  .prep-header-actions .iq-round-select {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--space-1);
+    width: 100%;
+  }
+
+  .prep-header-actions .iq-round-select .field-label {
+    margin: 0;
+  }
+
+  .prep-header-actions .iq-round-select .iq-round-chosen {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
