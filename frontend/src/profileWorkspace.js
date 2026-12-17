@@ -429,10 +429,10 @@ export const EXPERIENCE_LEVELS = [
 
 // What each preference really does today (services/job_preferences.py).
 export const PREFERENCE_USE = {
-  preferred_job_titles: { tone: "used", text: "Used by Discover: each title is searched." },
-  employment_types: { tone: "used", text: "Used by Discover: Full-time only adds a full-time filter." },
-  preferred_locations: { tone: "used", text: "Used by Discover: each location is searched." },
-  work_arrangements: { tone: "used", text: "Used by Discover: Remote adds a remote search; jobs that clearly conflict are skipped before any AI." },
+  preferred_job_titles: { tone: "used", text: "Used by Discover: each title is searched (up to the search limit). With none, default internship searches are used." },
+  employment_types: { tone: "used", text: "Used by Discover: Internship only adds \"intern\" to each searched title; Full-time only asks for full-time jobs and leaves internships out; both or neither: no filter. Also shown as a fit check on results." },
+  preferred_locations: { tone: "used", text: "Used by Discover: each location is searched and checked on results." },
+  work_arrangements: { tone: "used", text: "Used by Discover: Remote adds a remote search; a job whose posting names only an arrangement you did not choose is skipped before any AI analysis." },
   preferred_industries: { tone: "used", text: "Shown as a fit check on job results. Does not change the search." },
   experience_level: { tone: "saved", text: "Saved for your reference. Not used by Discover or matching yet." },
   preferred_technologies: { tone: "saved", text: "Saved for your reference. Not used by Discover or matching yet." },

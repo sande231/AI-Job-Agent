@@ -221,3 +221,14 @@ test("records already in the profile are never sent for adding", async () => {
   const all = { ...choices, items: { "projects:p0": true, "projects:p1": true, "projects:p2": true } };
   assert.deepEqual(importDecisionBody(review, all).accept_items.map((item) => item.key), ["p0", "p1"]);
 });
+
+test("preference notes say what Discover really does with each field", async () => {
+  const { PREFERENCE_USE } = await import("./profileWorkspace.js");
+  assert.match(PREFERENCE_USE.employment_types.text, /Internship only adds "intern"/);
+  assert.match(PREFERENCE_USE.employment_types.text, /Full-time only asks for full-time jobs and leaves internships out/);
+  assert.match(PREFERENCE_USE.employment_types.text, /both or neither: no filter/);
+  for (const key of ["experience_level", "preferred_technologies", "excluded_keywords", "career_areas"]) {
+    assert.equal(PREFERENCE_USE[key].tone, "saved", key);
+    assert.match(PREFERENCE_USE[key].text, /not (used|filtered)/i, key);
+  }
+});
