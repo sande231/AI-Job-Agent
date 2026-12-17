@@ -1847,9 +1847,14 @@ build OK (main chunk 474.65 kB).
   (all branches; verified; restored to a temp clone, HEAD and tree
   match) and `applications.db.20261216-184230.before-phase2g` (SQLite
   backup API from a read-only connection; integrity_check ok).
-- [ ] 2. Profile correctness (empty state, dates)
-- [ ] 3. AI factual accuracy
-- [ ] 4. Resume import duplicates and wording
+- [x] 2. Profile correctness - `39e8f2f` (GET /profile/completeness: an
+  empty profile shows 0 of 11 on Profile and Dashboard; no success
+  message without a profile; expected graduation as "May 2027").
+- [x] 3. AI factual accuracy - `2081eb0` (claim guard removes whole
+  unsupported sentences in all six AI text features; placeholders block
+  "reviewed" and exports ask first).
+- [x] 4. Resume import duplicates - `3786d3c` (exact / possible matches,
+  side-by-side review, skill aliases, only real content changes count).
 - [ ] 5. Success, error and unsaved states
 - [ ] 6. Interview count consistency
 - [ ] 7-8. Mobile and desktop polish
