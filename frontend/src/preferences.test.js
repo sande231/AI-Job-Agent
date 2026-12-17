@@ -47,16 +47,24 @@ test("plan summary says what was searched and what was left out", () => {
   assert.equal(planSummary(undefined), "");
 });
 
-test("the chips render readable labels and reasons", async () => {
-  const PreferenceFit = await compileComponent(fileURLToPath(new URL("./components/PreferenceFit.jsx", import.meta.url)));
-  const html = renderToHtml(PreferenceFit, { fit: FIT });
+test("job details render each preference with its state and reason", async () => {
+  // Phase 2B's PreferenceMatch replaced the Phase 1 PreferenceFit chips
+  // (removed in Phase 2G.10); the same facts are checked here.
+  const PreferenceMatch = await compileComponent(fileURLToPath(new URL("./components/discover/PreferenceMatch.jsx", import.meta.url)));
+  const html = renderToHtml(PreferenceMatch, { fit: FIT });
 
-  assert.ok(html.includes("Title: <strong>Matches</strong>"));
-  assert.ok(html.includes("Remote / hybrid / onsite: <strong>Conflicts</strong>"));
-  assert.ok(html.includes("Location: <strong>Not confirmed</strong>"));
+  assert.ok(html.includes("Matches: 1 · Conflicts: 1 · Not confirmed: 2"));
+  assert.match(html, /is-match[^>]*>.*?Job title<\/span><span class="preference-state">Matches</);
+  assert.match(html, /is-conflict[^>]*>.*?Work arrangement<\/span><span class="preference-state">Conflicts</);
+  assert.match(html, /is-unknown[^>]*>.*?Location<\/span><span class="preference-state">Not confirmed</);
+  assert.ok(!html.includes("Employment type"), "a preference that is not set is not shown");
+  // Reasons are one click away, never guessed.
   assert.ok(html.includes("The posting says Onsite; you chose Remote."));
-  assert.ok(!html.includes("Internship / full-time"));
-  assert.equal(renderToHtml(PreferenceFit, { fit: null }), "");
+  assert.match(html, /<ul id="[^"]+" class="preference-reasons" hidden="">/);
+  assert.ok(html.includes(">Show reasons</button>"));
+
+  const none = renderToHtml(PreferenceMatch, { fit: null, onEditPreferences: () => {} });
+  assert.ok(none.includes("No job preferences are set, so fit is not checked."));
 });
 
 test("fit summary counts each status and names the conflicts", () => {
@@ -66,29 +74,6 @@ test("fit summary counts each status and names the conflicts", () => {
     unknown: 2,
     conflictLabels: ["Remote / hybrid / onsite"],
   });
-});
-
-test("cards start with a one-line summary; details open on request", async () => {
-  const PreferenceFit = await compileComponent(fileURLToPath(new URL("./components/PreferenceFit.jsx", import.meta.url)));
-  const closed = renderToHtml(PreferenceFit, { fit: FIT });
-
-  assert.ok(closed.includes("Preferences: 1 match · 1 conflict · 2 not confirmed"));
-  assert.ok(closed.includes('aria-expanded="false"'));
-  assert.ok(closed.includes(">Show details</button>"));
-  // A conflict is never hidden behind the button.
-  assert.ok(closed.includes("Conflicts: Remote / hybrid / onsite"));
-  assert.match(closed, /<ul id="[^"]+" hidden="">/);
-
-  const open = renderToHtml(PreferenceFit, { fit: FIT, defaultOpen: true });
-
-  assert.ok(open.includes('aria-expanded="true"'));
-  assert.ok(open.includes(">Hide details</button>"));
-  assert.ok(!open.includes("Conflicts: Remote"));
-  assert.doesNotMatch(open, /<ul[^>]*hidden/);
-
-  const noConflict = renderToHtml(PreferenceFit, { fit: { job_title: FIT.job_title } });
-  assert.ok(noConflict.includes("Preferences: 1 match<"));
-  assert.ok(!noConflict.includes("Conflicts:"));
 });
 
 test("job details show preference fit; list rows only name conflicts", () => {

@@ -1,4 +1,4 @@
-from fastapi import Body, FastAPI, UploadFile, File, Query
+from fastapi import Body, FastAPI, UploadFile, File, Query, Response
 from fastapi.exceptions import RequestValidationError
 from pydantic import ValidationError
 from fastapi.middleware.cors import CORSMiddleware
@@ -6,7 +6,7 @@ import io
 import sqlite3
 import threading
 from contextlib import contextmanager
-from datetime import date, datetime
+from datetime import date
 from typing import Optional
 
 from services.email_service import (
@@ -925,8 +925,18 @@ def generate_application_materials_endpoint(application_id: int):
 
 
 
-@app.post("/applications/{application_id}/interview-prep")
-def generate_interview_prep(application_id: int):
+@app.post("/applications/{application_id}/interview-prep", deprecated=True)
+def generate_interview_prep(application_id: int, response: Response):
+    """
+    Deprecated (Phase 2G): the older one-shot AI interview preparation.
+    The app no longer calls it - the interview preparation workspace
+    (GET /applications/{id}/interview-prep and the interview-questions
+    endpoints) replaced it. Kept, unchanged, for any local script that
+    may still call it; marked deprecated in the API docs and with a
+    Deprecation header. Planned for removal after Phase 2.
+    """
+    response.headers["Deprecation"] = "true"
+    response.headers["Link"] = '</applications/{id}/interview-prep>; rel="successor-version"'
     application = require_application(application_id)
     saved_resume_text = require_resume_text_for_ai()
 

@@ -7,29 +7,13 @@ import {
   PERSONAL_FIELDS,
   SENSITIVE_FIELDS,
   SOURCE,
-  anyUnsavedWork,
   applyAiAnswers,
-  charCount,
-  clearDraftState,
   copyText,
   createPanelState,
-  editField,
-  fieldStatus,
-  hasDrafts,
-  hasUnsavedWork,
-  installUnloadWarning,
   isReadableAnswers,
-  loadDraftState,
-  loadProfileForPanel,
-  needsConfirmBeforeGenerate,
   normalizeWarnings,
   requestAiDrafts,
-  revertField,
-  saveDraftState,
-  sensitiveStatus,
-  summarize,
   warningsFor,
-  withProfile,
 } from "./formAssistance.js";
 
 const PROFILE = {
@@ -126,21 +110,8 @@ test("personal fields come from the resume or are marked missing", () => {
   assert.equal(state.personal.name.source, SOURCE.RESUME);
   assert.equal(state.personal.github_url.source, SOURCE.MISSING);
   assert.equal(state.personal.portfolio_url.source, SOURCE.MISSING);
-  assert.deepEqual(fieldStatus(state.personal.email), { label: "From your profile", tone: "resume" });
   // A location edited on the Profile page is filled in like any other value.
   assert.equal(createPanelState({ ...PROFILE, location: "Columbia, MD" }).personal.location.value, "Columbia, MD");
-  assert.deepEqual(fieldStatus(state.personal.github_url), { label: "Missing", tone: "missing" });
-});
-
-test("a late profile never overwrites what the user typed", () => {
-  let state = createPanelState(null);
-  state = editField(state, "personal", "portfolio_url", "https://jane.dev");
-
-  state = withProfile(state, PROFILE);
-
-  assert.equal(state.personal.portfolio_url.value, "https://jane.dev");
-  assert.equal(state.personal.portfolio_url.source, SOURCE.USER);
-  assert.equal(state.personal.name.value, "Jane Doe");
 });
 
 // ---------------------------------------------------------
@@ -160,7 +131,7 @@ test("AI answers are cleaned: lists become lines, junk is dropped", () => {
 
 test("AI values for sensitive questions are never used", () => {
   let state = createPanelState(PROFILE);
-  state = editField(state, "sensitive", "salary_expectations", "My own range");
+  state = { ...state, sensitive: { ...state.sensitive, salary_expectations: "My own range" } };
 
   state = applyAiAnswers(state, AI_ANSWERS);
 
@@ -177,10 +148,6 @@ test("only well-formed review warnings are kept", () => {
     { field: "why_this_role", topic: "visa sponsorship", message: "Mentions visa." },
   ]);
   assert.equal(warningsFor(state, "why_this_role").length, 1);
-  assert.deepEqual(
-    fieldStatus(state.drafts.why_this_role, warningsFor(state, "why_this_role")),
-    { label: "AI draft - check warning", tone: "warning" },
-  );
   assert.deepEqual(normalizeWarnings("nope"), []);
 });
 
@@ -194,91 +161,13 @@ for (const bad of [null, undefined, "text", [1, 2], 42]) {
 // Editing
 // ---------------------------------------------------------
 
-test("editing a draft marks it as the user's and can be undone", () => {
-  let state = applyAiAnswers(createPanelState(PROFILE), AI_ANSWERS);
-
-  state = editField(state, "drafts", "why_this_role", "My own words.");
-  assert.equal(state.drafts.why_this_role.source, SOURCE.USER);
-  assert.deepEqual(fieldStatus(state.drafts.why_this_role), { label: "Edited by you", tone: "user" });
-
-  state = editField(state, "drafts", "why_this_role", "I enjoy backend work.");
-  assert.equal(state.drafts.why_this_role.source, SOURCE.AI);
-
-  state = editField(state, "drafts", "why_this_role", "  ");
-  assert.equal(state.drafts.why_this_role.source, SOURCE.MISSING);
-
-  state = revertField(state, "drafts", "why_this_role");
-  assert.equal(state.drafts.why_this_role.value, "I enjoy backend work.");
-  assert.equal(state.drafts.why_this_role.source, SOURCE.AI);
-});
-
-test("unknown fields and sections are ignored", () => {
-  const state = createPanelState(PROFILE);
-
-  assert.equal(editField(state, "sensitive", "gender_identity", "x"), state);
-  assert.equal(editField(state, "nope", "name", "x"), state);
-  assert.equal(revertField(state, "drafts", "nope"), state);
-});
-
-test("sensitive answers show who answered", () => {
-  assert.deepEqual(sensitiveStatus(""), { label: "Your input required", tone: "required" });
-  assert.deepEqual(sensitiveStatus("Yes"), { label: "Your answer", tone: "user" });
-});
-
 // ---------------------------------------------------------
 // Unsaved work and regenerate confirmation
 // ---------------------------------------------------------
 
-test("unsaved work is detected so it is not lost silently", () => {
-  const fresh = createPanelState(PROFILE);
-  assert.equal(hasUnsavedWork(fresh), false);
-  assert.equal(needsConfirmBeforeGenerate(fresh), false);
-  assert.equal(hasDrafts(fresh), false);
-
-  const typed = editField(fresh, "sensitive", "relocation_willingness", "Open to it");
-  assert.equal(hasUnsavedWork(typed), true);
-
-  const drafted = applyAiAnswers(fresh, AI_ANSWERS);
-  assert.equal(hasUnsavedWork(drafted), true);
-  assert.equal(needsConfirmBeforeGenerate(drafted), true);
-
-  assert.equal(hasUnsavedWork(editField(fresh, "personal", "name", "J. Doe")), true);
-});
-
-test("summary counts missing, to-review and open questions", () => {
-  const state = applyAiAnswers(createPanelState(PROFILE), AI_ANSWERS);
-
-  assert.deepEqual(summarize(state), {
-    personalMissing: 3, // github, portfolio, location
-    draftsToReview: 6,
-    sensitiveOpen: 6,
-  });
-});
-
-test("the panel store keeps work per application", () => {
-  const state = applyAiAnswers(createPanelState(PROFILE), AI_ANSWERS);
-
-  saveDraftState(101, state);
-  saveDraftState(102, createPanelState(PROFILE));
-
-  assert.equal(loadDraftState(101), state);
-  assert.equal(anyUnsavedWork(), true);
-
-  clearDraftState(101);
-  assert.equal(loadDraftState(101), null);
-  assert.equal(anyUnsavedWork(), false);
-  clearDraftState(102);
-});
-
 // ---------------------------------------------------------
 // Copy and character counts
 // ---------------------------------------------------------
-
-test("charCount counts characters", () => {
-  assert.equal(charCount("Hello"), 5);
-  assert.equal(charCount(""), 0);
-  assert.equal(charCount(null), 0);
-});
 
 test("copy writes the trimmed text and confirms", async () => {
   const written = [];
@@ -314,21 +203,6 @@ function recordingApi(responses = {}) {
   return { api, calls };
 }
 
-test("opening the panel only reads the profile (no AI call)", async () => {
-  const { api, calls } = recordingApi({ "/profile": PROFILE });
-
-  assert.deepEqual(await loadProfileForPanel(api), PROFILE);
-  assert.deepEqual(calls, [{ path: "/profile", options: undefined }]);
-});
-
-test("no resume yet is an empty profile, other errors are reported", async () => {
-  const notFound = Object.assign(new Error("none"), { status: 404 });
-  assert.equal(await loadProfileForPanel(recordingApi({ "/profile": notFound }).api), null);
-
-  const broken = Object.assign(new Error("down"), { status: 500 });
-  await assert.rejects(loadProfileForPanel(recordingApi({ "/profile": broken }).api), /down/);
-});
-
 test("generating drafts sends no answers to the backend", async () => {
   const { api, calls } = recordingApi({ "/applications/7/form-assistance": { answers: {} } });
 
@@ -350,26 +224,3 @@ test("isReadableAnswers is checked before touching panel state", () => {
   }
 });
 
-test("reload warning covers closed panels and is installed once", () => {
-  const listeners = [];
-  const target = { addEventListener: (name, fn) => listeners.push({ name, fn }) };
-
-  assert.equal(installUnloadWarning(target), true);
-  assert.equal(installUnloadWarning(target), false);
-  assert.equal(listeners.length, 1);
-  assert.equal(listeners[0].name, "beforeunload");
-
-  const fire = () => {
-    const event = { prevented: false, preventDefault() { this.prevented = true; } };
-    listeners[0].fn(event);
-    return event.prevented;
-  };
-
-  assert.equal(fire(), false); // nothing to lose
-
-  saveDraftState(900, editField(createPanelState(null), "sensitive", "visa_sponsorship", "My answer"));
-  assert.equal(fire(), true); // the panel is closed, the work is still protected
-
-  clearDraftState(900);
-  assert.equal(fire(), false);
-});

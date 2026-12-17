@@ -8,7 +8,6 @@ from errors import ServiceNotConfiguredError
 from services.job_preferences import (
     DEFAULT_SEARCH_KEYWORDS,
     MAX_SEARCHES,
-    search_keywords_for,
 )
 
 

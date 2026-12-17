@@ -12,7 +12,6 @@ import {
   getConnectionState,
   onConnectionChange,
 } from "./api.js";
-import { interviewSummary, notesSummary } from "./panelSummaries.js";
 import { compileComponent, compileModule, renderToHtml } from "./testing/compileComponent.js";
 
 const here = (path) => fileURLToPath(new URL(path, import.meta.url));
@@ -118,21 +117,6 @@ test("phones and tablets show the status only when the backend is unreachable", 
 
 // ---------------- collapsible Interview / Notes ----------------
 
-test("on phones a panel starts closed with a summary; on desktop it is open", async () => {
-  const Panel = await compileComponent(here("./components/CollapsiblePanel.jsx"));
-  const props = { title: "Notes", summary: "No notes" };
-
-  const phone = renderToHtml(Panel, { ...props, collapsible: true }, "secret draft");
-  assert.ok(phone.includes('aria-expanded="false"'));
-  assert.ok(phone.includes(">No notes</span>"));
-  assert.match(phone, /<div id="[^"]+" hidden="">secret draft<\/div>/);
-
-  const desktop = renderToHtml(Panel, { ...props, collapsible: false }, "secret draft");
-  assert.ok(desktop.includes("<h3>Notes</h3>secret draft"));
-  assert.ok(!desktop.includes("aria-expanded"));
-  assert.ok(!desktop.includes("No notes"));
-});
-
 test("Applications details fold the long sections, and only on phones", () => {
   // Phase 2C: the details drawer replaced the per-card panels.
   const page = read("./pages/ApplicationsPage.jsx");
@@ -147,22 +131,6 @@ test("Applications details fold the long sections, and only on phones", () => {
   assert.match(drawer, /const \[notesDraft, setNotesDraft\] = useState/);
   assert.match(drawer, /registerUnsaved\("application-notes"/);
   assert.match(drawer, /Discard unsaved notes\?/);
-});
-
-test("collapsed summaries are short and warn about unsaved work", () => {
-  const app = { notes: "Recruiter said to expect a call next week about next steps.", interview_date: null };
-
-  assert.equal(notesSummary(app, undefined), "Recruiter said to expect a call next wee...");
-  assert.equal(notesSummary(app, app.notes), "Recruiter said to expect a call next wee...");
-  assert.equal(notesSummary(app, "changed"), "Unsaved changes");
-  assert.equal(notesSummary({ notes: "  " }, undefined), "No notes");
-  assert.equal(notesSummary({ notes: null }, ""), "No notes");
-  assert.equal(notesSummary({ notes: "Short" }, undefined), "Short");
-
-  assert.equal(interviewSummary(app, ""), "Not scheduled");
-  assert.equal(interviewSummary(app, "2026-12-18T14:00"), "New date picked - not saved yet");
-  assert.equal(interviewSummary({ interview_date: "not a date" }, ""), "not a date");
-  assert.ok(/2026/.test(interviewSummary({ interview_date: "2026-12-18 14:00:00" }, "")));
 });
 
 // ---------------- score badges and wording ----------------
@@ -184,7 +152,9 @@ test("no '(s)' or fixed plurals next to counts", () => {
     "./pages/DashboardPage.jsx",
     "./pages/DiscoverJobsPage.jsx",
     "./pages/ApplicationsPage.jsx",
-    "./components/FormAssistancePanel.jsx",
+    "./components/preparation/AnswersSection.jsx",
+    "./components/preparation/PrivateQuestionsSection.jsx",
+    "./components/interviewPrep/PracticeMode.jsx",
     "./components/profile/ResumeReviewPanel.jsx",
   ]) {
     const source = read(file);

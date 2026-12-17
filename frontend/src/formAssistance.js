@@ -1,11 +1,14 @@
-// Logic for the Form Assistance panel (Applications page).
+// Form answer drafts: field definitions and the AI reply handling used
+// by the preparation workspace (answers.js, AnswersSection,
+// PrivateQuestionsSection). The original Form Assistance panel that
+// this module was written for was replaced in Phase 2D.4 and removed
+// in Phase 2G.10, with the helpers only it used.
 //
-// Safety rules kept here, not in the component, so they are tested:
-// - Opening the panel only reads GET /profile. AI drafts are created
-//   only by requestAiDrafts(), which the user triggers with a click.
-// - Sensitive answers are typed by the user, kept only in this
-//   browser tab's memory, and never sent anywhere (not to the
-//   backend, not to the AI). AI values for those fields are ignored.
+// Safety rules kept here, so they are tested:
+// - AI drafts are created only by requestAiDrafts(), which the user
+//   triggers with a click; it sends no body.
+// - Sensitive answers are typed by the user, kept only in memory, and
+//   never sent anywhere. AI values for those fields are ignored.
 // - Nothing here submits an application or agrees to anything.
 
 export const SOURCE = {
@@ -74,8 +77,6 @@ export const SENSITIVE_FIELDS = [
   },
 ];
 
-const SENSITIVE_KEYS = new Set(SENSITIVE_FIELDS.map((field) => field.key));
-
 function cleanText(value) {
   return typeof value === "string" ? value.trim() : "";
 }
@@ -119,24 +120,6 @@ export function createPanelState(profile) {
     warnings: [],
     generatedAt: null,
   };
-}
-
-// Fill resume fields once the profile arrives - without overwriting
-// anything the user already typed.
-export function withProfile(state, profile) {
-  const personal = { ...state.personal };
-
-  for (const { key } of PERSONAL_FIELDS) {
-    const field = personal[key];
-
-    if (field.source === SOURCE.USER) {
-      continue;
-    }
-
-    personal[key] = makeField(profile?.[key], SOURCE.RESUME);
-  }
-
-  return { ...state, personal, profileLoaded: true };
 }
 
 function listToText(value) {
@@ -205,138 +188,8 @@ export function applyAiAnswers(state, answers) {
   };
 }
 
-export function editField(state, section, key, value) {
-  if (section === "sensitive") {
-    if (!SENSITIVE_KEYS.has(key)) {
-      return state;
-    }
-
-    return {
-      ...state,
-      sensitive: { ...state.sensitive, [key]: String(value ?? "") },
-    };
-  }
-
-  const group = state[section];
-
-  if (!group || !group[key]) {
-    return state;
-  }
-
-  const field = group[key];
-  const text = String(value ?? "");
-  const changed = text !== field.original;
-
-  return {
-    ...state,
-    [section]: {
-      ...group,
-      [key]: {
-        ...field,
-        value: text,
-        source: changed
-          ? text.trim()
-            ? SOURCE.USER
-            : SOURCE.MISSING
-          : field.baseSource,
-      },
-    },
-  };
-}
-
-// Restore one field to its resume value / AI draft.
-export function revertField(state, section, key) {
-  const field = state[section]?.[key];
-
-  if (!field) {
-    return state;
-  }
-
-  return {
-    ...state,
-    [section]: {
-      ...state[section],
-      [key]: { ...field, value: field.original, source: field.baseSource },
-    },
-  };
-}
-
-// How a field is shown: badge text and tone.
-export function fieldStatus(field, warnings = []) {
-  if (!field || field.source === SOURCE.MISSING || !field.value?.trim()) {
-    return { label: "Missing", tone: "missing" };
-  }
-
-  if (field.source === SOURCE.USER) {
-    return { label: "Edited by you", tone: "user" };
-  }
-
-  if (field.source === SOURCE.AI) {
-    return warnings.length > 0
-      ? { label: "AI draft - check warning", tone: "warning" }
-      : { label: "AI draft - review before use", tone: "ai" };
-  }
-
-  // The saved profile: from the resume or edited on the Profile page.
-  return { label: "From your profile", tone: "resume" };
-}
-
-export function sensitiveStatus(value) {
-  return value?.trim()
-    ? { label: "Your answer", tone: "user" }
-    : { label: "Your input required", tone: "required" };
-}
-
 export function warningsFor(state, key) {
   return state.warnings.filter((warning) => warning.field === key);
-}
-
-export function hasDrafts(state) {
-  return Object.values(state.drafts).some(
-    (field) => field.source !== SOURCE.MISSING || field.value
-  );
-}
-
-// True if closing the tab / regenerating could lose something.
-export function hasUnsavedWork(state) {
-  if (!state) {
-    return false;
-  }
-
-  const edited = ["personal", "drafts"].some((section) =>
-    Object.values(state[section]).some((field) => field.value !== field.original)
-  );
-
-  const sensitiveTyped = Object.values(state.sensitive).some((value) =>
-    value.trim()
-  );
-
-  return edited || sensitiveTyped || hasDrafts(state);
-}
-
-// Regenerating replaces all drafts (and edits to them). Ask first.
-export function needsConfirmBeforeGenerate(state) {
-  return hasDrafts(state);
-}
-
-export function summarize(state) {
-  const personalMissing = PERSONAL_FIELDS.filter(
-    ({ key }) => !state.personal[key].value.trim()
-  ).length;
-
-  const draftsToReview = DRAFT_FIELDS.filter(
-    ({ key }) => state.drafts[key].source === SOURCE.AI && state.drafts[key].value
-  ).length;
-
-  const sensitiveOpen = SENSITIVE_FIELDS.filter(
-    ({ key }) => !state.sensitive[key].trim()
-  ).length;
-
-  return { personalMissing, draftsToReview, sensitiveOpen };
-}
-
-export function charCount(text) {
-  return String(text ?? "").length;
 }
 
 // Copy with a clear result for the button's feedback.
@@ -360,21 +213,8 @@ export async function copyText(text, clipboard = globalThis.navigator?.clipboard
 }
 
 // ---------------------------------------------------------
-// Backend calls (the only two this panel makes)
+// Backend call
 // ---------------------------------------------------------
-
-// Opening the panel: free, read-only, never calls the AI.
-export async function loadProfileForPanel(api) {
-  try {
-    return await api("/profile");
-  } catch (error) {
-    if (error?.status === 404) {
-      return null; // no resume uploaded yet
-    }
-
-    throw error;
-  }
-}
 
 // Only after an explicit click. No request body: the user's own
 // (sensitive) answers are never sent to the backend or the AI.
@@ -382,47 +222,4 @@ export function requestAiDrafts(api, applicationId) {
   return api(`/applications/${applicationId}/form-assistance`, {
     method: "POST",
   });
-}
-
-// ---------------------------------------------------------
-// Keep work when the panel closes or another application opens
-// (memory only - cleared when the browser tab is closed/reloaded).
-// ---------------------------------------------------------
-
-const panelStore = new Map();
-
-export function saveDraftState(applicationId, state) {
-  panelStore.set(applicationId, state);
-}
-
-export function loadDraftState(applicationId) {
-  return panelStore.get(applicationId) || null;
-}
-
-export function clearDraftState(applicationId) {
-  panelStore.delete(applicationId);
-}
-
-export function anyUnsavedWork() {
-  return [...panelStore.values()].some(hasUnsavedWork);
-}
-
-// Warn before a reload / tab close would lose drafts or answers -
-// including work in panels that are closed. Installed once.
-let unloadWarningInstalled = false;
-
-export function installUnloadWarning(target = globalThis.window) {
-  if (unloadWarningInstalled || !target?.addEventListener) {
-    return false;
-  }
-
-  target.addEventListener("beforeunload", (event) => {
-    if (anyUnsavedWork()) {
-      event.preventDefault();
-      event.returnValue = "";
-    }
-  });
-
-  unloadWarningInstalled = true;
-  return true;
 }

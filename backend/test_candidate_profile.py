@@ -911,6 +911,9 @@ def test_ai_requests_never_contain_personal_details(
 
         assert response.status_code == 200, (path, response.text)
         assert len(prompts) > before, f"{path} made no AI call"
+        if path.endswith("/interview-prep"):
+            # Deprecated in Phase 2G (the UI uses the workspace instead).
+            assert response.headers.get("Deprecation") == "true"
 
     for prompt in prompts:
         assert_no_personal_details(prompt)
