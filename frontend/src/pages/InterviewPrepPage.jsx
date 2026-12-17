@@ -65,7 +65,10 @@ function InterviewPrepPage({ applicationId, roundId = null, onBack, onViewAnalys
   useEffect(() => registerUnsaved(`interview-prep-${applicationId}`, () => unsaved), [applicationId, unsaved]);
 
   const openSection = (id) => {
+    // Practice text is kept only while practicing: ask before it goes.
+    if (practice && practiceText && !window.confirm("Close practice? Your practice answers are cleared (saved answers are not affected).")) return;
     setPractice(null);
+    setPracticeText(false);
     setSectionState(remember(`interview-prep:${applicationId}:section`, sanitizeSection(id)));
     moved.current = true;
   };
@@ -242,7 +245,12 @@ function InterviewPrepPage({ applicationId, roundId = null, onBack, onViewAnalys
         application={application}
         round={round}
         rounds={data.rounds}
-        onRound={(id) => setChosenRound(id)}
+        onRound={(id) => {
+          // Notes belong to one round: unsaved ones would be hidden by the switch.
+          if (notesChanged(round, notesFormValue) && !window.confirm("Discard your unsaved notes for this round?")) return;
+          setNotes(null);
+          setChosenRound(id);
+        }}
         now={now}
         onBack={back}
         progress={<PrepProgress items={data.checklist.items} values={data.checklist.checklist} compact />}

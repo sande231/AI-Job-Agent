@@ -6,6 +6,7 @@ import { canonicalSkill, filterSuggestions, isProfileConflict, skillBadge, skill
 import { SKILL_CATEGORIES, filterSkills, groupSkills, parseSkillInput, skillsetBody, splitTags } from "../../profileWorkspace";
 import { registerUnsaved } from "../../unsavedChanges";
 import Button from "../ui/Button";
+import ConflictNotice from "./ConflictNotice";
 
 function startItems(profile) {
   return (profile?.skill_categories || []).map((item) => ({ ...item, note: item.note || "" }));
@@ -133,18 +134,21 @@ function SkillsSection({ profile, onSave, onReload, onDirty, api = apiRequest })
       </header>
 
       {status.message && <p className="profile-inline-success" role="status">{status.message}</p>}
-      {status.error && (
+      {status.error && !status.conflict && (
         <div className="discovery-error" role="alert">
           {status.error}
-          {status.conflict && (
-            <div className="profile-conflict-actions">
-              <Button variant="primary" onClick={keepEdits}>Keep my edits and review</Button>
-              <Button onClick={() => { setEditing(false); setStatus({ busy: false, error: "", message: "", conflict: false }); onReload?.(); }}>
-                Discard my edits and load the latest
-              </Button>
-            </div>
-          )}
         </div>
+      )}
+      {status.conflict && (
+        <ConflictNotice
+          what="skill edits"
+          onKeep={keepEdits}
+          onReload={() => {
+            setEditing(false);
+            setStatus({ busy: false, error: "", message: "", conflict: false });
+            onReload?.();
+          }}
+        />
       )}
 
       {editing && (

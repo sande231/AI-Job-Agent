@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { getErrorMessage } from "../../api";
 import { displayValue, sourceBadge } from "../../profile";
@@ -6,6 +6,7 @@ import { EDITABLE_IMPORT_FIELDS, IMPORT_FIELD_LABELS, defaultImportChoices, impo
 import { countLabel } from "../../text";
 import Button from "../ui/Button";
 import ConfirmDialog from "../ui/ConfirmDialog";
+import { registerUnsaved } from "../../unsavedChanges";
 
 const RECORD_LABELS = { education: "Education", experience: "Experience", projects: "Projects" };
 
@@ -20,6 +21,11 @@ function ResumeReviewPanel({ review, version, onApply, onDiscard }) {
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
   const [confirming, setConfirming] = useState(false);
+  // Choices made here but not applied yet count as unsaved work (memory
+  // only); the upload itself stays waiting on the server either way.
+  const [initial] = useState(() => JSON.stringify(defaultImportChoices(review)));
+  const changedChoices = JSON.stringify(choices) !== initial;
+  useEffect(() => registerUnsaved(`resume-review-${review.import_id}`, () => changedChoices && !busy), [review.import_id, changedChoices, busy]);
 
   const setField = (field, value) => setChoices((current) => ({ ...current, fields: { ...current.fields, [field]: value } }));
   const setEdit = (field, value) => setChoices((current) => ({ ...current, edits: { ...current.edits, [field]: value } }));

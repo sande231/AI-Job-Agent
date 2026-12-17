@@ -1169,3 +1169,23 @@
     flex: 1 1 auto;
   }
 }
+
+/* After a conflict: the newer saved text, for review. */
+.profile-latest-saved {
+  margin: var(--space-1) 0;
+  padding: var(--space-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-card);
+}
+
+.profile-latest-saved summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.profile-pre-wrap {
+  margin: var(--space-0-5) 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

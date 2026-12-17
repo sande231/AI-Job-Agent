@@ -16,6 +16,7 @@ import {
 } from "../../profileWorkspace";
 import { registerUnsaved } from "../../unsavedChanges";
 import Button from "../ui/Button";
+import ConflictNotice from "./ConflictNotice";
 import ConfirmDialog from "../ui/ConfirmDialog";
 
 const EXTERNAL_KEYS = ["repo_url", "demo_url", "credential_url"];
@@ -238,16 +239,8 @@ function RecordsSection({ kind, profile, onSave, onReload, onDirty }) {
         {editor.index === null ? config.addLabel : `Edit ${config.title(editor.entry)}`}
         {dirty && <span className="profile-unsaved">Unsaved changes</span>}
       </h3>
-      {status.error && <div className="discovery-error" role="alert">{status.error}</div>}
-      {status.conflict && (
-        <div className="profile-conflict" role="alert">
-          <p>Your profile was changed in another tab or window, so nothing was saved. Your edits are still here.</p>
-          <div className="profile-conflict-actions">
-            <Button variant="primary" onClick={keepEdits}>Keep my edits and review</Button>
-            <Button onClick={discardAndReload}>Discard my edits and load the latest</Button>
-          </div>
-        </div>
-      )}
+      {status.error && !status.conflict && <div className="discovery-error" role="alert">{status.error}</div>}
+      {status.conflict && <ConflictNotice onKeep={keepEdits} onReload={discardAndReload} />}
       {errors._entry && <p className="profile-field-error" role="alert">{errors._entry}</p>}
       {editor.form.legacy_text !== "" && (
         <div className="profile-field wide">
@@ -296,15 +289,17 @@ function RecordsSection({ kind, profile, onSave, onReload, onDirty }) {
       )}
       {limitReached && <p className="profile-field-help">You have reached the limit of {config.limit}. Remove one to add another.</p>}
       {status.message && !editor && <p className="profile-inline-success" role="status">{status.message}</p>}
-      {status.error && !editor && (
+      {status.error && !editor && !status.conflict && (
         <div className="discovery-error" role="alert">
           {status.error}
-          {status.conflict && (
-            <Button onClick={discardAndReload}>
-              Load the latest version
-            </Button>
-          )}
         </div>
+      )}
+      {status.conflict && !editor && (
+        <ConflictNotice
+          message="Your profile was changed in another tab or window, so this change was not saved. Load the latest version, then try again."
+          reloadLabel="Load the latest version"
+          onReload={discardAndReload}
+        />
       )}
 
       {editor && editor.index === null && editorForm}

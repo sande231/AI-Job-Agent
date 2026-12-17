@@ -384,14 +384,20 @@ test("edits send the version captured when editing started; conflicts keep the e
   assert.match(start, /setBaseVersion\(profile\?\.version \?\? 0\)/);
   assert.match(card, /await onSave\(.*, baseVersion\);/);
   assert.match(card, /setConflict\(isProfileConflict\(error\)\)/);
-  assert.match(card, /Keep my edits and review/);
+  // One shared notice with an explicit keep / discard choice.
+  assert.match(read("./components/profile/ConflictNotice.jsx"), /Keep my edits and review/);
+  assert.match(read("./components/profile/ConflictNotice.jsx"), /Discard my edits and load the latest/);
+  assert.match(card, /<ConflictNotice onReload=\{reloadLatest\} onKeep=\{keepEdits\} \/>/);
+  // A conflict never shows a second, red error for the same failure.
+  assert.match(card, /saveError && !conflict/);
 
   for (const file of ["SkillsSection", "RecordsSection", "SummarySection"]) {
     const source = read(`./components/profile/${file}.jsx`);
     assert.match(source, /setBaseVersion\(profile\?\.version \?\? 0\)/, file);
     assert.match(source, /onSave\([^\n]*\bbaseVersion\b/, file);
     assert.match(source, /isProfileConflict\(error\)/, file);
-    assert.match(source, /Keep my edits and review/, file);
+    assert.match(source, /<ConflictNotice[\s\S]*?onKeep=\{keepEdits\}/, file);
+    assert.match(source, /status\.error && !status\.conflict/, file);
     assert.match(source, /setBaseVersion\(latest\.version \?\? 0\)/, file);
   }
 
@@ -416,4 +422,30 @@ test("the Profile page is loaded on demand, like the Interviews pages", () => {
   const app = read("./App.jsx");
   assert.match(app, /const ProfilePage = lazy\(\(\) => import\("\.\/pages\/ProfilePage"\)\)/);
   assert.doesNotMatch(app, /^import ProfilePage/m);
+});
+
+test("conflict notice: one message, both choices, custom wording when nothing is kept", async () => {
+  const Notice = await compileComponent(here("./components/profile/ConflictNotice.jsx"));
+  const html = renderToHtml(Notice, { onReload: () => {}, onKeep: () => {} });
+  assert.equal((html.match(/role="alert"/g) || []).length, 1);
+  assert.ok(html.includes("Keep my edits and review") && html.includes("Discard my edits and load the latest"));
+  const plain = renderToHtml(Notice, { onReload: () => {}, message: "This change was not saved.", reloadLabel: "Load the latest version" });
+  assert.ok(plain.includes("This change was not saved.") && plain.includes("Load the latest version") && !plain.includes("Keep my edits"));
+});
+
+test("resume messages are cleared when a new resume action starts", () => {
+  const section = read("./components/profile/ResumeSection.jsx");
+  assert.match(section, /const startAction = \(\) => \{\s*setMessage\(""\);\s*setError\(""\);\s*onActivity\?\.\(\);/);
+  assert.match(section, /const choose = \(picked\) => \{\s*startAction\(\);/);
+  assert.match(section, /if \(!result\.review_required\)/);
+  assert.match(page, /onActivity=\{\(\) => \{\s*setMessage\(""\);\s*setReviewError\(""\);/);
+  // The review result is shown with the resume, not above every section.
+  assert.ok(page.indexOf("{message && (") > page.indexOf('panel(\n            "resume"') || page.indexOf("{message && (") > page.indexOf('"resume",'));
+});
+
+test("unapplied import choices and practice text are protected", () => {
+  assert.match(read("./components/profile/ResumeReviewPanel.jsx"), /registerUnsaved\(`resume-review-\$\{review\.import_id\}`/);
+  const prep = read("./pages/InterviewPrepPage.jsx");
+  assert.match(prep, /if \(practice && practiceText && !window\.confirm\(/);
+  assert.match(prep, /notesChanged\(round, notesFormValue\) && !window\.confirm\("Discard your unsaved notes for this round\?"\)/);
 });

@@ -7,6 +7,7 @@ import { SUMMARY_MAX, summaryCounts } from "../../profileWorkspace";
 import { registerUnsaved } from "../../unsavedChanges";
 import AiConfirmDialog from "../interviewPrep/AiConfirmDialog";
 import Button from "../ui/Button";
+import ConflictNotice from "./ConflictNotice";
 import CopyButton from "../ui/CopyButton";
 
 // The professional summary: a plain editor (kept in memory until saved)
@@ -65,6 +66,8 @@ function SummarySection({ profile, onSave, onReload, onDirty, api = apiRequest }
       error: "",
       conflict: false,
       message: changed ? "The summary was also changed elsewhere. Your text is kept here - Save to replace it." : "The latest version is loaded. Your text is kept - Save again.",
+      // Shown so the newer saved text can be reviewed before replacing it.
+      latest: changed ? latest.career_goal || "" : null,
     });
   };
 
@@ -112,18 +115,27 @@ function SummarySection({ profile, onSave, onReload, onDirty, api = apiRequest }
       </header>
 
       {status.message && <p className="profile-inline-success" role="status">{status.message}</p>}
-      {status.error && (
+      {status.latest !== undefined && status.latest !== null && editing && (
+        <details className="profile-latest-saved">
+          <summary>Show the latest saved summary</summary>
+          <p className="profile-pre-wrap">{status.latest || "(empty)"}</p>
+        </details>
+      )}
+      {status.error && !status.conflict && (
         <div className="discovery-error" role="alert">
           {status.error}
-          {status.conflict && (
-            <div className="profile-conflict-actions">
-              <Button variant="primary" onClick={keepEdits}>Keep my edits and review</Button>
-              <Button onClick={() => { setEditing(false); setStatus({ busy: false, error: "", message: "", conflict: false }); onReload?.(); }}>
-                Discard my edits and load the latest
-              </Button>
-            </div>
-          )}
         </div>
+      )}
+      {status.conflict && (
+        <ConflictNotice
+          what="edits"
+          onKeep={keepEdits}
+          onReload={() => {
+            setEditing(false);
+            setStatus({ busy: false, error: "", message: "", conflict: false });
+            onReload?.();
+          }}
+        />
       )}
 
       {!editing ? (

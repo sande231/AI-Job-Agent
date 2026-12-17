@@ -19,7 +19,7 @@ function formatDate(value) {
 // The resume on file and uploading a new one. Only the text extracted
 // from the PDF is kept - never the file itself. A new upload never
 // changes the profile until the differences are reviewed.
-function ResumeSection({ profile, active, reviewPending, showText = false, onShowText, onUploaded, onChanged, api = apiRequest }) {
+function ResumeSection({ profile, active, reviewPending, showText = false, onShowText, onUploaded, onChanged, onActivity, api = apiRequest }) {
   const resume = profile?.resume || { has_text: false };
   const [file, setFile] = useState(null);
   const [fileError, setFileError] = useState("");
@@ -49,9 +49,16 @@ function ResumeSection({ profile, active, reviewPending, showText = false, onSho
     };
   }, [active, api, profile, version, uploadedAt]);
 
-  const choose = (picked) => {
+  // A new action starts: earlier results (here and on the page) go, so a
+  // stale "saved" message never sits beside a newer step or failure.
+  const startAction = () => {
     setMessage("");
     setError("");
+    onActivity?.();
+  };
+
+  const choose = (picked) => {
+    startAction();
     if (!picked) return;
     const problem = checkResumeFile(picked);
     setFileError(problem || "");
@@ -62,11 +69,15 @@ function ResumeSection({ profile, active, reviewPending, showText = false, onSho
     if (!file) return;
     try {
       setUploading(true);
-      setError("");
+      startAction();
       const formData = new FormData();
       formData.append("file", file);
       const result = await api("/upload-resume", { method: "POST", formData });
-      setMessage([result.message, keptFieldsMessage(result.kept_from_previous_profile)].filter(Boolean).join(" "));
+      // When a review follows, the review panel explains the next step;
+      // a message here would go stale once the review is decided.
+      if (!result.review_required) {
+        setMessage([result.message, keptFieldsMessage(result.kept_from_previous_profile)].filter(Boolean).join(" "));
+      }
       setFile(null);
       if (inputRef.current) inputRef.current.value = "";
       await onUploaded?.(result);
@@ -81,6 +92,7 @@ function ResumeSection({ profile, active, reviewPending, showText = false, onSho
     try {
       setRemoving(true);
       setRemoveError("");
+      startAction();
       const result = await api(`${withVersion("/profile/resume/remove", version)}&confirm=true`, { method: "POST" });
       setRemoveAsk(false);
       setShowText(false);

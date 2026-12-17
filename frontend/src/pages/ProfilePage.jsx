@@ -191,11 +191,6 @@ function ProfilePage({ api = apiRequest }) {
     <div className="prep-page profile-page">
       <ProfileHeader profile={profile} loading={state.status === "loading"} onOpen={openSection} />
 
-      {message && (
-        <p className="profile-success" role="status">
-          {message}
-        </p>
-      )}
       {state.error && state.profile && (
         <p className="detail-notice tone-warning" role="alert">
           <AlertCircle size={16} aria-hidden="true" /> {state.error}
@@ -217,6 +212,13 @@ function ProfilePage({ api = apiRequest }) {
           {panel(
             "resume",
             <>
+              {/* Result of the last review decision; cleared when another
+                  resume action starts, so it never sits beside a newer one. */}
+              {message && (
+                <p className="profile-success" role="status">
+                  {message}
+                </p>
+              )}
               {reviewError && (
                 <div className="discovery-error" role="alert">
                   {reviewError}
@@ -232,6 +234,10 @@ function ProfilePage({ api = apiRequest }) {
                 showText={showResumeText}
                 onShowText={setShowResumeText}
                 api={api}
+                onActivity={() => {
+                  setMessage("");
+                  setReviewError("");
+                }}
                 onUploaded={() => loadProfile({ quiet: true })}
                 onChanged={(latest) => (latest ? setState((current) => ({ ...current, profile: latest })) : loadProfile({ quiet: true }))}
               />

@@ -17,6 +17,7 @@ import {
 } from "../../profile";
 import { registerUnsaved } from "../../unsavedChanges";
 import Button from "../ui/Button";
+import ConflictNotice from "./ConflictNotice";
 
 function Badge({ badge }) {
   return <span className={`profile-source-badge ${badge.tone}`}>{badge.label}</span>;
@@ -136,27 +137,6 @@ function FieldInput({ field, id, value, onChange, error }) {
 // Nothing was saved here. Keeping the edits loads the latest version
 // underneath them (Save then replaces this section on purpose);
 // discarding shows the latest version.
-export function ConflictNotice({ onReload, onKeep, changed = [] }) {
-  return (
-    <div className="profile-conflict" role="alert">
-      <p>
-        Your profile was changed in another tab or window, so nothing was saved here. Your edits are still in this form.
-      </p>
-      {changed.length > 0 && <p className="profile-field-help">Changed there: {changed.join(", ")}.</p>}
-      <div className="profile-conflict-actions">
-        {onKeep && (
-          <Button variant="primary" onClick={onKeep}>
-            Keep my edits and review
-          </Button>
-        )}
-        <Button onClick={onReload}>
-          Discard my edits and load the latest
-        </Button>
-      </div>
-    </div>
-  );
-}
-
 function ProfileSectionCard({ section, profile, onSave, onReload, onDirty, fieldNotes = {}, headerExtra = null }) {
   const config = SECTIONS[section];
   const [editing, setEditing] = useState(false);
@@ -210,8 +190,16 @@ function ProfileSectionCard({ section, profile, onSave, onReload, onDirty, field
     const before = toForm(section, profile);
     const latest = await onReload?.({ quiet: true });
     if (!latest) return;
+    const after = toForm(section, latest);
     const labels = Object.fromEntries(config.fields.map((field) => [field.key, field.label]));
-    setChangedElsewhere(changedLabels(Object.keys(before), before, toForm(section, latest), labels));
+    // Each changed field with its latest saved value, so it can be reviewed.
+    setChangedElsewhere(
+      changedLabels(Object.keys(before), before, after, labels).map((label) => {
+        const key = Object.keys(labels).find((name) => labels[name] === label);
+        const value = Array.isArray(after[key]) ? after[key].join(", ") : String(after[key] ?? "").trim();
+        return value ? `${label} (now "${value.length > 60 ? `${value.slice(0, 57)}...` : value}")` : `${label} (now empty)`;
+      }),
+    );
     setBaseVersion(latest.version ?? 0);
     setConflict(false);
     setSaveError("");
@@ -302,13 +290,13 @@ function ProfileSectionCard({ section, profile, onSave, onReload, onDirty, field
         </dl>
       ) : (
         <form className="profile-edit-form" onSubmit={save} noValidate>
-          {saveError && (
+          {saveError && !conflict && (
             <div className="discovery-error" role="alert">{saveError}</div>
           )}
           {conflict && <ConflictNotice onReload={reloadLatest} onKeep={keepEdits} />}
           {changedElsewhere.length > 0 && !conflict && (
             <p className="detail-notice tone-info" role="status">
-              The latest version is loaded underneath your edits. Changed elsewhere: {changedElsewhere.join(", ")}. Saving replaces this section with what you see here.
+              The latest saved version is loaded underneath your edits. Changed elsewhere: {changedElsewhere.join("; ")}. Saving replaces this section with what you see here.
             </p>
           )}
 
