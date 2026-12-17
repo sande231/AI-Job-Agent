@@ -1876,7 +1876,34 @@ build OK (main chunk 474.65 kB).
   by the drawer's "Generate cover letter & tips"), migration code, all
   dependencies (react-is is a recharts peer). f962b07 alone has one
   failing test; 1b18ec9 fixes it.)
-- [ ] 11-13. Privacy, workflow regression, performance and accessibility
+- [x] 11. Privacy audit (synthetic profile, fake AI, outbound network
+  blocked): opening every page and section sent 114 requests, all GET,
+  and 0 AI prompts. Typed drafts (private question, interview notes)
+  were in no request, not in localStorage / sessionStorage / IndexedDB /
+  Cache Storage / cookies / the URL (localStorage holds only the
+  interview view and sort). Two confirmed AI actions (summary, practice
+  questions): neither prompt held the email, phone, links, city, region,
+  full name, job URL or a typed draft; the practice-question prompt
+  matched its "sent / not sent" list (interview format sent, round
+  name not). Backend log: no personal values.
+- [x] 12. Workflow regression: covered by the suites on temporary
+  databases (DST, date-only interviews, past interviews never completed
+  automatically, migrations). Schema-only upgrade check: the real
+  database's table definitions (no rows, read-only) copied to a temp
+  database upgrade to the same 12 tables and columns as a fresh one;
+  a second run changes nothing. Real database checksum unchanged.
+- [x] 13. Accessibility and performance: 11 widths (320-1920) and 200%
+  zoom with no overflow, unnamed control, unlabelled field, duplicate id
+  or contrast failure on Dashboard, Discover, Applications, Interviews,
+  interview preparation and Profile (130 skills). Schedule dialog,
+  interview drawer, application drawer and AI confirmation keep focus
+  inside, close on Escape and return focus. Reduced motion: no element
+  animates. Phone targets raised to 24px (`b8100e1`). Production build,
+  400 applications / 160 interviews: Applications 9 ms, search over 400
+  27 ms, calendar/list switch about 40 ms; first visit to Interviews
+  about 360 ms (API 12 ms; most of the rest is React's Suspense reveal
+  throttle for the lazy page; a repeat visit is fast). Not done: real
+  devices, screen readers.
 - [ ] 14-16. Full tests, screenshots, GitHub readiness
 
 ## Phase 2F (2026-12-16): Profile & Resume redesign
