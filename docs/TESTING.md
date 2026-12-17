@@ -13,7 +13,7 @@ npm run build     # also catches import and syntax errors
 ```
 
 Results at the end of Phase 2G (2026-12-16): backend 810 passed;
-frontend 388 passed; lint has no warnings; the build succeeds.
+frontend 389 passed; lint has no warnings; the build succeeds.
 
 ## Safety built into the backend tests
 

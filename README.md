@@ -532,7 +532,7 @@ http://127.0.0.1:8000/docs
 
 ```bash
 cd backend && python -m pytest -q      # 810 tests
-cd frontend && npm test && npm run lint # 388 tests
+cd frontend && npm test && npm run lint # 389 tests
 ```
 
 The backend tests never touch the real database or call OpenAI, Adzuna or Gmail. See [docs/TESTING.md](docs/TESTING.md).

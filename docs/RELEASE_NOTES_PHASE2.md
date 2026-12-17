@@ -54,7 +54,7 @@ browser and sent to the AI.
 
 ## Numbers at the end of Phase 2
 
-- Tests: backend 810 passed; frontend 388 passed; lint has no warnings.
+- Tests: backend 810 passed; frontend 389 passed; lint has no warnings.
 - Build: main JS 476.7 kB (140.0 kB gzip). CSS 167.5 kB, down from
   180.6 kB at the start of 2G. Pages and charts load lazily.
 - 400 applications with 160 interviews (production build, desktop

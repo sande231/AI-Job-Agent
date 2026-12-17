@@ -1,8 +1,9 @@
 # AI Job Agent — Project Handoff
 
-> **Status (2026-12-16): Phase 2G in progress** on `phase2-ui-redesign`
-> (local only); see the "Phase 2G" progress log below. Phase 2F is
-> complete.
+> **Status (2026-12-16): Phase 2G is complete** on `phase2-ui-redesign`
+> (local only: not pushed, not merged), waiting for the user's review.
+> Phase 3 has NOT started, and nothing has been published. See the
+> "Phase 2G" section below and `docs/RELEASE_NOTES_PHASE2.md`.
 > Earlier status: **(2026-12-15): Phase 1 is complete** on the local branch
 > `safety-fixes` (not pushed, not merged). Start with §30, "Phase 1
 > complete": results, test rules, review findings and the proposed
@@ -1836,7 +1837,7 @@ Screenshots (synthetic data, outside the repo):
    contrast.
 7. Phase 2D known issues 1-5 still apply.
 
-## Phase 2G (in progress, 2026-12-16): polish, correctness, cleanup, GitHub readiness
+## Phase 2G (2026-12-16): polish, correctness, cleanup, GitHub readiness
 
 Progress log (updated after each step so an interrupted session can
 resume). Branch `phase2-ui-redesign`, local only. Start: `be8806c`,
@@ -1901,10 +1902,39 @@ build OK (main chunk 474.65 kB).
   animates. Phone targets raised to 24px (`b8100e1`). Production build,
   400 applications / 160 interviews: Applications 9 ms, search over 400
   27 ms, calendar/list switch about 40 ms; first visit to Interviews
-  about 360 ms (API 12 ms; most of the rest is React's Suspense reveal
-  throttle for the lazy page; a repeat visit is fast). Not done: real
-  devices, screen readers.
-- [ ] 14-16. Full tests, screenshots, GitHub readiness
+  about 360 ms (API 12 ms; the request starts about 300 ms after the
+  click, when the lazily loaded page is shown, and CPU is mostly idle
+  meanwhile; not changed). Not done: real devices, screen readers.
+- [x] 14. Full run (final, after `b504d3c`): backend 810 passed (4
+  FastAPI `on_event` deprecation warnings), frontend 389 passed, oxlint
+  0, build OK. CSS 180.62 -> 167.55 kB, main JS 474.65 -> 476.68 kB
+  (same local Vite).
+- [x] 15. Screenshots: `~/AI-Job-Agent-review/phase2g-screenshots-2026-12-16-1947/`
+  (README, offline index.html gallery): 37 desktop + 38 phone shots,
+  items 01-35, all passing the page audit; 14 before/after pairs per
+  mode against the 2E/2F sets; 10 key phone comparisons. The 320px shot
+  showed "Applicati..." in the bottom bar: fixed in `b504d3c` (letter
+  spacing below 360px, same font size).
+- [x] 16. GitHub readiness - `0494131`, `88f46e9`: test fixtures use
+  reserved email domains; docs/ (SETUP, TESTING, MIGRATIONS, PRIVACY,
+  RELEASE_NOTES_PHASE2), frontend/.env.example, README updated. No
+  tracked database, env file, key, resume or file over 500 kB; no secret
+  pattern anywhere in history. History: a personal email address is in
+  two backend files in 11 older commits, including commits on `main`
+  and `origin/main` (already public); it is not in this branch's files.
+  Commit author/committer fields hold two addresses (one personal
+  mailbox, one school address), as Git records them. Not rewritten
+  (user's decision). Clean clone of this branch in a temp
+  folder: pip install + 810 backend tests pass (Python 3.15), npm ci +
+  388 tests + lint + build pass (at `88f46e9`). Local `frontend/node_modules` has Vite
+  8.2.2 while the lockfile pins 8.4.4 (run `npm ci`).
+
+**Known issues after Phase 2G**: see "Known limitations" in
+`docs/RELEASE_NOTES_PHASE2.md` (14 items), which replaces the 2C-2F
+lists; Phase 3 ideas are in the same file. For the user to decide: the
+personal email address in older commits on `main`/`origin/main`
+(rewriting history needs a force push), and running `npm ci` in
+`frontend/` so the local Vite matches the lockfile (8.4.4).
 
 ## Phase 2F (2026-12-16): Profile & Resume redesign
 
