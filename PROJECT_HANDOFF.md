@@ -1855,10 +1855,19 @@ build OK (main chunk 474.65 kB).
   "reviewed" and exports ask first).
 - [x] 4. Resume import duplicates - `3786d3c` (exact / possible matches,
   side-by-side review, skill aliases, only real content changes count).
-- [ ] 5. Success, error and unsaved states
-- [ ] 6. Interview count consistency
-- [ ] 7-8. Mobile and desktop polish
-- [ ] 9. Preference audit
+- [x] 5. Success, error and unsaved states - `d440a76` (one shared
+  ConflictNotice; no second red banner on a conflict; latest saved
+  values shown; resume messages cleared when a new resume action starts;
+  import choices, practice text and round notes protected).
+- [x] 6. Interview count consistency - `cf7dbd9` (cause: the Interviews
+  page counted questions for the interviewer, the workspace did not;
+  backend `question_counts` now leaves out category "ask"; plurals).
+- [x] 7-8. Mobile and desktop polish - `ac5dc77`, `33bd903`, `326cee2`
+  (stats stack at 320px with 4-digit counts; phone calendar legend uses
+  dots and says "Tap a date"; shorter prep and profile headers; skills
+  short labels and collapsible categories; badges per question card at
+  most 3; scroll padding; colour / size / radius tokens).
+- [x] 9. Preference audit - `a42e6ee` (docs/PREFERENCES.md).
 - [ ] 10. Legacy cleanup
 - [ ] 11-13. Privacy, workflow regression, performance and accessibility
 - [ ] 14-16. Full tests, screenshots, GitHub readiness
