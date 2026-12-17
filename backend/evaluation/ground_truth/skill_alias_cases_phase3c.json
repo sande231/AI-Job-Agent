@@ -1,0 +1,19 @@
+{
+  "_about": "Phase 3C held-out snippets for skill-name recognition, written by hand BEFORE the Phase 3C catalog changes and never changed to fit them. They use spellings and ordinary-word traps the Phase 3A snippets do not. must_detect: skills a careful reader would credit. must_not_detect: false matches.",
+  "cases": [
+    {"id": "B01", "text": "Wrote ETL jobs in Go and Python", "must_detect": ["Go", "Python"], "must_not_detect": []},
+    {"id": "B02", "text": "Go to the office twice a week", "must_detect": [], "must_not_detect": ["Go"]},
+    {"id": "B03", "text": "Built forecasting models with ML and statistics", "must_detect": ["Machine Learning"], "must_not_detect": []},
+    {"id": "B04", "text": "Add 5 ml of reagent to each sample", "must_detect": [], "must_not_detect": ["Machine Learning"]},
+    {"id": "B05", "text": "Pivot tables and VLOOKUP in Microsoft Excel", "must_detect": ["Excel"], "must_not_detect": []},
+    {"id": "B06", "text": "We hope to spark joy and excel together", "must_detect": [], "must_not_detect": ["Spark", "Excel"]},
+    {"id": "B07", "text": "Data processing with Apache Spark and Kafka", "must_detect": ["Spark"], "must_not_detect": []},
+    {"id": "B08", "text": "Services written in Rust and C++", "must_detect": ["Rust", "C++"], "must_not_detect": ["C"]},
+    {"id": "B09", "text": "Rust removal and repainting of steel bridges", "must_detect": [], "must_not_detect": ["Rust"]},
+    {"id": "B10", "text": "Each node in the graph stores a weight", "must_detect": [], "must_not_detect": ["Node.js"]},
+    {"id": "B11", "text": "REST services built with Node and Express", "must_detect": ["Node.js"], "must_not_detect": []},
+    {"id": "B12", "text": "Familiar with gen AI tools and LLMs", "must_detect": ["Generative AI", "LLMs"], "must_not_detect": []},
+    {"id": "B13", "text": "Ran our R&D budget meetings", "must_detect": [], "must_not_detect": ["R"]},
+    {"id": "B14", "text": "Statistical models written in R", "must_detect": ["R"], "must_not_detect": []}
+  ]
+}
