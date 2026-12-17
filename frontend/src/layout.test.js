@@ -136,3 +136,10 @@ test("on phones text-style targets are at least 24px tall (WCAG 2.2 target size)
   assert.match(layout, /scroll-padding-top: calc\(var\(--header-height\)/);
   assert.match(layout, /scroll-padding-bottom: calc\(var\(--bottom-nav-height\)/);
 });
+
+test("below 360px the bottom bar labels are tightened, not shrunk, so 'Applications' fits at 320px", () => {
+  const css = readFileSync(new URL("./styles/layout.css", import.meta.url), "utf8");
+  const block = css.slice(css.lastIndexOf("@media (max-width: 359px)"));
+  assert.match(block, /\.bottom-nav-item \{[^}]*letter-spacing: -0\.02em;/);
+  assert.doesNotMatch(block, /font-size/);
+});

@@ -714,3 +714,12 @@ html {
     scroll-padding-bottom: calc(var(--bottom-nav-height) + 72px + env(safe-area-inset-bottom));
   }
 }
+
+/* Phase 2G: below 360px "Applications" was 2px too wide for its fifth of
+   the bar and showed as "Applicati...". Same font size, slightly tighter. */
+@media (max-width: 359px) {
+  .bottom-nav-item {
+    padding: 0;
+    letter-spacing: -0.02em;
+  }
+}
