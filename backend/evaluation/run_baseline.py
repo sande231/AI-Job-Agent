@@ -3,11 +3,12 @@ Phase 3A baseline: run the EXISTING matching code against the synthetic
 evaluation dataset and measure it against the hand-written ground truth.
 
     cd backend
-    venv/bin/python -m evaluation.run_baseline          # print + write results/phase3b_results.json
+    venv/bin/python -m evaluation.run_baseline          # print + write results/phase3c_results.json
     venv/bin/python -m evaluation.run_baseline --check  # compare with saved results
 
-results/baseline_results.json is the Phase 3A baseline and is never
-rewritten; the comparison is in docs/PHASE3_MATCHING_BASELINE.md.
+results/baseline_results.json (Phase 3A) and results/phase3b_results.json
+(Phase 3B) are frozen and never rewritten; the comparisons are in
+docs/PHASE3_MATCHING_BASELINE.md.
 
 Safe by construction:
 - No network: sockets are blocked and the OpenAI client is replaced by a
@@ -41,8 +42,10 @@ HERE = Path(__file__).resolve().parent
 BACKEND = HERE.parent
 # Phase 3A results: frozen, never rewritten (the comparison point).
 BASELINE_3A_PATH = HERE / "results" / "baseline_results.json"
-# Results of the current code (Phase 3B and later).
-RESULTS_PATH = HERE / "results" / "phase3b_results.json"
+# Phase 3B results: frozen since Phase 3C began.
+BASELINE_3B_PATH = HERE / "results" / "phase3b_results.json"
+# Results of the current code (Phase 3C and later).
+RESULTS_PATH = HERE / "results" / "phase3c_results.json"
 
 PREFERENCE_FIELDS_ALL = (
     "preferred_job_titles", "employment_types", "experience_level",
@@ -906,7 +909,7 @@ def run():
     pipeline_3b = evaluate_pipeline(candidates, jobs, dataset.ai_replies_phase3b(), dataset.ai_reply_expectations_phase3b())
 
     return {
-        "about": "Results of the CURRENT code on the synthetic Phase 3A dataset (the Phase 3A results are frozen in baseline_results.json). Regenerate with: venv/bin/python -m evaluation.run_baseline",
+        "about": "Results of the CURRENT code on the synthetic Phase 3A dataset (frozen: Phase 3A in baseline_results.json, Phase 3B in phase3b_results.json). Regenerate with: venv/bin/python -m evaluation.run_baseline",
         "dataset": {
             "candidates": len(candidates),
             "jobs": len(jobs),

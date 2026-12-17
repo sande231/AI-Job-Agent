@@ -30,7 +30,7 @@ import pytest
 
 from evaluation import dataset
 
-from evaluation.run_baseline import BASELINE_3A_PATH, RESULTS_PATH, run
+from evaluation.run_baseline import BASELINE_3A_PATH, BASELINE_3B_PATH, RESULTS_PATH, run
 from services import ai_service
 from test_candidate_profile import FULL_RESUME, assert_no_personal_details, upload
 from test_job_analysis import adzuna_job, ai_reply, discover_one, fake_adzuna, fake_ai
@@ -136,6 +136,15 @@ def test_phase3a_baseline_file_is_preserved():
     assert hashlib.sha256(BASELINE_3A_PATH.read_bytes()).hexdigest() == PHASE3A_RESULTS_SHA256
 
 
+# SHA-256 of results/phase3b_results.json as committed at the end of
+# Phase 3B (fd35e50). Frozen since Phase 3C began.
+PHASE3B_RESULTS_SHA256 = "c9085e5012ad70541b73784962ec102fc1332447191f8e5f411f1e2b0fba0b9f"
+
+
+def test_phase3b_results_file_is_preserved():
+    assert hashlib.sha256(BASELINE_3B_PATH.read_bytes()).hexdigest() == PHASE3B_RESULTS_SHA256
+
+
 def test_phase3b_regression_replies_are_complete_and_independent():
     replies = dataset.ai_replies_phase3b()
     expectations = dataset.ai_reply_expectations_phase3b()
@@ -153,8 +162,8 @@ def test_phase3b_regression_replies_are_complete_and_independent():
 
 
 def test_phase3b_headline_numbers():
-    """The Phase 3B figures quoted in docs/PHASE3_MATCHING_BASELINE.md."""
-    results = json.loads(RESULTS_PATH.read_text(encoding="utf-8"))
+    """The Phase 3B figures quoted in docs/PHASE3_MATCHING_BASELINE.md (frozen file)."""
+    results = json.loads(BASELINE_3B_PATH.read_text(encoding="utf-8"))
     phase3b = results["phase3b"]
 
     assert results["ai"]["replies_handled_as_desired"] == 14  # Phase 3A method, AI service only
