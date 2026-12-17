@@ -1748,3 +1748,79 @@
     border-top: 1px solid var(--color-border);
   }
 }
+
+/* ---------------------------------------------------------------
+   Phase 2G.7: a shorter header on phones. Everything stays visible
+   (position, company, date and time, type, progress, round and
+   section selectors); only spacing, the decorative company mark and
+   the repeated "Interview preparation" eyebrow (already the page
+   title in the top bar) are reduced.
+   --------------------------------------------------------------- */
+
+@media (max-width: 767px) {
+  .prep-header {
+    gap: var(--space-1);
+    padding: var(--space-1) var(--space-1-5) var(--space-1-5);
+  }
+
+  .prep-back {
+    min-height: 40px;
+  }
+
+  /* Only on interview preparation: the application page's eyebrow
+     says whether it is still editable, so it stays. */
+  .iq-page .prep-header .prep-eyebrow,
+  .prep-company-mark {
+    display: none;
+  }
+
+  .prep-title {
+    margin: 0;
+    font-size: var(--text-lg);
+  }
+
+  .prep-company {
+    margin: 0;
+    font-size: var(--text-sm);
+  }
+
+  .prep-facts {
+    gap: 2px var(--space-1-5);
+    margin-top: var(--space-0-5);
+    font-size: var(--text-xs);
+  }
+
+  /* The link stays a 44px target without adding a row of its own. */
+  .prep-facts .prep-posting-link {
+    min-height: 32px;
+    padding: 6px 0;
+  }
+
+  .prep-header > .prep-progress {
+    gap: 4px;
+    padding-top: var(--space-1);
+  }
+
+  .prep-header-actions .iq-round-select .field-hint {
+    font-size: var(--text-xs);
+  }
+
+  /* Section selector: label and select on one row. */
+  .prep-nav-select {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--space-1);
+    padding: var(--space-0-5) var(--space-1);
+  }
+
+  .prep-nav-select-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .prep-nav-select-note {
+    grid-column: 1 / -1;
+  }
+}

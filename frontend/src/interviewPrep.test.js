@@ -256,3 +256,20 @@ test("practice counts and wording: one rule everywhere, correct plurals", async 
   assert.equal(plural(1, "question"), "1 question");
   assert.equal(plural(0, "question"), "0 questions");
 });
+
+test("question card shows at most three badges and one state", async () => {
+  const Card = await compileComponent(here("components/interviewPrep/QuestionCard.jsx"));
+  const base = { draft: null, onDraft: noop, expanded: false, onToggle: noop, editable: true, onSave: noop, onPracticed: noop, onDelete: noop, busy: false };
+  const badges = (html) => html.slice(html.indexOf('class="iq-badges"'), html.indexOf("</div>", html.indexOf('class="iq-badges"'))).match(/class="status-badge/g) || [];
+
+  const starter = renderToHtml(Card, { ...base, question: q(1, { source: "starter", answer: "Mine", practiced: true }), showCategory: false });
+  assert.equal(badges(starter).length, 1, "one state only; category and plain source left out");
+  assert.match(starter, /Answered · practiced/);
+  assert.doesNotMatch(starter, /Answer saved|No answer yet/);
+  assert.match(starter, /class="iq-origin">Common question/, "the source is still named inside the card");
+
+  const ai = renderToHtml(Card, { ...base, question: q(2, { source: "ai", answer: "" }), showCategory: true });
+  assert.equal(badges(ai).length, 3);
+  assert.match(ai, /AI suggestion/);
+  assert.match(ai, /No answer yet/);
+});

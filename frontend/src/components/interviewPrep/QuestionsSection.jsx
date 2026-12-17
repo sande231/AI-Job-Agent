@@ -222,6 +222,7 @@ function QuestionsSection({ id, title, description, categories, prep, drafts, on
                 ) : (
                 <QuestionCard
                   question={question}
+                  showCategory={categories.length > 1}
                   draft={drafts[question.id]}
                   onDraft={(draft) => onDraft(question.id, draft)}
                   expanded={isOpen(question)}

@@ -1189,3 +1189,68 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+/* Phase 2G.7: on phones the completeness percent is shown once in the
+   section selector's option text and in the Overview card, not also in
+   the header and as a badge beside the selector. Warnings ("Unsaved")
+   keep their badge. */
+@media (max-width: 767px) {
+  .profile-header-percent {
+    display: none;
+  }
+
+  .profile-page .prep-nav-select-head .prep-nav-mark.tone-neutral {
+    display: none;
+  }
+}
+
+/* Phase 2G.7: skills - collapsible categories, short source labels. */
+.profile-skill-legend {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+}
+
+.profile-skill-details > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.profile-skill-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.profile-skill-details > summary::before {
+  content: "";
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 6px solid var(--color-text-secondary);
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.profile-skill-details[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.profile-skill-details > summary:focus-visible {
+  outline: none;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--focus-ring);
+}
+
+.profile-skill-list .profile-skill {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-skill-details > summary::before {
+    transition: none;
+  }
+}

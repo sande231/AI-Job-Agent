@@ -454,20 +454,22 @@ export function filterSuggestions(catalog, query, skills, limit = 8) {
     .map((item) => item.name);
 }
 
+// label: the full wording (screen readers, hover); short: what the chip
+// shows, so long lists do not repeat a sentence on every skill.
 export function skillBadge(detail) {
   if (detail.source === "manual") {
     return detail.in_resume
-      ? { label: "Added by you", tone: "manual" }
-      : { label: "Added by you - not in resume", tone: "manual-only" };
+      ? { label: "Added by you", short: "You", tone: "manual" }
+      : { label: "Added by you - not in resume", short: "You · not in resume", tone: "manual-only" };
   }
 
   // Older versions matched skills inside other words ("rag" in
   // "storage"); such a skill is kept but flagged for the user to check.
   if (detail.in_resume === false) {
-    return { label: "Not found in resume - please check", tone: "check" };
+    return { label: "Not found in resume - please check", short: "Check", tone: "check" };
   }
 
-  return { label: "From resume", tone: "resume" };
+  return { label: "From resume", short: "Resume", tone: "resume" };
 }
 
 // ---------------------------------------------------------

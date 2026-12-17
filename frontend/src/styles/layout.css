@@ -702,3 +702,16 @@ body.drawer-open {
   }
 }
 
+
+/* Phase 2G.7: a field scrolled into view (focus, Tab, validation) lands
+   clear of the sticky top bar, and on phones clear of the bottom
+   navigation plus a sticky Save bar above it. */
+html {
+  scroll-padding-top: calc(var(--header-height) + var(--space-1));
+}
+
+@media (max-width: 767px) {
+  html {
+    scroll-padding-bottom: calc(var(--bottom-nav-height) + 72px + env(safe-area-inset-bottom));
+  }
+}

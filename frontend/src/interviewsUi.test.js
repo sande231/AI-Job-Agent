@@ -60,6 +60,13 @@ test("calendar: month grid, today, '+N more', date-only says Time not set, full 
   const phone = renderToHtml(Calendar, { items: sample(), month: monthStart(NOW), onMonthChange: noop, selected: "2026-12-20", onSelect: noop, now: NOW, onOpen: noop, onAction: noop, isBusy: () => false, phone: true });
   assert.match(phone, /iv-day-dots/, "phones show dots, not text");
   assert.doesNotMatch(phone, /iv-chip"/);
+  // The phone legend shows the same dots as the grid, and a touch hint.
+  assert.match(phone, /aria-label="What the calendar dots mean"/);
+  assert.match(phone, /<span class="iv-dot is-untimed" aria-hidden="true"><\/span>Time not set \(hollow\)/);
+  assert.doesNotMatch(phone, /iv-legend-swatch/);
+  assert.match(phone, /Tap a date to view your interviews\./);
+  assert.doesNotMatch(phone, /arrow keys/);
+  assert.match(html, /Use the arrow keys to move between days/, "desktop keeps the keyboard hint");
 });
 
 test("list: groups in order, a past interview asks for its outcome (never 'completed')", async () => {

@@ -22,6 +22,9 @@ const snapshot = (items, languages) => JSON.stringify(skillsetBody(items, langua
 // Skills grouped by category (with an optional note, never a level or
 // percentage) and spoken languages. A skill added here counts as
 // confirmed by you; the AI may mention it in drafts.
+// A category with more skills than this starts collapsed (view mode).
+const COLLAPSE_OVER = 15;
+
 function SkillsSection({ profile, onSave, onReload, onDirty, api = apiRequest }) {
   const details = Object.fromEntries((profile?.skill_details || []).map((detail) => [skillKey(detail.name), detail]));
   const [editing, setEditing] = useState(false);
@@ -208,7 +211,41 @@ function SkillsSection({ profile, onSave, onReload, onDirty, api = apiRequest })
         </div>
       ) : (
         <div className="profile-skill-groups">
-          {groups.map((group) => (
+          {!editing && (
+            <p className="profile-skill-legend">
+              On each skill: <strong>Resume</strong> = found in your resume; <strong>You</strong> = added by you; <strong>Check</strong> = not found in your resume, please confirm.
+            </p>
+          )}
+          {groups.map((group) => {
+            const list = editing ? null : (
+                <ul className="profile-skill-list">
+                  {group.skills.map((item) => {
+                    const detail = details[skillKey(item.name)];
+                    const badge = detail ? skillBadge(detail) : { label: "Added by you", short: "You", tone: "manual" };
+                    return (
+                      <li key={item.name} className={`profile-skill ${badge.tone}`} title={item.note ? `${badge.label}. ${item.note}` : badge.label}>
+                        {item.name}
+                        <span className="profile-skill-source" aria-hidden="true">{badge.short || badge.label}</span>
+                        <span className="sr-only">({badge.label})</span>
+                        {item.note && <span className="profile-skill-note">{item.note}</span>}
+                      </li>
+                    );
+                  })}
+                </ul>
+            );
+            if (!editing) {
+              // Large categories start closed; a filter opens every match.
+              const startOpen = Boolean(filter) || group.skills.length <= COLLAPSE_OVER;
+              return (
+                <details key={`${group.value}-${filter ? "filtered" : "all"}`} className="profile-skill-group profile-skill-details" open={startOpen}>
+                  <summary className="profile-skill-group-title">
+                    {group.label} <span className="profile-muted">({group.skills.length})</span>
+                  </summary>
+                  {list}
+                </details>
+              );
+            }
+            return (
             <div key={group.value} className="profile-skill-group">
               <h3 className="profile-skill-group-title">
                 {group.label} <span className="profile-muted">({group.skills.length})</span>
@@ -230,23 +267,10 @@ function SkillsSection({ profile, onSave, onReload, onDirty, api = apiRequest })
                     </li>
                   ))}
                 </ul>
-              ) : (
-                <ul className="profile-skill-list">
-                  {group.skills.map((item) => {
-                    const detail = details[skillKey(item.name)];
-                    const badge = detail ? skillBadge(detail) : { label: "Added by you", tone: "manual" };
-                    return (
-                      <li key={item.name} className={`profile-skill ${badge.tone}`} title={item.note || badge.label}>
-                        {item.name}
-                        <span className="profile-skill-source">{badge.label}</span>
-                        {item.note && <span className="profile-skill-note">{item.note}</span>}
-                      </li>
-                    );
-                  })}
-                </ul>
-              )}
+              ) : list}
             </div>
-          ))}
+            );
+          })}
         </div>
       )}
 

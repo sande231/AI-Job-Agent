@@ -10,6 +10,7 @@
 
 import { findSensitiveTopics } from "./sensitiveTopics.js";
 import { unresolvedPlaceholders } from "./text.js";
+import { plural, practiceProgressText } from "./interviews.js";
 
 export const PREP_SECTIONS = [
   { id: "overview", label: "Overview" },
@@ -116,18 +117,9 @@ export function questionStats(questions) {
   };
 }
 
-// "1 question" / "3 questions".
-export function plural(count, word) {
-  return `${count} ${word}${count === 1 ? "" : "s"}`;
-}
-
-// The practice progress line used on the Interviews page; the numbers
-// come from the same rule as questionStats (questions for the
-// interviewer are not counted).
-export function practiceProgressText(practice) {
-  if (!practice?.total) return "No practice questions saved yet.";
-  return `${practice.answered} of ${plural(practice.total, "practice question")} answered, ${practice.practiced} practiced.`;
-}
+// plural and practiceProgressText live in interviews.js (shared with the
+// Interviews page); re-exported here for the workspace.
+export { plural, practiceProgressText };
 
 // "1 question was already ..." / "3 questions were already ...".
 export function practicedBeforeText(count) {

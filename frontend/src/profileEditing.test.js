@@ -222,7 +222,8 @@ test("skill badges show who confirmed the skill", () => {
   assert.equal(skillBadge({ source: "manual", in_resume: true }).label, "Added by you");
   assert.equal(skillBadge({ source: "manual", in_resume: false }).label, "Added by you - not in resume");
   // A skill an older version detected by mistake is flagged, not hidden.
-  assert.deepEqual(skillBadge({ source: "resume", in_resume: false }), { label: "Not found in resume - please check", tone: "check" });
+  assert.deepEqual(skillBadge({ source: "resume", in_resume: false }), { label: "Not found in resume - please check", short: "Check", tone: "check" });
+  assert.equal(skillBadge({ source: "manual", in_resume: false }).short, "You · not in resume");
 });
 
 test("re-upload review: only recommended changes start ticked", () => {

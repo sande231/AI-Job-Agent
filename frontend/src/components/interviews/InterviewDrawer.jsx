@@ -18,6 +18,7 @@ import {
   safeMeetingLink,
   stateLabel,
   typeLabel,
+  practiceProgressText,
 } from "../../interviews";
 import { useDialogFocus } from "../../useDialogFocus";
 import CompanyMark from "../discover/CompanyMark";
@@ -27,7 +28,6 @@ import ConfirmDialog from "../ui/ConfirmDialog";
 import CopyButton from "../ui/CopyButton";
 import StatusBadge from "../ui/StatusBadge";
 import { ItemWhen, LongText, PrepMeter, StateBadge } from "./InterviewBits";
-import { practiceProgressText } from "../../interviewPrep";
 
 function Fact({ label, children }) {
   return (

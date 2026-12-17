@@ -5,6 +5,7 @@
 // Validation mirrors backend/models/profile_records.py; the server always
 // checks again and its messages are shown too.
 
+import { MONTH_RE, monthLabel } from "./months.js";
 import { checkUrl, skillKey } from "./profile.js";
 
 export const PROFILE_SECTIONS = [
@@ -34,13 +35,7 @@ export function sectionLabel(id) {
 
 // ---------------------------------------------------------------- months
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const MONTH_RE = /^(\d{4})-(0[1-9]|1[0-2])$/;
-
-export function monthLabel(value) {
-  const match = MONTH_RE.exec(value || "");
-  return match ? `${MONTHS[Number(match[2]) - 1]} ${match[1]}` : "";
-}
+export { monthLabel };
 
 export function currentMonth(today = new Date()) {
   return `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}`;

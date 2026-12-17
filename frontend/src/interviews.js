@@ -833,3 +833,16 @@ export function reminderInfo(item, emailEnabled) {
   }
   return { tone: "info", text: "One reminder email is sent about 24 hours before the interview, using the date saved on the application." };
 }
+
+// "1 question" / "3 questions".
+export function plural(count, word) {
+  return `${count} ${word}${count === 1 ? "" : "s"}`;
+}
+
+// The practice progress line on the Interviews page. The server counts
+// with the same rule as the preparation workspace's questionStats:
+// questions for the interviewer are not practice questions.
+export function practiceProgressText(practice) {
+  if (!practice?.total) return "No practice questions saved yet.";
+  return `${practice.answered} of ${plural(practice.total, "practice question")} answered, ${practice.practiced} practiced.`;
+}

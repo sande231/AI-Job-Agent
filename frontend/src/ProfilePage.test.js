@@ -122,9 +122,13 @@ test("skills are grouped by category and show who confirmed them", () => {
   assert.ok(html.includes("Only list skills you really have"));
   assert.ok(html.includes("Programming languages"));
   assert.ok(html.includes("Cloud &amp; DevOps"));
-  assert.ok(html.includes("Python<span class=\"profile-skill-source\">From resume</span>"));
-  assert.ok(html.includes("Docker<span class=\"profile-skill-source\">Added by you</span>"));
-  assert.ok(html.includes("Haskell<span class=\"profile-skill-source\">Added by you - not in resume</span>"));
+  // A short source on the chip; the full wording for screen readers.
+  assert.ok(html.includes('Python<span class="profile-skill-source" aria-hidden="true">Resume</span><span class="sr-only">(From resume)</span>'));
+  assert.ok(html.includes('Docker<span class="profile-skill-source" aria-hidden="true">You</span><span class="sr-only">(Added by you)</span>'));
+  assert.ok(html.includes('Haskell<span class="profile-skill-source" aria-hidden="true">You · not in resume</span><span class="sr-only">(Added by you - not in resume)</span>'));
+  assert.ok(html.includes("Resume</strong> = found in your resume"));
+  // Small categories start open.
+  assert.match(html, /<details class="profile-skill-group profile-skill-details" open="">/);
   assert.ok(html.includes("Used in 2 class projects"));
   assert.ok(html.includes("Native"));
   assert.doesNotMatch(html, /\d+%/); // no proficiency percentages
@@ -448,4 +452,11 @@ test("unapplied import choices and practice text are protected", () => {
   const prep = read("./pages/InterviewPrepPage.jsx");
   assert.match(prep, /if \(practice && practiceText && !window\.confirm\(/);
   assert.match(prep, /notesChanged\(round, notesFormValue\) && !window\.confirm\("Discard your unsaved notes for this round\?"\)/);
+});
+
+test("large skill categories start collapsed, with their count", () => {
+  const skills = Array.from({ length: 40 }, (_, index) => `Skill ${index}`);
+  const html = renderToHtml(SkillsSection, { profile: { ...PROFILE, skills, skill_categories: skills.map((name) => ({ name, category: "other" })) }, onSave: noop });
+  assert.match(html, /<details class="profile-skill-group profile-skill-details"><summary class="profile-skill-group-title">Other <span class="profile-muted">\(40\)<\/span>/);
+  assert.ok(html.includes('id="profile-skill-filter"'), "search appears for long lists");
 });

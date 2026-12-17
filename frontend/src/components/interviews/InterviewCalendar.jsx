@@ -23,6 +23,14 @@ const LEGEND = [
   { tone: "is-untimed", label: "Time not set (dashed)" },
 ];
 
+// Phones show dots instead of chips, so the legend shows the same dots.
+const PHONE_LEGEND = [
+  { tone: "", label: "Scheduled" },
+  { tone: "is-completed", label: "Completed" },
+  { tone: "is-cancelled", label: "Cancelled" },
+  { tone: "is-untimed", label: "Time not set (hollow)" },
+];
+
 // Month calendar and the agenda of the selected day. Arrow keys move
 // between days (Home/End: week, PageUp/PageDown: month, with Shift: year);
 // moving past the month turns the page. A date without a time says
@@ -156,16 +164,17 @@ function InterviewCalendar({ items, month, onMonthChange, selected, onSelect, no
             ))}
           </tbody>
         </table>
-        <ul className="iv-legend" aria-label="What the calendar colors mean">
-          {LEGEND.map((entry) => (
+        <ul className="iv-legend" aria-label={phone ? "What the calendar dots mean" : "What the calendar colors mean"}>
+          {(phone ? PHONE_LEGEND : LEGEND).map((entry) => (
             <li key={entry.label}>
-              <span className={`iv-legend-swatch iv-chip ${entry.tone}`} aria-hidden="true" />
+              <span className={phone ? `iv-dot ${entry.tone}` : `iv-legend-swatch iv-chip ${entry.tone}`} aria-hidden="true" />
               {entry.label}
             </li>
           ))}
         </ul>
         <p className="iv-calendar-hint">
-          Use the arrow keys to move between days; hover or focus a day to see its interviews in full. {undated > 0 && `${countLabel(undated, "interview")} without a usable date ${undated === 1 ? "is" : "are"} only in the List view.`}
+          {phone ? "Tap a date to view your interviews." : "Use the arrow keys to move between days; hover or focus a day to see its interviews in full."}{" "}
+          {undated > 0 && `${countLabel(undated, "interview")} without a usable date ${undated === 1 ? "is" : "are"} only in the List view.`}
         </p>
       </section>
 

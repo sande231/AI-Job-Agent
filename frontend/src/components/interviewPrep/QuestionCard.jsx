@@ -16,7 +16,7 @@ const SOURCE = {
 // suggestion is shown apart and only copied in when the user asks (added
 // below what is there - never replacing it). Edits stay in memory until
 // Save; a failed save keeps them.
-function QuestionCard({ question, draft, onDraft, expanded, onToggle, editable, onSave, onPracticed, onDelete, busy }) {
+function QuestionCard({ question, draft, onDraft, expanded, onToggle, editable, onSave, onPracticed, onDelete, busy, showCategory = true }) {
   const id = useId();
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
@@ -63,23 +63,33 @@ function QuestionCard({ question, draft, onDraft, expanded, onToggle, editable, 
           <ChevronDown size={18} aria-hidden="true" className="iq-chevron" />
           <span className="iq-question">{question.question}</span>
         </button>
+        {/* At most three: the category only where a section mixes
+            categories, the source only for AI (it needs checking), and one
+            state. Common and own questions are named in the expanded card. */}
         <div className="iq-badges">
-          <span className="status-badge tone-neutral">{CATEGORY_LABELS[question.category] || question.category}</span>
-          <span className={`status-badge tone-${source.tone}`}>
-            {question.source === "ai" && <Sparkles size={12} aria-hidden="true" />} {source.label}
-          </span>
-          {question.practiced ? (
-            <span className="status-badge tone-success">
-              <CheckCircle2 size={12} aria-hidden="true" /> Practiced
+          {showCategory && <span className="status-badge tone-neutral">{CATEGORY_LABELS[question.category] || question.category}</span>}
+          {question.source === "ai" && (
+            <span className={`status-badge tone-${source.tone}`}>
+              <Sparkles size={12} aria-hidden="true" /> {source.label}
             </span>
-          ) : null}
-          {hasAnswer(question) ? <span className="status-badge tone-info">Answer saved</span> : <span className="status-badge tone-neutral">No answer yet</span>}
-          {changed && <span className="status-badge tone-warning">Not saved yet</span>}
+          )}
+          {changed ? (
+            <span className="status-badge tone-warning">Not saved yet</span>
+          ) : question.practiced ? (
+            <span className="status-badge tone-success">
+              <CheckCircle2 size={12} aria-hidden="true" /> {hasAnswer(question) ? "Answered · practiced" : "Practiced"}
+            </span>
+          ) : hasAnswer(question) ? (
+            <span className="status-badge tone-info">Answer saved</span>
+          ) : (
+            <span className="status-badge tone-neutral">No answer yet</span>
+          )}
         </div>
       </div>
       {!expanded && preview && <p className="iq-preview">{preview.length > 140 ? `${preview.slice(0, 137)}...` : preview}</p>}
 
       <div id={`${id}-body`} className="iq-body" hidden={!expanded}>
+        {question.source !== "ai" && <p className="iq-origin">{source.label}</p>}
         {question.hint && (
           <p className="iq-hint">
             <Info size={14} aria-hidden="true" /> {question.hint}

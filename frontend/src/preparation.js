@@ -10,7 +10,7 @@
 //   analysis or what the user typed in this session.
 
 import { NOT_SUBMITTED } from "./lifecycle.js";
-import { monthLabel } from "./profileWorkspace.js";
+import { monthLabel } from "./months.js";
 
 export const PREP_SECTIONS = [
   { id: "overview", label: "Overview" },

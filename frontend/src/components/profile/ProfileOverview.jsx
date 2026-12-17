@@ -28,7 +28,7 @@ export function ProfileHeader({ profile, loading, onOpen }) {
             )}
             {role && <li>{role}</li>}
             {profile?.updated_at && <li>Updated {formatUpdated(profile.updated_at)}</li>}
-            {completeness && <li>Profile {completeness.percent}% complete</li>}
+            {completeness && <li className="profile-header-percent">Profile {completeness.percent}% complete</li>}
           </ul>
         </div>
       </div>

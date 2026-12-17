@@ -306,9 +306,26 @@
   background: var(--color-success);
 }
 
+/* Hollow = time not set; the ring keeps the state's color. */
 .iv-dot.is-untimed {
   border: 1.5px solid var(--color-primary);
   background: transparent;
+}
+
+.iv-dot.is-completed.is-untimed {
+  border-color: var(--color-success);
+}
+
+.iv-dot.is-cancelled.is-untimed {
+  border-color: var(--color-border-strong);
+}
+
+/* Legend entries on phones use the same dots as the grid. */
+.iv-legend .iv-dot {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
 }
 
 /* Every interview of a day, in full, on hover or keyboard focus. */
@@ -1299,14 +1316,29 @@
     overflow: visible;
   }
 
+  /* Number above its label, so "1000" and "Needs attention" both fit
+     a third of a 320px screen without overlapping or overflowing. */
   .iv-summary .app-summary-item {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0;
     min-width: 0;
+    padding: var(--space-0-5) var(--space-1);
+    border-radius: var(--radius-md);
+  }
+
+  .iv-summary .app-summary-count {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    line-height: 1.15;
   }
 
   /* The shared label never wraps; in a three-column grid it must. */
   .iv-summary .app-summary-label {
+    max-width: 100%;
     white-space: normal;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
     line-height: 1.2;
   }
 
@@ -1572,4 +1604,12 @@
 
 .iq-ask-card.is-priority {
   border-left: 3px solid var(--color-warning);
+}
+
+/* Phase 2G.7: where the question came from, inside the open card. */
+.iq-origin {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  font-weight: 600;
 }
