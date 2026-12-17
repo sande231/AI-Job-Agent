@@ -1,44 +1,27 @@
 # AI Job Agent — Project Handoff
 
-> **PAUSED (2026-12-17, at the user's request; resuming after 6 PM).**
-> Everything is committed on `phase2-ui-redesign` (local only). The last
-> Phase 3B commit is `fd35e50`, followed by this pause note. The working
-> tree is clean and nothing is running: no test backends, Vite servers or
-> headless Chrome. Nothing has been pushed; `main` and `origin/main` are
-> still `55ef9ab`. The real database fingerprint is unchanged
-> (`ef8938cc34fe9533`).
+> **Resumed and re-verified (2026-12-17, evening).** Development was
+> paused after Phase 3B and resumed at the user's request. No Phase 3B task
+> was left unfinished. On resuming:
+> - the tree was clean; the latest commit was the pause note `b8e8ba2`;
+> - `main` and `origin/main` are still `55ef9ab`;
+> - the real database fingerprint is unchanged (`ef8938cc34fe9533`).
 >
-> Completed:
-> - Phase 3B, all items: the 8 Phase 3A failures fixed; strict AI reply
->   validation; skill-claim checks; injection flags; not-enough-information
->   postings; privacy and eligibility; stale analyses and status; one score
->   policy; legacy endpoints; UI states; evaluation; tests; screenshots;
->   docs. Final report delivered.
-> - Results: backend 1032 passed, 0 expected failures; frontend 406
->   passed; lint 0; build OK; `run_baseline --check` unchanged.
+> Re-run:
+> - backend: 1032 passed, 0 expected failures;
+> - `run_baseline --check`: unchanged;
+> - frontend: 406 passed;
+> - oxlint: 0;
+> - build: OK (493.74 kB main chunk).
 >
 > Remaining, in order:
-> 1. **User review of Phase 3B.** See the final report, the screenshots in
->    `~/AI-Job-Agent-review/phase3b-screenshots-2026-12-17/` and
->    `docs/PHASE3B_RELIABILITY.md`.
-> 2. **Phase 3C, only after the user approves:**
->    - skill normalization (4 remaining false friends);
->    - deterministic requirement extraction, shown read-only first;
->    - keyword-stuffing resistance (35 legacy false matches);
->    - a decision on removing `/match-job` and the deprecated interview-prep
->      route.
+> 1. **User review of Phase 3B.**
+> 2. **Phase 3C, only after approval.** See `docs/PHASE3B_RELIABILITY.md`
+>    §13.
+> 3. **Optional backup bundle, if asked.**
+> 4. **Later:** project vs paid-work evidence (Phase 3D).
 >
->    See `docs/PHASE3B_RELIABILITY.md` §13 and
->    `docs/PHASE3_IMPLEMENTATION_PLAN.md` §4.
-> 3. **Optional, if the user asks:** a new all-branches git bundle in
->    `~/AI-Job-Agent-backups/`. None was made for 3B.
-> 4. **Later:** project vs paid-work evidence (Phase 3D). GitHub
->    publication stays postponed (plan in `docs/PUBLISHING.md`); do not
->    push, merge or rewrite history.
->
-> To resume: check `git status` (it should be clean) and
-> `git log --oneline -1` (the pause-note commit, the one after `fd35e50`).
-> Then wait for the user's instruction.
+> Nothing pushed; publication stays postponed.
 
 > **Status (2026-12-17): Phase 3B (matching correctness, AI safeguards and
 > analysis reliability) is complete** on `phase2-ui-redesign` (local only:
