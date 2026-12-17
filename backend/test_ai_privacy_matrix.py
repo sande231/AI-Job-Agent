@@ -132,7 +132,6 @@ NEVER_SENT = {
     "Gauntlet": "round name",
     "Juniper": "practice answer",
     "Persimmon": "private saved application answer",
-    "Wolverine": "unsaved draft typed elsewhere",
 }
 
 JOB = {

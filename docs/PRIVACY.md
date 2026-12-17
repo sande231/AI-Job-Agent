@@ -25,7 +25,6 @@ Only when you confirm an AI action:
   description.
 - For interview questions: the interview format you entered (the round
   name is not sent).
-
 - For the summary suggestion only: the draft summary you typed and asked
   it to rewrite, redacted the same way.
 
