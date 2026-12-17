@@ -28,6 +28,30 @@ MAX_CONTACT_LINE_LENGTH = 200
 
 MIN_PRIVATE_VALUE_LENGTH = 3
 
+# Personal circumstances the AI never needs (Phase 2G.1). A sentence that
+# mentions one is removed whole, wherever it was typed (resume text,
+# career objective, a draft), so no half statement is left behind. The
+# patterns are narrow on purpose: "Built a salary dashboard" or "a
+# hackathon sponsored by a bank" are ordinary experience and stay.
+PERSONAL_DETAIL_PLACEHOLDER = "[personal detail removed]"
+
+PERSONAL_CIRCUMSTANCE_PATTERNS = (
+    re.compile(r"\bvisas?\b", re.IGNORECASE),
+    re.compile(r"\bsponsorship\b", re.IGNORECASE),
+    re.compile(r"\b(h-?1b|j-?1|f-?1)\b", re.IGNORECASE),
+    re.compile(r"\b(OPT|CPT)\b"),
+    re.compile(r"\bwork(ing)?\s+authori[sz]ation\b", re.IGNORECASE),
+    re.compile(r"\bauthori[sz]ed\s+to\s+work\b", re.IGNORECASE),
+    re.compile(r"\bwork\s+permit\b", re.IGNORECASE),
+    re.compile(r"\bgreen\s+card\b", re.IGNORECASE),
+    re.compile(r"\b(citizenship|immigration)\b", re.IGNORECASE),
+    re.compile(r"\bpermanent\s+resident\b", re.IGNORECASE),
+    re.compile(r"\b(salary|compensation|pay)\s+(expectations?|requirements?|range)\b", re.IGNORECASE),
+    re.compile(r"\b(expected|desired|target)\s+(salary|compensation|pay)\b", re.IGNORECASE),
+)
+
+_SENTENCE_END = re.compile(r"(?<=[.!?;])\s+")
+
 
 def redact_personal_details(text, private_values=()):
     """
@@ -38,10 +62,13 @@ def redact_personal_details(text, private_values=()):
     - LinkedIn / GitHub / github.io links -> [LinkedIn] / [GitHub] / [website]
     - Each value in private_values (e.g. the candidate's name or
       portfolio URL) -> a placeholder, case-insensitively.
+    - Sentences about work authorization, visas, sponsorship or salary
+      expectations -> PERSONAL_DETAIL_PLACEHOLDER.
     """
     if not text:
         return ""
 
+    text = remove_personal_circumstances(text)
     lines = []
 
     for line in text.splitlines():
@@ -86,6 +113,39 @@ def redact_personal_details(text, private_values=()):
         )
 
     return text
+
+
+def mentions_personal_circumstances(text):
+    return any(pattern.search(text or "") for pattern in PERSONAL_CIRCUMSTANCE_PATTERNS)
+
+
+def remove_personal_circumstances(text):
+    """
+    Replace every sentence that mentions work authorization, visas,
+    sponsorship or salary expectations with a placeholder. Other
+    sentences on the same line are kept exactly as they were.
+    """
+    if not text:
+        return ""
+
+    lines = []
+
+    for line in text.splitlines():
+        if not mentions_personal_circumstances(line):
+            lines.append(line)
+            continue
+
+        kept = []
+
+        for sentence in _SENTENCE_END.split(line):
+            if not mentions_personal_circumstances(sentence):
+                kept.append(sentence)
+            elif not kept or kept[-1] != PERSONAL_DETAIL_PLACEHOLDER:
+                kept.append(PERSONAL_DETAIL_PLACEHOLDER)
+
+        lines.append(" ".join(kept))
+
+    return "\n".join(lines)
 
 
 def _labelled(private_values):

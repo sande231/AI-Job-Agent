@@ -26,11 +26,25 @@ Only when you confirm an AI action:
 - For interview questions: the interview format you entered (the round
   name is not sent).
 
+- For the summary suggestion only: the draft summary you typed and asked
+  it to rewrite, redacted the same way.
+
 The AI never receives your name, preferred name, email, phone, address,
 city, region, country, LinkedIn/GitHub/portfolio/website links,
 credential IDs or job preferences. Work authorization, sponsorship,
 salary, relocation and demographic or disability answers are not stored
 in the profile at all. You answer those per application.
+
+If you typed such a detail into free text anyway (for example "Need
+visa sponsorship" in your resume or career objective), that sentence is
+replaced with `[personal detail removed]` before anything is sent. This
+covers work authorization, visas and sponsorship, citizenship and
+immigration status, and salary expectations. The filter is narrow on
+purpose, so "Built a salary dashboard" stays.
+
+The AI also never receives application notes, saved application
+answers, interview notes, interviewer details, meeting links, round
+names or practice answers.
 
 The Privacy section of the Profile page shows the same lists. They come
 from the code (`PRIVACY_FACTS` in `frontend/src/profileWorkspace.js` and
@@ -75,6 +89,35 @@ Checked with synthetic data, a fake AI and outbound network blocked:
   synthetic email, phone, links, city, region, full name, job URL or
   any typed draft.
 - The backend log contained none of those values.
+
+## How Phase 2G.1 checked this
+
+`backend/test_ai_privacy_matrix.py` triggers each AI feature on its own,
+with a fake AI that records the exact request. The synthetic profile
+plants every sensitive value both in fields and inside free text (the
+uploaded resume text and the career objective). The features covered
+are the summary suggestion, the cover letter (document and drawer
+versions, with resume suggestions), form answers, interview practice
+questions, the thank-you note, the deprecated one-shot interview
+preparation and the job match analysis.
+
+| Checked in every payload | Result |
+| --- | --- |
+| Name, preferred name, email, phone (also ones found only in the resume text) | Not sent |
+| City, region, country, LinkedIn, GitHub, personal website | Not sent |
+| Visa, sponsorship, work authorization, salary expectation (in the resume text or career objective) | Not sent since Phase 2G.1 (sent before) |
+| Job preferences (titles, locations, industries, technologies, excluded keywords, career areas) | Not sent |
+| Application notes, saved application answers | Not sent |
+| Interview notes, interviewer details, meeting link, round name, practice answers | Not sent |
+| Drafts not saved, apart from the summary draft you ask to rewrite | Not sent (the browser check in Phase 2G also found them in no request or storage) |
+| What the contract allows (skills, education, projects, job title and company, interview type) | Sent |
+
+Exactly one AI request is made per confirmed action, and opening pages
+makes none. For the six text features (summary, cover letter, resume
+suggestions, form answers, interview suggestions, thank-you note), an
+invented achievement in the AI's reply is removed with a warning. A
+valid technical explanation and the user's own fact in the same reply
+are kept word for word.
 
 ## Repository hygiene
 
