@@ -49,6 +49,20 @@ The Privacy section of the Profile page shows the same lists. They come
 from the code (`PRIVACY_FACTS` in `frontend/src/profileWorkspace.js` and
 `AI_PROFILE_FIELDS` in `backend/services/ai_candidate.py`).
 
+Since Phase 3B, the job match request keeps the rules separate from your
+data. The rules go in the system instructions. Your profile and the
+posting are sent as JSON data, marked as untrusted, never as
+instructions. The answer must follow a fixed schema. The request uses
+`store=False`. A match analysis never guesses your citizenship, visa
+status, work authorization, sponsorship need, nationality, disability,
+age, gender or similar traits. Any sentence in the AI's answer that does is
+removed, and the page says so. What the posting itself says about
+eligibility (clearance, citizenship, work authorization, sponsorship) is
+quoted word for word, with the note "This app does not assess whether it
+applies to you." To tell whether an analysis is outdated, the app stores
+SHA-256 fingerprints of the resume, profile facts and job description, not
+copies of the text. See [PHASE3B_RELIABILITY.md](PHASE3B_RELIABILITY.md).
+
 AI text is a draft. A guard removes whole sentences that claim things
 your profile does not support (for example, years of experience or
 skills you have not listed). Written drafts (summary, cover letter,

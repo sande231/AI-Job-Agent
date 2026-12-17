@@ -1677,7 +1677,7 @@
  "ranking": {
   "legacy_keyword_matcher": {
    "where": "services/job_matcher.py analyze_job(), POST /match-job (no frontend caller)",
-   "formula": "match_percentage = matched_skills / profile_skills * 100, where a skill 'matches' if its lower-case name is a substring of the lower-case description",
+   "formula": "match_percentage = matched_skills / profile_skills * 100, where a skill 'matches' if the description names it as a whole word (catalog patterns, Phase 3B; Phase 3A used substring matching), ignoring sentences that look like instructions to an AI",
    "label": "legacy keyword matcher",
    "mean_precision_at_5": 0.444,
    "mean_ndcg_at_10": 0.817,

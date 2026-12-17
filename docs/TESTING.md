@@ -12,10 +12,10 @@ npm run lint      # oxlint
 npm run build     # also catches import and syntax errors
 ```
 
-Results at the end of Phase 3A (2026-12-17): backend 875 passed and 8
-xfailed (expected failures, see below) with no warnings; frontend 390
-passed; lint has no warnings; the build succeeds. (End of Phase 2G.1:
-866 passed, 390 passed.)
+Results at the end of Phase 3B (2026-12-17): backend 1032 passed and 0
+xfailed, with no warnings; frontend 406 passed; lint has no warnings; the
+build succeeds. (End of Phase 3A: 875 passed and 8 xfailed, 390 passed.
+End of Phase 2G.1: 866 passed, 390 passed.)
 
 Phase 3A added `backend/test_matching_baseline.py` and the offline
 evaluation in `backend/evaluation/` (see
@@ -26,9 +26,42 @@ cd backend
 venv/bin/python -m evaluation.run_baseline --check   # "baseline unchanged"
 ```
 
-The 8 xfailed tests are known gaps written as the behaviour we want
-(`xfail(strict=True)`). They are expected to fail until Phase 3 fixes them.
-When one starts passing, pytest reports it and its marker must be removed.
+In Phase 3A, 8 known gaps were written as strict xfail tests. Phase 3B
+fixed all eight and made them normal tests, so none remain. A future
+known gap should use the same pattern: `xfail(strict=True)`, with the
+behaviour we want as the assertion.
+
+Phase 3B added:
+
+- `backend/test_phase3b_reliability.py`:
+  - score policy boundaries;
+  - strict reply validation;
+  - evidence checks;
+  - injection flags;
+  - not-enough-information postings;
+  - removal of personal assumptions and quoting of eligibility statements;
+  - stale analyses and the recommendation status (user statuses and notes
+    kept);
+  - the analysis version;
+  - Dashboard agreement;
+  - concurrent reanalysis (409);
+  - the legacy endpoints.
+- `frontend/src/phase3b.test.js`:
+  - the analysis states on screen;
+  - the "Other saved" tab;
+  - the unverified and related claims;
+  - quoted eligibility;
+  - the outdated marker on the Dashboard;
+  - current-first sorting;
+  - the mobile notice when a job moves.
+- The evaluation writes `results/phase3b_results.json`. The Phase 3A
+  `baseline_results.json` is frozen, and its hash is pinned in a test.
+
+The browser screenshots for Phase 3B used a separate seeded backend (a
+temporary database, a fake AI with scripted answers per job, and outbound
+connections blocked). They are kept outside the repository, in
+`~/AI-Job-Agent-review/phase3b-screenshots-2026-12-17/`, which has its own
+README.
 
 Phase 2G.1 added:
 

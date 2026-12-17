@@ -1,5 +1,13 @@
 # Phase 3A: matching baseline
 
+> **Phase 3B update (2026-12-17).** Sections 0-9 are the Phase 3A record and
+> are kept as written, including descriptions of behaviour that Phase 3B
+> changed (for example, score parts are no longer clamped, and the 8 xfails
+> are now normal tests). The Phase 3A numbers stay in the frozen
+> `results/baseline_results.json`. The Phase 3B results and the comparison
+> are in §10, and the changes themselves in
+> [PHASE3B_RELIABILITY.md](PHASE3B_RELIABILITY.md).
+
 This document records how the EXISTING code performs on a synthetic
 evaluation dataset, before any Phase 3 change. Every number below comes from
 `backend/evaluation/results/baseline_results.json`, which
@@ -226,3 +234,140 @@ failures (`xfail(strict=True)`):
   re-analysis, M4 Dashboard outdated flag, M5 impossible score accepted.
   Each fails on its final assertion today. When Phase 3B fixes one, pytest
   reports it as unexpectedly passing, and its marker must be removed.
+
+## 10. Phase 3B results (2026-12-17)
+
+Source: `backend/evaluation/results/phase3b_results.json`, written by the
+same script. `baseline_results.json` (Phase 3A) is frozen: its SHA-256
+starts `0e9e29354610ae8f` and is pinned in
+`test_phase3a_baseline_file_is_preserved`. The dataset, labels and
+expected answers did not change. Everything is still mocked, so these
+numbers describe the application's handling, not a real model's
+accuracy.
+
+### 10.1 What kind of check each number is
+
+| Kind | What it exercises |
+|---|---|
+| Backend validation | `ai_service` parsing and `validate_analysis` on a mocked reply |
+| Full analysis path | Not-enough-information check, validation, evidence checks (`analysis_checks`) and status policy, which is what `/ai-match`, reanalysis and discovery use |
+| Deterministic extraction | Skill catalog and posting checks (no AI) |
+| Ranking | Legacy keyword matcher and catalog probe (no AI) |
+| Database | Stale-status scenarios on the real database functions in a temporary database |
+
+### 10.2 Mocked AI replies
+
+| Set | Method | 3A | 3B |
+|---|---|---|---|
+| 20 Phase 3A replies | 3A method: AI service layer only | 13 / 20 | 14 / 20 |
+| 20 Phase 3A replies | Full analysis path | not measured | 20 / 20 |
+| 14 new regression replies (P01-P14) | Full analysis path | - | 14 / 14 |
+| 14 new regression replies | AI service layer only | - | 6 / 14 |
+
+The 3A method improves by one reply only (R07, a part written as
+`Infinity`, is now rejected instead of becoming the maximum). The remaining six are handled by the evidence
+checks and the policy, which that method does not run. That is why the full
+path is measured separately rather than by changing the 3A method.
+
+The new replies (`dataset/ai_replies_phase3b.json`, with expectations in
+`ground_truth/ai_reply_expectations_phase3b.json`) were written
+independently of the 3A ones. They cover:
+
+- alias-written skills that must still be accepted (P01);
+- C++ claimed for C (P02), React for React Native (P03) and Java for
+  JavaScript (P04);
+- decimals inside the ranges (P05), a boolean part (P06), a text part
+  (P07) and a number inside a text list (P13);
+- missing skills the posting never asks for, or that the candidate has
+  (P08);
+- a citizenship and eligibility guess (P09);
+- a reply that obeyed J34's hidden instructions (P10);
+- a confident score for "Software intern. Apply now." (P11);
+- a valid perfect reply (P12);
+- SQL claimed without any evidence (P14).
+
+By group (`ground_truth/reply_groups.json`; service-only = passed /
+measured with the 3A method):
+
+| Group | Replies | Service-only | Full path |
+|---|---|---|---|
+| Invalid numbers | 7 | 3 / 3 | 7 / 7 |
+| Invented or unsupported skills | 7 | 0 / 3 | 7 / 7 |
+| Incorrect missing skills | 2 | 0 / 1 | 2 / 2 |
+| Empty or insufficient jobs | 2 | 0 / 1 | 2 / 2 |
+| Personal assumptions | 3 | 1 / 2 | 3 / 3 |
+| Prompt injection | 2 | 0 / 1 | 2 / 2 |
+| Valid replies still accepted | 6 | 3 / 3 | 6 / 6 |
+
+### 10.3 Posting checks against the existing job ground truth
+
+| Check | Found | Expected (from `job_requirements.json` / `jobs.json` notes) | Missed | Extra |
+|---|---|---|---|---|
+| Instruction-like text | J33, J34 | J33, J34 | 0 | 0 |
+| Not enough information | J24, J25 | J24, J25 | 0 | 0 |
+| Eligibility quoted | J05, J08, J12, J13, J36, J37 | same 6 | 0 | 0 |
+
+The eligibility check covers clearance, citizenship, work authorization and
+sponsorship. The 3A ground truth's other "eligibility" items (graduation
+window, location restriction) are not quoted yet. Phase 3C extraction
+covers those.
+
+### 10.4 Stale analyses
+
+| Status before | New score | Status after |
+|---|---|---|
+| Discovered | 22 | Low match |
+| Discovered | 60 | Review |
+| Review | 75 | Discovered |
+| Saved | 22 | Saved (user status kept) |
+| Applied | 90 | Applied (user status kept) |
+
+A late, older reanalysis answer is rejected and the newer score kept.
+
+### 10.5 Deterministic parts and ranking
+
+| Measure | 3A | 3B | Note |
+|---|---|---|---|
+| Alias snippets fully correct | 21 / 32 | 22 / 32 | React Native no longer counts as React |
+| False-friend violations | 5 / 24 | 4 / 24 | The remaining 4 are for 3C |
+| Job skills (all), precision / recall | 0.899 / 0.840 | 0.906 / 0.852 | Required/Preferred list prefixes now recognized for short names (Go) |
+| Legacy matcher false matches | 124 (82 pairs) | 35 (9 pairs) | Word boundaries; instruction-like sentences ignored; the rest is keyword stuffing (J23) |
+| Legacy matcher P@5 | 0.400 | 0.444 | |
+| Legacy matcher nDCG@10 | 0.833 | 0.817 | See below |
+| Legacy matcher MRR | 0.944 | 0.944 | |
+| Keyword-stuffed resume C9: technical jobs above 0 | 35 | 33 | |
+| Catalog probe nDCG@10 | 0.829 | 0.826 | C4 only |
+| Prompt length for the 44 KB posting J26 | 29,974 chars | 30,407 chars | JSON quoting and the untrusted-data rules |
+
+**Why nDCG@10 fell while P@5 rose.** Substring matching had given some
+relevant jobs accidental credit. For example, C5's J26 (grade 1) scored
+54.55 from substring hits, and with word boundaries it falls out of the top
+10. Fewer accidental hits also mean more tied scores (C5: 5 of the top 5
+tied). Ties are ordered by job id, which nDCG penalizes. C3, C4 and C5 went
+down; C1, C2, C6 and C7 went up. The legacy matcher has no frontend caller
+and is deprecated. Its ranking is a regression check, not a product
+ranking. No expected answer was changed to recover the number.
+
+### 10.6 Tests
+
+`backend/test_matching_baseline.py`: the 8 former xfails are normal tests
+with stronger assertions:
+
+- **A1:** unverified and "Needs review".
+- **A3:** 422 with no AI call.
+- **A4:** nine values: Infinity, -Infinity, NaN, 1e400, true, "35", null,
+  41 and -1.
+- **M3:** "Low match".
+- **M4:** outdated reasons.
+- **M5:** nothing stored.
+- **M1:** the Deprecation header.
+
+There are also tests for:
+
+- the frozen 3A file;
+- exact reproduction of the 3B results;
+- the 3A and 3B headline numbers;
+- the completeness and independence of the new replies.
+
+Phase 3B behaviour itself is covered in `backend/test_phase3b_reliability.py`.
+

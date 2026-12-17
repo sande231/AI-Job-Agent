@@ -480,7 +480,7 @@ def evaluate_ranking(candidates, jobs, requirements, grades):
     return {
         "legacy_keyword_matcher": {
             "where": "services/job_matcher.py analyze_job(), POST /match-job (no frontend caller)",
-            "formula": "match_percentage = matched_skills / profile_skills * 100, where a skill 'matches' if its lower-case name is a substring of the lower-case description",
+            "formula": "match_percentage = matched_skills / profile_skills * 100, where a skill 'matches' if the description names it as a whole word (catalog patterns, Phase 3B; Phase 3A used substring matching), ignoring sentences that look like instructions to an AI",
             **_ranking_metrics(legacy_scores, grades, "legacy keyword matcher"),
             "false_matches_total": sum(len(item["counted"]) for item in substring_false_matches),
             "pairs_with_false_matches": len(substring_false_matches),

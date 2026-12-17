@@ -1,10 +1,13 @@
 # AI Job Agent — Project Handoff
 
-> **Status (2026-12-17): Phase 3A (job matching and AI accuracy audit) is
-> complete** on `phase2-ui-redesign` (local only: not pushed, not merged),
-> waiting for the user's review. Phase 3B has NOT started. GitHub
-> publication is postponed by the user; nothing has been published. See the
-> "Phase 3A" section below and `docs/PHASE3_*.md`.
+> **Status (2026-12-17): Phase 3B (matching correctness, AI safeguards and
+> analysis reliability) is complete** on `phase2-ui-redesign` (local only:
+> not pushed, not merged), waiting for the user's review. Phase 3C has NOT
+> started. GitHub publication is postponed by the user; nothing has been
+> published. See the "Phase 3B" section below and
+> `docs/PHASE3B_RELIABILITY.md`.
+> Earlier status: **Phase 3A (job matching and AI accuracy audit)** was
+> approved by the user; see the "Phase 3A" section and `docs/PHASE3_*.md`.
 > Earlier status: **(2026-12-16): Phase 2G.1 is complete** and approved for
 > local development. See the "Phase 2G.1" and "Phase 2G" sections below,
 > `docs/RELEASE_NOTES_PHASE2.md` and, before any publication,
@@ -1940,6 +1943,91 @@ lists; Phase 3 ideas are in the same file. For the user to decide: the
 personal email address in older commits on `main`/`origin/main`
 (rewriting history needs a force push), and running `npm ci` in
 `frontend/` so the local Vite matches the lockfile (8.4.4).
+
+## Phase 3B (2026-12-17): matching correctness, AI safeguards, reliability
+
+Approved scope: fix the 8 Phase 3A failures and make the existing AI
+analysis safe and consistent, with no new matching engine (that is 3C+).
+Start: `7d082c3`, clean tree. The real database checksum was unchanged
+throughout (`ef8938cc34fe9533...`). No paid AI, no job API, no email:
+synthetic data, mocked replies and temporary databases only.
+
+Commits:
+
+- `0fb516d` strict validation and the separated request;
+- `08239df` evidence checks, injection flags, insufficient postings, score
+  policy, stale fixes and legacy endpoints;
+- `2dede1f` evaluation through the full path, plus 14 regression replies;
+- `54c985f` frontend analysis states;
+- `08c4b20` UI fixes found in the screenshots;
+- the docs commit after these.
+
+What changed (details: `docs/PHASE3B_RELIABILITY.md`):
+
+- **The 8 xfails are normal tests:** A1, A2, A3, A4, M1, M3, M4 and M5.
+- **Strict reply validation** (`ai_service.validate_analysis`):
+  - non-finite numbers, booleans, text numbers, out-of-range values and
+    wrong types are rejected, never clamped;
+  - the total is recalculated from the parts;
+  - a failure writes nothing and is not retried.
+- **Request:** rules in `instructions`; candidate and posting as JSON
+  untrusted data; a strict JSON schema; `store=False`.
+- **New services:**
+  - `services/match_policy.py`: 70 / 55 Strong / Moderate / Low, plus
+    statuses and `ANALYSIS_VERSION`;
+  - `services/posting_checks.py`: description quality,
+    instruction-like sentences, eligibility quotes;
+  - `services/analysis_checks.py`: claim categories, missing-skill
+    checks, reliability, removal of personal assumptions.
+- **Statuses:**
+  - Discovered and Review are "Recommended";
+  - Low match and Needs review are "Other saved" (a new frontend tab);
+  - user statuses are never changed by a reanalysis.
+- **DB:** four additive `discovered_jobs` columns (`analysis_version`,
+  `analysis_checks`, `analysis_issue`, `analysis_revision`). Older
+  analyses read as outdated with "earlier matching rules".
+- **Concurrency:** a per-job lock (409 `analysis_in_progress`) plus
+  compare-and-set on `analysis_revision` (409 `analysis_conflict`).
+- **Legacy:**
+  - `/match-job` uses word boundaries and has a Deprecation header;
+  - the deprecated interview-prep is guarded.
+
+  Both are kept; removal needs only moving their test uses and confirming
+  there are no outside callers.
+
+Evaluation (`backend/evaluation/results/phase3b_results.json`; the 3A file
+is frozen with its hash pinned):
+
+- mocked replies, 3A method: 14 / 20 (3A: 13);
+- full analysis path: 20 / 20, plus 14 / 14 on new independent replies;
+- posting checks match the existing ground truth exactly;
+- false friends 4 / 24 (3A: 5);
+- legacy false matches 35 (3A: 124);
+- legacy P@5 0.444 (0.40), nDCG@10 0.817 (0.833, explained in the
+  baseline doc §10.5), MRR 0.944.
+
+Results:
+
+- backend 1032 passed, 0 xfailed, no warnings;
+- frontend 406 passed;
+- oxlint 0;
+- build OK (main chunk 493.74 kB, gzip 145.59; CSS 168.84 kB);
+- `run_baseline --check`: unchanged.
+
+Screenshots: `~/AI-Job-Agent-review/phase3b-screenshots-2026-12-17/`
+(desktop and mobile, README inside).
+
+Known limits:
+
+- mocks only, so real-model accuracy is unmeasured;
+- evidence checks look at skills only (not project vs paid work, years or
+  seniority);
+- injection detection is pattern-based and is not immunity;
+- the thresholds are provisional.
+
+Next (not started, wait for approval): Phase 3C, covering skill
+normalization (4 remaining false friends), deterministic requirement
+extraction and keyword-stuffing resistance.
 
 ## Phase 3A (2026-12-17): job matching and AI accuracy audit
 

@@ -1,4 +1,4 @@
-# Matching evaluation (Phase 3A)
+# Matching evaluation (Phase 3A, extended in Phase 3B)
 
 A small, reusable, fully synthetic dataset for measuring how well AI Job
 Agent understands resumes and job postings and ranks jobs. Nothing in it
@@ -10,6 +10,7 @@ dataset/        what the app would see
   candidates.json    9 synthetic candidates: resume text (by section) + confirmed profile
   jobs.json          44 synthetic postings, including the difficult cases
   ai_replies.json    20 mocked AI replies to the job-analysis prompt
+  ai_replies_phase3b.json  14 independent regression replies (Phase 3B)
 ground_truth/   what a careful person expects, written by hand
   candidate_evidence.json      skills, education, roles (with kind), projects...
   job_requirements.json        required / preferred skills, years, degree,
@@ -19,8 +20,11 @@ ground_truth/   what a careful person expects, written by hand
   skill_alias_cases.json       32 alias and false-friend snippets
   preference_expectations.json what each candidate's preferences should flag
   ai_reply_expectations.json   how each mocked reply should be handled
+  ai_reply_expectations_phase3b.json  the same for the Phase 3B replies
+  reply_groups.json            which replies test which safeguard
 results/
-  baseline_results.json        output of run_baseline.py for the current code
+  baseline_results.json        Phase 3A results - FROZEN (hash pinned in a test)
+  phase3b_results.json         output of run_baseline.py for the current code
 dataset.py, metrics.py, run_baseline.py
 ```
 
@@ -49,6 +53,13 @@ and runs in a new temporary folder with `JOB_AGENT_TESTING=1`, so the real
 database cannot be opened. It cannot measure the real AI model's accuracy:
 see `docs/PHASE3_MATCHING_BASELINE.md`.
 
-When Phase 3B changes matching behaviour, `test_baseline_results_are_reproduced_exactly`
-fails. Rerun the script, review the difference in `results/baseline_results.json`
-and record it in the baseline document.
+The script writes `results/phase3b_results.json` and never touches the
+Phase 3A file. When matching behaviour changes,
+`test_current_results_are_reproduced_exactly` fails. Rerun the script,
+review the difference and record it in `docs/PHASE3_MATCHING_BASELINE.md`.
+Never change `ground_truth/` or the expected answers to improve a number.
+
+The `phase3b` section runs the mocked replies through the full analysis
+path (not-enough-information check, validation, evidence checks, status
+policy). It also checks the posting checks against the existing job
+ground truth, and stale-status scenarios in a temporary database.

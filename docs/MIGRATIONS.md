@@ -73,6 +73,20 @@ rewrites stored values. Uploads decided since Phase 2F keep only the
 file name, date and decision. The old texts are cleared when the user
 removes their resume from the Profile page.
 
+## Phase 3B columns
+
+`discovered_jobs` gained four additive columns:
+
+- `analysis_version` (TEXT);
+- `analysis_checks` (TEXT, JSON);
+- `analysis_issue` (TEXT, JSON);
+- `analysis_revision` (INTEGER NOT NULL DEFAULT 0).
+
+They are added by the same startup migration and checked by the populated
+upgrade tests. Existing rows keep their analysis. Rows without
+`analysis_version` read as outdated ("earlier matching rules") until the
+user reanalyzes them. Nothing is deleted or rewritten.
+
 ## Rules for new migrations
 
 - Add; don't change or remove. Never drop or rename a column that an
