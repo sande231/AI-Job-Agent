@@ -52,6 +52,10 @@ NOT_FOR_AI = [
     "Quokka Finance",
 ]
 
+# Phase 3B: a posting must say enough about the job to be analyzed
+# ("Python" alone is now "not enough information", with no AI call).
+REALISTIC_JOB_TEXT = "Build Python services and SQL reports for the analytics group, write tests and document the APIs."
+
 
 @pytest.fixture
 def uploaded(client):
@@ -188,7 +192,7 @@ def test_ai_features_use_the_edited_profile(uploaded, monkeypatch, route):
 
     if route == "ai-match":
         uploaded.post("/ai-match", json={
-            "title": "Intern", "company": "Example", "description": "Python",
+            "title": "Intern", "company": "Example", "description": REALISTIC_JOB_TEXT,
         })
     else:
         uploaded.post(f"/applications/{add_application()}/{route}")

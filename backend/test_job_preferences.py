@@ -248,7 +248,10 @@ def fake_requests(monkeypatch, pages):
     return calls
 
 
-def adzuna_result(title, url, location="Baltimore, Maryland", description="Hybrid role. Python."):
+# Phase 3B: the default posting says enough to be analyzed ("Hybrid role.
+# Python." alone is now "not enough information", with no AI call).
+def adzuna_result(title, url, location="Baltimore, Maryland",
+                  description="Hybrid role. Build Python services, write tests and review code with the backend group."):
     return {
         "title": title,
         "company": {"display_name": "Example Health"},
@@ -319,7 +322,14 @@ def test_live_discovery_with_preferences(uploaded, monkeypatch):
     assert len(prompts) == 1  # only the job that may fit was analyzed
     reasons = {job["job_url"]: job["reason"] for job in body["skipped_jobs"]}
     assert reasons["https://www.adzuna.com/land/ad/2"].startswith("Does not fit your preferences: The posting says Onsite")
-    assert reasons["https://www.adzuna.com/land/ad/3"] == "The posting has no description to analyze"
+    # Phase 3B: an empty posting is no longer skipped (lost) - it is kept
+    # for a manual look, with no score and still no AI call (see prompts).
+    # Until Phase 3B: skipped with "The posting has no description to analyze".
+    assert "https://www.adzuna.com/land/ad/3" not in reasons
+    empty_saved = next(job for job in body["saved_jobs"] if job["job_url"] == "https://www.adzuna.com/land/ad/3")
+    assert empty_saved["analysis_state"] == "insufficient_information"
+    assert empty_saved["status"] == "Needs review"
+    assert empty_saved["match_score"] is None and empty_saved["match_label"] is None
     assert body["search_plan"]["searches"][0]["where"] == "Baltimore, MD"
 
     saved = body["saved_jobs"][0]

@@ -1200,6 +1200,10 @@ DISCOVERED_JOB_COLUMNS = (
     "analysis_job_hash",
     "analysis_profile_hash",
     "search_details",
+    "analysis_version",
+    "analysis_checks",
+    "analysis_issue",
+    "analysis_revision",
 )
 
 ANALYSIS_COLUMNS = (
@@ -1217,7 +1221,14 @@ ANALYSIS_COLUMNS = (
     "analysis_resume_hash",
     "analysis_job_hash",
     "analysis_profile_hash",
+    "analysis_version",
+    "analysis_checks",
+    "analysis_issue",
 )
+
+# Discovered-job statuses the application sets itself. A status the user
+# chose (Saved, Applied, ...) is never replaced by an analysis.
+SYSTEM_DISCOVERED_STATUSES = ("Discovered", "Review", "Needs review", "Low match")
 
 
 def create_discovered_jobs_table():
@@ -1262,6 +1273,18 @@ def create_discovered_jobs_table():
         # How live discovery found the job (search, location, Adzuna
         # category / contract) - JSON, used for preference matching.
         ("search_details", "TEXT"),
+        # Phase 3B. Version of the matching rules the analysis was made
+        # with (services/match_policy.py ANALYSIS_VERSION; NULL = older).
+        ("analysis_version", "TEXT"),
+        # Results of the evidence checks (JSON: claim statuses, removed
+        # items, injection flag) - skill names only, no resume text.
+        ("analysis_checks", "TEXT"),
+        # Why there is no analysis: not enough information in the
+        # posting (JSON {kind, reason, at}).
+        ("analysis_issue", "TEXT"),
+        # Bumped by every analysis write, so an older AI answer that
+        # arrives late can never replace a newer one.
+        ("analysis_revision", "INTEGER NOT NULL DEFAULT 0"),
     ]
 
     for column_name, column_type in new_columns:
@@ -1288,6 +1311,9 @@ def _discovered_job_from_row(row):
 
     job["score_breakdown"] = _load_json_dict(job["score_breakdown"])
     job["search_details"] = _load_json_dict(job.get("search_details"))
+    job["analysis_checks"] = _load_json_dict(job.get("analysis_checks")) or None
+    job["analysis_issue"] = _load_json_dict(job.get("analysis_issue")) or None
+    job["analysis_revision"] = job.get("analysis_revision") or 0
 
     for column in DISCOVERED_JOB_JSON_LIST_COLUMNS:
         job[column] = _load_json_list(job[column])
@@ -1318,6 +1344,9 @@ def save_discovered_job_to_db(
     analysis_job_hash=None,
     analysis_profile_hash=None,
     search_details=None,
+    analysis_version=None,
+    analysis_checks=None,
+    analysis_issue=None,
 ):
     connection = get_connection()
     cursor = connection.cursor()
@@ -1345,9 +1374,12 @@ def save_discovered_job_to_db(
             analysis_resume_hash,
             analysis_job_hash,
             analysis_profile_hash,
-            search_details
+            search_details,
+            analysis_version,
+            analysis_checks,
+            analysis_issue
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     """, (
         title,
         company,
@@ -1371,6 +1403,9 @@ def save_discovered_job_to_db(
         analysis_job_hash,
         analysis_profile_hash,
         _to_json(search_details) if search_details else None,
+        analysis_version,
+        _to_json(analysis_checks),
+        _to_json(analysis_issue),
     ))
 
     connection.commit()
@@ -1439,6 +1474,10 @@ def update_discovered_job_status(
     return updated_rows
 
 
+class AnalysisConflict(Exception):
+    """The job's analysis changed after this request read it."""
+
+
 def update_discovered_job_analysis(
     job_id,
     match_score,
@@ -1455,16 +1494,32 @@ def update_discovered_job_analysis(
     analysis_resume_hash=None,
     analysis_job_hash=None,
     analysis_profile_hash=None,
+    analysis_version=None,
+    analysis_checks=None,
+    analysis_issue=None,
+    expected_revision=None,
+    system_status=None,
 ):
     """
     Replace the saved analysis of one job (all analysis columns at
     once). Callers must only pass a validated, successful analysis -
     see services/job_analysis.py.
+
+    expected_revision: the analysis_revision the caller read before the
+    AI call. If another analysis was saved meanwhile, nothing is written
+    and AnalysisConflict is raised (a late, older answer never replaces
+    a newer one).
+
+    system_status: the new recommendation status. It is applied only
+    while the job still has a system status (Discovered, Review, Needs
+    review, Low match); a status the user chose is never changed.
     """
     connection = get_connection()
     cursor = connection.cursor()
 
-    cursor.execute("""
+    placeholders = ", ".join("?" for _ in SYSTEM_DISCOVERED_STATUSES)
+
+    cursor.execute(f"""
         UPDATE discovered_jobs
         SET
             match_score = ?,
@@ -1480,8 +1535,17 @@ def update_discovered_job_analysis(
             analysis_model = ?,
             analysis_resume_hash = ?,
             analysis_job_hash = ?,
-            analysis_profile_hash = ?
+            analysis_profile_hash = ?,
+            analysis_version = ?,
+            analysis_checks = ?,
+            analysis_issue = ?,
+            analysis_revision = COALESCE(analysis_revision, 0) + 1,
+            status = CASE
+                WHEN ? IS NOT NULL AND status IN ({placeholders}) THEN ?
+                ELSE status
+            END
         WHERE id = ?
+          AND (? IS NULL OR COALESCE(analysis_revision, 0) = ?)
     """, (
         match_score,
         _to_json(score_breakdown),
@@ -1497,12 +1561,23 @@ def update_discovered_job_analysis(
         analysis_resume_hash,
         analysis_job_hash,
         analysis_profile_hash,
+        analysis_version,
+        _to_json(analysis_checks),
+        _to_json(analysis_issue),
+        system_status,
+        *SYSTEM_DISCOVERED_STATUSES,
+        system_status,
         job_id,
+        expected_revision,
+        expected_revision,
     ))
 
     connection.commit()
     updated_rows = cursor.rowcount
     connection.close()
+
+    if updated_rows == 0 and expected_revision is not None:
+        raise AnalysisConflict(job_id)
 
     return updated_rows
 

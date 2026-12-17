@@ -118,6 +118,12 @@ AI_REPLY = json.dumps({
 # Helpers
 # ---------------------------------------------------------
 
+
+# Phase 3B: a posting must say enough about the job to be analyzed
+# ("Python" alone is now "not enough information", with no AI call).
+REALISTIC_JOB_TEXT = "Build Python services and SQL reports for the analytics group, write tests and document the APIs."
+
+
 def make_pdf(lines):
     """A real PDF with one text line per item."""
     writer = PdfWriter()
@@ -226,7 +232,7 @@ def add_greenhouse_job():
     return database.save_discovered_job_to_db(
         title="Backend Intern",
         company="Example Tech",
-        description="Python, FastAPI",
+        description=REALISTIC_JOB_TEXT,
         location="Remote",
         job_url="https://boards.greenhouse.io/example/jobs/1",
         source="Test",
@@ -428,7 +434,7 @@ def test_ai_match_after_restart_no_longer_drops_contact_details(
     recording_ai(monkeypatch)
 
     assert client.post("/ai-match", json={
-        "title": "Intern", "company": "Example", "description": "Python",
+        "title": "Intern", "company": "Example", "description": REALISTIC_JOB_TEXT,
     }).status_code == 200
     assert client.post("/jobs/discover-and-save").status_code == 200
 
@@ -830,7 +836,7 @@ def test_every_endpoint_sees_the_same_profile(
     profile = client.get("/profile").json()
 
     matched = client.post("/ai-match", json={
-        "title": "Intern", "company": "Example", "description": "Python",
+        "title": "Intern", "company": "Example", "description": REALISTIC_JOB_TEXT,
     }).json()
 
     discovered = client.post("/jobs/discover-and-save").json()
@@ -840,7 +846,7 @@ def test_every_endpoint_sees_the_same_profile(
         "search_multiple_internship_categories",
         lambda results_per_category, **search: [{
             "title": "AI Intern", "company": "New Co",
-            "description": "Python", "location": "Remote",
+            "description": REALISTIC_JOB_TEXT, "location": "Remote",
             "job_url": "https://www.adzuna.com/details/9",
             "source": "Adzuna",
         }],
@@ -888,7 +894,7 @@ def test_ai_requests_never_contain_personal_details(
         "search_multiple_internship_categories",
         lambda results_per_category, **search: [{
             "title": "AI Intern", "company": "New Co",
-            "description": "Python", "location": "Remote",
+            "description": REALISTIC_JOB_TEXT, "location": "Remote",
             "job_url": "https://www.adzuna.com/details/9",
             "source": "Adzuna",
         }],
@@ -897,7 +903,7 @@ def test_ai_requests_never_contain_personal_details(
     calls = [
         ("post", "/ai-match", {
             "title": "Intern", "company": "Example",
-            "description": "Python",
+            "description": REALISTIC_JOB_TEXT,
         }),
         ("post", "/jobs/discover-and-save", None),
         ("post", "/jobs/live-discover-and-save", None),

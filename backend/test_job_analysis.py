@@ -122,7 +122,9 @@ def adzuna_job(**changes):
     job = {
         "title": "AI Engineering Intern",
         "company": "Example Labs",
-        "description": "Python, SQL and FastAPI for AI tools.",
+        # Phase 3B: mentions Kubernetes, because a missing skill is only
+        # kept when the posting asks for it (see ai_reply()).
+        "description": "Python, SQL and FastAPI for AI tools. Kubernetes is a plus.",
         "location": "Remote",
         "job_url": "https://www.adzuna.com/details/123",
         "source": "Adzuna",
@@ -176,7 +178,9 @@ def add_score_only_job(**changes):
     values = {
         "title": "Data Intern",
         "company": "Old Co",
-        "description": "SQL and dashboards",
+        # Phase 3B: enough text to be analyzed ("SQL and dashboards" alone
+        # is now "not enough information").
+        "description": "Build SQL queries and dashboards for the sales group and document weekly reporting steps.",
         "location": "Remote",
         "job_url": "https://www.adzuna.com/details/old",
         "source": "Adzuna",
@@ -909,9 +913,17 @@ def test_score_only_jobs_are_shown_honestly(
     assert score_only["recommendation"] is None
     assert score_only["explanation"] is None
     assert score_only["analyzed_at"] is None
-    assert score_only["analysis_outdated"] is None
+    # Phase 3B: until then this was None (unknown). A score saved before
+    # analysis versions existed is known to come from earlier matching
+    # rules, so it is shown as outdated - kept, never recalculated.
+    assert score_only["analysis_outdated"] is True
+    assert score_only["outdated_reasons"] == ["analysis_rules_changed"]
+    assert score_only["analysis_state"] == "outdated"
+    assert score_only["match_label"] == "Moderate match"
 
     assert jobs["ML Intern"]["analysis_status"] == "none"
+    assert jobs["ML Intern"]["analysis_state"] == "not_analyzed"
+    assert jobs["ML Intern"]["match_label"] is None
 
 
 def make_old_job_tables_in_client_db():
@@ -945,8 +957,11 @@ def test_analysis_saved_before_dates_were_tracked_has_unknown_age(
     job = client.get(f"/discovered-jobs/{job_id}").json()["job"]
 
     assert job["analysis_status"] == "complete"
-    assert job["analysis_outdated"] is None
-    assert job["outdated_reasons"] is None
+    # Phase 3B: until then None (unknown age). With no fingerprints the
+    # resume/profile/job comparison is still unknown, but the analysis
+    # is known to come from earlier matching rules (no version stored).
+    assert job["analysis_outdated"] is True
+    assert job["outdated_reasons"] == ["analysis_rules_changed"]
     assert job["improvement_suggestions"] == []
     assert job["explanation"] is None
 

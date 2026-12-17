@@ -1,28 +1,33 @@
-USER_SKILLS = [
-    "python",
-    "fastapi",
-    "javascript",
-    "react",
-    "machine learning",
-    "generative ai",
-    "git",
-    "github",
-    "docker",
-    "mysql"
-]
+"""
+Legacy keyword matcher behind POST /match-job (deprecated; no screen uses
+it - the app's match score comes from services/ai_service.py).
+
+Until Phase 3B this compared lower-cased substrings, so "Java" matched
+"JavaScript", "C" matched any word containing a "c", "R" matched almost
+every posting and "RAG" matched "storage". It now uses the same
+whole-word skill matching as the rest of the app
+(services/skill_catalog.text_supports_skill): known technologies by
+their catalog spellings and aliases ("C", "R" and "Go" only as list
+items), any other skill as a whole word.
+
+The response keeps its fields; "recommendation" now uses the app's one
+score policy (services/match_policy.py): Strong / Moderate / Low match.
+The percentage is the share of the given skills the text mentions - a
+keyword count, not a judgement of fit.
+"""
+
+from services.match_policy import category_label, match_category
+from services.skill_catalog import text_supports_skill
 
 
 def analyze_job(description: str, user_skills: list[str]):
-
-    description = description.lower()
+    description = description or ""
 
     matched_skills = []
     missing_skills = []
 
     for skill in user_skills:
-        skill_lower = skill.lower()
-
-        if skill_lower in description:
+        if isinstance(skill, str) and skill.strip() and text_supports_skill(description, skill.strip()):
             matched_skills.append(skill)
         else:
             missing_skills.append(skill)
@@ -31,22 +36,10 @@ def analyze_job(description: str, user_skills: list[str]):
         len(matched_skills) / len(user_skills)
     ) * 100
 
-    if match_percentage >= 80:
-        recommendation = "Strong Match"
-
-    elif match_percentage >= 60:
-        recommendation = "Good Match"
-
-    elif match_percentage >= 40:
-        recommendation = "Possible Match"
-
-    else:
-        recommendation = "Weak Match"
-
     return {
         "matched_skills": matched_skills,
         "missing_skills": missing_skills,
         "match_count": len(matched_skills),
         "match_percentage": round(match_percentage, 2),
-        "recommendation": recommendation
+        "recommendation": category_label(match_category(match_percentage)),
     }

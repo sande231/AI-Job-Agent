@@ -35,6 +35,7 @@ from config import (
 from errors import (
     BadRequestError,
     ConflictError,
+    ExternalServiceError,
     NotFoundError,
     ServiceNotConfiguredError,
     ValidationFailedError,
@@ -82,6 +83,9 @@ from services.ai_service import (
     generate_thank_you_note,
     suggest_profile_summary,
 )
+from services import match_policy
+from services.analysis_checks import verify_analysis, without_personal_assumptions
+from services.posting_checks import description_quality, eligibility_statements
 from services.ats_detector import detect_ats_platform
 from services.apply_adapters import get_adapter_for_url
 
@@ -196,6 +200,7 @@ from database.database import (
     update_discovered_job_status,
     update_discovered_job_analysis,
     update_discovered_job_description,
+    AnalysisConflict,
     update_application_notes,
     mark_application_applied,
     update_application_applied_date,
@@ -212,8 +217,14 @@ from services.application_lifecycle import (
     review_applications,
 )
 from services.job_analysis import (
+    ANALYSIS_COMPLETE,
+    ISSUE_INSUFFICIENT,
+    STATE_OUTDATED,
+    STATE_VALID,
     analysis_columns,
+    analysis_status,
     describe_job,
+    issue,
     find_job_for_application,
     fingerprint,
     is_current_analysis,
@@ -400,6 +411,59 @@ def guarded_materials(materials, profile, application):
     return result, [warning] if warning else []
 
 
+INTERVIEW_PREP_LISTS = (
+    "likely_interview_questions",
+    "technical_topics_to_review",
+    "project_talking_points",
+    "questions_to_ask_interviewer",
+    "preparation_advice",
+)
+
+
+def guarded_interview_preparation(preparation, profile, application):
+    """
+    The deprecated one-shot interview preparation with the same
+    protections as the other AI features (Phase 3B): only lists of text,
+    unsupported personal claims removed (claim_guard), and nothing about
+    visa, sponsorship, citizenship or other personal traits.
+    """
+    supported = candidate_text_for_ai(profile)
+    context = job_context_text(application)
+    removed = []
+    result = {}
+    assumptions = 0
+
+    for field in INTERVIEW_PREP_LISTS:
+        value = preparation.get(field)
+        lines = [item.strip() for item in value if isinstance(item, str) and item.strip()] if isinstance(value, list) else []
+        cleaned = []
+
+        for line in lines:
+            text, count = without_personal_assumptions(line)
+            assumptions += count
+            if text:
+                cleaned.append(text)
+
+        # Talking points and advice speak to the candidate ("you").
+        second_person = field in ("project_talking_points", "preparation_advice")
+        result[field], gone = guard_lines(cleaned, supported, context, second_person=second_person)
+        removed.extend(gone)
+
+    warnings = []
+    warning = replacement_warning(removed)
+
+    if warning:
+        warnings.append(warning)
+
+    if assumptions:
+        warnings.append(
+            "Removed text that made assumptions about personal circumstances "
+            "(such as visa or citizenship)."
+        )
+
+    return result, warnings
+
+
 def guarded_form_answers(answers, profile, application):
     """
     Suggested form answers without unsupported personal claims. Answers
@@ -434,6 +498,47 @@ def require_usable_ai_result(result):
         raise ai_response_unusable()
 
     return result
+
+
+def insufficient_description(quality):
+    """422: the posting says too little for a reliable match (no AI call)."""
+    return ValidationFailedError(
+        "This job description does not contain enough information for a "
+        "reliable match. " + quality["reason"] + " Nothing was sent to the AI.",
+        code="insufficient_job_description",
+    )
+
+
+def run_match_analysis(profile, title, company, description):
+    """
+    One AI match analysis (Phase 3B): the request separates rules from
+    the untrusted posting and candidate data, the answer is validated
+    strictly (services/ai_service.py) and its claims are checked against
+    the evidence (services/analysis_checks.py).
+
+    Returns (analysis, checks). On failure analysis["analysis_failed"] is
+    True and checks is None - never saved, never a score. Not retried.
+    """
+    analysis = analyze_resume_and_job(
+        resume_text_for_ai(profile),
+        description,
+        job_title=title,
+        company=company,
+    )
+
+    if analysis.get("analysis_failed"):
+        return analysis, None
+
+    return verify_analysis(analysis, profile, title, description)
+
+
+def system_status_for(analysis, checks):
+    """The recommendation status for a checked analysis (match_policy)."""
+    return match_policy.recommendation_status(
+        analysis.get("match_score"),
+        reliable=checks["reliable"],
+        needs_review=checks["injection_suspected"],
+    )
 
 
 def require_notification_email():
@@ -791,8 +896,16 @@ def create_profile(profile: Profile):
     }
 
 
-@app.post("/match-job")
-def match_job(request: MatchRequest):
+@app.post("/match-job", deprecated=True)
+def match_job(request: MatchRequest, response: Response):
+    """
+    Deprecated keyword matcher (no screen uses it). Whole-word skill
+    matching since Phase 3B; the app's match score is POST /ai-match and
+    the Discover Jobs analysis. Kept for older API clients.
+    """
+    response.headers["Deprecation"] = "true"
+    response.headers["Link"] = '</ai-match>; rel="successor-version"'
+
     if not request.profile.skills:
         raise ValidationFailedError(
             "Add at least one skill to the profile before matching.",
@@ -939,24 +1052,31 @@ def generate_interview_prep(application_id: int, response: Response):
     (GET /applications/{id}/interview-prep and the interview-questions
     endpoints) replaced it. Kept, unchanged, for any local script that
     may still call it; marked deprecated in the API docs and with a
-    Deprecation header. Planned for removal after Phase 2.
+    Deprecation header. Since Phase 3B its answer goes through the same
+    claim and privacy guard as the other AI features. Removal: see
+    docs/PHASE3B_RELIABILITY.md (legacy endpoints).
     """
     response.headers["Deprecation"] = "true"
     response.headers["Link"] = '</applications/{id}/interview-prep>; rel="successor-version"'
     application = require_application(application_id)
-    saved_resume_text = require_resume_text_for_ai()
+    saved_profile = require_candidate_profile()
 
     preparation = require_usable_ai_result(
         generate_interview_preparation(
-            resume_text=saved_resume_text,
+            resume_text=resume_text_for_ai(saved_profile),
             job_title=application["title"],
             company=application["company"],
             job_description=application["description"],
         )
     )
 
+    # Phase 3B: the same claim and privacy protections as every other AI
+    # feature (until then the AI's lists were returned as they came).
+    preparation, warnings = guarded_interview_preparation(preparation, saved_profile, application)
+
     return {
         "message": "Interview preparation generated successfully",
+        "warnings": warnings,
         "application_id": application_id,
         "title": application["title"],
         "company": application["company"],
@@ -1592,8 +1712,15 @@ def reanalyze_discovered_job(job_id: int, force: bool = False):
 
     context = analysis_context(profile)
 
-    # The saved analysis already matches this resume, profile and job
-    # description: return it instead of paying for the same AI call.
+    # Not enough information in the posting: no AI call, nothing changed.
+    quality = description_quality(job["title"], job["description"])
+
+    if not quality["sufficient"]:
+        raise insufficient_description(quality)
+
+    # The saved analysis already matches this resume, profile, job
+    # description and matching rules: return it instead of paying for
+    # the same AI call.
     if not force and is_current_analysis(
         job, **{k: v for k, v in context.items() if k != "preferences"}
     ):
@@ -1606,24 +1733,50 @@ def reanalyze_discovered_job(job_id: int, force: bool = False):
             "job": describe_saved_job(job_id, context),
         }
 
-    # A failed or empty AI answer raises 502 and does NOT touch the
-    # job's saved analysis.
-    analysis = require_usable_ai_result(
-        analyze_resume_and_job(
-            resume_text_for_ai(profile),
-            job["description"],
+    with one_job_analysis(job_id):
+        # What this request read; a newer analysis saved meanwhile (other
+        # tab) is never replaced by this one.
+        revision = job["analysis_revision"]
+        analysis, checks = run_match_analysis(
+            profile, job["title"], job["company"], job["description"],
         )
-    )
 
-    update_discovered_job_analysis(
-        job_id=job_id,
-        **analysis_columns(
-            analysis,
-            profile["resume_text"],
-            job["description"],
-            profile_hash=context["profile_hash"],
-        ),
-    )
+        # A failed or invalid AI answer raises 502 and does NOT touch the
+        # job at all: analysis, score, status and notes stay as they are.
+        if analysis.get("analysis_failed"):
+            raise ai_response_unusable()
+
+        # Claims the candidate's evidence does not support: never replace
+        # a complete analysis with it (nothing is written).
+        if not checks["reliable"] and analysis_status(job) == ANALYSIS_COMPLETE:
+            raise ExternalServiceError(
+                "Some claims in the new AI answer could not be verified "
+                "against your profile, so your previous analysis was kept. "
+                "You can try again later.",
+                code="ai_claims_unverified",
+            )
+
+        try:
+            update_discovered_job_analysis(
+                job_id=job_id,
+                expected_revision=revision,
+                # Recommendation recalculated (Discovered / Review / Low
+                # match / Needs review); a status the user chose is kept.
+                system_status=system_status_for(analysis, checks),
+                **analysis_columns(
+                    analysis,
+                    profile["resume_text"],
+                    job["description"],
+                    profile_hash=context["profile_hash"],
+                    checks=checks,
+                ),
+            )
+        except AnalysisConflict:
+            raise ConflictError(
+                "This job was analyzed again in another tab or window "
+                "while this request was running. The newer analysis was kept.",
+                code="analysis_conflict",
+            )
 
     return {
         "message": "Job reanalyzed successfully",
@@ -1742,11 +1895,21 @@ def upload_resume(
 def ai_match(job: Job):
     saved_profile = require_candidate_profile()
 
-    ai_analysis = require_usable_ai_result(
-        analyze_resume_and_job(
-            resume_text_for_ai(saved_profile),
-            job.description,
-        )
+    quality = description_quality(job.title, job.description)
+
+    if not quality["sufficient"]:
+        raise insufficient_description(quality)
+
+    analysis, checks = run_match_analysis(
+        saved_profile, job.title, job.company, job.description,
+    )
+    ai_analysis = require_usable_ai_result(analysis)
+
+    # No label for an analysis whose claims could not be verified.
+    category = (
+        match_policy.match_category(ai_analysis["match_score"])
+        if checks["reliable"]
+        else None
     )
 
     return {
@@ -1758,6 +1921,10 @@ def ai_match(job: Job):
         "company": job.company,
         "profile": public_profile(saved_profile),
         "ai_analysis": ai_analysis,
+        "analysis_checks": checks,
+        "match_category": category,
+        "match_label": match_policy.category_label(category),
+        "eligibility_statements": eligibility_statements(job.description),
     }
 
 
@@ -2201,6 +2368,25 @@ def discover_jobs_preview():
     }
 
 
+def save_insufficient_job(job, quality):
+    """
+    Keep a posting that says too little for a reliable match: saved for
+    a manual look ("Needs review"), with no score and no AI call - not
+    discarded, and not classified as a poor match.
+    """
+    return save_discovered_job_to_db(
+        title=job["title"],
+        company=job["company"],
+        description=job.get("description") or "",
+        location=job.get("location"),
+        job_url=job.get("job_url"),
+        source=job.get("source"),
+        status=match_policy.NEEDS_REVIEW,
+        search_details=job.get("search_details"),
+        analysis_issue=issue(ISSUE_INSUFFICIENT, quality["reason"]),
+    )
+
+
 @app.post("/jobs/discover-and-save")
 def discover_and_save_jobs():
     saved_profile = require_candidate_profile()
@@ -2227,9 +2413,15 @@ def discover_and_save_jobs():
 
             continue
 
-        analysis = analyze_resume_and_job(
-            saved_resume_text,
-            job["description"],
+        quality = description_quality(job["title"], job["description"])
+
+        if not quality["sufficient"]:
+            discovered_job_id = save_insufficient_job(job, quality)
+            saved_jobs.append(describe_saved_job(discovered_job_id, context))
+            continue
+
+        analysis, checks = run_match_analysis(
+            saved_profile, job["title"], job["company"], job["description"],
         )
 
         if analysis.get("analysis_failed"):
@@ -2240,12 +2432,12 @@ def discover_and_save_jobs():
 
             continue
 
-        match_score = analysis.get(
-            "match_score",
-            0,
-        )
+        match_score = analysis["match_score"]
+        status = system_status_for(analysis, checks)
 
-        if match_score >= 70:
+        # Sample jobs keep only strong matches - and any answer that
+        # needs a look (claims not verified), so it is not lost.
+        if match_score >= match_policy.STRONG_MIN or status == match_policy.NEEDS_REVIEW:
             discovered_job_id = save_discovered_job_to_db(
                 title=job["title"],
                 company=job["company"],
@@ -2253,12 +2445,13 @@ def discover_and_save_jobs():
                 location=job["location"],
                 job_url=job["job_url"],
                 source=job["source"],
-                status="Discovered",
+                status=status,
                 **analysis_columns(
                     analysis,
                     saved_profile["resume_text"],
                     job["description"],
                     profile_hash=context["profile_hash"],
+                    checks=checks,
                 ),
             )
 
@@ -2385,17 +2578,19 @@ def live_discover_and_save_jobs():
             })
             continue
 
-        if not (job.get("description") or "").strip():
-            skipped_jobs.append({
-                **job,
-                "reason": "The posting has no description to analyze",
-            })
+        # Too little information for a reliable match: kept for a manual
+        # look, with no score and no AI call (Phase 3B; until then an
+        # empty posting was skipped and a very short one was scored).
+        quality = description_quality(job["title"], job.get("description"))
+
+        if not quality["sufficient"]:
+            discovered_job_id = save_insufficient_job(job, quality)
+            saved_jobs.append(describe_saved_job(discovered_job_id, context))
             continue
 
-        # AI resume/job analysis
-        analysis = analyze_resume_and_job(
-            saved_resume_text,
-            job["description"],
+        # AI resume/job analysis, validated and checked against evidence
+        analysis, checks = run_match_analysis(
+            saved_profile, job["title"], job["company"], job["description"],
         )
 
         if analysis.get("analysis_failed"):
@@ -2405,21 +2600,16 @@ def live_discover_and_save_jobs():
             })
             continue
 
-        match_score = analysis.get(
-            "match_score",
-            0,
-        )
+        match_score = analysis["match_score"]
 
-        # 70-100 = Strong match
-        if match_score >= 70:
-            status = "Discovered"
+        # One score policy (services/match_policy.py):
+        # 70-100 Strong -> Discovered, 55-69 Moderate -> Review,
+        # 0-54 Low -> not kept. Claims that could not be verified ->
+        # Needs review; text that looks like instructions to an AI ->
+        # at most Review.
+        status = system_status_for(analysis, checks)
 
-        # 55-69 = Worth reviewing
-        elif match_score >= 55:
-            status = "Review"
-
-        # Below 55 = Skip
-        else:
+        if status == match_policy.LOW_MATCH:
             skipped_jobs.append({
                 **job,
                 "match_score": match_score,
@@ -2442,6 +2632,7 @@ def live_discover_and_save_jobs():
                 saved_profile["resume_text"],
                 job["description"],
                 profile_hash=context["profile_hash"],
+                checks=checks,
             ),
         )
 
@@ -2683,6 +2874,27 @@ def set_application_interview(
 # Applications with an interview AI request running now (one at a time).
 _interview_generating = set()
 _interview_generating_lock = threading.Lock()
+
+# Jobs whose analysis is being made right now (one request per job).
+_analysis_running = set()
+_analysis_running_lock = threading.Lock()
+
+
+@contextmanager
+def one_job_analysis(job_id):
+    with _analysis_running_lock:
+        if job_id in _analysis_running:
+            raise ConflictError(
+                "This job is already being analyzed. Wait for it to finish.",
+                code="analysis_in_progress",
+            )
+        _analysis_running.add(job_id)
+
+    try:
+        yield
+    finally:
+        with _analysis_running_lock:
+            _analysis_running.discard(job_id)
 
 INTERVIEW_TYPE_LABELS = {
     "phone_screen": "Phone screen",
@@ -3279,21 +3491,27 @@ def get_dashboard():
     discovered_jobs = get_discovered_jobs_from_db()
     applications = get_applications_from_db()
 
-    available_jobs = [
-        job
+    # The same descriptions Discover Jobs shows (state, label, outdated),
+    # so both pages agree. Only analyses with a score that can be
+    # trusted are ranked: current ones first, then outdated ones (marked
+    # as such). Not enough information / unverified / not analyzed jobs
+    # are never top jobs.
+    context = current_analysis_context()
+    ranked = [
+        describe_job(job, **context)
         for job in discovered_jobs
-        if job["status"] in {
-            "Discovered",
-            "Review",
-        }
+        if job["status"] in match_policy.RECOMMENDED_STATUSES
+    ]
+    ranked = [
+        job for job in ranked
+        if job["analysis_state"] in (STATE_VALID, STATE_OUTDATED)
     ]
 
     top_discovered_jobs = sorted(
-        available_jobs,
+        ranked,
         key=lambda job: (
-            job["match_score"]
-            if job["match_score"] is not None
-            else 0
+            job["analysis_state"] == STATE_VALID,
+            job["match_score"] if job["match_score"] is not None else -1,
         ),
         reverse=True,
     )[:5]

@@ -44,6 +44,7 @@ SKILLS = {
     "CSS": (("CSS3",), False),
     # Frontend
     "React": (("React.js", "ReactJS"), True),
+    "React Native": ((), False),
     "Next.js": (("NextJS",), False),
     "Vue.js": (("Vue", "VueJS"), True),
     "Angular": ((), True),
@@ -170,11 +171,23 @@ def _list_item_pattern(spelling):
     )
 
 
+# A name that is the start of a different, longer skill: "React" inside
+# "React Native" is not React (Phase 3B).
+NOT_FOLLOWED_BY = {
+    "React": r"\s+Native\b",
+}
+
+
 def _patterns_for(name, aliases, case_sensitive):
-    patterns = [
-        _list_item_pattern(name) if name in LIST_ONLY
-        else _pattern(name, case_sensitive)
-    ]
+    if name in LIST_ONLY:
+        main = _list_item_pattern(name)
+    elif name in NOT_FOLLOWED_BY:
+        base = _pattern(name, case_sensitive)
+        main = re.compile(base.pattern + "(?!" + NOT_FOLLOWED_BY[name] + ")", base.flags)
+    else:
+        main = _pattern(name, case_sensitive)
+
+    patterns = [main]
     patterns += [_pattern(alias, case_sensitive) for alias in aliases]
     return patterns
 

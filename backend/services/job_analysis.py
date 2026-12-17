@@ -18,6 +18,8 @@ import re
 from datetime import datetime, timezone
 
 from services.job_preferences import posting_facts, preference_fit
+from services.match_policy import ANALYSIS_VERSION, category_label, match_category
+from services.posting_checks import eligibility_statements
 
 
 # Statuses reported for a discovered job's saved analysis.
@@ -28,6 +30,22 @@ ANALYSIS_NONE = "none"              # nothing saved
 RESUME_CHANGED = "resume_changed"
 JOB_DESCRIPTION_CHANGED = "job_description_changed"
 PROFILE_CHANGED = "profile_changed"
+RULES_CHANGED = "analysis_rules_changed"
+
+# What the user sees about a job's analysis (Phase 3B), one of:
+STATE_NOT_ANALYZED = "not_analyzed"
+STATE_VALID = "valid"
+STATE_INSUFFICIENT = "insufficient_information"
+# STATE_FAILED is not stored: the screen shows it after a request
+# returned an error (services/ai_service.py never saves a failed answer).
+STATE_FAILED = "failed"
+STATE_OUTDATED = "outdated"
+STATE_UNVERIFIED = "unverified"
+
+# analysis_issue kind (stored JSON {kind, reason, at}). A failed or
+# unverified AI answer is never stored at all: the request returns an
+# error and the job is left exactly as it was.
+ISSUE_INSUFFICIENT = "insufficient_information"
 
 FINGERPRINT_COLUMNS = (
     "analysis_resume_hash",
@@ -73,13 +91,14 @@ def is_usable_analysis(analysis):
 
 
 def analysis_columns(
-    analysis, resume_text, job_description, profile_hash=None,
+    analysis, resume_text, job_description, profile_hash=None, checks=None,
 ):
     """
     The database values for a usable analysis, ready to pass to
     save_discovered_job_to_db() or update_discovered_job_analysis().
     Raises ValueError for anything else, so a failed or empty answer
-    can never be written over a saved analysis.
+    can never be written over a saved analysis. checks: the evidence
+    checks (services/analysis_checks.py), stored with it.
     """
     if not is_usable_analysis(analysis):
         raise ValueError("Refusing to save an unusable AI analysis")
@@ -101,7 +120,15 @@ def analysis_columns(
         "analysis_resume_hash": fingerprint(resume_text),
         "analysis_job_hash": fingerprint(job_description),
         "analysis_profile_hash": profile_hash,
+        "analysis_version": ANALYSIS_VERSION,
+        "analysis_checks": checks,
+        "analysis_issue": None,
     }
+
+
+def issue(kind, reason):
+    """A stored note on why there is no (new) analysis."""
+    return {"kind": kind, "reason": reason, "at": now_utc()}
 
 
 def analysis_status(job):
@@ -132,9 +159,12 @@ def outdated_reasons(
     """
     resume_hash = job.get("analysis_resume_hash")
     job_hash = job.get("analysis_job_hash")
+    # Made with earlier matching rules (or before versions were stored):
+    # known to be outdated even when nothing else can be compared.
+    rules_changed = job.get("analysis_version") != ANALYSIS_VERSION
 
     if not resume_hash or not job_hash or current_resume_text is None:
-        return None
+        return [RULES_CHANGED] if rules_changed else None
 
     reasons = []
 
@@ -146,6 +176,9 @@ def outdated_reasons(
 
     if _profile_changed(job, profile_hash, profile_updated_at):
         reasons.append(PROFILE_CHANGED)
+
+    if rules_changed:
+        reasons.append(RULES_CHANGED)
 
     return reasons
 
@@ -191,7 +224,7 @@ def describe_job(
         outdated_reasons(
             job, current_resume_text, profile_hash, profile_updated_at,
         )
-        if status == ANALYSIS_COMPLETE
+        if status != ANALYSIS_NONE
         else None
     )
 
@@ -200,11 +233,47 @@ def describe_job(
         None if reasons is None else len(reasons) > 0
     )
 
+    state = analysis_state(job, status, reasons)
+    described["analysis_state"] = state
+    # One score policy (services/match_policy.py). No label at all for a
+    # missing, failed, insufficient or unverified analysis.
+    category = (
+        match_category(job.get("match_score"))
+        if state in (STATE_VALID, STATE_OUTDATED)
+        else None
+    )
+    described["match_category"] = category
+    described["match_label"] = category_label(category)
+    described["analysis_checks"] = job.get("analysis_checks") or None
+    described["analysis_issue"] = job.get("analysis_issue") or None
+    # What the posting itself says about sponsorship, authorization,
+    # citizenship or clearance - quoted, never inferred about anyone.
+    described["eligibility_statements"] = eligibility_statements(job.get("description"))
+
     # match / conflict / unknown per job preference (never guessed).
     described["preference_fit"] = preference_fit(job, preferences or {})
     described["posting_facts"] = posting_facts(job)
 
     return described
+
+
+def analysis_state(job, status, reasons):
+    """One of the STATE_* values (see describe_job)."""
+    issue_kind = (job.get("analysis_issue") or {}).get("kind")
+    checks = job.get("analysis_checks") or {}
+
+    if status == ANALYSIS_NONE:
+        if issue_kind == ISSUE_INSUFFICIENT:
+            return STATE_INSUFFICIENT
+        return STATE_NOT_ANALYZED
+
+    if checks.get("reliable") is False:
+        return STATE_UNVERIFIED
+
+    if reasons:
+        return STATE_OUTDATED
+
+    return STATE_VALID
 
 
 def is_current_analysis(
@@ -216,6 +285,7 @@ def is_current_analysis(
     """
     return (
         analysis_status(job) == ANALYSIS_COMPLETE
+        and (job.get("analysis_checks") or {}).get("reliable") is not False
         and outdated_reasons(
             job, current_resume_text, profile_hash, profile_updated_at,
         ) == []

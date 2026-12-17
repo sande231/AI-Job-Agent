@@ -1,24 +1,26 @@
 """
-Phase 3A: matching and AI accuracy baseline.
+Phase 3A: matching and AI accuracy baseline (updated in Phase 3B).
 
 1. The synthetic evaluation dataset (backend/evaluation/) is complete,
    free of personal details, and kept apart from its ground truth.
-2. The baseline numbers in evaluation/results/baseline_results.json are
-   reproduced exactly by the existing code. Any change to matching
-   behaviour shows up here, so Phase 3B must regenerate the file on
-   purpose (venv/bin/python -m evaluation.run_baseline) and explain the
-   difference.
+2. The Phase 3A results (evaluation/results/baseline_results.json) are
+   frozen - their hash is pinned. The current code's results
+   (evaluation/results/phase3b_results.json) are reproduced exactly, so
+   any change to matching behaviour shows up here and must be
+   regenerated on purpose (venv/bin/python -m evaluation.run_baseline)
+   and explained in docs/PHASE3_MATCHING_BASELINE.md.
 3. Protections that exist today and must be kept.
-4. Known gaps found by the audit, written as the behaviour we want and
-   marked xfail(strict=True). They fail today by design; when Phase 3B
-   fixes one, its test starts passing, pytest reports it, and the xfail
-   marker must be removed. Each names its finding in
-   docs/PHASE3_CURRENT_SYSTEM_AUDIT.md.
+4. The eight known gaps found by the Phase 3A audit (A1-A4, M1, M3-M5).
+   In Phase 3A they were xfail(strict=True); Phase 3B fixed all eight
+   and they are normal tests now, each naming its finding in
+   docs/PHASE3_CURRENT_SYSTEM_AUDIT.md. Edge cases around each fix are
+   in test_phase3b_reliability.py.
 
 Safety: temp databases, synthetic data, fake AI (conftest.py blocks
 OpenAI, Adzuna and Gmail), no network.
 """
 
+import hashlib
 import json
 import math
 import re
@@ -27,7 +29,6 @@ from pathlib import Path
 import pytest
 
 from evaluation import dataset
-import hashlib
 
 from evaluation.run_baseline import BASELINE_3A_PATH, RESULTS_PATH, run
 from services import ai_service
@@ -222,7 +223,7 @@ def test_dashboard_top_jobs_are_the_highest_saved_scores(client):
 # 4. Known gaps (expected to fail until Phase 3B fixes them)
 # ---------------------------------------------------------
 
-@pytest.mark.xfail(strict=True, reason="Finding A1: AI-claimed matching skills are not checked against the resume")
+# Finding A1 (Phase 3A xfail, fixed in Phase 3B).
 def test_ai_invented_matching_skill_is_not_saved(client, monkeypatch, main_module):
     upload(client, FULL_RESUME)
     fake_adzuna(monkeypatch, main_module, [adzuna_job()])
@@ -231,6 +232,11 @@ def test_ai_invented_matching_skill_is_not_saved(client, monkeypatch, main_modul
     saved = client.post("/jobs/live-discover-and-save").json()["saved_jobs"][0]
 
     assert "Kubernetes" not in saved["matching_skills"]
+    # Not just hidden: the analysis is marked unverified, without a label
+    # and not recommended.
+    assert saved["analysis_state"] == "unverified"
+    assert saved["match_label"] is None
+    assert saved["status"] == "Needs review"
 
 
 # Finding A2 (Phase 3A xfail, fixed in Phase 3B).
@@ -269,14 +275,16 @@ def test_analysis_request_separates_rules_from_data_and_requires_the_schema(monk
     assert request["store"] is False
 
 
-@pytest.mark.xfail(strict=True, reason="Finding A3: a posting with no description is still sent to the AI by /ai-match")
+# Finding A3 (Phase 3A xfail, fixed in Phase 3B).
 def test_empty_posting_is_not_scored(client, monkeypatch):
     upload(client, FULL_RESUME)
     prompts = fake_ai(monkeypatch)
 
-    client.post("/ai-match", json={"title": "Software Engineer", "company": "Example Co", "description": "   "})
+    response = client.post("/ai-match", json={"title": "Software Engineer", "company": "Example Co", "description": "   "})
 
     assert prompts == []
+    assert response.status_code == 422
+    assert response.json()["error"]["code"] == "insufficient_job_description"
 
 
 # Finding A4 (Phase 3A xfail, fixed in Phase 3B).
@@ -290,7 +298,7 @@ def test_impossible_score_parts_are_rejected(value):
     assert result["match_score"] is None
 
 
-@pytest.mark.xfail(strict=True, reason="Finding M3: reanalysis never updates the Discovered / Review status")
+# Finding M3 (Phase 3A xfail, fixed in Phase 3B).
 def test_reanalysis_with_a_low_score_moves_the_job_out_of_recommendations(client, monkeypatch, main_module):
     job_id = discover_one(client, monkeypatch, main_module)  # score 80: Discovered
     low = {"technical_skills": 10, "experience_projects": 5, "education": 5, "role_relevance": 2, "preferred_qualifications": 0}
@@ -300,9 +308,11 @@ def test_reanalysis_with_a_low_score_moves_the_job_out_of_recommendations(client
 
     assert job["match_score"] == 22
     assert job["status"] != "Discovered"
+    assert job["status"] == "Low match"
+    assert job["match_label"] == "Low match"
 
 
-@pytest.mark.xfail(strict=True, reason="Finding M4: the Dashboard's top jobs carry no outdated flag")
+# Finding M4 (Phase 3A xfail, fixed in Phase 3B).
 def test_dashboard_top_jobs_say_when_an_analysis_is_outdated(client, monkeypatch, main_module):
     from test_candidate_profile import version_of
 
@@ -316,19 +326,23 @@ def test_dashboard_top_jobs_say_when_an_analysis_is_outdated(client, monkeypatch
     top = client.get("/dashboard").json()["top_discovered_jobs"][0]
 
     assert top.get("analysis_outdated") is True
+    assert top["outdated_reasons"] == ["resume_changed"]
 
 
-@pytest.mark.xfail(strict=True, reason="Finding M5: POST /discovered-jobs stores any client-supplied match score")
+# Finding M5 (Phase 3A xfail, fixed in Phase 3B).
 def test_saving_a_job_rejects_an_impossible_match_score(client):
+    from database import database
+
     response = client.post("/discovered-jobs", json={
         "title": "Data Intern", "company": "Example Co", "description": "SQL",
         "match_score": 500, "status": "Discovered",
     })
 
     assert response.status_code == 422
+    assert database.get_discovered_jobs_from_db() == []
 
 
-@pytest.mark.xfail(strict=True, reason="Finding M1: the legacy keyword matcher counts 'Java' inside 'JavaScript'")
+# Finding M1 (Phase 3A xfail, fixed in Phase 3B).
 def test_legacy_matcher_does_not_count_java_for_a_javascript_job(client):
     response = client.post("/match-job", json={
         "profile": {"name": "Synthetic Candidate", "education": "", "career_goal": "", "skills": ["Java"]},
@@ -336,3 +350,4 @@ def test_legacy_matcher_does_not_count_java_for_a_javascript_job(client):
     })
 
     assert response.json()["matched_skills"] == []
+    assert response.headers["Deprecation"] == "true"

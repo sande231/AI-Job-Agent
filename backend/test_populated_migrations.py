@@ -429,6 +429,14 @@ def check_api_reads(client, before, profile_kind):
                  "/discovered-jobs", "/profile/completeness", "/applications/status-review"):
         assert client.get(path).status_code == 200, path
 
+    # Phase 3B: older analyses read back safely - kept, and marked as made
+    # with earlier matching rules (never shown as a fresh recommendation).
+    for job in client.get("/discovered-jobs").json()["jobs"]:
+        assert job["analysis_state"] in {"not_analyzed", "valid", "insufficient_information", "outdated", "unverified"}
+        if job["match_score"] is not None:
+            assert job["analysis_state"] == "outdated", job["id"]
+            assert "analysis_rules_changed" in job["outdated_reasons"]
+
     interviews = client.get("/interviews").json()
     interview_ids = {item["id"] for item in interviews["applications"]}
     # Status Interview or a saved date (in any legacy format) is never dropped.

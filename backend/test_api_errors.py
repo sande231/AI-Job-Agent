@@ -63,6 +63,12 @@ GOOD_ANALYSIS = {
 # block_external_services (autouse) and client come from conftest.py.
 
 
+
+# Phase 3B: a posting must say enough about the job to be analyzed
+# ("Python" alone is now "not enough information", with no AI call).
+REALISTIC_JOB_TEXT = "Build Python services and SQL reports for the analytics group, write tests and document the APIs."
+
+
 def fake_ai(monkeypatch, ai_text):
     responses = SimpleNamespace(
         create=lambda **kwargs: SimpleNamespace(output_text=ai_text)
@@ -129,7 +135,9 @@ def add_discovered_job(
     return database.save_discovered_job_to_db(
         title="Backend Intern",
         company="Example Tech",
-        description="Python, FastAPI",
+        # Phase 3B: enough text to be analyzed ("Python, FastAPI" alone is
+        # now "not enough information", with no AI call).
+        description="Build Python and FastAPI services, write tests and document the endpoints for the platform group.",
         location="Remote",
         job_url=job_url,
         source="Test",
@@ -628,7 +636,7 @@ def test_ai_match_with_unusable_ai_answer_is_502(client, monkeypatch):
         client.post("/ai-match", json={
             "title": "Intern",
             "company": "Example",
-            "description": "Python",
+            "description": REALISTIC_JOB_TEXT,
         }),
         502,
         "ai_response_invalid",
@@ -938,7 +946,7 @@ def test_live_discovery_skips_jobs_whose_ai_analysis_failed(
         lambda results_per_category, **search: [{
             "title": "AI Intern",
             "company": "Example Tech",
-            "description": "Python",
+            "description": REALISTIC_JOB_TEXT,
             "location": "Remote",
             "job_url": "https://www.adzuna.com/details/1",
             "source": "Adzuna",
