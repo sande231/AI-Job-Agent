@@ -166,7 +166,7 @@
 .tone-ai {
   --badge-bg: var(--color-ai-soft);
   --badge-border: var(--color-ai-border);
-  --badge-text: #6d28d9;
+  --badge-text: var(--color-ai-strong);
 }
 
 /* ---------- Cards ---------- */
@@ -429,7 +429,7 @@ button.ui-stat-card:focus-visible {
   gap: 4px;
   padding: 2px 0;
   border: none;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   background: none;
   color: var(--color-primary);
   font: inherit;

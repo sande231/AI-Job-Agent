@@ -35,9 +35,13 @@ export function ProfileHeader({ profile, loading, onOpen }) {
       <div className="profile-header-actions">
         <Button icon={Pencil} onClick={() => onOpen("personal")}>Edit profile</Button>
         <Button icon={UploadCloud} onClick={() => onOpen("resume")}>Upload resume</Button>
-        <Button icon={Eye} onClick={() => onOpen("resume", { preview: true })} disabled={!profile?.has_resume}>
-          Preview resume text
-        </Button>
+        {/* Only offered when there is text to preview (no unexplained
+            disabled button; Upload resume is right beside it). */}
+        {profile?.has_resume && (
+          <Button icon={Eye} onClick={() => onOpen("resume", { preview: true })}>
+            Preview resume text
+          </Button>
+        )}
       </div>
     </header>
   );

@@ -273,7 +273,7 @@
 .profile-link-button:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
 }
 
 .profile-block-title {

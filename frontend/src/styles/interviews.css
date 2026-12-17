@@ -240,10 +240,10 @@
   min-width: 0;
   padding: 2px 6px;
   border-left: 3px solid var(--color-primary);
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   background: var(--color-primary-soft);
   color: var(--color-primary-active);
-  font-size: 11px;
+  font-size: var(--text-2xs);
   line-height: 1.25;
   text-align: left;
 }
@@ -282,7 +282,7 @@
 
 .iv-chip-more {
   color: var(--color-text-secondary);
-  font-size: 11px;
+  font-size: var(--text-2xs);
   font-weight: 600;
 }
 
@@ -508,7 +508,7 @@
 }
 
 .iv-card-open:focus-visible {
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   outline: none;
   box-shadow: var(--focus-ring);
 }
@@ -894,7 +894,7 @@
 
 .btn.is-ai .credit-badge {
   margin-left: 4px;
-  font-size: 11px;
+  font-size: var(--text-2xs);
 }
 
 .iq-add-form {
@@ -983,7 +983,7 @@
 }
 
 .iq-toggle:focus-visible {
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   outline: none;
   box-shadow: var(--focus-ring);
 }
@@ -1061,7 +1061,7 @@
   align-items: center;
   gap: 6px;
   margin: 0;
-  color: #6d28d9;
+  color: var(--color-ai-strong);
   font-weight: 700;
 }
 
@@ -1109,7 +1109,7 @@
   align-items: center;
   gap: 6px;
   margin: 0;
-  color: #6d28d9;
+  color: var(--color-ai-strong);
   font-weight: 700;
 }
 
