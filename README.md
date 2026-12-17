@@ -531,7 +531,7 @@ http://127.0.0.1:8000/docs
 ## Running the Tests
 
 ```bash
-cd backend && python -m pytest -q      # 866 tests
+cd backend && python -m pytest -q      # 875 passed, 8 xfailed (known gaps)
 cd frontend && npm test && npm run lint # 390 tests
 ```
 
@@ -548,6 +548,9 @@ The backend tests never touch the real database or call OpenAI, Adzuna or Gmail.
 - [docs/PREFERENCES.md](docs/PREFERENCES.md): what each job preference does
 - [docs/RELEASE_NOTES_PHASE2.md](docs/RELEASE_NOTES_PHASE2.md): Phase 2 changes, known limitations and Phase 3 ideas
 - [docs/PUBLISHING.md](docs/PUBLISHING.md): how to publish to GitHub without exposing a private email address
+- [docs/PHASE3_CURRENT_SYSTEM_AUDIT.md](docs/PHASE3_CURRENT_SYSTEM_AUDIT.md): how job matching works today (Phase 3A audit)
+- [docs/PHASE3_MATCHING_BASELINE.md](docs/PHASE3_MATCHING_BASELINE.md): measured baseline on synthetic data
+- [docs/PHASE3_IMPLEMENTATION_PLAN.md](docs/PHASE3_IMPLEMENTATION_PLAN.md): proposed Phase 3 architecture and order
 - [PROJECT_HANDOFF.md](PROJECT_HANDOFF.md): detailed development log
 
 ---

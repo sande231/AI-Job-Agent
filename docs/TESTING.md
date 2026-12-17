@@ -12,9 +12,23 @@ npm run lint      # oxlint
 npm run build     # also catches import and syntax errors
 ```
 
-Results at the end of Phase 2G.1 (2026-12-16): backend 866 passed with
-no warnings; frontend 390 passed; lint has no warnings; the build
-succeeds.
+Results at the end of Phase 3A (2026-12-17): backend 875 passed and 8
+xfailed (expected failures, see below) with no warnings; frontend 390
+passed; lint has no warnings; the build succeeds. (End of Phase 2G.1:
+866 passed, 390 passed.)
+
+Phase 3A added `backend/test_matching_baseline.py` and the offline
+evaluation in `backend/evaluation/` (see
+[PHASE3_MATCHING_BASELINE.md](PHASE3_MATCHING_BASELINE.md)):
+
+```bash
+cd backend
+venv/bin/python -m evaluation.run_baseline --check   # "baseline unchanged"
+```
+
+The 8 xfailed tests are known gaps written as the behaviour we want
+(`xfail(strict=True)`). They are expected to fail until Phase 3 fixes them.
+When one starts passing, pytest reports it and its marker must be removed.
 
 Phase 2G.1 added:
 

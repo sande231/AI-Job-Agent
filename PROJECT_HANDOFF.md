@@ -1,10 +1,14 @@
 # AI Job Agent — Project Handoff
 
-> **Status (2026-12-16): Phase 2G.1 is complete** on `phase2-ui-redesign`
-> (local only: not pushed, not merged), waiting for the user's review.
-> Phase 3 has NOT started, and nothing has been published. See the
-> "Phase 2G.1" and "Phase 2G" sections below, `docs/RELEASE_NOTES_PHASE2.md`
-> and, before any publication, `docs/PUBLISHING.md`.
+> **Status (2026-12-17): Phase 3A (job matching and AI accuracy audit) is
+> complete** on `phase2-ui-redesign` (local only: not pushed, not merged),
+> waiting for the user's review. Phase 3B has NOT started. GitHub
+> publication is postponed by the user; nothing has been published. See the
+> "Phase 3A" section below and `docs/PHASE3_*.md`.
+> Earlier status: **(2026-12-16): Phase 2G.1 is complete** and approved for
+> local development. See the "Phase 2G.1" and "Phase 2G" sections below,
+> `docs/RELEASE_NOTES_PHASE2.md` and, before any publication,
+> `docs/PUBLISHING.md`.
 > Earlier status: **(2026-12-15): Phase 1 is complete** on the local branch
 > `safety-fixes` (not pushed, not merged). Start with §30, "Phase 1
 > complete": results, test rules, review findings and the proposed
@@ -1936,6 +1940,53 @@ lists; Phase 3 ideas are in the same file. For the user to decide: the
 personal email address in older commits on `main`/`origin/main`
 (rewriting history needs a force push), and running `npm ci` in
 `frontend/` so the local Vite matches the lockfile (8.4.4).
+
+## Phase 3A (2026-12-17): job matching and AI accuracy audit
+
+Approved scope: investigate and measure, without replacing the matching
+algorithm or the UI. Start: `778c1a7`, clean tree. No production code
+changed. The real database checksum was unchanged throughout
+(`ef8938cc34fe9533...`). No paid AI, no job API, no email: synthetic data
+and mocked replies only.
+
+Deliverables:
+
+- `docs/PHASE3_CURRENT_SYSTEM_AUDIT.md`: the workflow, the actual scoring
+  formula, files, endpoints and tables, the preference matrix, resume and
+  posting understanding, findings M1-M9, A1-A7, R1-R5, J1-J5, privacy, and
+  the deprecated interview-prep endpoint (recommendation: remove early in
+  Phase 3, after moving its 4 test uses; not removed).
+- `docs/PHASE3_MATCHING_BASELINE.md`: measured numbers and 15 examples of
+  incorrect or misleading behaviour.
+- `docs/PHASE3_IMPLEMENTATION_PLAN.md`: deterministic, evidence-based
+  matching with AI only for optional, validated extraction and on-request
+  explanations; ordered steps 3B-3F with measurable targets.
+- `backend/evaluation/`: 9 synthetic candidates, 44 synthetic jobs, 20
+  mocked AI replies (`dataset/`); hand-written ground truth kept separate
+  (`ground_truth/`); `run_baseline.py` (offline, no network, temp folder) and
+  `results/baseline_results.json`.
+- `backend/test_matching_baseline.py`: 9 tests (dataset, separation,
+  privacy, exact reproduction of the baseline, protections to keep) and 8
+  strict-xfail known gaps (A1-A4, M1, M3-M5).
+
+Key facts for Phase 3B:
+
+- The live match score is 100% AI: `clean_analysis` only clamps and sums the
+  5 parts. No deterministic evidence; the AI's skill lists are saved
+  unchecked.
+- The job text goes into the prompt unmarked (injection reaches the model).
+  Empty postings can be scored via `/ai-match`. Infinity counts as full
+  marks.
+- Re-analysis never updates Discovered / Review. The Dashboard has no
+  outdated flag. `POST /discovered-jobs` stores any score.
+- 4 of 9 preferences do nothing (experience level, preferred technologies,
+  excluded keywords, career areas); no preference affects score or ranking.
+- Baseline: resume skills P 1.00 / R 0.97 (clean lists); alias recall
+  24/30; 5/24 false-friend errors; roles 11/15; projects 2/11; employment
+  type 18/44; salary 1/4; legacy matcher P@5 0.40 (best possible 0.67), 124
+  false matches; mocked replies handled as desired 13/20.
+- Results: backend 875 passed + 8 xfailed, no warnings; frontend 390
+  passed; lint clean; build OK (main chunk 485.29 kB).
 
 ## Phase 2G.1 (2026-12-16): final verification, privacy, publication prep
 
