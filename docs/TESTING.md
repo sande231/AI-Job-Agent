@@ -12,9 +12,9 @@ npm run lint      # oxlint
 npm run build     # also catches import and syntax errors
 ```
 
-Results at the end of Phase 3D (2026-12-17): backend 1414 passed and 0
-xfailed; frontend 444 passed; lint has no warnings; the build succeeds.
-(End of Phase 3C.1: 1320 passed, 428 passed. End of Phase 3C: 1159 passed, 417 passed. End of Phase 3B: 1032 passed, 406 passed. End of Phase 3A: 875 passed and 8 xfailed, 390 passed.
+Results at the end of Phase 3E (2026-12-18): backend 1494 passed and 0
+xfailed; frontend 458 passed; lint has no warnings; the build succeeds
+with no size warning. (End of Phase 3D: 1414 passed, 444 passed. End of Phase 3C.1: 1320 passed, 428 passed. End of Phase 3C: 1159 passed, 417 passed. End of Phase 3B: 1032 passed, 406 passed. End of Phase 3A: 875 passed and 8 xfailed, 390 passed.
 End of Phase 2G.1: 866 passed, 390 passed.)
 
 Phase 3A added `backend/test_matching_baseline.py` and the offline
@@ -127,6 +127,37 @@ Screenshots for Phase 3D:
 - Setup: temporary databases, a fake AI that only records, and outbound
   connections blocked.
 
+Phase 3E added:
+
+- `backend/test_job_matching.py`: the matching rules on short synthetic
+  profiles and postings. Covers requirement groups, evidence kinds, the
+  ignored-item and excluded-skill rules, years, level, education,
+  graduation windows, career areas, all nine preferences, location,
+  eligibility quotes, labels and the order.
+- `backend/test_phase3e_api.py`, through the API on temporary databases:
+  - matching works with no AI key, and no page opening calls the AI;
+  - discovery saves jobs without AI;
+  - ignoring an item and excluding a skill work, are reversible, and
+    survive resume removal;
+  - stale versions are refused (409), and the views agree;
+  - statuses never change, and an old AI score is never read as a match;
+  - no evidence appears in lists, nothing lingers after resume removal,
+    and logs hold no private text;
+  - it also regenerates the frontend fixture.
+- `backend/test_phase3e_evaluation.py`:
+  - the dataset and grades are hash-pinned;
+  - the first held-out run is pinned by SHA-256 and can never be
+    rewritten;
+  - the dev and 3A-set results are reproduced exactly.
+- `frontend/src/phase3e.test.js`: labels, tabs, order, filters,
+  requirement rows, preferences, the AI consent dialog, list rows, job
+  details, Dashboard, Resume understanding, and lazy loading. It runs on
+  real API responses (`src/testing/fixtures/matching_3e.json`;
+  regenerate with `UPDATE_FIXTURES=1` and the backend test).
+- `venv/bin/python -m evaluation.phase3e --check` reproduces the
+  offline comparison. `venv/bin/python -m evaluation.benchmark_phase3e`
+  runs the benchmark (see [PHASE3E_EVALUATION.md](PHASE3E_EVALUATION.md)).
+
 Phase 3C added:
 
 - `backend/test_phase3c_skills.py`: aliases, the context rules for short
@@ -198,5 +229,18 @@ headless Chrome driven over the DevTools protocol, against a temporary
 backend with synthetic data, a fake AI and outbound network blocked.
 That harness is not part of the repository. What was checked, and the
 results, are recorded in `PROJECT_HANDOFF.md` under each phase.
+
+Phase 3E screenshots and browser checks:
+
+- Folder: `~/AI-Job-Agent-review/phase3e-screenshots-2026-12-17-2338/`
+  (outside the repository). The harness is in its `harness/` folder.
+- Setup:
+  - five synthetic scenarios, each on its own temporary database: a
+    student, an empty profile, a keyword-heavy profile, a career
+    changer, and 500 saved jobs;
+  - a fake AI that answers only a confirmed analysis;
+  - outbound connections blocked, and a fresh headless Chrome profile
+    per run;
+  - widths of 1440, 1024, 390 and 320 px.
 
 Not done: testing on real phones or tablets, and with screen readers.

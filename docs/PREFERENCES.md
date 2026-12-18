@@ -1,38 +1,49 @@
 # Job preferences: what each one does
 
-This audit (Phase 2G, December 2026) was checked against the code in
+This audit (Phase 2G, updated in Phase 3E, December 2026) was checked against the code in
 `backend/services/job_preferences.py`, `backend/services/ai_candidate.py`,
 `backend/main.py` (`PREFERENCE_FIELDS`) and the helper text in
 `frontend/src/profileWorkspace.js` (`PREFERENCE_USE`). It describes the
-app as it is now. Nothing here is a plan for Phase 3.
+app as it is now.
 
 The columns:
 
 - **Saved**: stored in the profile (`job_preferences` section).
 - **Discover search**: changes which Adzuna searches are run.
-- **Result check**: shown as a match, conflict or unknown on job results (`preference_fit`).
-- **Before AI**: can skip a job before its paid AI analysis (`clear_conflict`).
+- **Matching (Phase 3E)**: how the local match uses it
+  (`services/job_matching.py`).
+  - *Hard*: a clear conflict turns a Strong, Good or Worth reviewing job
+    into "Preference conflict". The job is still saved and shown.
+  - *Soft*: changes the order among similar jobs only.
 - **Sent to AI**: included in any text sent to the AI.
-- **Display only**: saved and shown on the Profile page, nothing else.
 
-| Preference | Saved | Discover search | Result check | Before AI | Sent to AI | Display only |
-|---|---|---|---|---|---|---|
-| Preferred job titles | yes | yes: each title is a search keyword, up to `MAX_SEARCHES`; with none, the default internship keywords | yes (title fit) | no | no | no |
-| Internship or full-time (`employment_types`) | yes | Internship only: "intern" is added to each title that does not already say it. Full-time only: `full_time=1` and `what_exclude=intern internship`. Both or neither: no filter | yes (employment fit) | no | no | no |
-| Preferred locations | yes | yes: one search per location (`where`) | yes (location fit) | no | no | no |
-| Remote, hybrid or onsite (`work_arrangements`) | yes | Remote adds one search without a location ("title remote"); Adzuna has no remote filter | yes (arrangement fit) | yes: only when the posting names exactly one arrangement that was not chosen | no | no |
-| Preferred industries | yes | no (Adzuna has no industry filter; a note says so) | yes (industry fit) | no | no | no |
-| Experience level | yes | no | no | no | no | yes |
-| Preferred technologies | yes | no | no | no | no | yes |
-| Keywords to avoid (`excluded_keywords`) | yes | no | no | no | no | yes |
-| Career areas | yes | no | no | no | no | yes |
+| Preference | Saved | Discover search | Matching (Phase 3E) | Sent to AI |
+|---|---|---|---|---|
+| Preferred job titles | yes | yes: each title is a search keyword, up to `MAX_SEARCHES`; with none, the default internship keywords | soft: order only | no |
+| Internship or full-time (`employment_types`) | yes | Internship only: "intern" is added to each title that does not already say it. Full-time only: `full_time=1` and `what_exclude=intern internship`. Both or neither: no filter | **hard**: a clear conflict gives "Preference conflict" | no |
+| Preferred locations | yes | yes: one search per location (`where`) | **hard**; remote jobs limited to a state are compared with it | no |
+| Remote, hybrid or onsite (`work_arrangements`) | yes | Remote adds one search without a location ("title remote"); Adzuna has no remote filter | **hard**; a conflicting job is saved and shown, never skipped | no |
+| Preferred industries | yes | no (Adzuna has no industry filter; a note says so) | soft: order only; never a conflict | no |
+| Experience level | yes | no | **hard**: a job clearly above, or well below, the chosen level | no |
+| Preferred technologies | yes | no | soft: order only | no |
+| Keywords to avoid (`excluded_keywords`) | yes | no | the job is listed last under Other saved and marked; never deleted | no |
+| Career areas | yes | no | the target areas: they decide the career alignment and win over the resume (career changers) | no |
+
+- Matching results use Aligned, Partially aligned, Conflict, Unknown and
+  Not configured. An empty preference is Not configured and changes
+  nothing.
+- The exact rules are in
+  [PHASE3E_MATCHING_ENGINE.md](PHASE3E_MATCHING_ENGINE.md) §7.
+- **Since Phase 3E nothing is skipped before AI any more.** Discovery
+  makes no AI request, and every new job is saved and matched locally.
+  `clear_conflict` is no longer called. The older `preference_fit`
+  check is still returned with job results for the search side.
 
 ## Where the user is told
 
-Each preference on the Profile page carries a note (`PREFERENCE_USE`):
-the five used fields say how Discover uses them, and the four reserved
-fields say "Saved for your reference. Not used by Discover or matching
-yet." (Keywords to avoid: "Jobs are not filtered by these yet.")
+Each preference on the Profile page carries a note (`PREFERENCE_USE`)
+that says what it does in the search and in matching. Every field is
+used; no note says "not used".
 
 ## Internship and full-time behaviour
 
@@ -49,17 +60,4 @@ No preference is part of `candidate_text_for_ai` or
 `ai_profile_facts` (`AI_PROFILE_FIELDS` lists headline, career
 objective, education, expected graduation, skills, experience, projects,
 certifications and spoken languages). Preferences only decide which
-searches run and which results are flagged.
-
-## Reserved for Phase 3 (not implemented)
-
-These are saved but unused. Ideas, if Phase 3 picks them up:
-
-- **Keywords to avoid**: skip a job whose title contains one, before analysis, saving AI credits. This must be visible and reversible.
-- **Experience level**: flag "senior" / "lead" titles as a conflict for entry-level or intern.
-- **Preferred technologies**: rank results by overlap with the description, with no AI needed.
-- **Career areas**: group or filter results.
-
-Each of these would change which jobs a user sees. Each should get
-helper text that says exactly what it does, and tests like the ones
-above.
+searches run and how saved jobs are matched, on this computer.

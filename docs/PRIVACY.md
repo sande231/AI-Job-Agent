@@ -129,6 +129,36 @@ assessment, labelled as AI.
 - PDFs are read with pypdf only. There is no OCR and no outside document
   service; a scanned resume is explained, not uploaded anywhere.
 
+## Job matching (Phase 3E)
+
+- Matching and ranking run on this computer by fixed rules
+  (`services/job_matching.py`). No AI request is made to match, rank,
+  label or explain a job. Opening Discover, the Dashboard, a job or an
+  application makes no AI request (tested for every page).
+- Discovering jobs makes no AI request either: new jobs are saved and
+  matched locally. Job searches still go to Adzuna, as before, and carry
+  only the search words.
+- **Your job preferences are never sent to any AI.** All nine are used
+  in matching, on this computer only. The app never rewrites them.
+- The only new stored value is `matching_exclusions`: the names of the
+  skills you chose to leave out of matching. Results, labels and
+  evidence are worked out when asked for. They are kept only in memory,
+  cleared when your profile or resume changes, and never written to the
+  database. List responses carry no resume quotes.
+- An optional AI analysis still asks first. Its dialog lists what is
+  sent and what is not. Ignoring evidence or excluding a skill applies to
+  matching only: the resume text sent with a confirmed AI analysis is
+  the redacted resume as uploaded, and the dialog says so.
+- Eligibility statements (sponsorship, work authorization, clearance,
+  citizenship) are quoted from the posting and never assessed. Nothing
+  about residency, citizenship, visa needs or immigration status is
+  inferred from education, location, names or languages. A preferred
+  location is treated as a preference, never as where you live.
+- No geocoding, maps or outside place service is used.
+- Logs from matching, the dashboard and the exclusion endpoint contain
+  no resume text and no preferences (tested with logging at DEBUG
+  level).
+
 ## How Phase 2G checked this
 
 Checked with synthetic data, a fake AI and outbound network blocked:

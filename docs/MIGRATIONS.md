@@ -102,6 +102,29 @@ The populated upgrade tests now cover **9** historical schemas. Schema
 For every schema the test also opens `/profile/evidence`, so each old
 profile shape reads without error.
 
+## Phase 3E column
+
+`resume_profiles` gained one additive column, `matching_exclusions`
+(TEXT, JSON list of skill names). It holds the skills the user chose to
+leave out of job matching.
+
+- It is added by the same start-up migration (`PROFILE_3E_COLUMNS`).
+  A missing or empty value reads as `[]`; nothing is backfilled.
+- It is not cleared when the resume is removed: it is a choice about
+  skill names, like a preference. It stays reversible from Resume
+  understanding.
+- No match result, label, rank or evidence is stored. They are worked
+  out on request, so the change needs no data migration and leaves
+  nothing stale behind.
+- `discovered_jobs` is unchanged. Existing AI scores and statuses are
+  kept as they are, and are shown only as the optional AI analysis.
+
+The populated upgrade tests now cover **10** historical schemas. Schema
+`10_4e7bbd0.sql` is the end of Phase 3D. For every schema the test also
+reads the profile (`matching_exclusions` is `[]`), lists the saved jobs
+(each with a `local_match` of rules `3e.1`) and opens the Dashboard
+(`uses_ai` is false).
+
 ## Rules for new migrations
 
 - Add; don't change or remove. Never drop or rename a column that an

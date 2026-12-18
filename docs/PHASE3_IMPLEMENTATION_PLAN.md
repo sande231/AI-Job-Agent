@@ -5,6 +5,28 @@ Written at the end of Phase 3A from the findings in
 `docs/PHASE3_MATCHING_BASELINE.md`. This is a proposal for review. Nothing
 here is implemented yet.
 
+> **Progress (end of Phase 3E, 2026-12-18).** Steps 1–8 of §4 are done.
+> Phase 3E built the local matching engine, preference alignment and
+> ranking ([PHASE3E_MATCHING_ENGINE.md](PHASE3E_MATCHING_ENGINE.md),
+> [PHASE3E_RANKING_POLICY.md](PHASE3E_RANKING_POLICY.md),
+> [PHASE3E_EVALUATION.md](PHASE3E_EVALUATION.md)).
+>
+> - It replaced the AI score as the app's order and labels, after the
+>   offline comparison. The AI score was not shown next to the local
+>   match first, as step 6 proposed. The evaluation shows E ahead of the
+>   legacy keyword order (A) on every set. The app's previous order (the
+>   saved AI score) could not be measured offline without paid AI calls,
+>   so it was not compared.
+> - The AI analysis stays available, on request only, in its own
+>   section.
+> - Targets in §5:
+>   - C9: met;
+>   - unused preferences: 0;
+>   - P@5 ≥ 0.55: met on the 3A set (0.578), but not on the new,
+>     harder sets (dev 0.443 of a possible 0.529; held-out 0.533 of a
+>     possible 0.633).
+> - Step 9 (AI explanations on request) is Phase 3F and has not started.
+>
 > **Progress (end of Phase 3D, 2026-12-17).** Steps 1–5 of §4 are done
 > (3B, 3C, 3C.1 and 3D). Step 6 is prepared but not started: Phase 3D
 > built the evidence view and the `matching_view` interface
@@ -291,12 +313,12 @@ and `run_baseline.py` re-run, and records the before and after numbers in
    review flow. *Done in Phase 3D:* sections, records, dates, skill
    evidence and the Resume understanding view; uploads offer every record
    through the import review; nothing is applied without the user.
-6. **3E (moved from 3D): evidence-based comparison and transparent breakdown.** Shown
+6. *(Done in Phase 3E.)* **3E (moved from 3D): evidence-based comparison and transparent breakdown.** Shown
    **next to** the existing AI score first ("evidence view"), so both can be
    compared on real use. The evaluation decides when it replaces the score.
-7. **3E: preference alignment.** All nine preferences, the "hidden by your
+7. *(Done in Phase 3E.)* **3E: preference alignment.** All nine preferences, the "hidden by your
    filters" list, separate panel, and shared labels.
-8. **3E: ranking and recommendations** by the ordered comparison.
+8. *(Done in Phase 3E.)* **3E: ranking and recommendations** by the ordered comparison.
    Thresholds are chosen from the evaluation dataset and written down.
    Low-coverage jobs are kept.
 9. **3F: AI explanations on request** from the evidence, with the claim

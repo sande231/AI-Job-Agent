@@ -3638,3 +3638,66 @@ Rules kept:
 - no change to the main matching engine, weights, scores or statuses;
 - no proficiency levels, percentages or invented years;
 - manual facts are never replaced.
+
+## Phase 3E (2026-12-18): personalized job matching, evidence-based recommendations, ranking
+
+The user approved Phase 3D and asked for Phase 3E. Details, figures and
+caveats are in:
+- `docs/PHASE3E_MATCHING_ENGINE.md` (it includes the audit of the
+  previous workflow);
+- `docs/PHASE3E_RANKING_POLICY.md`;
+- `docs/PHASE3E_EVALUATION.md`.
+
+Steps (local commits `be3fd50` … the docs commit):
+
+- [x] 1. Backup bundle `…20261217-224346.after-phase3d.bundle` (head
+  `4e7bbd0`), verified, and restored to an identical tree.
+- [x] 2. Audit of discovery, statuses, tabs, Dashboard, details and
+  preferences before 3E (engine doc §1).
+- [x] 3. Dataset: 20 synthetic candidates (14 dev, 6 held-out), 80 jobs,
+  1,600 graded pairs and 42 preference expectations. All were frozen
+  before any rule. Same author as the rules, so this is not an
+  independent evaluation.
+- [x] 4. Engine, rules `3e.1`:
+  - requirement units and groups;
+  - evidence kinds, with ignore-one-item and leave-out-a-skill (both
+    reversible);
+  - years, level and education with no inference;
+  - career areas, where the career changer's choice wins;
+  - all nine preferences, location without geocoding, eligibility
+    quoted only;
+  - labels, and a lexicographic order (policy `3e.1`).
+- [x] 5. First held-out run recorded once (`931f450`) and pinned. Later
+  engine changes reproduce it exactly.
+- [x] 6. API:
+  - `local_match` on every saved-job view;
+  - discovery saves jobs with no AI request;
+  - Dashboard top jobs come from the local match;
+  - `matching_exclusions` (schema 10).
+- [x] 7. UI:
+  - labels and facts on cards;
+  - "How this job matches your profile", with expandable requirements;
+  - filters with counts;
+  - AI analysis optional, with a consent dialog;
+  - ignore and exclude in Resume understanding;
+  - Discover, job details and preparation lazy-loaded (main chunk
+    390.8 kB, no warning).
+- [x] 8. Benchmark: 44 to 1,000 jobs, cold and warm, through the API.
+- [x] 9. Screenshots: 30 views, desktop and mobile, with a gallery
+  (`~/AI-Job-Agent-review/phase3e-screenshots-2026-12-17-2338/`).
+- [x] 10. Regression:
+  - backend 1494 passed, frontend 458 passed;
+  - lint clean, build OK with no size warning;
+  - `phase3e --check`, `run_baseline --check` and the 3C.1 evaluation
+    unchanged.
+- [x] 11. Docs: the three 3E docs, plus the plan, privacy, testing,
+  migrations, preferences and evaluation README.
+
+Rules kept:
+- no AI or job-provider requests, no new AI explanation generation;
+- no weights, totals or percentages;
+- no inferred years, proficiency, residency, citizenship or visa needs;
+- statuses and materials are never changed by a recommendation;
+- the real database was never opened.
+
+Not started: Phase 3F (AI explanations on request).

@@ -1,4 +1,4 @@
-# Matching evaluation (Phase 3A, extended in Phases 3B, 3C and 3C.1)
+# Matching evaluation (Phase 3A, extended in Phases 3B, 3C, 3C.1, 3D and 3E)
 
 A small, reusable, fully synthetic dataset for measuring how well AI Job
 Agent understands resumes and job postings and ranks jobs. Nothing in it
@@ -132,3 +132,35 @@ JOB_AGENT_TESTING=1 venv/bin/python -m evaluation.benchmark_phase3d
   skill inputs. It is an experiment: the app's matching is unchanged.
 - Same author for the data and the rules, so this is not an independent
   evaluation. See `docs/PHASE3D_EVALUATION.md`.
+
+## Phase 3E (`phase3e.py`, `benchmark_phase3e.py`)
+
+The local matching engine and ranking, measured on synthetic data:
+
+- `dataset/candidates_phase3e_{dev,heldout}.json`: 14 dev and 6 held-out
+  candidates.
+- `dataset/jobs_phase3e_{dev,heldout}.json`: 56 and 24 jobs. Each set of
+  candidates is ranked against all 80 jobs.
+- `ground_truth/relevance_phase3e.json`: grades written before any 3E
+  rule (`ground_truth/phase3e_relevance_guide.md`).
+- `ground_truth/preference_expectations_phase3e.json`: 42 clear
+  preference cases.
+
+```bash
+venv/bin/python -m evaluation.phase3e            # dev + 3A set -> results/phase3e_dev.json, phase3e_set3a.json
+venv/bin/python -m evaluation.phase3e --check    # reproduces them exactly
+venv/bin/python -m evaluation.benchmark_phase3e  # results/phase3e_benchmark.json
+```
+
+- Systems A–E, from the legacy keyword matcher to the full engine in the
+  app's order, plus two alternative orders. Fixed and tie-aware metrics,
+  by group.
+- The first held-out run is recorded once
+  (`results/phase3e_heldout_first_run.json`), pinned by SHA-256 in
+  `test_phase3e_evaluation.py`. `--heldout-first-run` refuses to write
+  it again.
+- The development runs also ranked the 24 held-out jobs for the
+  development candidates. Only the held-out candidates and their grades
+  were unseen.
+- Same author for the data and the rules, so this is not an independent
+  evaluation. See `docs/PHASE3E_EVALUATION.md`.
