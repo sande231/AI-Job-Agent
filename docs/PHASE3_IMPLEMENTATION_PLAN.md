@@ -321,9 +321,24 @@ and `run_baseline.py` re-run, and records the before and after numbers in
 8. *(Done in Phase 3E.)* **3E: ranking and recommendations** by the ordered comparison.
    Thresholds are chosen from the evaluation dataset and written down.
    Low-coverage jobs are kept.
-9. **3F: AI explanations on request** from the evidence, with the claim
+9. *(Done in Phase 3F.)* **3F: AI explanations on request** from the evidence, with the claim
    guard and sensitive-topic checks. Retire the old one-shot analysis
    prompt.
+   - Free local explanation and guidance on every job.
+   - Optional AI career insights: one confirmed request, with
+     server-checked, evidence-cited items.
+   - Local trends.
+   - Flexible or strict preferences (ranking policy D4, rules 3f.1).
+   - The old one-step analysis is removed from the pages; its endpoint is
+     deprecated but kept, and saved analyses are read-only.
+   - See [PHASE3F_AI_INSIGHTS.md](PHASE3F_AI_INSIGHTS.md),
+     [PHASE3F_PRIVACY_AND_COST.md](PHASE3F_PRIVACY_AND_COST.md) and
+     [PHASE3F_EVALUATION.md](PHASE3F_EVALUATION.md).
+   - Open for 3G:
+     - remove the deprecated endpoint once its consumers are checked;
+     - `max_retries=0` and timeout mapping for the other AI features;
+     - experience reading for career changers (FC09);
+     - a fresh dataset to compare D2/D5 against D4.
 10. **Optional, only with explicit approval:** a paid real-model evaluation
     on the synthetic pairs (§8 of the baseline). It would measure how much
     optional AI extraction adds over the rules.

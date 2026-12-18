@@ -125,6 +125,36 @@ reads the profile (`matching_exclusions` is `[]`), lists the saved jobs
 (each with a `local_match` of rules `3e.1`) and opens the Dashboard
 (`uses_ai` is false).
 
+## Phase 3F: one column and one table
+
+- **`resume_profiles.preference_modes`** (TEXT, JSON object).
+  - It holds the strict/flexible mode per preference, for example
+    `{"employment_types": "only", "excluded_keywords": "warn"}`.
+  - It is added by the same start-up migration. A missing or empty value
+    reads as `{}`, which means every preference is flexible ("prefer") and
+    excluded keywords "exclude", the same as before.
+  - Nothing is backfilled: **no existing profile became strict.**
+- **`career_insights`** (new table): one checked AI insight per
+  discovered job.
+  - Columns: `discovered_job_id` UNIQUE, references `discovered_jobs`
+    ON DELETE CASCADE; `content`; `candidate_fingerprint`;
+    `job_fingerprint`; `rules_version`; `matching_version`; `model`;
+    `created_at`.
+  - It starts empty. It holds no request payload.
+  - It is cleared when the resume is removed.
+- `discovered_jobs` is unchanged. Earlier AI analyses (`analysis`,
+  scores, notes) are kept and shown read-only as "Earlier AI analysis
+  (historical)".
+
+The populated upgrade tests now cover **11** historical schemas, adding
+the end of Phase 3E. For every schema the test checks that:
+
+- the profile reads with `preference_modes` = `{}`;
+- the saved jobs list with `local_match` of rules `3f.1` and no job is
+  filtered by a strict preference;
+- `career_insights` exists and is empty;
+- deleting a job leaves no orphaned insight.
+
 ## Rules for new migrations
 
 - Add; don't change or remove. Never drop or rename a column that an

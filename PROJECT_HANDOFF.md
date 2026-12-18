@@ -1,6 +1,26 @@
 # AI Job Agent — Project Handoff
 
-> **Status (2026-12-17, late night): Phase 3D (advanced resume
+> **Status (2026-12-18): Phase 3F is complete** on `phase2-ui-redesign`.
+> Phase 3F covered personalized AI career insights, job explanations and
+> evidence-based recommendations.
+> - It is local only (not pushed, not merged) and waits for the user's
+>   review.
+> - Phase 3G has NOT started.
+> - `main` and `origin/main` are still `55ef9ab`.
+> - The real database fingerprint is unchanged (`ef8938cc34fe9533`).
+> - See the "Phase 3F" section at the end and `docs/PHASE3F_*.md`.
+>
+> Remaining, in order:
+> 1. **User review of Phase 3F:**
+>    - `~/AI-Job-Agent-review/phase3f-screenshots-2026-12-18-0909/gallery.html`
+>    - `~/AI-Job-Agent-review/PHASE3F_FINAL_REPORT.txt`
+> 2. **Phase 3G, only after approval.** See the open items at the end of
+>    the Phase 3F section.
+
+> Earlier status (2026-12-18): Phase 3E (personalized job matching) was
+> completed and approved.
+
+> Earlier status (2026-12-17, late night): Phase 3D (advanced resume
 > understanding, candidate evidence and experience intelligence) is
 > complete** on `phase2-ui-redesign`. It is local only (not pushed, not
 > merged) and waits for the user's review.
@@ -3700,4 +3720,70 @@ Rules kept:
 - statuses and materials are never changed by a recommendation;
 - the real database was never opened.
 
-Not started: Phase 3F (AI explanations on request).
+Phase 3F followed after approval (next section).
+
+## Phase 3F (2026-12-18): AI career insights, job explanations, flexible and strict preferences
+
+The user approved Phase 3E and asked for Phase 3F, plus 12 UI corrections
+from the visual review of the Phase 3E screenshots. Details, figures and
+caveats are in:
+- `docs/PHASE3F_AI_INSIGHTS.md`
+- `docs/PHASE3F_PRIVACY_AND_COST.md`
+- `docs/PHASE3F_EVALUATION.md`
+- `docs/PHASE3E_RANKING_POLICY.md` §6
+
+Steps (local commits `2ca45f9` … the docs commit; the start was `6dde660`):
+
+- [x] 1. Backup bundle `…20261218-080526.after-phase3e.bundle`, verified,
+  and restored to an identical tree. All earlier backups are kept.
+- [x] 2. Audit of the AI paths. The old one-step analysis is now off the
+  pages, its endpoint is deprecated but kept, and the six writing
+  features are unchanged.
+- [x] 3. New dataset, frozen before any rule:
+  - 15 candidates (FC01-FC10 dev, FC11-FC15 held out) and 60 jobs, graded
+    with preference conflicts;
+  - 69 mocked insight cases.
+- [x] 4. Engine rules `3f.1`:
+  - flexible ("Prefer") and strict ("Only show these") modes per
+    preference; excluded keywords exclude or warn;
+  - ranking policy D4, where each flexible conflict is one step down;
+  - unknowns are never filtered, and filtered jobs are kept and one click
+    away.
+- [x] 5. Free local explanation and guidance: two dimensions, counts
+  explained, gaps, projects, resume emphasis, interview topics marked
+  when already practised, next steps.
+- [x] 6. Local trends (`POST /job-trends`, lazy drawer).
+- [x] 7. Optional AI career insights:
+  - one confirmed request, never retried;
+  - structured facts with request-scoped ids;
+  - server checks;
+  - saved with fingerprints, and outdated with reasons.
+- [x] 8. UI corrections 1-12 from the 3E review (table in
+  `PHASE3F_AI_INSIGHTS.md` §7).
+- [x] 9. Evaluation: D4 was chosen by a rule disclosed in the docs; held
+  out D4 0.904 vs A 0.884; mocked insight checks 100% on templated cases
+  and 12 of 14 probes.
+- [x] 10. Benchmark at 100 and 1,000 jobs: within noise of 3E.
+- [x] 11. Screenshots: 28 views, desktop and phone, a gallery, before and
+  after pairs, and a top10 folder
+  (`~/AI-Job-Agent-review/phase3f-screenshots-2026-12-18-0909/`).
+- [x] 12. Regression and docs (figures in the final report).
+
+Known limitations and open items for Phase 3G:
+
+- Career changer FC09 regressed under D4 (−0.154 nDCG@10), because years
+  of experience cannot be confirmed from non-technical work.
+- D2 and D5 did better on held-out. Compare them on a fresh set, not by
+  switching now.
+- The insight checks were tested only on templated, mocked answers from
+  the same author. Two soft-praise phrasings get through. No real model
+  was evaluated.
+- The other six AI features still use the SDK's default retries, and
+  their timeouts are not mapped to 504.
+- The deprecated `POST /discovered-jobs/{id}/reanalyze` is still served.
+  Remove it once its consumers are checked.
+- The frontend tests failed for the commits `2733d61` … `a6c772c` (engine
+  semantics changed before the UI caught up). They pass from `1ca5d52`
+  on.
+- The phone layout is checked only in headless-browser screenshots. No
+  real device or screen reader was used.

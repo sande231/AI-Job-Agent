@@ -212,3 +212,60 @@ Excluded keywords:
     areas of work." rather than guessing.
 - **Nontechnical postings** have few catalog skills. Their labels rest
   on career area, level and education.
+
+## 6. Phase 3F: flexible and strict preferences (rules 3f.1)
+
+Decision 2 in Phase 3F changed one part of the policy. Full numbers are in
+[PHASE3F_EVALUATION.md](PHASE3F_EVALUATION.md).
+
+**What changed:**
+
+- **Flexible preferences ("Prefer", the default).**
+  - A conflict no longer puts a job in its own tier below every
+    conflict-free job.
+  - Each flexible conflict moves the job **one step down** the skills
+    order (policy `D4_flexible_steps`).
+  - A Strong job with one conflict sits with Good jobs, not below every
+    "Worth reviewing" job. This fixes the CE02 weakness in §5.
+- **Strict preferences ("Only show these").**
+  - The user chooses them per preference in Profile.
+  - A conflicting job leaves Recommended and appears under "Other saved
+    → filtered out", with the reason.
+  - Existing profiles stay flexible: nothing was converted.
+- **Excluded keywords.**
+  - "Exclude", the default and the same as 3E, moves the job out of
+    Recommended.
+  - "Warn only" keeps it in Recommended with a warning.
+- **Never deleted, never filtered for unknowns.** Filtered jobs are kept
+  and one click away. Unknown details never filter or penalise a job.
+- **Labels are unchanged.** The skills label (Strong / Good / Worth
+  reviewing / …) never includes preferences. Preferences are shown as a
+  second, separate dimension.
+
+**What did not change:**
+
+- The ordered comparison keys within a step: label, required coverage,
+  career area, level, recency.
+- Career-area-first (B) and career-then-level (C) were evaluated and
+  **not** adopted. Neither beat A on any development set, and C regressed
+  on two held-out candidates.
+
+**How D4 was chosen (disclosed):**
+
+- It had the highest mean nDCG@10 over the three development sets among
+  the variants that implement Decision 2: D4 0.910, A 0.908.
+- The rule was written down after the first development numbers were
+  seen. The held-out set (FC11-FC15) was run once, after the choice.
+- On the held-out set, D4 scored 0.904 against A's 0.884. D2 and D5 scored
+  0.919 but were not switched to.
+
+**Known regression:**
+
+- Career changer FC09: nDCG@10 0.966 → 0.812.
+- Its best job is labelled "Worth reviewing", because years of experience
+  cannot be confirmed from non-technical work, so two Strong jobs with a
+  conflict now rank above it.
+- The fix belongs in experience reading, not in the preference policy.
+
+Rules versions: matching `3f.1`, insight `3f.1`. Phase 3E results under
+`3e.1` are preserved (`phase3e_dev_rules_3e1.json`, hash-pinned).
