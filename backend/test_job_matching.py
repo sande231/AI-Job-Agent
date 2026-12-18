@@ -394,3 +394,12 @@ def test_evidence_shown_once_when_two_options_rest_on_it():
     result = run(student(), job(description="Requirements:\n- Experience with Flask or Django\n"))
     shown = [item["id"] for item in result["requirements"][0]["your_evidence"]]
     assert shown and len(shown) == len(set(shown))
+
+
+def test_years_below_the_ask_say_when_other_work_was_not_counted():
+    resume = ("Synthetic Candidate\nExperience\nTeaching Assistant, Example University, Aug 2026 - Present\n"
+              "- Lead Python labs")
+    result = run(profile(resume=resume, skills=["Python"]),
+                 job("Software Engineer", "Requirements: Python. 2+ years of professional software engineering experience."))
+    assert result["experience"]["status"] == "below"
+    assert "your roles in this area cover no time (other work:" in result["experience"]["text"]

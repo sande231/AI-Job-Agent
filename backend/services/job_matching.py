@@ -639,7 +639,11 @@ def _experience(candidate, job):
                 else f"The posting asks for {range_text}; add your work history to compare.")
     else:
         status = "below"
-        text = f"The posting asks for {range_text}; your roles cover {_months_words(relevant)}."
+        if other_rows:
+            text = (f"The posting asks for {range_text}; your roles in this area cover {_months_words(relevant)} "
+                    f"(other work: {_months_words(total)}).")
+        else:
+            text = f"The posting asks for {range_text}; your roles cover {_months_words(relevant)}."
     if status == "meets" and high and relevant > (high + 2) * 12:
         status = "above_range"
         text = f"The posting asks for {range_text}; you have more ({_months_words(relevant)}). Never a reason to hide it."
