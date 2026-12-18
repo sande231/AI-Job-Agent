@@ -2305,8 +2305,14 @@ def upload_resume(
     }
 
 
-@app.post("/ai-match")
+@app.post("/ai-match", deprecated=True)
 def ai_match(job: Job):
+    """
+    Deprecated (Phase 3F, Decision 3): the old one-step AI match of a
+    pasted posting. No page calls it - matching is local and optional AI
+    career insights replace it - but it keeps working, unchanged, until
+    its consumers are checked.
+    """
     saved_profile = require_candidate_profile()
 
     quality = description_quality(job.title, job.description)

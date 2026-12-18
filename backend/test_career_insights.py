@@ -365,3 +365,8 @@ def test_the_old_one_step_analysis_is_deprecated_but_still_works(client):
     operation = client.get("/openapi.json").json()["paths"]["/discovered-jobs/{job_id}/reanalyze"]["post"]
     assert operation.get("deprecated") is True
     assert client.post("/discovered-jobs/999999/reanalyze").status_code == 404
+    # The same old prompt behind /ai-match: also deprecated, still served
+    # (no profile here, so it stops before any AI request).
+    assert client.get("/openapi.json").json()["paths"]["/ai-match"]["post"].get("deprecated") is True
+    response = client.post("/ai-match", json={"title": "Analyst", "company": "Example", "description": "Python and SQL."})
+    assert response.status_code != 405 and response.status_code < 500
