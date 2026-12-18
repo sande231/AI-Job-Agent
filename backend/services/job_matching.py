@@ -1,0 +1,1303 @@
+"""
+Local job matching (Phase 3E): how one saved job compares with the
+candidate's profile, by fixed and documented rules. No AI, no network,
+no stored copy of anything: results are derived when asked for.
+
+Inputs
+- The candidate: the profile (skills, records, preferences, matching
+  exclusions) and the saved resume as read by Phase 3D
+  (services/candidate_evidence.py), with the user's review choices.
+- The job: title, location and description as read by Phase 3C.1
+  (services/job_requirements.py).
+
+What a result says (docs/PHASE3E_MATCHING_ENGINE.md has every rule)
+- requirement by requirement: Verified match / Listed skill / Related
+  skill / Partly supported / Needs review / No evidence found / Excluded
+  from matching. A group ("Python or Java", "two of ...") is ONE
+  requirement; repeating a skill or using an alias never counts twice.
+- experience, job level, education, graduation window, career area;
+- all nine saved preferences: Aligned / Partially aligned / Conflict /
+  Unknown / Not configured;
+- what the posting says about eligibility, quoted and never assessed;
+- a label (Strong alignment ... Preference conflict) with its exact
+  reasons, and the keys used to order jobs (services/job_ranking.py).
+
+Never: a percentage, a probability, a proficiency level, years of skill
+use worked out from how long a job lasted, a degree treated as completed
+because it is expected, a guess about anyone's location, citizenship,
+visa or eligibility.
+"""
+
+import hashlib
+import json
+import re
+import threading
+from collections import OrderedDict
+from datetime import date
+
+from services import career_areas, locations, resume_dates
+from services import profile_records as records
+from services.candidate_evidence import candidate_evidence
+from services.job_requirements import extract_requirements
+from services.resume_understanding import DEMONSTRATED, RULES_VERSION as RESUME_RULES_VERSION, education_level
+from services.skill_catalog import RELATED, SKILLS, SUPPORTS, canonical_skill, skill_key, skill_relation
+
+MATCHING_RULES_VERSION = "3e.1"
+
+# The skill catalog's own content decides its version: any change to a
+# skill, alias, support arrow or family gives a new value.
+CATALOG_VERSION = hashlib.sha256(
+    json.dumps([sorted((k, sorted(v[0]), v[1]) for k, v in SKILLS.items()),
+                sorted((k, sorted(v)) for k, v in SUPPORTS.items()),
+                [sorted(f) for f in RELATED]], default=str).encode()
+).hexdigest()[:12]
+
+# ---------------------------------------------------------------------------
+# Words shown to the user
+# ---------------------------------------------------------------------------
+
+OUTCOMES = ("supported", "self_reported", "related", "partially", "unknown", "none", "excluded")
+OUTCOME_LABELS = {
+    "supported": "Verified match",
+    "self_reported": "Listed skill",
+    "related": "Related skill",
+    "partially": "Partly supported",
+    "unknown": "Needs review",
+    "none": "No evidence found",
+    "excluded": "Excluded from matching",
+}
+_OUTCOME_ORDER = {name: index for index, name in enumerate(OUTCOMES)}
+COVERED = ("supported", "self_reported")
+
+LABELS = {
+    "strong": "Strong alignment",
+    "good": "Good alignment",
+    "review": "Worth reviewing",
+    "preference_conflict": "Preference conflict",
+    "limited": "Limited alignment",
+    "insufficient": "Not enough information",
+}
+LABEL_ORDER = {"strong": 0, "good": 1, "review": 2, "preference_conflict": 3, "limited": 4, "insufficient": 5}
+
+PREFERENCE_STATUSES = ("aligned", "partial", "conflict", "unknown", "not_set")
+PREFERENCE_STATUS_LABELS = {
+    "aligned": "Aligned", "partial": "Partially aligned", "conflict": "Conflict",
+    "unknown": "Unknown", "not_set": "Not configured",
+}
+PREFERENCE_FIELDS = (
+    "preferred_job_titles", "career_areas", "experience_level", "preferred_technologies",
+    "employment_types", "preferred_locations", "work_arrangements", "preferred_industries", "excluded_keywords",
+)
+PREFERENCE_NAMES = {
+    "preferred_job_titles": "Job titles", "career_areas": "Career areas", "experience_level": "Experience level",
+    "preferred_technologies": "Technologies", "employment_types": "Employment type",
+    "preferred_locations": "Locations", "work_arrangements": "Remote / hybrid / onsite",
+    "preferred_industries": "Industries", "excluded_keywords": "Excluded keywords",
+}
+# A conflict in one of these makes an otherwise aligned job a
+# "Preference conflict": they describe the job itself (where, how, what
+# kind, what level). Titles, areas, technologies and industries only
+# change the order among similar jobs. Excluded keywords move the job to
+# the Excluded group.
+HARD_PREFERENCES = ("work_arrangements", "preferred_locations", "employment_types", "experience_level")
+
+EVIDENCE_KIND_TEXT = {
+    "project": "Project", "employment": "Work experience", "internship": "Internship", "research": "Research",
+    "teaching": "Teaching", "volunteer": "Volunteer work", "coursework": "Course", "certification": "Certification",
+    "listed": "Skills list", "summary": "Summary", "keyword_list": "Keyword list", "profile": "Profile skills",
+}
+
+# ---------------------------------------------------------------------------
+# Candidate side
+# ---------------------------------------------------------------------------
+
+_STUDIED = ("coursework", "certification")
+_LISTED = ("listed", "summary")
+
+
+def evidence_item_id(skill_name, kind, quote):
+    """Stable id of one piece of evidence: the same words give the same id after any re-upload."""
+    words = " ".join((quote or "").lower().split())
+    digest = hashlib.sha1(words.encode("utf-8")).hexdigest()[:10]
+    return f"ev:{skill_key(canonical_skill(skill_name))}:{kind}:{digest}"
+
+
+def _strength(kinds):
+    kinds = set(kinds)
+    if kinds & set(DEMONSTRATED):
+        return "demonstrated"
+    if kinds & set(_STUDIED):
+        return "studied"
+    if kinds & set(_LISTED):
+        return "listed"
+    if "keyword_list" in kinds:
+        return "keyword"
+    return None
+
+
+_STATED_YEARS = re.compile(r"(\d{1,2}(?:\.\d)?)\s*\+?\s*(?:years?|yrs?)", re.IGNORECASE)
+_LEVEL_RANK = {"certificate": 0, "diploma": 0, "high_school": 0, "associate": 1, "bachelor": 2, "master": 3,
+               "doctorate": 4, "phd": 4}
+_EXPERIENCE_LEVELS = {"student": 0, "entry": 1, "early_career": 1.5, "mid": 2, "senior": 3}
+LEVEL_WORDS = {0: "Internship or student", 1: "Entry level", 1.5: "Early career", 2: "Mid level", 3: "Senior",
+               4: "Lead or staff", 5: "Manager or director"}
+
+
+def _month_value(text):
+    match = re.match(r"^(\d{4})(?:-(\d{2}))?", str(text or ""))
+    if not match:
+        return None
+    return (int(match.group(1)), int(match.group(2)) if match.group(2) else None)
+
+
+def _education_records(profile, evidence):
+    """Resume education plus the profile's own education records (status and end as saved)."""
+    out = []
+    for item in evidence["education"]:
+        out.append({"level": item.get("level"), "major": item.get("major"), "status": item.get("status"),
+                    "end": item.get("end"), "source": "resume", "text": item.get("quote")})
+    entries, structured = records.entries_for(profile, "education")
+    for entry in entries:
+        text = " ".join(str(entry.get(k) or "") for k in ("degree", "field_of_study", "legacy_text")).strip()
+        if not text:
+            continue
+        status = entry.get("status")
+        if status == "not_completed":
+            status = "incomplete"
+        out.append({"level": education_level(text) or None, "major": entry.get("field_of_study"),
+                    "status": status, "end": entry.get("end"), "source": "profile", "text": text})
+    return out
+
+
+def _role_months(rows, reference):
+    found = [resume_dates.find_date_range(r["dates_text"], reference) for r in rows
+             if r.get("duration") and "months" in r["duration"] and r.get("dates_text")]
+    found = [f for f in found if f]
+    if not found:
+        return 0
+    return resume_dates.combined_months(found, reference)["union_months"] or 0
+
+
+def candidate_fingerprint(profile, reference_month):
+    """What the match depends on, and nothing else (names, contact details and file names are not part of it)."""
+    profile = profile or {}
+    keys = ("skills", "skill_sources", "education", "expected_graduation", "experience", "projects",
+            "certifications", "headline", "career_goal", "education_entries", "experience_entries",
+            "project_entries", "certification_entries", "evidence_review", "matching_exclusions") + PREFERENCE_FIELDS
+    data = {key: profile.get(key) for key in keys}
+    data["resume"] = hashlib.sha256((profile.get("resume_text") or "").encode("utf-8")).hexdigest()
+    data["versions"] = [MATCHING_RULES_VERSION, CATALOG_VERSION, RESUME_RULES_VERSION, career_areas.RULES_VERSION]
+    data["month"] = reference_month
+    return hashlib.sha256(json.dumps(data, sort_keys=True, default=str).encode("utf-8")).hexdigest()
+
+
+def build_candidate(profile, reference_date=None):
+    """Everything matching needs about the candidate, worked out once for many jobs."""
+    profile = profile or {}
+    reference_date = reference_date or date.today().isoformat()
+    evidence = candidate_evidence(profile, reference_date=reference_date)
+    review = profile.get("evidence_review") or {}
+    exclusions = {skill_key(canonical_skill(s)) for s in (profile.get("matching_exclusions") or []) if isinstance(s, str)}
+    sources = {skill_key(k): v for k, v in (profile.get("skill_sources") or {}).items()}
+
+    skills = {}
+    for entry in evidence["skills"]:
+        name = canonical_skill(entry["name"])
+        key = skill_key(name)
+        items, ignored = [], 0
+        for item in entry["evidence"]:
+            item_id = evidence_item_id(name, item["kind"], item["quote"])
+            if (review.get(item_id) or {}).get("decision") == "ignored":
+                ignored += 1
+                continue
+            items.append({"id": item_id, "kind": item["kind"], "kind_label": EVIDENCE_KIND_TEXT.get(item["kind"], item["kind"]),
+                          "section": item["section"], "record": item["record"], "quote": item["quote"]})
+        kinds = [i["kind"] for i in items]
+        strength = _strength(kinds)
+        decision = (review.get(f"skill:{key}") or {}).get("decision")
+        if strength == "keyword":
+            # Only in a keyword list: needs the person's review. Confirming
+            # it makes it a listed skill; ignoring it removes it.
+            if decision == "confirmed":
+                strength = "listed"
+            elif decision == "ignored":
+                strength = None
+        if strength is None and entry["in_profile"] and not ignored and decision != "ignored":
+            # In the profile with nothing more in the resume: the person listed it.
+            if not entry["evidence"] or sources.get(key) == "manual":
+                strength = "listed"
+        if strength is None and entry["in_profile"] and sources.get(key) == "manual":
+            strength = "listed"
+        stated = (entry.get("duration") or {})
+        years = None
+        if stated.get("basis") == "stated":
+            match = _STATED_YEARS.search(stated.get("text") or "")
+            years = float(match.group(1)) if match else None
+        skills[key] = {"name": name, "strength": strength, "items": items, "ignored_items": ignored,
+                       "excluded": key in exclusions, "stated_years": years, "in_profile": entry["in_profile"]}
+    for key in exclusions:
+        if key not in skills:
+            skills[key] = {"name": canonical_skill(key), "strength": None, "items": [], "ignored_items": 0,
+                           "excluded": True, "stated_years": None, "in_profile": False}
+
+    reference = resume_dates.reference_month(reference_date)
+    timeline = [r for r in evidence["timeline"] if r["kind"] not in ("training",)]
+    role_titles = [r.get("title") or "" for r in timeline]
+    areas = career_areas.candidate_areas(profile, role_titles)
+    education = _education_records(profile, evidence)
+    expected = _month_value(profile.get("expected_graduation"))
+    in_progress = [e for e in education if e["status"] == "in_progress"]
+    if expected is None:
+        for item in in_progress:
+            value = _month_value(item.get("end"))
+            if value:
+                expected = value
+                break
+
+    totals = evidence["totals"]
+    work_months = totals["total_work"]["months"] or 0
+    professional = totals["professional"]["months"] or 0
+    uncertain = totals["total_work"]["uncertain_records"]
+    saved_level = profile.get("experience_level")
+    if saved_level in _EXPERIENCE_LEVELS:
+        level, level_source = _EXPERIENCE_LEVELS[saved_level], "saved"
+    elif in_progress and professional < 24:
+        level, level_source = 0, "resume"
+    elif timeline or education:
+        level = 1 if professional < 12 else 1.5 if professional < 36 else 2 if professional < 84 else 3
+        level_source = "resume"
+    else:
+        level, level_source = None, None
+
+    has_any = bool(skills) or evidence["has_resume"] or bool(areas["targets"]) or bool(areas["unrecognized"])
+    candidate = {
+        "evidence_rules": evidence["rules_version"],
+        "reference": reference,
+        "skills": skills,
+        "areas": areas,
+        "timeline": timeline,
+        "work_months": work_months,
+        "professional_months": professional,
+        "uncertain_records": uncertain,
+        "internships": sum(1 for r in timeline if r["kind"] == "internship"),
+        "education": education,
+        "expected_graduation": expected,
+        "enrolled": bool(in_progress) or (expected is not None and expected[0] * 12 + (expected[1] or 12) >= reference[0] * 12 + reference[1]),
+        "level": level,
+        "level_source": level_source,
+        "certifications": evidence["certifications"],
+        "preferences": {key: profile.get(key) for key in PREFERENCE_FIELDS},
+        "empty": not has_any,
+        "_memo": {},
+    }
+    candidate["_have"] = [(k, v) for k, v in skills.items() if v["strength"] in ("demonstrated", "studied", "listed")
+                          and not v["excluded"]]
+    return candidate
+
+
+def skill_outcome(candidate, name):
+    """
+    {"outcome", "label", "via", "evidence"}: how the candidate's evidence
+    meets one skill the posting names. Worked out once per skill.
+    """
+    canonical = canonical_skill(name)
+    key = skill_key(canonical)
+    memo = candidate["_memo"]
+    if key in memo:
+        return memo[key]
+    entry = candidate["skills"].get(key)
+    result = None
+    if entry and entry["excluded"]:
+        result = {"outcome": "excluded", "via": None, "evidence": []}
+    elif entry and entry["strength"] in ("demonstrated", "studied"):
+        result = {"outcome": "supported", "via": None, "evidence": entry["items"], "basis": entry["strength"]}
+    elif entry and entry["strength"] == "listed":
+        result = {"outcome": "self_reported", "via": None, "evidence": entry["items"]}
+    # Evidence for a skill that supports this one (PostgreSQL -> SQL).
+    best = None
+    for have_key, have in candidate["_have"]:
+        if have_key == key:
+            continue
+        relation = skill_relation(have["name"], canonical)
+        if relation == "supports":
+            outcome = "supported" if have["strength"] in ("demonstrated", "studied") else "self_reported"
+            option = {"outcome": outcome, "via": have["name"], "evidence": have["items"]}
+        elif relation == "related":
+            option = {"outcome": "related", "via": have["name"], "evidence": have["items"]}
+        else:
+            continue
+        if best is None or _OUTCOME_ORDER[option["outcome"]] < _OUTCOME_ORDER[best["outcome"]]:
+            best = option
+    if result is None or (best and result["outcome"] != "excluded"
+                          and _OUTCOME_ORDER[best["outcome"]] < _OUTCOME_ORDER[result["outcome"]]):
+        result = best if best else result
+    if result is None:
+        if entry and entry["strength"] == "keyword":
+            result = {"outcome": "unknown", "via": None, "evidence": entry["items"],
+                      "note": "Only in a keyword list in your resume - confirm it in Resume understanding to count it."}
+        else:
+            result = {"outcome": "none", "via": None, "evidence": []}
+    result["label"] = OUTCOME_LABELS[result["outcome"]]
+    result["skill"] = canonical
+    memo[key] = result
+    return result
+
+
+# ---------------------------------------------------------------------------
+# Job side
+# ---------------------------------------------------------------------------
+
+_TITLE_LEVELS = [
+    (0, re.compile(r"\bintern(?:ship)?s?\b|\bco-?op\b|\bapprentice", re.IGNORECASE)),
+    (5, re.compile(r"\bdirector\b|\bhead of\b|\bvice president\b|\bvp\b|\bchief\b", re.IGNORECASE)),
+    (5, re.compile(r"\bengineering manager\b|\bmanager,? (?:engineering|software|security|data)\b|\bsecurity engineering manager\b", re.IGNORECASE)),
+    (4, re.compile(r"\bstaff\b(?!\s+accountant)|\bprincipal\b|\blead\b|\barchitect\b", re.IGNORECASE)),
+    (3, re.compile(r"\bsenior\b|\bsr\.?\b|\biii\b", re.IGNORECASE)),
+    (1, re.compile(r"\bnew grad(?:uate)?\b|\bjunior\b|\bjr\.?\b|\bentry[- ]level\b|\bassociate\b|\b(?:analyst|engineer|developer|technician) i\b", re.IGNORECASE)),
+    (2, re.compile(r"\bii\b|\bmid[- ]level\b", re.IGNORECASE)),
+]
+_POSTING_LEVELS = {"new_grad": 1, "entry": 1, "junior": 1, "senior": 3}
+
+
+def _job_level(title, reading):
+    for value, pattern in _TITLE_LEVELS:
+        if pattern.search(title or ""):
+            return value, "title"
+    level = reading["experience"].get("level")
+    if level in _POSTING_LEVELS:
+        return _POSTING_LEVELS[level], "posting"
+    if any(e["value"] in ("Internship", "Co-op") for e in reading["employment_types"]):
+        return 0, "posting"
+    years = reading["experience"].get("min_years")
+    if isinstance(years, (int, float)):
+        value = 1 if years < 2 else 2 if years < 5 else 3 if years < 8 else 4
+        return value, "years"
+    return None, None
+
+
+def _group_names(group):
+    names = []
+    for item in group.get("items", []):
+        if isinstance(item, dict):
+            names.extend(_group_names(item))
+        else:
+            names.append(item)
+    return names
+
+
+def job_fingerprint(job):
+    data = [job.get("title"), job.get("location"), job.get("description"), job.get("search_details") or {},
+            MATCHING_RULES_VERSION, CATALOG_VERSION]
+    return hashlib.sha256(json.dumps(data, sort_keys=True, default=str).encode("utf-8")).hexdigest()
+
+
+_WORDS = re.compile(r"[A-Za-z][A-Za-z+#.'-]*")
+MIN_DESCRIPTION_WORDS = 12
+
+
+def build_job(job):
+    """What matching needs about one posting, read once per distinct text."""
+    title = job.get("title") or ""
+    description = job.get("description") or ""
+    reading = extract_requirements(title, description, job.get("search_details"), job.get("location"))
+    classes = reading["skill_classes"]
+    units, grouped = [], set()
+    for group in reading["groups"]:
+        if group["type"] == "alternative":
+            continue
+        names = _group_names(group)
+        grouped |= {skill_key(canonical_skill(n)) for n in names}
+        units.append({"type": group["type"], "group": group, "class": group.get("class") or "required",
+                      "names": [canonical_skill(n) for n in names],
+                      "quote": (group.get("evidence") or {}).get("quote")})
+    seen = set()
+    for cls in ("required", "preferred"):
+        for item in classes[cls]:
+            key = skill_key(canonical_skill(item["skill"]))
+            if key in grouped or key in seen:
+                continue
+            seen.add(key)
+            units.append({"type": "skill", "class": cls, "names": [canonical_skill(item["skill"])],
+                          "quote": item["evidence"]["quote"]})
+    mentioned = []
+    for cls in ("responsibility", "informational"):
+        for item in classes[cls]:
+            key = skill_key(canonical_skill(item["skill"]))
+            if key in grouped or key in seen:
+                continue
+            seen.add(key)
+            mentioned.append({"type": "skill", "class": "mentioned", "names": [canonical_skill(item["skill"])],
+                              "quote": item["evidence"]["quote"]})
+    words = len(_WORDS.findall(description))
+    areas = career_areas.job_areas(title, description)
+    level, level_source = _job_level(title, reading)
+    place = locations.parse_place(job.get("location"))
+    return {
+        "title": title,
+        "text_lower": f"{title}\n{description}".lower(),
+        "words": words,
+        "reading": reading,
+        "units": units,
+        "mentioned": mentioned,
+        "areas": areas,
+        "level": level,
+        "level_source": level_source,
+        "place": place,
+        "location_text": job.get("location") or "",
+        "company": job.get("company") or "",
+        "search_details": job.get("search_details") or {},
+    }
+
+
+# ---------------------------------------------------------------------------
+# Requirements
+# ---------------------------------------------------------------------------
+
+def _join_names(names, word):
+    if len(names) <= 1:
+        return "".join(names)
+    return ", ".join(names[:-1]) + f" {word} " + names[-1]
+
+
+def _unit_text(unit):
+    names = unit["names"]
+    if unit["type"] == "skill":
+        return names[0]
+    if unit["type"] == "any":
+        return _join_names(names, "or")
+    if unit["type"] == "at_least":
+        return f"At least {unit['group'].get('min')} of {_join_names(names, 'and')}"
+    return _join_names(names, "and")
+
+
+def _evaluate_unit(candidate, unit, detail):
+    items = [skill_outcome(candidate, name) for name in unit["names"]]
+    kind = unit["type"]
+    order = sorted(items, key=lambda r: _OUTCOME_ORDER[r["outcome"]])
+    covered = [r for r in items if r["outcome"] in COVERED]
+    satisfied_by = []
+    note = None
+    if kind == "skill" or kind == "any":
+        best = order[0]
+        outcome = best["outcome"]
+        if kind == "any" and outcome in COVERED + ("related",):
+            satisfied_by = [best["skill"]]
+    elif kind == "at_least":
+        need = int(unit["group"].get("min") or 1)
+        if len(covered) >= need:
+            top = sorted(covered, key=lambda r: _OUTCOME_ORDER[r["outcome"]])[:need]
+            outcome = max((r["outcome"] for r in top), key=_OUTCOME_ORDER.get)
+            satisfied_by = [r["skill"] for r in top]
+        elif covered:
+            outcome = "partially"
+            satisfied_by = [r["skill"] for r in covered]
+            note = f"{len(covered)} of the {need} needed."
+        else:
+            outcome = order[0]["outcome"] if order[0]["outcome"] != "excluded" else "none"
+    else:  # all / ambiguous
+        if len(covered) == len(items):
+            outcome = max((r["outcome"] for r in items), key=_OUTCOME_ORDER.get)
+        elif covered:
+            outcome = "partially"
+            satisfied_by = [r["skill"] for r in covered]
+        else:
+            outcome = order[0]["outcome"]
+        if kind == "ambiguous":
+            note = "The posting's wording is unclear about whether all of these are needed."
+    if outcome == "excluded" and kind != "skill":
+        outcome = "none"
+    result = {"text": _unit_text(unit), "type": kind, "class": unit["class"], "outcome": outcome,
+              "label": OUTCOME_LABELS[outcome]}
+    if satisfied_by:
+        result["satisfied_by"] = satisfied_by
+    if detail:
+        result["job_quote"] = unit.get("quote")
+        result["note"] = note or next((r.get("note") for r in items if r.get("note")), None)
+        result["options"] = [{"skill": r["skill"], "outcome": r["outcome"], "label": r["label"], "via": r.get("via")}
+                             for r in items] if kind != "skill" else None
+        via = next((r["via"] for r in items if r.get("via") and r["outcome"] == outcome), None)
+        result["via"] = via
+        evidence = []
+        for r in (order if kind != "skill" else items):
+            for item in r["evidence"][:3]:
+                evidence.append({"id": item["id"], "skill": r["skill"] if not r.get("via") else r["via"],
+                                 "kind": item["kind_label"], "record": item["record"], "quote": item["quote"]})
+            if len(evidence) >= 4:
+                break
+        result["your_evidence"] = evidence[:4]
+    return result
+
+
+def _count(results):
+    counts = {name: 0 for name in OUTCOMES}
+    for r in results:
+        counts[r["outcome"]] += 1
+    total = len(results)
+    return {
+        "total": total, "covered": counts["supported"] + counts["self_reported"], "verified": counts["supported"],
+        "listed": counts["self_reported"], "related": counts["related"], "partial": counts["partially"],
+        "review": counts["unknown"], "missing": counts["none"], "excluded": counts["excluded"],
+    }
+
+
+def _plural(n, one, many):
+    return f"{n} {one if n == 1 else many}"
+
+
+# ---------------------------------------------------------------------------
+# Experience, level, education
+# ---------------------------------------------------------------------------
+
+def _months_words(months):
+    return resume_dates.months_words(months) if months else "no time"
+
+
+def _experience(candidate, job):
+    exp = job["reading"]["experience"]
+    low, high = exp.get("min_years"), exp.get("max_years")
+    specific = exp.get("specific") or {}
+    result = {"min_years": low, "max_years": high, "items": []}
+    if exp.get("optional"):
+        result.update(status="not_required", text="The posting says experience is optional.")
+        return result
+    if specific:
+        for skill, years in specific.items():
+            entry = candidate["skills"].get(skill_key(canonical_skill(skill)))
+            stated = entry and entry["stated_years"]
+            if stated:
+                status = "meets" if stated >= years else "below"
+                text = f"{skill}: the posting asks for {years}+ years; your resume states {stated:g} years."
+            else:
+                status = "unknown"
+                text = (f"{skill}: the posting asks for {years}+ years. Your resume does not state years for it, and "
+                        "this app does not work out years of a skill from how long a job lasted.")
+            result["items"].append({"skill": skill, "years": years, "status": status, "text": text})
+    if low is None:
+        if not result["items"]:
+            result.update(status="not_stated", text="The posting does not ask for a number of years.")
+        else:
+            statuses = {i["status"] for i in result["items"]}
+            result.update(status="below" if "below" in statuses else "unknown" if "unknown" in statuses else "meets",
+                          text=result["items"][0]["text"])
+        return result
+    # Overall years: roles in the job's area of work (or with no clear
+    # area) count; roles clearly in another area are shown separately.
+    job_areas = set(job["areas"]["areas"])
+    relevant_rows, other_rows = [], []
+    for row in candidate["timeline"]:
+        if row["kind"] == "volunteer":
+            continue
+        row_areas = career_areas.areas_in_title(row.get("title") or "")
+        if not job_areas or not row_areas or row_areas & job_areas or any(
+                a in career_areas.RELATED.get(b, set()) or career_areas._covers(a, b) or career_areas._covers(b, a)
+                for a in row_areas for b in job_areas):
+            relevant_rows.append(row)
+        else:
+            other_rows.append(row)
+    relevant = _role_months(relevant_rows, candidate["reference"])
+    total = candidate["work_months"]
+    need = int(low * 12)
+    range_text = f"{low}-{high} years" if high else f"{low}+ years"
+    if specific and set(specific) and all(i["status"] == "unknown" for i in result["items"]) and len(specific) == 1:
+        result.update(status="unknown", text=result["items"][0]["text"])
+        return result
+    if relevant >= need:
+        status = "meets"
+        text = f"The posting asks for {range_text}; your roles in this area cover {_months_words(relevant)}."
+    elif total >= need and other_rows:
+        status = "uncertain"
+        text = (f"The posting asks for {range_text}; your roles in this area cover {_months_words(relevant)}, and "
+                f"other work covers more. Whether that counts is the employer's call.")
+    elif candidate["uncertain_records"]:
+        status = "uncertain"
+        text = (f"The posting asks for {range_text}; roles with exact dates cover {_months_words(relevant)}, and "
+                f"{_plural(candidate['uncertain_records'], 'role has', 'roles have')} unclear dates.")
+    elif not candidate["timeline"]:
+        status = "unknown" if not candidate["education"] else "below"
+        text = (f"The posting asks for {range_text}; your profile shows no work history." if status == "below"
+                else f"The posting asks for {range_text}; add your work history to compare.")
+    else:
+        status = "below"
+        text = f"The posting asks for {range_text}; your roles cover {_months_words(relevant)}."
+    if status == "meets" and high and relevant > (high + 2) * 12:
+        status = "above_range"
+        text = f"The posting asks for {range_text}; you have more ({_months_words(relevant)}). Never a reason to hide it."
+    if exp.get("internship_experience") and candidate["internships"] == 0:
+        result["items"].append({"skill": None, "years": None, "status": "unknown",
+                                "text": "The posting mentions prior internships; your profile shows none."})
+    result.update(status=status, text=text, months=relevant)
+    return result
+
+
+def _level(candidate, job):
+    job_level, source = job["level"], job["level_source"]
+    cand = candidate["level"]
+    if job_level is None:
+        return {"status": "unknown", "job": None, "text": "The posting does not make its level clear."}
+    words = LEVEL_WORDS.get(job_level, "")
+    if cand is None:
+        return {"status": "unknown", "job": words, "text": f"{words}. Add your experience level to compare."}
+    diff = job_level - cand
+    if abs(diff) <= 0.5:
+        status, text = "aligned", f"{words} - matches your level."
+    elif 0.5 < diff <= 1:
+        status, text = "stretch", f"{words} - one step above your level."
+    elif diff > 1:
+        status, text = "above", f"{words} - well above your level."
+    elif -1 <= diff < -0.5:
+        status, text = "below", f"{words} - one step below your level."
+    else:
+        status, text = "well_below", f"{words} - well below your level."
+    return {"status": status, "job": words, "source": source, "candidate_source": candidate["level_source"], "text": text}
+
+
+_MAJOR_FAMILIES = [
+    {"computer science", "computer engineering", "software engineering", "information technology", "information systems",
+     "computer information systems", "data science", "cybersecurity", "computing"},
+    {"data science", "statistics", "mathematics", "applied mathematics", "computer science", "economics", "analytics"},
+    {"business administration", "business", "finance", "accounting", "economics", "marketing", "management"},
+    {"nursing", "health sciences", "public health"},
+    {"biology", "bioinformatics", "computational biology", "chemistry"},
+    {"electrical engineering", "computer engineering"},
+]
+_KNOWN_MAJORS = set().union(*_MAJOR_FAMILIES)
+
+
+def _major_fit(job_majors, candidate_majors):
+    wanted = [m for m in job_majors if m in _KNOWN_MAJORS]
+    mine = [str(m or "").lower().strip() for m in candidate_majors if m]
+    if not wanted:
+        return None
+    if not mine:
+        return {"status": "unknown", "text": f"The posting names {', '.join(wanted)}; your profile does not show a field of study."}
+    for m in mine:
+        if any(w in m or m in w for w in wanted):
+            return {"status": "meets", "text": f"Your field ({m.title()}) is one the posting names."}
+    for m in mine:
+        if any(m in fam and w in fam for fam in _MAJOR_FAMILIES for w in wanted):
+            return {"status": "related", "text": f"Your field ({m.title()}) is related to {', '.join(wanted)}."}
+    return {"status": "different", "text": f"The posting names {', '.join(wanted)}; your field is {mine[0].title()}."}
+
+
+def _month_text(value):
+    if not value:
+        return "not stated"
+    year, month = value
+    if month is None:
+        return str(year)
+    return f"{('Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec')[month - 1]} {year}"
+
+
+def _education(candidate, job):
+    reading = job["reading"]
+    edu = reading.get("education") or {}
+    items = []
+    records_ = candidate["education"]
+    level = edu.get("level")
+    required = edu.get("required")
+    status = edu.get("status")
+    known = [r for r in records_ if r["level"] in _LEVEL_RANK]
+    if level:
+        need = _LEVEL_RANK.get(level, 2)
+        level_words = {"associate": "an associate degree", "bachelor": "a bachelor's degree", "master": "a master's degree",
+                       "phd": "a doctorate"}.get(level, "a degree")
+        soft = required == "preferred"
+        if status == "pursuing":
+            current = [r for r in known if r["status"] == "in_progress"]
+            if any(_LEVEL_RANK[r["level"]] >= need for r in current):
+                outcome, text = "meets", f"The posting asks for students working toward {level_words}; your profile shows one in progress."
+            elif current:
+                outcome, text = "gap", f"The posting asks for students working toward {level_words}; yours in progress is a different level."
+            elif candidate["enrolled"]:
+                outcome, text = "meets", "The posting asks for current students; your expected graduation date is in the future."
+            elif known:
+                outcome, text = "gap", "The posting asks for current students; your profile shows no studies in progress."
+            else:
+                outcome, text = "unknown", "The posting asks for current students; your profile does not show your studies."
+        else:
+            done = [r for r in known if r["status"] in ("completed", None)]
+            going = [r for r in known if r["status"] == "in_progress" and _LEVEL_RANK[r["level"]] >= need]
+            if any(_LEVEL_RANK[r["level"]] >= need for r in done):
+                outcome, text = "meets", f"The posting asks for {level_words}; your profile shows one."
+            elif going:
+                outcome = "in_progress"
+                text = (f"The posting asks for {level_words}; yours is expected "
+                        f"{_month_text(_month_value(going[0].get('end')))} (an expected degree is not a completed one).")
+            elif required in ("or_equivalent_experience", "alternative"):
+                outcome, text = "alternative", (f"The posting asks for {level_words} or equivalent experience. This app does not "
+                                                "decide what counts as equivalent.")
+            elif known:
+                outcome, text = "gap", f"The posting asks for {level_words}; your profile shows a different level."
+            else:
+                outcome, text = "unknown", (f"The posting asks for {level_words}; your profile does not show your education "
+                                            "in a form this app can read (degrees from other countries are not converted).")
+            if outcome == "in_progress" and job["level"] == 0:
+                outcome = "meets"
+        if soft and outcome in ("gap", "in_progress"):
+            outcome = "preferred_only"
+            text += " The posting lists it as preferred, not required."
+        items.append({"topic": "degree", "status": outcome, "text": text})
+        majors = _major_fit(edu.get("majors") or [], [r.get("major") for r in records_])
+        if majors:
+            items.append({"topic": "field", **majors})
+    if edu.get("min_gpa"):
+        items.append({"topic": "gpa", "status": "unknown",
+                      "text": f"The posting asks for a GPA of {edu['min_gpa']}; GPA is not part of your profile."})
+    window = reading.get("graduation_window")
+    if window:
+        start, end = _month_value(window.get("from")), _month_value(window.get("to"))
+        mine = candidate["expected_graduation"]
+        if mine is None:
+            completed = sorted((_month_value(r.get("end")) for r in records_ if r["status"] == "completed" and r.get("end")),
+                               key=lambda v: (v[0], v[1] or 0), reverse=True)
+            mine = completed[0] if completed else None
+        span = f"{_month_text(start)} - {_month_text(end)}"
+        if mine is None:
+            outcome, text = "unknown", f"The posting asks for graduation between {span}; your profile has no graduation date."
+        elif mine[1] is None:
+            inside = start and end and start[0] <= mine[0] <= end[0]
+            outcome = "uncertain" if inside else "gap"
+            text = (f"The posting asks for graduation between {span}; your profile gives only the year {mine[0]}."
+                    if inside else f"The posting asks for graduation between {span}; yours is {mine[0]}.")
+        else:
+            value = mine[0] * 12 + mine[1]
+            lo = start[0] * 12 + (start[1] or 1) if start else None
+            hi = end[0] * 12 + (end[1] or 12) if end else None
+            inside = (lo is None or value >= lo) and (hi is None or value <= hi)
+            outcome = "meets" if inside else "gap"
+            text = f"The posting asks for graduation between {span}; yours is {_month_text(mine)}."
+        items.append({"topic": "graduation", "status": outcome, "text": text, "quote": window.get("quote")})
+    if edu.get("returning_student"):
+        items.append({"topic": "returning", "status": "unknown",
+                      "text": "The posting mentions returning students; whether you return is not part of your profile."})
+    return items
+
+
+# ---------------------------------------------------------------------------
+# Preferences
+# ---------------------------------------------------------------------------
+
+_TITLE_STOP = {"the", "and", "of", "for", "a", "an", "to", "in", "i", "ii", "iii", "intern", "internship", "junior",
+               "senior", "sr", "jr", "entry", "level", "new", "grad", "graduate", "co-op", "coop", "lead", "staff", "remote"}
+
+
+def _title_words(text):
+    words = set()
+    for word in re.findall(r"[a-z0-9+#]+", (text or "").lower()):
+        if word in _TITLE_STOP or len(word) < 2:
+            continue
+        for suffix in ("ing", "er", "s"):
+            if word.endswith(suffix) and len(word) - len(suffix) >= 4:
+                word = word[: -len(suffix)]
+                break
+        words.add(word)
+    return words
+
+
+def _pref(status, text, **extra):
+    return {"status": status, "label": PREFERENCE_STATUS_LABELS[status], "text": text, **extra}
+
+
+def _clean(values):
+    return [" ".join(str(v).split()) for v in (values or []) if isinstance(v, str) and v.strip()]
+
+
+def _titles_pref(prefs, job, career):
+    titles = _clean(prefs.get("preferred_job_titles"))
+    if not titles:
+        return _pref("not_set", "")
+    words = _title_words(job["title"])
+    if not words:
+        return _pref("unknown", "The posting has no title.")
+    best = None
+    for title in titles:
+        mine = _title_words(title)
+        if mine and mine <= words:
+            return _pref("aligned", f'The title matches "{title}".')
+        if mine & words:
+            best = best or title
+    if best:
+        return _pref("partial", f'The title shares words with "{best}".')
+    if career["status"] in ("aligned", "related"):
+        return _pref("partial", "Not one of your preferred titles, but in your career areas.")
+    return _pref("conflict", "Not one of your preferred titles.")
+
+
+def _areas_pref(prefs, career):
+    if not _clean(prefs.get("career_areas")):
+        return _pref("not_set", "")
+    status = career["status"]
+    mapping = {"aligned": "aligned", "related": "partial", "background": "partial", "different": "conflict",
+               "unknown": "unknown"}
+    return _pref(mapping[status], career["text"])
+
+
+def _level_pref(prefs, level):
+    saved = prefs.get("experience_level")
+    if saved not in _EXPERIENCE_LEVELS:
+        return _pref("not_set", "")
+    mapping = {"aligned": "aligned", "stretch": "partial", "below": "partial", "above": "conflict",
+               "well_below": "conflict", "unknown": "unknown"}
+    return _pref(mapping[level["status"]], level["text"])
+
+
+def _tech_pref(prefs, units, mentioned, candidate):
+    wanted = [canonical_skill(t) for t in _clean(prefs.get("preferred_technologies"))]
+    if not wanted:
+        return _pref("not_set", "")
+    asked = {skill_key(n): n for u in units for n in u["names"]}
+    named = {skill_key(n): n for u in mentioned for n in u["names"]}
+    if not asked and not named:
+        return _pref("unknown", "The posting names no technologies this app recognizes.")
+    hit = [w for w in wanted if skill_key(w) in asked]
+    if hit:
+        return _pref("aligned", f"The posting asks for {', '.join(hit)}.", matched=hit)
+    near = [w for w in wanted if skill_key(w) in named]
+    near += [w for w in wanted if any(skill_relation(w, n) in ("related", "supports") or skill_relation(n, w) == "supports"
+                                       for n in list(asked.values()) + list(named.values()))]
+    if near:
+        return _pref("partial", f"The posting mentions {', '.join(dict.fromkeys(near))} or something close.")
+    return _pref("conflict", "The posting does not mention your preferred technologies.")
+
+
+_INTERN_TYPES = {"Internship", "Co-op", "Research assistantship"}
+
+
+def _employment_pref(prefs, job):
+    wanted = set(_clean(prefs.get("employment_types")))
+    if not wanted:
+        return _pref("not_set", "")
+    stated = [e["value"] for e in job["reading"]["employment_types"]]
+    details = job["search_details"]
+    if details.get("contract_time") == "full_time" and "Full-time" not in stated:
+        stated.append("Full-time")
+    if details.get("contract_time") == "part_time" and "Part-time" not in stated:
+        stated.append("Part-time")
+    intern = bool(set(stated) & _INTERN_TYPES) or job["level"] == 0
+    if wanted & set(stated):
+        return _pref("aligned", f"The posting says {', '.join(sorted(wanted & set(stated)))}.")
+    if "Internship" in wanted and intern:
+        kind = next((s for s in stated if s in _INTERN_TYPES), "an internship")
+        return _pref("aligned" if kind in ("Internship", "an internship") else "partial", f"The posting is {kind}.")
+    if stated:
+        return _pref("conflict", f"The posting says {', '.join(stated)}; you chose {', '.join(sorted(wanted))}.")
+    if wanted <= {"Internship"} and not intern:
+        return _pref("conflict", "Not described as an internship; you chose Internship.")
+    return _pref("unknown", "The posting does not say full-time or part-time.")
+
+
+def _location_pref(prefs, job):
+    places = [p for p in _clean(prefs.get("preferred_locations")) if p.lower() not in ("remote", "anywhere")]
+    if not places:
+        return _pref("not_set", "")
+    reading = job["reading"]["location"]
+    arrangements = reading.get("arrangements") or []
+    restrictions = reading.get("restrictions") or []
+    job_place = job["place"]
+    parsed = [(p, locations.parse_place(p)) for p in places]
+    remote_only = arrangements == ["Remote"] or (job_place and job_place["remote"] and not arrangements)
+    if remote_only:
+        states = [r["value"] for r in restrictions if r.get("kind") == "state"]
+        if states:
+            codes = {locations._state_code(s) for s in states}
+            hit = [p for p, place in parsed if place and place["state"] in codes]
+            if hit:
+                return _pref("aligned", f"Remote, limited to {', '.join(states)} - includes {hit[0]}.")
+            return _pref("unknown", f"Remote, limited to {', '.join(states)}. Only you know where you can work from.")
+        limit = next((r["value"] for r in restrictions), None)
+        if limit:
+            return _pref("unknown", f"Remote, limited to {limit}. Only you know where you can work from.")
+        return _pref("unknown", "Remote. The posting does not say where you can work from.")
+    if not job_place or not (job_place["city"] or job_place["state"]):
+        return _pref("unknown", "The posting gives no location this app can read.")
+    results = [(p, locations.compare(place, job_place)) for p, place in parsed]
+    for p, result in results:
+        if result in ("same_city", "same_state_whole"):
+            return _pref("aligned", f"{locations.place_words(job_place)} matches {p}.")
+    for p, result in results:
+        if result == "same_state":
+            return _pref("partial", f"{locations.place_words(job_place)} is in the same state as {p} (distance not checked).")
+    if all(result == "different" for _, result in results):
+        extra = " The posting mentions relocation." if reading.get("relocation") else ""
+        return _pref("conflict", f"{locations.place_words(job_place)} is not one of your locations.{extra}")
+    return _pref("unknown", f"Could not compare {job['location_text']} with your locations.")
+
+
+def _location_note(job):
+    """Where a remote job may be done from, when the posting limits it (shown whatever the preferences)."""
+    reading = job["reading"]["location"]
+    restrictions = [r["value"] for r in reading.get("restrictions") or [] if r.get("value")]
+    if not restrictions:
+        return None
+    return f"Remote, limited to {', '.join(restrictions)} by the posting. Only you know whether that includes you."
+
+
+def _arrangement_pref(prefs, job):
+    wanted = _clean(prefs.get("work_arrangements"))
+    if not wanted:
+        return _pref("not_set", "")
+    arrangements = job["reading"]["location"].get("arrangements") or []
+    if not arrangements:
+        return _pref("unknown", "The posting does not say remote, hybrid or onsite.")
+    hit = [a for a in arrangements if a in wanted]
+    if hit and len(hit) == len(arrangements):
+        days = job["reading"]["location"].get("office_days")
+        extra = f" ({days} days a week in the office)" if days and "Hybrid" in hit else ""
+        return _pref("aligned", f"The posting says {', '.join(hit)}{extra}.")
+    if hit:
+        return _pref("partial", f"The posting mentions {', '.join(arrangements)}; you chose {', '.join(wanted)}.")
+    return _pref("conflict", f"The posting says {', '.join(arrangements)}; you chose {', '.join(wanted)}.")
+
+
+_INDUSTRY_WORDS = {
+    "healthcare": r"health|hospital|clinic|medical|patient|nurs",
+    "finance": r"bank|financ|capital|invest|fund|insurance|payments?",
+    "education": r"school|universit|education|learning|student|teach",
+    "technology": r"software|technology|cloud|platform|saas",
+    "government": r"government|federal|county|city of|public sector",
+    "retail": r"retail|store|shop|e-?commerce|grocer",
+    "media": r"media|news|publishing|streaming|entertainment",
+}
+
+
+def _industry_pref(prefs, job):
+    wanted = _clean(prefs.get("preferred_industries"))
+    if not wanted:
+        return _pref("not_set", "")
+    text = f"{job['company']} {job['text_lower']}".lower()
+    for industry in wanted:
+        word = industry.lower()
+        pattern = _INDUSTRY_WORDS.get(word, re.escape(word))
+        if re.search(pattern, text):
+            return _pref("aligned", f"The posting mentions {industry.lower()} words.")
+    return _pref("unknown", "The posting does not say which industry it is in.")
+
+
+def _excluded_pref(prefs, job):
+    words = _clean(prefs.get("excluded_keywords"))
+    if not words:
+        return _pref("not_set", "")
+    found = []
+    for word in words:
+        pattern = rf"(?<![a-z0-9]){re.escape(word.lower())}(?![a-z0-9])"
+        if re.search(pattern, job["title"].lower()):
+            found.append({"word": word, "where": "title"})
+        elif re.search(pattern, job["text_lower"]):
+            found.append({"word": word, "where": "description"})
+    if found:
+        text = "; ".join(f'"{f["word"]}" is in the {f["where"]}' for f in found)
+        return _pref("conflict", f"{text}. Moved to Excluded - still listed there.", matched=found)
+    return _pref("aligned", "None of your excluded keywords appear.")
+
+
+# ---------------------------------------------------------------------------
+# The match
+# ---------------------------------------------------------------------------
+
+ALL_COMPONENTS = ("evidence", "career", "qualifications", "preferences")
+
+
+def match(candidate, job, detail=False, components=ALL_COMPONENTS):
+    """
+    One job against one candidate. detail=False gives the compact
+    result for lists; detail=True adds requirement-by-requirement
+    explanations, quotes and evidence (single-job views only).
+    components: for the offline comparison of rankings only; the app
+    always uses all of them.
+    """
+    reading = job["reading"]
+    units = job["units"]
+    required = [u for u in units if u["class"] == "required"]
+    preferred = [u for u in units if u["class"] == "preferred"]
+    basis = "required" if required else ("named" if job["mentioned"] else "none")
+    basis_units = required if required else job["mentioned"]
+    if "evidence" not in components:
+        candidate = _flat(candidate)
+    req_results = [_evaluate_unit(candidate, u, detail) for u in basis_units]
+    pref_results = [_evaluate_unit(candidate, u, detail) for u in preferred]
+    other_results = ([_evaluate_unit(candidate, u, detail) for u in job["mentioned"]]
+                     if detail and basis == "required" else [])
+    req = _count(req_results)
+    pref = _count(pref_results)
+
+    career = career_areas.alignment(candidate["areas"], job["areas"], job["title"])
+    experience = _experience(candidate, job)
+    level = _level(candidate, job)
+    education = _education(candidate, job)
+    prefs = candidate["preferences"]
+    preferences = {
+        "preferred_job_titles": _titles_pref(prefs, job, career),
+        "career_areas": _areas_pref(prefs, career),
+        "experience_level": _level_pref(prefs, level),
+        "preferred_technologies": _tech_pref(prefs, units, job["mentioned"], candidate),
+        "employment_types": _employment_pref(prefs, job),
+        "preferred_locations": _location_pref(prefs, job),
+        "work_arrangements": _arrangement_pref(prefs, job),
+        "preferred_industries": _industry_pref(prefs, job),
+        "excluded_keywords": _excluded_pref(prefs, job),
+    }
+
+    # Gaps: requirements the profile clearly does not meet (absence of
+    # information is never a gap).
+    gaps = []
+    if "qualifications" in components:
+        if experience.get("status") == "below":
+            gaps.append(experience["text"])
+        for item in education:
+            if item["status"] in ("gap", "in_progress") and item["topic"] in ("degree", "graduation"):
+                gaps.append(item["text"])
+        if level["status"] == "above" and experience.get("status") != "below":
+            gaps.append(f"This is a {level['job'].lower()} role; your level is lower.")
+    unknowns = []
+    if req["review"]:
+        unknowns.append(_plural(req["review"], "requirement needs review", "requirements need review"))
+    if experience.get("status") in ("uncertain", "unknown") and experience.get("min_years") is not None:
+        unknowns.append("Experience could not be compared exactly")
+    for item in education:
+        if item["status"] in ("unknown", "uncertain"):
+            unknowns.append(item["text"])
+    if reading.get("conflicts"):
+        unknowns.append("The posting contradicts itself (for example its level and the years it asks for)")
+
+    location_note = _location_note(job)
+    if location_note:
+        unknowns.append(location_note)
+    hard_conflicts = [f for f in HARD_PREFERENCES if preferences[f]["status"] == "conflict"]
+    soft_conflicts = [f for f in PREFERENCE_FIELDS if f not in HARD_PREFERENCES and f != "excluded_keywords"
+                      and preferences[f]["status"] == "conflict"]
+    excluded_by = preferences["excluded_keywords"].get("matched") or []
+
+    eligibility = [{"topic": s.get("topic"), "quote": (s.get("evidence") or {}).get("quote") or s.get("quote")}
+                   for s in (reading.get("eligibility") or {}).get("statements") or []]
+
+    insufficient_reason = None
+    nothing_read = not units and not job["mentioned"] and reading["experience"].get("min_years") is None \
+        and not reading.get("education")
+    if nothing_read and job["words"] < MIN_DESCRIPTION_WORDS:
+        insufficient_reason = "The posting has too little text to compare."
+    elif nothing_read and not job["areas"]["areas"]:
+        insufficient_reason = "The posting does not say what it asks for."
+    elif candidate["empty"]:
+        insufficient_reason = "Your profile has no skills, resume or career areas yet."
+
+    technical = _technical_label(req, career["status"] if "career" in components else "unknown",
+                                 gaps, insufficient_reason, components, job, experience, education, level)
+    label = technical
+    if "preferences" in components and technical in ("strong", "good", "review") and hard_conflicts:
+        label = "preference_conflict"
+
+    reasons = _reasons(label, technical, req, pref, career, gaps, hard_conflicts, preferences, insufficient_reason, basis)
+    coverage = {
+        "basis": basis,
+        "required": req,
+        "preferred": pref,
+        "text": _coverage_text(req, basis),
+        "preferred_text": f"{pref['covered']} of {pref['total']} preferred skills matched" if pref["total"] else "",
+        "review_text": _plural(req["review"], "requirement needs review", "requirements need review") if req["review"] else "",
+    }
+    summary = {status: 0 for status in PREFERENCE_STATUSES}
+    for value in preferences.values():
+        summary[value["status"]] += 1
+
+    result = {
+        "rules_version": MATCHING_RULES_VERSION,
+        "catalog_version": CATALOG_VERSION,
+        "label": label,
+        "label_text": LABELS[label],
+        "technical_label": technical,
+        "technical_label_text": LABELS[technical],
+        "excluded": bool(excluded_by),
+        "excluded_by": excluded_by,
+        "coverage": coverage,
+        "career": {"status": career["status"], "label": career["label"], "job_areas": career["job_areas"]},
+        "level": {"status": level["status"], "job": level.get("job")},
+        "experience_status": experience.get("status"),
+        "gaps": len(gaps),
+        "review": req["review"],
+        "preferences": {f: {"status": v["status"], "label": v["label"]} for f, v in preferences.items()},
+        "preference_summary": summary,
+        "preference_conflicts": hard_conflicts,
+        "soft_preference_mismatches": soft_conflicts,
+        "eligibility_topics": sorted({e["topic"] for e in eligibility if e["topic"]}),
+        "location_note": location_note,
+        "reasons": reasons[:3],
+        "insufficient": bool(insufficient_reason),
+    }
+    if detail:
+        result.update({
+            "requirements": req_results,
+            "preferred_requirements": pref_results,
+            "other_mentions": other_results,
+            "experience": experience,
+            "level_detail": level,
+            "education": education,
+            "career_detail": career,
+            "preference_detail": preferences,
+            "eligibility": eligibility,
+            "gap_list": gaps,
+            "unknowns": unknowns,
+            "reasons": reasons,
+            "insufficient_reason": insufficient_reason,
+            "evidence_note": ("Skills only in a keyword list need your review before they count. Ignored evidence and "
+                              "skills you excluded are not used."),
+        })
+    result["_order"] = {
+        "excluded": bool(excluded_by),
+        "label": LABEL_ORDER[label],
+        "technical": LABEL_ORDER[technical],
+        "career": career_areas.ALIGNMENT_ORDER[career["status"]] if "career" in components else 0,
+        "gaps": len(gaps),
+        "missing": req["missing"] + req["excluded"] + req["review"],
+        "covered": req["covered"],
+        "verified": req["verified"],
+        "preferred_covered": pref["covered"],
+        "pref_aligned": summary["aligned"] if "preferences" in components else 0,
+        "pref_conflicts": (len(hard_conflicts) + len(soft_conflicts)) if "preferences" in components else 0,
+        "hard_conflicts": len(hard_conflicts) if "preferences" in components else 0,
+    }
+    return result
+
+
+def _flat(candidate):
+    """Every skill as a plain listed skill (comparison input C only)."""
+    flat = dict(candidate)
+    flat["skills"] = {k: {**v, "strength": "listed" if v["strength"] or v["in_profile"] else None, "excluded": False}
+                      for k, v in candidate["skills"].items()}
+    flat["_have"] = [(k, v) for k, v in flat["skills"].items() if v["strength"]]
+    flat["_memo"] = {}
+    return flat
+
+
+def _technical_label(req, career, gaps, insufficient, components, job, experience, education, level):
+    """The label before preferences (exact conditions in docs/PHASE3E_RANKING_POLICY.md)."""
+    if insufficient:
+        return "insufficient"
+    n, covered, verified = req["total"], req["covered"], req["verified"]
+    use_career = "career" in components
+    aligned = career == "aligned" or not use_career
+    near = career in ("aligned", "related") or not use_career
+    if use_career and career == "different":
+        return "limited"
+    if len(gaps) >= 2:
+        return "limited"
+    all_covered = n > 0 and covered == n
+    half = n > 0 and covered * 2 >= n
+    # A posting that contradicts itself (entry level and 5+ years) is
+    # never more than Worth reviewing until someone checks it.
+    contradictory = bool(job["reading"].get("conflicts"))
+    settled = experience.get("status") != "uncertain"
+    if aligned and n >= 2 and all_covered and verified * 2 >= n and not gaps and settled and not contradictory:
+        return "strong"
+    other_checks = any(item["status"] == "meets" for item in education) or experience.get("status") == "meets" \
+        or level["status"] == "aligned"
+    level_fits = level["status"] in ("aligned", "unknown")
+    # "Good" also needs: a related (not the same) area only at your level;
+    # one named skill only with the same area and level; and no years the
+    # posting asks for that you have only in another field.
+    good_skills = (n >= 2 and half) or (n == 1 and half and aligned and level_fits) or \
+        (n == 0 and aligned and other_checks)
+    if near and not gaps and good_skills and (aligned or level_fits) and settled and not contradictory:
+        return "good"
+    if (covered >= 1 or (n == 0 and career != "unknown") or (aligned and n <= 3)) and len(gaps) <= 1:
+        return "review"
+    return "limited"
+
+
+def _coverage_text(req, basis):
+    if basis == "none" or not req["total"]:
+        return "The posting names no skills this app recognizes"
+    noun = "required skills" if basis == "required" else "skills the posting names"
+    if req["total"] == 1:
+        noun = "required skill" if basis == "required" else "skill the posting names"
+    return f"{req['covered']} of {req['total']} {noun} matched"
+
+
+def _reasons(label, technical, req, pref, career, gaps, hard, preferences, insufficient, basis):
+    reasons = []
+    if insufficient:
+        return [insufficient]
+    if label == "preference_conflict":
+        names = ", ".join(PREFERENCE_NAMES[f].lower() for f in hard)
+        reasons.append(f"{LABELS[technical]} on skills and experience, but it conflicts with your {names}.")
+    reasons.append(career["text"])
+    if req["total"]:
+        line = _coverage_text(req, basis)
+        if req["verified"]:
+            line += f" ({req['verified']} shown in your work, projects or studies)"
+        reasons.append(line + ".")
+    reasons.extend(gaps)
+    if req["review"]:
+        reasons.append(_plural(req["review"], "requirement needs", "requirements need") + " your review.")
+    if pref["total"]:
+        reasons.append(f"{pref['covered']} of {pref['total']} preferred skills matched.")
+    return reasons
+
+
+# ---------------------------------------------------------------------------
+# Caches: derived data only, in this process, keyed by content
+# ---------------------------------------------------------------------------
+
+_LOCK = threading.Lock()
+_JOB_CACHE = OrderedDict()
+_JOB_CACHE_SIZE = 2048
+_CANDIDATE = {"key": None, "value": None, "results": OrderedDict()}
+_RESULT_CACHE_SIZE = 4096
+
+
+def clear_caches(candidate_only=False):
+    """Forget derived candidate data (called when the profile or resume changes or is removed)."""
+    with _LOCK:
+        _CANDIDATE.update(key=None, value=None, results=OrderedDict())
+        if not candidate_only:
+            _JOB_CACHE.clear()
+
+
+def candidate_for(profile, reference_date=None):
+    reference_date = reference_date or date.today().isoformat()
+    key = candidate_fingerprint(profile, reference_date[:7])
+    with _LOCK:
+        if _CANDIDATE["key"] == key:
+            return _CANDIDATE["value"], key
+    value = build_candidate(profile, reference_date)
+    with _LOCK:
+        _CANDIDATE.update(key=key, value=value, results=OrderedDict())
+    return value, key
+
+
+def job_for(job):
+    key = job_fingerprint(job)
+    with _LOCK:
+        if key in _JOB_CACHE:
+            _JOB_CACHE.move_to_end(key)
+            return _JOB_CACHE[key], key
+    value = build_job(job)
+    with _LOCK:
+        _JOB_CACHE[key] = value
+        while len(_JOB_CACHE) > _JOB_CACHE_SIZE:
+            _JOB_CACHE.popitem(last=False)
+    return value, key
+
+
+def match_saved(candidate, candidate_key, job, detail=False):
+    """match() with the job read once per distinct text and compact results kept per candidate."""
+    built, job_key = job_for(job)
+    if detail:
+        return match(candidate, built, detail=True)
+    with _LOCK:
+        results = _CANDIDATE["results"] if _CANDIDATE["key"] == candidate_key else None
+        if results is not None and job_key in results:
+            return results[job_key]
+    result = match(candidate, built)
+    with _LOCK:
+        if _CANDIDATE["key"] == candidate_key:
+            results = _CANDIDATE["results"]
+            results[job_key] = result
+            while len(results) > _RESULT_CACHE_SIZE:
+                results.popitem(last=False)
+    return result
+
+
+def cache_sizes():
+    with _LOCK:
+        return {"jobs": len(_JOB_CACHE), "candidate": int(_CANDIDATE["key"] is not None),
+                "results": len(_CANDIDATE["results"])}

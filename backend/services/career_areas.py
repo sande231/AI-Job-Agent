@@ -1,0 +1,278 @@
+"""
+Career areas (Phase 3E): which kind of work a job is, and which kinds of
+work a candidate is aiming for, by fixed rules.
+
+- A job's areas come from its title. Only when the title names no known
+  area are the posting's first lines read ("You will build ..."). An
+  unknown family of work stays unknown: it is never forced into the
+  nearest area.
+- A candidate's TARGET areas come from what they saved: Career areas
+  and preferred job titles. An explicit choice always wins over the
+  resume, so a career changer is matched against the work they are
+  moving into. With neither saved, the most recent role titles and the
+  headline are used, and the result says so.
+- Their BACKGROUND areas are the areas of earlier roles that are not a
+  target ("Your earlier work was in this area").
+- Skills alone never decide an area: a marketer who wrote one Python
+  script is not a software candidate.
+
+alignment(): aligned / related / background / different / unknown.
+Related areas are neighbours (backend and full-stack), never the same
+area. Specialisations of software engineering (frontend, backend,
+full-stack, mobile) count as software engineering for someone aiming at
+software engineering in general; the reverse is only related, because a
+general software posting may not be the specialised work someone wants.
+
+Nothing here is sent anywhere, stored or scored.
+"""
+
+import re
+
+RULES_VERSION = "3e.1"
+
+# key: (label, title pattern). Order matters only for display.
+AREAS = {
+    "software_engineering": ("Software engineering", r"\bsoftware\b|\bsde\b|\bprogrammer\b"),
+    "frontend": ("Frontend development", r"\bfront[- ]?end\b|\bweb (?:developer|development|engineer)\b|\bui (?:engineer|developer)\b|\bjavascript developer\b|\breact developer\b"),
+    "backend": ("Backend development", r"\bback[- ]?end\b|\bapi (?:engineer|developer)\b"),
+    "full_stack": ("Full-stack development", r"\bfull[- ]?stack\b"),
+    "mobile": ("Mobile development", r"\bmobile\b|\bios\b|\bandroid\b"),
+    "data_science": ("Data science", r"\bdata scien|\bapplied scientist\b|\bdata science\b"),
+    "data_analysis": ("Data analysis", r"\bdata analy|\bbusiness intelligence\b|\bbi (?:analyst|developer)\b|\banalytics\b|\breporting analyst\b|\bmarketing analyst\b|\bgrowth (?:marketing )?analyst\b|\bdata analytics\b"),
+    "data_engineering": ("Data engineering", r"\bdata engineer|\betl developer\b|\banalytics engineer\b"),
+    "machine_learning": ("Machine learning", r"\bmachine learning\b|\bml\b|\bmlops\b|\bnlp\b|\bcomputer vision\b|\bdeep learning\b"),
+    "ai": ("AI engineering", r"\bai\b|\bgenerative\b|\bllms?\b|\bartificial intelligence\b"),
+    "research": ("Research", r"\bresearch\b|\bscientist\b|\bph\.?d\.? (?:intern|resident)\b"),
+    "cybersecurity": ("Cybersecurity", r"\bsecurity\b|\bcyber|\bsoc\b|\bpenetration\b|\bpen ?test|\bthreat\b|\binfosec\b"),
+    "cloud": ("Cloud computing", r"\bcloud\b|\baws\b|\bazure\b"),
+    "devops": ("DevOps", r"\bdevops\b|\bsite reliability\b|\bsre\b|\bplatform engineer|\binfrastructure engineer|\bdevsecops\b"),
+    "it_support": ("IT support", r"\bit support\b|\bhelp ?desk\b|\bit technician\b|\bdesktop support\b|\bsystems? administrator\b|\bit specialist\b|\btechnical support\b|\bit\b(?= (?:analyst|associate|intern))"),
+    "product_management": ("Product management", r"\bproduct manag|\bproduct owner\b|\bassociate product\b|\bproduct lead\b"),
+    "business_analysis": ("Business analysis", r"\bbusiness analy|\bbusiness systems analyst\b"),
+    "marketing": ("Marketing", r"\bmarketing\b|\bseo\b|\bcontent (?:writer|strategist|specialist)\b|\bsocial media\b|\bbrand\b|\bcopywriter\b|\bcommunications specialist\b"),
+    "sales": ("Sales", r"\bsales\b|\baccount executive\b|\bbusiness development\b|\bsdr\b|\baccount manager\b"),
+    "finance": ("Finance", r"\bfinancial analyst\b|\bfinance\b|\bfp&a\b|\binvestment\b|\bfinancial\b|\btreasury\b"),
+    "accounting": ("Accounting", r"\baccountant\b|\baccounting\b|\bbookkeep|\bauditor\b|\bcpa\b"),
+    "nursing": ("Nursing and healthcare", r"\bnurse\b|\bnursing\b|\brn\b|\bclinical\b(?! data)|\bmedical assistant\b|\bphysician\b|\bpharmac"),
+    "education": ("Teaching and education", r"\bteacher\b|\binstructor\b|\btutor\b|\beducator\b|\bteaching\b|\bprofessor\b|\blecturer\b"),
+    "design": ("Design", r"\bux\b|\bui/ux\b|\bdesigner\b|\buser experience\b"),
+    "operations": ("Operations", r"\boperations\b|\blogistics\b|\bsupply chain\b|\bwarehouse\b"),
+}
+
+_PATTERNS = {key: re.compile(pattern, re.IGNORECASE) for key, (_, pattern) in AREAS.items()}
+
+# Words that mean software work only when nothing more specific is named:
+# "Python Developer" is software engineering, "Security Engineering
+# Manager" is security.
+_GENERAL_SOFTWARE = re.compile(r"\bdeveloper\b|\bengineering manager\b|\bdevelopment engineer\b|\bcoding\b", re.IGNORECASE)
+
+# What the words people type into "Career areas" mean, beyond the area
+# labels themselves ("Data" covers every data area).
+_SAVED_WORDS = {
+    "software": {"software_engineering"},
+    "software development": {"software_engineering"},
+    "engineering": {"software_engineering"},
+    "web": {"frontend"},
+    "web development": {"frontend"},
+    "data": {"data_analysis", "data_science", "data_engineering"},
+    "analytics": {"data_analysis"},
+    "ml": {"machine_learning"},
+    "artificial intelligence": {"ai", "machine_learning"},
+    "security": {"cybersecurity"},
+    "devops": {"devops"},
+    "it": {"it_support"},
+    "product": {"product_management"},
+    "healthcare": {"nursing"},
+    "health care": {"nursing"},
+    "teaching": {"education"},
+    "ux": {"design"},
+}
+
+# Software engineering specialisations (see the module docstring).
+_SOFTWARE_KINDS = {"frontend", "backend", "full_stack", "mobile"}
+
+# Neighbouring areas (symmetric). Related is never "the same".
+_RELATED = [
+    ("software_engineering", "devops"), ("software_engineering", "data_engineering"), ("software_engineering", "ai"),
+    ("software_engineering", "cloud"),
+    ("frontend", "full_stack"), ("backend", "full_stack"), ("frontend", "design"), ("frontend", "mobile"),
+    ("backend", "data_engineering"), ("backend", "cloud"), ("backend", "devops"), ("backend", "ai"),
+    ("data_science", "machine_learning"), ("data_science", "data_analysis"), ("data_science", "research"),
+    ("data_science", "ai"), ("data_science", "data_engineering"),
+    ("machine_learning", "ai"), ("machine_learning", "research"),
+    ("data_analysis", "business_analysis"), ("data_analysis", "data_engineering"),
+    ("cybersecurity", "it_support"), ("cybersecurity", "cloud"), ("cybersecurity", "devops"),
+    ("cloud", "devops"), ("cloud", "it_support"),
+    ("product_management", "business_analysis"),
+    ("marketing", "sales"),
+    ("finance", "accounting"), ("finance", "business_analysis"),
+]
+RELATED = {}
+for _a, _b in _RELATED:
+    RELATED.setdefault(_a, set()).add(_b)
+    RELATED.setdefault(_b, set()).add(_a)
+
+ALIGNMENT_LABELS = {
+    "aligned": "Matches your career areas",
+    "related": "Related to your career areas",
+    "background": "Matches your earlier work, not your current target",
+    "different": "A different career area",
+    "unknown": "Career area unclear",
+}
+
+# Used by the ranking: lower is better.
+ALIGNMENT_ORDER = {"aligned": 0, "related": 1, "background": 2, "unknown": 3, "different": 4}
+
+
+def label(key):
+    return AREAS[key][0] if key in AREAS else key
+
+
+def areas_in_title(title):
+    """Area keys a job title or a saved title names (may be empty)."""
+    text = title or ""
+    found = {key for key, pattern in _PATTERNS.items() if pattern.search(text)}
+    if not found and _GENERAL_SOFTWARE.search(text):
+        found = {"software_engineering"}
+    # "Software Engineer, Backend" is backend work; the general area is
+    # implied by the specialisation.
+    if found & _SOFTWARE_KINDS:
+        found.discard("software_engineering")
+    # "Data Science Intern" also matches "science"-free patterns only once;
+    # "Research Scientist, Machine Learning" stays research + ML.
+    if "data_science" in found:
+        found.discard("research")
+    if "data_engineering" in found:
+        found.discard("software_engineering")
+    if "cybersecurity" in found and "cloud" in found and re.search(r"\bcloud security\b", text, re.IGNORECASE):
+        found.discard("cloud")
+    if "marketing" in found and "data_analysis" in found and not re.search(r"\banaly", text, re.IGNORECASE):
+        found.discard("data_analysis")
+    return found
+
+
+_FIRST_LINES = 6
+
+
+def job_areas(title, description=""):
+    """
+    {"areas": [keys], "source": "title" | "description" | None}. The
+    description is read only when the title names no area.
+    """
+    found = areas_in_title(title)
+    if found:
+        return {"areas": sorted(found), "source": "title"}
+    lines = [line for line in (description or "").splitlines() if line.strip()][:_FIRST_LINES]
+    found = set()
+    for line in lines:
+        found |= areas_in_title(line)
+    # A single passing word in a long description is not enough: only
+    # one clear area is taken from the description.
+    if len(found) == 1:
+        return {"areas": sorted(found), "source": "description"}
+    return {"areas": [], "source": None}
+
+
+def saved_area_keys(text):
+    """Area keys for one saved "Career areas" entry ("Backend", "Data")."""
+    words = " ".join((text or "").lower().replace("-", " ").split())
+    if not words:
+        return set()
+    for key, (name, _) in AREAS.items():
+        if words == name.lower().replace("-", " ") or words == key.replace("_", " "):
+            return {key}
+    if words in _SAVED_WORDS:
+        return set(_SAVED_WORDS[words])
+    found = areas_in_title(text)
+    if found:
+        return found
+    for word, keys in _SAVED_WORDS.items():
+        if re.search(rf"\b{re.escape(word)}\b", words):
+            return set(keys)
+    return set()
+
+
+def candidate_areas(profile, role_titles=()):
+    """
+    {"targets": [keys], "target_source": "saved" | "resume" | None,
+     "background": [keys], "unrecognized": [saved entries that name no
+     known area]}. role_titles: the candidate's role titles, most recent
+    first.
+    """
+    profile = profile or {}
+    targets, unrecognized = set(), []
+    for entry in profile.get("career_areas") or []:
+        keys = saved_area_keys(entry)
+        if keys:
+            targets |= keys
+        elif str(entry).strip():
+            unrecognized.append(str(entry).strip())
+    for title in profile.get("preferred_job_titles") or []:
+        targets |= areas_in_title(title)
+    source = "saved" if targets or unrecognized else None
+
+    role_areas = []
+    for title in role_titles:
+        role_areas.append(areas_in_title(title))
+    if not targets and not unrecognized:
+        # Nothing saved: the most recent role, then the headline.
+        for found in role_areas:
+            if found:
+                targets = set(found)
+                source = "resume"
+                break
+        if not targets:
+            found = areas_in_title(profile.get("headline") or "")
+            if found:
+                targets, source = found, "resume"
+    background = set()
+    for found in role_areas:
+        background |= found
+    background -= targets
+    return {"targets": sorted(targets), "target_source": source, "background": sorted(background),
+            "unrecognized": unrecognized}
+
+
+def _covers(target, area):
+    """Is the job's area the target itself, or a kind of it?"""
+    return target == area or (target == "software_engineering" and area in _SOFTWARE_KINDS)
+
+
+def alignment(candidate, job, job_title=""):
+    """
+    {"status": aligned / related / background / different / unknown,
+     "label", "job_areas", "matched": [area keys], "text"}.
+    """
+    targets = set(candidate["targets"])
+    areas = set(job["areas"])
+    job_labels = [label(a) for a in sorted(areas)]
+
+    def result(status, matched, text):
+        return {"status": status, "label": ALIGNMENT_LABELS[status], "job_areas": job_labels,
+                "matched": [label(a) for a in sorted(matched)], "text": text}
+
+    # Saved entries this app does not know ("Climate tech"): compared by
+    # their words with the job title, nothing more.
+    title = (job_title or "").lower()
+    for entry in candidate.get("unrecognized") or []:
+        words = [w for w in re.findall(r"[a-z0-9+#]+", entry.lower()) if len(w) > 2]
+        if words and all(re.search(rf"\b{re.escape(w)}\b", title) for w in words):
+            return result("aligned", set(), f'The title includes "{entry}", one of your career areas.')
+
+    if not areas:
+        return result("unknown", set(), "The posting does not make its area of work clear.")
+    if not targets:
+        return result("unknown", set(), "Add career areas or preferred job titles to compare areas of work.")
+
+    same = {a for a in areas if any(_covers(t, a) for t in targets)}
+    if same:
+        return result("aligned", same, f"{', '.join(label(a) for a in sorted(same))} - one of your career areas.")
+    near = {a for a in areas if any(a in RELATED.get(t, set()) or _covers(a, t) for t in targets)}
+    if near:
+        return result("related", near, f"{', '.join(label(a) for a in sorted(near))} is related to your career areas.")
+    past = areas & set(candidate["background"])
+    if past:
+        return result("background", past,
+                      f"{', '.join(label(a) for a in sorted(past))} matches earlier roles in your resume, "
+                      "not the career areas you are aiming for.")
+    return result("different", set(), f"{', '.join(job_labels)} is not one of your career areas.")

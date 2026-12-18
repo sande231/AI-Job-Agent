@@ -1,0 +1,86 @@
+"""
+Ordering saved jobs by local match (Phase 3E). A fixed, lexicographic
+order - each key only decides between jobs that are equal on every key
+before it. No weights, no totals, no probabilities.
+
+The app's order (POLICY_VERSION 3e.1; docs/PHASE3E_RANKING_POLICY.md
+explains each key and why the alternatives below were not chosen):
+
+  1. jobs moved to Excluded (an excluded keyword) come last
+  2. label: Strong, Good, Worth reviewing, Preference conflict, Limited,
+     Not enough information
+  3. fewer qualification gaps (years, degree, enrollment, graduation
+     window, level)
+  4. fewer required skills not matched (no evidence, needs review,
+     excluded)
+  5. more required skills matched
+  6. more of them verified (work, projects, courses, certifications)
+  7. career area: matches, related, earlier work, unclear, different
+  8. more preferred skills matched
+  9. fewer preference mismatches, then more preferences aligned
+ 10. newer posting first, then the job id (stable)
+
+Alternatives measured on the development data before choosing (see the
+offline comparison in docs/PHASE3E_EVALUATION.md):
+  career_first      the career area before the gaps and skills
+  preferences_last  preference conflicts are not a label; they only
+                    break ties after skills (more conflicts in the top 5)
+"""
+
+POLICY_VERSION = "3e.1"
+
+POLICIES = {
+    "default": ("excluded", "label", "gaps", "missing", "-covered", "-verified", "career",
+                "-preferred_covered", "pref_conflicts", "-pref_aligned"),
+    "career_first": ("excluded", "label", "career", "gaps", "missing", "-covered", "-verified",
+                     "-preferred_covered", "pref_conflicts", "-pref_aligned"),
+    "preferences_last": ("excluded", "technical", "career", "gaps", "missing", "-covered", "-verified",
+                         "-preferred_covered", "hard_conflicts", "pref_conflicts", "-pref_aligned"),
+}
+DEFAULT_POLICY = "default"
+
+
+def _value(order, key):
+    if key.startswith("-"):
+        return -order[key[1:]]
+    return order[key]
+
+
+class _Desc:
+    """Reverses the order of one string key inside a tuple (newest first)."""
+
+    __slots__ = ("value",)
+
+    def __init__(self, value):
+        self.value = value
+
+    def __lt__(self, other):
+        return self.value > other.value
+
+    def __eq__(self, other):
+        return self.value == other.value
+
+
+def tie_key(result, policy=DEFAULT_POLICY):
+    """The keys that decide the order; equal keys mean the jobs are tied."""
+    return tuple(_value(result["_order"], key) for key in POLICIES[policy])
+
+
+def sort_key(result, posted_at, job_id, policy=DEFAULT_POLICY):
+    return tie_key(result, policy) + (_Desc(posted_at or ""), str(job_id))
+
+
+def rank(items, policy=DEFAULT_POLICY):
+    """
+    items: [(job_id, posted_at, result)]. Returns the job ids in order and
+    sets result["rank"] (1 = first) and result["tied_with_next"] (the
+    next job is equal on every matching key; only the date or id decided).
+    """
+    keyed = sorted(items, key=lambda item: sort_key(item[2], item[1], item[0], policy))
+    ordered = []
+    for index, (job_id, _, result) in enumerate(keyed):
+        result["rank"] = index + 1
+        nxt = keyed[index + 1] if index + 1 < len(keyed) else None
+        result["tied_with_next"] = bool(nxt) and tie_key(result, policy) == tie_key(nxt[2], policy)
+        ordered.append(job_id)
+    return ordered
