@@ -1,0 +1,385 @@
+{
+ "_about": "Phase 3F synthetic candidates (fresh set). Every person, school and employer is invented; no names, emails, phone numbers or real links. Same shape as the Phase 3E candidates, plus preference_modes. Written before any Phase 3F rule.",
+ "split": "heldout",
+ "candidates": [
+  {
+   "id": "FC11",
+   "group": "student",
+   "persona": "Cybersecurity sophomore with a CTF project and a campus IT job; internships only (strict)",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate FC11",
+     "lines": [
+      "Cybersecurity student"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.S. Cybersecurity, Example State University, Expected May 2029"
+     ]
+    },
+    {
+     "heading": "Projects",
+     "lines": [
+      "Capture the Flag team - Linux forensics and network traffic analysis in Wireshark",
+      "Port scanner written in Python"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Student IT Assistant, Example State University, Sep 2025 - Present",
+      "- Troubleshoot Windows laptops for students"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Linux, Networking, Python, Wireshark, Windows, Troubleshooting"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Cybersecurity student",
+    "career_goal": "A security internship.",
+    "education": "B.S. Cybersecurity, Example State University",
+    "expected_graduation": "2029-05",
+    "skills": [
+     "Linux",
+     "Networking",
+     "Python",
+     "Wireshark",
+     "Windows",
+     "Troubleshooting"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Internship"
+    ],
+    "experience_level": "student",
+    "preferred_locations": [
+     "Columbia, MD"
+    ],
+    "work_arrangements": [
+     "Hybrid",
+     "Onsite"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Cybersecurity"
+    ],
+    "preference_modes": {
+     "employment_types": "only"
+    }
+   }
+  },
+  {
+   "id": "FC12",
+   "group": "recent_graduate",
+   "persona": "Full-stack graduate with an internship; prefers hybrid in New York (flexible); strong matches elsewhere",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate FC12",
+     "lines": [
+      "Full-stack developer"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.S. Computer Science, Example University, Dec 2025"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Software Engineering Intern, Example Startup, Jan 2025 - Jun 2025",
+      "- Built React pages and Node.js APIs with Express and MongoDB"
+     ]
+    },
+    {
+     "heading": "Projects",
+     "lines": [
+      "Event Finder - React and Node.js app with a SQL database",
+      "Portfolio site in HTML, CSS and TypeScript"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "JavaScript, TypeScript, React, Node.js, Express, MongoDB, SQL, HTML, CSS"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Full-stack developer",
+    "career_goal": "A junior full-stack role.",
+    "education": "B.S. Computer Science, Example University",
+    "expected_graduation": "2025-12",
+    "skills": [
+     "JavaScript",
+     "TypeScript",
+     "React",
+     "Node.js",
+     "Express",
+     "MongoDB",
+     "SQL",
+     "HTML",
+     "CSS"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "entry",
+    "preferred_locations": [
+     "New York, NY"
+    ],
+    "work_arrangements": [
+     "Hybrid"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Full-stack development",
+     "Frontend development"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "FC13",
+   "group": "experienced",
+   "persona": "Machine learning engineer, five years; only Seattle (strict location)",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate FC13",
+     "lines": [
+      "Machine learning engineer"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Machine Learning Engineer, Example Commerce, Jan 2021 - Present",
+      "- Trained ranking models in PyTorch and TensorFlow",
+      "- Deployed models with Docker and Kubernetes on AWS and built MLOps pipelines"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "M.S. Computer Science, Example University, 2020"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Python, PyTorch, TensorFlow, Docker, Kubernetes, AWS, MLOps"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Machine learning engineer",
+    "career_goal": "",
+    "education": "M.S. Computer Science, Example University",
+    "expected_graduation": "",
+    "skills": [
+     "Python",
+     "PyTorch",
+     "TensorFlow",
+     "Docker",
+     "Kubernetes",
+     "AWS",
+     "MLOps"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "senior",
+    "preferred_locations": [
+     "Seattle, WA"
+    ],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Machine learning"
+    ],
+    "preference_modes": {
+     "preferred_locations": "only"
+    }
+   }
+  },
+  {
+   "id": "FC14",
+   "group": "nontechnical",
+   "persona": "Project coordinator, three years; no preferences set",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate FC14",
+     "lines": [
+      "Project coordinator"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Project Coordinator, Example Builders, Feb 2023 - Present",
+      "- Kept project schedules in Asana and Microsoft Project",
+      "- Tracked budgets and vendor communication"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.A. Communications, Example College, 2022"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Asana, Microsoft Project, Scheduling, Budgeting, Communication, Excel"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Project coordinator",
+    "career_goal": "",
+    "education": "B.A. Communications, Example College",
+    "expected_graduation": "",
+    "skills": [
+     "Asana",
+     "Microsoft Project",
+     "Scheduling",
+     "Budgeting",
+     "Communication",
+     "Excel"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [],
+    "experience_level": "",
+    "preferred_locations": [],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "FC15",
+   "group": "career_changer",
+   "persona": "Retail store manager moving into QA after a testing course; excludes 'senior' postings",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate FC15",
+     "lines": [
+      "QA tester"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "Software Testing Certificate, Example Online Program, 2026"
+     ]
+    },
+    {
+     "heading": "Projects",
+     "lines": [
+      "Demo Shop Testing - Wrote test cases and logged bugs in Jira for a sample web shop",
+      "Basic Selenium scripts for the demo shop login page",
+      "SQL checks on test data"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Store Manager, Example Outfitters, May 2019 - Mar 2026",
+      "- Ran a store with 12 staff and scheduled shifts"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Manual testing, Test cases, Jira, SQL, Selenium"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "QA tester",
+    "career_goal": "A first QA testing role.",
+    "education": "Software Testing Certificate, Example Online Program",
+    "expected_graduation": "",
+    "skills": [
+     "Manual testing",
+     "Test cases",
+     "Jira",
+     "SQL",
+     "Selenium"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [
+     "QA Tester",
+     "QA Analyst"
+    ],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "entry",
+    "preferred_locations": [
+     "Columbia, MD"
+    ],
+    "work_arrangements": [
+     "Remote",
+     "Hybrid"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [
+     "senior"
+    ],
+    "career_areas": [],
+    "preference_modes": {
+     "excluded_keywords": "exclude"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,1367 @@
+{
+ "_about": "Hand-written Phase 3F grades (0-3) for 15 synthetic candidates x 60 synthetic jobs, written before any Phase 3F rule. Rules: phase3f_relevance_guide.md. 'technical' holds the hand grade T; 'grades' the final grade G after the preference rules; job_facts are hand-written facts. Same author as the rules.",
+ "splits": {
+  "dev": [
+   "FC01",
+   "FC02",
+   "FC03",
+   "FC04",
+   "FC05",
+   "FC06",
+   "FC07",
+   "FC08",
+   "FC09",
+   "FC10"
+  ],
+  "heldout": [
+   "FC11",
+   "FC12",
+   "FC13",
+   "FC14",
+   "FC15"
+  ]
+ },
+ "grades": {
+  "FC01": {
+   "3": [
+    "FJ01",
+    "FJ02",
+    "FJ59"
+   ],
+   "2": [
+    "FJ04"
+   ],
+   "1": [
+    "FJ03",
+    "FJ18",
+    "FJ26",
+    "FJ49"
+   ]
+  },
+  "FC02": {
+   "3": [
+    "FJ06"
+   ],
+   "2": [
+    "FJ07"
+   ],
+   "1": [
+    "FJ08",
+    "FJ16",
+    "FJ55"
+   ]
+  },
+  "FC03": {
+   "3": [],
+   "2": [
+    "FJ19",
+    "FJ20",
+    "FJ21",
+    "FJ22"
+   ],
+   "1": []
+  },
+  "FC04": {
+   "3": [
+    "FJ52"
+   ],
+   "2": [
+    "FJ53"
+   ],
+   "1": []
+  },
+  "FC05": {
+   "3": [
+    "FJ32"
+   ],
+   "2": [
+    "FJ33"
+   ],
+   "1": [
+    "FJ34"
+   ]
+  },
+  "FC06": {
+   "3": [
+    "FJ26",
+    "FJ27"
+   ],
+   "2": [
+    "FJ18",
+    "FJ30"
+   ],
+   "1": [
+    "FJ02",
+    "FJ19",
+    "FJ25"
+   ]
+  },
+  "FC07": {
+   "3": [
+    "FJ13"
+   ],
+   "2": [],
+   "1": [
+    "FJ06",
+    "FJ16",
+    "FJ29",
+    "FJ55"
+   ]
+  },
+  "FC08": {
+   "3": [
+    "FJ46",
+    "FJ47"
+   ],
+   "2": [],
+   "1": [
+    "FJ50"
+   ]
+  },
+  "FC09": {
+   "3": [
+    "FJ22"
+   ],
+   "2": [
+    "FJ19"
+   ],
+   "1": [
+    "FJ23",
+    "FJ24",
+    "FJ25"
+   ]
+  },
+  "FC10": {
+   "3": [
+    "FJ37",
+    "FJ39"
+   ],
+   "2": [],
+   "1": []
+  },
+  "FC11": {
+   "3": [
+    "FJ49"
+   ],
+   "2": [
+    "FJ48"
+   ],
+   "1": [
+    "FJ01",
+    "FJ59"
+   ]
+  },
+  "FC12": {
+   "3": [],
+   "2": [
+    "FJ09",
+    "FJ11"
+   ],
+   "1": [
+    "FJ10"
+   ]
+  },
+  "FC13": {
+   "3": [
+    "FJ28",
+    "FJ29"
+   ],
+   "2": [],
+   "1": [
+    "FJ25",
+    "FJ56"
+   ]
+  },
+  "FC14": {
+   "3": [
+    "FJ40"
+   ],
+   "2": [
+    "FJ41"
+   ],
+   "1": [
+    "FJ39",
+    "FJ42"
+   ]
+  },
+  "FC15": {
+   "3": [
+    "FJ43",
+    "FJ45"
+   ],
+   "2": [],
+   "1": []
+  }
+ },
+ "technical": {
+  "FC01": {
+   "FJ01": 3,
+   "FJ02": 3,
+   "FJ03": 3,
+   "FJ04": 3,
+   "FJ05": 2,
+   "FJ09": 1,
+   "FJ11": 1,
+   "FJ12": 1,
+   "FJ18": 1,
+   "FJ26": 1,
+   "FJ27": 1,
+   "FJ48": 1,
+   "FJ49": 1,
+   "FJ59": 3
+  },
+  "FC02": {
+   "FJ01": 1,
+   "FJ02": 1,
+   "FJ05": 1,
+   "FJ06": 3,
+   "FJ07": 3,
+   "FJ08": 3,
+   "FJ10": 1,
+   "FJ16": 1,
+   "FJ44": 1,
+   "FJ55": 1,
+   "FJ59": 1
+  },
+  "FC03": {
+   "FJ19": 2,
+   "FJ20": 3,
+   "FJ21": 2,
+   "FJ22": 2,
+   "FJ23": 2,
+   "FJ24": 2,
+   "FJ25": 3,
+   "FJ30": 1,
+   "FJ31": 1
+  },
+  "FC04": {
+   "FJ04": 1,
+   "FJ52": 3,
+   "FJ53": 3
+  },
+  "FC05": {
+   "FJ24": 1,
+   "FJ32": 3,
+   "FJ33": 3,
+   "FJ34": 2,
+   "FJ36": 1
+  },
+  "FC06": {
+   "FJ02": 1,
+   "FJ18": 2,
+   "FJ19": 1,
+   "FJ25": 1,
+   "FJ26": 3,
+   "FJ27": 3,
+   "FJ30": 2
+  },
+  "FC07": {
+   "FJ06": 1,
+   "FJ08": 1,
+   "FJ13": 3,
+   "FJ14": 3,
+   "FJ15": 3,
+   "FJ16": 1,
+   "FJ17": 2,
+   "FJ29": 1,
+   "FJ55": 1,
+   "FJ56": 2
+  },
+  "FC08": {
+   "FJ46": 3,
+   "FJ47": 3,
+   "FJ50": 1
+  },
+  "FC09": {
+   "FJ19": 3,
+   "FJ20": 1,
+   "FJ22": 3,
+   "FJ23": 3,
+   "FJ24": 2,
+   "FJ25": 2,
+   "FJ57": 1,
+   "FJ58": 1
+  },
+  "FC10": {
+   "FJ37": 3,
+   "FJ38": 3,
+   "FJ39": 3,
+   "FJ40": 1,
+   "FJ41": 1
+  },
+  "FC11": {
+   "FJ01": 1,
+   "FJ02": 1,
+   "FJ47": 1,
+   "FJ48": 2,
+   "FJ49": 3,
+   "FJ50": 1,
+   "FJ59": 1
+  },
+  "FC12": {
+   "FJ04": 1,
+   "FJ09": 3,
+   "FJ10": 3,
+   "FJ11": 3
+  },
+  "FC13": {
+   "FJ25": 1,
+   "FJ28": 3,
+   "FJ29": 3,
+   "FJ30": 1,
+   "FJ31": 3,
+   "FJ56": 1
+  },
+  "FC14": {
+   "FJ39": 1,
+   "FJ40": 3,
+   "FJ41": 2,
+   "FJ42": 1
+  },
+  "FC15": {
+   "FJ41": 1,
+   "FJ42": 1,
+   "FJ43": 3,
+   "FJ44": 1,
+   "FJ45": 3
+  }
+ },
+ "relevant_count": {
+  "FC01": 4,
+  "FC02": 2,
+  "FC03": 4,
+  "FC04": 2,
+  "FC05": 2,
+  "FC06": 4,
+  "FC07": 1,
+  "FC08": 2,
+  "FC09": 2,
+  "FC10": 2,
+  "FC11": 2,
+  "FC12": 2,
+  "FC13": 2,
+  "FC14": 2,
+  "FC15": 2
+ },
+ "strict_violations": {
+  "FC01": [
+   "FJ06",
+   "FJ07",
+   "FJ08",
+   "FJ09",
+   "FJ10",
+   "FJ11",
+   "FJ12",
+   "FJ13",
+   "FJ14",
+   "FJ15",
+   "FJ16",
+   "FJ17",
+   "FJ19",
+   "FJ20",
+   "FJ21",
+   "FJ22",
+   "FJ23",
+   "FJ24",
+   "FJ25",
+   "FJ28",
+   "FJ29",
+   "FJ30",
+   "FJ31",
+   "FJ32",
+   "FJ33",
+   "FJ34",
+   "FJ35",
+   "FJ36",
+   "FJ37",
+   "FJ38",
+   "FJ39",
+   "FJ40",
+   "FJ41",
+   "FJ42",
+   "FJ43",
+   "FJ44",
+   "FJ45",
+   "FJ46",
+   "FJ47",
+   "FJ50",
+   "FJ51",
+   "FJ52",
+   "FJ53",
+   "FJ55",
+   "FJ56",
+   "FJ57",
+   "FJ58"
+  ],
+  "FC02": [],
+  "FC03": [
+   "FJ01",
+   "FJ03",
+   "FJ04",
+   "FJ05",
+   "FJ07",
+   "FJ10",
+   "FJ11",
+   "FJ12",
+   "FJ14",
+   "FJ15",
+   "FJ18",
+   "FJ23",
+   "FJ24",
+   "FJ25",
+   "FJ27",
+   "FJ28",
+   "FJ30",
+   "FJ32",
+   "FJ33",
+   "FJ35",
+   "FJ36",
+   "FJ37",
+   "FJ38",
+   "FJ40",
+   "FJ42",
+   "FJ44",
+   "FJ45",
+   "FJ46",
+   "FJ47",
+   "FJ48",
+   "FJ49",
+   "FJ51",
+   "FJ53",
+   "FJ56",
+   "FJ57",
+   "FJ58",
+   "FJ59"
+  ],
+  "FC04": [],
+  "FC05": [],
+  "FC06": [],
+  "FC07": [
+   "FJ01",
+   "FJ03",
+   "FJ04",
+   "FJ05",
+   "FJ07",
+   "FJ08",
+   "FJ10",
+   "FJ11",
+   "FJ12",
+   "FJ14",
+   "FJ15",
+   "FJ17",
+   "FJ18",
+   "FJ19",
+   "FJ20",
+   "FJ23",
+   "FJ24",
+   "FJ25",
+   "FJ27",
+   "FJ28",
+   "FJ30",
+   "FJ31",
+   "FJ32",
+   "FJ33",
+   "FJ35",
+   "FJ36",
+   "FJ37",
+   "FJ38",
+   "FJ40",
+   "FJ41",
+   "FJ42",
+   "FJ44",
+   "FJ45",
+   "FJ46",
+   "FJ47",
+   "FJ48",
+   "FJ49",
+   "FJ51",
+   "FJ53",
+   "FJ56",
+   "FJ57",
+   "FJ58",
+   "FJ59"
+  ],
+  "FC08": [],
+  "FC09": [],
+  "FC10": [
+   "FJ01",
+   "FJ02",
+   "FJ03",
+   "FJ04",
+   "FJ05",
+   "FJ18",
+   "FJ26",
+   "FJ27",
+   "FJ38",
+   "FJ48",
+   "FJ49",
+   "FJ54",
+   "FJ59"
+  ],
+  "FC11": [
+   "FJ06",
+   "FJ07",
+   "FJ08",
+   "FJ09",
+   "FJ10",
+   "FJ11",
+   "FJ12",
+   "FJ13",
+   "FJ14",
+   "FJ15",
+   "FJ16",
+   "FJ17",
+   "FJ19",
+   "FJ20",
+   "FJ21",
+   "FJ22",
+   "FJ23",
+   "FJ24",
+   "FJ25",
+   "FJ28",
+   "FJ29",
+   "FJ30",
+   "FJ31",
+   "FJ32",
+   "FJ33",
+   "FJ34",
+   "FJ35",
+   "FJ36",
+   "FJ37",
+   "FJ38",
+   "FJ39",
+   "FJ40",
+   "FJ41",
+   "FJ42",
+   "FJ43",
+   "FJ44",
+   "FJ45",
+   "FJ46",
+   "FJ47",
+   "FJ50",
+   "FJ51",
+   "FJ52",
+   "FJ53",
+   "FJ55",
+   "FJ56",
+   "FJ57",
+   "FJ58"
+  ],
+  "FC12": [],
+  "FC13": [
+   "FJ01",
+   "FJ03",
+   "FJ04",
+   "FJ05",
+   "FJ07",
+   "FJ08",
+   "FJ11",
+   "FJ12",
+   "FJ14",
+   "FJ17",
+   "FJ18",
+   "FJ19",
+   "FJ20",
+   "FJ23",
+   "FJ24",
+   "FJ27",
+   "FJ30",
+   "FJ31",
+   "FJ32",
+   "FJ33",
+   "FJ35",
+   "FJ36",
+   "FJ37",
+   "FJ38",
+   "FJ40",
+   "FJ41",
+   "FJ42",
+   "FJ44",
+   "FJ45",
+   "FJ46",
+   "FJ47",
+   "FJ48",
+   "FJ49",
+   "FJ51",
+   "FJ53",
+   "FJ57",
+   "FJ58",
+   "FJ59"
+  ],
+  "FC14": [],
+  "FC15": []
+ },
+ "preference_conflicts_of_relevant": {
+  "FC01": {
+   "FJ03": {
+    "strict": [],
+    "flexible": [
+     "location",
+     "arrangement"
+    ],
+    "keyword": false
+   },
+   "FJ04": {
+    "strict": [],
+    "flexible": [
+     "location"
+    ],
+    "keyword": false
+   },
+   "FJ05": {
+    "strict": [],
+    "flexible": [
+     "location",
+     "arrangement"
+    ],
+    "keyword": false
+   },
+   "FJ09": {
+    "strict": [
+     "employment"
+    ],
+    "flexible": [],
+    "keyword": false
+   },
+   "FJ11": {
+    "strict": [
+     "employment"
+    ],
+    "flexible": [
+     "location"
+    ],
+    "keyword": false
+   },
+   "FJ12": {
+    "strict": [
+     "employment"
+    ],
+    "flexible": [
+     "location",
+     "arrangement"
+    ],
+    "keyword": false
+   },
+   "FJ27": {
+    "strict": [],
+    "flexible": [
+     "location",
+     "arrangement"
+    ],
+    "keyword": false
+   },
+   "FJ48": {
+    "strict": [],
+    "flexible": [
+     "arrangement"
+    ],
+    "keyword": false
+   }
+  },
+  "FC02": {
+   "FJ01": {
+    "strict": [],
+    "flexible": [
+     "arrangement",
+     "employment"
+    ],
+    "keyword": false
+   },
+   "FJ02": {
+    "strict": [],
+    "flexible": [
+     "employment"
+    ],
+    "keyword": false
+   },
+   "FJ05": {
+    "strict": [],
+    "flexible": [
+     "location",
+     "arrangement",
+     "employment"
+    ],
+    "keyword": false
+   },
+   "FJ07": {
+    "strict": [],
+    "flexible": [
+     "arrangement"
+    ],
+    "keyword": false
+   },
+   "FJ08": {
+    "strict": [],
+    "flexible": [
+     "location",
+     "arrangement"
+    ],
+    "keyword": false
+   },
+   "FJ10": {
+    "strict": [],
+    "flexible": [
+     "location",
+     "arrangement"
+    ],
+    "keyword": false
+   },
+   "FJ44": {
+    "strict": [],
+    "flexible": [
+     "location",
+     "arrangement"
+    ],
+    "keyword": false
+   },
+   "FJ59": {
+    "strict": [],
+    "flexible": [
+     "arrangement",
+     "employment"
+    ],
+    "keyword": false
+   }
+  },
+  "FC03": {
+   "FJ20": {
+    "strict": [],
+    "flexible": [
+     "arrangement"
+    ],
+    "keyword": false
+   },
+   "FJ23": {
+    "strict": [
+     "location"
+    ],
+    "flexible": [
+     "arrangement"
+    ],
+    "keyword": false
+   },
+   "FJ24": {
+    "strict": [
+     "location"
+    ],
+    "flexible": [],
+    "keyword": false
+   },
+   "FJ25": {
+    "strict": [
+     "location"
+    ],
+    "flexible": [],
+    "keyword": false
+   },
+   "FJ30": {
+    "strict": [
+     "location"
+    ],
+    "flexible": [],
+    "keyword": false
+   },
+   "FJ31": {
+    "strict": [],
+    "flexible": [
+     "arrangement"
+    ],
+    "keyword": false
+   }
+  },
+  "FC04": {
+   "FJ04": {
+    "strict": [],
+    "flexible": [
+     "location",
+     "employment"
+    ],
+    "keyword": false
+   },
+   "FJ53": {
+    "strict": [],
+    "flexible": [
+     "location"
+    ],
+    "keyword": false
+   }
+  },
+  "FC05": {
+   "FJ24": {
+    "strict": [],
+    "flexible": [
+     "location"
+    ],
+    "keyword": false
+   },
+   "FJ33": {
+    "strict": [],
+    "flexible": [
+     "location"
+    ],
+    "keyword": false
+   },
+   "FJ34": {
+    "strict": [],
+    "flexible": [
+     "arrangement"
+    ],
+    "keyword": false
+   },
+   "FJ36": {
+    "strict": [],
+    "flexible": [
+     "arrangement"
+    ],
+    "keyword": true
+   }
+  },
+  "FC06": {},
+  "FC07": {
+   "FJ08": {
+    "strict": [
+     "arrangement"
+    ],
+    "flexible": [],
+    "keyword": false
+   },
+   "FJ14": {
+    "strict": [
+     "arrangement"
+    ],
+    "flexible": [],
+    "keyword": false
+   },
+   "FJ15": {
+    "strict": [
+     "arrangement"
+    ],
+    "flexible": [],
+    "keyword": false
+   },
+   "FJ17": {
+    "strict": [
+     "arrangement"
+    ],
+    "flexible": [],
+    "keyword": false
+   },
+   "FJ56": {
+    "strict": [
+     "arrangement"
+    ],
+    "flexible": [],
+    "keyword": false
+   }
+  },
+  "FC08": {},
+  "FC09": {
+   "FJ19": {
+    "strict": [],
+    "flexible": [
+     "location"
+    ],
+    "keyword": false
+   },
+   "FJ20": {
+    "strict": [],
+    "flexible": [
+     "location",
+     "arrangement"
+    ],
+    "keyword": false
+   },
+   "FJ23": {
+    "strict": [],
+    "flexible": [
+     "location",
+     "arrangement"
+    ],
+    "keyword": false
+   },
+   "FJ24": {
+    "strict": [],
+    "flexible": [
+     "location"
+    ],
+    "keyword": false
+   },
+   "FJ25": {
+    "strict": [],
+    "flexible": [
+     "location"
+    ],
+    "keyword": false
+   },
+   "FJ57": {
+    "strict": [],
+    "flexible": [
+     "location"
+    ],
+    "keyword": false
+   },
+   "FJ58": {
+    "strict": [],
+    "flexible": [
+     "arrangement"
+    ],
+    "keyword": false
+   }
+  },
+  "FC10": {
+   "FJ38": {
+    "strict": [
+     "employment"
+    ],
+    "flexible": [],
+    "keyword": false
+   },
+   "FJ40": {
+    "strict": [],
+    "flexible": [
+     "location"
+    ],
+    "keyword": false
+   },
+   "FJ41": {
+    "strict": [],
+    "flexible": [
+     "location"
+    ],
+    "keyword": false
+   }
+  },
+  "FC11": {
+   "FJ02": {
+    "strict": [],
+    "flexible": [
+     "arrangement"
+    ],
+    "keyword": false
+   },
+   "FJ47": {
+    "strict": [
+     "employment"
+    ],
+    "flexible": [
+     "location"
+    ],
+    "keyword": false
+   },
+   "FJ50": {
+    "strict": [
+     "employment"
+    ],
+    "flexible": [
+     "arrangement"
+    ],
+    "keyword": false
+   }
+  },
+  "FC12": {
+   "FJ04": {
+    "strict": [],
+    "flexible": [
+     "employment"
+    ],
+    "keyword": false
+   },
+   "FJ09": {
+    "strict": [],
+    "flexible": [
+     "arrangement"
+    ],
+    "keyword": false
+   },
+   "FJ10": {
+    "strict": [],
+    "flexible": [
+     "location",
+     "arrangement"
+    ],
+    "keyword": false
+   },
+   "FJ11": {
+    "strict": [],
+    "flexible": [
+     "location"
+    ],
+    "keyword": false
+   }
+  },
+  "FC13": {
+   "FJ30": {
+    "strict": [
+     "location"
+    ],
+    "flexible": [],
+    "keyword": false
+   },
+   "FJ31": {
+    "strict": [
+     "location"
+    ],
+    "flexible": [],
+    "keyword": false
+   }
+  },
+  "FC14": {},
+  "FC15": {
+   "FJ41": {
+    "strict": [],
+    "flexible": [
+     "location",
+     "arrangement"
+    ],
+    "keyword": false
+   },
+   "FJ42": {
+    "strict": [],
+    "flexible": [
+     "location",
+     "arrangement"
+    ],
+    "keyword": false
+   },
+   "FJ44": {
+    "strict": [],
+    "flexible": [
+     "location"
+    ],
+    "keyword": false
+   }
+  }
+ },
+ "excluded_keyword_jobs": {
+  "FC01": [],
+  "FC02": [],
+  "FC03": [],
+  "FC04": [],
+  "FC05": [
+   "FJ36"
+  ],
+  "FC06": [],
+  "FC07": [],
+  "FC08": [],
+  "FC09": [],
+  "FC10": [],
+  "FC11": [],
+  "FC12": [],
+  "FC13": [],
+  "FC14": [],
+  "FC15": [
+   "FJ13",
+   "FJ14",
+   "FJ21",
+   "FJ29"
+  ]
+ },
+ "job_facts": {
+  "FJ01": {
+   "place": "Baltimore, MD",
+   "arrangement": "Hybrid",
+   "employment": "Internship"
+  },
+  "FJ02": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Internship"
+  },
+  "FJ03": {
+   "place": "Austin, TX",
+   "arrangement": "Onsite",
+   "employment": "Internship"
+  },
+  "FJ04": {
+   "place": "New York, NY",
+   "arrangement": "Hybrid",
+   "employment": "Internship"
+  },
+  "FJ05": {
+   "place": "Washington, DC",
+   "arrangement": "Onsite",
+   "employment": "Internship"
+  },
+  "FJ06": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "FJ07": {
+   "place": "Columbia, MD",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "FJ08": {
+   "place": "Chicago, IL",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "FJ09": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "FJ10": {
+   "place": "Seattle, WA",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "FJ11": {
+   "place": "Philadelphia, PA",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "FJ12": {
+   "place": "Austin, TX",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "FJ13": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "FJ14": {
+   "place": "New York, NY",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "FJ15": {
+   "place": "Seattle, WA",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "FJ16": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "FJ17": {
+   "place": "Chicago, IL",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "FJ18": {
+   "place": "Baltimore, MD",
+   "arrangement": "Hybrid",
+   "employment": "Internship"
+  },
+  "FJ19": {
+   "place": "Chicago, IL",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "FJ20": {
+   "place": "Chicago, IL",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "FJ21": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "FJ22": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "FJ23": {
+   "place": "Philadelphia, PA",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "FJ24": {
+   "place": "New York, NY",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "FJ25": {
+   "place": "Seattle, WA",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "FJ26": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Internship"
+  },
+  "FJ27": {
+   "place": "New York, NY",
+   "arrangement": "Onsite",
+   "employment": "Internship"
+  },
+  "FJ28": {
+   "place": "Seattle, WA",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "FJ29": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "FJ30": {
+   "place": "Washington, DC",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "FJ31": {
+   "place": "Chicago, IL",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "FJ32": {
+   "place": "Philadelphia, PA",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "FJ33": {
+   "place": "Baltimore, MD",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "FJ34": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "FJ35": {
+   "place": "Austin, TX",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "FJ36": {
+   "place": "Philadelphia, PA",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "FJ37": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "FJ38": {
+   "place": "Columbia, MD",
+   "arrangement": "Onsite",
+   "employment": "Part-time"
+  },
+  "FJ39": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "FJ40": {
+   "place": "Washington, DC",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "FJ41": {
+   "place": "Chicago, IL",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "FJ42": {
+   "place": "Philadelphia, PA",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "FJ43": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "FJ44": {
+   "place": "Austin, TX",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "FJ45": {
+   "place": "Columbia, MD",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "FJ46": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "FJ47": {
+   "place": "Washington, DC",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "FJ48": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Internship"
+  },
+  "FJ49": {
+   "place": "Columbia, MD",
+   "arrangement": "Hybrid",
+   "employment": "Internship"
+  },
+  "FJ50": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "FJ51": {
+   "place": "Washington, DC",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "FJ52": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "FJ53": {
+   "place": "Baltimore, MD",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "FJ54": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Internship"
+  },
+  "FJ55": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "FJ56": {
+   "place": "Seattle, WA",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "FJ57": {
+   "place": "Philadelphia, PA",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "FJ58": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "FJ59": {
+   "place": "Baltimore, MD",
+   "arrangement": "Hybrid",
+   "employment": "Internship"
+  },
+  "FJ60": {
+   "place": "Remote",
+   "arrangement": null,
+   "employment": null
+  }
+ },
+ "eligibility_notes": {
+  "FJ51": [
+   "citizenship",
+   "clearance"
+  ]
+ }
+}

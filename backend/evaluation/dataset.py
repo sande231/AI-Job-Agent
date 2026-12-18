@@ -286,3 +286,48 @@ def relevance_phase3e():
 
 def preference_expectations_phase3e():
     return _load(GROUND_TRUTH / "preference_expectations_phase3e.json")["expectations"]
+
+
+# Phase 3F: a fresh ranking set for the preference decision (flexible and
+# strict preferences) and the career-area-first question. 15 candidates
+# (dev FC01-FC10, held-out FC11-FC15: whole candidates held out) and 60
+# jobs, graded before any Phase 3F rule (hashes pinned in
+# test_phase3f_evaluation.py). The Phase 3A and 3E sets are unchanged.
+PHASE3F_SPLITS = ("dev", "heldout")
+
+
+def candidates_phase3f(split):
+    if split not in PHASE3F_SPLITS:
+        raise ValueError(f"unknown Phase 3F split: {split}")
+    result = []
+    for candidate in _load(DATASET / f"candidates_phase3f_{split}.json")["candidates"]:
+        candidate = dict(candidate)
+        candidate["resume_text"] = resume_text(candidate) if candidate["resume_sections"] else ""
+        result.append(candidate)
+    return result
+
+
+def jobs_phase3f():
+    result = []
+    for job in _load(DATASET / "jobs_phase3f.json")["jobs"]:
+        job = dict(job)
+        job["description"] = job_description(job)
+        result.append(job)
+    return result
+
+
+def relevance_phase3f_document():
+    return _load(GROUND_TRUTH / "relevance_phase3f.json")
+
+
+def relevance_phase3f():
+    """{candidate_id: {job_id: final grade}} over all 60 jobs - jobs not listed are 0."""
+    data = relevance_phase3f_document()
+    all_jobs = list(data["job_facts"])
+    grades = {}
+    for candidate_id, by_grade in data["grades"].items():
+        grades[candidate_id] = {job_id: 0 for job_id in all_jobs}
+        for grade, job_ids in by_grade.items():
+            for job_id in job_ids:
+                grades[candidate_id][job_id] = int(grade)
+    return grades

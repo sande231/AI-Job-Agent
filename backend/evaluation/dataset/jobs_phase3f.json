@@ -1,0 +1,1300 @@
+{
+ "_about": "Phase 3F synthetic job postings (fresh set), same shape as jobs.json. Every company is invented; links use jobs.example.com. FJ59 repeats FJ01 (a repost). Written before any Phase 3F rule.",
+ "jobs": [
+  {
+   "id": "FJ01",
+   "title": "Software Engineering Intern",
+   "company": "Example Harborworks",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj01",
+   "description_lines": [
+    "Join our product team and ship features used by local businesses.",
+    "Requirements:",
+    "- Currently pursuing a Bachelor's degree in Computer Science or a related field",
+    "- Experience with Python or Java from coursework or projects",
+    "- Familiarity with Git",
+    "Nice to have: React, SQL.",
+    "This is a hybrid role with three days a week in the office.",
+    "This is a paid 12-week summer internship."
+   ],
+   "search_details": {
+    "created": "2026-11-25"
+   }
+  },
+  {
+   "id": "FJ02",
+   "title": "Software Engineering Intern",
+   "company": "Example Northpeak",
+   "location": "Remote (US)",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj02",
+   "description_lines": [
+    "Build internal tools with our backend team.",
+    "Requirements:",
+    "- Python",
+    "- SQL",
+    "- Coursework in data structures and algorithms",
+    "- Currently enrolled in a degree program",
+    "Nice to have: Flask, Docker.",
+    "This is a fully remote position within the United States.",
+    "This is a paid 12-week summer internship."
+   ],
+   "search_details": {
+    "created": "2026-11-24"
+   }
+  },
+  {
+   "id": "FJ03",
+   "title": "Software Engineering Intern",
+   "company": "Example Lonestar Systems",
+   "location": "Austin, TX",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj03",
+   "description_lines": [
+    "Work on our customer web application.",
+    "Requirements:",
+    "- Python",
+    "- React",
+    "- Git",
+    "- Currently pursuing a Bachelor's degree in Computer Science",
+    "Nice to have: AWS.",
+    "This role is fully onsite.",
+    "This is a paid 12-week summer internship."
+   ],
+   "search_details": {
+    "created": "2026-11-23"
+   }
+  },
+  {
+   "id": "FJ04",
+   "title": "Frontend Developer Intern",
+   "company": "Example Pixelworks",
+   "location": "New York, NY",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj04",
+   "description_lines": [
+    "Help build accessible interfaces for our design tools.",
+    "Requirements:",
+    "- JavaScript",
+    "- React",
+    "- CSS",
+    "Nice to have: TypeScript.",
+    "This is a hybrid role with three days a week in the office.",
+    "This is a paid 12-week summer internship."
+   ],
+   "search_details": {
+    "created": "2026-11-22"
+   }
+  },
+  {
+   "id": "FJ05",
+   "title": "Backend Engineering Intern",
+   "company": "Example Ledgerline",
+   "location": "Washington, DC",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj05",
+   "description_lines": [
+    "Build services for our payments platform.",
+    "Requirements:",
+    "- Java",
+    "- SQL",
+    "- REST APIs",
+    "Nice to have: Spring Boot.",
+    "This role is fully onsite.",
+    "This is a paid 12-week summer internship."
+   ],
+   "search_details": {
+    "created": "2026-11-21"
+   }
+  },
+  {
+   "id": "FJ06",
+   "title": "Junior Backend Developer",
+   "company": "Example Brightway",
+   "location": "Remote (US)",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj06",
+   "description_lines": [
+    "Develop APIs for our scheduling product.",
+    "Requirements:",
+    "- Java",
+    "- Spring Boot",
+    "- SQL",
+    "- 0-2 years of professional experience",
+    "Nice to have: Docker.",
+    "This is a fully remote position within the United States.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-25",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ07",
+   "title": "Software Engineer I",
+   "company": "Example Chesapeake Tech",
+   "location": "Columbia, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj07",
+   "description_lines": [
+    "Join a team that builds logistics software.",
+    "Requirements:",
+    "- Bachelor's degree in Computer Science or a related field",
+    "- Java or C#",
+    "- SQL",
+    "- Git",
+    "Nice to have: AWS.",
+    "This is a hybrid role with three days a week in the office.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-24",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ08",
+   "title": "Associate Software Engineer",
+   "company": "Example Windy City Labs",
+   "location": "Chicago, IL",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj08",
+   "description_lines": [
+    "Work on backend services for our marketplace.",
+    "Requirements:",
+    "- Java",
+    "- Spring Boot",
+    "- PostgreSQL",
+    "Nice to have: Kubernetes.",
+    "This role is fully onsite.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-20",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ09",
+   "title": "Junior Full Stack Developer",
+   "company": "Example Orbitly",
+   "location": "Remote (US)",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj09",
+   "description_lines": [
+    "Build features across our web app and APIs.",
+    "Requirements:",
+    "- JavaScript",
+    "- React",
+    "- Node.js",
+    "Nice to have: MongoDB.",
+    "This is a fully remote position within the United States.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-26",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ10",
+   "title": "Full Stack Developer",
+   "company": "Example Seaport Digital",
+   "location": "Seattle, WA",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj10",
+   "description_lines": [
+    "Own features end to end for our travel platform.",
+    "Requirements:",
+    "- JavaScript",
+    "- React",
+    "- Node.js",
+    "- SQL",
+    "- 1+ years of professional software development experience",
+    "Nice to have: AWS.",
+    "This role is fully onsite.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-19",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ11",
+   "title": "Web Developer",
+   "company": "Example Brickhouse Media",
+   "location": "Philadelphia, PA",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj11",
+   "description_lines": [
+    "Build and maintain our publishing websites.",
+    "Requirements:",
+    "- JavaScript",
+    "- HTML",
+    "- CSS",
+    "- React",
+    "This is a hybrid role with three days a week in the office.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-18",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ12",
+   "title": "Junior Python Developer",
+   "company": "Example Datafarm",
+   "location": "Austin, TX",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj12",
+   "description_lines": [
+    "Write services that process farm sensor data.",
+    "Requirements:",
+    "- Python",
+    "- Flask or Django",
+    "- SQL",
+    "Nice to have: Docker.",
+    "This role is fully onsite.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-17",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ13",
+   "title": "Senior Software Engineer",
+   "company": "Example Cloudforge",
+   "location": "Remote (US)",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj13",
+   "description_lines": [
+    "Lead the design of our container platform.",
+    "Requirements:",
+    "- 6+ years of software engineering experience",
+    "- Go",
+    "- Kubernetes",
+    "- AWS",
+    "This is a fully remote position within the United States.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-25",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ14",
+   "title": "Senior Backend Engineer",
+   "company": "Example Metro Systems",
+   "location": "New York, NY",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj14",
+   "description_lines": [
+    "Scale the services behind our transit app.",
+    "Requirements:",
+    "- 7+ years of backend engineering experience",
+    "- Go or Java",
+    "- Kubernetes",
+    "- PostgreSQL",
+    "This is a hybrid role with three days a week in the office.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-22",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ15",
+   "title": "Staff Platform Engineer",
+   "company": "Example Northwind Cloud",
+   "location": "Seattle, WA",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj15",
+   "description_lines": [
+    "Set the direction for our internal platform.",
+    "Requirements:",
+    "- 8+ years of engineering experience",
+    "- Kubernetes",
+    "- Terraform",
+    "- AWS",
+    "- Go",
+    "This role is fully onsite.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-21",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ16",
+   "title": "Software Engineer II",
+   "company": "Example Fernway",
+   "location": "Remote (US)",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj16",
+   "description_lines": [
+    "Improve our booking platform.",
+    "Requirements:",
+    "- 3+ years of professional software engineering experience",
+    "- Python",
+    "- Django",
+    "- PostgreSQL",
+    "This is a fully remote position within the United States.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-16",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ17",
+   "title": "Engineering Manager",
+   "company": "Example Hillcrest",
+   "location": "Chicago, IL",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj17",
+   "description_lines": [
+    "Lead a team of eight engineers.",
+    "Requirements:",
+    "- 8+ years of software engineering experience",
+    "- 2+ years managing engineers",
+    "- Java",
+    "This is a hybrid role with three days a week in the office.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-15",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ18",
+   "title": "Data Analyst Intern",
+   "company": "Example Riverbank Health",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj18",
+   "description_lines": [
+    "Support our clinic quality reports.",
+    "Requirements:",
+    "- Currently enrolled in a degree program",
+    "- SQL",
+    "- Excel",
+    "Nice to have: Tableau.",
+    "This is a hybrid role with three days a week in the office.",
+    "This is a paid 12-week summer internship."
+   ],
+   "search_details": {
+    "created": "2026-11-26"
+   }
+  },
+  {
+   "id": "FJ19",
+   "title": "Junior Data Analyst",
+   "company": "Example Lakeshore Retail",
+   "location": "Chicago, IL",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj19",
+   "description_lines": [
+    "Turn store data into weekly reports.",
+    "Requirements:",
+    "- SQL",
+    "- Excel",
+    "- Tableau",
+    "- 0-2 years of experience",
+    "This is a hybrid role with three days a week in the office.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-24",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ20",
+   "title": "Data Analyst",
+   "company": "Example Midway Logistics",
+   "location": "Chicago, IL",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj20",
+   "description_lines": [
+    "Analyze shipping performance.",
+    "Requirements:",
+    "- 3+ years of experience in data analysis",
+    "- SQL",
+    "- Python",
+    "- Tableau",
+    "This role is fully onsite.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-23",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ21",
+   "title": "Senior Data Analyst",
+   "company": "Example Granite Insurance",
+   "location": "Remote (US)",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj21",
+   "description_lines": [
+    "Lead analysis for our claims team.",
+    "Requirements:",
+    "- 5+ years of experience in data analysis",
+    "- SQL",
+    "- Python",
+    "- Tableau",
+    "- Statistics",
+    "This is a fully remote position within the United States.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-22",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ22",
+   "title": "Business Intelligence Analyst",
+   "company": "Example Copperleaf",
+   "location": "Remote (US)",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj22",
+   "description_lines": [
+    "Build dashboards for our sales leaders.",
+    "Requirements:",
+    "- 2+ years of experience",
+    "- SQL",
+    "- Power BI",
+    "- Excel",
+    "This is a fully remote position within the United States.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-21",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ23",
+   "title": "Reporting Analyst",
+   "company": "Example Keystone Finance",
+   "location": "Philadelphia, PA",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj23",
+   "description_lines": [
+    "Prepare monthly financial reports.",
+    "Requirements:",
+    "- Excel",
+    "- SQL",
+    "- Power BI",
+    "This role is fully onsite.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-20",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ24",
+   "title": "Marketing Analyst",
+   "company": "Example Bayside Brands",
+   "location": "New York, NY",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj24",
+   "description_lines": [
+    "Measure our campaigns.",
+    "Requirements:",
+    "- Google Analytics",
+    "- Excel",
+    "- SQL",
+    "This is a hybrid role with three days a week in the office.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-19",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ25",
+   "title": "Data Analyst",
+   "company": "Example Evergreen Health",
+   "location": "Seattle, WA",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj25",
+   "description_lines": [
+    "Analyze patient service data.",
+    "Requirements:",
+    "- 2+ years of experience in data analysis",
+    "- SQL",
+    "- Tableau",
+    "- Python",
+    "This is a hybrid role with three days a week in the office.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-18",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ26",
+   "title": "Data Science Intern",
+   "company": "Example Quantum Retail",
+   "location": "Remote (US)",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj26",
+   "description_lines": [
+    "Build models that forecast demand.",
+    "Requirements:",
+    "- Currently enrolled in a degree program",
+    "- Python",
+    "- pandas",
+    "- scikit-learn",
+    "Nice to have: SQL.",
+    "This is a fully remote position within the United States.",
+    "This is a paid 12-week summer internship."
+   ],
+   "search_details": {
+    "created": "2026-11-25"
+   }
+  },
+  {
+   "id": "FJ27",
+   "title": "Data Science Intern",
+   "company": "Example Bluecrest",
+   "location": "New York, NY",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj27",
+   "description_lines": [
+    "Analyze experiments for our app.",
+    "Requirements:",
+    "- Currently pursuing a degree in a quantitative field",
+    "- Python",
+    "- Statistics",
+    "- SQL",
+    "This role is fully onsite.",
+    "This is a paid 12-week summer internship."
+   ],
+   "search_details": {
+    "created": "2026-11-24"
+   }
+  },
+  {
+   "id": "FJ28",
+   "title": "Machine Learning Engineer",
+   "company": "Example Cascade AI",
+   "location": "Seattle, WA",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj28",
+   "description_lines": [
+    "Train and deploy recommendation models.",
+    "Requirements:",
+    "- 4+ years of machine learning engineering experience",
+    "- Python",
+    "- PyTorch",
+    "- Docker",
+    "- MLOps experience",
+    "This is a hybrid role with three days a week in the office.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-23",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ29",
+   "title": "Senior Machine Learning Engineer",
+   "company": "Example Polaris Labs",
+   "location": "Remote (US)",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj29",
+   "description_lines": [
+    "Lead model serving for our search product.",
+    "Requirements:",
+    "- 6+ years of machine learning engineering experience",
+    "- Python",
+    "- PyTorch",
+    "- Kubernetes",
+    "This is a fully remote position within the United States.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-22",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ30",
+   "title": "Junior Data Scientist",
+   "company": "Example Ridgeview",
+   "location": "Washington, DC",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj30",
+   "description_lines": [
+    "Build models for public transit planning.",
+    "Requirements:",
+    "- Python",
+    "- pandas",
+    "- scikit-learn",
+    "- SQL",
+    "This is a hybrid role with three days a week in the office.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-21",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ31",
+   "title": "Machine Learning Engineer",
+   "company": "Example Lakefront AI",
+   "location": "Chicago, IL",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj31",
+   "description_lines": [
+    "Build computer vision models.",
+    "Requirements:",
+    "- 3+ years of machine learning experience",
+    "- Python",
+    "- TensorFlow",
+    "- AWS",
+    "This role is fully onsite.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-20",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ32",
+   "title": "Marketing Coordinator",
+   "company": "Example Liberty Bell Goods",
+   "location": "Philadelphia, PA",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj32",
+   "description_lines": [
+    "Coordinate campaigns for our home goods brand.",
+    "Requirements:",
+    "- 1+ years of marketing experience",
+    "- Social media",
+    "- Content creation",
+    "- HubSpot",
+    "This is a hybrid role with three days a week in the office.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-25",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ33",
+   "title": "Social Media Specialist",
+   "company": "Example Harbor Lights",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj33",
+   "description_lines": [
+    "Run our social channels.",
+    "Requirements:",
+    "- Social media",
+    "- Canva",
+    "- Copywriting",
+    "This is a hybrid role with three days a week in the office.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-24",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ34",
+   "title": "SEO Specialist",
+   "company": "Example Rankwell",
+   "location": "Remote (US)",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj34",
+   "description_lines": [
+    "Grow organic traffic for our clients.",
+    "Requirements:",
+    "- 2+ years of SEO experience",
+    "- SEO",
+    "- Google Analytics",
+    "- Content writing",
+    "This is a fully remote position within the United States.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-23",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ35",
+   "title": "Marketing Manager",
+   "company": "Example Summit Outdoor",
+   "location": "Austin, TX",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj35",
+   "description_lines": [
+    "Lead our marketing team.",
+    "Requirements:",
+    "- 7+ years of marketing experience",
+    "- Experience leading a team",
+    "This role is fully onsite.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-22",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ36",
+   "title": "Sales Development Representative",
+   "company": "Example Pipeline Co",
+   "location": "Philadelphia, PA",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj36",
+   "description_lines": [
+    "Book meetings for our account executives. Compensation is base plus commission.",
+    "Requirements:",
+    "- Strong communication skills",
+    "- Salesforce",
+    "This role is fully onsite.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-21",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ37",
+   "title": "Medical Office Coordinator",
+   "company": "Example Riverside Clinic",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj37",
+   "description_lines": [
+    "Keep our family clinic running smoothly.",
+    "Requirements:",
+    "- Patient scheduling",
+    "- Epic",
+    "- Medical billing",
+    "This role is fully onsite.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-26",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ38",
+   "title": "Patient Services Representative",
+   "company": "Example Harbor Health",
+   "location": "Columbia, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj38",
+   "description_lines": [
+    "Welcome patients and manage appointments.",
+    "Requirements:",
+    "- Patient scheduling",
+    "- Customer service",
+    "- Epic",
+    "This role is fully onsite.",
+    "Part-time position, about 20 hours a week."
+   ],
+   "search_details": {
+    "created": "2026-11-25",
+    "contract_time": "part_time"
+   }
+  },
+  {
+   "id": "FJ39",
+   "title": "Healthcare Operations Coordinator",
+   "company": "Example Keystone Health",
+   "location": "Remote (US)",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj39",
+   "description_lines": [
+    "Coordinate scheduling across our clinics.",
+    "Requirements:",
+    "- 2+ years of healthcare administration experience",
+    "- Patient scheduling",
+    "- Excel",
+    "- Epic",
+    "This is a fully remote position within the United States.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-24",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ40",
+   "title": "Project Coordinator",
+   "company": "Example Brightline Construction",
+   "location": "Washington, DC",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj40",
+   "description_lines": [
+    "Keep our building projects on schedule.",
+    "Requirements:",
+    "- 1+ years of project coordination experience",
+    "- Asana or Microsoft Project",
+    "- Scheduling",
+    "- Communication",
+    "This is a hybrid role with three days a week in the office.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-23",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ41",
+   "title": "Operations Coordinator",
+   "company": "Example Freightway",
+   "location": "Chicago, IL",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj41",
+   "description_lines": [
+    "Coordinate daily shipping operations.",
+    "Requirements:",
+    "- Excel",
+    "- Logistics",
+    "- Scheduling",
+    "This role is fully onsite.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-22",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ42",
+   "title": "Operations Manager",
+   "company": "Example Northgate",
+   "location": "Philadelphia, PA",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj42",
+   "description_lines": [
+    "Run our distribution center.",
+    "Requirements:",
+    "- 6+ years of operations experience",
+    "- Budgeting",
+    "- Experience leading a team",
+    "This role is fully onsite.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-21",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ43",
+   "title": "QA Tester",
+   "company": "Example Testwise",
+   "location": "Remote (US)",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj43",
+   "description_lines": [
+    "Test our mobile and web apps before each release.",
+    "Requirements:",
+    "- Manual testing",
+    "- Writing test cases",
+    "- Jira",
+    "Nice to have: Selenium.",
+    "This is a fully remote position within the United States.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-26",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ44",
+   "title": "QA Automation Engineer",
+   "company": "Example Brightcode",
+   "location": "Austin, TX",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj44",
+   "description_lines": [
+    "Automate our regression suite.",
+    "Requirements:",
+    "- 2+ years of test automation experience",
+    "- Selenium",
+    "- Python or Java",
+    "- CI/CD",
+    "This is a hybrid role with three days a week in the office.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-25",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ45",
+   "title": "Junior QA Analyst",
+   "company": "Example Patuxent Software",
+   "location": "Columbia, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj45",
+   "description_lines": [
+    "Test new features with our product team.",
+    "Requirements:",
+    "- Manual testing",
+    "- SQL",
+    "- Jira",
+    "This is a hybrid role with three days a week in the office.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-24",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ46",
+   "title": "IT Support Specialist",
+   "company": "Example Harborview Schools",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj46",
+   "description_lines": [
+    "Support staff computers across our schools.",
+    "Requirements:",
+    "- Windows",
+    "- Active Directory",
+    "- Troubleshooting",
+    "Nice to have: CompTIA A+.",
+    "This role is fully onsite.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-23",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ47",
+   "title": "Help Desk Technician",
+   "company": "Example Capitol Services",
+   "location": "Washington, DC",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj47",
+   "description_lines": [
+    "Answer support tickets for a busy office.",
+    "Requirements:",
+    "- Windows",
+    "- Networking",
+    "- Ticketing systems such as ServiceNow",
+    "This role is fully onsite.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-22",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ48",
+   "title": "IT Support Intern",
+   "company": "Example Metro College",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj48",
+   "description_lines": [
+    "Help our campus IT team.",
+    "Requirements:",
+    "- Currently enrolled at a college or university",
+    "- Windows",
+    "- Troubleshooting",
+    "This role is fully onsite.",
+    "This is a paid 12-week summer internship."
+   ],
+   "search_details": {
+    "created": "2026-11-21"
+   }
+  },
+  {
+   "id": "FJ49",
+   "title": "Cybersecurity Intern",
+   "company": "Example Shieldline",
+   "location": "Columbia, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj49",
+   "description_lines": [
+    "Support our security operations team.",
+    "Requirements:",
+    "- Currently pursuing a degree in cybersecurity or computer science",
+    "- Linux",
+    "- Networking",
+    "- Python",
+    "Nice to have: Security+.",
+    "This is a hybrid role with three days a week in the office.",
+    "This is a paid 12-week summer internship."
+   ],
+   "search_details": {
+    "created": "2026-11-26"
+   }
+  },
+  {
+   "id": "FJ50",
+   "title": "SOC Analyst I",
+   "company": "Example Bastion",
+   "location": "Remote (US)",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj50",
+   "description_lines": [
+    "Monitor alerts for our customers.",
+    "Requirements:",
+    "- Splunk",
+    "- Networking",
+    "- Linux",
+    "- Security+ certification",
+    "This is a fully remote position within the United States.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-25",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ51",
+   "title": "Security Engineer",
+   "company": "Example Ironclad",
+   "location": "Washington, DC",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj51",
+   "description_lines": [
+    "Secure cloud systems for government clients.",
+    "Requirements:",
+    "- 5+ years of security engineering experience",
+    "- Cloud security",
+    "- AWS",
+    "US citizenship and an active security clearance are required.",
+    "This role is fully onsite.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-24",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ52",
+   "title": "UX Designer",
+   "company": "Example Northlight Studio",
+   "location": "Remote (US)",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj52",
+   "description_lines": [
+    "Design flows for our learning app.",
+    "Requirements:",
+    "- Figma",
+    "- User research",
+    "- Prototyping",
+    "- A portfolio of design work",
+    "This is a fully remote position within the United States.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-25",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ53",
+   "title": "Junior UX Designer",
+   "company": "Example Crestview Health",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj53",
+   "description_lines": [
+    "Design patient-facing screens.",
+    "Requirements:",
+    "- Figma",
+    "- Wireframing",
+    "- Usability testing",
+    "This is a hybrid role with three days a week in the office.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-24",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ54",
+   "title": "UX Research Intern",
+   "company": "Example Learnly",
+   "location": "Remote (US)",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj54",
+   "description_lines": [
+    "Run interviews with teachers and students.",
+    "Requirements:",
+    "- Currently enrolled in a degree program",
+    "- User research",
+    "- Surveys",
+    "This is a fully remote position within the United States.",
+    "This is a paid 12-week summer internship."
+   ],
+   "search_details": {
+    "created": "2026-11-23"
+   }
+  },
+  {
+   "id": "FJ55",
+   "title": "Junior DevOps Engineer",
+   "company": "Example Stackyard",
+   "location": "Remote (US)",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj55",
+   "description_lines": [
+    "Keep our build pipelines healthy.",
+    "Requirements:",
+    "- Linux",
+    "- Docker",
+    "- CI/CD",
+    "Nice to have: AWS.",
+    "This is a fully remote position within the United States.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-22",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ56",
+   "title": "Cloud Engineer",
+   "company": "Example Skyhook",
+   "location": "Seattle, WA",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj56",
+   "description_lines": [
+    "Build cloud infrastructure for our apps.",
+    "Requirements:",
+    "- 3+ years of cloud engineering experience",
+    "- AWS",
+    "- Terraform",
+    "- Python",
+    "This is a hybrid role with three days a week in the office.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-21",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ57",
+   "title": "Financial Analyst",
+   "company": "Example Penn Capital",
+   "location": "Philadelphia, PA",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj57",
+   "description_lines": [
+    "Support budgeting and forecasting.",
+    "Requirements:",
+    "- Bachelor's degree in finance or accounting",
+    "- 1+ years of experience",
+    "- Excel",
+    "- Financial modeling",
+    "This is a hybrid role with three days a week in the office.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-20",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ58",
+   "title": "Staff Accountant",
+   "company": "Example Ledger & Co",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj58",
+   "description_lines": [
+    "Close the books each month.",
+    "Requirements:",
+    "- Bachelor's degree in accounting",
+    "- GAAP",
+    "- Account reconciliations",
+    "- QuickBooks",
+    "This role is fully onsite.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-19",
+    "contract_time": "full_time"
+   }
+  },
+  {
+   "id": "FJ59",
+   "title": "Software Engineering Intern",
+   "company": "Example Harborworks",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj59",
+   "description_lines": [
+    "Join our product team and ship features used by local businesses.",
+    "Requirements:",
+    "- Currently pursuing a Bachelor's degree in Computer Science or a related field",
+    "- Experience with Python or Java from coursework or projects",
+    "- Familiarity with Git",
+    "Nice to have: React, SQL.",
+    "This is a hybrid role with three days a week in the office.",
+    "This is a paid 12-week summer internship."
+   ],
+   "search_details": {
+    "created": "2026-11-27"
+   }
+  },
+  {
+   "id": "FJ60",
+   "title": "Intern",
+   "company": "Example Quiet Co",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/fj60",
+   "description_lines": [
+    "Join us.",
+    "Apply today."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  }
+ ]
+}

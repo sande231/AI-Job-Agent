@@ -1,0 +1,762 @@
+{
+ "_about": "Phase 3F synthetic candidates (fresh set). Every person, school and employer is invented; no names, emails, phone numbers or real links. Same shape as the Phase 3E candidates, plus preference_modes. Written before any Phase 3F rule.",
+ "split": "dev",
+ "candidates": [
+  {
+   "id": "FC01",
+   "group": "student",
+   "persona": "CS junior with full-stack class and personal projects; internships only (strict); flexible place and arrangement",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate FC01",
+     "lines": [
+      "Computer science student"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.S. Computer Science, Example State University, Expected May 2028",
+      "Relevant coursework: Data Structures, Algorithms, Databases, Object-Oriented Programming in Java"
+     ]
+    },
+    {
+     "heading": "Projects",
+     "lines": [
+      "Study Buddy - Built a React front end and a REST API in Flask (Python) for study groups",
+      "Budget Tracker - Python command-line app that stores expenses in SQLite"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Peer Tutor, Example State University, Jan 2026 - Present (part-time)",
+      "- Tutor first-year students in Python and Java"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Python, Java, JavaScript, React, Flask, SQL, Git, HTML, CSS"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Computer science student",
+    "career_goal": "A software engineering internship.",
+    "education": "B.S. Computer Science, Example State University",
+    "expected_graduation": "2028-05",
+    "skills": [
+     "Python",
+     "Java",
+     "JavaScript",
+     "React",
+     "Flask",
+     "SQL",
+     "Git",
+     "HTML",
+     "CSS",
+     "REST APIs"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Internship"
+    ],
+    "experience_level": "student",
+    "preferred_locations": [
+     "Baltimore, MD"
+    ],
+    "work_arrangements": [
+     "Remote",
+     "Hybrid"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Software engineering",
+     "Full-stack development"
+    ],
+    "preference_modes": {
+     "employment_types": "only"
+    }
+   }
+  },
+  {
+   "id": "FC02",
+   "group": "recent_graduate",
+   "persona": "Recent CS graduate, Java backend; prefers remote full-time (flexible); strong matches with onsite and hybrid conflicts",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate FC02",
+     "lines": [
+      "Backend developer"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.S. Computer Science, Example Tech University, May 2026"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Software Engineering Intern, Example Bank, Jun 2025 - Aug 2025",
+      "- Built REST APIs in Java with Spring Boot backed by PostgreSQL"
+     ]
+    },
+    {
+     "heading": "Projects",
+     "lines": [
+      "Ticket Hub - Spring Boot service with Docker and PostgreSQL for event tickets"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Java, Spring Boot, SQL, PostgreSQL, Docker, Git, REST APIs"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Backend developer",
+    "career_goal": "An entry-level backend role.",
+    "education": "B.S. Computer Science, Example Tech University",
+    "expected_graduation": "2026-05",
+    "skills": [
+     "Java",
+     "Spring Boot",
+     "SQL",
+     "PostgreSQL",
+     "Docker",
+     "Git",
+     "REST APIs"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "entry",
+    "preferred_locations": [
+     "Baltimore, MD"
+    ],
+    "work_arrangements": [
+     "Remote"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Backend development",
+     "Software engineering"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "FC03",
+   "group": "experienced",
+   "persona": "Data analyst with four years; only Chicago (strict location); prefers hybrid or remote",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate FC03",
+     "lines": [
+      "Data analyst"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Data Analyst, Example Freight Analytics, Jan 2022 - Present",
+      "- Built Tableau dashboards and SQL reports for operations leaders",
+      "- Automated weekly reporting in Python",
+      "- Ran statistical tests on delivery experiments"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.A. Economics, Example College, 2021"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "SQL, Python, Tableau, Excel, Statistics"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Data analyst",
+    "career_goal": "A mid-level data analyst role.",
+    "education": "B.A. Economics, Example College",
+    "expected_graduation": "",
+    "skills": [
+     "SQL",
+     "Python",
+     "Tableau",
+     "Excel",
+     "Statistics"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "mid",
+    "preferred_locations": [
+     "Chicago, IL"
+    ],
+    "work_arrangements": [
+     "Hybrid",
+     "Remote"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Data analysis"
+    ],
+    "preference_modes": {
+     "preferred_locations": "only"
+    }
+   }
+  },
+  {
+   "id": "FC04",
+   "group": "career_changer",
+   "persona": "Teacher of six years moving into UX design after a bootcamp; flexible preferences",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate FC04",
+     "lines": [
+      "UX designer"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "UX Design Certificate, Example Design Bootcamp, 2026",
+      "B.A. English, Example College, 2019"
+     ]
+    },
+    {
+     "heading": "Projects",
+     "lines": [
+      "Library App Redesign - Ran user interviews and usability testing, then designed new flows in Figma",
+      "Wireframes and clickable prototypes for a school lunch ordering app"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Middle School Teacher, Example County Schools, Aug 2019 - Jun 2025",
+      "- Planned lessons for 120 students a year"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Figma, User research, Usability testing, Wireframing, Prototyping"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "UX designer",
+    "career_goal": "A first role in UX design.",
+    "education": "UX Design Certificate, Example Design Bootcamp",
+    "expected_graduation": "",
+    "skills": [
+     "Figma",
+     "User research",
+     "Usability testing",
+     "Wireframing",
+     "Prototyping"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "entry",
+    "preferred_locations": [
+     "Washington, DC"
+    ],
+    "work_arrangements": [
+     "Remote",
+     "Hybrid"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Design"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "FC05",
+   "group": "nontechnical",
+   "persona": "Marketing coordinator, two years; prefers hybrid in Philadelphia; warns about commission",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate FC05",
+     "lines": [
+      "Marketing coordinator"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Marketing Coordinator, Example Home Store, Jan 2025 - Present",
+      "- Planned social media calendars and wrote copy for weekly posts",
+      "- Created graphics in Canva and email campaigns in HubSpot",
+      "Marketing Assistant, Example Agency, Jun 2024 - Dec 2024",
+      "- Researched keywords for SEO blog posts"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.A. Communications, Example University, 2024"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Social media, Content creation, HubSpot, Canva, Copywriting, SEO"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Marketing coordinator",
+    "career_goal": "Grow in marketing.",
+    "education": "B.A. Communications, Example University",
+    "expected_graduation": "",
+    "skills": [
+     "Social media",
+     "Content creation",
+     "HubSpot",
+     "Canva",
+     "Copywriting",
+     "SEO"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "entry",
+    "preferred_locations": [
+     "Philadelphia, PA"
+    ],
+    "work_arrangements": [
+     "Hybrid"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [
+     "commission"
+    ],
+    "career_areas": [
+     "Marketing"
+    ],
+    "preference_modes": {
+     "excluded_keywords": "warn"
+    }
+   }
+  },
+  {
+   "id": "FC06",
+   "group": "student",
+   "persona": "Data science student with a modelling project and research work; no preferences set",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate FC06",
+     "lines": [
+      "Data science student"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.S. Statistics, Example University, Expected Dec 2027"
+     ]
+    },
+    {
+     "heading": "Projects",
+     "lines": [
+      "Housing Prices - Built regression models in Python with pandas and scikit-learn",
+      "Survey Explorer - SQL queries and Jupyter notebooks for a campus survey"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Research Assistant, Example University Statistics Lab, Sep 2025 - Present",
+      "- Cleaned data in pandas and ran statistical tests"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Python, pandas, scikit-learn, SQL, Statistics, Jupyter"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Data science student",
+    "career_goal": "",
+    "education": "B.S. Statistics, Example University",
+    "expected_graduation": "2027-12",
+    "skills": [
+     "Python",
+     "pandas",
+     "scikit-learn",
+     "SQL",
+     "Statistics",
+     "Jupyter"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [],
+    "experience_level": "",
+    "preferred_locations": [],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "FC07",
+   "group": "experienced",
+   "persona": "Senior platform engineer, nine years; remote only (strict arrangement)",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate FC07",
+     "lines": [
+      "Senior software engineer"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Senior Software Engineer, Example Streaming, Mar 2020 - Present",
+      "- Led the move of 40 services to Kubernetes on AWS, written in Go",
+      "- Managed infrastructure with Terraform",
+      "Software Engineer, Example Payments, Jun 2017 - Feb 2020",
+      "- Built Java services backed by PostgreSQL"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.S. Computer Engineering, Example University, 2017"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Go, Kubernetes, AWS, Terraform, PostgreSQL, Java, Docker"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Senior software engineer",
+    "career_goal": "A senior remote platform role.",
+    "education": "B.S. Computer Engineering, Example University",
+    "expected_graduation": "",
+    "skills": [
+     "Go",
+     "Kubernetes",
+     "AWS",
+     "Terraform",
+     "PostgreSQL",
+     "Java",
+     "Docker"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "senior",
+    "preferred_locations": [],
+    "work_arrangements": [
+     "Remote"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Backend development",
+     "DevOps"
+    ],
+    "preference_modes": {
+     "work_arrangements": "only"
+    }
+   }
+  },
+  {
+   "id": "FC08",
+   "group": "recent_graduate",
+   "persona": "IT support graduate with a help desk job and CompTIA A+; no preferences set",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate FC08",
+     "lines": [
+      "IT support technician"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "A.S. Information Technology, Example Community College, May 2026"
+     ]
+    },
+    {
+     "heading": "Certifications",
+     "lines": [
+      "CompTIA A+"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Help Desk Assistant, Example Community College, Sep 2024 - May 2026",
+      "- Resolved Windows and network issues through ServiceNow tickets",
+      "- Reset accounts in Active Directory"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Windows, Active Directory, Troubleshooting, ServiceNow, Networking"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "IT support technician",
+    "career_goal": "",
+    "education": "A.S. Information Technology, Example Community College",
+    "expected_graduation": "2026-05",
+    "skills": [
+     "Windows",
+     "Active Directory",
+     "Troubleshooting",
+     "ServiceNow",
+     "Networking"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [
+     "CompTIA A+"
+    ],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [],
+    "experience_level": "",
+    "preferred_locations": [],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "FC09",
+   "group": "career_changer",
+   "persona": "Accountant of five years moving into data analysis with a certificate and a Power BI project",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate FC09",
+     "lines": [
+      "Data analyst"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "Data Analytics Certificate, Example Online Program, 2026",
+      "B.S. Accounting, Example University, 2020"
+     ]
+    },
+    {
+     "heading": "Projects",
+     "lines": [
+      "Sales Dashboard - Built a Power BI dashboard from SQL queries on sample sales data",
+      "Tableau story of city budget data"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Staff Accountant, Example Manufacturing, Jul 2020 - Aug 2025",
+      "- Monthly reconciliations under GAAP in QuickBooks and Excel"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Excel, SQL, Tableau, Power BI, GAAP, QuickBooks"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Data analyst",
+    "career_goal": "An entry-level data analyst role.",
+    "education": "Data Analytics Certificate, Example Online Program",
+    "expected_graduation": "",
+    "skills": [
+     "Excel",
+     "SQL",
+     "Tableau",
+     "Power BI",
+     "GAAP",
+     "QuickBooks"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "entry",
+    "preferred_locations": [
+     "Baltimore, MD"
+    ],
+    "work_arrangements": [
+     "Hybrid",
+     "Remote"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Data analysis"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "FC10",
+   "group": "nontechnical",
+   "persona": "Healthcare front-office coordinator, three years; full-time only (strict); prefers Baltimore",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate FC10",
+     "lines": [
+      "Patient services coordinator"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Patient Services Coordinator, Example Family Clinic, Jan 2023 - Present",
+      "- Scheduled patients in Epic and handled medical billing questions",
+      "- Kept weekly schedules in Excel"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "A.A. Business, Example Community College, 2022"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Patient scheduling, Epic, Medical billing, Customer service, Excel"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Patient services coordinator",
+    "career_goal": "",
+    "education": "A.A. Business, Example Community College",
+    "expected_graduation": "",
+    "skills": [
+     "Patient scheduling",
+     "Epic",
+     "Medical billing",
+     "Customer service",
+     "Excel"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "",
+    "preferred_locations": [
+     "Baltimore, MD"
+    ],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Operations"
+    ],
+    "preference_modes": {
+     "employment_types": "only"
+    }
+   }
+  }
+ ]
+}
