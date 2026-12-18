@@ -1,0 +1,55 @@
+{
+ "postings_in_rotation": 96,
+ "by_number_of_postings": {
+  "1": {
+   "seconds_total": 0.001,
+   "ms_per_posting": 0.68
+  },
+  "44": {
+   "seconds_total": 0.028,
+   "ms_per_posting": 0.63
+  },
+  "100": {
+   "seconds_total": 0.068,
+   "ms_per_posting": 0.68
+  },
+  "500": {
+   "seconds_total": 0.345,
+   "ms_per_posting": 0.69
+  },
+  "1000": {
+   "seconds_total": 0.704,
+   "ms_per_posting": 0.7
+  }
+ },
+ "long_descriptions": {
+  "20_000_chars": {
+   "input_chars": 20272,
+   "seconds": 0.013,
+   "truncated": false
+  },
+  "60_000_chars": {
+   "input_chars": 60454,
+   "seconds": 0.044,
+   "truncated": true
+  },
+  "1_000_000_chars_unique_lines": {
+   "input_chars": 1083779,
+   "seconds": 0.119,
+   "truncated": true
+  },
+  "1_000_000_chars_one_line": {
+   "input_chars": 1000000,
+   "seconds": 0.084,
+   "truncated": true
+  },
+  "html_50_000_chars": {
+   "input_chars": 53899,
+   "seconds": 0.176,
+   "truncated": false
+  }
+ },
+ "peak_memory_mb_44_postings": 0.12,
+ "peak_memory_mb_1000_postings": 0.17,
+ "detect_skills_ms_per_posting": 0.25
+}

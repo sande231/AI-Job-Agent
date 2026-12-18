@@ -37,6 +37,7 @@ than guessed. Rules read common English phrasings; they are listed in
 docs/PHASE3C1_JOB_UNDERSTANDING.md.
 """
 
+import bisect
 import html
 import re
 
@@ -804,8 +805,8 @@ def _month(token):
 class _Posting:
     """The posting split into lines, sentences and clauses, read once."""
 
-    def __init__(self, title, description, location):
-        read = posting_text(description)
+    def __init__(self, title, description, location, prepared=None):
+        read = prepared or posting_text(description)
         self.text = read["text"]
         self.truncated = read["truncated"]
         self.title = title or ""
@@ -822,6 +823,7 @@ class _Posting:
             if mention["ambiguous"] and any(a <= mention["start"] < b for a, b in listed):
                 mention["ambiguous"] = False
         self.mentions = [m for m in mentions if not m["ambiguous"]]
+        self._starts = [m["start"] for m in self.mentions]
         self.ambiguous = [m for m in mentions if m["ambiguous"]]
         self.ignored = []
         self.suspicious = []
@@ -837,7 +839,7 @@ class _Posting:
             if body in seen_lines:
                 continue
             seen_lines.add(body)
-            in_line = [m for m in self.mentions if line.body_start <= m["start"] < line.end]
+            in_line = self.mentions_in(line.body_start, line.end)
             if line.section == "keywords" or (not line.label and line.section is None and _keyword_line(self.text, line, in_line)):
                 self.keyword_lines.add(index)
                 self.ignored.append({"reason": "keyword_list", "evidence": _evidence(
@@ -853,7 +855,14 @@ class _Posting:
                 self.sentences.append((start, end, line))
 
     def mentions_in(self, start, end):
-        return [m for m in self.mentions if start <= m["start"] and m["end"] <= end]
+        # Mentions are in reading order: find the first one by bisection.
+        index = bisect.bisect_left(self._starts, start)
+        found = []
+        while index < len(self.mentions) and self.mentions[index]["start"] < end:
+            if self.mentions[index]["end"] <= end:
+                found.append(self.mentions[index])
+            index += 1
+        return found
 
 
 def _read_skills(posting):
@@ -1414,9 +1423,9 @@ def _read_eligibility(posting, conflicts):
     return result
 
 
-def understand_posting(title, description, search_details=None, location=None):
-    """What the posting says. See the module docstring."""
-    posting = _Posting(title, description, location)
+def understand_posting(title, description, search_details=None, location=None, prepared=None):
+    """What the posting says. See the module docstring. prepared: posting_text(description), if already made."""
+    posting = _Posting(title, description, location, prepared)
     details = search_details or {}
     conflicts = []
 

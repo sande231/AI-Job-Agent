@@ -47,10 +47,9 @@ the two never disagree.
 
 import re
 
-from services.job_preferences import INTERN_PATTERN, detected_arrangements
-from services.posting_checks import ELIGIBILITY_PATTERNS, plain_text, sentences, suspicious_sentences
+from services.job_preferences import INTERN_PATTERN
+from services.posting_checks import ELIGIBILITY_PATTERNS, sentences, suspicious_sentences
 from services.job_understanding import RULES_VERSION, posting_text, understand_posting
-from services.skill_catalog import detect_skills
 
 # "3c.1" was the Phase 3C extractor; Phase 3C.1 rules are "3c1.1".
 EXTRACTOR_VERSION = RULES_VERSION
@@ -88,13 +87,6 @@ _REQUIRED_CUE = re.compile(
     re.IGNORECASE,
 )
 
-# Negation: skills named after one of these (in the same clause) are not
-# requirements ("We don't use Angular", "No Java experience needed").
-_NEGATION = re.compile(
-    r"\b(?:no|not|don't|do not|does not|doesn't|never|we don't use|without any)\b",
-    re.IGNORECASE,
-)
-_NEGATED_CLAUSE_END = re.compile(r"[;,]?\s+\b(?:but|however)\b", re.IGNORECASE)
 
 _NUMBER_WORDS = {
     "zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6,
@@ -200,28 +192,8 @@ def _clauses(sentence):
     return [part.strip() for part in re.split(r";\s*", sentence) if part.strip()]
 
 
-def _split_negated(clause):
-    """(kept text, negated text): skills after a negation word are negated."""
-    match = _NEGATION.search(clause)
-
-    if not match:
-        return clause, ""
-
-    negated = clause[match.start():]
-    end = _NEGATED_CLAUSE_END.search(negated)
-    if end:
-        return clause[:match.start()] + negated[end.start():], negated[:end.start()]
-    return clause[:match.start()], negated
 
 
-def _is_keyword_list(text):
-    """A bare run of 5 or more skill names with hardly any other words."""
-    skills = detect_skills(text)
-    if len(skills) < 5:
-        return False
-    words = re.findall(r"[A-Za-z][\w.+#-]*", text)
-    skill_words = sum(len(name.split()) for name in skills)
-    return skill_words >= 0.7 * max(1, len(words)) and "," not in text
 
 
 def _lines_with_sections(text):
@@ -275,61 +247,6 @@ def _quote(text):
     return text if len(text) <= 240 else text[:237].rstrip() + "..."
 
 
-def _skills(text, suspicious):
-    found = {"required": {}, "preferred": {}, "other": {}}
-    ignored = []
-    rank = {"required": 0, "preferred": 1, "other": 2}
-
-    def add(kind, skill, quote):
-        for other in found:
-            if skill in found[other]:
-                if rank[kind] < rank[other]:
-                    del found[other][skill]
-                    break
-                return
-        found[kind][skill] = quote
-
-    for line, section, labelled, label in _lines_with_sections(text):
-        if section == "keywords" or (not labelled and section is None and _is_keyword_list(line)):
-            ignored.append({"reason": "keyword_list", "text": _quote(f"{label} {line}" if label else line)})
-            continue
-
-        for sentence in sentences(line):
-            if sentence in suspicious:
-                continue
-            for clause in _clauses(sentence):
-                kept, negated = _split_negated(clause)
-                # A line in a requirements list (or after a label) is a
-                # skill context for short names such as "C" or "Go".
-                context = "Requirements: " if section in ("required", "preferred") else ""
-                for skill in detect_skills(context + negated if negated else ""):
-                    if skill not in detect_skills(context + kept):
-                        ignored.append({"reason": "negated", "text": _quote(sentence), "skill": skill})
-                names = detect_skills(context + kept)
-                if not names:
-                    continue
-                if _PREFERRED_CUE.search(clause):
-                    kind = "preferred"
-                elif section in ("required", "preferred"):
-                    kind = section
-                elif _REQUIRED_CUE.search(clause):
-                    kind = "required"
-                else:
-                    kind = "other"
-                # The label belongs in the quote ("Nice to have: Docker").
-                quote = f"{label} {sentence}" if label and line.startswith(sentence) else sentence
-                for skill in names:
-                    add(kind, skill, _quote(quote))
-
-    # A skill named anywhere as required stays required, wherever else it
-    # appears; one that is also negated somewhere is reported once.
-    named = {skill for kind in found.values() for skill in kind}
-    ignored = [item for item in ignored if item.get("skill") not in named]
-
-    def listing(kind):
-        return [{"skill": skill, "quote": quote} for skill, quote in found[kind].items()]
-
-    return {kind: listing(kind) for kind in ("required", "preferred", "other")}, ignored
 
 
 # ---------------------------------------------------------------- facts
@@ -508,27 +425,24 @@ def _eligibility(usable):
 
 # ---------------------------------------------------------------- main
 
-def _arrangements(title, location, usable):
-    found = detected_arrangements({"title": title, "location": location, "description": "\n".join(usable)})
-    # "Hybrid (3 days in office)" is one arrangement, not also onsite -
-    # unless the posting says on-site in so many words.
-    text = " ".join(usable)
-    if "Hybrid" in found and "Onsite" in found and not re.search(r"\bon[- ]?site\b", text, re.IGNORECASE):
-        found.remove("Onsite")
-    return found
 
 
 def extract_requirements(title, description, search_details=None, location=None):
     """What the posting asks for. See the module docstring."""
-    text = plain_text(description)
+    # Phase 3C.1: one capped plain-text version of the posting (HTML list
+    # items on their own lines) is read by both the 3C and 3C.1 rules.
+    prepared = posting_text(description)
+    text = prepared["text"]
     details = search_details or {}
     suspicious = set(suspicious_sentences(text))
-    skills, ignored = _skills(text, suspicious)
+    understood = understand_posting(title, description, search_details, location, prepared=prepared)
 
     # Facts are read from the posting's sentences, without instructions
     # to an AI and without keyword lists. Sentences are compared as
     # quotes (no bullet, single spaces).
-    keyword_lines = [item["text"] for item in ignored if item["reason"] == "keyword_list"]
+    keyword_lines = [
+        _quote(item["evidence"]["quote"]) for item in understood["ignored"] if item["reason"] == "keyword_list"
+    ]
     usable = [
         sentence for sentence in sentences(text)
         if sentence not in suspicious and not any(_quote(sentence) in line for line in keyword_lines)
@@ -539,7 +453,6 @@ def extract_requirements(title, description, search_details=None, location=None)
         for sentence in sentences(line)
     }
 
-    understood = understand_posting(title, description, search_details, location)
     eligibility = _eligibility(usable)
     _merge_eligibility(eligibility, understood["eligibility"])
     graduation = understood["graduation_window"]

@@ -292,3 +292,31 @@ def test_an_empty_posting_states_nothing():
     assert result["groups"] == [] and result["compensation"] == [] and result["conflicts"] == []
     assert result["education"] is None and result["experience"]["min_years"] is None
     assert result["eligibility"]["sponsorship"] == "not_stated"
+
+
+# ---------------------------------------------------------------- the app
+
+from test_job_analysis import discover_one  # noqa: E402
+
+
+def test_lists_never_read_descriptions_and_details_do(client, monkeypatch, main_module):
+    job_id = discover_one(client, monkeypatch, main_module,
+                          description="Required: Python or Java. Salary: $30 per hour. Remote within the United States.")
+    calls = []
+
+    def refuse(*args, **kwargs):
+        calls.append(args)
+        raise AssertionError("a list read a posting description")
+
+    import services.job_requirements as job_requirements
+    original = job_requirements.understand_posting
+    monkeypatch.setattr(job_requirements, "understand_posting", refuse)
+    for path in ("/discovered-jobs", "/applications", "/dashboard"):
+        assert client.get(path).status_code == 200, path
+    assert calls == []
+
+    monkeypatch.setattr(job_requirements, "understand_posting", original)
+    detail = client.get(f"/discovered-jobs/{job_id}").json()["job"]["requirements"]
+    assert [g["type"] for g in detail["groups"]] == ["any"]
+    assert detail["compensation"][0]["currency"] == "USD"
+    assert detail["location"]["restrictions"][0]["kind"] == "country"
