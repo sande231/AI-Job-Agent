@@ -44,11 +44,11 @@ import re
 from services.posting_checks import INSTRUCTION_PATTERNS
 from services.skill_catalog import skill_mentions
 
-# Reported with every reading (and in the evaluation files), so a result can
-# be traced to the rules that produced it.
-#   3c1.1  b97f520  first Phase 3C.1 rules; the first held-out run used these.
-#   3c1.2  this     fixes after that run (c6bc58d), ruled-out remote,
-#                   per-fact location evidence, group headings.
+# Reported with every reading, so a result can be traced to the rules that
+# produced it.
+#   3c1.1  b97f520  first Phase 3C.1 rules.
+#   3c1.2           later fixes (from c6bc58d), ruled-out remote, per-fact
+#                   location evidence, group headings.
 RULES_VERSION = "3c1.2"
 
 # Longer descriptions are read up to this many characters of text; the
