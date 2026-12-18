@@ -1,4 +1,4 @@
-import { CircleDot, ListChecks, Star } from "lucide-react";
+import { CircleDot, ListChecks, ShieldCheck, Split, Star, TriangleAlert, Wrench } from "lucide-react";
 
 import { ignoredText } from "../../requirements";
 
@@ -15,11 +15,24 @@ function SkillGroup({ title, icon: Icon, items, tone }) {
       <ul className="skill-chips">
         {items.map((item) => (
           <li key={item.skill} className={`skill-chip tone-${tone}`}>
-            {item.skill}
+            {item.version ? `${item.skill} ${item.version}` : item.skill}
           </li>
         ))}
       </ul>
     </div>
+  );
+}
+
+// The posting's exact words. The heading a line sat under is shown next to
+// the quote, never inside it, so the quote stays word for word.
+function Quote({ quote, heading }) {
+  if (!quote) return null;
+
+  return (
+    <>
+      {heading && <span className="req-context">Under “{heading}”</span>}
+      <blockquote>“{quote}”</blockquote>
+    </>
   );
 }
 
@@ -37,11 +50,85 @@ function Sources({ groups }) {
             <span className="req-source-skill">
               {row.skill} <span className="req-source-kind">({row.label})</span>
             </span>
-            <blockquote>“{row.quote}”</blockquote>
+            <Quote quote={row.quote} heading={row.heading} />
           </li>
         ))}
       </ul>
     </details>
+  );
+}
+
+// "One of Python or Java", "Bachelor's degree or equivalent experience":
+// options the posting offers. Each choice is one requirement, not several.
+function Choices({ items }) {
+  if (!items.length) return null;
+
+  return (
+    <div className="req-choices">
+      <h4 className="skill-group-title">
+        <Split size={16} aria-hidden="true" />
+        Either / or
+      </h4>
+      <ul>
+        {items.map((item) => (
+          <li key={item.key}>
+            <span className="req-fact-value">
+              {item.value}
+              {item.preferred && <span className="req-fact-note"> (preferred)</span>}
+            </span>
+            <Quote quote={item.quote} heading={item.heading} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+// What the posting says about who may apply: work authorization,
+// sponsorship, citizenship, clearance... A statement about the posting,
+// never an assessment of the person reading it.
+function Eligibility({ rows }) {
+  if (!rows.length) return null;
+
+  return (
+    <div className="req-eligibility">
+      <h4 className="skill-group-title">
+        <ShieldCheck size={16} aria-hidden="true" />
+        Eligibility the posting states
+      </h4>
+      <ul>
+        {rows.map((row) => (
+          <li key={row.key}>
+            <span className="req-fact-value">{row.value}</span>
+            <Quote quote={row.quote} heading={row.heading} />
+          </li>
+        ))}
+      </ul>
+      <p className="detail-muted">This describes the posting. The app does not judge whether it applies to you.</p>
+    </div>
+  );
+}
+
+function Conflicts({ items }) {
+  if (!items.length) return null;
+
+  return (
+    <div className="req-conflicts" role="note">
+      <h4 className="skill-group-title">
+        <TriangleAlert size={16} aria-hidden="true" />
+        Unclear or contradictory
+      </h4>
+      <ul>
+        {items.map((item) => (
+          <li key={item.key}>
+            <span>{item.detail}</span>
+            {item.quotes.map((quote) => (
+              <blockquote key={quote}>“{quote}”</blockquote>
+            ))}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -60,14 +147,18 @@ function PostingRequirements({ requirements }) {
   const groups = [
     { label: "required", items: requirements.required },
     { label: "preferred", items: requirements.preferred },
+    { label: "used in the work", items: requirements.responsibility },
     { label: "mentioned", items: requirements.other },
   ];
 
   return (
     <div className="posting-requirements">
+      <Conflicts items={requirements.conflicts} />
       <SkillGroup title="Required skills" icon={ListChecks} items={requirements.required} tone="primary" />
       <SkillGroup title="Preferred skills" icon={Star} items={requirements.preferred} tone="neutral" />
+      <SkillGroup title="Used in the work" icon={Wrench} items={requirements.responsibility} tone="muted" />
       <SkillGroup title="Also mentioned" icon={CircleDot} items={requirements.other} tone="muted" />
+      <Choices items={requirements.choices} />
       <Sources groups={groups} />
 
       {requirements.facts.length > 0 && (
@@ -78,7 +169,7 @@ function PostingRequirements({ requirements }) {
               <dd>
                 <span className="req-fact-value">{fact.value}</span>
                 {fact.quote ? (
-                  <blockquote>“{fact.quote}”</blockquote>
+                  <Quote quote={fact.quote} heading={fact.heading} />
                 ) : (
                   fact.note && <span className="req-fact-note"> ({fact.note})</span>
                 )}
@@ -88,7 +179,12 @@ function PostingRequirements({ requirements }) {
         </dl>
       )}
 
+      <Eligibility rows={requirements.eligibility} />
+
       {requirements.hasIgnored && <p className="detail-muted req-ignored">{ignoredText(requirements.ignored)}</p>}
+      {requirements.truncated && (
+        <p className="detail-muted">The posting is very long; only its first part was read.</p>
+      )}
       <p className="detail-muted skills-note">
         Read from the posting’s text by fixed rules, not by AI. Unusual wording can be missed. This does not change the
         match score.

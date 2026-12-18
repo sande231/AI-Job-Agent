@@ -320,8 +320,10 @@ function JobDetailsPanel({
       )}
 
       {/* What the posting itself says about eligibility - quoted, never
-          assessed against the candidate. */}
-      {isSaved && item.eligibility.length > 0 && (
+          assessed against the candidate. Phase 3C.1 shows these inside
+          "What the posting asks for" when the response has them, so they
+          are not shown twice. */}
+      {isSaved && item.eligibility.length > 0 && !requirements?.eligibility?.length && (
         <Section title="Eligibility stated in the posting" icon={Quote} collapsible={phone}>
           <ul className="eligibility-quotes">
             {item.eligibility.map((entry) => (

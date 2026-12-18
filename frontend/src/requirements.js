@@ -1,9 +1,16 @@
 // Phase 3C: what a posting asks for, as the backend read it from the
 // posting's own text (services/job_requirements.py - fixed rules, no AI).
 // Display only: nothing here changes a score, a ranking or a status.
-// Eligibility (sponsorship, citizenship, clearance) is left to the
-// existing "Eligibility stated in the posting" section, so it is not
-// shown twice.
+//
+// Phase 3C.1: when the response carries the richer reading
+// (skill_classes, groups, experience, education, compensation, location,
+// eligibility statements, conflicts), it is shown instead: technologies
+// used in the work, either/or choices, every pay statement, who may apply,
+// what the posting says about eligibility (never about the user) and
+// anything unclear or contradictory. Quotes are the posting's exact words;
+// the heading a line sat under is shown next to the quote, not inside it.
+// Older responses (Phase 3C shape) are shown as before, and leave
+// eligibility to the "Eligibility stated in the posting" section.
 
 const text = (value) => (typeof value === "string" ? value.trim() : "");
 
@@ -20,7 +27,12 @@ function skillList(value) {
     });
 }
 
-const DEGREE_NAMES = { bachelor: "Bachelor's degree", master: "Master's degree", phd: "PhD" };
+const DEGREE_NAMES = {
+  associate: "Associate degree",
+  bachelor: "Bachelor's degree",
+  master: "Master's degree",
+  phd: "PhD",
+};
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 function monthYear(value) {
@@ -114,7 +126,9 @@ function ignoredSummary(items) {
 // null when the response has no requirements (older backend, or a job
 // shown from a list): the section is then not shown at all.
 export function postingRequirements(raw) {
-  if (!raw || typeof raw !== "object" || !raw.skills || typeof raw.skills !== "object") return null;
+  if (!raw || typeof raw !== "object") return null;
+  if (raw.skill_classes && typeof raw.skill_classes === "object") return understoodPosting(raw);
+  if (!raw.skills || typeof raw.skills !== "object") return null;
 
   const required = skillList(raw.skills.required);
   const preferred = skillList(raw.skills.preferred);
@@ -130,6 +144,303 @@ export function postingRequirements(raw) {
     ignored,
     hasIgnored: ignored.keywordLists > 0 || ignored.negated.length > 0 || ignored.instructions > 0,
     empty: !required.length && !preferred.length && !other.length && !rows.length,
+    // Phase 3C.1 parts, empty for the Phase 3C shape.
+    responsibility: [],
+    choices: [],
+    eligibility: [],
+    conflicts: [],
+    truncated: false,
+  };
+}
+
+// ---------------------------------------------------------------- Phase 3C.1
+
+const list = (value) => (Array.isArray(value) ? value.filter((item) => item && typeof item === "object") : []);
+const isNumber = (value) => typeof value === "number" && Number.isFinite(value);
+
+// The posting's exact words, and the heading they sat under (separately).
+function source(evidence) {
+  if (!evidence || typeof evidence !== "object") return { quote: "", heading: "" };
+  return { quote: text(evidence.quote), heading: text(evidence.heading) };
+}
+
+function classList(items) {
+  const seen = new Set();
+  return list(items)
+    .filter((item) => text(item.skill))
+    .map((item) => ({ skill: text(item.skill), version: text(item.version), ...source(item.evidence) }))
+    .filter((item) => {
+      const key = item.skill.toLowerCase();
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+}
+
+function joinWords(words, last = "or") {
+  if (words.length <= 1) return words.join("");
+  return `${words.slice(0, -1).join(", ")} ${last} ${words[words.length - 1]}`;
+}
+
+export function durationText(years) {
+  if (!isNumber(years) || years < 0) return "";
+  if (years > 0 && (years < 1 || !Number.isInteger(years))) {
+    const months = Math.round(years * 12);
+    return `${months} ${months === 1 ? "month" : "months"}`;
+  }
+  return `${years} ${years === 1 ? "year" : "years"}`;
+}
+
+function optionText(option) {
+  const parts = [];
+  if (DEGREE_NAMES[option.degree]) parts.push(DEGREE_NAMES[option.degree]);
+  if (isNumber(option.years)) parts.push(`${durationText(option.years)} of experience`);
+  if (option.experience === "equivalent") parts.push("equivalent experience");
+  return parts.join(" and ");
+}
+
+// "One of: React, Angular or Vue.js", "At least 2 of: ...", "Python and one
+// of React or Angular", or the alternatives as the posting lists them.
+export function choiceText(group) {
+  if (!group || typeof group !== "object") return "";
+  const names = (items) =>
+    (Array.isArray(items) ? items : []).map((item) => (typeof item === "string" ? item : choiceText(item))).filter(Boolean);
+  const items = names(group.items);
+  if (["any", "at_least", "all", "ambiguous"].includes(group.type) && items.length < 2) return "";
+  if (group.type === "any") return `One of ${joinWords(items)}`;
+  if (group.type === "at_least" && isNumber(group.min)) return `At least ${group.min} of ${joinWords(items, "and")}`;
+  if (group.type === "all") return joinWords(items.map((part) => part.replace(/^One of /, "one of ")), "and");
+  if (group.type === "ambiguous") return `${joinWords(items, "/")} (the posting's and/or wording is unclear)`;
+  if (group.type === "alternative") {
+    const options = list(group.options).map(optionText).filter(Boolean);
+    return options.length >= 2 ? joinWords(options, "or") : "";
+  }
+  return "";
+}
+
+function experienceRows(experience, add) {
+  if (!experience || typeof experience !== "object") return;
+  const evidence = list(experience.evidence);
+  const byRule = (rule) => evidence.find((item) => item.rule === rule);
+  const low = experience.min_years;
+  const high = experience.max_years;
+  let value = "";
+  if (durationText(low) && durationText(high) && high > low && Number.isInteger(low) && Number.isInteger(high)) {
+    value = `${low}–${durationText(high)}`;
+  } else if (low === 0) value = "No minimum (0 years accepted)";
+  else if (durationText(low)) value = `At least ${durationText(low)}`;
+  else if (experience.optional === true) value = "No experience needed";
+  add("years", "Experience", value, byRule("years_of_experience") || byRule("no_experience_needed"));
+
+  const specific = experience.specific && typeof experience.specific === "object" ? experience.specific : {};
+  const named = Object.entries(specific).filter(([, years]) => isNumber(years));
+  if (named.length) {
+    add("experience-with", "Experience with", named.map(([area, years]) => `${area}: ${durationText(years)}`).join(" · "),
+      byRule("years_of_experience"));
+  }
+  const LEVELS = { entry: "Entry level", new_grad: "New graduates", junior: "Junior", senior: "Senior" };
+  add("level", "Level", LEVELS[experience.level] || "", byRule("experience_level"));
+  if (experience.internship_experience === "required" || experience.internship_experience === "preferred") {
+    add("internship", "Internships", `Internship experience ${experience.internship_experience}`, byRule("internship_experience"));
+  }
+}
+
+function educationRow(education, add) {
+  if (!education || typeof education !== "object") return;
+  const name = DEGREE_NAMES[education.level] || "";
+  const majors = Array.isArray(education.majors) ? education.majors.map(text).filter(Boolean) : [];
+  const details = [];
+  if (education.status === "pursuing") details.push("currently studying");
+  if (education.status === "completed") details.push("completed");
+  if (education.required === "preferred") details.push("preferred");
+  if (education.required === "or_equivalent_experience") details.push("or equivalent experience");
+  if (education.required === "alternative") details.push("one of the alternatives below");
+  if (isNumber(education.min_gpa)) details.push(`minimum GPA ${education.min_gpa}`);
+  if (education.returning_student === true) details.push("must be returning to school");
+  const head = name ? `${name}${majors.length ? ` in ${joinWords(majors)}` : ""}` : "";
+  const value = [head, details.join(", ")].filter(Boolean).join(name ? " — " : "");
+  add("degree", "Education", value ? value.charAt(0).toUpperCase() + value.slice(1) : "", list(education.evidence)[0]);
+}
+
+const PERIODS = { hour: " per hour", week: " per week", month: " per month", year: " per year", total: " in total" };
+
+// One pay statement as the posting gives it. No conversion; a currency the
+// posting does not make clear is not guessed.
+export function payText(item) {
+  if (!item || typeof item !== "object") return "";
+  if (item.kind === "unpaid") return "Unpaid";
+  const low = isNumber(item.min) ? item.min : null;
+  const high = isNumber(item.max) ? item.max : null;
+  if (low === null && high === null) return "";
+  const digits = [low, high].some((value) => value !== null && !Number.isInteger(value)) ? 2 : 0;
+  const format = (value) =>
+    item.currency
+      ? money(value, item.currency, digits)
+      : new Intl.NumberFormat("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
+  const range = low !== null && high !== null && low !== high ? `${format(low)} – ${format(high)}` : format(low ?? high);
+  const kind = item.kind === "stipend" ? " stipend" : "";
+  const where = text(item.location) ? `${text(item.location)}: ` : "";
+  const currency = item.currency ? "" : " (currency not stated)";
+  return `${where}${range}${kind}${PERIODS[item.period] || ""}${currency}`;
+}
+
+const RESTRICTION_TEXT = {
+  country: (value) => `Must be in ${value}`,
+  state: (value) => `Must be in ${value}`,
+  city: (value) => `Near ${value}`,
+  region: (value) => `Must be in ${value}`,
+  timezone: (value) => `Must work in ${value}`,
+  students: (value) => `Only ${value}`,
+};
+
+function locationRows(location, add) {
+  if (!location || typeof location !== "object") return;
+  const arrangements = Array.isArray(location.arrangements) ? location.arrangements.map(text).filter(Boolean) : [];
+  const evidence = list(location.evidence);
+  const byRule = (...rules) => evidence.find((item) => rules.includes(item.rule));
+  if (arrangements.length) {
+    const days = isNumber(location.office_days)
+      ? ` (${location.office_days} ${location.office_days === 1 ? "day" : "days"} a week in the office)`
+      : "";
+    add("arrangement", "Work arrangement", arrangements.join(", ") + days, byRule("hybrid", "remote", "onsite", "office_days"),
+      location.arrangement_source === "job_board" ? "from the job board's listing" : "");
+  }
+  list(location.restrictions).forEach((item, index) => {
+    const describe = RESTRICTION_TEXT[item.kind];
+    if (describe && text(item.value)) add(`where-${index}`, "Who can apply", describe(text(item.value)), item.evidence);
+  });
+  if (location.relocation === "required") add("relocation", "Relocation", "Relocation required", byRule("relocation"));
+  if (location.relocation === "offered") add("relocation", "Relocation", "Relocation help offered", byRule("relocation"));
+  if (location.travel === true) add("travel", "Travel", "Some travel", byRule("travel"));
+}
+
+const SOURCE_NOTES = { title: "from the job title", job_board: "from the job board's listing" };
+
+function understoodFacts(raw) {
+  const rows = [];
+  const add = (key, label, value, evidence, note = "") => {
+    if (value) rows.push({ key, label, value, ...source(evidence), note });
+  };
+
+  experienceRows(raw.experience, add);
+  educationRow(raw.education, add);
+  const from = monthYear(raw.graduation_window?.from);
+  const to = monthYear(raw.graduation_window?.to);
+  add("graduation", "Graduation", from && to ? `Between ${from} and ${to}` : "", raw.graduation_window?.evidence);
+
+  const types = list(raw.employment_types);
+  if (types.length) {
+    const first = types[0];
+    add("employment", "Employment", types.map((item) => text(item.value)).filter(Boolean).join(", "), first.evidence,
+      first.evidence ? "" : SOURCE_NOTES[first.source] || "");
+  }
+  locationRows(raw.location, add);
+  list(raw.compensation).forEach((item, index) => {
+    add(`pay-${index}`, "Pay", payText(item), item.context || item.evidence, item.evidence ? "" : SOURCE_NOTES[item.source] || "");
+  });
+  return rows;
+}
+
+const SPONSORSHIP_TEXT = {
+  no_sponsorship: "No visa sponsorship",
+  will_sponsor: "Visa sponsorship offered",
+  may_sponsor: "Visa sponsorship may be possible",
+  conflicting: "Contradicts itself about visa sponsorship",
+};
+
+// What the posting says about who may apply - a statement about the
+// posting, never about the user.
+function eligibilityRows(eligibility) {
+  if (!eligibility || typeof eligibility !== "object") return [];
+  const describe = {
+    work_authorization: () => "Work authorization required",
+    sponsorship: () => {
+      const base = SPONSORSHIP_TEXT[eligibility.sponsorship] || "";
+      return base && eligibility.sponsorship === "no_sponsorship" && eligibility.no_future_sponsorship === true
+        ? `${base}, now or in the future`
+        : base;
+    },
+    citizenship: () =>
+      eligibility.citizenship_required === true
+        ? `Citizenship required${eligibility.permanent_residents_accepted === true ? " (permanent residents accepted)" : ""}`
+        : "",
+    clearance: () => (text(eligibility.clearance) ? `Security clearance: ${text(eligibility.clearance)}` : ""),
+    export_control: () => "Export-control rules apply",
+    cpt_opt: () =>
+      ({ accepted: "CPT/OPT students may apply", not_accepted: "CPT/OPT students are not eligible", mentioned: "Mentions CPT/OPT" })[
+        eligibility.cpt_opt
+      ] || "",
+    enrollment: () => "Current students only",
+  };
+  const seen = new Set();
+  const rows = [];
+  for (const statement of list(eligibility.statements)) {
+    const topic = text(statement.topic);
+    if (seen.has(topic) || !describe[topic]) continue;
+    const value = describe[topic]();
+    if (!value) continue;
+    seen.add(topic);
+    rows.push({ key: topic, value, ...source(statement.evidence) });
+  }
+  return rows;
+}
+
+function conflictRows(conflicts) {
+  return list(conflicts)
+    .filter((item) => text(item.detail))
+    .map((item, index) => ({
+      key: `${text(item.kind)}-${index}`,
+      detail: text(item.detail),
+      quotes: list(item.evidence).map((evidence) => text(evidence.quote)).filter(Boolean),
+    }));
+}
+
+function understoodIgnored(raw) {
+  const ignored = ignoredSummary(raw.ignored);
+  const notNeeded = classList(raw.skill_classes.not_required).map((item) => item.skill);
+  return { ...ignored, negated: [...new Set([...ignored.negated, ...notNeeded])] };
+}
+
+function understoodPosting(raw) {
+  const classes = raw.skill_classes;
+  const required = classList(classes.required);
+  const preferred = classList(classes.preferred);
+  const responsibility = classList(classes.responsibility);
+  const other = classList([...list(classes.company), ...list(classes.informational)]);
+  const choices = list(raw.groups)
+    .map((group, index) => ({
+      key: `${text(group.type)}-${index}`,
+      value: choiceText(group),
+      preferred: group.class === "preferred",
+      ...source(group.evidence),
+    }))
+    .filter((item) => item.value);
+  const rows = understoodFacts(raw);
+  const eligibility = eligibilityRows(raw.eligibility);
+  const conflicts = conflictRows(raw.conflicts);
+  const ignored = understoodIgnored(raw);
+
+  return {
+    required,
+    preferred,
+    responsibility,
+    other,
+    choices,
+    facts: rows,
+    eligibility,
+    conflicts,
+    ignored,
+    truncated: raw.truncated === true,
+    hasIgnored: ignored.keywordLists > 0 || ignored.negated.length > 0 || ignored.instructions > 0,
+    empty:
+      !required.length &&
+      !preferred.length &&
+      !responsibility.length &&
+      !other.length &&
+      !choices.length &&
+      !rows.length &&
+      !eligibility.length &&
+      !conflicts.length,
   };
 }
 
@@ -139,6 +450,7 @@ export function requirementsSummary(found) {
   const parts = [];
   if (found.required.length) parts.push(`${found.required.length} required`);
   if (found.preferred.length) parts.push(`${found.preferred.length} preferred`);
+  if (found.conflicts?.length) parts.push(found.conflicts.length === 1 ? "1 unclear point" : `${found.conflicts.length} unclear points`);
   return parts.join(" · ");
 }
 

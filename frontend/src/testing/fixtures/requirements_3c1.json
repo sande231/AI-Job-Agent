@@ -1,0 +1,499 @@
+{
+ "_about": "Output of backend extract_requirements (rules 3c1.1) for a synthetic posting, used as UI test input. Regenerate if the response shape changes.",
+ "posting": "About Example Harbor Analytics\nWe help clinics plan staff schedules. Our stack also includes AWS.\nWhat you'll do:\n- Build data pipelines with Airflow and dbt\n- Model data in Snowflake\nRequirements:\n- 3+ years of experience with Python and SQL\n- Experience with Spark or Databricks\n- Bachelor's degree in computer science or equivalent experience\nNice to have:\n- Kafka\nWe don't use Angular.\nFull-time. Hybrid: two days a week in our Baltimore office.\nRemote work is not available; must reside in Maryland.\nSalary: $115,000–$135,000 per year, plus a $5,000 signing bonus.\nApplicants must be authorized to work in the United States. We cannot sponsor visas now or in the future.\nVisa sponsorship is available for exceptional candidates.\nTags: Python Java React AWS Docker Kubernetes",
+ "requirements": {
+  "version": "3c1.1",
+  "skills": {
+   "required": [
+    {
+     "skill": "Python",
+     "quote": "3+ years of experience with Python and SQL",
+     "class": "required"
+    },
+    {
+     "skill": "SQL",
+     "quote": "3+ years of experience with Python and SQL",
+     "class": "required"
+    },
+    {
+     "skill": "Spark",
+     "quote": "Experience with Spark or Databricks",
+     "class": "required"
+    },
+    {
+     "skill": "Databricks",
+     "quote": "Experience with Spark or Databricks",
+     "class": "required"
+    }
+   ],
+   "preferred": [
+    {
+     "skill": "Kafka",
+     "quote": "Kafka",
+     "class": "preferred"
+    }
+   ],
+   "other": [
+    {
+     "skill": "Data Pipelines",
+     "quote": "Build data pipelines with Airflow and dbt",
+     "class": "responsibility"
+    },
+    {
+     "skill": "Airflow",
+     "quote": "Build data pipelines with Airflow and dbt",
+     "class": "responsibility"
+    },
+    {
+     "skill": "dbt",
+     "quote": "Build data pipelines with Airflow and dbt",
+     "class": "responsibility"
+    },
+    {
+     "skill": "Snowflake",
+     "quote": "Model data in Snowflake",
+     "class": "responsibility"
+    },
+    {
+     "skill": "AWS",
+     "quote": "Our stack also includes AWS.",
+     "class": "company"
+    }
+   ]
+  },
+  "min_years": {
+   "years": 3,
+   "quote": "3+ years of experience with Python and SQL"
+  },
+  "degree": {
+   "level": "bachelor",
+   "required": "or_equivalent_experience",
+   "quote": "Bachelor's degree in computer science or equivalent experience"
+  },
+  "graduation_window": null,
+  "employment_type": {
+   "value": "Full-time",
+   "source": "description",
+   "quote": "Full-time."
+  },
+  "work_arrangements": [
+   "Hybrid"
+  ],
+  "location_restriction": {
+   "quote": "Remote work is not available; must reside in Maryland."
+  },
+  "salary": {
+   "min": 115000,
+   "max": 135000,
+   "period": "year",
+   "currency": "USD",
+   "source": "description",
+   "quote": "Salary: $115,000–$135,000 per year, plus a $5,000 signing bonus."
+  },
+  "eligibility": {
+   "sponsorship": "conflicting",
+   "sponsorship_quote": "We cannot sponsor visas now or in the future.",
+   "citizenship_required": null,
+   "citizenship_quote": null,
+   "clearance": null,
+   "clearance_quote": null,
+   "work_authorization_required": true,
+   "no_future_sponsorship": true,
+   "permanent_residents_accepted": null,
+   "export_control": null,
+   "cpt_opt": null,
+   "enrollment_required": null,
+   "statements": [
+    {
+     "topic": "work_authorization",
+     "evidence": {
+      "quote": "Applicants must be authorized to work in the United States.",
+      "start": 570,
+      "end": 629,
+      "section": "",
+      "rule": "work_authorization"
+     }
+    },
+    {
+     "topic": "sponsorship",
+     "evidence": {
+      "quote": "We cannot sponsor visas now or in the future.",
+      "start": 630,
+      "end": 675,
+      "section": "",
+      "rule": "sponsorship"
+     }
+    },
+    {
+     "topic": "sponsorship",
+     "evidence": {
+      "quote": "Visa sponsorship is available for exceptional candidates.",
+      "start": 676,
+      "end": 733,
+      "section": "",
+      "rule": "sponsorship"
+     }
+    }
+   ]
+  },
+  "ignored": [
+   {
+    "reason": "keyword_list",
+    "text": "Tags: Python Java React AWS Docker Kubernetes",
+    "evidence": {
+     "quote": "Tags: Python Java React AWS Docker Kubernetes",
+     "start": 734,
+     "end": 779,
+     "section": "keywords",
+     "rule": "keyword_list"
+    }
+   },
+   {
+    "reason": "negated",
+    "text": "We don't use Angular.",
+    "skill": "Angular",
+    "evidence": {
+     "quote": "We don't use Angular.",
+     "start": 368,
+     "end": 389,
+     "section": "",
+     "rule": "not_needed_wording"
+    }
+   }
+  ],
+  "rules_version": "3c1.1",
+  "truncated": false,
+  "skill_classes": {
+   "required": [
+    {
+     "skill": "Python",
+     "match": "exact",
+     "version": null,
+     "evidence": {
+      "quote": "3+ years of experience with Python and SQL",
+      "start": 200,
+      "end": 242,
+      "section": "required",
+      "rule": "required_section",
+      "heading": "Requirements"
+     }
+    },
+    {
+     "skill": "SQL",
+     "match": "exact",
+     "version": null,
+     "evidence": {
+      "quote": "3+ years of experience with Python and SQL",
+      "start": 200,
+      "end": 242,
+      "section": "required",
+      "rule": "required_section",
+      "heading": "Requirements"
+     }
+    },
+    {
+     "skill": "Spark",
+     "match": "exact",
+     "version": null,
+     "evidence": {
+      "quote": "Experience with Spark or Databricks",
+      "start": 245,
+      "end": 280,
+      "section": "required",
+      "rule": "required_section",
+      "heading": "Requirements"
+     }
+    },
+    {
+     "skill": "Databricks",
+     "match": "exact",
+     "version": null,
+     "evidence": {
+      "quote": "Experience with Spark or Databricks",
+      "start": 245,
+      "end": 280,
+      "section": "required",
+      "rule": "required_section",
+      "heading": "Requirements"
+     }
+    }
+   ],
+   "preferred": [
+    {
+     "skill": "Kafka",
+     "match": "exact",
+     "version": null,
+     "evidence": {
+      "quote": "Kafka",
+      "start": 362,
+      "end": 367,
+      "section": "preferred",
+      "rule": "preferred_section",
+      "heading": "Nice to have"
+     }
+    }
+   ],
+   "responsibility": [
+    {
+     "skill": "Data Pipelines",
+     "match": "exact",
+     "version": null,
+     "evidence": {
+      "quote": "Build data pipelines with Airflow and dbt",
+      "start": 116,
+      "end": 157,
+      "section": "responsibility",
+      "rule": "responsibility_section",
+      "heading": "What you'll do"
+     }
+    },
+    {
+     "skill": "Airflow",
+     "match": "exact",
+     "version": null,
+     "evidence": {
+      "quote": "Build data pipelines with Airflow and dbt",
+      "start": 116,
+      "end": 157,
+      "section": "responsibility",
+      "rule": "responsibility_section",
+      "heading": "What you'll do"
+     }
+    },
+    {
+     "skill": "dbt",
+     "match": "exact",
+     "version": null,
+     "evidence": {
+      "quote": "Build data pipelines with Airflow and dbt",
+      "start": 116,
+      "end": 157,
+      "section": "responsibility",
+      "rule": "responsibility_section",
+      "heading": "What you'll do"
+     }
+    },
+    {
+     "skill": "Snowflake",
+     "match": "exact",
+     "version": null,
+     "evidence": {
+      "quote": "Model data in Snowflake",
+      "start": 160,
+      "end": 183,
+      "section": "responsibility",
+      "rule": "responsibility_section",
+      "heading": "What you'll do"
+     }
+    }
+   ],
+   "company": [
+    {
+     "skill": "AWS",
+     "match": "exact",
+     "version": null,
+     "evidence": {
+      "quote": "Our stack also includes AWS.",
+      "start": 69,
+      "end": 97,
+      "section": "",
+      "rule": "company_wording"
+     }
+    }
+   ],
+   "not_required": [
+    {
+     "skill": "Angular",
+     "match": "exact",
+     "version": null,
+     "evidence": {
+      "quote": "We don't use Angular.",
+      "start": 368,
+      "end": 389,
+      "section": "",
+      "rule": "not_needed_wording"
+     }
+    }
+   ],
+   "informational": []
+  },
+  "ambiguous_mentions": [],
+  "groups": [
+   {
+    "type": "any",
+    "items": [
+     "Spark",
+     "Databricks"
+    ],
+    "class": "required",
+    "evidence": {
+     "quote": "Experience with Spark or Databricks",
+     "start": 245,
+     "end": 280,
+     "section": "required",
+     "rule": "skill_logic",
+     "heading": "Requirements"
+    }
+   },
+   {
+    "type": "alternative",
+    "options": [
+     {
+      "degree": "bachelor"
+     },
+     {
+      "experience": "equivalent"
+     }
+    ],
+    "class": "required",
+    "evidence": {
+     "quote": "Bachelor's degree in computer science or equivalent experience",
+     "start": 283,
+     "end": 345,
+     "section": "required",
+     "rule": "alternative_qualifications",
+     "heading": "Requirements"
+    }
+   }
+  ],
+  "experience": {
+   "min_years": 3,
+   "max_years": null,
+   "level": null,
+   "specific": {
+    "Python": 3,
+    "SQL": 3
+   },
+   "optional": null,
+   "internship_experience": null,
+   "evidence": [
+    {
+     "quote": "3+ years of experience with Python and SQL",
+     "start": 200,
+     "end": 242,
+     "section": "required",
+     "rule": "years_of_experience",
+     "heading": "Requirements"
+    }
+   ]
+  },
+  "education": {
+   "level": "bachelor",
+   "required": "or_equivalent_experience",
+   "status": null,
+   "majors": [
+    "computer science"
+   ],
+   "min_gpa": null,
+   "returning_student": false,
+   "evidence": [
+    {
+     "quote": "Bachelor's degree in computer science or equivalent experience",
+     "start": 283,
+     "end": 345,
+     "section": "required",
+     "rule": "degree",
+     "heading": "Requirements"
+    }
+   ]
+  },
+  "employment_types": [
+   {
+    "value": "Full-time",
+    "source": "description",
+    "evidence": {
+     "quote": "Full-time.",
+     "start": 390,
+     "end": 400,
+     "section": "",
+     "rule": "employment_type"
+    }
+   }
+  ],
+  "location": {
+   "arrangements": [
+    "Hybrid"
+   ],
+   "arrangement_source": "description",
+   "restrictions": [
+    {
+     "kind": "state",
+     "value": "Maryland",
+     "evidence": {
+      "quote": "Remote work is not available; must reside in Maryland.",
+      "start": 450,
+      "end": 504,
+      "section": "",
+      "rule": "state_restriction"
+     }
+    }
+   ],
+   "office_days": 2,
+   "relocation": null,
+   "travel": null,
+   "evidence": [
+    {
+     "quote": "Hybrid: two days a week in our Baltimore office.",
+     "start": 401,
+     "end": 449,
+     "section": "",
+     "rule": "hybrid"
+    },
+    {
+     "quote": "Remote work is not available; must reside in Maryland.",
+     "start": 450,
+     "end": 504,
+     "section": "",
+     "rule": "state_restriction"
+    }
+   ]
+  },
+  "compensation": [
+   {
+    "kind": "salary",
+    "min": 115000,
+    "max": 135000,
+    "period": "year",
+    "currency": "USD",
+    "location": null,
+    "source": "description",
+    "evidence": {
+     "quote": "$115,000–$135,000 per year",
+     "start": 513,
+     "end": 539,
+     "section": "",
+     "rule": "pay_amount"
+    },
+    "context": {
+     "quote": "Salary: $115,000–$135,000 per year, plus a $5,000 signing bonus.",
+     "start": 505,
+     "end": 569,
+     "section": "",
+     "rule": "pay_sentence"
+    }
+   }
+  ],
+  "conflicts": [
+   {
+    "kind": "sponsorship",
+    "detail": "The posting says both that it does and does not sponsor visas.",
+    "evidence": [
+     {
+      "quote": "We cannot sponsor visas now or in the future.",
+      "start": 630,
+      "end": 675,
+      "section": "",
+      "rule": "no_sponsorship"
+     },
+     {
+      "quote": "Visa sponsorship is available for exceptional candidates.",
+      "start": 676,
+      "end": 733,
+      "section": "",
+      "rule": "may_sponsor"
+     }
+    ]
+   }
+  ]
+ }
+}
