@@ -12,8 +12,8 @@ npm run lint      # oxlint
 npm run build     # also catches import and syntax errors
 ```
 
-Results at the end of Phase 3E (2026-12-18): backend 1494 passed and 0
-xfailed; frontend 458 passed; lint has no warnings; the build succeeds
+Results at the end of Phase 3E (2026-12-18): backend 1495 passed and 0
+xfailed; frontend 459 passed; lint has no warnings; the build succeeds
 with no size warning. (End of Phase 3D: 1414 passed, 444 passed. End of Phase 3C.1: 1320 passed, 428 passed. End of Phase 3C: 1159 passed, 417 passed. End of Phase 3B: 1032 passed, 406 passed. End of Phase 3A: 875 passed and 8 xfailed, 390 passed.
 End of Phase 2G.1: 866 passed, 390 passed.)
 

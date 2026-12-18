@@ -3686,7 +3686,7 @@ Steps (local commits `be3fd50` … the docs commit):
 - [x] 9. Screenshots: 30 views, desktop and mobile, with a gallery
   (`~/AI-Job-Agent-review/phase3e-screenshots-2026-12-17-2338/`).
 - [x] 10. Regression:
-  - backend 1494 passed, frontend 458 passed;
+  - backend 1495 passed, frontend 459 passed;
   - lint clean, build OK with no size warning;
   - `phase3e --check`, `run_baseline --check` and the 3C.1 evaluation
     unchanged.

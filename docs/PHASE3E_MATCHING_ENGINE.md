@@ -125,6 +125,11 @@ item is never used through such a link either.
   again" (`POST /profile/matching/exclusions`, with a version check;
   at most 200). The resume, the profile skills and the review choices
   are never changed or deleted.
+  - The choice stays when the resume is removed, because it is about a
+    skill name, not resume text.
+  - With no resume, Resume understanding lists the excluded skills with
+    the same "Use this skill in matching again" button (tested), so it
+    always stays reversible.
 - No proficiency, mastery or years are inferred:
   - years are compared only when the resume states them for that skill;
   - the length of a job never becomes years of a skill;
@@ -137,8 +142,10 @@ item is never used through such a link either.
 - **Overall years**: only when the posting asks for a number.
   - Roles in the job's area of work, or with no clear area, are counted.
     Overlapping months are counted once.
-  - Roles clearly in another area are reported separately as
-    "uncertain": whether they count is the employer's call.
+  - Roles clearly in another area are reported separately. When they
+    would reach the minimum, the result is "uncertain": whether they
+    count is the employer's call. Otherwise the text names them ("your
+    roles in this area cover no time (other work: 5 months)").
   - Roles with unclear dates make the result "uncertain".
   - More years than the range asks for is shown as information only:
     "Never a reason to hide it".
