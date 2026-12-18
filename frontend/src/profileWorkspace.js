@@ -440,7 +440,7 @@ export const PREFERENCE_USE = {
   preferred_locations: { tone: "used", text: "Searched by Discover. In matching, a requirement: a job clearly elsewhere is marked \"Preference conflict\" (still shown). Remote jobs limited to a place are checked against it." },
   work_arrangements: { tone: "used", text: "Remote adds a remote search. In matching, a requirement: a posting that names only an arrangement you did not choose is marked \"Preference conflict\" - it is saved and shown, never skipped." },
   preferred_industries: { tone: "used", text: "In matching, only changes the order: a job in one of these industries comes earlier. Does not change the search." },
-  experience_level: { tone: "used", text: "In matching, a requirement: a job clearly above your level is marked \"Preference conflict\" (still shown). Internships stay open to experienced people." },
+  experience_level: { tone: "used", text: "In matching, a requirement: a job clearly above, or well below, the level you choose is marked \"Preference conflict\" (still shown). With no level chosen, internships stay open to experienced people." },
   preferred_technologies: { tone: "used", text: "In matching, only changes the order: a job that asks for one of these comes earlier." },
   excluded_keywords: { tone: "used", text: "In matching, a job whose title or description contains one of these is moved to \"Other saved\" and marked - never deleted, and you can still open it." },
   career_areas: { tone: "used", text: "In matching, the career areas you are aiming for. They take priority over the areas your resume suggests, so a career change is respected." },

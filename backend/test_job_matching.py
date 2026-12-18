@@ -213,6 +213,18 @@ def test_an_experienced_person_is_not_removed_from_internships():
     result = run(prof, job("Backend Engineer Intern", "Requirements: Python. Git."))
     assert not result["excluded"]
     assert result["label"] != "insufficient"
+    assert result["preference_conflicts"] == []
+
+
+def test_a_chosen_level_marks_a_much_lower_job_as_a_conflict_but_keeps_it():
+    # Only the user's own choice makes an internship a conflict for an
+    # experienced person; the job is still listed, never excluded.
+    resume = "Synthetic Candidate\nExperience\nSenior Software Engineer, Example Co, Jan 2015 - Present\n- Built Python services"
+    prof = profile(resume=resume, skills=["Python"], career_areas=["Backend"], experience_level="senior")
+    result = run(prof, job("Backend Engineer Intern", "Requirements: Python. Git."))
+    assert result["preference_detail"]["experience_level"]["status"] == "conflict"
+    assert result["label"] == "preference_conflict"
+    assert not result["excluded"]
 
 
 # ---------------------------------------------------------------- career areas
