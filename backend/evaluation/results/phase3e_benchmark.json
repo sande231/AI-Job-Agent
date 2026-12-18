@@ -1,0 +1,145 @@
+{
+ "note": "Synthetic data; wall-clock milliseconds on one machine; order of magnitude only.",
+ "one_candidate": {
+  "44": {
+   "candidate_evidence_ms": 0.9,
+   "read_postings_ms": 18.5,
+   "match_ms": 5.2,
+   "rank_ms": 0.1,
+   "serialize_ms": 0.3,
+   "cold_total_ms": 25.0,
+   "warm_total_ms": 0.6,
+   "one_job_detail_ms": 0.1,
+   "response_kb": 87.4
+  },
+  "100": {
+   "candidate_evidence_ms": 0.8,
+   "read_postings_ms": 39.0,
+   "match_ms": 9.5,
+   "rank_ms": 0.3,
+   "serialize_ms": 0.7,
+   "cold_total_ms": 50.3,
+   "warm_total_ms": 1.3,
+   "one_job_detail_ms": 0.1,
+   "response_kb": 197.8
+  },
+  "500": {
+   "candidate_evidence_ms": 0.8,
+   "read_postings_ms": 187.9,
+   "match_ms": 39.3,
+   "rank_ms": 1.6,
+   "serialize_ms": 3.2,
+   "cold_total_ms": 232.8,
+   "warm_total_ms": 6.5,
+   "one_job_detail_ms": 0.1,
+   "response_kb": 986.2
+  },
+  "1000": {
+   "candidate_evidence_ms": 0.9,
+   "read_postings_ms": 370.9,
+   "match_ms": 78.0,
+   "rank_ms": 3.2,
+   "serialize_ms": 6.6,
+   "cold_total_ms": 459.6,
+   "warm_total_ms": 13.3,
+   "one_job_detail_ms": 0.1,
+   "response_kb": 1971.5
+  }
+ },
+ "profiles_500_jobs": {
+  "CE01": {
+   "cold_total_ms": 230.9,
+   "warm_total_ms": 6.5
+  },
+  "CE02": {
+   "cold_total_ms": 214.5,
+   "warm_total_ms": 6.3
+  },
+  "CE03": {
+   "cold_total_ms": 228.0,
+   "warm_total_ms": 6.3
+  },
+  "CE04": {
+   "cold_total_ms": 223.0,
+   "warm_total_ms": 6.5
+  },
+  "CE05": {
+   "cold_total_ms": 214.0,
+   "warm_total_ms": 6.4
+  },
+  "CE06": {
+   "cold_total_ms": 211.6,
+   "warm_total_ms": 6.5
+  }
+ },
+ "stress": {
+  "long_descriptions_500": {
+   "candidate_evidence_ms": 0.9,
+   "read_postings_ms": 533.9,
+   "match_ms": 40.3,
+   "rank_ms": 1.6,
+   "serialize_ms": 3.3,
+   "cold_total_ms": 580.0,
+   "warm_total_ms": 7.5,
+   "one_job_detail_ms": 0.1,
+   "response_kb": 986.7
+  },
+  "large_resume_500": {
+   "candidate_evidence_ms": 13.0,
+   "read_postings_ms": 186.5,
+   "match_ms": 102.4,
+   "rank_ms": 1.5,
+   "serialize_ms": 3.2,
+   "cold_total_ms": 306.6,
+   "warm_total_ms": 6.4,
+   "one_job_detail_ms": 0.1,
+   "response_kb": 986.2
+  },
+  "skills_120_500": {
+   "candidate_evidence_ms": 5.5,
+   "read_postings_ms": 185.7,
+   "match_ms": 38.1,
+   "rank_ms": 1.5,
+   "serialize_ms": 3.0,
+   "cold_total_ms": 233.8,
+   "warm_total_ms": 6.2,
+   "one_job_detail_ms": 0.0,
+   "response_kb": 948.3
+  },
+  "peak_memory_mb_1000_cold": 21.8
+ },
+ "api": {
+  "44": {
+   "db_read_ms": 0.3,
+   "list_cold_ms": 33.2,
+   "list_warm_ms": 9.5,
+   "dashboard_warm_ms": 3.8,
+   "job_details_ms": 4.0,
+   "list_response_kb": 136.0
+  },
+  "100": {
+   "db_read_ms": 0.4,
+   "list_cold_ms": 64.4,
+   "list_warm_ms": 19.0,
+   "dashboard_warm_ms": 4.1,
+   "job_details_ms": 4.2,
+   "list_response_kb": 306.5
+  },
+  "500": {
+   "db_read_ms": 3.8,
+   "list_cold_ms": 310.6,
+   "list_warm_ms": 87.7,
+   "dashboard_warm_ms": 8.7,
+   "job_details_ms": 8.3,
+   "list_response_kb": 1526.2
+  },
+  "1000": {
+   "db_read_ms": 3.3,
+   "list_cold_ms": 594.9,
+   "list_warm_ms": 192.8,
+   "dashboard_warm_ms": 14.7,
+   "job_details_ms": 13.9,
+   "list_response_kb": 3050.9
+  }
+ }
+}
