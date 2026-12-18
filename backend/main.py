@@ -3627,7 +3627,7 @@ def get_dashboard():
 
     # Phase 3E: top jobs by the same local match and order Discover
     # shows (no AI, no stored score). Only jobs labelled Strong, Good or
-    # Worth reviewing, not moved to Excluded and not already in
+    # Worth reviewing, without an excluded keyword and not already in
     # Applications. A saved AI score is still shown, labelled as such.
     context = current_analysis_context()
     matches = local_matches(discovered_jobs)

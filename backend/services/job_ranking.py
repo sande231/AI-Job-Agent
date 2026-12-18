@@ -6,7 +6,7 @@ before it. No weights, no totals, no probabilities.
 The app's order (POLICY_VERSION 3e.1; docs/PHASE3E_RANKING_POLICY.md
 explains each key and why the alternatives below were not chosen):
 
-  1. jobs moved to Excluded (an excluded keyword) come last
+  1. jobs with an excluded keyword come last (shown under Other saved)
   2. label: Strong, Good, Worth reviewing, Preference conflict, Limited,
      Not enough information
   3. fewer qualification gaps (years, degree, enrollment, graduation

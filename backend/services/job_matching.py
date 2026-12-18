@@ -1007,7 +1007,7 @@ def _excluded_pref(prefs, job):
             found.append({"word": word, "where": "description"})
     if found:
         text = "; ".join(f'"{f["word"]}" is in the {f["where"]}' for f in found)
-        return _pref("conflict", f"{text}. Moved to Excluded - still listed there.", matched=found)
+        return _pref("conflict", f"{text}. Listed last under Other saved - never deleted.", matched=found)
     return _pref("aligned", "None of your excluded keywords appear.")
 
 
