@@ -1,0 +1,257 @@
+{
+ "_about": "Expected preference results for clear cases only, kept apart from the relevance grades. Written before any Phase 3E rule.",
+ "expectations": [
+  {
+   "candidate": "CE01",
+   "job": "JE02",
+   "field": "location",
+   "expected": "aligned"
+  },
+  {
+   "candidate": "CE01",
+   "job": "JE02",
+   "field": "work_arrangement",
+   "expected": "aligned"
+  },
+  {
+   "candidate": "CE01",
+   "job": "JE03",
+   "field": "work_arrangement",
+   "expected": "conflict"
+  },
+  {
+   "candidate": "CE01",
+   "job": "JE01",
+   "field": "work_arrangement",
+   "expected": "aligned"
+  },
+  {
+   "candidate": "CE02",
+   "job": "JE18",
+   "field": "location",
+   "expected": "aligned"
+  },
+  {
+   "candidate": "CE02",
+   "job": "JE18",
+   "field": "work_arrangement",
+   "expected": "aligned"
+  },
+  {
+   "candidate": "CE02",
+   "job": "JE16",
+   "field": "work_arrangement",
+   "expected": "conflict"
+  },
+  {
+   "candidate": "CE03",
+   "job": "JE05",
+   "field": "work_arrangement",
+   "expected": "conflict"
+  },
+  {
+   "candidate": "CE03",
+   "job": "JE04",
+   "field": "work_arrangement",
+   "expected": "aligned"
+  },
+  {
+   "candidate": "CE03",
+   "job": "JE62",
+   "field": "work_arrangement",
+   "expected": "aligned"
+  },
+  {
+   "candidate": "CE03",
+   "job": "JE48",
+   "field": "remote_restriction",
+   "expected": "uncertain"
+  },
+  {
+   "candidate": "CE03",
+   "job": "JE04",
+   "field": "employment_type",
+   "expected": "aligned"
+  },
+  {
+   "candidate": "CE04",
+   "job": "JE02",
+   "field": "excluded_keyword",
+   "expected": "conflict"
+  },
+  {
+   "candidate": "CE04",
+   "job": "JE25",
+   "field": "excluded_keyword",
+   "expected": "conflict"
+  },
+  {
+   "candidate": "CE04",
+   "job": "JE06",
+   "field": "location",
+   "expected": "aligned"
+  },
+  {
+   "candidate": "CE04",
+   "job": "JE06",
+   "field": "work_arrangement",
+   "expected": "aligned"
+  },
+  {
+   "candidate": "CE04",
+   "job": "JE07",
+   "field": "work_arrangement",
+   "expected": "conflict"
+  },
+  {
+   "candidate": "CE05",
+   "job": "JE13",
+   "field": "location",
+   "expected": "aligned"
+  },
+  {
+   "candidate": "CE05",
+   "job": "JE76",
+   "field": "location",
+   "expected": "aligned"
+  },
+  {
+   "candidate": "CE05",
+   "job": "JE14",
+   "field": "work_arrangement",
+   "expected": "aligned"
+  },
+  {
+   "candidate": "CE07",
+   "job": "JE38",
+   "field": "work_arrangement",
+   "expected": "aligned"
+  },
+  {
+   "candidate": "CE08",
+   "job": "JE40",
+   "field": "location",
+   "expected": "aligned"
+  },
+  {
+   "candidate": "CE08",
+   "job": "JE40",
+   "field": "work_arrangement",
+   "expected": "aligned"
+  },
+  {
+   "candidate": "CE10",
+   "job": "JE27",
+   "field": "location",
+   "expected": "aligned"
+  },
+  {
+   "candidate": "CE10",
+   "job": "JE28",
+   "field": "location",
+   "expected": "aligned"
+  },
+  {
+   "candidate": "CE10",
+   "job": "JE28",
+   "field": "work_arrangement",
+   "expected": "aligned"
+  },
+  {
+   "candidate": "CE11",
+   "job": "JE19",
+   "field": "employment_type",
+   "expected": "aligned"
+  },
+  {
+   "candidate": "CE11",
+   "job": "JE21",
+   "field": "employment_type",
+   "expected": "aligned"
+  },
+  {
+   "candidate": "CE12",
+   "job": "JE34",
+   "field": "location",
+   "expected": "aligned"
+  },
+  {
+   "candidate": "CE12",
+   "job": "JE34",
+   "field": "work_arrangement",
+   "expected": "aligned"
+  },
+  {
+   "candidate": "CE13",
+   "job": "JE24",
+   "field": "work_arrangement",
+   "expected": "aligned"
+  },
+  {
+   "candidate": "CE13",
+   "job": "JE15",
+   "field": "work_arrangement",
+   "expected": "conflict"
+  },
+  {
+   "candidate": "CE14",
+   "job": "JE02",
+   "field": "employment_type",
+   "expected": "aligned"
+  },
+  {
+   "candidate": "CE14",
+   "job": "JE73",
+   "field": "employment_type",
+   "expected": "conflict"
+  },
+  {
+   "candidate": "CE15",
+   "job": "JE58",
+   "field": "location",
+   "expected": "aligned"
+  },
+  {
+   "candidate": "CE15",
+   "job": "JE58",
+   "field": "work_arrangement",
+   "expected": "aligned"
+  },
+  {
+   "candidate": "CE16",
+   "job": "JE65",
+   "field": "location",
+   "expected": "aligned"
+  },
+  {
+   "candidate": "CE16",
+   "job": "JE66",
+   "field": "location",
+   "expected": "conflict"
+  },
+  {
+   "candidate": "CE19",
+   "job": "JE67",
+   "field": "location",
+   "expected": "aligned"
+  },
+  {
+   "candidate": "CE19",
+   "job": "JE68",
+   "field": "work_arrangement",
+   "expected": "aligned"
+  },
+  {
+   "candidate": "CE20",
+   "job": "JE70",
+   "field": "location",
+   "expected": "aligned"
+  },
+  {
+   "candidate": "CE20",
+   "job": "JE70",
+   "field": "work_arrangement",
+   "expected": "aligned"
+  }
+ ]
+}

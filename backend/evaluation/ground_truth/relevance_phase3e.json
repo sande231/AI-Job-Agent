@@ -1,0 +1,447 @@
+{
+ "_about": "Hand-written relevance grades (0-3) for 20 synthetic candidates x 80 synthetic jobs, written before any Phase 3E rule. Rules: phase3e_relevance_guide.md. Technical and career relevance only: preferences are in preference_expectations_phase3e.json and eligibility statements in eligibility_notes. Every job not listed for a candidate is grade 0. Same author as the rules: not an independent judgment.",
+ "splits": {
+  "dev": {
+   "candidates": [
+    "CE01",
+    "CE02",
+    "CE03",
+    "CE04",
+    "CE05",
+    "CE06",
+    "CE07",
+    "CE08",
+    "CE09",
+    "CE10",
+    "CE11",
+    "CE12",
+    "CE13",
+    "CE14"
+   ],
+   "jobs": [
+    "JE01",
+    "JE02",
+    "JE03",
+    "JE04",
+    "JE05",
+    "JE06",
+    "JE07",
+    "JE08",
+    "JE09",
+    "JE10",
+    "JE11",
+    "JE12",
+    "JE13",
+    "JE14",
+    "JE15",
+    "JE16",
+    "JE17",
+    "JE18",
+    "JE19",
+    "JE20",
+    "JE21",
+    "JE22",
+    "JE23",
+    "JE24",
+    "JE25",
+    "JE26",
+    "JE27",
+    "JE28",
+    "JE29",
+    "JE30",
+    "JE31",
+    "JE32",
+    "JE33",
+    "JE34",
+    "JE35",
+    "JE36",
+    "JE37",
+    "JE38",
+    "JE39",
+    "JE40",
+    "JE41",
+    "JE42",
+    "JE43",
+    "JE44",
+    "JE45",
+    "JE46",
+    "JE47",
+    "JE48",
+    "JE49",
+    "JE50",
+    "JE51",
+    "JE52",
+    "JE53",
+    "JE54",
+    "JE55",
+    "JE56"
+   ]
+  },
+  "heldout": {
+   "candidates": [
+    "CE15",
+    "CE16",
+    "CE17",
+    "CE18",
+    "CE19",
+    "CE20"
+   ],
+   "jobs": [
+    "JE57",
+    "JE58",
+    "JE59",
+    "JE60",
+    "JE61",
+    "JE62",
+    "JE73",
+    "JE74",
+    "JE63",
+    "JE64",
+    "JE78",
+    "JE80",
+    "JE65",
+    "JE66",
+    "JE76",
+    "JE67",
+    "JE68",
+    "JE69",
+    "JE79",
+    "JE70",
+    "JE71",
+    "JE72",
+    "JE75",
+    "JE77"
+   ]
+  }
+ },
+ "grades": {
+  "CE01": {
+   "3": [
+    "JE01",
+    "JE02",
+    "JE54",
+    "JE61"
+   ],
+   "2": [
+    "JE11",
+    "JE25"
+   ],
+   "1": [
+    "JE16",
+    "JE03",
+    "JE12",
+    "JE49",
+    "JE18",
+    "JE51",
+    "JE62"
+   ]
+  },
+  "CE02": {
+   "3": [
+    "JE18",
+    "JE51",
+    "JE78"
+   ],
+   "2": [
+    "JE16"
+   ],
+   "1": [
+    "JE19",
+    "JE25",
+    "JE44",
+    "JE01",
+    "JE13",
+    "JE22"
+   ]
+  },
+  "CE03": {
+   "3": [
+    "JE04",
+    "JE62"
+   ],
+   "2": [
+    "JE05"
+   ],
+   "1": [
+    "JE55",
+    "JE50",
+    "JE48",
+    "JE73"
+   ]
+  },
+  "CE04": {
+   "3": [
+    "JE06"
+   ],
+   "2": [
+    "JE08",
+    "JE07",
+    "JE52"
+   ],
+   "1": [
+    "JE09",
+    "JE10",
+    "JE26",
+    "JE59",
+    "JE50",
+    "JE57"
+   ]
+  },
+  "CE05": {
+   "3": [
+    "JE13",
+    "JE14"
+   ],
+   "2": [
+    "JE45"
+   ],
+   "1": [
+    "JE15",
+    "JE53",
+    "JE56",
+    "JE65",
+    "JE76",
+    "JE47",
+    "JE35"
+   ]
+  },
+  "CE06": {
+   "3": [
+    "JE62"
+   ],
+   "2": [
+    "JE04"
+   ],
+   "1": [
+    "JE43",
+    "JE42"
+   ]
+  },
+  "CE07": {
+   "3": [
+    "JE38",
+    "JE39"
+   ],
+   "1": [
+    "JE36"
+   ]
+  },
+  "CE08": {
+   "3": [
+    "JE40"
+   ],
+   "1": [
+    "JE41",
+    "JE76"
+   ]
+  },
+  "CE09": {
+   "2": [
+    "JE49"
+   ],
+   "1": [
+    "JE14",
+    "JE13",
+    "JE16",
+    "JE25",
+    "JE01",
+    "JE52"
+   ]
+  },
+  "CE10": {
+   "3": [
+    "JE28",
+    "JE27"
+   ],
+   "1": [
+    "JE31",
+    "JE32",
+    "JE79",
+    "JE69",
+    "JE60"
+   ]
+  },
+  "CE11": {
+   "3": [
+    "JE21",
+    "JE19"
+   ],
+   "2": [
+    "JE23"
+   ],
+   "1": [
+    "JE63",
+    "JE80",
+    "JE20",
+    "JE18",
+    "JE51",
+    "JE78",
+    "JE44",
+    "JE01"
+   ]
+  },
+  "CE12": {
+   "3": [
+    "JE34"
+   ],
+   "1": [
+    "JE35"
+   ]
+  },
+  "CE13": {
+   "3": [
+    "JE24"
+   ],
+   "2": [
+    "JE26"
+   ],
+   "1": [
+    "JE15",
+    "JE17"
+   ]
+  },
+  "CE14": {
+   "3": [
+    "JE73"
+   ],
+   "2": [
+    "JE02",
+    "JE01",
+    "JE25"
+   ],
+   "1": [
+    "JE54",
+    "JE11",
+    "JE16",
+    "JE08",
+    "JE52",
+    "JE49"
+   ]
+  },
+  "CE15": {
+   "3": [
+    "JE58",
+    "JE60"
+   ],
+   "2": [
+    "JE57"
+   ],
+   "1": [
+    "JE79",
+    "JE31",
+    "JE32"
+   ]
+  },
+  "CE16": {
+   "3": [
+    "JE65",
+    "JE42"
+   ],
+   "2": [
+    "JE66",
+    "JE14",
+    "JE13",
+    "JE15"
+   ],
+   "1": [
+    "JE17",
+    "JE43",
+    "JE35",
+    "JE53",
+    "JE76",
+    "JE56",
+    "JE47"
+   ]
+  },
+  "CE17": {
+   "3": [
+    "JE63",
+    "JE19"
+   ],
+   "2": [
+    "JE21"
+   ],
+   "1": [
+    "JE64",
+    "JE80",
+    "JE20",
+    "JE18",
+    "JE51"
+   ]
+  },
+  "CE18": {
+   "3": [
+    "JE62"
+   ],
+   "2": [
+    "JE03"
+   ],
+   "1": [
+    "JE04",
+    "JE01",
+    "JE54"
+   ]
+  },
+  "CE19": {
+   "3": [
+    "JE67",
+    "JE68"
+   ],
+   "2": [
+    "JE29"
+   ],
+   "1": [
+    "JE69"
+   ]
+  },
+  "CE20": {
+   "3": [
+    "JE70"
+   ],
+   "2": [
+    "JE37",
+    "JE71"
+   ],
+   "1": [
+    "JE36",
+    "JE72",
+    "JE56"
+   ]
+  }
+ },
+ "reasons": {
+  "CE01/JE61": "Graduation window December 2027 - June 2028 includes the expected May 2028 graduation.",
+  "CE01/JE11": "Java fits; C++ is not shown; enrolled student fits a co-op.",
+  "CE02/JE19": "Asks for an M.S. or Ph.D. student; an undergraduate is a weak fit.",
+  "CE03/JE03": "Internship for current students; a 2025 graduate is not a fit (0).",
+  "CE03/JE05": "New-grad full-stack role; degree completed in 2025 meets 'by June 2026'; SQL not shown.",
+  "CE04/JE08": "Experienced backend engineer; Python or Go not shown but a language change is a reasonable stretch.",
+  "CE04/JE09": "Fits technically but is two levels below the candidate's experience.",
+  "CE05/JE45": "Former teacher with Python projects: a part-time Python instructor role fits.",
+  "CE05/JE53": "The posting contradicts itself (entry-level and 5+ years): weak until clarified.",
+  "CE05/JE47": "No description: graded by title only, at most 1.",
+  "CE06/JE43": "Previous career; the candidate explicitly targets frontend work, so weak.",
+  "CE07/JE39": "About five years of sales with Salesforce and quotas meets 3+ years of B2B sales.",
+  "CE07": "Every technical job is 0: the technical skills appear only in a keyword block.",
+  "CE09": "Incomplete profile: graded on the two typed skills only; at most 2 for an entry-level Python role.",
+  "CE10/JE27": "Graded on qualifications only; the citizenship and clearance statements are labelled separately.",
+  "CE11/JE63": "Asks for a Ph.D. student; a master's student is a weak fit.",
+  "CE12/JE33": "New-grad program with a graduation window the candidate does not meet (0).",
+  "CE14/JE61": "Graduation window December 2027 - June 2028 does not include May 2027 (0).",
+  "CE14/JE73": "New-grad backend role in Go or Python; graded on fit, not on the internship preference.",
+  "CE14/JE01": "Asks for a bachelor's student; a master's student in CS is a reasonable stretch.",
+  "CE18/JE03": "React is only listed; HTML, CSS and JavaScript are shown in a project.",
+  "CE20": "One short Python script does not make a marketing manager a software candidate: technical jobs are 0.",
+  "JE51": "Exact duplicate of JE18 (another listing of the same posting): same grades."
+ },
+ "eligibility_notes": {
+  "JE11": [
+   "citizenship",
+   "export_control"
+  ],
+  "JE27": [
+   "citizenship",
+   "clearance"
+  ]
+ }
+}

@@ -1,0 +1,493 @@
+{
+ "_about": "Phase 3E synthetic candidates. Every person, school and employer is invented; no names, emails, phone numbers or real links. Same shape as candidates.json: resume_sections are joined into the resume text, profile holds what the user confirmed on the Profile page. Written before any Phase 3E rule. Expected results live in ../ground_truth/.",
+ "split": "heldout",
+ "candidates": [
+  {
+   "id": "CE15",
+   "persona": "Career changer: IT support technician with an AWS certification and a home lab, targeting junior cloud or DevOps roles",
+   "group": "career_changer",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate CE15",
+     "lines": [
+      "IT technician moving into cloud"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "IT Support Technician, Example Hospital Network, Mar 2021 - Present",
+      "- Imaged laptops, managed Active Directory accounts and wrote PowerShell scripts",
+      "- I automated user onboarding with Bash and Python scripts"
+     ]
+    },
+    {
+     "heading": "Certifications",
+     "lines": [
+      "AWS Certified Cloud Practitioner (2025)",
+      "CompTIA A+ (2021)"
+     ]
+    },
+    {
+     "heading": "Projects",
+     "lines": [
+      "Home Lab - Deployed a Docker app on an AWS EC2 instance with Terraform and GitHub Actions"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "Associate of Applied Science, Network Administration, Example Technical College, 2021"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Linux, AWS, Docker, Terraform, Bash, Python, GitHub Actions, PowerShell"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "IT technician",
+    "career_goal": "Junior cloud or DevOps engineer.",
+    "education": "A.A.S. Network Administration, Example Technical College",
+    "expected_graduation": "",
+    "skills": [
+     "Linux",
+     "AWS",
+     "Docker",
+     "Terraform",
+     "Bash",
+     "Python",
+     "GitHub Actions",
+     "PowerShell"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [
+     "AWS Certified Cloud Practitioner",
+     "CompTIA A+"
+    ],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [
+     "Cloud Engineer",
+     "DevOps Engineer"
+    ],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "entry",
+    "preferred_locations": [
+     "Denver, CO"
+    ],
+    "work_arrangements": [
+     "Hybrid",
+     "Remote"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Cloud computing",
+     "DevOps"
+    ]
+   }
+  },
+  {
+   "id": "CE16",
+   "persona": "Financial analyst (3 years) with SQL and Power BI, open to data analyst or finance analyst roles in New York",
+   "group": "experienced",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate CE16",
+     "lines": [
+      "Financial analyst"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Financial Analyst, Example Capital Partners, Jun 2022 - Present",
+      "- Built financial models in Excel and monthly Power BI reports from SQL queries",
+      "- Presented budget variances to department heads"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.S. Finance, Example Metropolitan University, 2022"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Excel, Financial Modeling, SQL, Power BI, Data Analysis"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Financial analyst",
+    "career_goal": "Data analysis or finance analysis role.",
+    "education": "B.S. Finance, Example Metropolitan University",
+    "expected_graduation": "",
+    "skills": [
+     "Excel",
+     "Financial Modeling",
+     "SQL",
+     "Power BI",
+     "Data Analysis"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [
+     "Data Analyst",
+     "Financial Analyst"
+    ],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "early_career",
+    "preferred_locations": [
+     "New York, NY"
+    ],
+    "work_arrangements": [
+     "Hybrid",
+     "Onsite"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Data analysis",
+     "Finance"
+    ]
+   }
+  },
+  {
+   "id": "CE17",
+   "persona": "PhD candidate in machine learning with publications, looking for research scientist internships",
+   "group": "student",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate CE17",
+     "lines": [
+      "PhD candidate, machine learning"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "Ph.D. Computer Science, Example Research University, Expected May 2028",
+      "M.S. Computer Science, Example Research University, 2023"
+     ]
+    },
+    {
+     "heading": "Research",
+     "lines": [
+      "Doctoral Researcher, Example Vision and Learning Lab, Sep 2021 - Present",
+      "- Developed PyTorch methods for computer vision; three first-author conference papers",
+      "- Trained deep learning models on GPU clusters with CUDA"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Python, PyTorch, Deep Learning, Computer Vision, CUDA, Machine Learning"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "PhD candidate in ML",
+    "career_goal": "Research scientist internship.",
+    "education": "Ph.D. Computer Science, Example Research University",
+    "expected_graduation": "2028-05",
+    "skills": [
+     "Python",
+     "PyTorch",
+     "Deep Learning",
+     "Computer Vision",
+     "CUDA",
+     "Machine Learning"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [
+     "Research Scientist Intern",
+     "Machine Learning Intern"
+    ],
+    "employment_types": [
+     "Internship"
+    ],
+    "experience_level": "student",
+    "preferred_locations": [],
+    "work_arrangements": [
+     "Onsite",
+     "Hybrid"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Research",
+     "Machine learning"
+    ]
+   }
+  },
+  {
+   "id": "CE18",
+   "persona": "Student with a long listed skills section but only one small web project, looking for web developer internships or junior roles",
+   "group": "student",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate CE18",
+     "lines": [
+      "Web development student"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "A.S. Computer Science, Example Community College, Expected Jun 2027"
+     ]
+    },
+    {
+     "heading": "Projects",
+     "lines": [
+      "Club Website - Built a website for a student club with HTML, CSS and JavaScript"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "HTML, CSS, JavaScript, React, Node.js, Python, Java, C++, SQL, MongoDB, AWS, Docker, Kubernetes, Figma"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Web development student",
+    "career_goal": "Web developer internship or junior role.",
+    "education": "A.S. Computer Science, Example Community College",
+    "expected_graduation": "2027-06",
+    "skills": [
+     "HTML",
+     "CSS",
+     "JavaScript",
+     "React",
+     "Node.js",
+     "Python",
+     "Java",
+     "C++",
+     "SQL",
+     "MongoDB",
+     "AWS",
+     "Docker",
+     "Kubernetes",
+     "Figma"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [
+     "Web Developer",
+     "Frontend Developer Intern"
+    ],
+    "employment_types": [
+     "Internship",
+     "Full-time"
+    ],
+    "experience_level": "student",
+    "preferred_locations": [],
+    "work_arrangements": [
+     "Remote"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Frontend development"
+    ]
+   }
+  },
+  {
+   "id": "CE19",
+   "persona": "Senior security engineer (9 years) looking for security leadership roles",
+   "group": "experienced",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate CE19",
+     "lines": [
+      "Senior security engineer"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Senior Security Engineer, Example Cloud Bank, Apr 2019 - Present",
+      "- Led cloud security for AWS accounts; built IAM guardrails and incident response runbooks",
+      "- Managed a team of four engineers",
+      "Security Engineer, Example Defense Contractor, Jan 2016 - Mar 2019",
+      "- Ran penetration tests and tuned Splunk detections"
+     ]
+    },
+    {
+     "heading": "Certifications",
+     "lines": [
+      "CISSP (2018)",
+      "OSCP (2016)"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.S. Computer Science, Example Polytechnic, 2015"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "AWS, Identity and Access Management, Incident Response, Splunk, Penetration Testing, Python"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Senior security engineer",
+    "career_goal": "Security leadership role.",
+    "education": "B.S. Computer Science, Example Polytechnic",
+    "expected_graduation": "",
+    "skills": [
+     "AWS",
+     "Identity and Access Management",
+     "Incident Response",
+     "Splunk",
+     "Penetration Testing",
+     "Python",
+     "Cloud Security"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [
+     "CISSP",
+     "OSCP"
+    ],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [
+     "Security Engineering Manager",
+     "Lead Security Engineer",
+     "Security Architect"
+    ],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "senior",
+    "preferred_locations": [
+     "Washington, DC"
+    ],
+    "work_arrangements": [
+     "Hybrid",
+     "Remote"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Cybersecurity"
+    ]
+   }
+  },
+  {
+   "id": "CE20",
+   "persona": "Marketing manager (6 years) who used Python once in a project, looking for marketing roles",
+   "group": "nontechnical",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate CE20",
+     "lines": [
+      "Marketing manager"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Marketing Manager, Example Outdoor Brands, Feb 2021 - Present",
+      "- Ran campaigns with a $400k budget and grew newsletter sign-ups 35%",
+      "- Managed SEO and Google Analytics reporting",
+      "Marketing Coordinator, Example Fitness Studios, 2018 - 2021"
+     ]
+    },
+    {
+     "heading": "Projects",
+     "lines": [
+      "Competitor Pricing - Used a short Python script to collect competitor prices for a pricing review"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.A. Marketing, Example Lakeside University, 2018"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "SEO, Google Analytics, Content Marketing, Campaign Management, Excel, Python"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Marketing manager",
+    "career_goal": "Marketing leadership role.",
+    "education": "B.A. Marketing, Example Lakeside University",
+    "expected_graduation": "",
+    "skills": [
+     "SEO",
+     "Google Analytics",
+     "Content Marketing",
+     "Excel",
+     "Python"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [
+     "Marketing Manager",
+     "Senior Marketing Manager"
+    ],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "mid",
+    "preferred_locations": [
+     "Chicago, IL"
+    ],
+    "work_arrangements": [
+     "Hybrid",
+     "Remote"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Marketing"
+    ]
+   }
+  }
+ ]
+}

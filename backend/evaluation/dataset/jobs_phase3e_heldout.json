@@ -1,0 +1,379 @@
+{
+ "_about": "Phase 3E synthetic job postings, same shape as jobs.json. Every company is invented; links use jobs.example.com. Written before any Phase 3E rule.",
+ "split": "heldout",
+ "jobs": [
+  {
+   "id": "JE57",
+   "title": "Cloud Engineer",
+   "company": "Example Hosting Group",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/je57",
+   "description_lines": [
+    "Remote role.",
+    "Requirements: 2+ years of experience with AWS. Terraform and Linux.",
+    "Preferred: Python, AWS certification."
+   ],
+   "search_details": {
+    "created": "2026-11-26"
+   }
+  },
+  {
+   "id": "JE58",
+   "title": "Junior DevOps Engineer",
+   "company": "Example Ski Apps",
+   "location": "Denver, Colorado",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/je58",
+   "description_lines": [
+    "Hybrid role in Denver, Colorado.",
+    "Entry-level position.",
+    "Requirements: Docker, Linux and CI/CD with GitHub Actions or Jenkins.",
+    "Preferred: Kubernetes, Terraform, AWS."
+   ],
+   "search_details": {
+    "created": "2026-11-28"
+   }
+  },
+  {
+   "id": "JE59",
+   "title": "Site Reliability Engineer",
+   "company": "Example Global Search",
+   "location": "San Francisco, CA",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/je59",
+   "description_lines": [
+    "Onsite in San Francisco.",
+    "Requirements: 5+ years of experience running production systems. Kubernetes and Go.",
+    "Preferred: Terraform."
+   ],
+   "search_details": {
+    "created": "2026-11-10"
+   }
+  },
+  {
+   "id": "JE60",
+   "title": "Cloud Support Associate",
+   "company": "Example Cloud Services",
+   "location": "Remote (US)",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/je60",
+   "description_lines": [
+    "Remote, entry-level role.",
+    "Requirements: Linux and networking fundamentals. Strong customer service.",
+    "AWS Certified Cloud Practitioner preferred."
+   ],
+   "search_details": {
+    "created": "2026-11-24"
+   }
+  },
+  {
+   "id": "JE61",
+   "title": "Software Engineering Intern, Summer 2027",
+   "company": "Example Rail Systems",
+   "location": "Pittsburgh, PA",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/je61",
+   "description_lines": [
+    "Onsite summer internship.",
+    "Requirements: Currently pursuing a Bachelor's degree in Computer Science, graduating between December 2027 and June 2028.",
+    "Java or Python."
+   ],
+   "search_details": {
+    "created": "2026-11-29"
+   }
+  },
+  {
+   "id": "JE62",
+   "title": "Junior Web Developer",
+   "company": "Example Local News",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/je62",
+   "description_lines": [
+    "Remote, entry-level role.",
+    "Requirements: HTML, CSS and JavaScript. React is a plus."
+   ],
+   "search_details": {
+    "created": "2026-11-25"
+   }
+  },
+  {
+   "id": "JE73",
+   "title": "Backend Engineer, New Grad",
+   "company": "Example Payments Start",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/je73",
+   "description_lines": [
+    "Remote new graduate role.",
+    "Requirements: Bachelor's or Master's degree in Computer Science. Go or Python.",
+    "Preferred: Redis, Docker."
+   ],
+   "search_details": {
+    "created": "2026-11-21"
+   }
+  },
+  {
+   "id": "JE74",
+   "title": "Senior Frontend Engineer",
+   "company": "Example Video Studio",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/je74",
+   "description_lines": [
+    "Remote role.",
+    "Requirements: 6+ years of frontend experience. React and TypeScript."
+   ],
+   "search_details": {
+    "created": "2026-11-13"
+   }
+  },
+  {
+   "id": "JE63",
+   "title": "Research Scientist Intern, Machine Learning",
+   "company": "Example AI Research",
+   "location": "Mountain View, CA",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/je63",
+   "description_lines": [
+    "Onsite research internship.",
+    "Requirements: Currently pursuing a Ph.D. in Computer Science or a related field.",
+    "Publications in machine learning or computer vision. PyTorch."
+   ],
+   "search_details": {
+    "created": "2026-11-22"
+   }
+  },
+  {
+   "id": "JE64",
+   "title": "Applied Scientist",
+   "company": "Example Shopping Search",
+   "location": "Seattle, WA",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/je64",
+   "description_lines": [
+    "Hybrid role in Seattle.",
+    "Requirements: Ph.D. in Computer Science or a related field and 3+ years of industry experience. Python and Deep Learning."
+   ],
+   "search_details": {
+    "created": "2026-11-12"
+   }
+  },
+  {
+   "id": "JE78",
+   "title": "Data Science Intern, Fall 2026",
+   "company": "Example Sports Analytics",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/je78",
+   "description_lines": [
+    "Remote internship.",
+    "Requirements: Currently enrolled in a degree program. Python and R. Statistics coursework."
+   ],
+   "search_details": {
+    "created": "2026-11-18"
+   }
+  },
+  {
+   "id": "JE80",
+   "title": "Machine Learning Engineer, LLM",
+   "company": "Example Assistant Co",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/je80",
+   "description_lines": [
+    "Remote role.",
+    "Requirements: 3+ years of machine learning engineering experience. Python, PyTorch and LLMs."
+   ],
+   "search_details": {
+    "created": "2026-11-27"
+   }
+  },
+  {
+   "id": "JE65",
+   "title": "Data Analyst, Finance",
+   "company": "Example Fund Services",
+   "location": "New York, NY",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/je65",
+   "description_lines": [
+    "Hybrid role in New York.",
+    "Requirements: 2+ years of experience. SQL, Excel and Power BI.",
+    "Experience with financial data."
+   ],
+   "search_details": {
+    "created": "2026-11-26"
+   }
+  },
+  {
+   "id": "JE66",
+   "title": "FP&A Analyst",
+   "company": "Example Retail Holdings",
+   "location": "Jersey City, NJ",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/je66",
+   "description_lines": [
+    "Onsite.",
+    "Requirements: 3+ years of experience in financial planning and analysis. Excel and financial modeling."
+   ],
+   "search_details": {
+    "created": "2026-11-15"
+   }
+  },
+  {
+   "id": "JE76",
+   "title": "Clinical Data Analyst",
+   "company": "Example Bay Medical Center",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/je76",
+   "description_lines": [
+    "Hybrid role.",
+    "Requirements: SQL and Excel. Experience with healthcare data.",
+    "Clinical background (RN) is a plus."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  },
+  {
+   "id": "JE67",
+   "title": "Security Engineering Manager",
+   "company": "Example Capital Bank",
+   "location": "Washington, DC",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/je67",
+   "description_lines": [
+    "Hybrid role in Washington, DC.",
+    "Requirements: 10+ years of security experience, including 3+ years leading a team.",
+    "Cloud security and incident response."
+   ],
+   "search_details": {
+    "created": "2026-11-23"
+   }
+  },
+  {
+   "id": "JE68",
+   "title": "Lead Security Architect",
+   "company": "Example Health Insurance",
+   "location": "Remote (US)",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/je68",
+   "description_lines": [
+    "Remote within the United States.",
+    "Requirements: 9+ years of security experience. Cloud security, Identity and Access Management. CISSP."
+   ],
+   "search_details": {
+    "created": "2026-11-19"
+   }
+  },
+  {
+   "id": "JE69",
+   "title": "Penetration Tester",
+   "company": "Example Red Team",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/je69",
+   "description_lines": [
+    "Remote role.",
+    "Requirements: 3+ years of penetration testing experience. OSCP."
+   ],
+   "search_details": {
+    "created": "2026-11-17"
+   }
+  },
+  {
+   "id": "JE79",
+   "title": "IT Technician",
+   "company": "Example School District",
+   "location": "Denver, CO",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/je79",
+   "description_lines": [
+    "Onsite, entry-level.",
+    "Requirements: CompTIA A+. Experience imaging laptops and supporting users."
+   ],
+   "search_details": {
+    "created": "2026-11-14"
+   }
+  },
+  {
+   "id": "JE70",
+   "title": "Marketing Manager",
+   "company": "Example Lakefront Brands",
+   "location": "Chicago, IL",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/je70",
+   "description_lines": [
+    "Hybrid role in Chicago.",
+    "Requirements: 5+ years of marketing experience. Campaign management and budget ownership.",
+    "Preferred: SEO, Google Analytics."
+   ],
+   "search_details": {
+    "created": "2026-11-28"
+   }
+  },
+  {
+   "id": "JE71",
+   "title": "Content Marketing Specialist",
+   "company": "Example Software Blog",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/je71",
+   "description_lines": [
+    "Remote role.",
+    "Requirements: 2+ years of content marketing experience. SEO."
+   ],
+   "search_details": {
+    "created": "2026-11-16"
+   }
+  },
+  {
+   "id": "JE72",
+   "title": "Growth Marketing Analyst",
+   "company": "Example Fitness App",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/je72",
+   "description_lines": [
+    "Remote role.",
+    "Requirements: SQL and A/B testing. 2+ years of marketing analytics experience.",
+    "Preferred: Python."
+   ],
+   "search_details": {
+    "created": "2026-11-11"
+   }
+  },
+  {
+   "id": "JE75",
+   "title": "UX Designer",
+   "company": "Example Bank Digital",
+   "location": "Charlotte, NC",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/je75",
+   "description_lines": [
+    "Onsite.",
+    "Requirements: 2+ years of UX design experience. Figma. A portfolio of design work."
+   ],
+   "search_details": {
+    "created": "2026-11-09"
+   }
+  },
+  {
+   "id": "JE77",
+   "title": "Operations Coordinator",
+   "company": "Example Warehouse Co",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/je77",
+   "description_lines": [
+    "Onsite.",
+    "Requirements: Organized, detail-oriented, 1+ years of operations experience."
+   ],
+   "search_details": {
+    "created": "2026-11-08"
+   }
+  }
+ ]
+}

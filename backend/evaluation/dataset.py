@@ -225,3 +225,64 @@ def resume_pdf_outcomes_phase3d():
 
 def resume_pdf_path_phase3d(name):
     return DATASET / "pdfs_phase3d" / name
+
+
+# Phase 3E: personalized matching and ranking. 20 candidates and 80 jobs,
+# written with their grades before any Phase 3E rule. "dev" may be used
+# while writing rules; "heldout" (CE15-CE20, JE57-JE80) is frozen (hashes
+# pinned in test_phase3e_evaluation.py). The cloud and DevOps family is
+# held-out only.
+PHASE3E_SPLITS = ("dev", "heldout")
+
+
+def _phase3e_split(split):
+    if split not in PHASE3E_SPLITS:
+        raise ValueError(f"unknown Phase 3E split: {split}")
+    return split
+
+
+def candidates_phase3e(split):
+    """[candidate] with resume_text ("" when there is no resume)."""
+    result = []
+
+    for candidate in _load(DATASET / f"candidates_phase3e_{_phase3e_split(split)}.json")["candidates"]:
+        candidate = dict(candidate)
+        candidate["resume_text"] = resume_text(candidate) if candidate["resume_sections"] else ""
+        result.append(candidate)
+
+    return result
+
+
+def jobs_phase3e(split):
+    result = []
+
+    for job in _load(DATASET / f"jobs_phase3e_{_phase3e_split(split)}.json")["jobs"]:
+        job = dict(job)
+        job["description"] = job_description(job)
+        result.append(job)
+
+    return result
+
+
+def relevance_phase3e_document():
+    return _load(GROUND_TRUTH / "relevance_phase3e.json")
+
+
+def relevance_phase3e():
+    """{candidate_id: {job_id: grade}} over all 80 jobs - jobs not listed are 0."""
+    data = relevance_phase3e_document()
+    all_jobs = [job_id for split in PHASE3E_SPLITS for job_id in data["splits"][split]["jobs"]]
+    grades = {}
+
+    for candidate_id, by_grade in data["grades"].items():
+        grades[candidate_id] = {job_id: 0 for job_id in all_jobs}
+
+        for grade, job_ids in by_grade.items():
+            for job_id in job_ids:
+                grades[candidate_id][job_id] = int(grade)
+
+    return grades
+
+
+def preference_expectations_phase3e():
+    return _load(GROUND_TRUTH / "preference_expectations_phase3e.json")["expectations"]

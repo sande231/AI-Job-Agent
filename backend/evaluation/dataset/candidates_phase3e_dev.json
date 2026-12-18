@@ -1,0 +1,1106 @@
+{
+ "_about": "Phase 3E synthetic candidates. Every person, school and employer is invented; no names, emails, phone numbers or real links. Same shape as candidates.json: resume_sections are joined into the resume text, profile holds what the user confirmed on the Profile page. Written before any Phase 3E rule. Expected results live in ../ground_truth/.",
+ "split": "dev",
+ "candidates": [
+  {
+   "id": "CE01",
+   "persona": "CS sophomore with class and personal projects, looking for a first software internship",
+   "group": "student",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate CE01",
+     "lines": [
+      "Computer science student"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.S. Computer Science, Example State University, Expected May 2028",
+      "Relevant coursework: Data Structures, Algorithms, Databases"
+     ]
+    },
+    {
+     "heading": "Projects",
+     "lines": [
+      "Course Planner - Built a Flask web app in Python that stores course plans in PostgreSQL",
+      "Maze Solver - Implemented graph search in Java for a data structures class project"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Library Assistant, Example State University Library, Sep 2025 - Present (part-time)",
+      "- Helped students find resources and managed the front desk"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Python, Java, SQL, Git, HTML, CSS"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Computer science student",
+    "career_goal": "First software engineering internship.",
+    "education": "B.S. Computer Science, Example State University",
+    "expected_graduation": "2028-05",
+    "skills": [
+     "Python",
+     "Java",
+     "SQL",
+     "Git",
+     "HTML",
+     "CSS",
+     "Flask",
+     "PostgreSQL",
+     "Data Structures",
+     "Algorithms"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [
+     "Software Engineering Intern"
+    ],
+    "employment_types": [
+     "Internship"
+    ],
+    "experience_level": "student",
+    "preferred_locations": [
+     "Baltimore, MD"
+    ],
+    "work_arrangements": [
+     "Remote",
+     "Hybrid"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [
+     "Python",
+     "Java"
+    ],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Software engineering",
+     "Backend development"
+    ]
+   }
+  },
+  {
+   "id": "CE02",
+   "persona": "Data science junior with a research assistantship, looking for data science or machine learning internships",
+   "group": "student",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate CE02",
+     "lines": [
+      "Data science student"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.S. Data Science, Example Tech Institute, Expected May 2027",
+      "Coursework: Statistics, Machine Learning, Linear Algebra"
+     ]
+    },
+    {
+     "heading": "Research",
+     "lines": [
+      "Undergraduate Research Assistant, Example Tech Health Lab, Jan 2025 - Present",
+      "- Cleaned survey data with Pandas and fit scikit-learn models to predict clinic no-shows",
+      "- Wrote analysis notebooks in Jupyter and summarized results in R"
+     ]
+    },
+    {
+     "heading": "Projects",
+     "lines": [
+      "Housing Prices - Built a regression model in Python with NumPy and Pandas for a statistics course"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Python, R, Pandas, NumPy, Scikit-learn, SQL, Jupyter, Statistics"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Data science student",
+    "career_goal": "Data science or machine learning internship.",
+    "education": "B.S. Data Science, Example Tech Institute",
+    "expected_graduation": "2027-05",
+    "skills": [
+     "Python",
+     "R",
+     "Pandas",
+     "NumPy",
+     "Scikit-learn",
+     "SQL",
+     "Jupyter",
+     "Statistics",
+     "Machine Learning"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [
+     "Data Science Intern",
+     "Machine Learning Intern"
+    ],
+    "employment_types": [
+     "Internship"
+    ],
+    "experience_level": "student",
+    "preferred_locations": [
+     "Boston, MA"
+    ],
+    "work_arrangements": [
+     "Onsite",
+     "Hybrid"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Data science",
+     "Machine learning"
+    ]
+   }
+  },
+  {
+   "id": "CE03",
+   "persona": "Recent CS graduate with one frontend internship, looking for entry-level frontend or full-stack roles, remote only",
+   "group": "recent_graduate",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate CE03",
+     "lines": [
+      "Frontend developer"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.S. Computer Science, Example Coastal University, May 2025"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Frontend Engineering Intern, Example Retail Labs, Jun 2024 - Aug 2024",
+      "- Built React components in TypeScript for the checkout page",
+      "- Wrote Jest tests and fixed accessibility issues"
+     ]
+    },
+    {
+     "heading": "Projects",
+     "lines": [
+      "Recipe Box - Full-stack app with React, Node.js and MongoDB",
+      "Portfolio Site - Built with HTML, CSS and JavaScript"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "JavaScript, TypeScript, React, Node.js, HTML, CSS, Jest, Git, MongoDB"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Frontend developer",
+    "career_goal": "Entry-level frontend or full-stack developer role.",
+    "education": "B.S. Computer Science, Example Coastal University",
+    "expected_graduation": "",
+    "skills": [
+     "JavaScript",
+     "TypeScript",
+     "React",
+     "Node.js",
+     "HTML",
+     "CSS",
+     "Jest",
+     "Git",
+     "MongoDB"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [
+     "Frontend Developer",
+     "Full Stack Developer"
+    ],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "entry",
+    "preferred_locations": [],
+    "work_arrangements": [
+     "Remote"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [
+     "React",
+     "TypeScript"
+    ],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Frontend development",
+     "Full-stack development"
+    ]
+   }
+  },
+  {
+   "id": "CE04",
+   "persona": "Experienced backend engineer (7 years, Java/Spring/AWS) looking for senior backend roles in Seattle",
+   "group": "experienced",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate CE04",
+     "lines": [
+      "Senior backend engineer"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Senior Software Engineer, Example Payments Co, Mar 2021 - Present",
+      "- Designed Java and Spring Boot services on AWS handling card payments",
+      "- Led the migration of PostgreSQL schemas and introduced Kafka event streams",
+      "Software Engineer, Example Logistics Inc, Jul 2018 - Feb 2021",
+      "- Built REST APIs in Java and wrote integration tests",
+      "- Deployed services with Docker and Jenkins"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.S. Computer Engineering, Example Northern University, 2018"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Java, Spring Boot, AWS, PostgreSQL, Kafka, Docker, Jenkins, REST API, Microservices"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Senior backend engineer",
+    "career_goal": "Senior backend engineering role.",
+    "education": "B.S. Computer Engineering, Example Northern University",
+    "expected_graduation": "",
+    "skills": [
+     "Java",
+     "Spring Boot",
+     "AWS",
+     "PostgreSQL",
+     "Kafka",
+     "Docker",
+     "Jenkins",
+     "REST API",
+     "Microservices"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [
+     "Senior Backend Engineer",
+     "Senior Software Engineer"
+    ],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "senior",
+    "preferred_locations": [
+     "Seattle, WA"
+    ],
+    "work_arrangements": [
+     "Hybrid",
+     "Remote"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [
+     "intern"
+    ],
+    "career_areas": [
+     "Backend development"
+    ]
+   }
+  },
+  {
+   "id": "CE05",
+   "persona": "Career changer: former high-school teacher who completed a data analytics bootcamp, targeting entry-level data analyst roles",
+   "group": "career_changer",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate CE05",
+     "lines": [
+      "Data analyst (career changer)"
+     ]
+    },
+    {
+     "heading": "Projects",
+     "lines": [
+      "School Attendance Dashboard - Built a Tableau dashboard from SQL queries on attendance data",
+      "Budget Analysis - Cleaned spending data in Excel and Python (Pandas)"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Mathematics Teacher, Example County Public Schools, Aug 2016 - Jun 2024",
+      "- Taught algebra and statistics to 150 students a year",
+      "- Tracked grades in Excel and presented results to parents"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "Data Analytics Certificate, Example Bootcamp, 2025",
+      "B.A. Mathematics, Example Liberal Arts College, 2016"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "SQL, Excel, Tableau, Python, Pandas, Statistics"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Data analyst",
+    "career_goal": "Moving from teaching into data analysis.",
+    "education": "B.A. Mathematics, Example Liberal Arts College",
+    "expected_graduation": "",
+    "skills": [
+     "SQL",
+     "Excel",
+     "Tableau",
+     "Python",
+     "Pandas",
+     "Statistics",
+     "Data Analysis"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [
+     "Data Analyst",
+     "Junior Data Analyst"
+    ],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "entry",
+    "preferred_locations": [
+     "Baltimore, Maryland"
+    ],
+    "work_arrangements": [
+     "Hybrid",
+     "Remote"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Data analysis"
+    ]
+   }
+  },
+  {
+   "id": "CE06",
+   "persona": "Career changer: accountant teaching themselves frontend development with personal React projects",
+   "group": "career_changer",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate CE06",
+     "lines": [
+      "Aspiring frontend developer"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Staff Accountant, Example Accounting Partners, Jan 2019 - Present",
+      "- Prepared monthly close reports in Excel",
+      "- Reconciled accounts in QuickBooks"
+     ]
+    },
+    {
+     "heading": "Projects",
+     "lines": [
+      "Expense Tracker - Personal project built with React and JavaScript, deployed on Netlify",
+      "Weather Widget - Personal project using JavaScript, HTML and CSS"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.S. Accounting, Example Commonwealth University, 2018"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "JavaScript, React, HTML, CSS, Git, Excel"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Frontend developer in training",
+    "career_goal": "First frontend developer job.",
+    "education": "B.S. Accounting, Example Commonwealth University",
+    "expected_graduation": "",
+    "skills": [
+     "JavaScript",
+     "React",
+     "HTML",
+     "CSS",
+     "Git",
+     "Excel"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [
+     "Junior Frontend Developer",
+     "Frontend Developer"
+    ],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "entry",
+    "preferred_locations": [],
+    "work_arrangements": [
+     "Remote",
+     "Hybrid"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Frontend development"
+    ]
+   }
+  },
+  {
+   "id": "CE07",
+   "persona": "Keyword-heavy resume: a sales representative whose resume lists many technical buzzwords in a keyword block, looking for sales roles",
+   "group": "keyword_heavy",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate CE07",
+     "lines": [
+      "Sales representative"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Sales Representative, Example Office Supply, Feb 2022 - Present",
+      "- Met quarterly quotas and managed 80 accounts in Salesforce",
+      "Retail Associate, Example Electronics Store, 2019 - 2022"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.A. Business Administration, Example State College, 2019"
+     ]
+    },
+    {
+     "heading": "Keywords",
+     "lines": [
+      "Python Java Kubernetes AWS Machine Learning React SQL Docker Generative AI TensorFlow"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Sales representative",
+    "career_goal": "Sales roles with growth.",
+    "education": "B.A. Business Administration, Example State College",
+    "expected_graduation": "",
+    "skills": [
+     "Python",
+     "Java",
+     "Kubernetes",
+     "AWS",
+     "Machine Learning",
+     "React",
+     "SQL",
+     "Docker",
+     "Generative AI",
+     "TensorFlow",
+     "Salesforce"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [
+     "Sales Development Representative",
+     "Account Executive"
+    ],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "early_career",
+    "preferred_locations": [],
+    "work_arrangements": [
+     "Onsite",
+     "Hybrid"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Sales"
+    ]
+   }
+  },
+  {
+   "id": "CE08",
+   "persona": "Nontechnical: registered nurse with two years on a medical-surgical unit, looking for nursing roles in Baltimore",
+   "group": "nontechnical",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate CE08",
+     "lines": [
+      "Registered nurse"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Registered Nurse, Medical-Surgical Unit, Example General Hospital, Jul 2024 - Present",
+      "- Cared for 5 patients per shift and documented care in the electronic health record",
+      "Nursing Assistant, Example Care Home, 2021 - 2023"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "Bachelor of Science in Nursing (BSN), Example Health University, May 2024"
+     ]
+    },
+    {
+     "heading": "Licenses and Certifications",
+     "lines": [
+      "Registered Nurse (RN), Maryland Board of Nursing, 2024",
+      "Basic Life Support (BLS), 2024"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Patient care, Medication administration, Electronic health records, Communication"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Registered nurse",
+    "career_goal": "Hospital nursing role.",
+    "education": "Bachelor of Science in Nursing, Example Health University",
+    "expected_graduation": "",
+    "skills": [
+     "Patient Care",
+     "Communication"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [
+     "Registered Nurse (RN)",
+     "Basic Life Support (BLS)"
+    ],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [
+     "Registered Nurse"
+    ],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "early_career",
+    "preferred_locations": [
+     "Baltimore, MD"
+    ],
+    "work_arrangements": [
+     "Onsite"
+    ],
+    "preferred_industries": [
+     "Healthcare"
+    ],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Nursing"
+    ]
+   }
+  },
+  {
+   "id": "CE09",
+   "persona": "Incomplete profile: no resume text and no preferences, only two skills typed by hand",
+   "group": "incomplete",
+   "resume_sections": [],
+   "profile": {
+    "headline": "",
+    "career_goal": "",
+    "education": "",
+    "expected_graduation": "",
+    "skills": [
+     "Python",
+     "SQL"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [],
+    "experience_level": null,
+    "preferred_locations": [],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": []
+   }
+  },
+  {
+   "id": "CE10",
+   "persona": "IT support specialist (3 years) with Security+ moving into a security analyst role in Virginia",
+   "group": "career_changer",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate CE10",
+     "lines": [
+      "IT support specialist"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "IT Support Specialist, Example County Government, Jan 2022 - Present",
+      "- Resolved 40 help desk tickets a week and managed user accounts",
+      "- Reviewed firewall and Splunk alerts with the security team; I triaged phishing reports",
+      "Help Desk Technician, Example Community College, Jun 2020 - Dec 2021"
+     ]
+    },
+    {
+     "heading": "Certifications",
+     "lines": [
+      "CompTIA Security+ (2024)",
+      "CompTIA A+ (2020)"
+     ]
+    },
+    {
+     "heading": "Projects",
+     "lines": [
+      "Home Lab - Set up a Linux firewall and captured traffic with Wireshark to study attacks"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "A.A.S. Information Technology, Example Community College, 2020"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Splunk, Wireshark, Linux, Windows Server, Network Security, Incident Response"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "IT support specialist",
+    "career_goal": "Security analyst role.",
+    "education": "A.A.S. Information Technology, Example Community College",
+    "expected_graduation": "",
+    "skills": [
+     "Splunk",
+     "Wireshark",
+     "Linux",
+     "Network Security",
+     "Incident Response",
+     "SIEM"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [
+     "CompTIA Security+",
+     "CompTIA A+"
+    ],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [
+     "Security Analyst",
+     "SOC Analyst"
+    ],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "early_career",
+    "preferred_locations": [
+     "Virginia"
+    ],
+    "work_arrangements": [
+     "Onsite",
+     "Hybrid"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Cybersecurity"
+    ]
+   }
+  },
+  {
+   "id": "CE11",
+   "persona": "ML master's student with NLP research projects, looking for ML or research internships",
+   "group": "student",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate CE11",
+     "lines": [
+      "Machine learning graduate student"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "M.S. Computer Science (Machine Learning), Example Research University, Expected Dec 2026",
+      "B.Tech Computer Science, Example Institute of Technology, 2023"
+     ]
+    },
+    {
+     "heading": "Research",
+     "lines": [
+      "Graduate Research Assistant, Example NLP Lab, Sep 2024 - Present",
+      "- Fine-tuned PyTorch transformer models for question answering",
+      "- Co-authored a workshop paper on retrieval-augmented generation (RAG)"
+     ]
+    },
+    {
+     "heading": "Projects",
+     "lines": [
+      "Summarizer - Built an LLM-based summarization tool in Python with Hugging Face"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Python, PyTorch, NLP, LLMs, RAG, Hugging Face, Machine Learning, Git"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "ML graduate student",
+    "career_goal": "Machine learning or NLP research internship.",
+    "education": "M.S. Computer Science, Example Research University",
+    "expected_graduation": "2026-12",
+    "skills": [
+     "Python",
+     "PyTorch",
+     "NLP",
+     "LLMs",
+     "RAG",
+     "Hugging Face",
+     "Machine Learning",
+     "Git",
+     "Deep Learning"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [
+     "Machine Learning Intern",
+     "Research Intern"
+    ],
+    "employment_types": [
+     "Internship"
+    ],
+    "experience_level": "student",
+    "preferred_locations": [],
+    "work_arrangements": [
+     "Onsite",
+     "Hybrid",
+     "Remote"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Machine learning",
+     "Research"
+    ]
+   }
+  },
+  {
+   "id": "CE12",
+   "persona": "Product manager with four years of experience looking for product manager roles",
+   "group": "experienced",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate CE12",
+     "lines": [
+      "Product manager"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Product Manager, Example Travel App, Jan 2022 - Present",
+      "- Owned the booking roadmap and ran A/B tests with engineering and design",
+      "- Wrote user stories in Jira and led Agile planning",
+      "Business Analyst, Example Insurance Group, Jul 2020 - Dec 2021",
+      "- Gathered requirements and wrote SQL reports"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.A. Economics, Example City University, 2020"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Product Management, Agile, Jira, SQL, A/B Testing, Communication"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Product manager",
+    "career_goal": "Product manager role.",
+    "education": "B.A. Economics, Example City University",
+    "expected_graduation": "",
+    "skills": [
+     "Product Management",
+     "Agile",
+     "Jira",
+     "SQL",
+     "A/B Testing",
+     "Communication"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [
+     "Product Manager",
+     "Senior Product Manager"
+    ],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "mid",
+    "preferred_locations": [
+     "Seattle, WA",
+     "New York, NY"
+    ],
+    "work_arrangements": [
+     "Hybrid",
+     "Remote"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Product management"
+    ]
+   }
+  },
+  {
+   "id": "CE13",
+   "persona": "Mid-level data engineer (4 years) looking for remote data engineering roles",
+   "group": "experienced",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate CE13",
+     "lines": [
+      "Data engineer"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Data Engineer, Example Streaming Media, Aug 2022 - Present",
+      "- Built Spark and Airflow pipelines on AWS that load data into Snowflake",
+      "- Wrote Python and SQL transformations with dbt",
+      "Junior Data Engineer, Example Retail Analytics, Jun 2020 - Jul 2022",
+      "- Maintained ETL jobs in Python and SQL"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.S. Information Systems, Example Southern University, 2020"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Python, SQL, Spark, Airflow, AWS, Snowflake, dbt, ETL, Docker"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Data engineer",
+    "career_goal": "Remote data engineering role.",
+    "education": "B.S. Information Systems, Example Southern University",
+    "expected_graduation": "",
+    "skills": [
+     "Python",
+     "SQL",
+     "Spark",
+     "Airflow",
+     "AWS",
+     "Snowflake",
+     "dbt",
+     "ETL",
+     "Docker"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [
+     "Data Engineer"
+    ],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "mid",
+    "preferred_locations": [],
+    "work_arrangements": [
+     "Remote"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Data engineering"
+    ]
+   }
+  },
+  {
+   "id": "CE14",
+   "persona": "International graduate student (M.S. CS, foreign bachelor's) with backend projects in Python and Go, looking for backend internships",
+   "group": "student",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate CE14",
+     "lines": [
+      "Computer science graduate student"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "M.S. Computer Science, Example Midwest University, Expected May 2027",
+      "B.Tech Information Technology, Example Engineering College, 2024"
+     ]
+    },
+    {
+     "heading": "Projects",
+     "lines": [
+      "Rate Limiter - Implemented a distributed rate limiter in Go with Redis for a systems course",
+      "Notes API - Built a REST API in Python with FastAPI and Docker"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Software Developer Intern, Example Fintech Services, Jun 2023 - Aug 2023",
+      "- Wrote Python scripts that tested payment APIs"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Python, Go, FastAPI, Redis, Docker, SQL, Git, Linux"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "CS graduate student",
+    "career_goal": "Backend software engineering internship.",
+    "education": "M.S. Computer Science, Example Midwest University",
+    "expected_graduation": "2027-05",
+    "skills": [
+     "Python",
+     "Go",
+     "FastAPI",
+     "Redis",
+     "Docker",
+     "SQL",
+     "Git",
+     "Linux"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [
+     "Backend Engineer Intern",
+     "Software Engineering Intern"
+    ],
+    "employment_types": [
+     "Internship"
+    ],
+    "experience_level": "student",
+    "preferred_locations": [],
+    "work_arrangements": [
+     "Onsite",
+     "Hybrid",
+     "Remote"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Backend development",
+     "Software engineering"
+    ]
+   }
+  }
+ ]
+}
