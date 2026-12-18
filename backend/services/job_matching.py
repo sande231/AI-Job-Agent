@@ -181,7 +181,16 @@ def _education_records(profile, evidence):
         status = entry.get("status")
         if status == "not_completed":
             status = "incomplete"
-        out.append({"level": education_level(text)[0], "major": entry.get("field_of_study"),
+        level = education_level(text)[0]
+        major = (entry.get("field_of_study") or "").strip().lower()
+        if status is None and any(r["source"] == "resume" and r["level"] == level
+                                  and (not major or not (r.get("major") or "").strip()
+                                       or (r.get("major") or "").strip().lower() == major) for r in out):
+            # The same degree the resume shows, saved without a status: the
+            # resume's status (e.g. "Expected May 2028") is the one to use,
+            # never "completed" by default.
+            continue
+        out.append({"level": level, "major": entry.get("field_of_study"),
                     "status": status, "end": entry.get("end"), "source": "profile", "text": text})
     return out
 

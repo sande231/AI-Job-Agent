@@ -751,7 +751,7 @@
      ],
      "insufficient": false,
      "job_skills": [],
-     "rank": 8,
+     "rank": 7,
      "tied_with_next": false
     }
    },
@@ -823,11 +823,11 @@
     "local_match": {
      "rules_version": "3f.1",
      "catalog_version": "250d86253681",
-     "label": "review",
-     "label_text": "Worth reviewing",
-     "technical_label": "review",
-     "technical_label_text": "Worth reviewing",
-     "label_3e": "preference_conflict",
+     "label": "limited",
+     "label_text": "Limited alignment",
+     "technical_label": "limited",
+     "technical_label_text": "Limited alignment",
+     "label_3e": "limited",
      "excluded": false,
      "excluded_by": [],
      "filtered": true,
@@ -880,7 +880,7 @@
       "job": "Senior"
      },
      "experience_status": "below",
-     "gaps": 1,
+     "gaps": 2,
      "review": 0,
      "preferences": {
       "preferred_job_titles": {
@@ -948,7 +948,7 @@
       "Go",
       "Kubernetes"
      ],
-     "rank": 7,
+     "rank": 8,
      "tied_with_next": false
     }
    },
@@ -1914,12 +1914,14 @@
       {
        "kind": "technical",
        "topic": "JavaScript",
-       "text": "The basics of JavaScript - the posting asks for it and your profile does not show it yet."
+       "text": "The basics of JavaScript - the posting asks for it and your profile does not show it yet.",
+       "covered": false
       },
       {
        "kind": "technical",
        "topic": "React",
-       "text": "The basics of React - the posting asks for it and your profile does not show it yet."
+       "text": "The basics of React - the posting asks for it and your profile does not show it yet.",
+       "covered": false
       }
      ],
      "questions": []
@@ -2353,22 +2355,26 @@
       {
        "kind": "technical",
        "topic": "Python",
-       "text": "How you used Python in Course Planner (project)."
+       "text": "How you used Python in Course Planner (project).",
+       "covered": false
       },
       {
        "kind": "technical",
        "topic": "Git",
-       "text": "How you used Git."
+       "text": "How you used Git.",
+       "covered": false
       },
       {
        "kind": "technical",
        "topic": "PostgreSQL",
-       "text": "How you used PostgreSQL in Course Planner (project)."
+       "text": "How you used PostgreSQL in Course Planner (project).",
+       "covered": false
       },
       {
        "kind": "project_story",
        "topic": "Course Planner",
-       "text": "Walk through Course Planner: what you built, your part and what you learned."
+       "text": "Walk through Course Planner: what you built, your part and what you learned.",
+       "covered": false
       }
      ],
      "questions": [
@@ -2827,7 +2833,7 @@
    "unknowns": [],
    "insufficient_reason": null,
    "evidence_note": "Skills only in a keyword list need your review before they count. Ignored evidence and skills you excluded are not used.",
-   "rank": 8,
+   "rank": 7,
    "tied_with_next": false,
    "explanation": {
     "version": "3f.1",
@@ -2908,11 +2914,11 @@
   "4": {
    "rules_version": "3f.1",
    "catalog_version": "250d86253681",
-   "label": "review",
-   "label_text": "Worth reviewing",
-   "technical_label": "review",
-   "technical_label_text": "Worth reviewing",
-   "label_3e": "preference_conflict",
+   "label": "limited",
+   "label_text": "Limited alignment",
+   "technical_label": "limited",
+   "technical_label_text": "Limited alignment",
+   "label_3e": "limited",
    "excluded": false,
    "excluded_by": [],
    "filtered": true,
@@ -2965,7 +2971,7 @@
     "job": "Senior"
    },
    "experience_status": "below",
-   "gaps": 1,
+   "gaps": 2,
    "review": 0,
    "preferences": {
     "preferred_job_titles": {
@@ -3027,7 +3033,8 @@
     "Filtered out: it breaks your strict employment type preference.",
     "Software engineering - one of your career areas.",
     "0 of 2 required skills matched.",
-    "The posting asks for 7+ years; your profile shows no work history."
+    "The posting asks for 7+ years; your profile shows no work history.",
+    "The posting asks for a bachelor's degree; yours is expected May 2028 (an expected degree is not a completed one)."
    ],
    "insufficient": false,
    "job_skills": [
@@ -3080,8 +3087,8 @@
    "education": [
     {
      "topic": "degree",
-     "status": "meets",
-     "text": "The posting asks for a bachelor's degree; your profile shows one."
+     "status": "in_progress",
+     "text": "The posting asks for a bachelor's degree; yours is expected May 2028 (an expected degree is not a completed one)."
     },
     {
      "topic": "field",
@@ -3149,19 +3156,20 @@
    },
    "eligibility": [],
    "gap_list": [
-    "The posting asks for 7+ years; your profile shows no work history."
+    "The posting asks for 7+ years; your profile shows no work history.",
+    "The posting asks for a bachelor's degree; yours is expected May 2028 (an expected degree is not a completed one)."
    ],
    "unknowns": [],
    "insufficient_reason": null,
    "evidence_note": "Skills only in a keyword list need your review before they count. Ignored evidence and skills you excluded are not used.",
-   "rank": 7,
+   "rank": 8,
    "tied_with_next": false,
    "explanation": {
     "version": "3f.1",
     "summary": [
      "None of the 2 required qualifications are matched yet.",
      "Go and Kubernetes have no evidence in your profile - that does not mean you lack it.",
-     "Gap: The posting asks for 7+ years; your profile shows no work history.",
+     "Gaps: The posting asks for 7+ years; your profile shows no work history. The posting asks for a bachelor's degree; yours is expected May 2028 (an expected degree is not a completed one).",
      "It is in one of your career areas (Software engineering).",
      "It is filtered out of your main list because it breaks your strict employment type preference (kept, not deleted).",
      "It conflicts with your work arrangement, location and experience level preferences (The posting says Onsite; you chose Remote, Hybrid; Austin, TX is not one of your locations; Senior - well above your level), so it is ranked 3 steps lower than its qualifications alone would place it."
@@ -3282,12 +3290,14 @@
       {
        "kind": "technical",
        "topic": "Go",
-       "text": "The basics of Go - the posting asks for it and your profile does not show it yet."
+       "text": "The basics of Go - the posting asks for it and your profile does not show it yet.",
+       "covered": false
       },
       {
        "kind": "technical",
        "topic": "Kubernetes",
-       "text": "The basics of Kubernetes - the posting asks for it and your profile does not show it yet."
+       "text": "The basics of Kubernetes - the posting asks for it and your profile does not show it yet.",
+       "covered": false
       }
      ],
      "questions": []
@@ -3726,17 +3736,20 @@
       {
        "kind": "technical",
        "topic": "SQL",
-       "text": "How you used SQL in Course Planner (project)."
+       "text": "How you used SQL in Course Planner (project).",
+       "covered": false
       },
       {
        "kind": "technical",
        "topic": "Excel",
-       "text": "The basics of Excel - the posting asks for it and your profile does not show it yet."
+       "text": "The basics of Excel - the posting asks for it and your profile does not show it yet.",
+       "covered": false
       },
       {
        "kind": "technical",
        "topic": "Tableau",
-       "text": "The basics of Tableau - the posting asks for it and your profile does not show it yet."
+       "text": "The basics of Tableau - the posting asks for it and your profile does not show it yet.",
+       "covered": false
       }
      ],
      "questions": [
@@ -4186,7 +4199,7 @@
       {
        "kind": "learning",
        "skill": "AWS",
-       "text": "Learning opportunity: AWS (preferred in this posting)."
+       "text": "Preferred in this posting, not required - optional to learn."
       }
      ]
     },
@@ -4201,22 +4214,26 @@
       {
        "kind": "technical",
        "topic": "Python or Java",
-       "text": "How you used Python in Course Planner (project)."
+       "text": "How you used Python in Course Planner (project).",
+       "covered": false
       },
       {
        "kind": "technical",
        "topic": "Flask or Django",
-       "text": "How you used Flask in Course Planner (project)."
+       "text": "How you used Flask in Course Planner (project).",
+       "covered": false
       },
       {
        "kind": "technical",
        "topic": "Docker",
-       "text": "The basics of Docker - the posting asks for it and your profile does not show it yet."
+       "text": "The basics of Docker - the posting asks for it and your profile does not show it yet.",
+       "covered": false
       },
       {
        "kind": "project_story",
        "topic": "Course Planner",
-       "text": "Walk through Course Planner: what you built, your part and what you learned."
+       "text": "Walk through Course Planner: what you built, your part and what you learned.",
+       "covered": false
       }
      ],
      "questions": []
@@ -4636,22 +4653,26 @@
       {
        "kind": "technical",
        "topic": "Python",
-       "text": "How you used Python in Course Planner (project)."
+       "text": "How you used Python in Course Planner (project).",
+       "covered": false
       },
       {
        "kind": "technical",
        "topic": "PostgreSQL",
-       "text": "How you used PostgreSQL in Course Planner (project)."
+       "text": "How you used PostgreSQL in Course Planner (project).",
+       "covered": false
       },
       {
        "kind": "technical",
        "topic": "Git",
-       "text": "How you used Git."
+       "text": "How you used Git.",
+       "covered": false
       },
       {
        "kind": "project_story",
        "topic": "Course Planner",
-       "text": "Walk through Course Planner: what you built, your part and what you learned."
+       "text": "Walk through Course Planner: what you built, your part and what you learned.",
+       "covered": false
       }
      ],
      "questions": [

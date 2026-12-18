@@ -84,3 +84,18 @@ def test_job_details_carry_the_free_explanation_and_the_list_does_not(client, no
     assert match["explanation"]["summary"] and match["guidance"]["skill_gaps"]
     assert match["explanation"]["counts"]["required_groups"] == 2
     assert no_ai == []  # never the AI
+
+
+def test_job_details_link_to_an_application_and_mark_practised_topics_without_changing_anything(client, no_ai):
+    assert upload(client, RESUME).status_code == 200
+    onsite_and_remote()
+    job_id = next(job["id"] for job in listed(client).values() if job["company"] == "Beta Co")
+    assert client.get(f"/discovered-jobs/{job_id}").json()["job"]["application"] is None
+    response = client.post(f"/discovered-jobs/{job_id}/apply")
+    assert response.status_code in (200, 201), response.text
+    application_id = response.json()["application_id"]
+    before = client.get("/applications").json()
+    detail = client.get(f"/discovered-jobs/{job_id}").json()["job"]
+    assert detail["application"] == {"id": application_id, "status": "Saved", "interview_rounds": 0, "practice_questions": 0}
+    assert all(topic.get("covered") is False for topic in detail["local_match"]["guidance"]["interview"]["topics"])
+    assert client.get("/applications").json() == before  # reading created nothing

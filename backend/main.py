@@ -1202,6 +1202,8 @@ def get_application_analysis(application_id: int):
     # Phase 3E: the local match, worked out now (the application's own
     # status, notes and materials are never changed by it).
     described["local_match"] = saved_job_match_detail(job["id"])
+    # Phase 3F: the same link the job details carry (every view agrees).
+    described["application"] = application_link(job["id"], described["local_match"].get("guidance"))
 
     return {
         "application_id": application_id,
@@ -1900,12 +1902,34 @@ def get_discovered_jobs():
     }
 
 
+def application_link(job_id, guidance=None):
+    """
+    Phase 3F: the application saved from this job, if any, for navigation
+    to interview preparation. Practice-question topics already saved are
+    marked "covered" (question text only, never answers or notes).
+    Nothing is created or changed.
+    """
+    application = next((a for a in get_applications_from_db() if a.get("discovered_job_id") == job_id), None)
+    if application is None:
+        return None
+    rounds = interviews_db.rounds_for(application["id"])
+    questions = interviews_db.list_questions(application["id"])
+    if guidance:
+        asked = " ".join((q.get("question") or "") for q in questions).lower()
+        for topic in (guidance.get("interview") or {}).get("topics") or []:
+            name = (topic.get("topic") or "").lower()
+            topic["covered"] = bool(name) and name in asked
+    return {"id": application["id"], "status": application.get("status"), "interview_rounds": len(rounds),
+            "practice_questions": len(questions)}
+
+
 @app.get("/discovered-jobs/{job_id}")
 def get_discovered_job(job_id: int):
     """One job with its saved analysis. Never calls the AI."""
     require_discovered_job(job_id)
     described = describe_saved_job(job_id)
     described["local_match"] = saved_job_match_detail(job_id)
+    described["application"] = application_link(job_id, described["local_match"].get("guidance"))
 
     return {
         "job": described,
@@ -2085,8 +2109,14 @@ def delete_all_career_insights(confirm: bool = False):
     return {"deleted": insights_db.delete_all()}
 
 
-@app.post("/discovered-jobs/{job_id}/reanalyze")
+@app.post("/discovered-jobs/{job_id}/reanalyze", deprecated=True)
 def reanalyze_discovered_job(job_id: int, force: bool = False):
+    """
+    Deprecated (Phase 3F, Decision 3): the old one-step AI analysis. No page
+    calls it any more - optional AI career insights replace it - but it
+    keeps working, unchanged, for compatibility until its consumers and
+    any migration are checked. Saved analyses stay readable everywhere.
+    """
     job = require_discovered_job(job_id)
     profile = require_candidate_profile()
 

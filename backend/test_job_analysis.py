@@ -402,7 +402,8 @@ def test_saved_analysis_is_returned_complete_and_current(
     # stays light; every other field must be identical.
     listed = client.get("/discovered-jobs").json()["jobs"]
     assert "requirements" in job
-    details_only = ("requirements", "local_match")
+    # Phase 3F: the details also link to an application saved from the job.
+    details_only = ("requirements", "local_match", "application")
     assert [{k: v for k, v in item.items() if k != "local_match"} for item in listed] == [
         {key: value for key, value in job.items() if key not in details_only}]
     # Phase 3E: the local match agrees; only the details explain it in full.
@@ -422,7 +423,8 @@ def test_discovery_response_matches_what_was_saved(
     shown = client.get(f"/discovered-jobs/{saved['id']}").json()["job"]
 
     assert {k: v for k, v in saved.items() if k != "local_match"} == \
-        {k: v for k, v in shown.items() if k != "local_match"}
+        {k: v for k, v in shown.items() if k not in ("local_match", "application")}
+    assert shown["application"] is None  # nothing saved to Applications yet
     assert saved["local_match"]["label"] == shown["local_match"]["label"]
 
 
@@ -736,11 +738,14 @@ def test_analysis_stays_available_after_moving_to_applications(
     assert analysis["discovered_job_id"] == job_id
     assert {
         key: value for key, value in analysis["job"].items()
-        if key != "status"
+        if key not in ("status", "application")
     } == {
         key: value for key, value in discovered.items()
-        if key != "status"
+        if key not in ("status", "application")
     }
+    # Phase 3F: read before saving there was no application; now there is.
+    assert discovered["application"] is None
+    assert analysis["job"]["application"]["id"] == application_id
     # Moving saves the job; it is not marked as applied (Step 5).
     assert analysis["job"]["status"] == "Saved"
 

@@ -377,7 +377,7 @@ def project_suggestions(candidate, match, job):
                             "text": f"Suggested practice (not completed work): a small project using {_join(missing[:3])} "
                                     "would give you something real to show."})
     learning = [{"kind": "learning", "skill": u["text"],
-                 "text": f"Learning opportunity: {u['text']} (preferred in this posting)."}
+                 "text": "Preferred in this posting, not required - optional to learn."}
                 for u in _units(match, "preferred") if u["outcome"] == "none"][:3]
     return {"highlight": highlight[:3], "expand": expand[:3], "new_project": suggestions, "learning": learning}
 
@@ -456,6 +456,8 @@ def interview_topics(match, job, projects):
         questions.append("Would your other work count toward the years the posting asks for?")
     if match.get("eligibility"):
         questions.append("The posting has an eligibility statement - read it, and ask the employer if you are unsure.")
+    for topic in topics:
+        topic["covered"] = False  # set by the server when a saved practice question already covers it
     return {"topics": topics[:10], "questions": list(dict.fromkeys(questions))[:5]}
 
 

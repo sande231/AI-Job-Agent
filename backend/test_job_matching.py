@@ -494,3 +494,11 @@ def test_education_typed_on_the_profile_counts_without_a_resume():
     assert [r["level"] for r in candidate["education"] if r["source"] == "profile"] == ["bachelor"]
     result = run(prof, job("Software Engineer", "Requirements:\n- Bachelor's degree in Computer Science\n- Python"))
     assert result["education"][0]["status"] == "meets"
+
+
+def test_a_profile_degree_without_a_status_never_overrides_the_resumes_expected_one():
+    # Phase 3F fix: the same degree saved on the profile without a status
+    # must not turn "Expected May 2028" into a completed degree.
+    result = run(student(), job("Senior Software Engineer", "Requirements:\n- Bachelor's degree in Computer Science\n- Python"))
+    degree = next(item for item in result["education"] if item["topic"] == "degree")
+    assert degree["status"] != "meets" and "expected degree is not a completed one" in degree["text"]

@@ -322,3 +322,46 @@ def test_build_request_limits_and_ids_are_request_scoped():
     assert list(request["requirements"]) == ["R1", "R2", "R3", "R4"]
     assert all(fid[0] in "SPWE" for fid in request["facts"])
     assert set(request["facts"]["P1"]["skills"][:2]) == {"Python", "PostgreSQL"}  # the posting's skills first
+
+
+# ---------------------------------------------------------------- frontend fixture
+
+def build_insights_fixture(client, ai, monkeypatch):
+    """The real responses the page renders: none, available (one item left
+    out), outdated and unavailable. Times are fixed so the file is stable."""
+    job_id = save_job()
+    views = {"none": get_insight(client, job_id)}
+    ai.reply = {**GOOD, "next_steps": GOOD["next_steps"] + [{"text": "You have a 90% chance of an interview."}]}
+    views["available"] = post_insight(client, job_id).json()
+    assert client.post(f"/profile/matching/exclusions?expected_version={version_of(client)}",
+                       json={"skill": "PostgreSQL", "action": "exclude"}).status_code == 200
+    views["outdated"] = get_insight(client, job_id)
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    other = save_job(JOB_TEXT + "\nAlso Go.", title="Backend Intern")
+    views["unavailable"] = get_insight(client, other)
+    for view in views.values():
+        if view.get("insight"):
+            view["insight"]["created_at"] = "2026-12-18T10:00:00"
+    return views
+
+
+def test_frontend_insights_fixture_is_this_backends_real_response(student, ai, monkeypatch):
+    import os
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parent.parent / "frontend" / "src" / "testing" / "fixtures" / "insights_3f.json"
+    built = json.loads(json.dumps(build_insights_fixture(student, ai, monkeypatch)))
+    if os.environ.get("UPDATE_FIXTURES") == "1":
+        path.write_text(json.dumps(built, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    assert built == json.loads(path.read_text(encoding="utf-8")), "Regenerate with UPDATE_FIXTURES=1"
+    assert [built[k]["state"] for k in ("none", "available", "outdated", "unavailable")] == \
+        ["none", "available", "outdated", "unavailable"]
+    assert built["available"]["insight"]["content"]["rejected"], "one item is left out and listed"
+    assert "@" not in json.dumps(built) and "sk-" not in json.dumps(built)
+
+
+def test_the_old_one_step_analysis_is_deprecated_but_still_works(client):
+    # Phase 3F, Decision 3: retired from the pages, kept for compatibility.
+    operation = client.get("/openapi.json").json()["paths"]["/discovered-jobs/{job_id}/reanalyze"]["post"]
+    assert operation.get("deprecated") is True
+    assert client.post("/discovered-jobs/999999/reanalyze").status_code == 404

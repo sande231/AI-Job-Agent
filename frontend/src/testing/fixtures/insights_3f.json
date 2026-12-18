@@ -1,0 +1,340 @@
+{
+ "none": {
+  "state": "none",
+  "insight": null,
+  "ai_configured": true,
+  "can_request": true,
+  "profile_empty": false,
+  "request": {
+   "sent": [
+    "This job's title, company and description (contact lines and visa, eligibility and salary sentences removed)",
+    "4 requirements from the posting and this app's result for each",
+    "2 matching skills and how each is supported",
+    "1 project: its kind and the skills it shows (no name or description)",
+    "1 education record: level, field and status (no school or dates)"
+   ],
+   "never_sent": [
+    "Your name, email, phone and contact links",
+    "Your location and your job preferences",
+    "Salary, visa and work authorization details",
+    "Application answers, interview notes, meeting links and saved answers",
+    "Your resume text and evidence quotations",
+    "Project, employer and school names, and dates",
+    "Skills you left out of matching and evidence you ignored"
+   ],
+   "requests": 1
+  },
+  "rules_version": "3f.1"
+ },
+ "available": {
+  "state": "available",
+  "insight": {
+   "content": {
+    "rules_version": "3f.1",
+    "sections": {
+     "role_overview": {
+      "text": "The role builds internal tools with a small team and presents the work to students and staff."
+     },
+     "fit": [
+      {
+       "index": 0,
+       "advice": "Your project work shows the Python and PostgreSQL this posting asks for.",
+       "facts": [
+        "Course Planner (Academic project): PostgreSQL, Python, Flask"
+       ],
+       "requirements": [
+        "Python",
+        "PostgreSQL"
+       ],
+       "requirement_results": [
+        "supported",
+        "supported"
+       ]
+      }
+     ],
+     "relevant": [
+      {
+       "index": 0,
+       "advice": "It is the clearest example of the database work here.",
+       "facts": [
+        "Course Planner (Academic project): PostgreSQL, Python, Flask"
+       ],
+       "requirements": [
+        "Python"
+       ],
+       "requirement_results": [
+        "supported"
+       ]
+      }
+     ],
+     "requirements_to_review": [
+      {
+       "index": 0,
+       "advice": "If you have used Docker, add a real example; otherwise review the basics.",
+       "facts": [],
+       "requirements": [
+        "Docker"
+       ],
+       "requirement_results": [
+        "none"
+       ]
+      }
+     ],
+     "resume_emphasis": [
+      {
+       "index": 0,
+       "advice": "Say clearly what you built and which parts were yours.",
+       "facts": [
+        "Course Planner (Academic project): PostgreSQL, Python, Flask"
+       ],
+       "requirements": [],
+       "requirement_results": []
+      }
+     ],
+     "interview_topics": [
+      {
+       "index": 0,
+       "advice": "Database design: Be ready to explain how you stored data in PostgreSQL.",
+       "facts": [
+        "Course Planner (Academic project): PostgreSQL, Python, Flask"
+       ],
+       "requirements": [
+        "PostgreSQL"
+       ],
+       "requirement_results": [
+        "supported"
+       ]
+      }
+     ],
+     "next_steps": [
+      {
+       "index": 0,
+       "advice": "Review the basics of Docker before applying.",
+       "facts": [],
+       "requirements": [],
+       "requirement_results": []
+      }
+     ]
+    },
+    "section_titles": {
+     "role_overview": "Role overview",
+     "fit": "Why your background may fit",
+     "relevant": "Relevant skills and experience",
+     "requirements_to_review": "Requirements to review",
+     "resume_emphasis": "Resume emphasis suggestions",
+     "interview_topics": "Interview preparation topics",
+     "next_steps": "Suggested next steps"
+    },
+    "accepted_count": 7,
+    "rejected": [
+     {
+      "section": "next_steps",
+      "index": 1,
+      "reason": "guarantee",
+      "excerpt": "You have a 90% chance of an interview.",
+      "reason_text": "It promised or estimated an outcome (a job, interview or chance)."
+     }
+    ],
+    "rejected_count": 1
+   },
+   "created_at": "2026-12-18T10:00:00",
+   "model": "fake-test-model",
+   "outdated_reasons": [],
+   "current": true
+  },
+  "ai_configured": true,
+  "can_request": true,
+  "profile_empty": false,
+  "request": {
+   "sent": [
+    "This job's title, company and description (contact lines and visa, eligibility and salary sentences removed)",
+    "4 requirements from the posting and this app's result for each",
+    "2 matching skills and how each is supported",
+    "1 project: its kind and the skills it shows (no name or description)",
+    "1 education record: level, field and status (no school or dates)"
+   ],
+   "never_sent": [
+    "Your name, email, phone and contact links",
+    "Your location and your job preferences",
+    "Salary, visa and work authorization details",
+    "Application answers, interview notes, meeting links and saved answers",
+    "Your resume text and evidence quotations",
+    "Project, employer and school names, and dates",
+    "Skills you left out of matching and evidence you ignored"
+   ],
+   "requests": 1
+  },
+  "rules_version": "3f.1",
+  "reused": false,
+  "requests_made": 1
+ },
+ "outdated": {
+  "state": "outdated",
+  "insight": {
+   "content": {
+    "rules_version": "3f.1",
+    "sections": {
+     "role_overview": {
+      "text": "The role builds internal tools with a small team and presents the work to students and staff."
+     },
+     "fit": [
+      {
+       "index": 0,
+       "advice": "Your project work shows the Python and PostgreSQL this posting asks for.",
+       "facts": [
+        "Course Planner (Academic project): PostgreSQL, Python, Flask"
+       ],
+       "requirements": [
+        "Python",
+        "PostgreSQL"
+       ],
+       "requirement_results": [
+        "supported",
+        "supported"
+       ]
+      }
+     ],
+     "relevant": [
+      {
+       "index": 0,
+       "advice": "It is the clearest example of the database work here.",
+       "facts": [
+        "Course Planner (Academic project): PostgreSQL, Python, Flask"
+       ],
+       "requirements": [
+        "Python"
+       ],
+       "requirement_results": [
+        "supported"
+       ]
+      }
+     ],
+     "requirements_to_review": [
+      {
+       "index": 0,
+       "advice": "If you have used Docker, add a real example; otherwise review the basics.",
+       "facts": [],
+       "requirements": [
+        "Docker"
+       ],
+       "requirement_results": [
+        "none"
+       ]
+      }
+     ],
+     "resume_emphasis": [
+      {
+       "index": 0,
+       "advice": "Say clearly what you built and which parts were yours.",
+       "facts": [
+        "Course Planner (Academic project): PostgreSQL, Python, Flask"
+       ],
+       "requirements": [],
+       "requirement_results": []
+      }
+     ],
+     "interview_topics": [
+      {
+       "index": 0,
+       "advice": "Database design: Be ready to explain how you stored data in PostgreSQL.",
+       "facts": [
+        "Course Planner (Academic project): PostgreSQL, Python, Flask"
+       ],
+       "requirements": [
+        "PostgreSQL"
+       ],
+       "requirement_results": [
+        "supported"
+       ]
+      }
+     ],
+     "next_steps": [
+      {
+       "index": 0,
+       "advice": "Review the basics of Docker before applying.",
+       "facts": [],
+       "requirements": [],
+       "requirement_results": []
+      }
+     ]
+    },
+    "section_titles": {
+     "role_overview": "Role overview",
+     "fit": "Why your background may fit",
+     "relevant": "Relevant skills and experience",
+     "requirements_to_review": "Requirements to review",
+     "resume_emphasis": "Resume emphasis suggestions",
+     "interview_topics": "Interview preparation topics",
+     "next_steps": "Suggested next steps"
+    },
+    "accepted_count": 7,
+    "rejected": [
+     {
+      "section": "next_steps",
+      "index": 1,
+      "reason": "guarantee",
+      "excerpt": "You have a 90% chance of an interview.",
+      "reason_text": "It promised or estimated an outcome (a job, interview or chance)."
+     }
+    ],
+    "rejected_count": 1
+   },
+   "created_at": "2026-12-18T10:00:00",
+   "model": "fake-test-model",
+   "outdated_reasons": [
+    "profile_changed"
+   ],
+   "current": false
+  },
+  "ai_configured": true,
+  "can_request": true,
+  "profile_empty": false,
+  "request": {
+   "sent": [
+    "This job's title, company and description (contact lines and visa, eligibility and salary sentences removed)",
+    "4 requirements from the posting and this app's result for each",
+    "1 matching skill and how it is supported",
+    "1 project: its kind and the skills it shows (no name or description)",
+    "1 education record: level, field and status (no school or dates)"
+   ],
+   "never_sent": [
+    "Your name, email, phone and contact links",
+    "Your location and your job preferences",
+    "Salary, visa and work authorization details",
+    "Application answers, interview notes, meeting links and saved answers",
+    "Your resume text and evidence quotations",
+    "Project, employer and school names, and dates",
+    "Skills you left out of matching and evidence you ignored"
+   ],
+   "requests": 1
+  },
+  "rules_version": "3f.1"
+ },
+ "unavailable": {
+  "state": "unavailable",
+  "insight": null,
+  "ai_configured": false,
+  "can_request": true,
+  "profile_empty": false,
+  "request": {
+   "sent": [
+    "This job's title, company and description (contact lines and visa, eligibility and salary sentences removed)",
+    "4 requirements from the posting and this app's result for each",
+    "1 matching skill and how it is supported",
+    "1 project: its kind and the skills it shows (no name or description)",
+    "1 education record: level, field and status (no school or dates)"
+   ],
+   "never_sent": [
+    "Your name, email, phone and contact links",
+    "Your location and your job preferences",
+    "Salary, visa and work authorization details",
+    "Application answers, interview notes, meeting links and saved answers",
+    "Your resume text and evidence quotations",
+    "Project, employer and school names, and dates",
+    "Skills you left out of matching and evidence you ignored"
+   ],
+   "requests": 1
+  },
+  "rules_version": "3f.1"
+ }
+}
