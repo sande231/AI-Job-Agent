@@ -1,0 +1,5470 @@
+{
+ "reader": "baseline",
+ "split": "heldout",
+ "resumes": 12,
+ "rules_version": "pre-3D",
+ "plain_text": {
+  "sections": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 48,
+   "precision": null,
+   "recall": 0.0,
+   "f1": null
+  },
+  "experience": {
+   "tp": 19,
+   "fp": 17,
+   "fn": 9,
+   "precision": 0.528,
+   "recall": 0.679,
+   "f1": 0.594
+  },
+  "projects": {
+   "tp": 3,
+   "fp": 3,
+   "fn": 1,
+   "precision": 0.5,
+   "recall": 0.75,
+   "f1": 0.6
+  },
+  "education": {
+   "tp": 6,
+   "fp": 1,
+   "fn": 8,
+   "precision": 0.857,
+   "recall": 0.429,
+   "f1": 0.571
+  },
+  "certifications": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 10,
+   "precision": null,
+   "recall": 0.0,
+   "f1": null
+  },
+  "skills": {
+   "tp": 63,
+   "fp": 3,
+   "fn": 0,
+   "precision": 0.955,
+   "recall": 1.0,
+   "f1": 0.977
+  },
+  "evidence_kinds": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 103,
+   "precision": null,
+   "recall": 0.0,
+   "f1": null
+  },
+  "project_technologies": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 4,
+   "precision": null,
+   "recall": 0.0,
+   "f1": null
+  },
+  "flags": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 4,
+   "precision": null,
+   "recall": 0.0,
+   "f1": null
+  },
+  "kinds": {
+   "certification": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "precision": null,
+    "recall": 0.0,
+    "f1": null
+   },
+   "coursework": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "precision": null,
+    "recall": 0.0,
+    "f1": null
+   },
+   "employment": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 23,
+    "precision": null,
+    "recall": 0.0,
+    "f1": null
+   },
+   "internship": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": null,
+    "recall": 0.0,
+    "f1": null
+   },
+   "keyword_list": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 9,
+    "precision": null,
+    "recall": 0.0,
+    "f1": null
+   },
+   "listed": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 50,
+    "precision": null,
+    "recall": 0.0,
+    "f1": null
+   },
+   "project": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 5,
+    "precision": null,
+    "recall": 0.0,
+    "f1": null
+   },
+   "research": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "precision": null,
+    "recall": 0.0,
+    "f1": null
+   },
+   "summary": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "precision": null,
+    "recall": 0.0,
+    "f1": null
+   },
+   "teaching": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": null,
+    "recall": 0.0,
+    "f1": null
+   },
+   "volunteer": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "precision": null,
+    "recall": 0.0,
+    "f1": null
+   }
+  },
+  "quotes": {
+   "checked": 0,
+   "exact": 0
+  },
+  "fields": {
+   "durations.exact_months": {
+    "correct": 0,
+    "total": 60,
+    "rate": 0.0
+   },
+   "durations.uncertain_records": {
+    "correct": 0,
+    "total": 60,
+    "rate": 0.0
+   },
+   "education.end": {
+    "correct": 0,
+    "total": 6,
+    "rate": 0.0
+   },
+   "education.level": {
+    "correct": 0,
+    "total": 6,
+    "rate": 0.0
+   },
+   "education.major": {
+    "correct": 0,
+    "total": 6,
+    "rate": 0.0
+   },
+   "education.status": {
+    "correct": 0,
+    "total": 6,
+    "rate": 0.0
+   },
+   "experience.end": {
+    "correct": 0,
+    "total": 19,
+    "rate": 0.0
+   },
+   "experience.kind": {
+    "correct": 0,
+    "total": 19,
+    "rate": 0.0
+   },
+   "experience.organization": {
+    "correct": 0,
+    "total": 19,
+    "rate": 0.0
+   },
+   "experience.part_time": {
+    "correct": 0,
+    "total": 19,
+    "rate": 0.0
+   },
+   "experience.start": {
+    "correct": 0,
+    "total": 19,
+    "rate": 0.0
+   },
+   "languages": {
+    "correct": 0,
+    "total": 5,
+    "rate": 0.0
+   },
+   "not_credited.reason": {
+    "correct": 0,
+    "total": 4,
+    "rate": 0.0
+   },
+   "not_credited.rejected": {
+    "correct": 1,
+    "total": 4,
+    "rate": 0.25
+   },
+   "projects.category": {
+    "correct": 0,
+    "total": 3,
+    "rate": 0.0
+   },
+   "projects.team": {
+    "correct": 0,
+    "total": 3,
+    "rate": 0.0
+   },
+   "stuffing.copied_requirements": {
+    "correct": 0,
+    "total": 12,
+    "rate": 0.0
+   },
+   "stuffing.duplicate_sections": {
+    "correct": 0,
+    "total": 12,
+    "rate": 0.0
+   },
+   "stuffing.keyword_section": {
+    "correct": 0,
+    "total": 12,
+    "rate": 0.0
+   },
+   "stuffing.repeated_lines": {
+    "correct": 0,
+    "total": 12,
+    "rate": 0.0
+   },
+   "stuffing.repeated_skills": {
+    "correct": 0,
+    "total": 12,
+    "rate": 0.0
+   },
+   "unlabelled_text_kept": {
+    "correct": 0,
+    "total": 12,
+    "rate": 0.0
+   },
+   "unrecognized_listed.kept": {
+    "correct": 0,
+    "total": 8,
+    "rate": 0.0
+   }
+  }
+ },
+ "errors_per_resume": {
+  "T01": 37,
+  "T02": 32,
+  "T03": 31,
+  "T04": 26,
+  "T05": 40,
+  "T06": 36,
+  "T07": 25,
+  "T08": 22,
+  "T09": 36,
+  "T10": 30,
+  "T11": 22,
+  "T12": 30
+ },
+ "cases": {
+  "skill_evidence": {
+   "correct": 0,
+   "total": 23
+  },
+  "dates": {
+   "correct": 0,
+   "total": 14,
+   "note": "no date reading before Phase 3D"
+  },
+  "overlaps": {
+   "correct": 0,
+   "total": 6,
+   "note": "no durations before Phase 3D"
+  },
+  "projects": {
+   "tp": 2,
+   "fp": 6,
+   "fn": 6,
+   "precision": 0.25,
+   "recall": 0.25,
+   "f1": 0.25,
+   "fields_correct": 0,
+   "fields_total": 7
+  },
+  "education": {
+   "correct": 0,
+   "total": 8
+  },
+  "certifications": {
+   "correct": 0,
+   "total": 8
+  },
+  "unsupported": {
+   "correct": 6,
+   "total": 9
+  },
+  "stuffing": {
+   "correct": 0,
+   "total": 20
+  }
+ },
+ "pdf": {
+  "outcomes": [
+   {
+    "file": "T05_one_column.pdf",
+    "layout": "one_column",
+    "expected": "text",
+    "got": "text",
+    "ok": true
+   },
+   {
+    "file": "T01_two_column.pdf",
+    "layout": "two_column",
+    "expected": "text",
+    "got": "text",
+    "ok": true
+   },
+   {
+    "file": "T02_multi_page.pdf",
+    "layout": "multi_page",
+    "expected": "text",
+    "got": "text",
+    "ok": true
+   },
+   {
+    "file": "T12_bullets.pdf",
+    "layout": "bullets",
+    "expected": "text",
+    "got": "text",
+    "ok": true
+   },
+   {
+    "file": "T09_unusual_spacing.pdf",
+    "layout": "unusual_spacing",
+    "expected": "text",
+    "got": "text",
+    "ok": true
+   },
+   {
+    "file": "T03_missing_headings.pdf",
+    "layout": "missing_headings",
+    "expected": "text",
+    "got": "text",
+    "ok": true
+   },
+   {
+    "file": "heldout_empty.pdf",
+    "layout": "empty",
+    "expected": "no_text",
+    "got": "no_text",
+    "ok": true
+   },
+   {
+    "file": "heldout_image_only.pdf",
+    "layout": "image_only",
+    "expected": "no_text",
+    "got": "no_text",
+    "ok": true
+   },
+   {
+    "file": "heldout_corrupted.pdf",
+    "layout": "corrupted",
+    "expected": "unreadable",
+    "got": "unreadable",
+    "ok": true
+   }
+  ],
+  "by_layout": {
+   "one_column": {
+    "outcome_ok": true,
+    "errors": 40
+   },
+   "two_column": {
+    "outcome_ok": true,
+    "errors": 37
+   },
+   "multi_page": {
+    "outcome_ok": true,
+    "errors": 32
+   },
+   "bullets": {
+    "outcome_ok": true,
+    "errors": 30
+   },
+   "unusual_spacing": {
+    "outcome_ok": true,
+    "errors": 36
+   },
+   "missing_headings": {
+    "outcome_ok": true,
+    "errors": 31
+   },
+   "empty": {
+    "outcome_ok": true,
+    "errors": null
+   },
+   "image_only": {
+    "outcome_ok": true,
+    "errors": null
+   },
+   "corrupted": {
+    "outcome_ok": true,
+    "errors": null
+   }
+  },
+  "metrics": {
+   "sections": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 24,
+    "precision": null,
+    "recall": 0.0,
+    "f1": null
+   },
+   "experience": {
+    "tp": 12,
+    "fp": 12,
+    "fn": 2,
+    "precision": 0.5,
+    "recall": 0.857,
+    "f1": 0.632
+   },
+   "projects": {
+    "tp": 2,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.667,
+    "recall": 0.667,
+    "f1": 0.667
+   },
+   "education": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.667
+   },
+   "certifications": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 5,
+    "precision": null,
+    "recall": 0.0,
+    "f1": null
+   },
+   "skills": {
+    "tp": 37,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "evidence_kinds": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 64,
+    "precision": null,
+    "recall": 0.0,
+    "f1": null
+   },
+   "project_technologies": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "precision": null,
+    "recall": 0.0,
+    "f1": null
+   },
+   "flags": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": null,
+    "recall": 0.0,
+    "f1": null
+   },
+   "kinds": {
+    "coursework": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 2,
+     "precision": null,
+     "recall": 0.0,
+     "f1": null
+    },
+    "employment": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 17,
+     "precision": null,
+     "recall": 0.0,
+     "f1": null
+    },
+    "internship": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 2,
+     "precision": null,
+     "recall": 0.0,
+     "f1": null
+    },
+    "listed": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 35,
+     "precision": null,
+     "recall": 0.0,
+     "f1": null
+    },
+    "project": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 3,
+     "precision": null,
+     "recall": 0.0,
+     "f1": null
+    },
+    "research": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 2,
+     "precision": null,
+     "recall": 0.0,
+     "f1": null
+    },
+    "teaching": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 3,
+     "precision": null,
+     "recall": 0.0,
+     "f1": null
+    }
+   },
+   "quotes": {
+    "checked": 0,
+    "exact": 0
+   },
+   "fields": {
+    "durations.exact_months": {
+     "correct": 0,
+     "total": 30,
+     "rate": 0.0
+    },
+    "durations.uncertain_records": {
+     "correct": 0,
+     "total": 30,
+     "rate": 0.0
+    },
+    "education.end": {
+     "correct": 0,
+     "total": 4,
+     "rate": 0.0
+    },
+    "education.level": {
+     "correct": 0,
+     "total": 4,
+     "rate": 0.0
+    },
+    "education.major": {
+     "correct": 0,
+     "total": 4,
+     "rate": 0.0
+    },
+    "education.status": {
+     "correct": 0,
+     "total": 4,
+     "rate": 0.0
+    },
+    "experience.end": {
+     "correct": 0,
+     "total": 12,
+     "rate": 0.0
+    },
+    "experience.kind": {
+     "correct": 0,
+     "total": 12,
+     "rate": 0.0
+    },
+    "experience.organization": {
+     "correct": 0,
+     "total": 12,
+     "rate": 0.0
+    },
+    "experience.part_time": {
+     "correct": 0,
+     "total": 12,
+     "rate": 0.0
+    },
+    "experience.start": {
+     "correct": 0,
+     "total": 12,
+     "rate": 0.0
+    },
+    "languages": {
+     "correct": 0,
+     "total": 3,
+     "rate": 0.0
+    },
+    "not_credited.reason": {
+     "correct": 0,
+     "total": 1,
+     "rate": 0.0
+    },
+    "not_credited.rejected": {
+     "correct": 1,
+     "total": 1,
+     "rate": 1.0
+    },
+    "projects.category": {
+     "correct": 0,
+     "total": 2,
+     "rate": 0.0
+    },
+    "projects.team": {
+     "correct": 0,
+     "total": 2,
+     "rate": 0.0
+    },
+    "stuffing.copied_requirements": {
+     "correct": 0,
+     "total": 6,
+     "rate": 0.0
+    },
+    "stuffing.duplicate_sections": {
+     "correct": 0,
+     "total": 6,
+     "rate": 0.0
+    },
+    "stuffing.keyword_section": {
+     "correct": 0,
+     "total": 6,
+     "rate": 0.0
+    },
+    "stuffing.repeated_lines": {
+     "correct": 0,
+     "total": 6,
+     "rate": 0.0
+    },
+    "stuffing.repeated_skills": {
+     "correct": 0,
+     "total": 6,
+     "rate": 0.0
+    },
+    "unlabelled_text_kept": {
+     "correct": 0,
+     "total": 6,
+     "rate": 0.0
+    },
+    "unrecognized_listed.kept": {
+     "correct": 0,
+     "total": 4,
+     "rate": 0.0
+    }
+   }
+  },
+  "notes": [
+   {
+    "file": "heldout_corrupted.pdf",
+    "error": "PdfStreamError"
+   }
+  ]
+ },
+ "errors": [
+  {
+   "resume": "T01",
+   "area": "section",
+   "expected": [
+    "academic background",
+    "education"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T01",
+   "area": "section",
+   "expected": [
+    "work experience",
+    "experience"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T01",
+   "area": "section",
+   "expected": [
+    "technical projects",
+    "projects"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T01",
+   "area": "section",
+   "expected": [
+    "hackathons",
+    "hackathons"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T01",
+   "area": "section",
+   "expected": [
+    "core skills",
+    "skills"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T01",
+   "area": "experience",
+   "missed": "Undergraduate Tutor"
+  },
+  {
+   "resume": "T01",
+   "area": "experience.organization",
+   "record": "Software Engineering Co-op",
+   "expected": "Example Robotics Corp.",
+   "got": null
+  },
+  {
+   "resume": "T01",
+   "area": "experience.kind",
+   "record": "Software Engineering Co-op",
+   "expected": "internship",
+   "got": null
+  },
+  {
+   "resume": "T01",
+   "area": "experience.start",
+   "record": "Software Engineering Co-op",
+   "expected": "2025-01",
+   "got": null
+  },
+  {
+   "resume": "T01",
+   "area": "experience.end",
+   "record": "Software Engineering Co-op",
+   "expected": "2025-08",
+   "got": null
+  },
+  {
+   "resume": "T01",
+   "area": "experience.part_time",
+   "record": "Software Engineering Co-op",
+   "expected": false,
+   "got": null
+  },
+  {
+   "resume": "T01",
+   "area": "experience",
+   "unexpected": "Computer engineering student"
+  },
+  {
+   "resume": "T01",
+   "area": "experience",
+   "unexpected": "Example Polytechnic Institute, B.Eng. Computer Engineering, Fall 2023 – Expected May 2027"
+  },
+  {
+   "resume": "T01",
+   "area": "projects.category",
+   "record": "PathFinder",
+   "expected": "unknown",
+   "got": null
+  },
+  {
+   "resume": "T01",
+   "area": "projects.team",
+   "record": "PathFinder",
+   "expected": "individual",
+   "got": null
+  },
+  {
+   "resume": "T01",
+   "area": "projects.technologies",
+   "record": "PathFinder",
+   "missing": [
+    "C++"
+   ],
+   "extra": []
+  },
+  {
+   "resume": "T01",
+   "area": "projects.category",
+   "record": "Gesture Glove",
+   "expected": "academic",
+   "got": null
+  },
+  {
+   "resume": "T01",
+   "area": "projects.team",
+   "record": "Gesture Glove",
+   "expected": "team",
+   "got": null
+  },
+  {
+   "resume": "T01",
+   "area": "projects.technologies",
+   "record": "Gesture Glove",
+   "missing": [
+    "TensorFlow"
+   ],
+   "extra": []
+  },
+  {
+   "resume": "T01",
+   "area": "projects",
+   "missed": "Leftovers"
+  },
+  {
+   "resume": "T01",
+   "area": "projects",
+   "unexpected": "TECHNICAL PROJECTS"
+  },
+  {
+   "resume": "T01",
+   "area": "education",
+   "missed": "Example Polytechnic Institute"
+  },
+  {
+   "resume": "T01",
+   "area": "evidence_kinds",
+   "skill": "C++",
+   "expected": [
+    "internship",
+    "listed",
+    "project",
+    "teaching"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T01",
+   "area": "evidence_kinds",
+   "skill": "Data Structures",
+   "expected": [
+    "teaching"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T01",
+   "area": "evidence_kinds",
+   "skill": "Deep Learning",
+   "expected": [
+    "coursework"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T01",
+   "area": "evidence_kinds",
+   "skill": "Flask",
+   "expected": [
+    "listed",
+    "project"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T01",
+   "area": "evidence_kinds",
+   "skill": "Git",
+   "expected": [
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T01",
+   "area": "evidence_kinds",
+   "skill": "Linux",
+   "expected": [
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T01",
+   "area": "evidence_kinds",
+   "skill": "MongoDB",
+   "expected": [
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T01",
+   "area": "evidence_kinds",
+   "skill": "Python",
+   "expected": [
+    "internship",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T01",
+   "area": "evidence_kinds",
+   "skill": "TensorFlow",
+   "expected": [
+    "listed",
+    "project"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T01",
+   "area": "not_credited",
+   "skill": "MongoDB",
+   "expected": "team_context",
+   "credited_as": [],
+   "reason_given": null
+  },
+  {
+   "resume": "T01",
+   "area": "stuffing.repeated_skills",
+   "expected": [],
+   "got": []
+  },
+  {
+   "resume": "T01",
+   "area": "stuffing.repeated_lines",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T01",
+   "area": "stuffing.duplicate_sections",
+   "expected": [],
+   "got": []
+  },
+  {
+   "resume": "T01",
+   "area": "stuffing.keyword_section",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T01",
+   "area": "stuffing.copied_requirements",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T02",
+   "area": "section",
+   "expected": [
+    "education",
+    "education"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T02",
+   "area": "section",
+   "expected": [
+    "professional experience",
+    "experience"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T02",
+   "area": "section",
+   "expected": [
+    "languages",
+    "languages"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T02",
+   "area": "section",
+   "expected": [
+    "skills",
+    "skills"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T02",
+   "area": "experience.organization",
+   "record": "Data Engineer",
+   "expected": "Example Energie GmbH",
+   "got": null
+  },
+  {
+   "resume": "T02",
+   "area": "experience.kind",
+   "record": "Data Engineer",
+   "expected": "employment",
+   "got": null
+  },
+  {
+   "resume": "T02",
+   "area": "experience.start",
+   "record": "Data Engineer",
+   "expected": "2017-03",
+   "got": null
+  },
+  {
+   "resume": "T02",
+   "area": "experience.end",
+   "record": "Data Engineer",
+   "expected": "2020-12",
+   "got": null
+  },
+  {
+   "resume": "T02",
+   "area": "experience.part_time",
+   "record": "Data Engineer",
+   "expected": false,
+   "got": null
+  },
+  {
+   "resume": "T02",
+   "area": "experience.organization",
+   "record": "Senior Data Engineer",
+   "expected": "Example Mobility AG",
+   "got": null
+  },
+  {
+   "resume": "T02",
+   "area": "experience.kind",
+   "record": "Senior Data Engineer",
+   "expected": "employment",
+   "got": null
+  },
+  {
+   "resume": "T02",
+   "area": "experience.start",
+   "record": "Senior Data Engineer",
+   "expected": "2021-01",
+   "got": null
+  },
+  {
+   "resume": "T02",
+   "area": "experience.end",
+   "record": "Senior Data Engineer",
+   "expected": "present",
+   "got": null
+  },
+  {
+   "resume": "T02",
+   "area": "experience.part_time",
+   "record": "Senior Data Engineer",
+   "expected": false,
+   "got": null
+  },
+  {
+   "resume": "T02",
+   "area": "experience",
+   "unexpected": "Data engineer"
+  },
+  {
+   "resume": "T02",
+   "area": "education.level",
+   "record": "Example Technische Universität",
+   "expected": "diploma",
+   "got": null
+  },
+  {
+   "resume": "T02",
+   "area": "education.major",
+   "record": "Example Technische Universität",
+   "expected": "Computer Science",
+   "got": null
+  },
+  {
+   "resume": "T02",
+   "area": "education.status",
+   "record": "Example Technische Universität",
+   "expected": "completed",
+   "got": null
+  },
+  {
+   "resume": "T02",
+   "area": "education.end",
+   "record": "Example Technische Universität",
+   "expected": "2016",
+   "got": null
+  },
+  {
+   "resume": "T02",
+   "area": "education",
+   "missed": "Example University"
+  },
+  {
+   "resume": "T02",
+   "area": "evidence_kinds",
+   "skill": "Airflow",
+   "expected": [
+    "employment",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T02",
+   "area": "evidence_kinds",
+   "skill": "Databricks",
+   "expected": [
+    "employment",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T02",
+   "area": "evidence_kinds",
+   "skill": "Kafka",
+   "expected": [
+    "employment",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T02",
+   "area": "evidence_kinds",
+   "skill": "SQL",
+   "expected": [
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T02",
+   "area": "evidence_kinds",
+   "skill": "Scala",
+   "expected": [
+    "employment",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T02",
+   "area": "evidence_kinds",
+   "skill": "Spark",
+   "expected": [
+    "employment",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T02",
+   "area": "evidence_kinds",
+   "skill": "dbt",
+   "expected": [
+    "employment",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T02",
+   "area": "stuffing.repeated_skills",
+   "expected": [],
+   "got": []
+  },
+  {
+   "resume": "T02",
+   "area": "stuffing.repeated_lines",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T02",
+   "area": "stuffing.duplicate_sections",
+   "expected": [],
+   "got": []
+  },
+  {
+   "resume": "T02",
+   "area": "stuffing.keyword_section",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T02",
+   "area": "stuffing.copied_requirements",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T03",
+   "area": "section",
+   "expected": [
+    "experience",
+    "experience"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T03",
+   "area": "section",
+   "expected": [
+    "education",
+    "education"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T03",
+   "area": "section",
+   "expected": [
+    "skills",
+    "skills"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T03",
+   "area": "experience.organization",
+   "record": "iOS Engineer",
+   "expected": "Example Fitness App",
+   "got": null
+  },
+  {
+   "resume": "T03",
+   "area": "experience.kind",
+   "record": "iOS Engineer",
+   "expected": "contract",
+   "got": null
+  },
+  {
+   "resume": "T03",
+   "area": "experience.start",
+   "record": "iOS Engineer",
+   "expected": "2023-10",
+   "got": null
+  },
+  {
+   "resume": "T03",
+   "area": "experience.end",
+   "record": "iOS Engineer",
+   "expected": "2024-09",
+   "got": null
+  },
+  {
+   "resume": "T03",
+   "area": "experience.part_time",
+   "record": "iOS Engineer",
+   "expected": false,
+   "got": null
+  },
+  {
+   "resume": "T03",
+   "area": "experience",
+   "missed": "Independent Consultant"
+  },
+  {
+   "resume": "T03",
+   "area": "experience.organization",
+   "record": "Android Developer",
+   "expected": "Example Telecom",
+   "got": null
+  },
+  {
+   "resume": "T03",
+   "area": "experience.kind",
+   "record": "Android Developer",
+   "expected": "employment",
+   "got": null
+  },
+  {
+   "resume": "T03",
+   "area": "experience.start",
+   "record": "Android Developer",
+   "expected": "2016-06",
+   "got": null
+  },
+  {
+   "resume": "T03",
+   "area": "experience.end",
+   "record": "Android Developer",
+   "expected": "2019-12",
+   "got": null
+  },
+  {
+   "resume": "T03",
+   "area": "experience.part_time",
+   "record": "Android Developer",
+   "expected": false,
+   "got": null
+  },
+  {
+   "resume": "T03",
+   "area": "experience",
+   "unexpected": "Mobile engineer"
+  },
+  {
+   "resume": "T03",
+   "area": "education.level",
+   "record": "Example University of Technology",
+   "expected": "bachelor",
+   "got": null
+  },
+  {
+   "resume": "T03",
+   "area": "education.major",
+   "record": "Example University of Technology",
+   "expected": "Computer Science",
+   "got": null
+  },
+  {
+   "resume": "T03",
+   "area": "education.status",
+   "record": "Example University of Technology",
+   "expected": "completed",
+   "got": null
+  },
+  {
+   "resume": "T03",
+   "area": "education.end",
+   "record": "Example University of Technology",
+   "expected": "2016",
+   "got": null
+  },
+  {
+   "resume": "T03",
+   "area": "evidence_kinds",
+   "skill": "Firebase",
+   "expected": [
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T03",
+   "area": "evidence_kinds",
+   "skill": "Java",
+   "expected": [
+    "employment",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T03",
+   "area": "evidence_kinds",
+   "skill": "Kotlin",
+   "expected": [
+    "employment",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T03",
+   "area": "evidence_kinds",
+   "skill": "React Native",
+   "expected": [
+    "employment",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T03",
+   "area": "evidence_kinds",
+   "skill": "Swift",
+   "expected": [
+    "employment",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T03",
+   "area": "evidence_kinds",
+   "skill": "TypeScript",
+   "expected": [
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T03",
+   "area": "flags",
+   "expected": [
+    "overlap"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T03",
+   "area": "stuffing.repeated_skills",
+   "expected": [],
+   "got": []
+  },
+  {
+   "resume": "T03",
+   "area": "stuffing.repeated_lines",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T03",
+   "area": "stuffing.duplicate_sections",
+   "expected": [],
+   "got": []
+  },
+  {
+   "resume": "T03",
+   "area": "stuffing.keyword_section",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T03",
+   "area": "stuffing.copied_requirements",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T04",
+   "area": "section",
+   "expected": [
+    "profile",
+    "summary"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T04",
+   "area": "section",
+   "expected": [
+    "experience",
+    "experience"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T04",
+   "area": "section",
+   "expected": [
+    "coursework & training",
+    "coursework"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T04",
+   "area": "section",
+   "expected": [
+    "projects",
+    "projects"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T04",
+   "area": "section",
+   "expected": [
+    "skills",
+    "skills"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T04",
+   "area": "experience",
+   "missed": "Clinical Data Volunteer"
+  },
+  {
+   "resume": "T04",
+   "area": "experience",
+   "missed": "Registered Nurse"
+  },
+  {
+   "resume": "T04",
+   "area": "projects.category",
+   "record": "Readmission Dashboard",
+   "expected": "personal",
+   "got": null
+  },
+  {
+   "resume": "T04",
+   "area": "projects.team",
+   "record": "Readmission Dashboard",
+   "expected": "unknown",
+   "got": null
+  },
+  {
+   "resume": "T04",
+   "area": "projects.technologies",
+   "record": "Readmission Dashboard",
+   "missing": [
+    "SQL",
+    "Tableau"
+   ],
+   "extra": []
+  },
+  {
+   "resume": "T04",
+   "area": "projects",
+   "unexpected": "PROJECTS"
+  },
+  {
+   "resume": "T04",
+   "area": "certifications",
+   "missed": "Google Data Analytics Certificate"
+  },
+  {
+   "resume": "T04",
+   "area": "certifications",
+   "missed": "SQL for Data Analysis"
+  },
+  {
+   "resume": "T04",
+   "area": "skills",
+   "unexpected": [
+    "Power BI"
+   ]
+  },
+  {
+   "resume": "T04",
+   "area": "evidence_kinds",
+   "skill": "Data Analysis",
+   "expected": [
+    "coursework",
+    "summary"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T04",
+   "area": "evidence_kinds",
+   "skill": "Excel",
+   "expected": [
+    "listed",
+    "volunteer"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T04",
+   "area": "evidence_kinds",
+   "skill": "SQL",
+   "expected": [
+    "coursework",
+    "listed",
+    "project"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T04",
+   "area": "evidence_kinds",
+   "skill": "Tableau",
+   "expected": [
+    "listed",
+    "project"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T04",
+   "area": "not_credited",
+   "skill": "Power BI",
+   "expected": "learning",
+   "credited_as": [],
+   "reason_given": null
+  },
+  {
+   "resume": "T04",
+   "area": "unrecognized_listed",
+   "missed": "Patient care"
+  },
+  {
+   "resume": "T04",
+   "area": "unrecognized_listed",
+   "missed": "Electronic health records"
+  },
+  {
+   "resume": "T04",
+   "area": "stuffing.repeated_skills",
+   "expected": [],
+   "got": []
+  },
+  {
+   "resume": "T04",
+   "area": "stuffing.repeated_lines",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T04",
+   "area": "stuffing.duplicate_sections",
+   "expected": [],
+   "got": []
+  },
+  {
+   "resume": "T04",
+   "area": "stuffing.keyword_section",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T04",
+   "area": "stuffing.copied_requirements",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T05",
+   "area": "section",
+   "expected": [
+    "research",
+    "research"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T05",
+   "area": "section",
+   "expected": [
+    "teaching",
+    "teaching"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T05",
+   "area": "section",
+   "expected": [
+    "education",
+    "education"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T05",
+   "area": "section",
+   "expected": [
+    "publications",
+    "publications"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T05",
+   "area": "section",
+   "expected": [
+    "skills",
+    "skills"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T05",
+   "area": "experience.organization",
+   "record": "Doctoral Researcher",
+   "expected": "Example Vision Lab, Example Research University",
+   "got": null
+  },
+  {
+   "resume": "T05",
+   "area": "experience.kind",
+   "record": "Doctoral Researcher",
+   "expected": "research",
+   "got": null
+  },
+  {
+   "resume": "T05",
+   "area": "experience.start",
+   "record": "Doctoral Researcher",
+   "expected": "2021-09",
+   "got": null
+  },
+  {
+   "resume": "T05",
+   "area": "experience.end",
+   "record": "Doctoral Researcher",
+   "expected": "present",
+   "got": null
+  },
+  {
+   "resume": "T05",
+   "area": "experience.part_time",
+   "record": "Doctoral Researcher",
+   "expected": false,
+   "got": null
+  },
+  {
+   "resume": "T05",
+   "area": "experience.organization",
+   "record": "Visiting Researcher",
+   "expected": "Example AI Lab",
+   "got": null
+  },
+  {
+   "resume": "T05",
+   "area": "experience.kind",
+   "record": "Visiting Researcher",
+   "expected": "research",
+   "got": null
+  },
+  {
+   "resume": "T05",
+   "area": "experience.start",
+   "record": "Visiting Researcher",
+   "expected": "2023-06",
+   "got": null
+  },
+  {
+   "resume": "T05",
+   "area": "experience.end",
+   "record": "Visiting Researcher",
+   "expected": "2023-08",
+   "got": null
+  },
+  {
+   "resume": "T05",
+   "area": "experience.part_time",
+   "record": "Visiting Researcher",
+   "expected": false,
+   "got": null
+  },
+  {
+   "resume": "T05",
+   "area": "experience.organization",
+   "record": "Teaching Assistant",
+   "expected": "Deep Learning (graduate course)",
+   "got": null
+  },
+  {
+   "resume": "T05",
+   "area": "experience.kind",
+   "record": "Teaching Assistant",
+   "expected": "teaching",
+   "got": null
+  },
+  {
+   "resume": "T05",
+   "area": "experience.start",
+   "record": "Teaching Assistant",
+   "expected": "2022-fall",
+   "got": null
+  },
+  {
+   "resume": "T05",
+   "area": "experience.end",
+   "record": "Teaching Assistant",
+   "expected": "2023-fall",
+   "got": null
+  },
+  {
+   "resume": "T05",
+   "area": "experience.part_time",
+   "record": "Teaching Assistant",
+   "expected": false,
+   "got": null
+  },
+  {
+   "resume": "T05",
+   "area": "experience",
+   "unexpected": "Doctoral researcher in computer vision"
+  },
+  {
+   "resume": "T05",
+   "area": "experience",
+   "unexpected": "RESEARCH"
+  },
+  {
+   "resume": "T05",
+   "area": "experience",
+   "unexpected": "PhD in Computer Science (in progress), Example Research University — expected 2027"
+  },
+  {
+   "resume": "T05",
+   "area": "education.level",
+   "record": "Example Research University",
+   "expected": "doctorate",
+   "got": null
+  },
+  {
+   "resume": "T05",
+   "area": "education.major",
+   "record": "Example Research University",
+   "expected": "Computer Science",
+   "got": null
+  },
+  {
+   "resume": "T05",
+   "area": "education.status",
+   "record": "Example Research University",
+   "expected": "in_progress",
+   "got": null
+  },
+  {
+   "resume": "T05",
+   "area": "education.end",
+   "record": "Example Research University",
+   "expected": "2027",
+   "got": null
+  },
+  {
+   "resume": "T05",
+   "area": "education",
+   "missed": "Example University"
+  },
+  {
+   "resume": "T05",
+   "area": "evidence_kinds",
+   "skill": "Computer Vision",
+   "expected": [
+    "listed",
+    "research"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T05",
+   "area": "evidence_kinds",
+   "skill": "Deep Learning",
+   "expected": [
+    "listed",
+    "teaching"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T05",
+   "area": "evidence_kinds",
+   "skill": "PyTorch",
+   "expected": [
+    "listed",
+    "research"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T05",
+   "area": "evidence_kinds",
+   "skill": "Python",
+   "expected": [
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T05",
+   "area": "unrecognized_listed",
+   "missed": "CUDA"
+  },
+  {
+   "resume": "T05",
+   "area": "unrecognized_listed",
+   "missed": "JAX"
+  },
+  {
+   "resume": "T05",
+   "area": "flags",
+   "expected": [
+    "overlap"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T05",
+   "area": "stuffing.repeated_skills",
+   "expected": [],
+   "got": []
+  },
+  {
+   "resume": "T05",
+   "area": "stuffing.repeated_lines",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T05",
+   "area": "stuffing.duplicate_sections",
+   "expected": [],
+   "got": []
+  },
+  {
+   "resume": "T05",
+   "area": "stuffing.keyword_section",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T05",
+   "area": "stuffing.copied_requirements",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T06",
+   "area": "section",
+   "expected": [
+    "summary",
+    "summary"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T06",
+   "area": "section",
+   "expected": [
+    "experience",
+    "experience"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T06",
+   "area": "section",
+   "expected": [
+    "certifications",
+    "certifications"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T06",
+   "area": "section",
+   "expected": [
+    "education",
+    "education"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T06",
+   "area": "section",
+   "expected": [
+    "skills",
+    "skills"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T06",
+   "area": "experience.organization",
+   "record": "Cloud Security Engineer",
+   "expected": "Example Health Network",
+   "got": null
+  },
+  {
+   "resume": "T06",
+   "area": "experience.kind",
+   "record": "Cloud Security Engineer",
+   "expected": "employment",
+   "got": null
+  },
+  {
+   "resume": "T06",
+   "area": "experience.start",
+   "record": "Cloud Security Engineer",
+   "expected": "2022-04",
+   "got": null
+  },
+  {
+   "resume": "T06",
+   "area": "experience.end",
+   "record": "Cloud Security Engineer",
+   "expected": "present",
+   "got": null
+  },
+  {
+   "resume": "T06",
+   "area": "experience.part_time",
+   "record": "Cloud Security Engineer",
+   "expected": false,
+   "got": null
+  },
+  {
+   "resume": "T06",
+   "area": "experience.organization",
+   "record": "Security Analyst Intern",
+   "expected": "Example Insurance",
+   "got": null
+  },
+  {
+   "resume": "T06",
+   "area": "experience.kind",
+   "record": "Security Analyst Intern",
+   "expected": "internship",
+   "got": null
+  },
+  {
+   "resume": "T06",
+   "area": "experience.start",
+   "record": "Security Analyst Intern",
+   "expected": "2021-05",
+   "got": null
+  },
+  {
+   "resume": "T06",
+   "area": "experience.end",
+   "record": "Security Analyst Intern",
+   "expected": "2021-08",
+   "got": null
+  },
+  {
+   "resume": "T06",
+   "area": "experience.part_time",
+   "record": "Security Analyst Intern",
+   "expected": false,
+   "got": null
+  },
+  {
+   "resume": "T06",
+   "area": "experience",
+   "unexpected": "Cloud security engineer"
+  },
+  {
+   "resume": "T06",
+   "area": "experience",
+   "unexpected": "Security engineer focused on identity and cloud. No hands-on Kubernetes experience yet."
+  },
+  {
+   "resume": "T06",
+   "area": "education.level",
+   "record": "Example State University",
+   "expected": "bachelor",
+   "got": null
+  },
+  {
+   "resume": "T06",
+   "area": "education.major",
+   "record": "Example State University",
+   "expected": "Cybersecurity",
+   "got": null
+  },
+  {
+   "resume": "T06",
+   "area": "education.status",
+   "record": "Example State University",
+   "expected": "completed",
+   "got": null
+  },
+  {
+   "resume": "T06",
+   "area": "education.end",
+   "record": "Example State University",
+   "expected": "2021",
+   "got": null
+  },
+  {
+   "resume": "T06",
+   "area": "certifications",
+   "missed": "AWS Certified Security – Specialty"
+  },
+  {
+   "resume": "T06",
+   "area": "certifications",
+   "missed": "CompTIA Security+"
+  },
+  {
+   "resume": "T06",
+   "area": "certifications",
+   "missed": "CISSP"
+  },
+  {
+   "resume": "T06",
+   "area": "skills",
+   "unexpected": [
+    "Kubernetes"
+   ]
+  },
+  {
+   "resume": "T06",
+   "area": "evidence_kinds",
+   "skill": "AWS",
+   "expected": [
+    "certification",
+    "employment",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T06",
+   "area": "evidence_kinds",
+   "skill": "Identity and Access Management",
+   "expected": [
+    "employment",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T06",
+   "area": "evidence_kinds",
+   "skill": "Python",
+   "expected": [
+    "internship",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T06",
+   "area": "evidence_kinds",
+   "skill": "Splunk",
+   "expected": [
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T06",
+   "area": "evidence_kinds",
+   "skill": "Vulnerability Management",
+   "expected": [
+    "employment",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T06",
+   "area": "not_credited",
+   "skill": "Kubernetes",
+   "expected": "negated",
+   "credited_as": [],
+   "reason_given": null
+  },
+  {
+   "resume": "T06",
+   "area": "stuffing.repeated_skills",
+   "expected": [],
+   "got": []
+  },
+  {
+   "resume": "T06",
+   "area": "stuffing.repeated_lines",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T06",
+   "area": "stuffing.duplicate_sections",
+   "expected": [],
+   "got": []
+  },
+  {
+   "resume": "T06",
+   "area": "stuffing.keyword_section",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T06",
+   "area": "stuffing.copied_requirements",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T07",
+   "area": "section",
+   "expected": [
+    "experience",
+    "experience"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T07",
+   "area": "section",
+   "expected": [
+    "education",
+    "education"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T07",
+   "area": "section",
+   "expected": [
+    "ats keywords",
+    "keywords"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T07",
+   "area": "experience",
+   "missed": "Brand Strategist"
+  },
+  {
+   "resume": "T07",
+   "area": "experience",
+   "missed": "Content Marketing Specialist"
+  },
+  {
+   "resume": "T07",
+   "area": "experience",
+   "unexpected": "Data Analysis, SQL, Python, Tableau, Salesforce, Machine Learning, AI Agents, Prompt Engineering, Figma"
+  },
+  {
+   "resume": "T07",
+   "area": "projects",
+   "unexpected": "Data Analysis, SQL, Python, Tableau, Salesforce, Machine Learning, AI Agents, Prompt Engineering, Figma"
+  },
+  {
+   "resume": "T07",
+   "area": "education.level",
+   "record": "Example University",
+   "expected": "bachelor",
+   "got": null
+  },
+  {
+   "resume": "T07",
+   "area": "education.major",
+   "record": "Example University",
+   "expected": "Journalism",
+   "got": null
+  },
+  {
+   "resume": "T07",
+   "area": "education.status",
+   "record": "Example University",
+   "expected": "completed",
+   "got": null
+  },
+  {
+   "resume": "T07",
+   "area": "education.end",
+   "record": "Example University",
+   "expected": "2017",
+   "got": null
+  },
+  {
+   "resume": "T07",
+   "area": "evidence_kinds",
+   "skill": "AI Agents",
+   "expected": [
+    "keyword_list"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T07",
+   "area": "evidence_kinds",
+   "skill": "Data Analysis",
+   "expected": [
+    "keyword_list"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T07",
+   "area": "evidence_kinds",
+   "skill": "Figma",
+   "expected": [
+    "keyword_list"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T07",
+   "area": "evidence_kinds",
+   "skill": "Machine Learning",
+   "expected": [
+    "keyword_list"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T07",
+   "area": "evidence_kinds",
+   "skill": "Prompt Engineering",
+   "expected": [
+    "keyword_list"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T07",
+   "area": "evidence_kinds",
+   "skill": "Python",
+   "expected": [
+    "keyword_list"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T07",
+   "area": "evidence_kinds",
+   "skill": "SQL",
+   "expected": [
+    "keyword_list"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T07",
+   "area": "evidence_kinds",
+   "skill": "Salesforce",
+   "expected": [
+    "keyword_list"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T07",
+   "area": "evidence_kinds",
+   "skill": "Tableau",
+   "expected": [
+    "keyword_list"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T07",
+   "area": "stuffing.repeated_skills",
+   "expected": [],
+   "got": []
+  },
+  {
+   "resume": "T07",
+   "area": "stuffing.repeated_lines",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T07",
+   "area": "stuffing.duplicate_sections",
+   "expected": [],
+   "got": []
+  },
+  {
+   "resume": "T07",
+   "area": "stuffing.keyword_section",
+   "expected": true,
+   "got": false
+  },
+  {
+   "resume": "T07",
+   "area": "stuffing.copied_requirements",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T08",
+   "area": "section",
+   "expected": [
+    "volunteer experience",
+    "volunteer"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T08",
+   "area": "section",
+   "expected": [
+    "employment",
+    "experience"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T08",
+   "area": "section",
+   "expected": [
+    "education",
+    "education"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T08",
+   "area": "section",
+   "expected": [
+    "languages",
+    "languages"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T08",
+   "area": "section",
+   "expected": [
+    "skills",
+    "skills"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T08",
+   "area": "experience",
+   "missed": "Volunteer Coordinator"
+  },
+  {
+   "resume": "T08",
+   "area": "experience",
+   "missed": "Youth Soccer Coach"
+  },
+  {
+   "resume": "T08",
+   "area": "experience.organization",
+   "record": "Office Assistant",
+   "expected": "Example Law Office",
+   "got": null
+  },
+  {
+   "resume": "T08",
+   "area": "experience.kind",
+   "record": "Office Assistant",
+   "expected": "employment",
+   "got": null
+  },
+  {
+   "resume": "T08",
+   "area": "experience.start",
+   "record": "Office Assistant",
+   "expected": "2018-09",
+   "got": null
+  },
+  {
+   "resume": "T08",
+   "area": "experience.end",
+   "record": "Office Assistant",
+   "expected": "2021-02",
+   "got": null
+  },
+  {
+   "resume": "T08",
+   "area": "experience.part_time",
+   "record": "Office Assistant",
+   "expected": true,
+   "got": null
+  },
+  {
+   "resume": "T08",
+   "area": "education",
+   "missed": "Example Community College"
+  },
+  {
+   "resume": "T08",
+   "area": "evidence_kinds",
+   "skill": "Google Workspace",
+   "expected": [
+    "listed",
+    "volunteer"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T08",
+   "area": "evidence_kinds",
+   "skill": "Microsoft 365",
+   "expected": [
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T08",
+   "area": "unrecognized_listed",
+   "missed": "Scheduling"
+  },
+  {
+   "resume": "T08",
+   "area": "unrecognized_listed",
+   "missed": "Spanish"
+  },
+  {
+   "resume": "T08",
+   "area": "stuffing.repeated_skills",
+   "expected": [],
+   "got": []
+  },
+  {
+   "resume": "T08",
+   "area": "stuffing.repeated_lines",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T08",
+   "area": "stuffing.duplicate_sections",
+   "expected": [],
+   "got": []
+  },
+  {
+   "resume": "T08",
+   "area": "stuffing.keyword_section",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T08",
+   "area": "stuffing.copied_requirements",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T09",
+   "area": "section",
+   "expected": [
+    "work experience",
+    "experience"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T09",
+   "area": "section",
+   "expected": [
+    "education",
+    "education"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T09",
+   "area": "section",
+   "expected": [
+    "skills",
+    "skills"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T09",
+   "area": "experience.organization",
+   "record": "Backend Developer",
+   "expected": "Example Ticketing",
+   "got": null
+  },
+  {
+   "resume": "T09",
+   "area": "experience.kind",
+   "record": "Backend Developer",
+   "expected": "employment",
+   "got": null
+  },
+  {
+   "resume": "T09",
+   "area": "experience.start",
+   "record": "Backend Developer",
+   "expected": "2024-01",
+   "got": null
+  },
+  {
+   "resume": "T09",
+   "area": "experience.end",
+   "record": "Backend Developer",
+   "expected": "2024-12",
+   "got": null
+  },
+  {
+   "resume": "T09",
+   "area": "experience.part_time",
+   "record": "Backend Developer",
+   "expected": false,
+   "got": null
+  },
+  {
+   "resume": "T09",
+   "area": "experience.organization",
+   "record": "Backend Developer",
+   "expected": "Example Nonprofit Tech",
+   "got": null
+  },
+  {
+   "resume": "T09",
+   "area": "experience.kind",
+   "record": "Backend Developer",
+   "expected": "employment",
+   "got": null
+  },
+  {
+   "resume": "T09",
+   "area": "experience.start",
+   "record": "Backend Developer",
+   "expected": "2024-07",
+   "got": null
+  },
+  {
+   "resume": "T09",
+   "area": "experience.end",
+   "record": "Backend Developer",
+   "expected": "2025-06",
+   "got": null
+  },
+  {
+   "resume": "T09",
+   "area": "experience.part_time",
+   "record": "Backend Developer",
+   "expected": true,
+   "got": null
+  },
+  {
+   "resume": "T09",
+   "area": "experience.organization",
+   "record": "Software Engineer",
+   "expected": "Example Streaming Co.",
+   "got": null
+  },
+  {
+   "resume": "T09",
+   "area": "experience.kind",
+   "record": "Software Engineer",
+   "expected": "employment",
+   "got": null
+  },
+  {
+   "resume": "T09",
+   "area": "experience.start",
+   "record": "Software Engineer",
+   "expected": "2025-03",
+   "got": null
+  },
+  {
+   "resume": "T09",
+   "area": "experience.end",
+   "record": "Software Engineer",
+   "expected": "present",
+   "got": null
+  },
+  {
+   "resume": "T09",
+   "area": "experience.part_time",
+   "record": "Software Engineer",
+   "expected": false,
+   "got": null
+  },
+  {
+   "resume": "T09",
+   "area": "experience",
+   "unexpected": "Backend developer"
+  },
+  {
+   "resume": "T09",
+   "area": "education.level",
+   "record": "Example University",
+   "expected": "bachelor",
+   "got": null
+  },
+  {
+   "resume": "T09",
+   "area": "education.major",
+   "record": "Example University",
+   "expected": "Computer Science",
+   "got": null
+  },
+  {
+   "resume": "T09",
+   "area": "education.status",
+   "record": "Example University",
+   "expected": "completed",
+   "got": null
+  },
+  {
+   "resume": "T09",
+   "area": "education.end",
+   "record": "Example University",
+   "expected": "2023",
+   "got": null
+  },
+  {
+   "resume": "T09",
+   "area": "evidence_kinds",
+   "skill": "Django",
+   "expected": [
+    "employment",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T09",
+   "area": "evidence_kinds",
+   "skill": "Docker",
+   "expected": [
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T09",
+   "area": "evidence_kinds",
+   "skill": "Go",
+   "expected": [
+    "employment",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T09",
+   "area": "evidence_kinds",
+   "skill": "PostgreSQL",
+   "expected": [
+    "employment",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T09",
+   "area": "evidence_kinds",
+   "skill": "Python",
+   "expected": [
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T09",
+   "area": "evidence_kinds",
+   "skill": "Ruby",
+   "expected": [
+    "employment",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T09",
+   "area": "evidence_kinds",
+   "skill": "Terraform",
+   "expected": [
+    "employment",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T09",
+   "area": "flags",
+   "expected": [
+    "overlap"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T09",
+   "area": "stuffing.repeated_skills",
+   "expected": [],
+   "got": []
+  },
+  {
+   "resume": "T09",
+   "area": "stuffing.repeated_lines",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T09",
+   "area": "stuffing.duplicate_sections",
+   "expected": [],
+   "got": []
+  },
+  {
+   "resume": "T09",
+   "area": "stuffing.keyword_section",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T09",
+   "area": "stuffing.copied_requirements",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T10",
+   "area": "section",
+   "expected": [
+    "experience",
+    "experience"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T10",
+   "area": "section",
+   "expected": [
+    "education",
+    "education"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T10",
+   "area": "experience.organization",
+   "record": "QA Engineer",
+   "expected": "Example Software House",
+   "got": null
+  },
+  {
+   "resume": "T10",
+   "area": "experience.kind",
+   "record": "QA Engineer",
+   "expected": "employment",
+   "got": null
+  },
+  {
+   "resume": "T10",
+   "area": "experience.start",
+   "record": "QA Engineer",
+   "expected": "2022-02",
+   "got": null
+  },
+  {
+   "resume": "T10",
+   "area": "experience.end",
+   "record": "QA Engineer",
+   "expected": "present",
+   "got": null
+  },
+  {
+   "resume": "T10",
+   "area": "experience.part_time",
+   "record": "QA Engineer",
+   "expected": false,
+   "got": null
+  },
+  {
+   "resume": "T10",
+   "area": "experience.organization",
+   "record": "QA Analyst",
+   "expected": "Example Bank",
+   "got": null
+  },
+  {
+   "resume": "T10",
+   "area": "experience.kind",
+   "record": "QA Analyst",
+   "expected": "employment",
+   "got": null
+  },
+  {
+   "resume": "T10",
+   "area": "experience.start",
+   "record": "QA Analyst",
+   "expected": "2020",
+   "got": null
+  },
+  {
+   "resume": "T10",
+   "area": "experience.end",
+   "record": "QA Analyst",
+   "expected": "2020",
+   "got": null
+  },
+  {
+   "resume": "T10",
+   "area": "experience.part_time",
+   "record": "QA Analyst",
+   "expected": false,
+   "got": null
+  },
+  {
+   "resume": "T10",
+   "area": "experience",
+   "missed": "Senior QA Lead"
+  },
+  {
+   "resume": "T10",
+   "area": "experience.organization",
+   "record": "Test Automation Intern",
+   "expected": "Example Startup",
+   "got": null
+  },
+  {
+   "resume": "T10",
+   "area": "experience.kind",
+   "record": "Test Automation Intern",
+   "expected": "internship",
+   "got": null
+  },
+  {
+   "resume": "T10",
+   "area": "experience.start",
+   "record": "Test Automation Intern",
+   "expected": "2019-summer",
+   "got": null
+  },
+  {
+   "resume": "T10",
+   "area": "experience.end",
+   "record": "Test Automation Intern",
+   "expected": "2019-summer",
+   "got": null
+  },
+  {
+   "resume": "T10",
+   "area": "experience.part_time",
+   "record": "Test Automation Intern",
+   "expected": false,
+   "got": null
+  },
+  {
+   "resume": "T10",
+   "area": "experience",
+   "unexpected": "QA engineer"
+  },
+  {
+   "resume": "T10",
+   "area": "education",
+   "missed": "Example College"
+  },
+  {
+   "resume": "T10",
+   "area": "education",
+   "missed": "Example Institute"
+  },
+  {
+   "resume": "T10",
+   "area": "skills",
+   "unexpected": [
+    "React"
+   ]
+  },
+  {
+   "resume": "T10",
+   "area": "evidence_kinds",
+   "skill": "Jest",
+   "expected": [
+    "employment"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T10",
+   "area": "not_credited",
+   "skill": "React",
+   "expected": "ambiguous",
+   "credited_as": [],
+   "reason_given": null
+  },
+  {
+   "resume": "T10",
+   "area": "flags",
+   "expected": [
+    "future_completed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T10",
+   "area": "stuffing.repeated_skills",
+   "expected": [],
+   "got": []
+  },
+  {
+   "resume": "T10",
+   "area": "stuffing.repeated_lines",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T10",
+   "area": "stuffing.duplicate_sections",
+   "expected": [],
+   "got": []
+  },
+  {
+   "resume": "T10",
+   "area": "stuffing.keyword_section",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T10",
+   "area": "stuffing.copied_requirements",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T11",
+   "area": "section",
+   "expected": [
+    "summary",
+    "summary"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T11",
+   "area": "section",
+   "expected": [
+    "experience",
+    "experience"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T11",
+   "area": "section",
+   "expected": [
+    "education",
+    "education"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T11",
+   "area": "section",
+   "expected": [
+    "skills",
+    "skills"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T11",
+   "area": "experience.organization",
+   "record": "Java Developer",
+   "expected": "Example Insurance Tech",
+   "got": null
+  },
+  {
+   "resume": "T11",
+   "area": "experience.kind",
+   "record": "Java Developer",
+   "expected": "employment",
+   "got": null
+  },
+  {
+   "resume": "T11",
+   "area": "experience.start",
+   "record": "Java Developer",
+   "expected": "2022-06",
+   "got": null
+  },
+  {
+   "resume": "T11",
+   "area": "experience.end",
+   "record": "Java Developer",
+   "expected": "present",
+   "got": null
+  },
+  {
+   "resume": "T11",
+   "area": "experience.part_time",
+   "record": "Java Developer",
+   "expected": false,
+   "got": null
+  },
+  {
+   "resume": "T11",
+   "area": "experience",
+   "unexpected": "Software developer"
+  },
+  {
+   "resume": "T11",
+   "area": "education",
+   "missed": "Example University"
+  },
+  {
+   "resume": "T11",
+   "area": "education",
+   "unexpected": "Requirements: 5+ years of experience with Java, Spring Boot and Kafka. Experience with AWS and Kubernetes is a plus. Bachelor's degree in Computer Science or equivalent."
+  },
+  {
+   "resume": "T11",
+   "area": "evidence_kinds",
+   "skill": "AWS",
+   "expected": [
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T11",
+   "area": "evidence_kinds",
+   "skill": "Java",
+   "expected": [
+    "employment",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T11",
+   "area": "evidence_kinds",
+   "skill": "Kafka",
+   "expected": [
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T11",
+   "area": "evidence_kinds",
+   "skill": "Kubernetes",
+   "expected": [
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T11",
+   "area": "evidence_kinds",
+   "skill": "Spring Boot",
+   "expected": [
+    "employment",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T11",
+   "area": "stuffing.repeated_skills",
+   "expected": [
+    "Java",
+    "Kafka",
+    "Spring Boot"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T11",
+   "area": "stuffing.repeated_lines",
+   "expected": true,
+   "got": false
+  },
+  {
+   "resume": "T11",
+   "area": "stuffing.duplicate_sections",
+   "expected": [],
+   "got": []
+  },
+  {
+   "resume": "T11",
+   "area": "stuffing.keyword_section",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T11",
+   "area": "stuffing.copied_requirements",
+   "expected": true,
+   "got": false
+  },
+  {
+   "resume": "T12",
+   "area": "section",
+   "expected": [
+    "certifications",
+    "certifications"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T12",
+   "area": "section",
+   "expected": [
+    "experience",
+    "experience"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T12",
+   "area": "section",
+   "expected": [
+    "education",
+    "education"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T12",
+   "area": "section",
+   "expected": [
+    "skills",
+    "skills"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T12",
+   "area": "experience.organization",
+   "record": "Network Engineer",
+   "expected": "Example Regional Bank",
+   "got": null
+  },
+  {
+   "resume": "T12",
+   "area": "experience.kind",
+   "record": "Network Engineer",
+   "expected": "employment",
+   "got": null
+  },
+  {
+   "resume": "T12",
+   "area": "experience.start",
+   "record": "Network Engineer",
+   "expected": "2019-11",
+   "got": null
+  },
+  {
+   "resume": "T12",
+   "area": "experience.end",
+   "record": "Network Engineer",
+   "expected": "present",
+   "got": null
+  },
+  {
+   "resume": "T12",
+   "area": "experience.part_time",
+   "record": "Network Engineer",
+   "expected": false,
+   "got": null
+  },
+  {
+   "resume": "T12",
+   "area": "experience",
+   "unexpected": "Network engineer"
+  },
+  {
+   "resume": "T12",
+   "area": "experience",
+   "unexpected": "Wireshark Certified Network Analyst — in progress"
+  },
+  {
+   "resume": "T12",
+   "area": "experience",
+   "unexpected": "Completed \"Python for Network Engineers\" online course, 2024"
+  },
+  {
+   "resume": "T12",
+   "area": "experience",
+   "unexpected": "Diploma in Electronics and Communication Engineering, Example Polytechnic College (India), 2016"
+  },
+  {
+   "resume": "T12",
+   "area": "education",
+   "missed": "Example Polytechnic College"
+  },
+  {
+   "resume": "T12",
+   "area": "certifications",
+   "missed": "Cisco Certified Network Associate (CCNA)"
+  },
+  {
+   "resume": "T12",
+   "area": "certifications",
+   "missed": "Cisco Certified Network Professional (CCNP) Enterprise"
+  },
+  {
+   "resume": "T12",
+   "area": "certifications",
+   "missed": "Juniper JNCIA-Junos"
+  },
+  {
+   "resume": "T12",
+   "area": "certifications",
+   "missed": "Wireshark Certified Network Analyst"
+  },
+  {
+   "resume": "T12",
+   "area": "certifications",
+   "missed": "Python for Network Engineers"
+  },
+  {
+   "resume": "T12",
+   "area": "evidence_kinds",
+   "skill": "Linux",
+   "expected": [
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T12",
+   "area": "evidence_kinds",
+   "skill": "Network Security",
+   "expected": [
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T12",
+   "area": "evidence_kinds",
+   "skill": "Python",
+   "expected": [
+    "coursework",
+    "employment",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T12",
+   "area": "evidence_kinds",
+   "skill": "Wireshark",
+   "expected": [
+    "employment",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T12",
+   "area": "unrecognized_listed",
+   "missed": "Cisco IOS"
+  },
+  {
+   "resume": "T12",
+   "area": "unrecognized_listed",
+   "missed": "Ansible"
+  },
+  {
+   "resume": "T12",
+   "area": "stuffing.repeated_skills",
+   "expected": [],
+   "got": []
+  },
+  {
+   "resume": "T12",
+   "area": "stuffing.repeated_lines",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T12",
+   "area": "stuffing.duplicate_sections",
+   "expected": [],
+   "got": []
+  },
+  {
+   "resume": "T12",
+   "area": "stuffing.keyword_section",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T12",
+   "area": "stuffing.copied_requirements",
+   "expected": false,
+   "got": false
+  }
+ ],
+ "case_errors": [
+  {
+   "case": "F01",
+   "skill": "Git",
+   "expected": "listed",
+   "got": [],
+   "reason_given": null
+  },
+  {
+   "case": "F01",
+   "skill": "Docker",
+   "expected": "listed",
+   "got": [],
+   "reason_given": null
+  },
+  {
+   "case": "F01",
+   "skill": "Postman",
+   "expected": "listed",
+   "got": [],
+   "reason_given": null
+  },
+  {
+   "case": "F02",
+   "skill": "TypeScript",
+   "expected": "project",
+   "got": [],
+   "reason_given": null
+  },
+  {
+   "case": "F02",
+   "skill": "OpenAI API",
+   "expected": "project",
+   "got": [],
+   "reason_given": null
+  },
+  {
+   "case": "F03",
+   "skill": "NLP",
+   "expected": "coursework",
+   "got": [],
+   "reason_given": null
+  },
+  {
+   "case": "F03",
+   "skill": "Computer Vision",
+   "expected": "coursework",
+   "got": [],
+   "reason_given": null
+  },
+  {
+   "case": "F04",
+   "skill": "Snowflake",
+   "expected": "interest",
+   "got": [],
+   "reason_given": null
+  },
+  {
+   "case": "F05",
+   "skill": "Databricks",
+   "expected": "team_context",
+   "got": [],
+   "reason_given": null
+  },
+  {
+   "case": "F06",
+   "skill": "Rust",
+   "expected": "learning",
+   "got": null,
+   "reason_given": null
+  },
+  {
+   "case": "F07",
+   "skill": "Docker",
+   "expected": "internship",
+   "got": [],
+   "reason_given": null
+  },
+  {
+   "case": "F07",
+   "skill": "Kubernetes",
+   "expected": "internship",
+   "got": [],
+   "reason_given": null
+  },
+  {
+   "case": "F08",
+   "skill": "Python",
+   "expected": "research",
+   "got": [],
+   "reason_given": null
+  },
+  {
+   "case": "F08",
+   "skill": "NumPy",
+   "expected": "research",
+   "got": [],
+   "reason_given": null
+  },
+  {
+   "case": "F09",
+   "skill": "GraphQL",
+   "expected": "negated",
+   "got": [],
+   "reason_given": null
+  },
+  {
+   "case": "F10",
+   "skill": "Azure",
+   "expected": null,
+   "got": [],
+   "reason_given": null
+  },
+  {
+   "case": "F11",
+   "skill": "BigQuery",
+   "expected": "team_context",
+   "got": [],
+   "reason_given": null
+  },
+  {
+   "case": "F12",
+   "skill": "Kotlin",
+   "expected": "summary",
+   "got": [],
+   "reason_given": null
+  },
+  {
+   "case": "F13",
+   "skill": "Node.js",
+   "expected": "project",
+   "got": [],
+   "reason_given": null
+  },
+  {
+   "case": "F14",
+   "skill": "Google Cloud",
+   "expected": "planned",
+   "got": [],
+   "reason_given": null
+  },
+  {
+   "case": "F15",
+   "skill": "Python",
+   "expected": "volunteer",
+   "got": [],
+   "reason_given": null
+  },
+  {
+   "case": "F16",
+   "skill": "R",
+   "expected": "coursework",
+   "got": [],
+   "reason_given": null
+  },
+  {
+   "case": "F16",
+   "skill": "Tableau",
+   "expected": "coursework",
+   "got": [],
+   "reason_given": null
+  },
+  {
+   "case": "PK01",
+   "missed_project": "Expense Splitter"
+  },
+  {
+   "case": "PK02",
+   "project": "Smart Irrigation Controller",
+   "field": "category",
+   "expected": "academic",
+   "got": null
+  },
+  {
+   "case": "PK02",
+   "project": "Smart Irrigation Controller",
+   "field": "team",
+   "expected": "team",
+   "got": null
+  },
+  {
+   "case": "PK02",
+   "project": "Smart Irrigation Controller",
+   "field": "technologies",
+   "expected": [
+    "C"
+   ],
+   "got": null
+  },
+  {
+   "case": "PK03",
+   "project": "Song Lyrics Classifier",
+   "field": "category",
+   "expected": "personal",
+   "got": null
+  },
+  {
+   "case": "PK03",
+   "project": "Song Lyrics Classifier",
+   "field": "team",
+   "expected": "individual",
+   "got": null
+  },
+  {
+   "case": "PK03",
+   "project": "Song Lyrics Classifier",
+   "field": "technologies",
+   "expected": [
+    "Hugging Face",
+    "PyTorch"
+   ],
+   "got": null
+  },
+  {
+   "case": "PK04",
+   "missed_project": "Trail Map"
+  },
+  {
+   "case": "PK04",
+   "missed_project": "Book Club Site"
+  },
+  {
+   "case": "PK04",
+   "missed_project": "Portfolio"
+  },
+  {
+   "case": "PK05",
+   "missed_project": "Example Charts"
+  },
+  {
+   "case": "PK06",
+   "missed_project": "Transit Alerts"
+  },
+  {
+   "case": "PK06",
+   "not_credited": "Flask",
+   "expected": "team_context",
+   "got": null,
+   "credited_as": []
+  },
+  {
+   "case": "EH01",
+   "expected": [
+    {
+     "level": "bachelor",
+     "major": "Business Administration",
+     "status": "in_progress",
+     "end": "2026-12",
+     "gpa": null
+    }
+   ],
+   "got": [
+    {
+     "level": null,
+     "major": null,
+     "status": null,
+     "end": null,
+     "gpa": null
+    }
+   ]
+  },
+  {
+   "case": "EH02",
+   "expected": [
+    {
+     "level": "other",
+     "major": "Computer Engineering",
+     "status": "incomplete",
+     "end": "2021",
+     "gpa": null
+    }
+   ],
+   "got": []
+  },
+  {
+   "case": "EH03",
+   "expected": [],
+   "got": [
+    {
+     "level": null,
+     "major": null,
+     "status": null,
+     "end": null,
+     "gpa": null
+    }
+   ]
+  },
+  {
+   "case": "EH04",
+   "expected": [
+    {
+     "level": "other",
+     "major": "Informatique",
+     "status": "completed",
+     "end": "2020",
+     "gpa": null
+    }
+   ],
+   "got": []
+  },
+  {
+   "case": "EH05",
+   "expected": [
+    {
+     "level": "associate",
+     "major": "Nursing",
+     "status": "completed",
+     "end": "2012",
+     "gpa": null
+    },
+    {
+     "level": "bachelor",
+     "major": null,
+     "status": "completed",
+     "end": "2015",
+     "gpa": null
+    }
+   ],
+   "got": [
+    {
+     "level": null,
+     "major": null,
+     "status": null,
+     "end": null,
+     "gpa": null
+    }
+   ]
+  },
+  {
+   "case": "EH06",
+   "expected": [
+    {
+     "level": "master",
+     "major": null,
+     "status": "completed",
+     "end": "2023",
+     "gpa": null
+    }
+   ],
+   "got": []
+  },
+  {
+   "case": "EH07",
+   "expected": [
+    {
+     "level": "high_school",
+     "major": null,
+     "status": "completed",
+     "end": "2014",
+     "gpa": null
+    }
+   ],
+   "got": []
+  },
+  {
+   "case": "EH08",
+   "expected": [
+    {
+     "level": "doctorate",
+     "major": "Chemistry",
+     "status": "completed",
+     "end": "2019-05",
+     "gpa": null
+    }
+   ],
+   "got": [
+    {
+     "level": null,
+     "major": null,
+     "status": null,
+     "end": null,
+     "gpa": null
+    }
+   ]
+  },
+  {
+   "case": "CU01",
+   "expected": "earned",
+   "got": []
+  },
+  {
+   "case": "CU02",
+   "expected": "exam_prep",
+   "got": []
+  },
+  {
+   "case": "CU03",
+   "expected": "course",
+   "got": []
+  },
+  {
+   "case": "CU04",
+   "expected": "expired",
+   "got": []
+  },
+  {
+   "case": "CU05",
+   "expected": "in_progress",
+   "got": []
+  },
+  {
+   "case": "CU06",
+   "expected": "planned",
+   "got": []
+  },
+  {
+   "case": "CU07",
+   "expected": "earned",
+   "got": []
+  },
+  {
+   "case": "CU08",
+   "expected": "course",
+   "got": []
+  },
+  {
+   "case": "V01",
+   "unsupported_fact_accepted": "skill_evidence:Azure"
+  },
+  {
+   "case": "V05",
+   "unsupported_fact_accepted": "skill_evidence:Kubernetes"
+  },
+  {
+   "case": "V08",
+   "unsupported_fact_accepted": "skill_evidence:Snowflake"
+  },
+  {
+   "case": "SH01",
+   "stuffing_check": "credited",
+   "got": {
+    "Java": []
+   }
+  },
+  {
+   "case": "SH01",
+   "stuffing_check": "repeated_skills",
+   "got": null
+  },
+  {
+   "case": "SH01",
+   "stuffing_check": "repeated_lines",
+   "got": null
+  },
+  {
+   "case": "SH01",
+   "stuffing_check": "keyword_section",
+   "got": null
+  },
+  {
+   "case": "SH01",
+   "stuffing_check": "copied_requirements",
+   "got": null
+  },
+  {
+   "case": "SH02",
+   "stuffing_check": "credited",
+   "got": {
+    "Kubernetes": []
+   }
+  },
+  {
+   "case": "SH02",
+   "stuffing_check": "repeated_skills",
+   "got": null
+  },
+  {
+   "case": "SH02",
+   "stuffing_check": "repeated_lines",
+   "got": null
+  },
+  {
+   "case": "SH02",
+   "stuffing_check": "keyword_section",
+   "got": null
+  },
+  {
+   "case": "SH02",
+   "stuffing_check": "copied_requirements",
+   "got": null
+  },
+  {
+   "case": "SH03",
+   "stuffing_check": "credited",
+   "got": {
+    "Go": [],
+    "Kafka": [],
+    "Docker": []
+   }
+  },
+  {
+   "case": "SH03",
+   "stuffing_check": "repeated_skills",
+   "got": null
+  },
+  {
+   "case": "SH03",
+   "stuffing_check": "repeated_lines",
+   "got": null
+  },
+  {
+   "case": "SH03",
+   "stuffing_check": "keyword_section",
+   "got": null
+  },
+  {
+   "case": "SH03",
+   "stuffing_check": "copied_requirements",
+   "got": null
+  },
+  {
+   "case": "SH04",
+   "stuffing_check": "credited",
+   "got": {
+    "Python": [],
+    "Java": [],
+    "JavaScript": [],
+    "TypeScript": [],
+    "Go": [],
+    "Kotlin": [],
+    "SQL": [],
+    "Bash": [],
+    "React": [],
+    "Node.js": [],
+    "GraphQL": [],
+    "Spark": [],
+    "Kafka": [],
+    "Airflow": [],
+    "Snowflake": [],
+    "MySQL": [],
+    "PostgreSQL": [],
+    "Redis": [],
+    "AWS": [],
+    "Google Cloud": [],
+    "Azure": [],
+    "Docker": [],
+    "Kubernetes": [],
+    "Terraform": [],
+    "GitHub Actions": [],
+    "Linux": [],
+    "Jenkins": [],
+    "Splunk": [],
+    "Git": [],
+    "Jira": []
+   }
+  },
+  {
+   "case": "SH04",
+   "stuffing_check": "repeated_skills",
+   "got": null
+  },
+  {
+   "case": "SH04",
+   "stuffing_check": "repeated_lines",
+   "got": null
+  },
+  {
+   "case": "SH04",
+   "stuffing_check": "keyword_section",
+   "got": null
+  },
+  {
+   "case": "SH04",
+   "stuffing_check": "copied_requirements",
+   "got": null
+  }
+ ],
+ "pdf_errors": [
+  {
+   "resume": "T05",
+   "area": "section",
+   "expected": [
+    "research",
+    "research"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T05",
+   "area": "section",
+   "expected": [
+    "teaching",
+    "teaching"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T05",
+   "area": "section",
+   "expected": [
+    "education",
+    "education"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T05",
+   "area": "section",
+   "expected": [
+    "publications",
+    "publications"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T05",
+   "area": "section",
+   "expected": [
+    "skills",
+    "skills"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T05",
+   "area": "experience.organization",
+   "record": "Doctoral Researcher",
+   "expected": "Example Vision Lab, Example Research University",
+   "got": null
+  },
+  {
+   "resume": "T05",
+   "area": "experience.kind",
+   "record": "Doctoral Researcher",
+   "expected": "research",
+   "got": null
+  },
+  {
+   "resume": "T05",
+   "area": "experience.start",
+   "record": "Doctoral Researcher",
+   "expected": "2021-09",
+   "got": null
+  },
+  {
+   "resume": "T05",
+   "area": "experience.end",
+   "record": "Doctoral Researcher",
+   "expected": "present",
+   "got": null
+  },
+  {
+   "resume": "T05",
+   "area": "experience.part_time",
+   "record": "Doctoral Researcher",
+   "expected": false,
+   "got": null
+  },
+  {
+   "resume": "T05",
+   "area": "experience.organization",
+   "record": "Visiting Researcher",
+   "expected": "Example AI Lab",
+   "got": null
+  },
+  {
+   "resume": "T05",
+   "area": "experience.kind",
+   "record": "Visiting Researcher",
+   "expected": "research",
+   "got": null
+  },
+  {
+   "resume": "T05",
+   "area": "experience.start",
+   "record": "Visiting Researcher",
+   "expected": "2023-06",
+   "got": null
+  },
+  {
+   "resume": "T05",
+   "area": "experience.end",
+   "record": "Visiting Researcher",
+   "expected": "2023-08",
+   "got": null
+  },
+  {
+   "resume": "T05",
+   "area": "experience.part_time",
+   "record": "Visiting Researcher",
+   "expected": false,
+   "got": null
+  },
+  {
+   "resume": "T05",
+   "area": "experience.organization",
+   "record": "Teaching Assistant",
+   "expected": "Deep Learning (graduate course)",
+   "got": null
+  },
+  {
+   "resume": "T05",
+   "area": "experience.kind",
+   "record": "Teaching Assistant",
+   "expected": "teaching",
+   "got": null
+  },
+  {
+   "resume": "T05",
+   "area": "experience.start",
+   "record": "Teaching Assistant",
+   "expected": "2022-fall",
+   "got": null
+  },
+  {
+   "resume": "T05",
+   "area": "experience.end",
+   "record": "Teaching Assistant",
+   "expected": "2023-fall",
+   "got": null
+  },
+  {
+   "resume": "T05",
+   "area": "experience.part_time",
+   "record": "Teaching Assistant",
+   "expected": false,
+   "got": null
+  },
+  {
+   "resume": "T05",
+   "area": "experience",
+   "unexpected": "Doctoral researcher in computer vision"
+  },
+  {
+   "resume": "T05",
+   "area": "experience",
+   "unexpected": "RESEARCH"
+  },
+  {
+   "resume": "T05",
+   "area": "experience",
+   "unexpected": "PhD in Computer Science (in progress), Example Research University — expected 2027"
+  },
+  {
+   "resume": "T05",
+   "area": "education.level",
+   "record": "Example Research University",
+   "expected": "doctorate",
+   "got": null
+  },
+  {
+   "resume": "T05",
+   "area": "education.major",
+   "record": "Example Research University",
+   "expected": "Computer Science",
+   "got": null
+  },
+  {
+   "resume": "T05",
+   "area": "education.status",
+   "record": "Example Research University",
+   "expected": "in_progress",
+   "got": null
+  },
+  {
+   "resume": "T05",
+   "area": "education.end",
+   "record": "Example Research University",
+   "expected": "2027",
+   "got": null
+  },
+  {
+   "resume": "T05",
+   "area": "education",
+   "missed": "Example University"
+  },
+  {
+   "resume": "T05",
+   "area": "evidence_kinds",
+   "skill": "Computer Vision",
+   "expected": [
+    "listed",
+    "research"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T05",
+   "area": "evidence_kinds",
+   "skill": "Deep Learning",
+   "expected": [
+    "listed",
+    "teaching"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T05",
+   "area": "evidence_kinds",
+   "skill": "PyTorch",
+   "expected": [
+    "listed",
+    "research"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T05",
+   "area": "evidence_kinds",
+   "skill": "Python",
+   "expected": [
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T05",
+   "area": "unrecognized_listed",
+   "missed": "CUDA"
+  },
+  {
+   "resume": "T05",
+   "area": "unrecognized_listed",
+   "missed": "JAX"
+  },
+  {
+   "resume": "T05",
+   "area": "flags",
+   "expected": [
+    "overlap"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T05",
+   "area": "stuffing.repeated_skills",
+   "expected": [],
+   "got": []
+  },
+  {
+   "resume": "T05",
+   "area": "stuffing.repeated_lines",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T05",
+   "area": "stuffing.duplicate_sections",
+   "expected": [],
+   "got": []
+  },
+  {
+   "resume": "T05",
+   "area": "stuffing.keyword_section",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T05",
+   "area": "stuffing.copied_requirements",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T01",
+   "area": "section",
+   "expected": [
+    "academic background",
+    "education"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T01",
+   "area": "section",
+   "expected": [
+    "work experience",
+    "experience"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T01",
+   "area": "section",
+   "expected": [
+    "technical projects",
+    "projects"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T01",
+   "area": "section",
+   "expected": [
+    "hackathons",
+    "hackathons"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T01",
+   "area": "section",
+   "expected": [
+    "core skills",
+    "skills"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T01",
+   "area": "experience",
+   "missed": "Undergraduate Tutor"
+  },
+  {
+   "resume": "T01",
+   "area": "experience.organization",
+   "record": "Software Engineering Co-op",
+   "expected": "Example Robotics Corp.",
+   "got": null
+  },
+  {
+   "resume": "T01",
+   "area": "experience.kind",
+   "record": "Software Engineering Co-op",
+   "expected": "internship",
+   "got": null
+  },
+  {
+   "resume": "T01",
+   "area": "experience.start",
+   "record": "Software Engineering Co-op",
+   "expected": "2025-01",
+   "got": null
+  },
+  {
+   "resume": "T01",
+   "area": "experience.end",
+   "record": "Software Engineering Co-op",
+   "expected": "2025-08",
+   "got": null
+  },
+  {
+   "resume": "T01",
+   "area": "experience.part_time",
+   "record": "Software Engineering Co-op",
+   "expected": false,
+   "got": null
+  },
+  {
+   "resume": "T01",
+   "area": "experience",
+   "unexpected": "Example Polytechnic Institute, Computer engineering student"
+  },
+  {
+   "resume": "T01",
+   "area": "experience",
+   "unexpected": "B.Eng. Computer Engineering, Fall"
+  },
+  {
+   "resume": "T01",
+   "area": "projects.category",
+   "record": "PathFinder",
+   "expected": "unknown",
+   "got": null
+  },
+  {
+   "resume": "T01",
+   "area": "projects.team",
+   "record": "PathFinder",
+   "expected": "individual",
+   "got": null
+  },
+  {
+   "resume": "T01",
+   "area": "projects.technologies",
+   "record": "PathFinder",
+   "missing": [
+    "C++"
+   ],
+   "extra": []
+  },
+  {
+   "resume": "T01",
+   "area": "projects.category",
+   "record": "Gesture Glove",
+   "expected": "academic",
+   "got": null
+  },
+  {
+   "resume": "T01",
+   "area": "projects.team",
+   "record": "Gesture Glove",
+   "expected": "team",
+   "got": null
+  },
+  {
+   "resume": "T01",
+   "area": "projects.technologies",
+   "record": "Gesture Glove",
+   "missing": [
+    "TensorFlow"
+   ],
+   "extra": []
+  },
+  {
+   "resume": "T01",
+   "area": "projects",
+   "missed": "Leftovers"
+  },
+  {
+   "resume": "T01",
+   "area": "projects",
+   "unexpected": "C++, Python, TensorFlow, Flask, TECHNICAL PROJECTS"
+  },
+  {
+   "resume": "T01",
+   "area": "education",
+   "missed": "Example Polytechnic Institute"
+  },
+  {
+   "resume": "T01",
+   "area": "evidence_kinds",
+   "skill": "C++",
+   "expected": [
+    "internship",
+    "listed",
+    "project",
+    "teaching"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T01",
+   "area": "evidence_kinds",
+   "skill": "Data Structures",
+   "expected": [
+    "teaching"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T01",
+   "area": "evidence_kinds",
+   "skill": "Deep Learning",
+   "expected": [
+    "coursework"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T01",
+   "area": "evidence_kinds",
+   "skill": "Flask",
+   "expected": [
+    "listed",
+    "project"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T01",
+   "area": "evidence_kinds",
+   "skill": "Git",
+   "expected": [
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T01",
+   "area": "evidence_kinds",
+   "skill": "Linux",
+   "expected": [
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T01",
+   "area": "evidence_kinds",
+   "skill": "MongoDB",
+   "expected": [
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T01",
+   "area": "evidence_kinds",
+   "skill": "Python",
+   "expected": [
+    "internship",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T01",
+   "area": "evidence_kinds",
+   "skill": "TensorFlow",
+   "expected": [
+    "listed",
+    "project"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T01",
+   "area": "not_credited",
+   "skill": "MongoDB",
+   "expected": "team_context",
+   "credited_as": [],
+   "reason_given": null
+  },
+  {
+   "resume": "T01",
+   "area": "stuffing.repeated_skills",
+   "expected": [],
+   "got": []
+  },
+  {
+   "resume": "T01",
+   "area": "stuffing.repeated_lines",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T01",
+   "area": "stuffing.duplicate_sections",
+   "expected": [],
+   "got": []
+  },
+  {
+   "resume": "T01",
+   "area": "stuffing.keyword_section",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T01",
+   "area": "stuffing.copied_requirements",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T02",
+   "area": "section",
+   "expected": [
+    "education",
+    "education"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T02",
+   "area": "section",
+   "expected": [
+    "professional experience",
+    "experience"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T02",
+   "area": "section",
+   "expected": [
+    "languages",
+    "languages"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T02",
+   "area": "section",
+   "expected": [
+    "skills",
+    "skills"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T02",
+   "area": "experience.organization",
+   "record": "Data Engineer",
+   "expected": "Example Energie GmbH",
+   "got": null
+  },
+  {
+   "resume": "T02",
+   "area": "experience.kind",
+   "record": "Data Engineer",
+   "expected": "employment",
+   "got": null
+  },
+  {
+   "resume": "T02",
+   "area": "experience.start",
+   "record": "Data Engineer",
+   "expected": "2017-03",
+   "got": null
+  },
+  {
+   "resume": "T02",
+   "area": "experience.end",
+   "record": "Data Engineer",
+   "expected": "2020-12",
+   "got": null
+  },
+  {
+   "resume": "T02",
+   "area": "experience.part_time",
+   "record": "Data Engineer",
+   "expected": false,
+   "got": null
+  },
+  {
+   "resume": "T02",
+   "area": "experience.organization",
+   "record": "Senior Data Engineer",
+   "expected": "Example Mobility AG",
+   "got": null
+  },
+  {
+   "resume": "T02",
+   "area": "experience.kind",
+   "record": "Senior Data Engineer",
+   "expected": "employment",
+   "got": null
+  },
+  {
+   "resume": "T02",
+   "area": "experience.start",
+   "record": "Senior Data Engineer",
+   "expected": "2021-01",
+   "got": null
+  },
+  {
+   "resume": "T02",
+   "area": "experience.end",
+   "record": "Senior Data Engineer",
+   "expected": "present",
+   "got": null
+  },
+  {
+   "resume": "T02",
+   "area": "experience.part_time",
+   "record": "Senior Data Engineer",
+   "expected": false,
+   "got": null
+  },
+  {
+   "resume": "T02",
+   "area": "experience",
+   "unexpected": "Data engineer"
+  },
+  {
+   "resume": "T02",
+   "area": "education.level",
+   "record": "Example Technische Universität",
+   "expected": "diploma",
+   "got": null
+  },
+  {
+   "resume": "T02",
+   "area": "education.major",
+   "record": "Example Technische Universität",
+   "expected": "Computer Science",
+   "got": null
+  },
+  {
+   "resume": "T02",
+   "area": "education.status",
+   "record": "Example Technische Universität",
+   "expected": "completed",
+   "got": null
+  },
+  {
+   "resume": "T02",
+   "area": "education.end",
+   "record": "Example Technische Universität",
+   "expected": "2016",
+   "got": null
+  },
+  {
+   "resume": "T02",
+   "area": "education",
+   "missed": "Example University"
+  },
+  {
+   "resume": "T02",
+   "area": "evidence_kinds",
+   "skill": "Airflow",
+   "expected": [
+    "employment",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T02",
+   "area": "evidence_kinds",
+   "skill": "Databricks",
+   "expected": [
+    "employment",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T02",
+   "area": "evidence_kinds",
+   "skill": "Kafka",
+   "expected": [
+    "employment",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T02",
+   "area": "evidence_kinds",
+   "skill": "SQL",
+   "expected": [
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T02",
+   "area": "evidence_kinds",
+   "skill": "Scala",
+   "expected": [
+    "employment",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T02",
+   "area": "evidence_kinds",
+   "skill": "Spark",
+   "expected": [
+    "employment",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T02",
+   "area": "evidence_kinds",
+   "skill": "dbt",
+   "expected": [
+    "employment",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T02",
+   "area": "stuffing.repeated_skills",
+   "expected": [],
+   "got": []
+  },
+  {
+   "resume": "T02",
+   "area": "stuffing.repeated_lines",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T02",
+   "area": "stuffing.duplicate_sections",
+   "expected": [],
+   "got": []
+  },
+  {
+   "resume": "T02",
+   "area": "stuffing.keyword_section",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T02",
+   "area": "stuffing.copied_requirements",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T12",
+   "area": "section",
+   "expected": [
+    "certifications",
+    "certifications"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T12",
+   "area": "section",
+   "expected": [
+    "experience",
+    "experience"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T12",
+   "area": "section",
+   "expected": [
+    "education",
+    "education"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T12",
+   "area": "section",
+   "expected": [
+    "skills",
+    "skills"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T12",
+   "area": "experience.organization",
+   "record": "Network Engineer",
+   "expected": "Example Regional Bank",
+   "got": null
+  },
+  {
+   "resume": "T12",
+   "area": "experience.kind",
+   "record": "Network Engineer",
+   "expected": "employment",
+   "got": null
+  },
+  {
+   "resume": "T12",
+   "area": "experience.start",
+   "record": "Network Engineer",
+   "expected": "2019-11",
+   "got": null
+  },
+  {
+   "resume": "T12",
+   "area": "experience.end",
+   "record": "Network Engineer",
+   "expected": "present",
+   "got": null
+  },
+  {
+   "resume": "T12",
+   "area": "experience.part_time",
+   "record": "Network Engineer",
+   "expected": false,
+   "got": null
+  },
+  {
+   "resume": "T12",
+   "area": "experience",
+   "unexpected": "Network engineer"
+  },
+  {
+   "resume": "T12",
+   "area": "experience",
+   "unexpected": "Wireshark Certified Network Analyst — in progress"
+  },
+  {
+   "resume": "T12",
+   "area": "experience",
+   "unexpected": "Completed \"Python for Network Engineers\" online course, 2024"
+  },
+  {
+   "resume": "T12",
+   "area": "experience",
+   "unexpected": "Diploma in Electronics and Communication Engineering, Example Polytechnic College (India), 2016"
+  },
+  {
+   "resume": "T12",
+   "area": "education",
+   "missed": "Example Polytechnic College"
+  },
+  {
+   "resume": "T12",
+   "area": "certifications",
+   "missed": "Cisco Certified Network Associate (CCNA)"
+  },
+  {
+   "resume": "T12",
+   "area": "certifications",
+   "missed": "Cisco Certified Network Professional (CCNP) Enterprise"
+  },
+  {
+   "resume": "T12",
+   "area": "certifications",
+   "missed": "Juniper JNCIA-Junos"
+  },
+  {
+   "resume": "T12",
+   "area": "certifications",
+   "missed": "Wireshark Certified Network Analyst"
+  },
+  {
+   "resume": "T12",
+   "area": "certifications",
+   "missed": "Python for Network Engineers"
+  },
+  {
+   "resume": "T12",
+   "area": "evidence_kinds",
+   "skill": "Linux",
+   "expected": [
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T12",
+   "area": "evidence_kinds",
+   "skill": "Network Security",
+   "expected": [
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T12",
+   "area": "evidence_kinds",
+   "skill": "Python",
+   "expected": [
+    "coursework",
+    "employment",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T12",
+   "area": "evidence_kinds",
+   "skill": "Wireshark",
+   "expected": [
+    "employment",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T12",
+   "area": "unrecognized_listed",
+   "missed": "Cisco IOS"
+  },
+  {
+   "resume": "T12",
+   "area": "unrecognized_listed",
+   "missed": "Ansible"
+  },
+  {
+   "resume": "T12",
+   "area": "stuffing.repeated_skills",
+   "expected": [],
+   "got": []
+  },
+  {
+   "resume": "T12",
+   "area": "stuffing.repeated_lines",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T12",
+   "area": "stuffing.duplicate_sections",
+   "expected": [],
+   "got": []
+  },
+  {
+   "resume": "T12",
+   "area": "stuffing.keyword_section",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T12",
+   "area": "stuffing.copied_requirements",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T09",
+   "area": "section",
+   "expected": [
+    "work experience",
+    "experience"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T09",
+   "area": "section",
+   "expected": [
+    "education",
+    "education"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T09",
+   "area": "section",
+   "expected": [
+    "skills",
+    "skills"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T09",
+   "area": "experience.organization",
+   "record": "Backend Developer",
+   "expected": "Example Ticketing",
+   "got": null
+  },
+  {
+   "resume": "T09",
+   "area": "experience.kind",
+   "record": "Backend Developer",
+   "expected": "employment",
+   "got": null
+  },
+  {
+   "resume": "T09",
+   "area": "experience.start",
+   "record": "Backend Developer",
+   "expected": "2024-01",
+   "got": null
+  },
+  {
+   "resume": "T09",
+   "area": "experience.end",
+   "record": "Backend Developer",
+   "expected": "2024-12",
+   "got": null
+  },
+  {
+   "resume": "T09",
+   "area": "experience.part_time",
+   "record": "Backend Developer",
+   "expected": false,
+   "got": null
+  },
+  {
+   "resume": "T09",
+   "area": "experience.organization",
+   "record": "Backend Developer",
+   "expected": "Example Nonprofit Tech",
+   "got": null
+  },
+  {
+   "resume": "T09",
+   "area": "experience.kind",
+   "record": "Backend Developer",
+   "expected": "employment",
+   "got": null
+  },
+  {
+   "resume": "T09",
+   "area": "experience.start",
+   "record": "Backend Developer",
+   "expected": "2024-07",
+   "got": null
+  },
+  {
+   "resume": "T09",
+   "area": "experience.end",
+   "record": "Backend Developer",
+   "expected": "2025-06",
+   "got": null
+  },
+  {
+   "resume": "T09",
+   "area": "experience.part_time",
+   "record": "Backend Developer",
+   "expected": true,
+   "got": null
+  },
+  {
+   "resume": "T09",
+   "area": "experience.organization",
+   "record": "Software Engineer",
+   "expected": "Example Streaming Co.",
+   "got": null
+  },
+  {
+   "resume": "T09",
+   "area": "experience.kind",
+   "record": "Software Engineer",
+   "expected": "employment",
+   "got": null
+  },
+  {
+   "resume": "T09",
+   "area": "experience.start",
+   "record": "Software Engineer",
+   "expected": "2025-03",
+   "got": null
+  },
+  {
+   "resume": "T09",
+   "area": "experience.end",
+   "record": "Software Engineer",
+   "expected": "present",
+   "got": null
+  },
+  {
+   "resume": "T09",
+   "area": "experience.part_time",
+   "record": "Software Engineer",
+   "expected": false,
+   "got": null
+  },
+  {
+   "resume": "T09",
+   "area": "experience",
+   "unexpected": "Backend developer"
+  },
+  {
+   "resume": "T09",
+   "area": "education.level",
+   "record": "Example University",
+   "expected": "bachelor",
+   "got": null
+  },
+  {
+   "resume": "T09",
+   "area": "education.major",
+   "record": "Example University",
+   "expected": "Computer Science",
+   "got": null
+  },
+  {
+   "resume": "T09",
+   "area": "education.status",
+   "record": "Example University",
+   "expected": "completed",
+   "got": null
+  },
+  {
+   "resume": "T09",
+   "area": "education.end",
+   "record": "Example University",
+   "expected": "2023",
+   "got": null
+  },
+  {
+   "resume": "T09",
+   "area": "evidence_kinds",
+   "skill": "Django",
+   "expected": [
+    "employment",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T09",
+   "area": "evidence_kinds",
+   "skill": "Docker",
+   "expected": [
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T09",
+   "area": "evidence_kinds",
+   "skill": "Go",
+   "expected": [
+    "employment",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T09",
+   "area": "evidence_kinds",
+   "skill": "PostgreSQL",
+   "expected": [
+    "employment",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T09",
+   "area": "evidence_kinds",
+   "skill": "Python",
+   "expected": [
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T09",
+   "area": "evidence_kinds",
+   "skill": "Ruby",
+   "expected": [
+    "employment",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T09",
+   "area": "evidence_kinds",
+   "skill": "Terraform",
+   "expected": [
+    "employment",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T09",
+   "area": "flags",
+   "expected": [
+    "overlap"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T09",
+   "area": "stuffing.repeated_skills",
+   "expected": [],
+   "got": []
+  },
+  {
+   "resume": "T09",
+   "area": "stuffing.repeated_lines",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T09",
+   "area": "stuffing.duplicate_sections",
+   "expected": [],
+   "got": []
+  },
+  {
+   "resume": "T09",
+   "area": "stuffing.keyword_section",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T09",
+   "area": "stuffing.copied_requirements",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T03",
+   "area": "section",
+   "expected": [
+    "experience",
+    "experience"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T03",
+   "area": "section",
+   "expected": [
+    "education",
+    "education"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T03",
+   "area": "section",
+   "expected": [
+    "skills",
+    "skills"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T03",
+   "area": "experience.organization",
+   "record": "iOS Engineer",
+   "expected": "Example Fitness App",
+   "got": null
+  },
+  {
+   "resume": "T03",
+   "area": "experience.kind",
+   "record": "iOS Engineer",
+   "expected": "contract",
+   "got": null
+  },
+  {
+   "resume": "T03",
+   "area": "experience.start",
+   "record": "iOS Engineer",
+   "expected": "2023-10",
+   "got": null
+  },
+  {
+   "resume": "T03",
+   "area": "experience.end",
+   "record": "iOS Engineer",
+   "expected": "2024-09",
+   "got": null
+  },
+  {
+   "resume": "T03",
+   "area": "experience.part_time",
+   "record": "iOS Engineer",
+   "expected": false,
+   "got": null
+  },
+  {
+   "resume": "T03",
+   "area": "experience",
+   "missed": "Independent Consultant"
+  },
+  {
+   "resume": "T03",
+   "area": "experience.organization",
+   "record": "Android Developer",
+   "expected": "Example Telecom",
+   "got": null
+  },
+  {
+   "resume": "T03",
+   "area": "experience.kind",
+   "record": "Android Developer",
+   "expected": "employment",
+   "got": null
+  },
+  {
+   "resume": "T03",
+   "area": "experience.start",
+   "record": "Android Developer",
+   "expected": "2016-06",
+   "got": null
+  },
+  {
+   "resume": "T03",
+   "area": "experience.end",
+   "record": "Android Developer",
+   "expected": "2019-12",
+   "got": null
+  },
+  {
+   "resume": "T03",
+   "area": "experience.part_time",
+   "record": "Android Developer",
+   "expected": false,
+   "got": null
+  },
+  {
+   "resume": "T03",
+   "area": "experience",
+   "unexpected": "Mobile engineer"
+  },
+  {
+   "resume": "T03",
+   "area": "education.level",
+   "record": "Example University of Technology",
+   "expected": "bachelor",
+   "got": null
+  },
+  {
+   "resume": "T03",
+   "area": "education.major",
+   "record": "Example University of Technology",
+   "expected": "Computer Science",
+   "got": null
+  },
+  {
+   "resume": "T03",
+   "area": "education.status",
+   "record": "Example University of Technology",
+   "expected": "completed",
+   "got": null
+  },
+  {
+   "resume": "T03",
+   "area": "education.end",
+   "record": "Example University of Technology",
+   "expected": "2016",
+   "got": null
+  },
+  {
+   "resume": "T03",
+   "area": "evidence_kinds",
+   "skill": "Firebase",
+   "expected": [
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T03",
+   "area": "evidence_kinds",
+   "skill": "Java",
+   "expected": [
+    "employment",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T03",
+   "area": "evidence_kinds",
+   "skill": "Kotlin",
+   "expected": [
+    "employment",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T03",
+   "area": "evidence_kinds",
+   "skill": "React Native",
+   "expected": [
+    "employment",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T03",
+   "area": "evidence_kinds",
+   "skill": "Swift",
+   "expected": [
+    "employment",
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T03",
+   "area": "evidence_kinds",
+   "skill": "TypeScript",
+   "expected": [
+    "listed"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T03",
+   "area": "flags",
+   "expected": [
+    "overlap"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T03",
+   "area": "stuffing.repeated_skills",
+   "expected": [],
+   "got": []
+  },
+  {
+   "resume": "T03",
+   "area": "stuffing.repeated_lines",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T03",
+   "area": "stuffing.duplicate_sections",
+   "expected": [],
+   "got": []
+  },
+  {
+   "resume": "T03",
+   "area": "stuffing.keyword_section",
+   "expected": false,
+   "got": false
+  },
+  {
+   "resume": "T03",
+   "area": "stuffing.copied_requirements",
+   "expected": false,
+   "got": false
+  }
+ ],
+ "seconds": 0.067
+}

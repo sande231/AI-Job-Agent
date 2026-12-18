@@ -82,3 +82,51 @@ def test_phase3d_resumes_hold_no_personal_details():
             assert resume["text"].startswith(f"Synthetic Candidate {resume['id']}\n")
             assert not email.search(resume["text"]) and not phone.search(resume["text"])
             assert "http" not in resume["text"]
+
+
+# ---------------------------------------------------------------- results
+
+from evaluation import phase3d  # noqa: E402
+
+# The pre-3D extractors on the new data, and the first held-out run of the
+# Phase 3D rules (3d.1) before any held-out error was looked at. Never
+# rewritten.
+PHASE3D_FROZEN_RESULTS_SHA256 = {
+    "results/phase3d_baseline_dev.json": "b2a578d489811f647c08735b3a7e998f2ffd2d2422d67bfa51dbfd6065c0666a",
+    "results/phase3d_baseline_heldout.json": "7dbf9999f20e9e6d8ef7a123465369273b7c8bf7ab3f75a56d5d0f2031e6579c",
+    "results/phase3d_heldout_first_run.json": "5601b9731d6a0972b13dfecc35e78a18dc27dabd2baf54b289f1e1512ac1e790",
+}
+
+
+def test_phase3d_recorded_runs_are_unchanged():
+    for name, digest in PHASE3D_FROZEN_RESULTS_SHA256.items():
+        assert hashlib.sha256((EVALUATION / name).read_bytes()).hexdigest() == digest, name
+
+
+def test_phase3d_results_are_reproduced_exactly():
+    saved = json.loads(phase3d.CURRENT_PATH.read_text(encoding="utf-8"))
+    assert phase3d.current() == saved, (
+        "Phase 3D results changed. If intended, regenerate with `venv/bin/python -m evaluation.phase3d current` "
+        "and explain the difference in docs/PHASE3D_EVALUATION.md."
+    )
+
+
+def test_phase3d_first_held_out_run_numbers():
+    """The first-run figures quoted in docs/PHASE3D_EVALUATION.md (before the post-run fixes)."""
+    first = json.loads(phase3d.FIRST_RUN_PATH.read_text(encoding="utf-8"))
+    assert first["rules_version"] == "3d.1"
+    text = first["plain_text"]
+    assert (text["education"]["tp"], text["education"]["fp"], text["education"]["fn"]) == (13, 1, 1)
+    assert (text["certifications"]["tp"], text["certifications"]["fp"], text["certifications"]["fn"]) == (8, 2, 2)
+    assert text["evidence_kinds"]["tp"] == 103 and text["evidence_kinds"]["fn"] == 0
+    assert first["cases"]["skill_evidence"] == {"correct": 22, "total": 23}
+    assert first["cases"]["education"] == {"correct": 7, "total": 8}
+    assert first["pdf"]["by_layout"]["two_column"]["errors"] == 2
+
+
+def test_phase3d_baseline_numbers():
+    """What the extractors that existed before Phase 3D give (docs/PHASE3D_EVALUATION.md)."""
+    dev = json.loads((EVALUATION / "results/phase3d_baseline_dev.json").read_text(encoding="utf-8"))["plain_text"]
+    assert (dev["experience"]["tp"], dev["experience"]["fp"], dev["experience"]["fn"]) == (26, 28, 13)
+    assert (dev["projects"]["tp"], dev["projects"]["fp"], dev["projects"]["fn"]) == (4, 9, 8)
+    assert dev["certifications"]["tp"] == 0 and dev["evidence_kinds"]["tp"] == 0

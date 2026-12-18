@@ -1,0 +1,843 @@
+{
+ "reader": "phase3d",
+ "split": "heldout",
+ "resumes": 12,
+ "rules_version": "3d.1",
+ "plain_text": {
+  "sections": {
+   "tp": 48,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "experience": {
+   "tp": 28,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "projects": {
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "education": {
+   "tp": 13,
+   "fp": 1,
+   "fn": 1,
+   "precision": 0.929,
+   "recall": 0.929,
+   "f1": 0.929
+  },
+  "certifications": {
+   "tp": 8,
+   "fp": 2,
+   "fn": 2,
+   "precision": 0.8,
+   "recall": 0.8,
+   "f1": 0.8
+  },
+  "skills": {
+   "tp": 63,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "evidence_kinds": {
+   "tp": 103,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "project_technologies": {
+   "tp": 5,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "flags": {
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "kinds": {
+   "certification": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "coursework": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "employment": {
+    "tp": 23,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "internship": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "keyword_list": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "listed": {
+    "tp": 50,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "project": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "research": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "summary": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "teaching": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "volunteer": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "quotes": {
+   "checked": 117,
+   "exact": 117
+  },
+  "fields": {
+   "certifications.status": {
+    "correct": 8,
+    "total": 8,
+    "rate": 1.0
+   },
+   "durations.exact_months": {
+    "correct": 60,
+    "total": 60,
+    "rate": 1.0
+   },
+   "durations.uncertain_records": {
+    "correct": 60,
+    "total": 60,
+    "rate": 1.0
+   },
+   "education.end": {
+    "correct": 13,
+    "total": 13,
+    "rate": 1.0
+   },
+   "education.level": {
+    "correct": 13,
+    "total": 13,
+    "rate": 1.0
+   },
+   "education.major": {
+    "correct": 13,
+    "total": 13,
+    "rate": 1.0
+   },
+   "education.status": {
+    "correct": 13,
+    "total": 13,
+    "rate": 1.0
+   },
+   "experience.end": {
+    "correct": 28,
+    "total": 28,
+    "rate": 1.0
+   },
+   "experience.kind": {
+    "correct": 28,
+    "total": 28,
+    "rate": 1.0
+   },
+   "experience.organization": {
+    "correct": 28,
+    "total": 28,
+    "rate": 1.0
+   },
+   "experience.part_time": {
+    "correct": 28,
+    "total": 28,
+    "rate": 1.0
+   },
+   "experience.start": {
+    "correct": 28,
+    "total": 28,
+    "rate": 1.0
+   },
+   "languages": {
+    "correct": 5,
+    "total": 5,
+    "rate": 1.0
+   },
+   "not_credited.reason": {
+    "correct": 4,
+    "total": 4,
+    "rate": 1.0
+   },
+   "not_credited.rejected": {
+    "correct": 4,
+    "total": 4,
+    "rate": 1.0
+   },
+   "projects.category": {
+    "correct": 4,
+    "total": 4,
+    "rate": 1.0
+   },
+   "projects.team": {
+    "correct": 4,
+    "total": 4,
+    "rate": 1.0
+   },
+   "stuffing.copied_requirements": {
+    "correct": 12,
+    "total": 12,
+    "rate": 1.0
+   },
+   "stuffing.duplicate_sections": {
+    "correct": 12,
+    "total": 12,
+    "rate": 1.0
+   },
+   "stuffing.keyword_section": {
+    "correct": 12,
+    "total": 12,
+    "rate": 1.0
+   },
+   "stuffing.repeated_lines": {
+    "correct": 12,
+    "total": 12,
+    "rate": 1.0
+   },
+   "stuffing.repeated_skills": {
+    "correct": 12,
+    "total": 12,
+    "rate": 1.0
+   },
+   "unlabelled_text_kept": {
+    "correct": 12,
+    "total": 12,
+    "rate": 1.0
+   },
+   "unrecognized_listed.kept": {
+    "correct": 8,
+    "total": 8,
+    "rate": 1.0
+   }
+  }
+ },
+ "errors_per_resume": {
+  "T01": 0,
+  "T02": 0,
+  "T03": 0,
+  "T04": 0,
+  "T05": 0,
+  "T06": 0,
+  "T07": 0,
+  "T08": 2,
+  "T09": 0,
+  "T10": 0,
+  "T11": 0,
+  "T12": 4
+ },
+ "cases": {
+  "skill_evidence": {
+   "correct": 22,
+   "total": 23
+  },
+  "dates": {
+   "correct": 14,
+   "total": 14
+  },
+  "overlaps": {
+   "correct": 6,
+   "total": 6
+  },
+  "projects": {
+   "tp": 8,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "fields_correct": 25,
+   "fields_total": 25
+  },
+  "education": {
+   "correct": 7,
+   "total": 8
+  },
+  "certifications": {
+   "correct": 8,
+   "total": 8
+  },
+  "unsupported": {
+   "correct": 9,
+   "total": 9
+  },
+  "stuffing": {
+   "correct": 20,
+   "total": 20
+  }
+ },
+ "pdf": {
+  "outcomes": [
+   {
+    "file": "T05_one_column.pdf",
+    "layout": "one_column",
+    "expected": "text",
+    "got": "text",
+    "ok": true
+   },
+   {
+    "file": "T01_two_column.pdf",
+    "layout": "two_column",
+    "expected": "text",
+    "got": "text",
+    "ok": true
+   },
+   {
+    "file": "T02_multi_page.pdf",
+    "layout": "multi_page",
+    "expected": "text",
+    "got": "text",
+    "ok": true
+   },
+   {
+    "file": "T12_bullets.pdf",
+    "layout": "bullets",
+    "expected": "text",
+    "got": "text",
+    "ok": true
+   },
+   {
+    "file": "T09_unusual_spacing.pdf",
+    "layout": "unusual_spacing",
+    "expected": "text",
+    "got": "text",
+    "ok": true
+   },
+   {
+    "file": "T03_missing_headings.pdf",
+    "layout": "missing_headings",
+    "expected": "text",
+    "got": "text",
+    "ok": true
+   },
+   {
+    "file": "heldout_empty.pdf",
+    "layout": "empty",
+    "expected": "no_text",
+    "got": "no_text",
+    "ok": true
+   },
+   {
+    "file": "heldout_image_only.pdf",
+    "layout": "image_only",
+    "expected": "no_text",
+    "got": "no_text",
+    "ok": true
+   },
+   {
+    "file": "heldout_corrupted.pdf",
+    "layout": "corrupted",
+    "expected": "unreadable",
+    "got": "unreadable",
+    "ok": true
+   }
+  ],
+  "by_layout": {
+   "one_column": {
+    "outcome_ok": true,
+    "errors": 0
+   },
+   "two_column": {
+    "outcome_ok": true,
+    "errors": 2
+   },
+   "multi_page": {
+    "outcome_ok": true,
+    "errors": 0
+   },
+   "bullets": {
+    "outcome_ok": true,
+    "errors": 4
+   },
+   "unusual_spacing": {
+    "outcome_ok": true,
+    "errors": 0
+   },
+   "missing_headings": {
+    "outcome_ok": true,
+    "errors": 3
+   },
+   "empty": {
+    "outcome_ok": true,
+    "errors": null
+   },
+   "image_only": {
+    "outcome_ok": true,
+    "errors": null
+   },
+   "corrupted": {
+    "outcome_ok": true,
+    "errors": null
+   }
+  },
+  "metrics": {
+   "sections": {
+    "tp": 21,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.875,
+    "f1": 0.933
+   },
+   "experience": {
+    "tp": 14,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "projects": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "education": {
+    "tp": 7,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.875,
+    "f1": 0.933
+   },
+   "certifications": {
+    "tp": 3,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.6,
+    "recall": 0.6,
+    "f1": 0.6
+   },
+   "skills": {
+    "tp": 36,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.973,
+    "f1": 0.986
+   },
+   "evidence_kinds": {
+    "tp": 63,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.984,
+    "f1": 0.992
+   },
+   "project_technologies": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "flags": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "kinds": {
+    "coursework": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.5,
+     "f1": 0.667
+    },
+    "employment": {
+     "tp": 17,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "internship": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "listed": {
+     "tp": 35,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "project": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "research": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "teaching": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    }
+   },
+   "quotes": {
+    "checked": 65,
+    "exact": 65
+   },
+   "fields": {
+    "certifications.status": {
+     "correct": 3,
+     "total": 3,
+     "rate": 1.0
+    },
+    "durations.exact_months": {
+     "correct": 30,
+     "total": 30,
+     "rate": 1.0
+    },
+    "durations.uncertain_records": {
+     "correct": 30,
+     "total": 30,
+     "rate": 1.0
+    },
+    "education.end": {
+     "correct": 7,
+     "total": 7,
+     "rate": 1.0
+    },
+    "education.level": {
+     "correct": 7,
+     "total": 7,
+     "rate": 1.0
+    },
+    "education.major": {
+     "correct": 7,
+     "total": 7,
+     "rate": 1.0
+    },
+    "education.status": {
+     "correct": 7,
+     "total": 7,
+     "rate": 1.0
+    },
+    "experience.end": {
+     "correct": 14,
+     "total": 14,
+     "rate": 1.0
+    },
+    "experience.kind": {
+     "correct": 14,
+     "total": 14,
+     "rate": 1.0
+    },
+    "experience.organization": {
+     "correct": 14,
+     "total": 14,
+     "rate": 1.0
+    },
+    "experience.part_time": {
+     "correct": 14,
+     "total": 14,
+     "rate": 1.0
+    },
+    "experience.start": {
+     "correct": 14,
+     "total": 14,
+     "rate": 1.0
+    },
+    "languages": {
+     "correct": 3,
+     "total": 3,
+     "rate": 1.0
+    },
+    "not_credited.reason": {
+     "correct": 1,
+     "total": 1,
+     "rate": 1.0
+    },
+    "not_credited.rejected": {
+     "correct": 1,
+     "total": 1,
+     "rate": 1.0
+    },
+    "projects.category": {
+     "correct": 3,
+     "total": 3,
+     "rate": 1.0
+    },
+    "projects.team": {
+     "correct": 3,
+     "total": 3,
+     "rate": 1.0
+    },
+    "stuffing.copied_requirements": {
+     "correct": 6,
+     "total": 6,
+     "rate": 1.0
+    },
+    "stuffing.duplicate_sections": {
+     "correct": 6,
+     "total": 6,
+     "rate": 1.0
+    },
+    "stuffing.keyword_section": {
+     "correct": 6,
+     "total": 6,
+     "rate": 1.0
+    },
+    "stuffing.repeated_lines": {
+     "correct": 6,
+     "total": 6,
+     "rate": 1.0
+    },
+    "stuffing.repeated_skills": {
+     "correct": 6,
+     "total": 6,
+     "rate": 1.0
+    },
+    "unlabelled_text_kept": {
+     "correct": 6,
+     "total": 6,
+     "rate": 1.0
+    },
+    "unrecognized_listed.kept": {
+     "correct": 4,
+     "total": 4,
+     "rate": 1.0
+    }
+   }
+  },
+  "notes": [
+   {
+    "file": "heldout_corrupted.pdf",
+    "error": "PdfStreamError"
+   }
+  ]
+ },
+ "errors": [
+  {
+   "resume": "T08",
+   "area": "education",
+   "missed": "Example Community College"
+  },
+  {
+   "resume": "T08",
+   "area": "education",
+   "unexpected": "Some college coursework toward a B.A. in Sociology"
+  },
+  {
+   "resume": "T12",
+   "area": "certifications",
+   "missed": "Cisco Certified Network Associate (CCNA)"
+  },
+  {
+   "resume": "T12",
+   "area": "certifications",
+   "missed": "Cisco Certified Network Professional (CCNP) Enterprise"
+  },
+  {
+   "resume": "T12",
+   "area": "certifications",
+   "unexpected": "Cisco Certified Network Associate (CCNA) — Cisco"
+  },
+  {
+   "resume": "T12",
+   "area": "certifications",
+   "unexpected": "Cisco Certified Network Professional (CCNP) Enterprise — Cisco"
+  }
+ ],
+ "case_errors": [
+  {
+   "case": "F13",
+   "skill": "Node.js",
+   "expected": "project",
+   "got": null,
+   "reason_given": null
+  },
+  {
+   "case": "EH04",
+   "expected": [
+    {
+     "level": "other",
+     "major": "Informatique",
+     "status": "completed",
+     "end": "2020",
+     "gpa": null
+    }
+   ],
+   "got": [
+    {
+     "level": "other",
+     "major": null,
+     "status": "completed",
+     "end": "2020",
+     "gpa": null
+    }
+   ]
+  }
+ ],
+ "pdf_errors": [
+  {
+   "resume": "T01",
+   "area": "education",
+   "missed": "Example Polytechnic Institute"
+  },
+  {
+   "resume": "T01",
+   "area": "skills",
+   "missed": [
+    "Deep Learning"
+   ]
+  },
+  {
+   "resume": "T12",
+   "area": "certifications",
+   "missed": "Cisco Certified Network Associate (CCNA)"
+  },
+  {
+   "resume": "T12",
+   "area": "certifications",
+   "missed": "Cisco Certified Network Professional (CCNP) Enterprise"
+  },
+  {
+   "resume": "T12",
+   "area": "certifications",
+   "unexpected": "Cisco Certified Network Associate (CCNA) — Cisco"
+  },
+  {
+   "resume": "T12",
+   "area": "certifications",
+   "unexpected": "Cisco Certified Network Professional (CCNP) Enterprise — Cisco"
+  },
+  {
+   "resume": "T03",
+   "area": "section",
+   "expected": [
+    "experience",
+    "experience"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T03",
+   "area": "section",
+   "expected": [
+    "education",
+    "education"
+   ],
+   "got": []
+  },
+  {
+   "resume": "T03",
+   "area": "section",
+   "expected": [
+    "skills",
+    "skills"
+   ],
+   "got": []
+  }
+ ],
+ "seconds": 0.112
+}
