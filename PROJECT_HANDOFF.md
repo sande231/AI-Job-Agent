@@ -3780,7 +3780,8 @@ Known limitations and open items for Phase 3G:
   was evaluated.
 - The other six AI features still use the SDK's default retries, and
   their timeouts are not mapped to 504.
-- The deprecated `POST /discovered-jobs/{id}/reanalyze` is still served.
+- The deprecated `POST /discovered-jobs/{id}/reanalyze` and `POST /ai-match`
+  (the old one-step prompt) are still served.
   Remove it once its consumers are checked.
 - The frontend tests failed for the commits `2733d61` … `a6c772c` (engine
   semantics changed before the UI caught up). They pass from `1ca5d52`

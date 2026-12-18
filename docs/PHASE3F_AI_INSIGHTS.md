@@ -14,6 +14,46 @@ resume, the profile, preferences or an application status.
 
 ---
 
+## 0. Audit of the AI paths before Phase 3F
+
+| Path | What it did | Reached from | After 3F |
+|---|---|---|---|
+| One-step job analysis (`analyze_resume_and_job`, via `run_match_analysis`) | Redacted resume + posting → score, verdict, matching/missing skills. Strict validation (`validate_analysis`, `clean_analysis`) and claim checks (`analysis_checks`). Saved on the discovered job | `POST /discovered-jobs/{id}/reanalyze` ("Reanalyze" in job details); `POST /ai-match` (no page since 3E) | Off every page. Both endpoints `deprecated=True`, unchanged and still served. Saved results shown read-only as historical |
+| Profile summary suggestion | Candidate text → one suggested summary | Profile, after confirm | Unchanged |
+| Cover letter and resume suggestions | Application materials | Applications, after confirm | Unchanged |
+| Form answers | Draft answers, sensitive questions left to the user | Applications, after confirm | Unchanged |
+| Interview practice questions | Questions and suggested answers | Interview preparation, after confirm | Unchanged |
+| Thank-you note | Note after an interview (no candidate material) | Interviews, after confirm | Unchanged |
+| One-shot interview preparation | Older combined preparation | `POST /applications/{id}/interview-prep` (deprecated since 3B) | Unchanged |
+
+**Shared pieces, reused by AI career insights rather than duplicated:**
+
+- `_get_client`: the key stays on the server, and its absence is reported
+  as `ai_service_not_configured`.
+- `untrusted_data_message`: data kept apart from instructions.
+- `private_values_for_ai`: the values to remove.
+- `_parse_json_object` and a strict JSON schema.
+- The consent-dialog pattern.
+- The privacy matrix test.
+
+There is no second architecture. Insights reuse these pieces and send
+structured facts instead of resume text.
+
+**Gaps found:**
+
+1. Every AI call used the SDK's default retries, so one failed request
+   could be paid for more than once. Insights now use `max_retries=0`;
+   the other features are unchanged (left for 3G).
+2. Timeouts were reported as 503. Insights now report 504; the others are
+   unchanged.
+3. `/ai-match` still served the old prompt without being marked: it is
+   now `deprecated=True`.
+4. The old analysis sent the redacted resume text, including evidence the
+   user had excluded from matching (as its 3E dialog said). Insights never
+   send excluded skills or ignored evidence.
+
+---
+
 ## 1. Free local explanation (`services/job_explanation.py`)
 
 `explain(match)` turns the engine's result into plain sentences:
@@ -161,7 +201,7 @@ which is cut at 6,000 characters. Ids exist only for this request.
 
 Errors:
 
-- No AI key → `ai_not_configured`.
+- No AI key → `ai_service_not_configured`.
 - Provider out of credits (`insufficient_quota`) → `ai_credits_exhausted`. This mapping applies to every AI feature.
 - Timeout → 504 `ai_service_timeout`.
 - Unusable answer → `ai_response_unusable`.
@@ -209,10 +249,10 @@ mocked cases, 12 of 14 on free-phrasing probes, 2 soft-praise misses).
 
 ## 6. Decision 3: the old one-step AI analysis
 
-- The old flow (`POST /discovered-jobs/{id}/reanalyze`: AI scoring of one
-  job) is **removed from every page**. The "Reanalyze" buttons and notices
+- The old flow (`POST /discovered-jobs/{id}/reanalyze` and `POST /ai-match`:
+  AI scoring of one job) is **removed from every page**. The "Reanalyze" buttons and notices
   are gone.
-- The endpoint is marked `deprecated=True` in the API and **still works
+- Both endpoints are marked `deprecated=True` in the API and **still work
   unchanged**. Its consumers and any migration are to be checked before
   it is removed (not in 3F).
 - **Saved AI analyses are kept and shown read-only:**

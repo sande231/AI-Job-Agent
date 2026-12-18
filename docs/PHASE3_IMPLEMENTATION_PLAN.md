@@ -335,7 +335,8 @@ and `run_baseline.py` re-run, and records the before and after numbers in
      [PHASE3F_PRIVACY_AND_COST.md](PHASE3F_PRIVACY_AND_COST.md) and
      [PHASE3F_EVALUATION.md](PHASE3F_EVALUATION.md).
    - Open for 3G:
-     - remove the deprecated endpoint once its consumers are checked;
+     - remove the deprecated endpoints (`reanalyze`, `/ai-match`) once
+       their consumers are checked;
      - `max_retries=0` and timeout mapping for the other AI features;
      - experience reading for career changers (FC09);
      - a fresh dataset to compare D2/D5 against D4.
