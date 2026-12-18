@@ -1202,13 +1202,14 @@ def _read_location(posting, conflicts):
 
     for start, end, line in posting.sentences:
         sentence = posting.text[start:end]
-        ev = None
+        noted = []
 
         def note(rule):
-            # Evidence for one fact, named by its own rule.
-            nonlocal ev
+            # Evidence for one fact, named by its own rule (a sentence that
+            # states several facts is listed once per fact).
             found = _ev(posting.text, start, end, line, rule)
-            ev = ev or found
+            if all(item["rule"] != rule for item in noted):
+                noted.append(found)
             return found
 
         if (_REMOTE.search(sentence) and not _NOT_REMOTE.search(sentence)
@@ -1265,8 +1266,7 @@ def _read_location(posting, conflicts):
             students = _STUDENTS_ONLY.search(sentence)
             if students:
                 restrictions.append({"kind": "students", "value": students.group(1), "evidence": note("student_restriction")})
-        if ev:
-            evidence.append(ev)
+        evidence.extend(noted)
 
     # "Hybrid (3 days in office)" is one arrangement; Onsite stays only when
     # the posting says on-site in so many words (as in Phase 3C).

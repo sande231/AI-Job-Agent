@@ -293,7 +293,7 @@
      "absent": "1/1"
     }
    },
-   "evidence_exact": "214/214"
+   "evidence_exact": "224/224"
   },
   "snippets": {
    "alternatives": {
@@ -862,7 +862,7 @@
      "absent": "1/1"
     }
    },
-   "evidence_exact": "182/182"
+   "evidence_exact": "192/192"
   },
   "snippets": {
    "alternatives": {
@@ -1083,7 +1083,7 @@
       "absent": "0/0"
      }
     },
-    "evidence_exact": "23/23"
+    "evidence_exact": "24/24"
    },
    "salary": {
     "cases_fully_correct": "10/10",

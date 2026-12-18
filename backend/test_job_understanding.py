@@ -185,6 +185,12 @@ def test_each_location_fact_names_its_own_rule():
     assert location["restrictions"][0]["evidence"]["rule"] == "state_restriction"
 
 
+def test_a_sentence_with_several_location_facts_lists_each_fact():
+    location = read("This role is onsite in Berlin; relocation support is available.")["location"]
+    assert [item["rule"] for item in location["evidence"]] == ["onsite", "relocation"]
+    assert location["evidence"][0]["quote"] == location["evidence"][1]["quote"]
+
+
 def test_a_group_keeps_the_heading_it_sat_under():
     group = read("Requirements:\n- Experience with Spark or Databricks")["groups"][0]
     assert group["evidence"]["heading"] == "Requirements"
