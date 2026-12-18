@@ -772,6 +772,30 @@ def _file_details(file_info, now):
     }
 
 
+_SAME_RECORD_FIELDS = {
+    "experience": ("title", "organization", "start", "end", "current"),
+    "projects": ("name",),
+    "education": ("degree", "field_of_study", "school", "end"),
+    "certifications": ("name",),
+}
+
+
+def same_record(kind, new, entry):
+    """
+    True when two structured records name the same thing on every key
+    field (title, organization and dates; project or certification name;
+    degree, field, school and end): the line was already added.
+    """
+    if new.get("legacy_text") or entry.get("legacy_text"):
+        return False
+    fields = _SAME_RECORD_FIELDS[kind]
+    def norm(value):
+        return re.sub(r"\W+", " ", str(value or "")).strip().lower()
+    if not norm(new.get(fields[0])):
+        return False
+    return all(norm(new.get(field)) == norm(entry.get(field)) for field in fields)
+
+
 def save_first_resume(resume_text, extracted, file_info=None):
     """No profile yet: save the extracted values directly."""
     now = now_utc()
@@ -789,6 +813,20 @@ def save_first_resume(resume_text, extracted, file_info=None):
     }
     values["updated_at"] = now
     values["ai_profile_updated_at"] = now
+
+    # Phase 3D: every degree and every earned certification the resume
+    # names is kept as its own record (the old single education line kept
+    # only the first). Experience and projects stay as the resume's lines.
+    structured = extracted.get("records") or {}
+    for kind in ("education", "certifications"):
+        found = structured.get(kind) or []
+        if kind == "education" and len(found) < 2:
+            continue
+        if found:
+            entries = [_import_entry(kind, item["line"], extracted) for item in found]
+            values[records.ENTRY_COLUMNS[kind]] = entries
+            values.update(records.derived_fields(kind, entries))
+            values["field_sources"][kind] = SOURCE_RESUME
 
     upsert_resume_profile(values)
 
@@ -909,6 +947,16 @@ def import_changes(extracted):
                 source = by_line.get(item["text"])
                 if source:
                     item["details"] = source["details"]
+                    # The same record saved earlier as a structured entry
+                    # (from this resume line, e.g. "Add to profile") is not new.
+                    if item["match"] != "exact":
+                        same = next((e for e in entries if same_record(kind, source["entry"], e)), None)
+                        if same is not None:
+                            item["match"] = "exact"
+                            item["recommended"] = False
+                            item["existing"] = {"id": same.get("id"), "title": records.record_title(kind, same),
+                                                "text": item["existing"]["text"] if item.get("existing") else item["text"]}
+                            item["duplicate_of"] = item["existing"]["text"]
 
     return {"fields": fields, "skills": skills, "kept": kept, "unchanged": unchanged, "items": items}
 

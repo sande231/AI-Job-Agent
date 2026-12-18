@@ -500,11 +500,12 @@
   }
 
   .evidence-totals li {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
   }
 
-  .evidence-total-note {
-    grid-column: 1 / -1;
+  .evidence-total-label {
+    font-weight: 600;
   }
 
   .evidence-counts {

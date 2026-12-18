@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { AlertCircle, Check, ChevronDown, EyeOff, FileSearch, Plus, RotateCcw, Search, Undo2 } from "lucide-react";
 
-import { apiRequest, getErrorMessage } from "../../api";
+import { apiRequest, getErrorMessage, isHttpStatus } from "../../api";
 import {
   EVIDENCE_TABS,
   PROJECT_FILTERS,
@@ -24,6 +24,7 @@ import {
   rowTitle,
   skillFilterCounts,
   skillSourceText,
+  skillSummaryText,
   teamText,
   timelineFilterCounts,
   totalRows,
@@ -36,6 +37,9 @@ import Disclosure from "../ui/Disclosure";
 import EmptyState from "../ui/EmptyState";
 import LoadingSkeleton from "../ui/LoadingSkeleton";
 
+
+// Marks "nothing read yet" (a profile version is a number).
+const NOT_LOADED = Symbol("not loaded");
 
 // Skills shown before "Show all" (a long list stays quick to scan).
 const FIRST_SKILLS = 40;
@@ -90,7 +94,7 @@ function SkillRow({ skill }) {
         <ChevronDown size={16} aria-hidden="true" className="evidence-chevron" />
         <span className="evidence-skill-name">{skill.name}</span>
         <span className={`evidence-support support-${skill.support}`}>{skill.support_label}</span>
-        <span className="evidence-skill-summary">{skill.summary.join(" · ")}</span>
+        {skillSummaryText(skill) && <span className="evidence-skill-summary">{skillSummaryText(skill)}</span>}
       </button>
       <div id={id} className="evidence-skill-body" hidden={!open}>
         {skill.evidence.length > 0 && (
@@ -541,8 +545,11 @@ function EvidenceSection({ profile, active, onChanged, onOpen, api = apiRequest,
   const [tab, setTab] = useState(initialTab);
   const [busy, setBusy] = useState("");
   const [notice, setNotice] = useState({ message: "", error: "" });
-  const loadedFor = useRef(initialEvidence ? profile?.version : undefined);
+  // The profile version the shown reading belongs to (a new upload or
+  // edit changes the version, and the section reads again when opened).
+  const loadedFor = useRef(initialEvidence ? profile?.version : NOT_LOADED);
   const version = profile?.version;
+  const hasProfile = Boolean(profile);
 
   const load = useCallback(async () => {
     setState((current) => ({ ...current, status: current.evidence ? "refreshing" : "loading", error: "" }));
@@ -550,15 +557,16 @@ function EvidenceSection({ profile, active, onChanged, onOpen, api = apiRequest,
       const evidence = await api("/profile/evidence");
       setState({ status: "ready", evidence, error: "" });
     } catch (error) {
-      setState((current) => ({ ...current, status: "error", error: getErrorMessage(error) }));
+      if (isHttpStatus(error, 404)) setState({ status: "ready", evidence: null, error: "", noProfile: true });
+      else setState((current) => ({ ...current, status: "error", error: getErrorMessage(error) }));
     }
   }, [api]);
 
   useEffect(() => {
-    if (!active || loadedFor.current === version) return;
+    if (!active || !hasProfile || loadedFor.current === version) return;
     loadedFor.current = version;
     load();
-  }, [active, version, load]);
+  }, [active, hasProfile, version, load]);
 
   const post = async (key, path, body) => {
     setBusy(key);
@@ -603,6 +611,20 @@ function EvidenceSection({ profile, active, onChanged, onOpen, api = apiRequest,
       )}
     </header>
   );
+
+  if (!profile || state.noProfile) {
+    return (
+      <section className="profile-section-card evidence-section" aria-labelledby="evidence-title">
+        {header}
+        <EmptyState
+          icon={FileSearch}
+          title="No resume to read yet"
+          description="Upload a PDF resume in the Resume section. It is read on this computer, and this section then shows which skills, roles, projects and dates it contains."
+          action={onOpen && <Button variant="primary" onClick={() => onOpen("resume")}>Go to Resume</Button>}
+        />
+      </section>
+    );
+  }
 
   if (!evidence) {
     return (

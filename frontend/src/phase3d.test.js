@@ -22,6 +22,7 @@ import {
   rowKindText,
   sanitizeSkillFilter,
   skillFilterCounts,
+  skillSummaryText,
   teamText,
   timelineFilterCounts,
   totalRows,
@@ -66,6 +67,11 @@ test("3D: skill filters group by kind of support and never invent one", () => {
   assert.equal(sanitizeSkillFilter("<script>"), "all");
   assert.equal(repeatedText({ repeated: 20 }), "Appears 20 times in the resume; counted once.");
   assert.equal(repeatedText({ repeated: null }), "");
+  // The badge is not repeated beside itself.
+  const kubernetes = RICH.skills.find((skill) => skill.name === "Kubernetes");
+  assert.equal(skillSummaryText(kubernetes), "");
+  const java = RICH.skills.find((skill) => skill.name === "Java");
+  assert.equal(skillSummaryText(java), "Used in teaching (1 role) · Listed in your resume");
 });
 
 test("3D: timeline kinds, part-time as written, overlaps and filters", () => {
@@ -165,7 +171,9 @@ test("3D view: projects, education and certifications", () => {
   const certifications = text(render(RICH, "certifications"));
   assert.match(certifications, /Preparing for the Kubernetes CKAD exam/);
   assert.match(certifications, /Kubernetes CKAD Preparing for the exam/);
-  assert.equal((render(RICH, "certifications").match(/Add to profile/g) || []).length, 1);
+  // The earned certification was saved by the first upload; the others are never offered.
+  assert.equal((render(RICH, "certifications").match(/Add to profile/g) || []).length, 0);
+  assert.match(certifications, /AWS Certified Cloud Practitioner Earned 2024 In your profile/);
 });
 
 test("3D view: needs a look, with ignored items kept apart and undoable", () => {
@@ -184,6 +192,10 @@ test("3D view: empty, little text and loading states", () => {
   assert.match(little, /Enter education/);
   const loading = renderToHtml(Section, { profile: { version: 1 }, active: false, api: noApi });
   assert.match(text(loading), /Reading your saved resume/);
+  // No profile at all: explained without any request.
+  const none = renderToHtml(Section, { profile: null, active: true, api: noApi, onOpen: () => {} });
+  assert.match(text(none), /No resume to read yet/);
+  assert.match(text(none), /Go to Resume/);
 });
 
 // ---------------------------------------------------------------- source rules

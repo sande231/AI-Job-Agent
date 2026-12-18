@@ -38,6 +38,12 @@ RESUME = [
 ]
 
 
+def with_role(lines, role):
+    """The resume with one more role at the top of its EXPERIENCE section."""
+    at = lines.index("EXPERIENCE") + 1
+    return lines[:at] + [role] + lines[at:]
+
+
 def evidence(client):
     response = client.get("/profile/evidence")
     assert response.status_code == 200, response.text
@@ -151,13 +157,41 @@ def test_year_only_roles_are_added_without_invented_months(client):
     assert added["summary"].startswith("Dates on the resume: 2019 - 2022.")
 
 
-def test_only_earned_certifications_can_be_added(client):
+def test_only_earned_certifications_are_saved_or_can_be_added(client):
     upload(client, RESUME)
     certs = {c["name"]: c for c in evidence(client)["certifications"]}
     assert certs["Google Data Analytics Certificate"]["status"] == "earned"
     assert certs["AWS"]["status"] == "exam_prep"
+    # The first upload saves the earned certification as a record; the
+    # exam being prepared is never saved or offered as earned.
+    saved = client.get("/profile").json()["certification_entries"]
+    assert [entry["name"] for entry in saved] == ["Google Data Analytics Certificate"]
+    assert certs["Google Data Analytics Certificate"]["in_profile"] == "exact"
+    assert certs["Google Data Analytics Certificate"]["can_add"] is False
+    assert add(client, certs["Google Data Analytics Certificate"]["id"]).status_code == 409
     assert add(client, certs["AWS"]["id"]).status_code == 404
-    assert add(client, certs["Google Data Analytics Certificate"]["id"]).status_code == 200
+
+
+def test_first_upload_keeps_every_degree_as_its_own_record(client):
+    upload(client, RICH_RESUME)
+    entries = client.get("/profile").json()["education_entries"]
+    assert [(e["degree"], e["field_of_study"], e["status"]) for e in entries] == [
+        ("M.S.", "Data Science", "in_progress"), ("B.S.", "Computer Science", "completed"),
+    ]
+    assert entries[0]["end"] == "2027-05"
+
+
+def test_a_record_added_from_the_resume_is_not_offered_again_on_reupload(client):
+    upload(client, RICH_RESUME)
+    role = next(row for row in evidence(client)["timeline"] if row["title"] == "Software Engineer")
+    assert add(client, role["id"]).status_code == 200
+    upload(client, with_role(RICH_RESUME, "Volunteer Tutor, Example Public Library, Jan 2025 - Present"))
+    items = client.get("/profile/resume-import").json()["items"]
+    engineer = next(i for i in items["experience"] if i["text"].startswith("Software Engineer"))
+    assert engineer["match"] == "exact" and engineer["recommended"] is False
+    tutor = next(i for i in items["experience"] if i["text"].startswith("Volunteer Tutor"))
+    assert tutor["match"] is None and tutor["details"]["kind_label"] == "Volunteer work"
+    assert all(i["match"] == "exact" for i in items["education"] + items["certifications"])
 
 
 def test_a_corrected_profile_record_wins_in_the_timeline(client):
@@ -213,7 +247,7 @@ def test_upload_proposes_records_with_details_and_skips_interests(client):
     assert "Rust" not in profile["skills"]  # only an interest
     assert "Kubernetes" in profile["skills"]  # the candidate's own keyword list is kept
     assert profile["experience"][0].startswith("Data Analyst, Example Grocers")
-    second = upload(client, RESUME + ["Volunteer Tutor, Example Library, Jan 2024 - Present"])
+    second = upload(client, with_role(RESUME, "Volunteer Tutor, Example Library, Jan 2024 - Present"))
     assert second.status_code == 200
     review_body = client.get("/profile/resume-import").json()
     experience = review_body["items"]["experience"]

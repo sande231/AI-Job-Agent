@@ -3,7 +3,7 @@
   "reader": "phase3d",
   "split": "dev",
   "resumes": 20,
-  "rules_version": "3d.2",
+  "rules_version": "3d.3",
   "plain_text": {
    "sections": {
     "tp": 82,
@@ -771,7 +771,7 @@
   "reader": "phase3d",
   "split": "heldout",
   "resumes": 12,
-  "rules_version": "3d.2",
+  "rules_version": "3d.3",
   "plain_text": {
    "sections": {
     "tp": 48,

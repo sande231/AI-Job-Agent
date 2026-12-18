@@ -63,6 +63,11 @@ export function filterEvidenceSkills(skills = [], filter = "all", query = "") {
   return skills.filter((skill) => (wanted === "all" || skill.support === wanted) && (!text || skill.name.toLowerCase().includes(text)));
 }
 
+// The lines beside a skill's badge, without repeating the badge itself.
+export function skillSummaryText(skill) {
+  return (skill?.summary || []).filter((line) => line !== skill.support_label).join(" · ");
+}
+
 // "Appears 20 times; counted once" - never a judgement about the person.
 export function repeatedText(skill) {
   return skill?.repeated > 1 ? `Appears ${skill.repeated} times in the resume; counted once.` : "";

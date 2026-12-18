@@ -36,7 +36,7 @@ import re
 from services import resume_dates
 from services.skill_catalog import CATEGORY, skill_mentions
 
-RULES_VERSION = "3d.2"
+RULES_VERSION = "3d.3"
 
 # ---------------------------------------------------------------------------
 # Section headings
@@ -312,6 +312,9 @@ def classify_experience(title, header_text, section_kind):
         return "internship"
     if re.search(r"\bbootcamp\b|\b(?:student|trainee)\b", title_text) and not re.search(r"\b(?:assistant|worker|employee|ambassador)\b", title_text):
         return "training"
+    # "Volunteer Tutor": unpaid help, whatever the task (rules 3d.3).
+    if re.search(r"\bvolunteer(?:ed|ing)?\b", title_text):
+        return "volunteer"
     if re.search(r"\bteaching assistant\b|\btutor\b|\bgrader\b|\binstructor\b|\blecturer\b", title_text) or section_kind == "teaching":
         return "teaching"
     if re.search(r"\bresearch(?:er)?\b|\bpostdoc|\blab (?:member|assistant)\b", title_text) or section_kind == "research":
