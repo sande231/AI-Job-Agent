@@ -129,6 +129,10 @@ def _looks_like_skill_list(text):
 # Lines
 # ---------------------------------------------------------------------------
 
+_INLINE_HEADING = re.compile(r"^\s*([A-Za-z][A-Za-z &/]{1,40}?)\s*:\s+(\S.*)$")
+_CONTACT = re.compile(r"@|https?://|www\.|linkedin\.com|github\.com|\(\d{3}\)|\b\d{3}[ .-]\d{3}[ .-]\d{4}\b", re.IGNORECASE)
+
+
 class Line:
     __slots__ = ("index", "start", "end", "raw", "text", "indented", "bullet")
 
@@ -188,6 +192,8 @@ ACTION_WORDS = {
     "lead", "conducted", "coded", "programmed", "researched", "studied", "completed", "took", "answered",
     "i", "our", "we", "my", "the", "a", "an", "this", "these", "currently", "also",
 }
+
+_AT = re.compile(r"^(?P<title>[A-Z][^,|]{1,60}?)\s+at\s+(?P<org>[A-Z][^|]*)$")
 
 # Strong separators between title, organization, place and dates.
 _STRONG = re.compile(r"\s+[|·•]\s+|\s+[—–]\s+|\s+-\s+|\s{3,}|\t+")
@@ -259,6 +265,9 @@ def split_header(text, reference):
     rest = _STATUS_IN_PARENS.sub("", rest)
     rest = re.sub(r"^part[- ]time\s+", "", rest.strip(), flags=re.IGNORECASE)
     parts = [_tidy(p) for p in _STRONG.split(rest) if _tidy(p)]
+    at = _AT.match(parts[0]) if parts else None
+    if at and _title_like(at.group("title")):
+        parts = [at.group("title"), _tidy(at.group("org"))] + parts[1:]
     if not parts:
         return {"title": None, "organization": None, "dates": found, "part_time": part_time, "markers": markers}
     if len(parts) == 1 or ("," in parts[0] and not ORG_WORDS.search(parts[0].split(",")[0])):
@@ -475,6 +484,18 @@ class _Reader:
         current = None
         for line in content[1:]:
             kind = heading_kind(line.raw)
+            # "Skills: Python, SQL" starts a section only in a resume written
+            # that way (no standalone heading open); inside a section,
+            # "Languages:" or "Minor:" is just a label.
+            inline_style = current is None or current.get("inline")
+            inline = None if kind or not inline_style else _INLINE_HEADING.match(line.raw)
+            if inline and heading_kind(inline.group(1)) not in (None, "unknown") and inline.group(2).strip():
+                kind = heading_kind(inline.group(1))
+                current = {"heading": clean_heading(inline.group(1)), "kind": kind, "line": line, "lines": [],
+                           "inline": True}
+                self.sections.append(current)
+                current["lines"].append(Line(line.index, line.start + inline.start(2), line.raw[inline.start(2):]))
+                continue
             if kind:
                 current = {"heading": clean_heading(line.text), "kind": kind, "line": line, "lines": []}
                 self.sections.append(current)
@@ -532,7 +553,7 @@ class _Reader:
 
     def _line_kind(self, line):
         text = line.text
-        if line.bullet or line.indented:
+        if line.bullet or line.indented or _CONTACT.search(text):
             return None
         dates = resume_dates.find_date_range(text, self.reference)
         if dates and _title_like(text) and not _DEGREE.search(text):
@@ -568,6 +589,9 @@ class _Reader:
         if date_only:
             return False
         if found and (ROLE_WORDS.search(text) or _STRONG.search(text) or "," in text):
+            return True
+        at = _AT.match(text)
+        if at and _title_like(at.group("title")):
             return True
         has_separator = bool(_STRONG.search(text) or "," in text)
         first = _STRONG.split(text)[0].split(",")[0]
@@ -656,7 +680,7 @@ class _Reader:
         current = None
         for line in section["lines"]:
             text, offset = line.content()
-            starts_new = current is None or not (line.indented or _is_continuation(text))
+            starts_new = current is None or not (line.indented or _is_continuation(text) or project_title(text)[0] is None)
             if starts_new:
                 current = {"line": line, "text": text, "offset": offset, "more": []}
                 projects.append(current)
@@ -667,7 +691,7 @@ class _Reader:
 
     def _finish_project(self, section, project, hackathon):
         text, offset = project["text"], project["offset"]
-        title, rest, rest_offset, qualifiers = project_title(text)
+        title, rest, rest_offset, qualifiers, title_source = project_title(text)
         everything = " ".join([text] + [t for t, _ in project["more"]])
         category = project_category(qualifiers + " " + everything, hackathon)
         team = project_team(everything)
@@ -684,7 +708,8 @@ class _Reader:
             if item["credited"] and item["skill"] not in technologies:
                 technologies.append(item["skill"])
         self.projects.append({
-            "id": record_id("project", title, None, None), "title": title, "category": category,
+            "id": record_id("project", title, None, None), "title": title, "title_source": title_source,
+            "category": category,
             "category_label": PROJECT_CATEGORY_LABELS[category], "team": team, "technologies": technologies,
             "dates_text": found["original"] if found else None, "description": rest.strip() if rest else "",
             "details": [t for t, _ in project["more"]], "section": section["heading"],
@@ -733,8 +758,13 @@ class _Reader:
             return None
         institution = _institution(text)
         major = _major(text, degree_match) if level not in ("high_school",) else None
+        degree_text = None
+        if degree_match is not None:
+            named = _DEGREE_NAMES.match(text[degree_match.start():])
+            degree_text = (named.group(0) if named else degree_match.group(0)).strip(" ,")
         entry = {
             "id": None, "institution": institution, "level": level or "other", "level_label": None, "major": major,
+            "degree_text": degree_text,
             "status": "unknown", "end": None, "gpa": None, "minor": None, "dates_text": None,
             "section": section["heading"], "quote": text.strip(), "start_offset": offset, "coursework": [],
             "_found": None, "_text": text,
@@ -920,7 +950,9 @@ def project_title(text):
     match = _TITLE_SEPARATOR.search(working)
     if match and len(re.sub(r"\([^)]*\)", "", working[: match.start()]).split()) <= 8:
         title, rest, rest_offset = working[: match.start()], working[match.end():], offset_shift + match.end()
+        title_source = "separator"
     else:
+        title_source = "connector"
         connector = re.search(r"\s+(?:in|for|with|using|built with|written in)\s+", working)
         if connector and len(working[: connector.start()].split()) <= 6:
             title, rest, rest_offset = working[: connector.start()], working[connector.start():], offset_shift + connector.start()
@@ -936,7 +968,9 @@ def project_title(text):
     # name follows a generic label.
     if prefix and not title and rest:
         return project_title(rest)
-    return title or None, rest, rest_offset, qualifiers
+    if not title:
+        title_source = None
+    return title or None, rest, rest_offset, qualifiers, title_source
 
 
 def project_category(text, hackathon):

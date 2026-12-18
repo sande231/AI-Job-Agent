@@ -324,7 +324,7 @@ class SkillDecision(_Section):
 class ImportItemDecision(_Section):
     """Add one record found in the new resume (education, experience, project)."""
 
-    field: Literal["education", "experience", "projects"]
+    field: Literal["education", "experience", "projects", "certifications"]
     key: str
 
     @field_validator("key", mode="before")
@@ -362,3 +362,34 @@ class ResumeImportDecision(_Section):
             raise ValueError("contains a field that a resume cannot change")
 
         return value
+
+
+class EvidenceReviewDecision(_Section):
+    """Confirm or ignore one item of the Resume understanding view (Phase 3D)."""
+
+    item: str
+    decision: Literal["confirmed", "ignored", "undo"]
+
+    @field_validator("item", mode="before")
+    @classmethod
+    def check_item(cls, value):
+        from services.candidate_evidence import valid_item_id
+
+        text = _clean_text(value, 100)
+        if text is None or not valid_item_id(text):
+            raise ValueError("is not a known item")
+        return text
+
+
+class EvidenceAddRecord(_Section):
+    """Add one record found in the saved resume to the profile (Phase 3D)."""
+
+    item: str
+
+    @field_validator("item", mode="before")
+    @classmethod
+    def check_item(cls, value):
+        text = _clean_text(value, 64)
+        if text is None or not re.fullmatch(r"(?:experience|project|education|certification):[0-9a-f]{12}", text):
+            raise ValueError("is not a known record")
+        return text

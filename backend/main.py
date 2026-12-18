@@ -104,8 +104,13 @@ from services.candidate_profile import (
     save_first_resume,
     save_profile_section,
     save_v2_section,
+    EvidenceItemNotFound,
+    EvidenceRecordAlreadyInProfile,
+    add_evidence_record,
+    review_evidence_item,
 )
-from models.profile_edit import SECTION_MODELS, PersonalSection, ResumeImportDecision
+from services.candidate_evidence import candidate_evidence
+from models.profile_edit import SECTION_MODELS, EvidenceAddRecord, EvidenceReviewDecision, PersonalSection, ResumeImportDecision
 from models.profile_records import V2_SECTION_MODELS, SummarySuggestionRequest
 from services.claim_guard import guard_lines, guard_personal_claims, replacement_warning
 from services.ai_candidate import private_values_for_ai
@@ -830,6 +835,72 @@ def remove_profile_resume(confirm: bool = False, expected_version: int = EXPECTE
         "message": "The resume text was removed. Your profile fields were not changed.",
         "profile": public_profile(load_candidate_profile()),
     }
+
+
+@app.get("/profile/evidence")
+def profile_evidence():
+    """
+    Resume understanding (Phase 3D): what the saved resume and the profile
+    show - skills with the exact words that support them, the experience
+    timeline with durations, education, projects, certifications and the
+    items that need a look. Read on this server from the saved text: no
+    AI call, nothing sent anywhere, nothing stored. Reads only.
+    """
+    saved = load_candidate_profile()
+
+    if saved is None:
+        raise NotFoundError(
+            "No resume profile yet. Upload a PDF resume to create one.",
+            code="profile_not_found",
+        )
+
+    return candidate_evidence(saved)
+
+
+@app.post("/profile/evidence/review")
+def review_profile_evidence(body: EvidenceReviewDecision, expected_version: int = EXPECTED_VERSION):
+    """
+    Confirm or ignore one item of the Resume understanding view, or undo
+    that choice. Only the item id and the choice are stored. An ignored
+    item stays ignored when the same resume is read again. Never calls
+    the AI and never changes the profile's facts.
+    """
+    if load_candidate_profile() is None:
+        raise NotFoundError("No resume profile yet.", code="profile_not_found")
+
+    try:
+        review_evidence_item(body.item, body.decision, expected_version)
+    except ProfileVersionConflict:
+        raise profile_changed_elsewhere()
+
+    return {"message": "Saved.", "evidence": candidate_evidence(load_candidate_profile()),
+            "profile": public_profile(load_candidate_profile())}
+
+
+@app.post("/profile/evidence/add")
+def add_profile_evidence(body: EvidenceAddRecord, expected_version: int = EXPECTED_VERSION):
+    """
+    Add one record found in the saved resume (a role, project, education
+    entry or earned certification) to the profile as a new record. Existing
+    records are never changed or merged; one already in the profile word
+    for word is refused (409). The record can be edited afterwards like
+    any other.
+    """
+    if load_candidate_profile() is None:
+        raise NotFoundError("No resume profile yet.", code="profile_not_found")
+
+    try:
+        kind = add_evidence_record(body.item, expected_version)
+    except EvidenceItemNotFound:
+        raise NotFoundError("That record is no longer in your saved resume.", code="evidence_item_not_found")
+    except EvidenceRecordAlreadyInProfile:
+        raise ConflictError("This record is already in your profile, or the list is full.", code="evidence_record_exists")
+    except ProfileVersionConflict:
+        raise profile_changed_elsewhere()
+
+    return {"message": "Added to your profile. You can edit it like any other record.", "kind": kind,
+            "evidence": candidate_evidence(load_candidate_profile()),
+            "profile": public_profile(load_candidate_profile())}
 
 
 @app.post("/profile/summary/suggest")
@@ -1838,7 +1909,9 @@ def upload_resume(
     if not resume_text.strip():
         raise BadRequestError(
             "No text could be found in this PDF. If it is a scanned "
-            "image, export your resume from a word processor instead.",
+            "image, export your resume from a word processor instead. "
+            "Scanned pages cannot be read here (no text recognition is used), "
+            "but you can enter your details by hand in Profile & Resume.",
             code="empty_resume",
         )
 

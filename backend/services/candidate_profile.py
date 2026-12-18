@@ -338,7 +338,7 @@ def load_candidate_profile():
 EXTRA_COLUMNS = (
     "education_entries", "experience_entries", "project_entries",
     "certification_entries", "skill_meta", "resume_filename",
-    "resume_uploaded_at", "resume_file_size",
+    "resume_uploaded_at", "resume_file_size", "evidence_review",
 )
 
 
@@ -712,6 +712,8 @@ def remove_resume(expected_version):
         "resume_filename": None,
         "resume_uploaded_at": None,
         "resume_file_size": None,
+        # Review choices belong to the removed text (Phase 3D).
+        "evidence_review": {},
         "updated_at": now,
         "ai_profile_updated_at": now,
     }, expected_version=expected_version)
@@ -723,19 +725,42 @@ def remove_resume(expected_version):
 # ---------------------------------------------------------
 
 def extract_profile_from_resume(resume_text):
-    """Only the fields a resume can provide, cleaned. Nothing guessed."""
+    """
+    Only the fields a resume can provide, cleaned. Nothing guessed.
+
+    Phase 3D: records come from the resume reading (one line per record,
+    in the resume's own words) plus "records", the same records in the
+    profile's structured form for the import review. Skills mentioned only
+    as an interest, a plan, something being learned, a negation or a
+    team's tool are not proposed. The old keyword-line readers are used
+    only when the reading finds no records at all.
+    """
+    from services.candidate_evidence import profile_skills_from_resume, resume_records
+    from services.resume_understanding import understand_resume
+
     basic = extract_basic_profile(resume_text)
+    understanding = understand_resume(resume_text)
+    structured = resume_records(understanding)
+
+    education = structured["education"][0]["line"] if structured["education"] else basic["education"]
+    experience = [item["line"] for item in structured["experience"]] or extract_experience(resume_text)
+    projects = [item["line"] for item in structured["projects"]] or extract_projects(resume_text)
 
     extracted = normalize_profile({
         "name": basic["name"],
-        "education": basic["education"],
-        "skills": detect_skills(resume_text),
-        "experience": extract_experience(resume_text),
-        "projects": extract_projects(resume_text),
+        "education": education,
+        "skills": profile_skills_from_resume(resume_text, understanding) if resume_text.strip() else detect_skills(resume_text),
+        "experience": experience,
+        "projects": projects,
         **extract_contact_info(resume_text),
     })
 
-    return {field: extracted[field] for field in EXTRACTED_FIELDS}
+    result = {field: extracted[field] for field in EXTRACTED_FIELDS}
+    result["records"] = {
+        kind: [{"line": item["line"], "entry": item["entry"], "details": item["details"]} for item in items]
+        for kind, items in structured.items()
+    }
+    return result
 
 
 def _file_details(file_info, now):
@@ -860,13 +885,30 @@ def import_changes(extracted):
 
     # Records (education, experience, projects): new ones can be added one
     # by one; current records are never removed or changed by an import.
+    # Phase 3D: when the upload carries structured records, every record
+    # is offered (not only the first education line), with its details.
     items = {}
-    for kind in ("education", "experience", "projects"):
-        lines = extracted.get(kind)
-        if isinstance(lines, str):
-            lines = [lines]
+    structured = extracted.get("records") or {}
+    for kind in ("education", "experience", "projects", "certifications"):
+        found = structured.get(kind)
+        if found is not None:
+            lines = [item["line"] for item in found]
+        elif kind == "certifications":
+            continue
+        else:
+            lines = extracted.get(kind)
+            if isinstance(lines, str):
+                lines = [lines]
         entries, _ = records.entries_for(profile, kind)
         items[kind] = records.import_items(kind, lines or [], entries)
+        if found is not None:
+            by_line = {}
+            for item in found:
+                by_line.setdefault(item["line"], item)
+            for item in items[kind]:
+                source = by_line.get(item["text"])
+                if source:
+                    item["details"] = source["details"]
 
     return {"fields": fields, "skills": skills, "kept": kept, "unchanged": unchanged, "items": items}
 
@@ -949,7 +991,7 @@ def apply_import(
             entries = update[column]
         else:
             entries, _ = records.entries_for(profile, kind)
-        entries = list(entries) + [records.new_legacy_entry(kind, item["text"]) for item in picked]
+        entries = list(entries) + [_import_entry(kind, item["text"], extracted) for item in picked]
         update[column] = entries
         update.update(records.derived_fields(kind, entries))
         sources[kind] = sources.get(kind) or SOURCE_RESUME
@@ -997,6 +1039,17 @@ def apply_import(
     return applied
 
 
+def _import_entry(kind, line, extracted):
+    """The structured record for an accepted line when the upload has one, else the line as written."""
+    for item in (extracted.get("records") or {}).get(kind) or []:
+        if item["line"] == line:
+            from models.profile_records import new_entry_id
+
+            prefix = {"education": "edu", "experience": "exp", "projects": "prj", "certifications": "cert"}[kind]
+            return {**item["entry"], "id": new_entry_id(prefix)}
+    return records.new_legacy_entry(kind, line)
+
+
 def _entry_has_details(kind, entry):
     keys = {
         "education": ("school", "degree", "field_of_study"),
@@ -1004,3 +1057,86 @@ def _entry_has_details(kind, entry):
         "projects": ("name",),
     }[kind]
     return any(entry.get(key) for key in keys)
+
+
+# ---------------------------------------------------------
+# Resume understanding (Phase 3D): review choices and "Add to profile"
+# ---------------------------------------------------------
+
+def is_plain_resume_line(kind, entry):
+    """A record that is only a line kept from a resume (no details entered)."""
+    return bool(entry.get("legacy_text")) and not _entry_has_details(kind, entry)
+
+
+class EvidenceItemNotFound(Exception):
+    """The item is not in the current resume reading."""
+
+
+class EvidenceRecordAlreadyInProfile(Exception):
+    """The record is already in the profile word for word."""
+
+
+def review_evidence_item(item_id, decision, expected_version):
+    """Store one confirm/ignore choice (an item id, never resume text)."""
+    from services.candidate_evidence import review_after
+
+    row = get_resume_profile_from_db()
+    review = review_after((row or {}).get("evidence_review") or {}, item_id, decision, now_utc())
+    upsert_resume_profile({"evidence_review": review, "updated_at": now_utc()}, expected_version=expected_version)
+
+
+def add_evidence_record(item_id, expected_version):
+    """
+    Add one record found in the saved resume to the profile, as its own
+    structured record. Existing records are never changed or merged; a
+    record already in the profile word for word is refused. Returns the
+    kind ("education", "experience", "projects", "certifications").
+    """
+    from services.candidate_evidence import resume_records
+    from services.resume_understanding import understand_resume
+
+    profile, sources, _, resume_text = _stored_state()
+    found = None
+    for kind, items in resume_records(understand_resume(resume_text)).items():
+        for item in items:
+            if item["source_id"] == item_id:
+                found = (kind, item)
+    if found is None:
+        raise EvidenceItemNotFound(item_id)
+    kind, item = found
+    if ((get_resume_profile_from_db() or {}).get("evidence_review") or {}).get(item_id, {}).get("added"):
+        raise EvidenceRecordAlreadyInProfile(item_id)  # added before (undo the choice to add it again)
+
+    entries, _ = records.entries_for(profile, kind)
+    entries = list(entries)
+    new_entry = _import_entry(kind, item["line"], {"records": {kind: [item]}})
+    exact = [i for i, entry in enumerate(entries) if records.match_record(kind, item["line"], entry) == "exact"]
+    if exact:
+        current = entries[exact[0]]
+        # The same line saved from the resume with no details yet: its
+        # details are filled in, in the same place. A record the user
+        # wrote or edited is never replaced.
+        if not is_plain_resume_line(kind, current) or sources.get(kind) == SOURCE_MANUAL:
+            raise EvidenceRecordAlreadyInProfile(item_id)
+        entries[exact[0]] = {**new_entry, "id": current.get("id") or new_entry["id"]}
+    else:
+        from models.profile_records import LIMITS
+
+        if len(entries) >= LIMITS[kind]:
+            raise EvidenceRecordAlreadyInProfile(item_id)
+        entries.append(new_entry)
+    row = get_resume_profile_from_db() or {}
+    review = dict(row.get("evidence_review") or {})
+    review[item_id] = {"decision": "confirmed", "at": now_utc(), "added": True}
+    sources[kind] = sources.get(kind) or SOURCE_RESUME
+    now = now_utc()
+    update = {
+        records.ENTRY_COLUMNS[kind]: entries,
+        **records.derived_fields(kind, entries),
+        "field_sources": {f: v for f, v in sources.items() if v},
+        "evidence_review": review,
+        "updated_at": now,
+        "ai_profile_updated_at": now,
+    }
+    upsert_resume_profile(update, expected_version=expected_version)
+    return kind

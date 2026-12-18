@@ -44,7 +44,7 @@ UPCOMING_INTERVIEW_DATE = "2030-01-15 10:00:00"
 
 
 def test_all_historical_schemas_are_present():
-    assert len(SCHEMAS) == 8
+    assert len(SCHEMAS) == 9
 
 
 def _columns(connection, table):
@@ -460,6 +460,10 @@ def check_api_reads(client, before, profile_kind):
         assert name in json.dumps(body)
         if profile_kind == "complete":
             assert {"Python", "SQL"} <= set(body["skills"])
+        # Phase 3D: the evidence view reads any older profile (no new data needed).
+        evidence = client.get("/profile/evidence")
+        assert evidence.status_code == 200, evidence.text
+        assert evidence.json()["ignored"] == [] and evidence.json()["local_only"] is True
         completeness = client.get("/profile/completeness").json()["completeness"]
         assert completeness["total"] == 11
         if profile_kind == "incomplete":

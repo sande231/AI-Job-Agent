@@ -482,7 +482,7 @@ PROFILE_LIST_COLUMNS = (
 )
 
 # Columns stored as JSON objects.
-PROFILE_DICT_COLUMNS = ("field_sources", "skill_sources", "skill_meta")
+PROFILE_DICT_COLUMNS = ("field_sources", "skill_sources", "skill_meta", "evidence_review")
 
 # Added in Phase 1, step 7 (ADD COLUMN only - old rows keep their data).
 PROFILE_EXTRA_COLUMNS = (
@@ -504,6 +504,12 @@ PROFILE_2F_COLUMNS = (
     ("project_entries", "TEXT"), ("certification_entries", "TEXT"),
     ("preferred_technologies", "TEXT"), ("excluded_keywords", "TEXT"),
     ("career_areas", "TEXT"), ("skill_meta", "TEXT"),
+)
+
+# Added in Phase 3D (ADD COLUMN only): the user's confirm/ignore choices
+# in the Resume understanding view, as item ids without resume text.
+PROFILE_3D_COLUMNS = (
+    ("evidence_review", "TEXT"),
 )
 
 # NOT NULL columns of the original table and their empty value.
@@ -551,7 +557,7 @@ def create_resume_profile_table():
         # Raised by every profile write; edits must name the version
         # they started from (two tabs cannot overwrite each other).
         ("profile_version", "INTEGER NOT NULL DEFAULT 0"),
-    ] + list(PROFILE_2F_COLUMNS)
+    ] + list(PROFILE_2F_COLUMNS) + list(PROFILE_3D_COLUMNS)
 
     for column_name, column_type in new_columns:
         try:

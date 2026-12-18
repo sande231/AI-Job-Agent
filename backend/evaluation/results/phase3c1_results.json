@@ -19,32 +19,27 @@
    "f1": 0.994
   },
   "must_not_detect_violations": [],
-  "education_line_accuracy": "8/9",
+  "education_line_accuracy": "9/9",
   "experience_role_recall": {
-   "found": 11,
+   "found": 15,
    "expected": 15,
-   "recall": 0.733
+   "recall": 1.0
   },
   "experience_lines": {
-   "returned": 23,
-   "from_experience_sections": 11,
-   "role_header_lines": 11,
-   "precision_by_section": 0.478
+   "returned": 15,
+   "from_experience_sections": 15,
+   "role_header_lines": 15,
+   "precision_by_section": 1.0
   },
-  "coursework_projects_or_skills_returned_as_experience": [
-   "C2: Bachelor of Engineering in Information Technology, Example National College, 2024",
-   "C5: Bachelor of Science in Computer Engineering, Example Polytechnic, 2017",
-   "C7: Master of Science in Machine Learning, Example Research University, expected May 2027",
-   "C7: Bachelor of Science in Mathematics, Example Research University, 2025"
-  ],
+  "coursework_projects_or_skills_returned_as_experience": [],
   "project_title_recall": {
-   "found": 2,
+   "found": 11,
    "expected": 11,
-   "recall": 0.182
+   "recall": 1.0
   },
   "project_lines": {
-   "returned": 9,
-   "from_projects_sections": 2
+   "returned": 13,
+   "from_projects_sections": 11
   },
   "role_kind_classification": "not supported: experience is stored as plain text lines; employment, internship, research, teaching and coursework are not told apart",
   "certifications": {
@@ -76,23 +71,23 @@
     "must_not_detect_violations": [],
     "education_extracted": "Bachelor of Science in Computer Science, Example State University",
     "education_correct": true,
-    "roles_found": "1/2",
-    "roles_missed": [
+    "roles_found": "2/2",
+    "roles_missed": [],
+    "experience_lines_returned": [
+     "Teaching Assistant, Example State University CS Department, Jan 2025 - Present",
      "Library Desk Associate, Example State University Library, Sep 2023 - Dec 2024"
     ],
-    "experience_lines_returned": [
-     "Software engineering student",
-     "Teaching Assistant, Example State University CS Department, Jan 2025 - Present"
-    ],
-    "projects_found": "0/2",
+    "projects_found": "2/2",
     "project_lines_returned": [
-     "Projects"
+     "Course Scheduler: Java desktop app that builds conflict-free timetables",
+     "Campus Events Bot: Python script that posts event reminders using a REST API"
     ],
     "extracted_fields": [
      "education",
      "experience",
      "name",
      "projects",
+     "records",
      "skills"
     ]
    },
@@ -114,23 +109,24 @@
     "skills_missed": [],
     "skills_wrongly_found": [],
     "must_not_detect_violations": [],
-    "education_extracted": "Graduate student in computer science",
-    "education_correct": false,
+    "education_extracted": "Master of Science in Computer Science, Example Tech Institute, expected December 2026",
+    "education_correct": true,
     "roles_found": "1/1",
     "roles_missed": [],
     "experience_lines_returned": [
-     "Bachelor of Engineering in Information Technology, Example National College, 2024",
      "Software Developer Intern, Example Analytics Pvt Ltd, May 2023 - Jul 2023"
     ],
-    "projects_found": "0/2",
+    "projects_found": "2/2",
     "project_lines_returned": [
-     "Projects"
+     "Review Sentiment Classifier: fine-tuned a Hugging Face transformer in PyTorch on product reviews",
+     "Question Answering Demo: retrieval-augmented generation over course notes with LangChain"
     ],
     "extracted_fields": [
      "education",
      "experience",
      "name",
      "projects",
+     "records",
      "skills"
     ]
    },
@@ -159,19 +155,20 @@
     "roles_found": "2/2",
     "roles_missed": [],
     "experience_lines_returned": [
-     "Full-stack developer",
      "Full-Stack Engineering Intern, Example Commerce Co, Jun 2025 - Aug 2025",
      "Web Developer Intern, Example Nonprofit Network, Jun 2024 - Aug 2024"
     ],
-    "projects_found": "0/2",
+    "projects_found": "2/2",
     "project_lines_returned": [
-     "Projects"
+     "Trip Planner: TypeScript and Next.js app with a GraphQL API",
+     "Budget Tracker: Express.js REST API with Docker"
     ],
     "extracted_fields": [
      "education",
      "experience",
      "name",
      "projects",
+     "records",
      "skills"
     ]
    },
@@ -192,22 +189,23 @@
     "must_not_detect_violations": [],
     "education_extracted": null,
     "education_correct": true,
-    "roles_found": "1/2",
-    "roles_missed": [
+    "roles_found": "2/2",
+    "roles_missed": [],
+    "experience_lines_returned": [
+     "Freelance Web Developer, self-employed, Mar 2023 - Present",
      "Shift Lead, Example Coffee House, 2019 - 2023"
     ],
-    "experience_lines_returned": [
-     "Self-taught frontend developer",
-     "Freelance Web Developer, self-employed, Mar 2023 - Present"
-    ],
-    "projects_found": "0/2",
+    "projects_found": "2/2",
     "project_lines_returned": [
-     "Projects"
+     "Recipe Finder: React.js app using a public recipe API, styled with Tailwind",
+     "Chat Room: Node and MongoDB real-time chat",
+     "Learning"
     ],
     "extracted_fields": [
      "experience",
      "name",
      "projects",
+     "records",
      "skills"
     ]
    },
@@ -236,10 +234,8 @@
     "roles_found": "2/2",
     "roles_missed": [],
     "experience_lines_returned": [
-     "Senior backend engineer",
      "Senior Software Engineer, Example Payments Inc, 2021 - Present",
-     "Software Engineer, Example Logistics LLC, 2017 - 2021",
-     "Bachelor of Science in Computer Engineering, Example Polytechnic, 2017"
+     "Software Engineer, Example Logistics LLC, 2017 - 2021"
     ],
     "projects_found": "0/0",
     "project_lines_returned": [],
@@ -247,6 +243,7 @@
      "education",
      "experience",
      "name",
+     "records",
      "skills"
     ]
    },
@@ -268,7 +265,6 @@
     "roles_found": "2/2",
     "roles_missed": [],
     "experience_lines_returned": [
-     "Data analyst",
      "Data Analyst, Example Retail Group, Jul 2023 - Present",
      "Operations Assistant, Example Shipping Co, 2021 - 2023"
     ],
@@ -281,6 +277,7 @@
      "experience",
      "name",
      "projects",
+     "records",
      "skills"
     ]
    },
@@ -305,15 +302,11 @@
     "roles_found": "1/1",
     "roles_missed": [],
     "experience_lines_returned": [
-     "Machine learning researcher in training",
-     "Master of Science in Machine Learning, Example Research University, expected May 2027",
-     "Bachelor of Science in Mathematics, Example Research University, 2025",
-     "Research Experience",
      "Graduate Research Assistant, Example Vision Lab, Sep 2025 - Present"
     ],
-    "projects_found": "1/2",
+    "projects_found": "2/2",
     "project_lines_returned": [
-     "Projects",
+     "Traffic Sign Detector: Keras CNN trained on a public dataset, 94% accuracy",
      "Paper Recommender: NumPy and Scikit-learn baseline for citation recommendation"
     ],
     "extracted_fields": [
@@ -321,6 +314,7 @@
      "experience",
      "name",
      "projects",
+     "records",
      "skills"
     ]
    },
@@ -337,16 +331,13 @@
     "must_not_detect_violations": [],
     "education_extracted": "Bachelor of Science in Mathematics Education, Example Teachers College, 2016",
     "education_correct": true,
-    "roles_found": "0/1",
-    "roles_missed": [
-     "High School Mathematics Teacher, Example Unified School District, 2016 - 2025"
-    ],
+    "roles_found": "1/1",
+    "roles_missed": [],
     "experience_lines_returned": [
-     "Aspiring data analyst"
+     "High School Mathematics Teacher, Example Unified School District, 2016 - 2025"
     ],
     "projects_found": "1/1",
     "project_lines_returned": [
-     "Projects",
      "School Attendance Analysis: SQL and Tableau dashboard on a public education dataset"
     ],
     "extracted_fields": [
@@ -354,6 +345,7 @@
      "experience",
      "name",
      "projects",
+     "records",
      "skills"
     ]
    },
@@ -392,11 +384,10 @@
     "must_not_detect_violations": [],
     "education_extracted": "Bachelor of Arts in Communications, Example State College, 2020",
     "education_correct": true,
-    "roles_found": "1/2",
-    "roles_missed": [
-     "Marketing Coordinator, Example Events Agency, 2022 - Present"
-    ],
+    "roles_found": "2/2",
+    "roles_missed": [],
     "experience_lines_returned": [
+     "Marketing Coordinator, Example Events Agency, 2022 - Present",
      "Social Media Assistant, Example Boutique, 2020 - 2022"
     ],
     "projects_found": "0/0",
@@ -405,6 +396,7 @@
      "education",
      "experience",
      "name",
+     "records",
      "skills"
     ]
    }
