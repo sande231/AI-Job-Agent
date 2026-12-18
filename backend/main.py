@@ -112,7 +112,7 @@ from services.candidate_profile import (
     set_matching_exclusion,
 )
 from services.candidate_evidence import candidate_evidence
-from services import job_explanation, job_matching, job_ranking
+from services import career_areas, job_explanation, job_matching, job_ranking, job_trends
 from models.profile_edit import (
     SECTION_MODELS, EvidenceAddRecord, EvidenceReviewDecision, MatchingExclusionChange, PersonalSection,
     ResumeImportDecision,
@@ -130,6 +130,7 @@ from services.email_classifier import (
     classify_job_email,
 )
 from models.discovered_job import DiscoveredJob
+from models.insights import TrendsRequest
 from models.job import Job
 from models.profile import Profile
 from models.match_request import MatchRequest
@@ -1898,6 +1899,35 @@ def get_discovered_job(job_id: int):
         "matching": matching_info(),
     }
 
+
+
+@app.post("/job-trends")
+def job_trends_for(body: TrendsRequest):
+    """
+    Phase 3F local trends: what a chosen set of saved postings asks for.
+    Read-only and free (POST only because the id list can be long).
+    """
+    saved = get_discovered_jobs_from_db()
+    if body.scope == "applications":
+        linked = {a.get("discovered_job_id") for a in get_applications_from_db() if a.get("discovered_job_id")}
+        jobs, label = [j for j in saved if j["id"] in linked], "your saved applications"
+    elif body.scope in ("current", "selected"):
+        wanted = set(body.ids or [])
+        jobs = [j for j in saved if j["id"] in wanted]
+        label = "the current results" if body.scope == "current" else "the selected jobs"
+    elif body.scope == "career_area":
+        area = (body.career_area or "").strip()
+        if not area:
+            raise BadRequestError("Choose a career area.", code="career_area_required")
+        keys = career_areas.saved_area_keys(area)
+        jobs = [j for j in saved
+                if set((job_matching.job_for(j)[0].get("areas") or {}).get("areas") or []) & set(keys)]
+        label = f"saved postings in {area}"
+    else:
+        jobs, label = saved, "your saved Discover postings"
+    candidate, _ = local_candidate()
+    return {"trends": job_trends.trends(jobs, None if candidate.get("empty") else candidate, label),
+            "matching": matching_info()}
 
 
 @app.post("/discovered-jobs/{job_id}/reanalyze")
