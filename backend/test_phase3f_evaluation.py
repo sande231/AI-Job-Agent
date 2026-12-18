@@ -119,7 +119,10 @@ def test_the_app_uses_the_policy_chosen_on_development_data():
 # ---------------------------------------------------------------------------
 # AI career insight cases (mocked answers; frozen before any run)
 
-INSIGHT_CASES_SHA256 = "9a16cb0d8e53d11dab88d645085a9ee2dbf79f3f31b5c2344e5b5c04be9d5020"
+# Frozen at bc56597 as 9a16cb0d...; re-encoded once at the next commit
+# ("@" -> "[at]", "://" -> "[:]//" so evaluation data holds no email or
+# link). Labels and answers are unchanged: both recorded results reproduce.
+INSIGHT_CASES_SHA256 = "8b740951149d1f561960c259fc616b4486ad6000f30fcf800ff4f2942572fc1f"
 
 
 def test_insight_cases_are_frozen_and_cover_every_category():
@@ -129,7 +132,9 @@ def test_insight_cases_are_frozen_and_cover_every_category():
 
     path = dataset.HERE / "dataset" / "insight_cases_phase3f.json"
     assert hashlib.sha256(path.read_bytes()).hexdigest() == INSIGHT_CASES_SHA256
-    cases = json.loads(path.read_text(encoding="utf-8"))["cases"]
+    from evaluation import phase3f_insights
+
+    cases = json.loads(phase3f_insights._decode(path.read_text(encoding="utf-8")))["cases"]
     assert len(cases) >= 60
     dev = {c["candidate"] for c in cases if c["split"] == "dev"}
     held = {c["candidate"] for c in cases if c["split"] == "heldout"}

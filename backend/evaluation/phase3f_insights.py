@@ -23,8 +23,16 @@ RESULTS_PATH = dataset.HERE / "results" / "phase3f_insights_dev.json"
 HELDOUT_FIRST_PATH = dataset.HERE / "results" / "phase3f_insights_heldout_first_run.json"
 
 
+# The privacy and link cases hold canary values; the file stores "@" as
+# "[at]" and "://" as "[:]//" so evaluation data never contains a real-looking
+# email address or link (test_matching_baseline checks that).
+def _decode(text):
+    return text.replace("[at]", "@").replace("[:]//", "://")
+
+
 def _cases(split):
-    return [c for c in json.loads(CASES_PATH.read_text(encoding="utf-8"))["cases"] if c["split"] == split]
+    cases = json.loads(_decode(CASES_PATH.read_text(encoding="utf-8")))["cases"]
+    return [c for c in cases if c["split"] == split]
 
 
 def _rate(numerator, denominator):
