@@ -190,6 +190,29 @@ function SkillRow({ skill, excluded = false, busy = "", onDecide, onExclude }) {
   );
 }
 
+// Skills left out of matching stay left out after the resume is removed
+// (the choice is about a skill name, not resume text). Without a resume
+// there is no skills list, so they are listed here to stay reversible.
+function ExcludedSkills({ names = [], busy = "", onExclude }) {
+  if (!names.length || !onExclude) return null;
+  return (
+    <div className="evidence-excluded-list">
+      <h4 className="evidence-mini-title">Skills left out of job matching</h4>
+      <ul>
+        {names.map((name) => (
+          <li key={name}>
+            <span className="evidence-skill-name">{name}</span>
+            <Button size="sm" variant="secondary" icon={Undo2} disabled={Boolean(busy)} onClick={() => onExclude(name, "restore")}>
+              Use this skill in matching again
+            </Button>
+          </li>
+        ))}
+      </ul>
+      <p className="profile-field-help">Your profile is not changed.</p>
+    </div>
+  );
+}
+
 function SkillsPanel({ evidence, exclusions = [], busy, onDecide, onExclude }) {
   const excludedKeys = new Set(exclusions.map((name) => String(name).toLowerCase()));
   const [filter, setFilter] = useState("all");
@@ -719,12 +742,15 @@ function EvidenceSection({ profile, active, onChanged, onOpen, api = apiRequest,
       {state.status === "error" && <p className="discovery-error" role="alert">{state.error}</p>}
 
       {evidence.status === "no_resume" ? (
-        <EmptyState
-          icon={FileSearch}
-          title="No resume to read yet"
-          description={statusMessage}
-          action={onOpen && <Button variant="primary" onClick={() => onOpen("resume")}>Go to Resume</Button>}
-        />
+        <>
+          <EmptyState
+            icon={FileSearch}
+            title="No resume to read yet"
+            description={statusMessage}
+            action={onOpen && <Button variant="primary" onClick={() => onOpen("resume")}>Go to Resume</Button>}
+          />
+          <ExcludedSkills names={profile?.matching_exclusions || []} busy={busy} onExclude={onExclude} />
+        </>
       ) : (
         <>
           {statusMessage && (

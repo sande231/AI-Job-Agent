@@ -540,6 +540,26 @@
   margin-top: 4px;
 }
 
+.evidence-excluded-list {
+  margin-top: var(--space-2);
+}
+
+.evidence-excluded-list ul {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.evidence-excluded-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+
 .evidence-quotes li.is-ignored .evidence-quote {
   opacity: 0.6;
 }

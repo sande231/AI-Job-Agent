@@ -470,3 +470,42 @@ def test_frontend_fixture_is_this_backends_real_response(client, monkeypatch):
     assert {"insufficient", "limited", "preference_conflict"} <= labels
     assert any(job["local_match"]["excluded"] for job in built["jobs"]["jobs"])
     assert "@" not in json.dumps(built)
+
+
+# ---------------------------------------------------------
+# Logs (privacy)
+
+def test_matching_logs_carry_no_resume_text_or_preferences(student, caplog):
+    import logging
+
+    caplog.set_level(logging.DEBUG)
+    assert put_section(student, "job_preferences", job_preferences(
+        preferred_locations=["Baltimore, MD"], excluded_keywords=["commission only"],
+        career_areas=["Software engineering"])).status_code == 200
+    job_id = save_job()
+    listed(student)
+    detail(student, job_id)
+    student.get("/dashboard")
+    student.post(f"/profile/matching/exclusions?expected_version={version_of(student)}",
+                 json={"skill": "PostgreSQL", "action": "exclude"})
+    logged = "\n".join(record.getMessage() for record in caplog.records)
+    for private in ("Course Planner", "Flask web app", "Synthetic Candidate", "Baltimore", "commission only",
+                    "Example State University"):
+        assert private not in logged, private
+
+
+def test_a_skill_left_out_before_the_resume_was_removed_can_still_be_used_again(student):
+    # The choice is about a skill name, not resume text: it stays (like a
+    # preference) and must stay reversible from Resume understanding.
+    response = student.post(f"/profile/matching/exclusions?expected_version={version_of(student)}",
+                            json={"skill": "Python", "action": "exclude"})
+    assert response.status_code == 200, response.text
+    response = student.post(f"/profile/resume/remove?confirm=true&expected_version={version_of(student)}")
+    assert response.status_code == 200, response.text
+    assert student.get("/profile").json()["matching_exclusions"] == ["Python"]
+    skills = {s["name"] for s in student.get("/profile/evidence").json()["skills"]}
+    assert "Python" in skills
+    response = student.post(f"/profile/matching/exclusions?expected_version={version_of(student)}",
+                            json={"skill": "Python", "action": "restore"})
+    assert response.status_code == 200, response.text
+    assert student.get("/profile").json()["matching_exclusions"] == []

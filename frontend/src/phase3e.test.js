@@ -251,6 +251,19 @@ test("3E: Resume understanding offers Ignore per item and Leave out per skill; n
   assert.doesNotMatch(html, /does not use this view yet/);
 });
 
+test("3E: a skill left out of matching stays reversible after the resume is removed", async () => {
+  const Section = await compileComponent(here("./components/profile/EvidenceSection.jsx"));
+  const evidence = JSON.parse(read("./testing/fixtures/evidence_3d.json")).no_resume;
+  const props = { active: true, api: async () => assert.fail("no request while rendering"), initialEvidence: evidence, initialTab: "skills", onOpen: noop };
+  const html = text(renderToHtml(Section, { ...props, profile: { version: 3, matching_exclusions: ["Python"] } }));
+  assert.match(html, /No resume to read yet/);
+  assert.match(html, /Skills left out of job matching/);
+  assert.match(html, /Python/);
+  assert.match(html, /Use this skill in matching again/);
+  const none = text(renderToHtml(Section, { ...props, profile: { version: 3, matching_exclusions: [] } }));
+  assert.doesNotMatch(none, /Skills left out of job matching/);
+});
+
 test("3E: Profile helper text and pages say matching needs no AI", () => {
   const summary = read("./components/discover/DiscoverySummary.jsx");
   assert.match(summary, /Find & Save Jobs/);
