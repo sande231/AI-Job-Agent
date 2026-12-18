@@ -446,6 +446,34 @@ def test_legacy_matcher_does_not_count_java_for_a_javascript_job(client):
 
 # Phase 3C: a keyword list, or a skill the posting says it does not use,
 # no longer counts as a match.
+def test_legacy_matcher_counts_a_repeated_skill_once(client):
+    # Phase 3C.1: "Python" and "python", or an alias, are one skill.
+    response = client.post("/match-job", json={
+        "profile": {"name": "Synthetic Candidate", "education": "", "career_goal": "",
+                    "skills": ["Python", "python", "PYTHON", "Postgres", "PostgreSQL", "Rust"]},
+        "job": {"title": "Engineer", "company": "Example Co", "description": "Requirements: Python and PostgreSQL."},
+    })
+
+    body = response.json()
+    assert body["matched_skills"] == ["Python", "Postgres"]
+    assert body["missing_skills"] == ["Rust"]
+    assert body["match_percentage"] == 66.67
+
+
+def test_tie_aware_metrics_are_exact_expected_values():
+    from evaluation.metrics import tie_aware_metrics
+
+    # Two jobs with the same score, one relevant: in random order the
+    # relevant one is first half the time.
+    result = tie_aware_metrics({"A": 50, "B": 50}, {"A": 3, "B": 0})
+    assert result["mrr"] == 0.75
+    assert result["precision_at_5"] == 0.5
+    assert round(result["ndcg_at_10"], 3) == round((3.5 + 3.5 / math.log2(3)) / 7, 3)
+    # No ties: the same as the plain metrics.
+    plain = tie_aware_metrics({"A": 60, "B": 50}, {"A": 3, "B": 0})
+    assert (plain["mrr"], plain["ndcg_at_10"]) == (1.0, 1.0)
+
+
 def test_legacy_matcher_ignores_tag_lists_and_negated_skills(client):
     description = (
         "Plan trade-show booths and write newsletters for our clients.\n"

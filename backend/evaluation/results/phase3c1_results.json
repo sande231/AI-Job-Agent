@@ -1582,6 +1582,16 @@
     "mrr": 0.938
    },
    "irrelevant_in_top5_total": 13,
+   "tie_aware_means": {
+    "precision_at_5": 0.467,
+    "ndcg_at_10": 0.766,
+    "mrr": 0.836
+   },
+   "tie_aware_means_without_C9": {
+    "precision_at_5": 0.525,
+    "ndcg_at_10": 0.862,
+    "mrr": 0.938
+   },
    "per_candidate": {
     "C1": {
      "top5": [
@@ -1595,7 +1605,12 @@
      "ndcg_at_10": 0.888,
      "mrr": 1.0,
      "irrelevant_in_top5": 1,
-     "top5_with_tied_scores": 5
+     "top5_with_tied_scores": 5,
+     "tie_aware": {
+      "precision_at_5": 0.836,
+      "ndcg_at_10": 0.906,
+      "mrr": 1.0
+     }
     },
     "C2": {
      "top5": [
@@ -1609,7 +1624,12 @@
      "ndcg_at_10": 0.88,
      "mrr": 1.0,
      "irrelevant_in_top5": 0,
-     "top5_with_tied_scores": 5
+     "top5_with_tied_scores": 5,
+     "tie_aware": {
+      "precision_at_5": 0.5,
+      "ndcg_at_10": 0.81,
+      "mrr": 0.75
+     }
     },
     "C3": {
      "top5": [
@@ -1623,7 +1643,12 @@
      "ndcg_at_10": 0.806,
      "mrr": 1.0,
      "irrelevant_in_top5": 1,
-     "top5_with_tied_scores": 4
+     "top5_with_tied_scores": 4,
+     "tie_aware": {
+      "precision_at_5": 0.667,
+      "ndcg_at_10": 0.83,
+      "mrr": 1.0
+     }
     },
     "C4": {
      "top5": [
@@ -1637,7 +1662,12 @@
      "ndcg_at_10": 0.948,
      "mrr": 1.0,
      "irrelevant_in_top5": 0,
-     "top5_with_tied_scores": 2
+     "top5_with_tied_scores": 2,
+     "tie_aware": {
+      "precision_at_5": 0.533,
+      "ndcg_at_10": 0.955,
+      "mrr": 1.0
+     }
     },
     "C5": {
      "top5": [
@@ -1651,7 +1681,12 @@
      "ndcg_at_10": 0.711,
      "mrr": 1.0,
      "irrelevant_in_top5": 2,
-     "top5_with_tied_scores": 4
+     "top5_with_tied_scores": 4,
+     "tie_aware": {
+      "precision_at_5": 0.467,
+      "ndcg_at_10": 0.723,
+      "mrr": 1.0
+     }
     },
     "C6": {
      "top5": [
@@ -1665,7 +1700,12 @@
      "ndcg_at_10": 0.991,
      "mrr": 1.0,
      "irrelevant_in_top5": 1,
-     "top5_with_tied_scores": 3
+     "top5_with_tied_scores": 3,
+     "tie_aware": {
+      "precision_at_5": 0.4,
+      "ndcg_at_10": 0.983,
+      "mrr": 1.0
+     }
     },
     "C7": {
      "top5": [
@@ -1679,7 +1719,12 @@
      "ndcg_at_10": 0.975,
      "mrr": 1.0,
      "irrelevant_in_top5": 0,
-     "top5_with_tied_scores": 2
+     "top5_with_tied_scores": 2,
+     "tie_aware": {
+      "precision_at_5": 0.6,
+      "ndcg_at_10": 0.982,
+      "mrr": 1.0
+     }
     },
     "C8": {
      "top5": [
@@ -1693,7 +1738,12 @@
      "ndcg_at_10": 0.577,
      "mrr": 0.5,
      "irrelevant_in_top5": 3,
-     "top5_with_tied_scores": 4
+     "top5_with_tied_scores": 4,
+     "tie_aware": {
+      "precision_at_5": 0.2,
+      "ndcg_at_10": 0.706,
+      "mrr": 0.75
+     }
     },
     "C9": {
      "top5": [
@@ -1707,7 +1757,12 @@
      "ndcg_at_10": 0.0,
      "mrr": 0.024,
      "irrelevant_in_top5": 5,
-     "top5_with_tied_scores": 5
+     "top5_with_tied_scores": 5,
+     "tie_aware": {
+      "precision_at_5": 0.0,
+      "ndcg_at_10": 0.0,
+      "mrr": 0.026
+     }
     }
    },
    "false_matches_total": 0,
@@ -1805,6 +1860,16 @@
     "mrr": 0.844
    },
    "irrelevant_in_top5_total": 10,
+   "tie_aware_means": {
+    "precision_at_5": 0.488,
+    "ndcg_at_10": 0.736,
+    "mrr": 0.707
+   },
+   "tie_aware_means_without_C9": {
+    "precision_at_5": 0.528,
+    "ndcg_at_10": 0.76,
+    "mrr": 0.744
+   },
    "per_candidate": {
     "C1": {
      "top5": [
@@ -1818,7 +1883,12 @@
      "ndcg_at_10": 0.514,
      "mrr": 0.25,
      "irrelevant_in_top5": 0,
-     "top5_with_tied_scores": 5
+     "top5_with_tied_scores": 5,
+     "tie_aware": {
+      "precision_at_5": 0.4,
+      "ndcg_at_10": 0.529,
+      "mrr": 0.25
+     }
     },
     "C2": {
      "top5": [
@@ -1832,7 +1902,12 @@
      "ndcg_at_10": 0.618,
      "mrr": 1.0,
      "irrelevant_in_top5": 1,
-     "top5_with_tied_scores": 3
+     "top5_with_tied_scores": 3,
+     "tie_aware": {
+      "precision_at_5": 0.6,
+      "ndcg_at_10": 0.595,
+      "mrr": 0.611
+     }
     },
     "C3": {
      "top5": [
@@ -1846,7 +1921,12 @@
      "ndcg_at_10": 0.868,
      "mrr": 1.0,
      "irrelevant_in_top5": 0,
-     "top5_with_tied_scores": 5
+     "top5_with_tied_scores": 5,
+     "tie_aware": {
+      "precision_at_5": 0.8,
+      "ndcg_at_10": 0.813,
+      "mrr": 1.0
+     }
     },
     "C4": {
      "top5": [
@@ -1860,7 +1940,12 @@
      "ndcg_at_10": 0.953,
      "mrr": 1.0,
      "irrelevant_in_top5": 0,
-     "top5_with_tied_scores": 2
+     "top5_with_tied_scores": 2,
+     "tie_aware": {
+      "precision_at_5": 0.6,
+      "ndcg_at_10": 0.957,
+      "mrr": 1.0
+     }
     },
     "C5": {
      "top5": [
@@ -1874,7 +1959,12 @@
      "ndcg_at_10": 0.877,
      "mrr": 1.0,
      "irrelevant_in_top5": 0,
-     "top5_with_tied_scores": 5
+     "top5_with_tied_scores": 5,
+     "tie_aware": {
+      "precision_at_5": 0.571,
+      "ndcg_at_10": 0.76,
+      "mrr": 0.76
+     }
     },
     "C6": {
      "top5": [
@@ -1888,7 +1978,12 @@
      "ndcg_at_10": 0.981,
      "mrr": 1.0,
      "irrelevant_in_top5": 1,
-     "top5_with_tied_scores": 5
+     "top5_with_tied_scores": 5,
+     "tie_aware": {
+      "precision_at_5": 0.4,
+      "ndcg_at_10": 0.807,
+      "mrr": 0.833
+     }
     },
     "C7": {
      "top5": [
@@ -1902,7 +1997,12 @@
      "ndcg_at_10": 0.701,
      "mrr": 0.5,
      "irrelevant_in_top5": 2,
-     "top5_with_tied_scores": 1
+     "top5_with_tied_scores": 1,
+     "tie_aware": {
+      "precision_at_5": 0.45,
+      "ndcg_at_10": 0.695,
+      "mrr": 0.5
+     }
     },
     "C8": {
      "top5": [
@@ -1916,7 +2016,12 @@
      "ndcg_at_10": 1.0,
      "mrr": 1.0,
      "irrelevant_in_top5": 2,
-     "top5_with_tied_scores": 3
+     "top5_with_tied_scores": 3,
+     "tie_aware": {
+      "precision_at_5": 0.4,
+      "ndcg_at_10": 0.921,
+      "mrr": 1.0
+     }
     },
     "C9": {
      "top5": [
@@ -1930,7 +2035,12 @@
      "ndcg_at_10": 1.0,
      "mrr": 1.0,
      "irrelevant_in_top5": 4,
-     "top5_with_tied_scores": 5
+     "top5_with_tied_scores": 5,
+     "tie_aware": {
+      "precision_at_5": 0.167,
+      "ndcg_at_10": 0.551,
+      "mrr": 0.408
+     }
     }
    }
   },

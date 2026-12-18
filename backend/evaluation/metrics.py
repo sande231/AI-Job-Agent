@@ -93,3 +93,54 @@ def mean(values):
 
 def rounded(value, digits=3):
     return None if value is None else round(value, digits)
+
+
+def _tie_blocks(scores):
+    """[[job ids with one score], ...] from the highest score down."""
+    blocks = {}
+    for job_id, score in scores.items():
+        blocks.setdefault(score, []).append(job_id)
+    return [blocks[score] for score in sorted(blocks, reverse=True)]
+
+
+def tie_aware_metrics(scores, grades, k_precision=5, k_ndcg=10, relevant_from=2):
+    """
+    Expected precision@k, nDCG@k and reciprocal rank when jobs with the
+    same score are put in a random order (Phase 3C.1). Exact, not sampled:
+    every job of a tied block is equally likely at each of the block's
+    positions, so the expected gain at a position is the block's mean gain;
+    the reciprocal rank uses the distribution of the first relevant job's
+    position inside its block. rank_by_score keeps the dataset order
+    instead, which can flatter or penalise a matcher by luck.
+    """
+    blocks = _tie_blocks(scores)
+    position = 0
+    hits = 0.0
+    gain = 0.0
+    expected_rr = None
+
+    for block in blocks:
+        size = len(block)
+        relevant = sum(1 for job_id in block if grades.get(job_id, 0) >= relevant_from)
+        mean_gain = sum(2 ** grades.get(job_id, 0) - 1 for job_id in block) / size
+        for offset in range(size):
+            spot = position + offset
+            if spot < k_precision:
+                hits += relevant / size
+            if spot < k_ndcg:
+                gain += mean_gain / math.log2(spot + 2)
+        if expected_rr is None and relevant:
+            # P(first relevant job at offset j) = C(size-1-j, relevant-1) / C(size, relevant)
+            total = math.comb(size, relevant)
+            expected_rr = sum(
+                math.comb(size - 1 - j, relevant - 1) / total / (position + j + 1)
+                for j in range(size - relevant + 1)
+            )
+        position += size
+
+    ideal = dcg(sorted(grades.values(), reverse=True)[:k_ndcg])
+    return {
+        "precision_at_5": hits / min(k_precision, len(scores)) if scores else None,
+        "ndcg_at_10": None if ideal == 0 else gain / ideal,
+        "mrr": expected_rr if expected_rr is not None else 0.0,
+    }

@@ -21,12 +21,16 @@ requirements name them (services/job_requirements.py), so a tag or
 keyword list ("keyword stuffing"), a skill the posting says is not used
 or needed, and injected text no longer count. A skill outside the catalog
 is still matched as a whole word in the text.
+
+Phase 3C.1: the same skill given twice, in another case or as an alias
+("Python", "python"; "Postgres", "PostgreSQL"), counts once. The first
+spelling is kept in the response.
 """
 
 from services.job_requirements import extract_requirements, requirement_skills
 from services.match_policy import category_label, match_category
 from services.posting_checks import text_without_suspicious
-from services.skill_catalog import SKILLS, canonical_skill, text_supports_skill
+from services.skill_catalog import SKILLS, canonical_skill, skill_key, text_supports_skill
 
 
 def analyze_job(description: str, user_skills: list[str]):
@@ -36,8 +40,18 @@ def analyze_job(description: str, user_skills: list[str]):
 
     matched_skills = []
     missing_skills = []
+    seen = set()
+    unique_skills = []
 
     for skill in user_skills:
+        name = skill.strip() if isinstance(skill, str) else ""
+        key = skill_key(canonical_skill(name))
+        if name and key in seen:
+            continue
+        seen.add(key)
+        unique_skills.append(skill)
+
+    for skill in unique_skills:
         name = skill.strip() if isinstance(skill, str) else ""
         canonical = canonical_skill(name)
         found = (
@@ -47,7 +61,7 @@ def analyze_job(description: str, user_skills: list[str]):
         (matched_skills if found else missing_skills).append(skill)
 
     match_percentage = (
-        len(matched_skills) / len(user_skills)
+        len(matched_skills) / len(unique_skills)
     ) * 100
 
     return {

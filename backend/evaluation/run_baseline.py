@@ -417,7 +417,7 @@ def evaluate_jobs(jobs, requirements):
 # ---------------------------------------------------------------- 3. ranking
 
 def _ranking_metrics(scores_by_candidate, grades, label):
-    from evaluation.metrics import mean, ndcg_at_k, precision_at_k, rank_by_score, reciprocal_rank
+    from evaluation.metrics import mean, ndcg_at_k, precision_at_k, rank_by_score, reciprocal_rank, tie_aware_metrics
 
     per_candidate = {}
 
@@ -432,6 +432,8 @@ def _ranking_metrics(scores_by_candidate, grades, label):
             "mrr": _r(reciprocal_rank(ranked, grades[cid])),
             "irrelevant_in_top5": sum(1 for job_id in top5 if grades[cid][job_id] == 0),
             "top5_with_tied_scores": tied_in_top5,
+            # Phase 3C.1: expected values with tied scores in random order.
+            "tie_aware": {key: _r(value) for key, value in tie_aware_metrics(scores, grades[cid]).items()},
         }
 
     return {
@@ -447,6 +449,17 @@ def _ranking_metrics(scores_by_candidate, grades, label):
             for key in ("precision_at_5", "ndcg_at_10", "mrr")
         },
         "irrelevant_in_top5_total": sum(c["irrelevant_in_top5"] for c in per_candidate.values()),
+        # Phase 3C.1: the same means with ties in random order (expected
+        # values), so a matcher is not flattered or penalised by the order
+        # in which tied jobs happen to sit in the dataset.
+        "tie_aware_means": {
+            key: _r(mean(c["tie_aware"][key] for c in per_candidate.values()))
+            for key in ("precision_at_5", "ndcg_at_10", "mrr")
+        },
+        "tie_aware_means_without_C9": {
+            key: _r(mean(c["tie_aware"][key] for cid, c in per_candidate.items() if cid != "C9"))
+            for key in ("precision_at_5", "ndcg_at_10", "mrr")
+        },
         "per_candidate": per_candidate,
     }
 
