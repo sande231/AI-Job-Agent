@@ -104,3 +104,31 @@ JOB_AGENT_TESTING=1 venv/bin/python -m evaluation.benchmark_phase3c1
 - The data and the rules have the same author, so the held-out figures
   are optimistic and are not an independent evaluation. See
   `docs/PHASE3C1_JOB_UNDERSTANDING.md`.
+
+## Phase 3D (`phase3d.py`, `phase3d_ranking.py`, `benchmark_phase3d.py`)
+
+Resume understanding and candidate evidence, measured on synthetic
+resumes:
+
+- `dataset/resumes_phase3d_{dev,heldout}.json`: 20 dev and 12 held-out
+  resumes.
+- `ground_truth/resume_labels_phase3d_*.json` and
+  `resume_cases_phase3d_*.json`: the labels and the focused cases.
+- `ground_truth/phase3d_label_guide.md`: the label rules.
+- `dataset/pdfs_phase3d/`: 18 PDFs, made by `make_resume_pdfs.py`.
+
+```bash
+JOB_AGENT_TESTING=1 venv/bin/python -m evaluation.phase3d baseline dev   # the pre-3D extractors
+JOB_AGENT_TESTING=1 venv/bin/python -m evaluation.phase3d current        # both splits -> results/phase3d_current.json
+JOB_AGENT_TESTING=1 venv/bin/python -m evaluation.phase3d_ranking --check
+JOB_AGENT_TESTING=1 venv/bin/python -m evaluation.benchmark_phase3d
+```
+
+- The old extractors and the new reading are scored the same way, per
+  area, for plain text and PDFs separately.
+- The held-out split was frozen before any 3D rule. Its first run is
+  kept as recorded (`results/phase3d_heldout_first_run.json`).
+- `phase3d_ranking.py` runs the unchanged ranking formulas with three
+  skill inputs. It is an experiment: the app's matching is unchanged.
+- Same author for the data and the rules, so this is not an independent
+  evaluation. See `docs/PHASE3D_EVALUATION.md`.

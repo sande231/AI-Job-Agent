@@ -103,7 +103,9 @@ are still matched as whole words.
 | False matches (a skill counted that the posting does not ask for) | 124 | 35 | **0** |
 | Irrelevant jobs in the top 5 (all candidates) | - | 15 | 13 |
 | P@5 / nDCG@10 / MRR, all 9 candidates | 0.400 / 0.833 / 0.944 | 0.444 / 0.817 / 0.944 | 0.444 / **0.753** / **0.836** |
-| The same without C9 | - | 0.500 / 0.819 / 0.938 | 0.500 / **0.847** / 0.938 |
+| The same without C9 | 0.425 / 0.812 / 0.938 | 0.475 / 0.794 / 0.938 | 0.500 / **0.847** / 0.938 |
+
+*Corrected in Phase 3D:* the 3B row without C9 first read 0.500 / 0.819 / 0.938, figures from an intermediate 3C run, not the frozen 3B results. See `docs/PHASE3D_EVALUATION.md` §6.
 
 **Why the all-candidate nDCG fell.** C9 is a marketing coordinator whose
 resume lists technical buzzwords without evidence. The only job graded

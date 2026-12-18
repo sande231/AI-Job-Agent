@@ -49,7 +49,8 @@ shapes on temporary databases.
 
 `backend/test_data/legacy_schemas/` holds the table definitions that
 eight earlier versions created, from the first backend (1 table) to the
-end of Phase 2F (12 tables; Phase 2G did not change the schema). They
+end of Phase 2F (12 tables; Phase 2G did not change the schema). Phase
+3D added a ninth (see below). They
 were made by running each commit's `create_*` functions in an empty
 temporary folder.
 
@@ -86,6 +87,20 @@ They are added by the same startup migration and checked by the populated
 upgrade tests. Existing rows keep their analysis. Rows without
 `analysis_version` read as outdated ("earlier matching rules") until the
 user reanalyzes them. Nothing is deleted or rewritten.
+
+## Phase 3D column
+
+`resume_profiles` gained one additive column, `evidence_review` (TEXT,
+JSON). It holds the Resume understanding review choices as
+`{item_id: {decision, at, added?}}`. A missing or empty value reads as
+"no choices yet"; nothing is backfilled. It is added by the same start-up
+migration (`PROFILE_3D_COLUMNS`) and is cleared when the resume text is
+removed.
+
+The populated upgrade tests now cover **9** historical schemas. Schema
+`09_745cf22.sql` is the start of Phase 3D, with the Phase 3B columns.
+For every schema the test also opens `/profile/evidence`, so each old
+profile shape reads without error.
 
 ## Rules for new migrations
 

@@ -401,15 +401,26 @@ Full details are in `docs/PHASE3C_SKILLS_AND_REQUIREMENTS.md`.
 | Requirement extractor: 10 facts, development / held out | - | - | 44 / 44 and 12 / 12 each |
 | Legacy matcher false matches | 124 | 35 | 0 |
 | Legacy matcher P@5 / nDCG@10 / MRR | 0.400 / 0.833 / 0.944 | 0.444 / 0.817 / 0.944 | 0.444 / 0.753 / 0.836 |
-| The same without C9 | - | 0.500 / 0.819 / 0.938 | 0.500 / 0.847 / 0.938 |
+| The same without C9 | 0.425 / 0.812 / 0.938 | 0.475 / 0.794 / 0.938 | 0.500 / 0.847 / 0.938 |
 | Employment type / salary (list labels, `posting_facts`) | 18 / 44, 1 / 4 | 18 / 44, 1 / 4 | unchanged (the extractor is only in Job Details) |
 | AI replies, full path (3A set / 3B set) | - | 20 / 20, 14 / 14 | unchanged |
 
 **Why the legacy nDCG fell.** It falls only because of C9. The keyword-
 stuffed marketing resume's one relevant job, J23, is a marketing posting.
 A keyword matcher could only find J23 through J23's own tag list, which is
-now ignored. For the other 8 candidates nDCG rose from 0.819 to 0.847, and
+now ignored. For the other 8 candidates nDCG rose from 0.794 to 0.847, and
 irrelevant top-5 jobs fell from 15 to 13. No grade was changed.
+
+*Corrected in Phase 3D.* This table first gave 0.500 / 0.819 / 0.938 as the
+3B figures without C9, and this paragraph said nDCG "rose from 0.819".
+Those figures came from an intermediate Phase 3C run (after the skill-name
+step, before job tag lists were ignored), not from the frozen
+`results/phase3b_results.json`. Recomputed from the frozen 3B and 3A
+files, over the same 8 candidates: 3B 0.475 / 0.794 / 0.938 and 3A
+0.425 / 0.812 / 0.938. The 3C figures, the all-candidate figures and
+every results file were right and are unchanged; the conclusion (without
+C9 the 3C matcher ranks better than 3B) holds by a wider margin. See
+`docs/PHASE3D_EVALUATION.md` §6.
 
 **Held-out note.** One rule (longest match: "GitHub Actions" is not also
 "GitHub") was added after the first held-out run showed that false
@@ -443,3 +454,29 @@ Changes against 3C:
   C9.
 - The new 3C.1 data and results are described in
   `docs/PHASE3C1_JOB_UNDERSTANDING.md` §3-4.
+
+## 13. Phase 3D notes (2026-12-17)
+
+- **The frozen 3A results are unchanged** (`run_baseline --check`:
+  "baseline unchanged").
+- **The resume part of the regression set changed.** The resume section
+  of `results/phase3c1_results.json` measures what an upload saves.
+  Since Phase 3D an upload reads the resume by section, so on the same 9
+  candidates:
+  - roles found went from 11 of 15 to 15 of 15;
+  - experience lines went from 23 to 15, with no degree or project lines
+    among them;
+  - education lines correct went from 8 of 9 to 9 of 9;
+  - project titles found went from 2 of 11 to 11 of 11.
+
+  No label changed, and the matching sections of that file did not
+  change.
+- That file still reports role kinds, certifications and graduation
+  dates as "not supported" by the saved plain-text fields. They are now
+  read by the Phase 3D reading and measured in
+  [PHASE3D_EVALUATION.md](PHASE3D_EVALUATION.md).
+- **The "3B without C9" figures in §11 were corrected** (0.819 → 0.794).
+  See the note there and [PHASE3D_EVALUATION.md](PHASE3D_EVALUATION.md)
+  §6.
+- **Ranking with resume evidence** was tried offline only. The app's
+  matching is unchanged.

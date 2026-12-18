@@ -1,26 +1,31 @@
 # AI Job Agent — Project Handoff
 
-> **Status (2026-12-17, night): Phase 3C.1 (job understanding completion,
-> evaluation expansion and reliability verification) is complete** on
-> `phase2-ui-redesign`. It is local only (not pushed, not merged) and waits
-> for the user's review.
-> - Phase 3D has NOT started.
+> **Status (2026-12-17, late night): Phase 3D (advanced resume
+> understanding, candidate evidence and experience intelligence) is
+> complete** on `phase2-ui-redesign`. It is local only (not pushed, not
+> merged) and waits for the user's review.
+> - Phase 3E has NOT started.
 > - `main` and `origin/main` are still `55ef9ab`.
 > - The real database fingerprint is unchanged (`ef8938cc34fe9533`).
-> - See the "Phase 3C.1" section below and
->   `docs/PHASE3C1_JOB_UNDERSTANDING.md`.
+> - See the "Phase 3D" section below and `docs/PHASE3D_*.md`.
 >
 > Remaining, in order:
-> 1. **User review of Phase 3C.1**, including the screenshots in
->    `~/AI-Job-Agent-review/phase3c1-screenshots-2026-12-17/`.
-> 2. **Phase 3D, only after approval:**
->    - candidate evidence (roles and projects, years);
->    - resume keyword sections;
->    - using the requirements in matching
->    (`docs/PHASE3C1_JOB_UNDERSTANDING.md` §5 and §8).
+> 1. **User review of Phase 3D**, including
+>    `~/AI-Job-Agent-review/phase3d-screenshots-2026-12-17-2137/gallery.html`
+>    and `~/AI-Job-Agent-review/PHASE3D_FINAL_REPORT.txt`.
+> 2. **Phase 3E, only after approval:**
+>    - evidence-based comparison using `matching_view`;
+>    - preference alignment and level matching (internship versus
+>      experienced, career area);
+>    - the "not counted as a match" filter for keyword-only skills
+>      (`docs/PHASE3D_EVALUATION.md` §5).
 > 3. **Optional backup bundle, if asked.**
 >
 > Nothing pushed; publication stays postponed.
+
+> Earlier status (2026-12-17, night): Phase 3C.1 (job understanding
+> completion, evaluation expansion and reliability verification) was
+> completed and approved.
 
 > Earlier status (2026-12-17, late): Phase 3C (skill intelligence and job
 > requirement extraction) was completed and approved; Phase 3C.1 then
@@ -425,6 +430,12 @@ Since step 7a the user edits the profile on the Profile page, and
 every field remembers whether it came from the resume or the user.
 Uploading another resume never changes the profile silently: the
 differences are shown and only the ticked ones are applied.
+
+Since Phase 3D the saved text is also read locally by
+`resume_understanding.py`, `resume_dates.py` and `candidate_evidence.py`,
+for the "Resume understanding" section of Profile & Resume
+(`GET /profile/evidence`). See `docs/PHASE3D_RESUME_UNDERSTANDING.md` and
+`docs/PHASE3D_CANDIDATE_EVIDENCE.md`.
 
 Important AI rule:
 
@@ -3580,3 +3591,50 @@ Rules kept:
 - no database change, no AI calls, no network;
 - no score, ranking or status change in the app;
 - the deprecated endpoints are kept with their protections.
+
+## Phase 3D (2026-12-17): resume understanding, candidate evidence, experience intelligence
+
+The user approved Phase 3C.1 and asked for Phase 3D. Details, figures and
+caveats are in:
+- `docs/PHASE3D_RESUME_UNDERSTANDING.md`;
+- `docs/PHASE3D_CANDIDATE_EVIDENCE.md`;
+- `docs/PHASE3D_EVALUATION.md`.
+
+Steps (local commits `745cf22` … the docs commit):
+
+- [x] 1. Backup bundle `…20261217-204317.after-phase3c1.bundle` (head
+  `9cdb37c`), verified.
+- [x] 2. Audit: the old extractors measured on the new data first.
+- [x] 3. Dataset: 20 dev and 12 frozen held-out synthetic resumes, focused
+  cases and 18 generated PDFs. Same author as the rules, so this is not
+  an independent evaluation.
+- [x] 4. Reading (rules `3d.4`):
+  - sections, records, experience kinds, projects, education and
+    certifications;
+  - dates as written and durations without double counting;
+  - skill evidence with exact quotes; stuffing signals with neutral
+    wording;
+  - PDF columns, headers and footers.
+- [x] 5. First held-out run recorded as-is (3d.1); general fixes after
+  it (3d.2); 3d.3 from the browser review; 3d.4 (accented field names)
+  while writing tests.
+- [x] 6. Evidence view, review choices (`evidence_review` column),
+  "Add to profile", and the structured first upload and re-upload.
+- [x] 7. UI: a "Resume understanding" sub-section, lazy-loaded, desktop
+  and mobile, with 20 screenshot views.
+- [x] 8. Offline ranking experiment (C9 and keyword-only skills). No
+  change to the app's matching.
+- [x] 9. Benchmark, read-once test, log privacy test, privacy matrix.
+- [x] 10. Regression:
+  - backend 1414 passed, frontend 444 passed;
+  - lint clean, build OK;
+  - every evaluation reproduced or explained.
+- [x] 11. Docs: the three 3D docs, plus the plan, privacy, testing,
+  migrations and baseline docs. The "3B without C9" figures were
+  corrected.
+
+Rules kept:
+- no AI calls, no network, no OCR;
+- no change to the main matching engine, weights, scores or statuses;
+- no proficiency levels, percentages or invented years;
+- manual facts are never replaced.

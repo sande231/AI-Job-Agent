@@ -108,6 +108,27 @@ assessment, labelled as AI.
   are kept. Removing your resume deletes its text. (Uploads decided
   before Phase 2F may still have their text until then.)
 
+## Resume understanding (Phase 3D)
+
+- The Resume understanding section in Profile & Resume is built on this
+  computer from the saved resume text and your profile, each time you
+  open it. No AI call is made, nothing is sent anywhere, and no second
+  copy of the resume or of the evidence is stored.
+- The only new stored value is your review choices (Looks right /
+  Ignore), kept as item ids and times without any resume text
+  (`resume_profiles.evidence_review`). They are cleared when you remove
+  your resume, and without the text there is no evidence to show.
+- What the AI receives is unchanged. Evidence sections, quotes and review
+  choices are not added to any AI request. Adding a record from the view
+  changes your profile facts exactly as typing it would.
+- Nothing about citizenship, immigration status or work authorization is
+  inferred from education, location, names or languages. Salary and
+  private answers are never used to infer skills.
+- Logs from the evidence endpoints and uploads contain no resume text
+  (tested with logging at DEBUG level).
+- PDFs are read with pypdf only. There is no OCR and no outside document
+  service; a scanned resume is explained, not uploaded anywhere.
+
 ## How Phase 2G checked this
 
 Checked with synthetic data, a fake AI and outbound network blocked:

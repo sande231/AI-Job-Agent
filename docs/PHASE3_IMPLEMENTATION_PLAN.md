@@ -5,6 +5,17 @@ Written at the end of Phase 3A from the findings in
 `docs/PHASE3_MATCHING_BASELINE.md`. This is a proposal for review. Nothing
 here is implemented yet.
 
+> **Progress (end of Phase 3D, 2026-12-17).** Steps 1–5 of §4 are done
+> (3B, 3C, 3C.1 and 3D). Step 6 is prepared but not started: Phase 3D
+> built the evidence view and the `matching_view` interface
+> ([PHASE3D_CANDIDATE_EVIDENCE.md](PHASE3D_CANDIDATE_EVIDENCE.md) §6)
+> and ran an offline experiment
+> ([PHASE3D_EVALUATION.md](PHASE3D_EVALUATION.md) §5), but the main
+> engine, its scores and every status are unchanged. The targets in §5
+> for roles and projects are met on the synthetic data (roles 15/15,
+> projects 11/11). The C9 target is met only in the experiment (input B);
+> it needs 3E to reach the app.
+
 ## 1. The main idea
 
 **Let code decide what can be checked, and let the AI explain.**
@@ -277,8 +288,10 @@ and `run_baseline.py` re-run, and records the before and after numbers in
    Show the extracted facts in Job Details (read-only) before they affect
    ranking.
 5. **3D: resume sections and entries.** Proposals through the existing
-   review flow.
-6. **3D: evidence-based comparison and transparent breakdown.** Shown
+   review flow. *Done in Phase 3D:* sections, records, dates, skill
+   evidence and the Resume understanding view; uploads offer every record
+   through the import review; nothing is applied without the user.
+6. **3E (moved from 3D): evidence-based comparison and transparent breakdown.** Shown
    **next to** the existing AI score first ("evidence view"), so both can be
    compared on real use. The evaluation decides when it replaces the score.
 7. **3E: preference alignment.** All nine preferences, the "hidden by your

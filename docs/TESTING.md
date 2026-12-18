@@ -12,9 +12,9 @@ npm run lint      # oxlint
 npm run build     # also catches import and syntax errors
 ```
 
-Results at the end of Phase 3C.1 (2026-12-17): backend 1320 passed and 0
-xfailed; frontend 428 passed; lint has no warnings; the build succeeds.
-(End of Phase 3C: 1159 passed, 417 passed. End of Phase 3B: 1032 passed, 406 passed. End of Phase 3A: 875 passed and 8 xfailed, 390 passed.
+Results at the end of Phase 3D (2026-12-17): backend 1414 passed and 0
+xfailed; frontend 444 passed; lint has no warnings; the build succeeds.
+(End of Phase 3C.1: 1320 passed, 428 passed. End of Phase 3C: 1159 passed, 417 passed. End of Phase 3B: 1032 passed, 406 passed. End of Phase 3A: 875 passed and 8 xfailed, 390 passed.
 End of Phase 2G.1: 866 passed, 390 passed.)
 
 Phase 3A added `backend/test_matching_baseline.py` and the offline
@@ -82,6 +82,50 @@ Phase 3C.1 added:
   `backend/evaluation/README.md`.
 - Screenshots: `~/AI-Job-Agent-review/phase3c1-screenshots-2026-12-17/`
   (temporary backend, fake AI, outbound connections blocked).
+
+Phase 3D added:
+
+- `backend/test_resume_understanding.py` (57): dates and durations with an
+  injected reference month, headings, records, experience kinds, own
+  versus team work, evidence that is not credited, stuffing, education
+  and certification statuses, exact quotes at their offsets, two-column
+  and multi-page PDFs, scanned and broken PDFs, and the rules added after
+  the first held-out run.
+- `backend/test_candidate_evidence.py` (23): the evidence view and its
+  endpoints, review choices, adding records (never replacing the user's
+  records, never twice), first upload and re-upload, one reading per
+  upload and per view, and no resume text in logs. It also checks that
+  the frontend fixture `frontend/src/testing/fixtures/evidence_3d.json`
+  is the backend's real response. After an intended change, regenerate
+  it with:
+
+  ```bash
+  UPDATE_FIXTURES=1 JOB_AGENT_TESTING=1 venv/bin/python -m pytest -q test_candidate_evidence.py
+  ```
+- `backend/test_phase3d_evaluation.py` (12): the held-out files and the
+  first-run results are hash-pinned; the headline figures and the
+  ranking experiment are asserted.
+- `test_populated_migrations.py` covers schema 09, and every schema opens
+  `/profile/evidence`. `test_ai_privacy_matrix.py` opens
+  `/profile/evidence` and checks that no AI request is made.
+- `frontend/src/phase3d.test.js` (16): the Resume understanding section,
+  its helpers, the lazy loading and the import review details.
+- Evaluations (from `backend/`, with `JOB_AGENT_TESTING=1`):
+
+  ```bash
+  venv/bin/python -m evaluation.phase3d current            # rewrites results/phase3d_current.json (compare with git diff)
+  venv/bin/python -m evaluation.phase3d_ranking --check    # "phase3d ranking reproduced exactly"
+  venv/bin/python -m evaluation.phase3c1 --check           # "unchanged"
+  venv/bin/python -m evaluation.benchmark_phase3d          # timings vary by machine
+  ```
+
+Screenshots for Phase 3D:
+
+- Folder: `~/AI-Job-Agent-review/phase3d-screenshots-2026-12-17-2137/`
+  (outside the repository). It has `gallery.html`, `top10/`, `shots/`
+  and the harness.
+- Setup: temporary databases, a fake AI that only records, and outbound
+  connections blocked.
 
 Phase 3C added:
 
