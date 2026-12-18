@@ -14,7 +14,6 @@ import {
   filterEvidenceSkills,
   filterProjects,
   filterTimeline,
-  itemDetailText,
   overlapText,
   overviewItems,
   repeatedText,
@@ -27,7 +26,7 @@ import {
   timelineFilterCounts,
   totalRows,
 } from "./evidence.js";
-import { PROFILE_SECTIONS } from "./profileWorkspace.js";
+import { PROFILE_SECTIONS, itemDetailText } from "./profileWorkspace.js";
 import { compileComponent, renderToHtml } from "./testing/compileComponent.js";
 
 const here = (path) => fileURLToPath(new URL(path, import.meta.url));
@@ -208,6 +207,9 @@ test("3D: a profile sub-section, lazy-loaded, reading only /profile/evidence - n
   const paths = [...component.matchAll(/"(\/[a-z/-]+)"/g)].map((match) => match[1]);
   assert.deepEqual([...new Set(paths)].sort(), ["/profile/evidence", "/profile/evidence/add", "/profile/evidence/review"]);
   assert.doesNotMatch(component, /\/ai\/|suggest|openai/i);
+  // The helpers load with the section only (not with the Profile page).
+  assert.doesNotMatch(page, /from "\.\.\/evidence"/);
+  assert.doesNotMatch(read("./components/profile/ResumeReviewPanel.jsx"), /evidence/);
   const app = read("./App.jsx");
   assert.doesNotMatch(app, /evidence/i);
 });

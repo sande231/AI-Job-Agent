@@ -220,14 +220,5 @@ export function evidenceStatusMessage(evidence) {
   return "";
 }
 
-// ---------------------------------------------------------------- import review
-
-// What the resume reading found about one record (Phase 3D): type,
-// dates as written and duration - never a level or a score.
-export function itemDetailText(details) {
-  if (!details) return "";
-  const parts = [details.kind_label, details.part_time ? "part-time" : "", details.dates_text, details.duration_text,
-    details.level_label, details.status_label, details.category_label];
-  if (details.technologies?.length) parts.push(details.technologies.join(", "));
-  return parts.filter(Boolean).join(" · ");
-}
+// itemDetailText (the import review's record details) lives in profileWorkspace.js,
+// so this module loads only with the Resume understanding section.

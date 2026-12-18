@@ -2,9 +2,8 @@ import { useEffect, useState } from "react";
 
 import { getErrorMessage } from "../../api";
 import { displayValue, sourceBadge } from "../../profile";
-import { EDITABLE_IMPORT_FIELDS, IMPORT_FIELD_LABELS, defaultImportChoices, importDecisionBody, importSummary, reviewFields, wouldClear } from "../../profileWorkspace";
+import { EDITABLE_IMPORT_FIELDS, IMPORT_FIELD_LABELS, defaultImportChoices, importDecisionBody, importSummary, itemDetailText, reviewFields, wouldClear } from "../../profileWorkspace";
 import { countLabel } from "../../text";
-import { itemDetailText } from "../../evidence";
 import Button from "../ui/Button";
 import ConfirmDialog from "../ui/ConfirmDialog";
 import { registerUnsaved } from "../../unsavedChanges";
