@@ -97,8 +97,8 @@ PREFERENCE_NAMES = {
 # A conflict in one of these makes an otherwise aligned job a
 # "Preference conflict": they describe the job itself (where, how, what
 # kind, what level). Titles, areas, technologies and industries only
-# change the order among similar jobs. Excluded keywords move the job to
-# the Excluded group.
+# change the order among similar jobs. Excluded keywords put the job last
+# (under Other saved), still listed.
 HARD_PREFERENCES = ("work_arrangements", "preferred_locations", "employment_types", "experience_level")
 
 EVIDENCE_KIND_TEXT = {
