@@ -1,0 +1,888 @@
+{
+ "_about": "Phase 3D focused cases (heldout): input and expected result. See phase3d_label_guide.md.",
+ "reference_date": "2026-12-01",
+ "skill_evidence": [
+  {
+   "id": "F01",
+   "section": "skills",
+   "record_kind": null,
+   "text": "Tools — Git | Docker | Postman",
+   "expected": {
+    "Git": "listed",
+    "Docker": "listed",
+    "Postman": "listed"
+   }
+  },
+  {
+   "id": "F02",
+   "section": "projects",
+   "record_kind": null,
+   "text": "Created a Chrome extension in TypeScript that summarizes articles with the OpenAI API",
+   "expected": {
+    "TypeScript": "project",
+    "OpenAI API": "project"
+   }
+  },
+  {
+   "id": "F03",
+   "section": "coursework",
+   "record_kind": null,
+   "text": "Took Natural Language Processing (CS 6340) and Computer Vision (CS 6476)",
+   "expected": {
+    "NLP": "coursework",
+    "Computer Vision": "coursework"
+   }
+  },
+  {
+   "id": "F04",
+   "section": "summary",
+   "record_kind": null,
+   "text": "Hoping to get hands-on experience with Snowflake",
+   "expected": {
+    "Snowflake": "interest"
+   }
+  },
+  {
+   "id": "F05",
+   "section": "experience",
+   "record_kind": "employment",
+   "text": "Supported a data science team that used Databricks",
+   "expected": {
+    "Databricks": "team_context"
+   }
+  },
+  {
+   "id": "F06",
+   "section": "summary",
+   "record_kind": null,
+   "text": "Learning Rust in my spare time",
+   "expected": {
+    "Rust": "learning"
+   }
+  },
+  {
+   "id": "F07",
+   "section": "experience",
+   "record_kind": "internship",
+   "text": "Containerized two services with Docker and deployed them to Kubernetes",
+   "expected": {
+    "Docker": "internship",
+    "Kubernetes": "internship"
+   }
+  },
+  {
+   "id": "F08",
+   "section": "research",
+   "record_kind": "research",
+   "text": "Simulated protein folding with Python and NumPy on the campus cluster",
+   "expected": {
+    "Python": "research",
+    "NumPy": "research"
+   }
+  },
+  {
+   "id": "F09",
+   "section": "summary",
+   "record_kind": null,
+   "text": "Not yet familiar with GraphQL",
+   "expected": {
+    "GraphQL": "negated"
+   }
+  },
+  {
+   "id": "F10",
+   "section": "certifications",
+   "record_kind": null,
+   "text": "Microsoft Certified: Azure Fundamentals (expired 2023)",
+   "expected": {
+    "Azure": null
+   }
+  },
+  {
+   "id": "F11",
+   "section": "experience",
+   "record_kind": "employment",
+   "text": "The analytics team maintained the Looker and BigQuery stack",
+   "expected": {
+    "BigQuery": "team_context"
+   }
+  },
+  {
+   "id": "F12",
+   "section": "summary",
+   "record_kind": null,
+   "text": "Seasoned Kotlin engineer",
+   "expected": {
+    "Kotlin": "summary"
+   }
+  },
+  {
+   "id": "F13",
+   "section": "projects",
+   "record_kind": null,
+   "text": "Teammates handled the Unity front end; I built the Node.js leaderboard API",
+   "expected": {
+    "Node.js": "project"
+   }
+  },
+  {
+   "id": "F14",
+   "section": "summary",
+   "record_kind": null,
+   "text": "Preparing for the Google Cloud Professional Data Engineer exam",
+   "expected": {
+    "Google Cloud": "planned"
+   }
+  },
+  {
+   "id": "F15",
+   "section": "volunteer",
+   "record_kind": "volunteer",
+   "text": "Taught Scratch and Python basics to middle-school students",
+   "expected": {
+    "Python": "volunteer"
+   }
+  },
+  {
+   "id": "F16",
+   "section": "coursework",
+   "record_kind": null,
+   "text": "Minor in Statistics; courses in R programming and Tableau",
+   "expected": {
+    "R": "coursework",
+    "Tableau": "coursework"
+   }
+  }
+ ],
+ "dates": [
+  {
+   "id": "G01",
+   "text": "February 2023 - March 2024",
+   "expected": {
+    "start": "2023-02",
+    "end": "2024-03",
+    "expected_date": false,
+    "invalid": false
+   }
+  },
+  {
+   "id": "G02",
+   "text": "Mar 2022 – Current",
+   "expected": {
+    "start": "2022-03",
+    "end": "present",
+    "expected_date": false,
+    "invalid": false
+   }
+  },
+  {
+   "id": "G03",
+   "text": "2015 - 2018",
+   "expected": {
+    "start": "2015",
+    "end": "2018",
+    "expected_date": false,
+    "invalid": false
+   }
+  },
+  {
+   "id": "G04",
+   "text": "09/2020 - 05/2022",
+   "expected": {
+    "start": "2020-09",
+    "end": "2022-05",
+    "expected_date": false,
+    "invalid": false
+   }
+  },
+  {
+   "id": "G05",
+   "text": "2021-06 – 2022-01",
+   "expected": {
+    "start": "2021-06",
+    "end": "2022-01",
+    "expected_date": false,
+    "invalid": false
+   }
+  },
+  {
+   "id": "G06",
+   "text": "Spring 2024",
+   "expected": {
+    "start": "2024-spring",
+    "end": "2024-spring",
+    "expected_date": false,
+    "invalid": false
+   }
+  },
+  {
+   "id": "G07",
+   "text": "Winter 2025",
+   "expected": {
+    "start": "2025-winter",
+    "end": "2025-winter",
+    "expected_date": false,
+    "invalid": false
+   }
+  },
+  {
+   "id": "G08",
+   "text": "Expected graduation: Dec 2026",
+   "expected": {
+    "start": null,
+    "end": "2026-12",
+    "expected_date": true,
+    "invalid": false
+   }
+  },
+  {
+   "id": "G09",
+   "text": "Since 2020",
+   "expected": {
+    "start": "2020",
+    "end": "present",
+    "expected_date": false,
+    "invalid": false
+   }
+  },
+  {
+   "id": "G10",
+   "text": "Jun. 2018 – Nov. 2019",
+   "expected": {
+    "start": "2018-06",
+    "end": "2019-11",
+    "expected_date": false,
+    "invalid": false
+   }
+  },
+  {
+   "id": "G11",
+   "text": "Oct 2025 – Jan 2025",
+   "expected": {
+    "start": "2025-10",
+    "end": "2025-01",
+    "expected_date": false,
+    "invalid": true
+   }
+  },
+  {
+   "id": "G12",
+   "text": "2017 to now",
+   "expected": {
+    "start": "2017",
+    "end": "present",
+    "expected_date": false,
+    "invalid": false
+   }
+  },
+  {
+   "id": "G13",
+   "text": "Completed August 2022",
+   "expected": {
+    "start": null,
+    "end": "2022-08",
+    "expected_date": false,
+    "invalid": false
+   }
+  },
+  {
+   "id": "G14",
+   "text": "Ongoing",
+   "expected": {
+    "start": null,
+    "end": "present",
+    "expected_date": false,
+    "invalid": false
+   }
+  }
+ ],
+ "overlaps": [
+  {
+   "id": "P01",
+   "ranges": [
+    "Feb 2021 – Jan 2022",
+    "Nov 2021 – Apr 2022",
+    "Mar 2022 – Mar 2022"
+   ],
+   "expected": {
+    "union_months": 15,
+    "sum_months": 19,
+    "uncertain": 0,
+    "invalid": 0
+   }
+  },
+  {
+   "id": "P02",
+   "ranges": [
+    "Sep 2019 – Aug 2020",
+    "Sep 2020 – Aug 2021"
+   ],
+   "expected": {
+    "union_months": 24,
+    "sum_months": 24,
+    "uncertain": 0,
+    "invalid": 0
+   }
+  },
+  {
+   "id": "P03",
+   "ranges": [
+    "Jul 2026 – Present",
+    "Oct 2026 – Present"
+   ],
+   "expected": {
+    "union_months": 6,
+    "sum_months": 9,
+    "uncertain": 0,
+    "invalid": 0
+   }
+  },
+  {
+   "id": "P04",
+   "ranges": [
+    "Jan 2018 – Dec 2022",
+    "Jun 2019 – Jun 2020",
+    "Jan 2021 – Mar 2021"
+   ],
+   "expected": {
+    "union_months": 60,
+    "sum_months": 76,
+    "uncertain": 0,
+    "invalid": 0
+   }
+  },
+  {
+   "id": "P05",
+   "ranges": [
+    "Summer 2023",
+    "Jan 2024 – Apr 2024"
+   ],
+   "expected": {
+    "union_months": 4,
+    "sum_months": 4,
+    "uncertain": 1,
+    "invalid": 0
+   }
+  },
+  {
+   "id": "P06",
+   "ranges": [
+    "May 2023 – Feb 2023",
+    "Jan 2023 – Mar 2023"
+   ],
+   "expected": {
+    "union_months": 3,
+    "sum_months": 3,
+    "uncertain": 0,
+    "invalid": 1
+   }
+  }
+ ],
+ "projects": [
+  {
+   "id": "PK01",
+   "text": "Expense Splitter | React Native, Node.js, MongoDB | 2024\nDesigned the REST API and wrote the React Native screens",
+   "expected": [
+    {
+     "title": "Expense Splitter",
+     "category": "unknown",
+     "team": "unknown",
+     "technologies": [
+      "React Native",
+      "Node.js",
+      "MongoDB",
+      "REST API"
+     ]
+    }
+   ],
+   "not_credited": {}
+  },
+  {
+   "id": "PK02",
+   "text": "Senior Design Project — Smart Irrigation Controller (team of 4)\nI programmed the ESP32 in C; teammates built the PCB",
+   "expected": [
+    {
+     "title": "Smart Irrigation Controller",
+     "category": "academic",
+     "team": "team",
+     "technologies": [
+      "C"
+     ]
+    }
+   ],
+   "not_credited": {}
+  },
+  {
+   "id": "PK03",
+   "text": "Independent project: Song Lyrics Classifier — fine-tuned a Hugging Face model with PyTorch",
+   "expected": [
+    {
+     "title": "Song Lyrics Classifier",
+     "category": "personal",
+     "team": "individual",
+     "technologies": [
+      "Hugging Face",
+      "PyTorch"
+     ]
+    }
+   ],
+   "not_credited": {}
+  },
+  {
+   "id": "PK04",
+   "text": "Trail Map (2022) - Leaflet map of local trails in JavaScript\nBook Club Site (2023) - Django site with PostgreSQL\nPortfolio (2024) - static site with HTML and CSS",
+   "expected": [
+    {
+     "title": "Trail Map",
+     "category": "unknown",
+     "team": "unknown",
+     "technologies": [
+      "JavaScript"
+     ]
+    },
+    {
+     "title": "Book Club Site",
+     "category": "unknown",
+     "team": "unknown",
+     "technologies": [
+      "Django",
+      "PostgreSQL"
+     ]
+    },
+    {
+     "title": "Portfolio",
+     "category": "unknown",
+     "team": "unknown",
+     "technologies": [
+      "HTML",
+      "CSS"
+     ]
+    }
+   ],
+   "not_credited": {}
+  },
+  {
+   "id": "PK05",
+   "text": "Contributed to Example Charts (open source): added TypeScript types; the maintainers wrote the D3 rendering",
+   "expected": [
+    {
+     "title": "Example Charts",
+     "category": "open_source",
+     "team": "unknown",
+     "technologies": [
+      "TypeScript"
+     ]
+    }
+   ],
+   "not_credited": {}
+  },
+  {
+   "id": "PK06",
+   "text": "Transit Alerts — Example Civic Hack 2025 (team): our team used Twilio and Flask; I made the slides",
+   "expected": [
+    {
+     "title": "Transit Alerts",
+     "category": "hackathon",
+     "team": "team",
+     "technologies": []
+    }
+   ],
+   "not_credited": {
+    "Flask": "team_context"
+   }
+  }
+ ],
+ "education": [
+  {
+   "id": "EH01",
+   "text": "Bachelor of Business Administration — Example University — Expected Graduation: Dec 2026",
+   "expected": [
+    {
+     "level": "bachelor",
+     "major": "Business Administration",
+     "status": "in_progress",
+     "end": "2026-12",
+     "gpa": null
+    }
+   ]
+  },
+  {
+   "id": "EH02",
+   "text": "Studied Computer Engineering at Example Tech (2019 – 2021), did not graduate",
+   "expected": [
+    {
+     "level": "other",
+     "major": "Computer Engineering",
+     "status": "incomplete",
+     "end": "2021",
+     "gpa": null
+    }
+   ]
+  },
+  {
+   "id": "EH03",
+   "text": "Relevant coursework in Computer Science: Operating Systems, Networks",
+   "expected": []
+  },
+  {
+   "id": "EH04",
+   "text": "Licence en Informatique, Example Université, France, 2020",
+   "expected": [
+    {
+     "level": "other",
+     "major": "Informatique",
+     "status": "completed",
+     "end": "2020",
+     "gpa": null
+    }
+   ]
+  },
+  {
+   "id": "EH05",
+   "text": "A.S. Nursing, Example College, 2012; B.S.N., Example State University, 2015",
+   "expected": [
+    {
+     "level": "associate",
+     "major": "Nursing",
+     "status": "completed",
+     "end": "2012",
+     "gpa": null
+    },
+    {
+     "level": "bachelor",
+     "major": null,
+     "status": "completed",
+     "end": "2015",
+     "gpa": null
+    }
+   ]
+  },
+  {
+   "id": "EH06",
+   "text": "MBA, Example Business School, 2023",
+   "expected": [
+    {
+     "level": "master",
+     "major": null,
+     "status": "completed",
+     "end": "2023",
+     "gpa": null
+    }
+   ]
+  },
+  {
+   "id": "EH07",
+   "text": "GED, 2014",
+   "expected": [
+    {
+     "level": "high_school",
+     "major": null,
+     "status": "completed",
+     "end": "2014",
+     "gpa": null
+    }
+   ]
+  },
+  {
+   "id": "EH08",
+   "text": "Doctor of Philosophy in Chemistry, Example University, May 2019",
+   "expected": [
+    {
+     "level": "doctorate",
+     "major": "Chemistry",
+     "status": "completed",
+     "end": "2019-05",
+     "gpa": null
+    }
+   ]
+  }
+ ],
+ "certifications": [
+  {
+   "id": "CU01",
+   "text": "Microsoft Certified: Azure Data Engineer Associate — 2025",
+   "expected": {
+    "status": "earned"
+   }
+  },
+  {
+   "id": "CU02",
+   "text": "Currently studying for the Security+ exam",
+   "expected": {
+    "status": "exam_prep"
+   }
+  },
+  {
+   "id": "CU03",
+   "text": "Finished the Coursera Machine Learning Specialization",
+   "expected": {
+    "status": "course"
+   }
+  },
+  {
+   "id": "CU04",
+   "text": "Oracle Certified Professional, Java SE 11 Developer — expired 2022",
+   "expected": {
+    "status": "expired"
+   }
+  },
+  {
+   "id": "CU05",
+   "text": "Certified Kubernetes Application Developer (CKAD) – in progress",
+   "expected": {
+    "status": "in_progress"
+   }
+  },
+  {
+   "id": "CU06",
+   "text": "Planning to pursue the CFA Level I",
+   "expected": {
+    "status": "planned"
+   }
+  },
+  {
+   "id": "CU07",
+   "text": "Salesforce Certified Administrator, 2024 (active)",
+   "expected": {
+    "status": "earned"
+   }
+  },
+  {
+   "id": "CU08",
+   "text": "Attended a two-day Terraform workshop",
+   "expected": {
+    "status": "course"
+   }
+  }
+ ],
+ "unsupported": [
+  {
+   "id": "V01",
+   "section": "certifications",
+   "text": "Studying for the Azure Fundamentals certification",
+   "must_not": [
+    "certification_earned",
+    "skill_evidence:Azure"
+   ]
+  },
+  {
+   "id": "V02",
+   "section": "coursework",
+   "text": "Took a Docker course on Udemy",
+   "must_not": [
+    "certification_earned"
+   ]
+  },
+  {
+   "id": "V03",
+   "section": "education",
+   "text": "Two years of coursework toward a Computer Science degree",
+   "must_not": [
+    "education_completed"
+   ]
+  },
+  {
+   "id": "V04",
+   "section": "coursework",
+   "text": "Took Data Science electives",
+   "must_not": [
+    "degree"
+   ]
+  },
+  {
+   "id": "V05",
+   "section": "experience",
+   "text": "Assisted engineers who deployed Kubernetes clusters",
+   "must_not": [
+    "skill_evidence:Kubernetes"
+   ]
+  },
+  {
+   "id": "V06",
+   "section": "summary",
+   "text": "Senior-level React expert",
+   "must_not": [
+    "proficiency"
+   ]
+  },
+  {
+   "id": "V07",
+   "section": "projects",
+   "text": "Built a Django inventory system for my capstone class",
+   "must_not": [
+    "employment"
+   ]
+  },
+  {
+   "id": "V08",
+   "section": "summary",
+   "text": "Would love to work with Snowflake",
+   "must_not": [
+    "skill_evidence:Snowflake"
+   ]
+  }
+ ],
+ "stuffing": [
+  {
+   "id": "SH01",
+   "text": "Synthetic Candidate SH01\nTechnical Skills\nJava Java Java Java Java Java Java Java Java Java",
+   "expected": {
+    "credited": {
+     "Java": [
+      "listed"
+     ]
+    },
+    "repeated_skills": [
+     "Java"
+    ],
+    "repeated_lines": false,
+    "keyword_section": false,
+    "copied_requirements": false
+   }
+  },
+  {
+   "id": "SH02",
+   "text": "Synthetic Candidate SH02\nSkills\nKubernetes, K8s, kubernetes, KUBERNETES",
+   "expected": {
+    "credited": {
+     "Kubernetes": [
+      "listed"
+     ]
+    },
+    "repeated_skills": [
+     "Kubernetes"
+    ],
+    "repeated_lines": false,
+    "keyword_section": false,
+    "copied_requirements": false
+   }
+  },
+  {
+   "id": "SH03",
+   "text": "Synthetic Candidate SH03\nSummary\nRequirements: 3+ years of experience with Go and Kafka. Docker is a plus.\nExperience\nGo Developer, Example Co, Jan 2024 – Present\nBuild Go services\nSkills\nGo, Kafka, Docker",
+   "expected": {
+    "credited": {
+     "Go": [
+      "employment",
+      "listed"
+     ],
+     "Kafka": [
+      "listed"
+     ],
+     "Docker": [
+      "listed"
+     ]
+    },
+    "repeated_skills": [],
+    "repeated_lines": false,
+    "keyword_section": false,
+    "copied_requirements": true
+   }
+  },
+  {
+   "id": "SH04",
+   "text": "Synthetic Candidate SH04\nExperience\nPlatform Engineer, Example Cloud, Jan 2019 – Present\nRun Kubernetes clusters on AWS with Terraform\nTechnical Skills\nPython, Go, Java, Kotlin, TypeScript, JavaScript, SQL, Bash, AWS, Azure, Google Cloud, Kubernetes, Docker, Terraform, Jenkins, GitHub Actions, Linux, PostgreSQL, MySQL, Redis, Kafka, Spark, Airflow, Snowflake, React, Node.js, GraphQL, Git, Jira, Splunk",
+   "expected": {
+    "credited": {
+     "Python": [
+      "listed"
+     ],
+     "Go": [
+      "listed"
+     ],
+     "Java": [
+      "listed"
+     ],
+     "Kotlin": [
+      "listed"
+     ],
+     "TypeScript": [
+      "listed"
+     ],
+     "JavaScript": [
+      "listed"
+     ],
+     "SQL": [
+      "listed"
+     ],
+     "Bash": [
+      "listed"
+     ],
+     "Azure": [
+      "listed"
+     ],
+     "Google Cloud": [
+      "listed"
+     ],
+     "Docker": [
+      "listed"
+     ],
+     "Jenkins": [
+      "listed"
+     ],
+     "GitHub Actions": [
+      "listed"
+     ],
+     "Linux": [
+      "listed"
+     ],
+     "PostgreSQL": [
+      "listed"
+     ],
+     "MySQL": [
+      "listed"
+     ],
+     "Redis": [
+      "listed"
+     ],
+     "Kafka": [
+      "listed"
+     ],
+     "Spark": [
+      "listed"
+     ],
+     "Airflow": [
+      "listed"
+     ],
+     "Snowflake": [
+      "listed"
+     ],
+     "React": [
+      "listed"
+     ],
+     "Node.js": [
+      "listed"
+     ],
+     "GraphQL": [
+      "listed"
+     ],
+     "Git": [
+      "listed"
+     ],
+     "Jira": [
+      "listed"
+     ],
+     "Splunk": [
+      "listed"
+     ],
+     "AWS": [
+      "employment",
+      "listed"
+     ],
+     "Kubernetes": [
+      "employment",
+      "listed"
+     ],
+     "Terraform": [
+      "employment",
+      "listed"
+     ]
+    },
+    "repeated_skills": [],
+    "repeated_lines": false,
+    "keyword_section": false,
+    "copied_requirements": false
+   }
+  }
+ ]
+}

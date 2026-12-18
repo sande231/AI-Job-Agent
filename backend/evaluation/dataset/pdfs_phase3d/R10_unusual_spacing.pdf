@@ -1,0 +1,80 @@
+%PDF-1.3
+%ту╧╙
+1 0 obj
+<<
+/Producer (pypdf)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 1
+/Kids [ 4 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 5 0 R
+>>
+endobj
+5 0 obj
+<<
+/Length 1127
+>>
+stream
+BT /F1 9 Tf
+1 0 0 1 40 760 Tm (Synthetic Candidate R10) Tj
+1 0 0 1 40 748 Tm (Security analyst) Tj
+1 0 0 1 40 724 Tm (P R O F E S S I O N A L   E X P E R I E N C E) Tj
+1 0 0 1 40 712 Tm (SOC Analyst II,   Example Bank Ч Remote Ч Apr 2023  Ц  Present) Tj
+1 0 0 1 40 700 Tm (- Triage alerts in Splunk and lead incident response for phishing cases) Tj
+1 0 0 1 40 688 Tm (- Tune SIEM detection rules) Tj
+1 0 0 1 40 676 Tm (IT Support Specialist,   Example Clinic Ч Oct 2020  Ц  Mar 2023) Tj
+1 0 0 1 40 664 Tm (- Managed Active Directory accounts and identity and access management requests) Tj
+1 0 0 1 40 640 Tm (C E R T I F I C A T I O N S) Tj
+1 0 0 1 40 628 Tm (CompTIA Security+ \(earned 2021,   expired 2024\)) Tj
+1 0 0 1 40 616 Tm (Certified Information Systems Security Professional \(CISSP\) Ч 2025) Tj
+1 0 0 1 40 604 Tm (Preparing for the OSCP exam) Tj
+1 0 0 1 40 580 Tm (E D U C A T I O N) Tj
+1 0 0 1 40 568 Tm (A.A.S. Cybersecurity,   Example Technical College,   2020) Tj
+1 0 0 1 40 544 Tm (S K I L L S) Tj
+1 0 0 1 40 532 Tm (Splunk,   SIEM,   Incident Response,   Wireshark,   Network Security,   Linux,   Python) Tj
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000113 00000 n 
+0000000162 00000 n 
+0000000370 00000 n 
+trailer
+<<
+/Size 6
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+1549
+%%EOF

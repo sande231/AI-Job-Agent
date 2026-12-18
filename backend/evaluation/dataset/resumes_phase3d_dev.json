@@ -1,0 +1,106 @@
+{
+ "_about": "Phase 3D synthetic resumes (dev). Written by the same author as the Phase 3D rules, before those rules existed. Not real people.",
+ "reference_date": "2026-12-01",
+ "resumes": [
+  {
+   "id": "R01",
+   "persona": "Computer Science undergraduate",
+   "text": "Synthetic Candidate R01\nComputer Science student\n\nEDUCATION\nExample State University — B.S. Computer Science\nExpected May 2027 | GPA: 3.7\nRelevant Coursework: Data Structures, Algorithms, Database Systems, Introduction to Machine Learning\n\nEXPERIENCE\nTeaching Assistant, Example State University, Department of Computer Science\nJan 2025 – Present\n• Lead weekly Java lab sessions for 30 students\n• Wrote Python autograder scripts for programming assignments\n\nPROJECTS\nStudy Planner — Built a React frontend and a FastAPI backend. Implemented authentication and stored schedules in PostgreSQL.\nMovie Recommender (course project, CS 4410) — Developed a Flask recommendation system for a university course using Pandas and Scikit-learn.\n\nTECHNICAL SKILLS\nLanguages: Python, Java, JavaScript, SQL\nFrameworks & Tools: React, FastAPI, Flask, Git\n\nINTERESTS\nInterested in learning Kubernetes and Rust.\n"
+  },
+  {
+   "id": "R02",
+   "persona": "International education history",
+   "text": "Synthetic Candidate R02\nSoftware developer\n\nACADEMIC QUALIFICATIONS\nBachelor of Technology in Information Technology, Example Institute of Technology (India), 2019 – 2023\nHigher Secondary Certificate, Example Senior Secondary School, 2019\nMaster of Science in Computer Science, Example Technical University, Germany — expected Sep 2027\n\nPROFESSIONAL EXPERIENCE\nSoftware Engineer | Example Infotech Pvt Ltd | Pune\n07/2023 – 08/2025\n- Developed Java and Spring Boot REST APIs for a banking client\n- Wrote SQL queries against Oracle databases\n\nSKILLS\nJava, Spring Boot, SQL, Oracle Database, Git, Docker\n\nLANGUAGES\nEnglish (fluent), Hindi (native), German (B1)\n"
+  },
+  {
+   "id": "R03",
+   "persona": "Transfer student",
+   "text": "Synthetic Candidate R03\n\nEducation\nExample City University — Bachelor of Science, Information Systems (transferred Fall 2025)\nExpected graduation: December 2027\nExample Community College — Associate of Science, Computer Science, completed May 2025\n\nCoursework\nDatabase Management, Business Analytics, Programming in Python\n\nWork Experience\nPart-time IT Help Desk Technician — Example Community College\nSep 2023 – May 2025\n• Reset accounts and documented fixes in Jira\n• Wrote Bash scripts to image lab computers\n\nProjects\nInventory Tracker (Capstone, team of 4) — Our team built a Django web app; I designed the MySQL schema and wrote the reports.\n\nSkills\nPython, Django, MySQL, Excel, Jira, Bash\n"
+  },
+  {
+   "id": "R04",
+   "persona": "Internship candidate with overlapping internships",
+   "text": "Synthetic Candidate R04\nAspiring data engineer\n\nEXPERIENCE\nData Engineering Intern, Example Freight Co. (Jun 2025 – Aug 2025)\n- Built Airflow pipelines that load shipment data into Snowflake\nSoftware Engineering Intern (part-time, remote), Example Health Startup (Aug 2025 – Dec 2025)\n- Added unit tests with Pytest to a Python API\nResearch Assistant, Example State University Data Lab (Jan 2026 – Present)\n- Clean survey data with R and visualize results\n\nEDUCATION\nB.S. Data Science, Example State University, expected May 2027\n\nSKILLS\nPython | SQL | Airflow | Snowflake | Pytest | R | Tableau\n"
+  },
+  {
+   "id": "R05",
+   "persona": "Recent graduate",
+   "text": "Synthetic Candidate R05\nRecent computer science graduate\n\nEducation\nBachelor of Science in Computer Science, Example Polytechnic University, May 2026\nMinor: Mathematics. GPA 3.4\n\nExperience\nSoftware Developer Intern — Example Retail Group — Summer 2025\n• Built internal dashboards in TypeScript and React\nJunior Software Developer — Example Media Labs — Jul 2026 – Present\n• Maintain Node.js services and write GraphQL resolvers\n\nProjects\nPersonal Finance Tracker (personal project): Vue.js app with Firebase authentication\nStudy Buddy Bot (Example Hack 2025, team of 3) — I wrote the Python bot logic in 24 hours\n\nSkills\nJavaScript, TypeScript, React, Node.js, GraphQL, Vue.js, Firebase, Python, Git\n"
+  },
+  {
+   "id": "R06",
+   "persona": "Experienced software engineer",
+   "text": "Synthetic Candidate R06\nSenior software engineer\n\nPROFESSIONAL SUMMARY\nBackend engineer with experience building distributed systems.\n\nEMPLOYMENT HISTORY\nStaff Software Engineer, Example Payments Inc.            March 2022 – Present\n  - Build Go services on Kubernetes in AWS and lead a team of six\n  - Reduced p99 checkout latency from 900 ms to 300 ms by redesigning the Redis caching layer\nSenior Software Engineer, Example Logistics LLC            Jan 2018 – Apr 2022\n  - Built Java and Spring Boot services backed by PostgreSQL\n  - Mentored four junior engineers\nSoftware Engineer (contract), Example Consulting Group            2016 – 2017\n  - Delivered Python ETL jobs for retail clients\n\nEDUCATION\nB.S. Computer Engineering, Example Polytechnic, 2015\n\nCERTIFICATIONS\nAWS Certified Solutions Architect – Associate (2021)\n\nSKILLS\nGo, Java, Python, Kubernetes, AWS, Redis, PostgreSQL, Spring Boot, Terraform\n"
+  },
+  {
+   "id": "R07",
+   "persona": "Data analyst",
+   "text": "Synthetic Candidate R07\nData Analyst\n\nSummary\nAnalyst who turns sales data into decisions. Experienced in SQL, Tableau and Excel.\n\nWork History\nData Analyst — Example Grocers, Baltimore, MD — 06/2022 – present\n* Build weekly Tableau dashboards for 40 store managers\n* Automate Excel reports with Python and Pandas\nSales Associate — Example Grocers — 08/2019 – 05/2022\n* Helped customers and handled inventory counts\n\nEducation\nB.A. Economics, Example State College, 2019\n\nCertifications\nGoogle Data Analytics Certificate, Coursera, 2022\nMicrosoft Power BI Data Analyst (in progress)\n\nTechnical Skills\nSQL, Excel, Tableau, Python, Pandas, Power BI\n"
+  },
+  {
+   "id": "R08",
+   "persona": "Data scientist",
+   "text": "Synthetic Candidate R08\nData scientist\n\nEXPERIENCE\nData Scientist, Example Insurance Group — Hartford, CT\nFeb 2021 – Present\n• Trained gradient-boosting and neural network models in Python with Scikit-learn and PyTorch\n• Deployed models on Google Cloud Vertex AI\nData Analyst, Example Insurance Group\nJun 2019 – Jan 2021\n• Wrote SQL in BigQuery for claims reporting\n\nEDUCATION\nM.S. Statistics, Example Research University, 2019\nB.S. Mathematics, Example State University, 2017\n\nPUBLICATIONS\n\"Predicting claim severity with tree ensembles\", Example Journal of Applied Statistics, 2022\n\nSKILLS\nPython, R, SQL, Scikit-learn, PyTorch, BigQuery, Vertex AI, Machine Learning\n"
+  },
+  {
+   "id": "R09",
+   "persona": "Machine learning researcher",
+   "text": "Synthetic Candidate R09\nMachine learning researcher\n\nResearch Experience\nGraduate Research Assistant, Example Research University NLP Lab\nAug 2022 – May 2026\n- Fine-tuned LLMs with Hugging Face Transformers for clinical text classification\n- Our lab maintains a Kubernetes cluster; I submitted training jobs to it\nResearch Intern, Example AI Institute (Summer 2021)\n- Evaluated retrieval-augmented generation pipelines\n\nEducation\nPh.D. Computer Science, Example Research University — expected Jun 2027\nM.S. Computer Science, Example Research University, May 2022\n\nPublications\nExample, A. and Sample, B. \"Clinical note classification with small language models.\" Example NLP Workshop, 2025.\n\nSkills\nPython, PyTorch, Hugging Face, LLMs, NLP, RAG, Kubernetes\n"
+  },
+  {
+   "id": "R10",
+   "persona": "Cybersecurity candidate",
+   "text": "Synthetic Candidate R10\nSecurity analyst\n\nProfessional Experience\nSOC Analyst II, Example Bank — Remote — Apr 2023 – Present\n- Triage alerts in Splunk and lead incident response for phishing cases\n- Tune SIEM detection rules\nIT Support Specialist, Example Clinic — Oct 2020 – Mar 2023\n- Managed Active Directory accounts and identity and access management requests\n\nCertifications\nCompTIA Security+ (earned 2021, expired 2024)\nCertified Information Systems Security Professional (CISSP) — 2025\nPreparing for the OSCP exam\n\nEducation\nA.A.S. Cybersecurity, Example Technical College, 2020\n\nSkills\nSplunk, SIEM, Incident Response, Wireshark, Network Security, Linux, Python\n"
+  },
+  {
+   "id": "R11",
+   "persona": "Career changer (teacher to web developer)",
+   "text": "Synthetic Candidate R11\nFormer teacher moving into web development\n\nObjective\nSeeking a junior front-end developer role.\n\nProjects\nClassroom Quiz App — React and Firebase app used by my former students; I built it alone\nRecipe Finder — JavaScript app that calls a public REST API\n\nExperience\nHigh School Mathematics Teacher, Example Unified School District, Aug 2014 – Jun 2024\n• Taught algebra and statistics to 150 students per year\nWeb Development Bootcamp Student, Example Coding Academy, Sep 2024 – Mar 2025\n\nEducation\nFull-Stack Web Development Certificate, Example Coding Academy, 2025\nB.A. Mathematics, Example College, 2014\n\nSkills\nHTML, CSS, JavaScript, React, Firebase, Git\n"
+  },
+  {
+   "id": "R12",
+   "persona": "Marketing professional with a keyword list",
+   "text": "Synthetic Candidate R12\nMarketing manager\n\nExperience\nMarketing Manager, Example Outdoor Brands, 2021 – Present\n- Run email campaigns for 80,000 subscribers and manage a $200,000 annual budget\n- Report campaign results in Excel and Google Workspace\nMarketing Coordinator, Example Travel Co., 2018 – 2021\n\nEducation\nB.A. Marketing, Example State University, 2018\n\nKeywords\nPython, Java, AWS, Kubernetes, Machine Learning, Generative AI, React, Docker, SQL, TensorFlow\n"
+  },
+  {
+   "id": "R13",
+   "persona": "Nontechnical candidate (retail management)",
+   "text": "Synthetic Candidate R13\nRetail store manager\n\nWORK EXPERIENCE\nStore Manager | Example Home Goods | Columbus, OH | May 2019 – Present\nManaged a team of 12, scheduling, hiring and weekly inventory\nAssistant Manager | Example Home Goods | Jan 2016 – Apr 2019\nCashier | Example Market | 2014 – 2015\n\nEDUCATION\nHigh School Diploma, Example High School, 2013\n\nVOLUNTEER EXPERIENCE\nFood Pantry Volunteer, Example Community Center, 2020 – Present\n\nSKILLS\nCustomer service, Scheduling, Microsoft Office, Team leadership\n"
+  },
+  {
+   "id": "R14",
+   "persona": "Candidate without work experience",
+   "text": "Synthetic Candidate R14\nFirst-year student\n\nEducation\nExample State University, Bachelor of Science in Computer Science (in progress), expected graduation May 2029\nExample High School, diploma, 2025\n\nRelevant Coursework\nIntroduction to Programming (Python), Discrete Mathematics, Calculus I\n\nProjects\nTic-Tac-Toe in Python for CS 101\n\nActivities\nMember, Women in Computing club (2025 – present)\n\nSkills\nPython, Excel\n"
+  },
+  {
+   "id": "R15",
+   "persona": "Candidate with strong personal projects",
+   "text": "Synthetic Candidate R15\nSelf-taught developer\n\nSelected Projects\nTrailhead — Hiking trip planner (2024)\n  Built a Next.js frontend with Tailwind CSS and a FastAPI backend; deployed with Docker\n  Added RAG search over trail reports using LangChain and a vector database\nBudget Bot — Telegram bot for shared expenses (2023)\n  Wrote it in Go with a SQLite store; 300 weekly users\nSvelte UI Kit (open-source contribution) — Fixed accessibility bugs in a Svelte component library; 12 merged pull requests\n\nExperience\nBarista, Example Coffee, Jun 2020 – Present (part-time)\n\nSkills\nTypeScript, Next.js, Tailwind CSS, FastAPI, Python, Docker, Go, SQLite, LangChain, Svelte\n"
+  },
+  {
+   "id": "R16",
+   "persona": "Candidate with overlapping employment",
+   "text": "Synthetic Candidate R16\nFull-stack developer\n\nExperience\nFull-Stack Developer — Example Learning Co. — Jan 2024 – Dec 2024\n- Built Angular screens and .NET Core APIs\nFreelance Web Developer — Self-employed — Jul 2024 – Jun 2025\n- Built WordPress and PHP sites for 9 local businesses\nSoftware Developer — Example Civic Tech — Mar 2025 – Present\n- Build Python services and maintain a PostgreSQL database\n\nEducation\nB.S. Software Engineering, Example Online University, 2023\n\nSkills\nAngular, .NET, C#, PHP, Python, PostgreSQL, JavaScript\n"
+  },
+  {
+   "id": "R17",
+   "persona": "Candidate with unclear dates",
+   "text": "Synthetic Candidate R17\nIT generalist\n\nExperience\nSystems Administrator, Example Manufacturing\n2019 – 2022\nMaintained Linux servers and wrote Bash automation\nHelp Desk Technician, Example School District\nSupported Windows laptops and Google Workspace accounts\nIT Intern, Example County Government, Summer 2018\nNetwork Technician, Example Telecom, Sep 2023 – Mar 2023\nConfigured routers and documented network security checks\n\nEducation\nA.S. Information Technology, Example Community College\n\nSkills\nLinux, Bash, Google Workspace, Network Security\n"
+  },
+  {
+   "id": "R18",
+   "persona": "Keyword-heavy resume",
+   "text": "Synthetic Candidate R18\nSoftware engineer\n\nSummary\nPython developer. Python, Python, Python. Expert in Python, Java, JavaScript, React, AWS, Docker, Kubernetes.\n\nExperience\nSoftware Engineer, Example Apps LLC, Feb 2023 – Present\n- Build Python REST APIs with FastAPI\n\nSkills\nPython, Python, Python, Java, Java, JavaScript, JS, React, React.js, ReactJS, AWS, Amazon Web Services, Docker, Kubernetes, K8s, Python\n\nSkills\nPython, Java, JavaScript, React, AWS, Docker, Kubernetes\n\nKeywords\nPython Java JavaScript React AWS Docker Kubernetes Terraform Kafka Spark Hadoop Scala Rust Go\n"
+  },
+  {
+   "id": "R19",
+   "persona": "Candidate listing unfamiliar technologies",
+   "text": "Synthetic Candidate R19\nEmbedded developer\n\nExperience\nFirmware Engineer, Example Devices Inc., Jan 2022 – Present\n- Write firmware in Zig and C for nRF52 boards; debug with Segger Ozone\n- Model control loops in Simulink and MATLAB\n\nProjects\nWeather Station — Rust firmware on an ESP32 with a Grafana dashboard\n\nEducation\nB.S. Electrical Engineering, Example Tech, 2021\n\nSkills\nC, Zig, Rust, MATLAB, Simulink, FreeRTOS, Yocto, Grafana\n"
+  },
+  {
+   "id": "R20",
+   "persona": "Candidate with multiple certifications",
+   "text": "Synthetic Candidate R20\nCloud engineer\n\nLicenses & Certifications\nAWS Certified Solutions Architect – Professional, Amazon Web Services, issued Mar 2024, expires Mar 2027\nMicrosoft Certified: Azure Administrator Associate, Microsoft, issued 2021, expired 2023\nHashiCorp Certified: Terraform Associate (in progress)\nCertified Kubernetes Administrator (CKA) – planned for 2027\nCompleted an AWS course on serverless architecture (Example Learning Platform, 2023)\nGoogle Cloud Digital Leader training course, 2022\n\nExperience\nCloud Engineer, Example Cloud Partners, Sep 2021 – Present\n- Automate AWS infrastructure with Terraform and GitHub Actions\nSystems Engineer (contract), Example Hospital, Jan 2020 – Aug 2021\n- Migrated file servers to Azure\n\nEducation\nB.S. Information Technology, Example University, 2019\n\nSkills\nAWS, Azure, Terraform, Kubernetes, GitHub Actions, Python, Linux\n"
+  }
+ ]
+}

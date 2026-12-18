@@ -185,3 +185,43 @@ def skill_cases_phase3c1(split):
 
 def requirement_cases_phase3c1(split):
     return _load(GROUND_TRUTH / f"requirement_cases_phase3c1_{_phase3c1_split(split)}.json")["cases"]
+
+
+# Phase 3D: resumes and candidate evidence. Same two splits as 3C.1: "dev"
+# may be used while writing rules; "heldout" is frozen (hashes pinned in
+# test_phase3d_evaluation.py) and was labelled before any Phase 3D rule.
+PHASE3D_SPLITS = ("dev", "heldout")
+
+
+def _phase3d_split(split):
+    if split not in PHASE3D_SPLITS:
+        raise ValueError(f"unknown Phase 3D split: {split}")
+    return split
+
+
+def resumes_phase3d(split):
+    return _load(DATASET / f"resumes_phase3d_{_phase3d_split(split)}.json")["resumes"]
+
+
+def resume_reference_date_phase3d(split):
+    return _load(DATASET / f"resumes_phase3d_{_phase3d_split(split)}.json")["reference_date"]
+
+
+def resume_labels_phase3d(split):
+    return _load(GROUND_TRUTH / f"resume_labels_phase3d_{_phase3d_split(split)}.json")["labels"]
+
+
+def resume_cases_phase3d(split):
+    return _load(GROUND_TRUTH / f"resume_cases_phase3d_{_phase3d_split(split)}.json")
+
+
+def resume_pdfs_phase3d(split):
+    return _load(DATASET / "pdfs_phase3d.json")["pdfs"][_phase3d_split(split)]
+
+
+def resume_pdf_outcomes_phase3d():
+    return _load(GROUND_TRUTH / "pdf_outcomes_phase3d.json")["outcomes"]
+
+
+def resume_pdf_path_phase3d(name):
+    return DATASET / "pdfs_phase3d" / name

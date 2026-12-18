@@ -1,0 +1,66 @@
+{
+ "_about": "Phase 3D synthetic resumes (heldout). Written by the same author as the Phase 3D rules, before those rules existed; frozen, hashes pinned. Not real people.",
+ "reference_date": "2026-12-01",
+ "resumes": [
+  {
+   "id": "T01",
+   "persona": "Computer engineering undergraduate with hackathons",
+   "text": "Synthetic Candidate T01\nComputer engineering student\n\nACADEMIC BACKGROUND\nExample Polytechnic Institute, B.Eng. Computer Engineering, Fall 2023 – Expected May 2027\nCoursework: Operating Systems, Computer Networks, Embedded Systems, Deep Learning Fundamentals\n\nWORK EXPERIENCE\nUndergraduate Tutor, Example Polytechnic Learning Center, 2024-01 – 2024-12\n- Tutored students in C++ and data structures\nSoftware Engineering Co-op, Example Robotics Corp., 2025-01 – 2025-08\n- Wrote ROS nodes in C++ and Python for warehouse robots\n\nTECHNICAL PROJECTS\nPathFinder — individual project: A* route planner in C++ with a Qt interface\nGesture Glove — team project for ECE 4950: I trained a TensorFlow model on sensor data; teammates built the hardware\n\nHACKATHONS\nLeftovers — Example Hacks 2024 (2nd place, team of 4): I built the Flask API; teammates used MongoDB\n\nCORE SKILLS\nC++, Python, TensorFlow, Flask, MongoDB, Linux, Git\n"
+  },
+  {
+   "id": "T02",
+   "persona": "International education history (Diplom, part-time master)",
+   "text": "Synthetic Candidate T02\nData engineer\n\nEducation\nDiplom-Informatiker (Diplom in Computer Science), Example Technische Universität, Germany, 2016\nMaster of Science, Data Science, Example University (online, part-time), Jan 2025 – present\n\nProfessional Experience\nData Engineer, Example Energie GmbH, Munich — 03.2017 – 12.2020\n• Built Spark and Kafka streaming jobs in Scala\nSenior Data Engineer, Example Mobility AG, Berlin — 01.2021 – today\n• Design dbt models on Databricks; maintain Airflow DAGs\n\nLanguages\nGerman (native), English (C1), French (A2)\n\nSkills\nScala, Spark, Kafka, dbt, Databricks, Airflow, SQL\n"
+  },
+  {
+   "id": "T03",
+   "persona": "Experienced engineer with contract and freelance work",
+   "text": "Synthetic Candidate T03\nMobile engineer\n\nExperience\niOS Engineer (Contract) · Example Fitness App · Oct 2023 – Sep 2024\nRebuilt the onboarding flow in Swift; crash-free sessions rose from 97.1% to 99.4%\nIndependent Consultant · Self-employed · Jan 2020 – Present\nBuild React Native apps for small businesses\nAndroid Developer · Example Telecom · Jun 2016 – Dec 2019\nKotlin and Java Android apps\n\nEducation\nBSc Computer Science, Example University of Technology, 2016\n\nSkills\nSwift, Kotlin, Java, React Native, TypeScript, Firebase\n"
+  },
+  {
+   "id": "T04",
+   "persona": "Career changer (nurse to data analyst)",
+   "text": "Synthetic Candidate T04\n\nPROFILE\nRegistered nurse moving into healthcare data analysis. Currently learning Power BI.\n\nEXPERIENCE\nClinical Data Volunteer — Example Free Clinic — 2024 – Present\n- Cleaned patient intake spreadsheets in Excel and built a pivot-table report\nRegistered Nurse — Example General Hospital — August 2015 – July 2024\n- Coordinated care for 20 patients per shift\n\nCOURSEWORK & TRAINING\nGoogle Data Analytics Certificate (completed 2024)\nSQL for Data Analysis, Example Online Academy (2024)\n\nPROJECTS\nReadmission Dashboard — personal project: SQL queries on a public hospital dataset, charts in Tableau\n\nSKILLS\nExcel, SQL, Tableau, Patient care, Electronic health records\n"
+  },
+  {
+   "id": "T05",
+   "persona": "Machine learning PhD researcher",
+   "text": "Synthetic Candidate T05\nDoctoral researcher in computer vision\n\nRESEARCH\nDoctoral Researcher, Example Vision Lab, Example Research University (Sep 2021 – present)\n• Developed self-supervised computer vision models in PyTorch\n• Co-authored 3 papers; first author on 1\nVisiting Researcher, Example AI Lab, Zurich (Jun 2023 – Aug 2023)\n• Ran ablation studies on vision transformers using JAX\n\nTEACHING\nTeaching Assistant, Deep Learning (graduate course), Fall 2022 and Fall 2023\n\nEDUCATION\nPhD in Computer Science (in progress), Example Research University — expected 2027\nMSc Artificial Intelligence, Example University, 2021\n\nPUBLICATIONS\n1. Sample, C. et al. \"Contrastive pretraining for satellite imagery.\" Example Vision Conference, 2024.\n\nSKILLS\nPython, PyTorch, Computer Vision, Deep Learning, CUDA, JAX\n"
+  },
+  {
+   "id": "T06",
+   "persona": "Cybersecurity candidate",
+   "text": "Synthetic Candidate T06\nCloud security engineer\n\nSUMMARY\nSecurity engineer focused on identity and cloud. No hands-on Kubernetes experience yet.\n\nEXPERIENCE\nCloud Security Engineer – Example Health Network – 04/2022 – Present\n– Own IAM policies across 40 AWS accounts\n– Run vulnerability management with weekly scans\nSecurity Analyst Intern – Example Insurance – 05/2021 – 08/2021\n– Wrote Python scripts to parse firewall logs\n\nCERTIFICATIONS\nAWS Certified Security – Specialty (2023)\nCompTIA Security+ (2020, renewed 2023, valid through 2026)\nStudying for CISSP\n\nEDUCATION\nB.S. Cybersecurity, Example State University, 2021\n\nSKILLS\nAWS, IAM, Python, Vulnerability Management, Splunk\n"
+  },
+  {
+   "id": "T07",
+   "persona": "Marketing professional with an ATS keyword list",
+   "text": "Synthetic Candidate T07\nBrand strategist\n\nExperience\nBrand Strategist, Example Beverage Co. (2020–present)\nLed rebrand across 14 markets; grew social engagement 35% in 2023\nContent Marketing Specialist, Example Agency (2017–2020)\nWrote blog posts and managed the editorial calendar in Asana\n\nEducation\nBA, Journalism — Example University (2017)\n\nATS Keywords\nData Analysis, SQL, Python, Tableau, Salesforce, Machine Learning, AI Agents, Prompt Engineering, Figma\n"
+  },
+  {
+   "id": "T08",
+   "persona": "Nontechnical candidate with volunteer work",
+   "text": "Synthetic Candidate T08\nCommunity organizer\n\nVolunteer Experience\nVolunteer Coordinator, Example Food Bank, Mar 2021 – Present\n• Recruit and schedule 60 volunteers; track shifts in Google Workspace\nYouth Soccer Coach (volunteer), Example Parks League, 2019 – 2023\n\nEmployment\nOffice Assistant, Example Law Office, Sep 2018 – Feb 2021 (part-time, 20 hours/week)\n• Filed records and answered phones\n\nEducation\nSome college coursework toward a B.A. in Sociology, Example Community College, 2016 – 2018\n\nLanguages\nSpanish (native), English (fluent)\n\nSkills\nGoogle Workspace, Microsoft Office, Scheduling, Spanish\n"
+  },
+  {
+   "id": "T09",
+   "persona": "Candidate with overlapping and part-time employment",
+   "text": "Synthetic Candidate T09\nBackend developer\n\nWork Experience\nBackend Developer, Example Ticketing — Jan 2024 to Dec 2024\n  Built Ruby on Rails APIs and Sidekiq jobs backed by PostgreSQL\nBackend Developer (part-time), Example Nonprofit Tech — Jul 2024 to Jun 2025\n  Maintained Django services\nSoftware Engineer, Example Streaming Co. — Since March 2025\n  Write Go services and Terraform modules\n\nEducation\nB.S. Computer Science, Example University, 2023\n\nSkills\nRuby, PostgreSQL, Django, Python, Go, Terraform, Docker\n"
+  },
+  {
+   "id": "T10",
+   "persona": "Candidate with unclear and future dates",
+   "text": "Synthetic Candidate T10\nQA engineer\n\nExperience\nQA Engineer, Example Software House\nFeb 2022 – Present\nWrite Selenium and Jest tests for a React app\nQA Analyst, Example Bank, 2020\nManual testing of loan forms\nSenior QA Lead, Example Future Corp, Jan 2027 – Jun 2028\nTest Automation Intern, Example Startup, Summer 2019\n\nEducation\nB.S. Information Systems, Example College — May 2019\nCertificate in Software Testing, Example Institute (in progress)\n"
+  },
+  {
+   "id": "T11",
+   "persona": "Keyword stuffing with copied job requirements",
+   "text": "Synthetic Candidate T11\nSoftware developer\n\nSummary\nRequirements: 5+ years of experience with Java, Spring Boot and Kafka. Experience with AWS and Kubernetes is a plus. Bachelor's degree in Computer Science or equivalent.\n\nExperience\nJava Developer, Example Insurance Tech, Jun 2022 – Present\n- Maintain Java and Spring Boot claim services\n- Maintain Java and Spring Boot claim services\n- Maintain Java and Spring Boot claim services\n\nEducation\nB.S. Computer Science, Example University, 2022\n\nSkills\nJava, Java, Java, Spring Boot, Spring Boot, Kafka, Kafka, AWS, Kubernetes, Java\n"
+  },
+  {
+   "id": "T12",
+   "persona": "Candidate with multiple certifications and training",
+   "text": "Synthetic Candidate T12\nNetwork engineer\n\nCertifications\nCisco Certified Network Associate (CCNA) — Cisco — Jun 2022 (expired Jun 2025)\nCisco Certified Network Professional (CCNP) Enterprise — Cisco — Aug 2025\nJuniper JNCIA-Junos — exam scheduled for Feb 2027\nWireshark Certified Network Analyst — in progress\nCompleted \"Python for Network Engineers\" online course, 2024\n\nExperience\nNetwork Engineer, Example Regional Bank, 11/2019 – present\n- Configure BGP and OSPF on Cisco routers; capture traffic with Wireshark\n- Automate config backups with Python and Ansible\n\nEducation\nDiploma in Electronics and Communication Engineering, Example Polytechnic College (India), 2016\n\nSkills\nCisco IOS, Wireshark, Python, Ansible, Network Security, Linux\n"
+  }
+ ]
+}

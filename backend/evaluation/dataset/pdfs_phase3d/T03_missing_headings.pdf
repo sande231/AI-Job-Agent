@@ -1,0 +1,74 @@
+%PDF-1.3
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 1
+/Kids [ 4 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 5 0 R
+>>
+endobj
+5 0 obj
+<<
+/Length 746
+>>
+stream
+BT /F1 9 Tf
+1 0 0 1 40 760 Tm (Synthetic Candidate T03) Tj
+1 0 0 1 40 748 Tm (Mobile engineer) Tj
+1 0 0 1 40 724 Tm (iOS Engineer \(Contract\) ∑ Example Fitness App ∑ Oct 2023 ñ Sep 2024) Tj
+1 0 0 1 40 712 Tm (Rebuilt the onboarding flow in Swift; crash-free sessions rose from 97.1% to 99.4%) Tj
+1 0 0 1 40 700 Tm (Independent Consultant ∑ Self-employed ∑ Jan 2020 ñ Present) Tj
+1 0 0 1 40 688 Tm (Build React Native apps for small businesses) Tj
+1 0 0 1 40 676 Tm (Android Developer ∑ Example Telecom ∑ Jun 2016 ñ Dec 2019) Tj
+1 0 0 1 40 664 Tm (Kotlin and Java Android apps) Tj
+1 0 0 1 40 640 Tm (BSc Computer Science, Example University of Technology, 2016) Tj
+1 0 0 1 40 616 Tm (Swift, Kotlin, Java, React Native, TypeScript, Firebase) Tj
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000113 00000 n 
+0000000162 00000 n 
+0000000370 00000 n 
+trailer
+<<
+/Size 6
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+1167
+%%EOF

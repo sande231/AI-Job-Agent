@@ -1,0 +1,49 @@
+%PDF-1.3
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 1
+/Kids [ 4 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 5 0 R
+>>
+endobj
+5 0 obj
+<<
+/Length 1342
+>>
+stream
+BT /F1 9 Tf
+1 0 0 1 40 760 Tm (Synthetic Candidate R01) Tj
+1 0 0 1 40 748 Tm (Computer Science student) Tj
+1 0 0 1 40 724 Tm (EDUCATION) Tj
+1 0 0 1 40 712 Tm (Example State University ó B.S. Computer Science) Tj
+1 0 0 1 40 700 Tm (Expected May 2027 

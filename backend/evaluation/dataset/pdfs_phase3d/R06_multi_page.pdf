@@ -1,0 +1,116 @@
+%PDF-1.3
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 2
+/Kids [ 4 0 R 6 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 5 0 R
+>>
+endobj
+5 0 obj
+<<
+/Length 866
+>>
+stream
+BT /F1 9 Tf
+1 0 0 1 40 772 Tm (Synthetic Candidate R06 ∑ Resume) Tj
+1 0 0 1 40 750 Tm (Synthetic Candidate R06) Tj
+1 0 0 1 40 738 Tm (Senior software engineer) Tj
+1 0 0 1 40 714 Tm (PROFESSIONAL SUMMARY) Tj
+1 0 0 1 40 702 Tm (Backend engineer with experience building distributed systems.) Tj
+1 0 0 1 40 678 Tm (EMPLOYMENT HISTORY) Tj
+1 0 0 1 40 666 Tm (Staff Software Engineer, Example Payments Inc.            March 2022 ñ Present) Tj
+1 0 0 1 40 654 Tm (  - Build Go services on Kubernetes in AWS and lead a team of six) Tj
+1 0 0 1 40 642 Tm (  - Reduced p99 checkout latency from 900 ms to 300 ms by redesigning the Redis caching layer) Tj
+1 0 0 1 40 630 Tm (Senior Software Engineer, Example Logistics LLC            Jan 2018 ñ Apr 2022) Tj
+1 0 0 1 40 618 Tm (  - Built Java and Spring Boot services backed by PostgreSQL) Tj
+1 0 0 1 280 24 Tm (Page 1 of 2) Tj
+ET
+endstream
+endobj
+6 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 7 0 R
+>>
+endobj
+7 0 obj
+<<
+/Length 693
+>>
+stream
+BT /F1 9 Tf
+1 0 0 1 40 772 Tm (Synthetic Candidate R06 ∑ Resume) Tj
+1 0 0 1 40 750 Tm (  - Mentored four junior engineers) Tj
+1 0 0 1 40 738 Tm (Software Engineer \(contract\), Example Consulting Group            2016 ñ 2017) Tj
+1 0 0 1 40 726 Tm (  - Delivered Python ETL jobs for retail clients) Tj
+1 0 0 1 40 702 Tm (EDUCATION) Tj
+1 0 0 1 40 690 Tm (B.S. Computer Engineering, Example Polytechnic, 2015) Tj
+1 0 0 1 40 666 Tm (CERTIFICATIONS) Tj
+1 0 0 1 40 654 Tm (AWS Certified Solutions Architect ñ Associate \(2021\)) Tj
+1 0 0 1 40 630 Tm (SKILLS) Tj
+1 0 0 1 40 618 Tm (Go, Java, Python, Kubernetes, AWS, Redis, PostgreSQL, Spring Boot, Terraform) Tj
+1 0 0 1 280 24 Tm (Page 2 of 2) Tj
+ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000119 00000 n 
+0000000168 00000 n 
+0000000376 00000 n 
+0000001293 00000 n 
+0000001501 00000 n 
+trailer
+<<
+/Size 8
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+2245
+%%EOF

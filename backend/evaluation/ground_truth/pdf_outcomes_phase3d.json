@@ -1,0 +1,83 @@
+{
+ "_about": "What reading each Phase 3D PDF should give (text: compare with that resume's labels).",
+ "outcomes": {
+  "R01_one_column.pdf": {
+   "result": "text",
+   "resume": "R01",
+   "split": "dev"
+  },
+  "R08_two_column.pdf": {
+   "result": "text",
+   "resume": "R08",
+   "split": "dev"
+  },
+  "R06_multi_page.pdf": {
+   "result": "text",
+   "resume": "R06",
+   "split": "dev"
+  },
+  "R07_bullets.pdf": {
+   "result": "text",
+   "resume": "R07",
+   "split": "dev"
+  },
+  "R10_unusual_spacing.pdf": {
+   "result": "text",
+   "resume": "R10",
+   "split": "dev"
+  },
+  "R11_missing_headings.pdf": {
+   "result": "text",
+   "resume": "R11",
+   "split": "dev"
+  },
+  "dev_empty.pdf": {
+   "result": "no_text"
+  },
+  "dev_image_only.pdf": {
+   "result": "no_text"
+  },
+  "dev_corrupted.pdf": {
+   "result": "unreadable"
+  },
+  "T05_one_column.pdf": {
+   "result": "text",
+   "resume": "T05",
+   "split": "heldout"
+  },
+  "T01_two_column.pdf": {
+   "result": "text",
+   "resume": "T01",
+   "split": "heldout"
+  },
+  "T02_multi_page.pdf": {
+   "result": "text",
+   "resume": "T02",
+   "split": "heldout"
+  },
+  "T12_bullets.pdf": {
+   "result": "text",
+   "resume": "T12",
+   "split": "heldout"
+  },
+  "T09_unusual_spacing.pdf": {
+   "result": "text",
+   "resume": "T09",
+   "split": "heldout"
+  },
+  "T03_missing_headings.pdf": {
+   "result": "text",
+   "resume": "T03",
+   "split": "heldout"
+  },
+  "heldout_empty.pdf": {
+   "result": "no_text"
+  },
+  "heldout_image_only.pdf": {
+   "result": "no_text"
+  },
+  "heldout_corrupted.pdf": {
+   "result": "unreadable"
+  }
+ }
+}

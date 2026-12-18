@@ -1,0 +1,80 @@
+%PDF-1.3
+%ту╧╙
+1 0 obj
+<<
+/Producer (pypdf)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 1
+/Kids [ 4 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 5 0 R
+>>
+endobj
+5 0 obj
+<<
+/Length 1130
+>>
+stream
+BT /F1 9 Tf
+1 0 0 1 40 760 Tm (Synthetic Candidate T12) Tj
+1 0 0 1 40 748 Tm (Network engineer) Tj
+1 0 0 1 40 724 Tm (Certifications) Tj
+1 0 0 1 40 712 Tm (Cisco Certified Network Associate \(CCNA\) Ч Cisco Ч Jun 2022 \(expired Jun 2025\)) Tj
+1 0 0 1 40 700 Tm (Cisco Certified Network Professional \(CCNP\) Enterprise Ч Cisco Ч Aug 2025) Tj
+1 0 0 1 40 688 Tm (Juniper JNCIA-Junos Ч exam scheduled for Feb 2027) Tj
+1 0 0 1 40 676 Tm (Wireshark Certified Network Analyst Ч in progress) Tj
+1 0 0 1 40 664 Tm (Completed "Python for Network Engineers" online course, 2024) Tj
+1 0 0 1 40 640 Tm (Experience) Tj
+1 0 0 1 40 628 Tm (Network Engineer, Example Regional Bank, 11/2019 Ц present) Tj
+1 0 0 1 40 616 Tm (Х Configure BGP and OSPF on Cisco routers; capture traffic with Wireshark) Tj
+1 0 0 1 40 604 Tm (Х Automate config backups with Python and Ansible) Tj
+1 0 0 1 40 580 Tm (Education) Tj
+1 0 0 1 40 568 Tm (Diploma in Electronics and Communication Engineering, Example Polytechnic College \(India\), 2016) Tj
+1 0 0 1 40 544 Tm (Skills) Tj
+1 0 0 1 40 532 Tm (Cisco IOS, Wireshark, Python, Ansible, Network Security, Linux) Tj
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000113 00000 n 
+0000000162 00000 n 
+0000000370 00000 n 
+trailer
+<<
+/Size 6
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+1552
+%%EOF

@@ -1,0 +1,77 @@
+%PDF-1.3
+%ту╧╙
+1 0 obj
+<<
+/Producer (pypdf)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 1
+/Kids [ 4 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 5 0 R
+>>
+endobj
+5 0 obj
+<<
+/Length 876
+>>
+stream
+BT /F1 9 Tf
+1 0 0 1 40 760 Tm (Synthetic Candidate T09) Tj
+1 0 0 1 40 748 Tm (Backend developer) Tj
+1 0 0 1 40 724 Tm (W O R K   E X P E R I E N C E) Tj
+1 0 0 1 40 712 Tm (Backend Developer,   Example Ticketing Ч Jan 2024 to Dec 2024) Tj
+1 0 0 1 40 700 Tm (  Built Ruby on Rails APIs and Sidekiq jobs backed by PostgreSQL) Tj
+1 0 0 1 40 688 Tm (Backend Developer \(part-time\),   Example Nonprofit Tech Ч Jul 2024 to Jun 2025) Tj
+1 0 0 1 40 676 Tm (  Maintained Django services) Tj
+1 0 0 1 40 664 Tm (Software Engineer,   Example Streaming Co. Ч Since March 2025) Tj
+1 0 0 1 40 652 Tm (  Write Go services and Terraform modules) Tj
+1 0 0 1 40 628 Tm (E D U C A T I O N) Tj
+1 0 0 1 40 616 Tm (B.S. Computer Science,   Example University,   2023) Tj
+1 0 0 1 40 592 Tm (S K I L L S) Tj
+1 0 0 1 40 580 Tm (Ruby,   PostgreSQL,   Django,   Python,   Go,   Terraform,   Docker) Tj
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000113 00000 n 
+0000000162 00000 n 
+0000000370 00000 n 
+trailer
+<<
+/Size 6
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+1297
+%%EOF

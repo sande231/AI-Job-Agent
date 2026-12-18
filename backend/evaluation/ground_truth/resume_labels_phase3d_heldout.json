@@ -1,0 +1,1445 @@
+{
+ "_about": "Labels for resumes_phase3d_heldout.json, written by hand following phase3d_label_guide.md.",
+ "reference_date": "2026-12-01",
+ "labels": {
+  "T01": {
+   "sections": [
+    {
+     "heading": "ACADEMIC BACKGROUND",
+     "kind": "education"
+    },
+    {
+     "heading": "WORK EXPERIENCE",
+     "kind": "experience"
+    },
+    {
+     "heading": "TECHNICAL PROJECTS",
+     "kind": "projects"
+    },
+    {
+     "heading": "HACKATHONS",
+     "kind": "hackathons"
+    },
+    {
+     "heading": "CORE SKILLS",
+     "kind": "skills"
+    }
+   ],
+   "unlabelled_text": true,
+   "education": [
+    {
+     "institution": "Example Polytechnic Institute",
+     "level": "bachelor",
+     "major": "Computer Engineering",
+     "status": "in_progress",
+     "end": "2027-05",
+     "gpa": null,
+     "minor": null
+    }
+   ],
+   "experience": [
+    {
+     "organization": "Example Polytechnic Learning Center",
+     "title": "Undergraduate Tutor",
+     "kind": "teaching",
+     "start": "2024-01",
+     "end": "2024-12",
+     "part_time": false
+    },
+    {
+     "organization": "Example Robotics Corp.",
+     "title": "Software Engineering Co-op",
+     "kind": "internship",
+     "start": "2025-01",
+     "end": "2025-08",
+     "part_time": false
+    }
+   ],
+   "projects": [
+    {
+     "title": "PathFinder",
+     "category": "unknown",
+     "team": "individual",
+     "technologies": [
+      "C++"
+     ]
+    },
+    {
+     "title": "Gesture Glove",
+     "category": "academic",
+     "team": "team",
+     "technologies": [
+      "TensorFlow"
+     ]
+    },
+    {
+     "title": "Leftovers",
+     "category": "hackathon",
+     "team": "team",
+     "technologies": [
+      "Flask"
+     ]
+    }
+   ],
+   "certifications": [],
+   "skills": {
+    "C++": [
+     "internship",
+     "listed",
+     "project",
+     "teaching"
+    ],
+    "Python": [
+     "internship",
+     "listed"
+    ],
+    "TensorFlow": [
+     "listed",
+     "project"
+    ],
+    "Flask": [
+     "listed",
+     "project"
+    ],
+    "MongoDB": [
+     "listed"
+    ],
+    "Linux": [
+     "listed"
+    ],
+    "Git": [
+     "listed"
+    ],
+    "Data Structures": [
+     "teaching"
+    ],
+    "Deep Learning": [
+     "coursework"
+    ]
+   },
+   "not_credited": {
+    "MongoDB": "team_context"
+   },
+   "durations": {
+    "professional": {
+     "exact_months": 0,
+     "uncertain_records": 0
+    },
+    "internship": {
+     "exact_months": 8,
+     "uncertain_records": 0
+    },
+    "research": {
+     "exact_months": 0,
+     "uncertain_records": 0
+    },
+    "teaching": {
+     "exact_months": 12,
+     "uncertain_records": 0
+    },
+    "total_work": {
+     "exact_months": 20,
+     "uncertain_records": 0
+    }
+   },
+   "flags": [],
+   "languages": [],
+   "unrecognized_listed": [],
+   "stuffing": {
+    "repeated_skills": [],
+    "repeated_lines": false,
+    "duplicate_sections": [],
+    "keyword_section": false,
+    "copied_requirements": false
+   }
+  },
+  "T02": {
+   "sections": [
+    {
+     "heading": "Education",
+     "kind": "education"
+    },
+    {
+     "heading": "Professional Experience",
+     "kind": "experience"
+    },
+    {
+     "heading": "Languages",
+     "kind": "languages"
+    },
+    {
+     "heading": "Skills",
+     "kind": "skills"
+    }
+   ],
+   "unlabelled_text": true,
+   "education": [
+    {
+     "institution": "Example Technische Universität",
+     "level": "diploma",
+     "major": "Computer Science",
+     "status": "completed",
+     "end": "2016",
+     "gpa": null,
+     "minor": null
+    },
+    {
+     "institution": "Example University",
+     "level": "master",
+     "major": "Data Science",
+     "status": "in_progress",
+     "end": null,
+     "gpa": null,
+     "minor": null
+    }
+   ],
+   "experience": [
+    {
+     "organization": "Example Energie GmbH",
+     "title": "Data Engineer",
+     "kind": "employment",
+     "start": "2017-03",
+     "end": "2020-12",
+     "part_time": false
+    },
+    {
+     "organization": "Example Mobility AG",
+     "title": "Senior Data Engineer",
+     "kind": "employment",
+     "start": "2021-01",
+     "end": "present",
+     "part_time": false
+    }
+   ],
+   "projects": [],
+   "certifications": [],
+   "skills": {
+    "Scala": [
+     "employment",
+     "listed"
+    ],
+    "Spark": [
+     "employment",
+     "listed"
+    ],
+    "Kafka": [
+     "employment",
+     "listed"
+    ],
+    "dbt": [
+     "employment",
+     "listed"
+    ],
+    "Databricks": [
+     "employment",
+     "listed"
+    ],
+    "Airflow": [
+     "employment",
+     "listed"
+    ],
+    "SQL": [
+     "listed"
+    ]
+   },
+   "not_credited": {},
+   "durations": {
+    "professional": {
+     "exact_months": 118,
+     "uncertain_records": 0
+    },
+    "internship": {
+     "exact_months": 0,
+     "uncertain_records": 0
+    },
+    "research": {
+     "exact_months": 0,
+     "uncertain_records": 0
+    },
+    "teaching": {
+     "exact_months": 0,
+     "uncertain_records": 0
+    },
+    "total_work": {
+     "exact_months": 118,
+     "uncertain_records": 0
+    }
+   },
+   "flags": [],
+   "languages": [
+    "German",
+    "English",
+    "French"
+   ],
+   "unrecognized_listed": [],
+   "stuffing": {
+    "repeated_skills": [],
+    "repeated_lines": false,
+    "duplicate_sections": [],
+    "keyword_section": false,
+    "copied_requirements": false
+   }
+  },
+  "T03": {
+   "sections": [
+    {
+     "heading": "Experience",
+     "kind": "experience"
+    },
+    {
+     "heading": "Education",
+     "kind": "education"
+    },
+    {
+     "heading": "Skills",
+     "kind": "skills"
+    }
+   ],
+   "unlabelled_text": true,
+   "education": [
+    {
+     "institution": "Example University of Technology",
+     "level": "bachelor",
+     "major": "Computer Science",
+     "status": "completed",
+     "end": "2016",
+     "gpa": null,
+     "minor": null
+    }
+   ],
+   "experience": [
+    {
+     "organization": "Example Fitness App",
+     "title": "iOS Engineer",
+     "kind": "contract",
+     "start": "2023-10",
+     "end": "2024-09",
+     "part_time": false
+    },
+    {
+     "organization": "Self-employed",
+     "title": "Independent Consultant",
+     "kind": "freelance",
+     "start": "2020-01",
+     "end": "present",
+     "part_time": false
+    },
+    {
+     "organization": "Example Telecom",
+     "title": "Android Developer",
+     "kind": "employment",
+     "start": "2016-06",
+     "end": "2019-12",
+     "part_time": false
+    }
+   ],
+   "projects": [],
+   "certifications": [],
+   "skills": {
+    "Swift": [
+     "employment",
+     "listed"
+    ],
+    "Kotlin": [
+     "employment",
+     "listed"
+    ],
+    "Java": [
+     "employment",
+     "listed"
+    ],
+    "React Native": [
+     "employment",
+     "listed"
+    ],
+    "TypeScript": [
+     "listed"
+    ],
+    "Firebase": [
+     "listed"
+    ]
+   },
+   "not_credited": {},
+   "durations": {
+    "professional": {
+     "exact_months": 127,
+     "uncertain_records": 0
+    },
+    "internship": {
+     "exact_months": 0,
+     "uncertain_records": 0
+    },
+    "research": {
+     "exact_months": 0,
+     "uncertain_records": 0
+    },
+    "teaching": {
+     "exact_months": 0,
+     "uncertain_records": 0
+    },
+    "total_work": {
+     "exact_months": 127,
+     "uncertain_records": 0
+    }
+   },
+   "flags": [
+    "overlap"
+   ],
+   "languages": [],
+   "unrecognized_listed": [],
+   "stuffing": {
+    "repeated_skills": [],
+    "repeated_lines": false,
+    "duplicate_sections": [],
+    "keyword_section": false,
+    "copied_requirements": false
+   }
+  },
+  "T04": {
+   "sections": [
+    {
+     "heading": "PROFILE",
+     "kind": "summary"
+    },
+    {
+     "heading": "EXPERIENCE",
+     "kind": "experience"
+    },
+    {
+     "heading": "COURSEWORK & TRAINING",
+     "kind": "coursework"
+    },
+    {
+     "heading": "PROJECTS",
+     "kind": "projects"
+    },
+    {
+     "heading": "SKILLS",
+     "kind": "skills"
+    }
+   ],
+   "unlabelled_text": false,
+   "education": [],
+   "experience": [
+    {
+     "organization": "Example Free Clinic",
+     "title": "Clinical Data Volunteer",
+     "kind": "volunteer",
+     "start": "2024",
+     "end": "present",
+     "part_time": false
+    },
+    {
+     "organization": "Example General Hospital",
+     "title": "Registered Nurse",
+     "kind": "employment",
+     "start": "2015-08",
+     "end": "2024-07",
+     "part_time": false
+    }
+   ],
+   "projects": [
+    {
+     "title": "Readmission Dashboard",
+     "category": "personal",
+     "team": "unknown",
+     "technologies": [
+      "SQL",
+      "Tableau"
+     ]
+    }
+   ],
+   "certifications": [
+    {
+     "name": "Google Data Analytics Certificate",
+     "status": "earned"
+    },
+    {
+     "name": "SQL for Data Analysis",
+     "status": "course"
+    }
+   ],
+   "skills": {
+    "Excel": [
+     "listed",
+     "volunteer"
+    ],
+    "SQL": [
+     "coursework",
+     "listed",
+     "project"
+    ],
+    "Tableau": [
+     "listed",
+     "project"
+    ],
+    "Data Analysis": [
+     "coursework",
+     "summary"
+    ]
+   },
+   "not_credited": {
+    "Power BI": "learning"
+   },
+   "durations": {
+    "professional": {
+     "exact_months": 108,
+     "uncertain_records": 0
+    },
+    "internship": {
+     "exact_months": 0,
+     "uncertain_records": 0
+    },
+    "research": {
+     "exact_months": 0,
+     "uncertain_records": 0
+    },
+    "teaching": {
+     "exact_months": 0,
+     "uncertain_records": 0
+    },
+    "total_work": {
+     "exact_months": 108,
+     "uncertain_records": 0
+    }
+   },
+   "flags": [],
+   "languages": [],
+   "unrecognized_listed": [
+    "Patient care",
+    "Electronic health records"
+   ],
+   "stuffing": {
+    "repeated_skills": [],
+    "repeated_lines": false,
+    "duplicate_sections": [],
+    "keyword_section": false,
+    "copied_requirements": false
+   }
+  },
+  "T05": {
+   "sections": [
+    {
+     "heading": "RESEARCH",
+     "kind": "research"
+    },
+    {
+     "heading": "TEACHING",
+     "kind": "teaching"
+    },
+    {
+     "heading": "EDUCATION",
+     "kind": "education"
+    },
+    {
+     "heading": "PUBLICATIONS",
+     "kind": "publications"
+    },
+    {
+     "heading": "SKILLS",
+     "kind": "skills"
+    }
+   ],
+   "unlabelled_text": true,
+   "education": [
+    {
+     "institution": "Example Research University",
+     "level": "doctorate",
+     "major": "Computer Science",
+     "status": "in_progress",
+     "end": "2027",
+     "gpa": null,
+     "minor": null
+    },
+    {
+     "institution": "Example University",
+     "level": "master",
+     "major": "Artificial Intelligence",
+     "status": "completed",
+     "end": "2021",
+     "gpa": null,
+     "minor": null
+    }
+   ],
+   "experience": [
+    {
+     "organization": "Example Vision Lab, Example Research University",
+     "title": "Doctoral Researcher",
+     "kind": "research",
+     "start": "2021-09",
+     "end": "present",
+     "part_time": false
+    },
+    {
+     "organization": "Example AI Lab",
+     "title": "Visiting Researcher",
+     "kind": "research",
+     "start": "2023-06",
+     "end": "2023-08",
+     "part_time": false
+    },
+    {
+     "organization": "Deep Learning (graduate course)",
+     "title": "Teaching Assistant",
+     "kind": "teaching",
+     "start": "2022-fall",
+     "end": "2023-fall",
+     "part_time": false
+    }
+   ],
+   "projects": [],
+   "certifications": [],
+   "skills": {
+    "Python": [
+     "listed"
+    ],
+    "PyTorch": [
+     "listed",
+     "research"
+    ],
+    "Computer Vision": [
+     "listed",
+     "research"
+    ],
+    "Deep Learning": [
+     "listed",
+     "teaching"
+    ]
+   },
+   "not_credited": {},
+   "durations": {
+    "professional": {
+     "exact_months": 0,
+     "uncertain_records": 0
+    },
+    "internship": {
+     "exact_months": 0,
+     "uncertain_records": 0
+    },
+    "research": {
+     "exact_months": 64,
+     "uncertain_records": 0
+    },
+    "teaching": {
+     "exact_months": 0,
+     "uncertain_records": 1
+    },
+    "total_work": {
+     "exact_months": 64,
+     "uncertain_records": 1
+    }
+   },
+   "flags": [
+    "overlap"
+   ],
+   "languages": [],
+   "unrecognized_listed": [
+    "CUDA",
+    "JAX"
+   ],
+   "stuffing": {
+    "repeated_skills": [],
+    "repeated_lines": false,
+    "duplicate_sections": [],
+    "keyword_section": false,
+    "copied_requirements": false
+   }
+  },
+  "T06": {
+   "sections": [
+    {
+     "heading": "SUMMARY",
+     "kind": "summary"
+    },
+    {
+     "heading": "EXPERIENCE",
+     "kind": "experience"
+    },
+    {
+     "heading": "CERTIFICATIONS",
+     "kind": "certifications"
+    },
+    {
+     "heading": "EDUCATION",
+     "kind": "education"
+    },
+    {
+     "heading": "SKILLS",
+     "kind": "skills"
+    }
+   ],
+   "unlabelled_text": true,
+   "education": [
+    {
+     "institution": "Example State University",
+     "level": "bachelor",
+     "major": "Cybersecurity",
+     "status": "completed",
+     "end": "2021",
+     "gpa": null,
+     "minor": null
+    }
+   ],
+   "experience": [
+    {
+     "organization": "Example Health Network",
+     "title": "Cloud Security Engineer",
+     "kind": "employment",
+     "start": "2022-04",
+     "end": "present",
+     "part_time": false
+    },
+    {
+     "organization": "Example Insurance",
+     "title": "Security Analyst Intern",
+     "kind": "internship",
+     "start": "2021-05",
+     "end": "2021-08",
+     "part_time": false
+    }
+   ],
+   "projects": [],
+   "certifications": [
+    {
+     "name": "AWS Certified Security – Specialty",
+     "status": "earned"
+    },
+    {
+     "name": "CompTIA Security+",
+     "status": "earned"
+    },
+    {
+     "name": "CISSP",
+     "status": "exam_prep"
+    }
+   ],
+   "skills": {
+    "AWS": [
+     "certification",
+     "employment",
+     "listed"
+    ],
+    "Identity and Access Management": [
+     "employment",
+     "listed"
+    ],
+    "Python": [
+     "internship",
+     "listed"
+    ],
+    "Vulnerability Management": [
+     "employment",
+     "listed"
+    ],
+    "Splunk": [
+     "listed"
+    ]
+   },
+   "not_credited": {
+    "Kubernetes": "negated"
+   },
+   "durations": {
+    "professional": {
+     "exact_months": 57,
+     "uncertain_records": 0
+    },
+    "internship": {
+     "exact_months": 4,
+     "uncertain_records": 0
+    },
+    "research": {
+     "exact_months": 0,
+     "uncertain_records": 0
+    },
+    "teaching": {
+     "exact_months": 0,
+     "uncertain_records": 0
+    },
+    "total_work": {
+     "exact_months": 61,
+     "uncertain_records": 0
+    }
+   },
+   "flags": [],
+   "languages": [],
+   "unrecognized_listed": [],
+   "stuffing": {
+    "repeated_skills": [],
+    "repeated_lines": false,
+    "duplicate_sections": [],
+    "keyword_section": false,
+    "copied_requirements": false
+   }
+  },
+  "T07": {
+   "sections": [
+    {
+     "heading": "Experience",
+     "kind": "experience"
+    },
+    {
+     "heading": "Education",
+     "kind": "education"
+    },
+    {
+     "heading": "ATS Keywords",
+     "kind": "keywords"
+    }
+   ],
+   "unlabelled_text": true,
+   "education": [
+    {
+     "institution": "Example University",
+     "level": "bachelor",
+     "major": "Journalism",
+     "status": "completed",
+     "end": "2017",
+     "gpa": null,
+     "minor": null
+    }
+   ],
+   "experience": [
+    {
+     "organization": "Example Beverage Co.",
+     "title": "Brand Strategist",
+     "kind": "employment",
+     "start": "2020",
+     "end": "present",
+     "part_time": false
+    },
+    {
+     "organization": "Example Agency",
+     "title": "Content Marketing Specialist",
+     "kind": "employment",
+     "start": "2017",
+     "end": "2020",
+     "part_time": false
+    }
+   ],
+   "projects": [],
+   "certifications": [],
+   "skills": {
+    "Data Analysis": [
+     "keyword_list"
+    ],
+    "SQL": [
+     "keyword_list"
+    ],
+    "Python": [
+     "keyword_list"
+    ],
+    "Tableau": [
+     "keyword_list"
+    ],
+    "Salesforce": [
+     "keyword_list"
+    ],
+    "Machine Learning": [
+     "keyword_list"
+    ],
+    "AI Agents": [
+     "keyword_list"
+    ],
+    "Prompt Engineering": [
+     "keyword_list"
+    ],
+    "Figma": [
+     "keyword_list"
+    ]
+   },
+   "not_credited": {},
+   "durations": {
+    "professional": {
+     "exact_months": 0,
+     "uncertain_records": 2
+    },
+    "internship": {
+     "exact_months": 0,
+     "uncertain_records": 0
+    },
+    "research": {
+     "exact_months": 0,
+     "uncertain_records": 0
+    },
+    "teaching": {
+     "exact_months": 0,
+     "uncertain_records": 0
+    },
+    "total_work": {
+     "exact_months": 0,
+     "uncertain_records": 2
+    }
+   },
+   "flags": [],
+   "languages": [],
+   "unrecognized_listed": [],
+   "stuffing": {
+    "repeated_skills": [],
+    "repeated_lines": false,
+    "duplicate_sections": [],
+    "keyword_section": true,
+    "copied_requirements": false
+   }
+  },
+  "T08": {
+   "sections": [
+    {
+     "heading": "Volunteer Experience",
+     "kind": "volunteer"
+    },
+    {
+     "heading": "Employment",
+     "kind": "experience"
+    },
+    {
+     "heading": "Education",
+     "kind": "education"
+    },
+    {
+     "heading": "Languages",
+     "kind": "languages"
+    },
+    {
+     "heading": "Skills",
+     "kind": "skills"
+    }
+   ],
+   "unlabelled_text": true,
+   "education": [
+    {
+     "institution": "Example Community College",
+     "level": "bachelor",
+     "major": "Sociology",
+     "status": "incomplete",
+     "end": "2018",
+     "gpa": null,
+     "minor": null
+    }
+   ],
+   "experience": [
+    {
+     "organization": "Example Food Bank",
+     "title": "Volunteer Coordinator",
+     "kind": "volunteer",
+     "start": "2021-03",
+     "end": "present",
+     "part_time": false
+    },
+    {
+     "organization": "Example Parks League",
+     "title": "Youth Soccer Coach",
+     "kind": "volunteer",
+     "start": "2019",
+     "end": "2023",
+     "part_time": false
+    },
+    {
+     "organization": "Example Law Office",
+     "title": "Office Assistant",
+     "kind": "employment",
+     "start": "2018-09",
+     "end": "2021-02",
+     "part_time": true
+    }
+   ],
+   "projects": [],
+   "certifications": [],
+   "skills": {
+    "Google Workspace": [
+     "listed",
+     "volunteer"
+    ],
+    "Microsoft 365": [
+     "listed"
+    ]
+   },
+   "not_credited": {},
+   "durations": {
+    "professional": {
+     "exact_months": 30,
+     "uncertain_records": 0
+    },
+    "internship": {
+     "exact_months": 0,
+     "uncertain_records": 0
+    },
+    "research": {
+     "exact_months": 0,
+     "uncertain_records": 0
+    },
+    "teaching": {
+     "exact_months": 0,
+     "uncertain_records": 0
+    },
+    "total_work": {
+     "exact_months": 30,
+     "uncertain_records": 0
+    }
+   },
+   "flags": [],
+   "languages": [
+    "Spanish",
+    "English"
+   ],
+   "unrecognized_listed": [
+    "Scheduling",
+    "Spanish"
+   ],
+   "stuffing": {
+    "repeated_skills": [],
+    "repeated_lines": false,
+    "duplicate_sections": [],
+    "keyword_section": false,
+    "copied_requirements": false
+   }
+  },
+  "T09": {
+   "sections": [
+    {
+     "heading": "Work Experience",
+     "kind": "experience"
+    },
+    {
+     "heading": "Education",
+     "kind": "education"
+    },
+    {
+     "heading": "Skills",
+     "kind": "skills"
+    }
+   ],
+   "unlabelled_text": true,
+   "education": [
+    {
+     "institution": "Example University",
+     "level": "bachelor",
+     "major": "Computer Science",
+     "status": "completed",
+     "end": "2023",
+     "gpa": null,
+     "minor": null
+    }
+   ],
+   "experience": [
+    {
+     "organization": "Example Ticketing",
+     "title": "Backend Developer",
+     "kind": "employment",
+     "start": "2024-01",
+     "end": "2024-12",
+     "part_time": false
+    },
+    {
+     "organization": "Example Nonprofit Tech",
+     "title": "Backend Developer",
+     "kind": "employment",
+     "start": "2024-07",
+     "end": "2025-06",
+     "part_time": true
+    },
+    {
+     "organization": "Example Streaming Co.",
+     "title": "Software Engineer",
+     "kind": "employment",
+     "start": "2025-03",
+     "end": "present",
+     "part_time": false
+    }
+   ],
+   "projects": [],
+   "certifications": [],
+   "skills": {
+    "Ruby": [
+     "employment",
+     "listed"
+    ],
+    "PostgreSQL": [
+     "employment",
+     "listed"
+    ],
+    "Django": [
+     "employment",
+     "listed"
+    ],
+    "Python": [
+     "listed"
+    ],
+    "Go": [
+     "employment",
+     "listed"
+    ],
+    "Terraform": [
+     "employment",
+     "listed"
+    ],
+    "Docker": [
+     "listed"
+    ]
+   },
+   "not_credited": {},
+   "durations": {
+    "professional": {
+     "exact_months": 36,
+     "uncertain_records": 0
+    },
+    "internship": {
+     "exact_months": 0,
+     "uncertain_records": 0
+    },
+    "research": {
+     "exact_months": 0,
+     "uncertain_records": 0
+    },
+    "teaching": {
+     "exact_months": 0,
+     "uncertain_records": 0
+    },
+    "total_work": {
+     "exact_months": 36,
+     "uncertain_records": 0
+    }
+   },
+   "flags": [
+    "overlap"
+   ],
+   "languages": [],
+   "unrecognized_listed": [],
+   "stuffing": {
+    "repeated_skills": [],
+    "repeated_lines": false,
+    "duplicate_sections": [],
+    "keyword_section": false,
+    "copied_requirements": false
+   }
+  },
+  "T10": {
+   "sections": [
+    {
+     "heading": "Experience",
+     "kind": "experience"
+    },
+    {
+     "heading": "Education",
+     "kind": "education"
+    }
+   ],
+   "unlabelled_text": true,
+   "education": [
+    {
+     "institution": "Example College",
+     "level": "bachelor",
+     "major": "Information Systems",
+     "status": "completed",
+     "end": "2019-05",
+     "gpa": null,
+     "minor": null
+    },
+    {
+     "institution": "Example Institute",
+     "level": "certificate",
+     "major": "Software Testing",
+     "status": "in_progress",
+     "end": null,
+     "gpa": null,
+     "minor": null
+    }
+   ],
+   "experience": [
+    {
+     "organization": "Example Software House",
+     "title": "QA Engineer",
+     "kind": "employment",
+     "start": "2022-02",
+     "end": "present",
+     "part_time": false
+    },
+    {
+     "organization": "Example Bank",
+     "title": "QA Analyst",
+     "kind": "employment",
+     "start": "2020",
+     "end": "2020",
+     "part_time": false
+    },
+    {
+     "organization": "Example Future Corp",
+     "title": "Senior QA Lead",
+     "kind": "employment",
+     "start": "2027-01",
+     "end": "2028-06",
+     "part_time": false
+    },
+    {
+     "organization": "Example Startup",
+     "title": "Test Automation Intern",
+     "kind": "internship",
+     "start": "2019-summer",
+     "end": "2019-summer",
+     "part_time": false
+    }
+   ],
+   "projects": [],
+   "certifications": [],
+   "skills": {
+    "Jest": [
+     "employment"
+    ]
+   },
+   "not_credited": {
+    "React": "ambiguous"
+   },
+   "durations": {
+    "professional": {
+     "exact_months": 59,
+     "uncertain_records": 2
+    },
+    "internship": {
+     "exact_months": 0,
+     "uncertain_records": 1
+    },
+    "research": {
+     "exact_months": 0,
+     "uncertain_records": 0
+    },
+    "teaching": {
+     "exact_months": 0,
+     "uncertain_records": 0
+    },
+    "total_work": {
+     "exact_months": 59,
+     "uncertain_records": 3
+    }
+   },
+   "flags": [
+    "future_completed"
+   ],
+   "languages": [],
+   "unrecognized_listed": [],
+   "stuffing": {
+    "repeated_skills": [],
+    "repeated_lines": false,
+    "duplicate_sections": [],
+    "keyword_section": false,
+    "copied_requirements": false
+   }
+  },
+  "T11": {
+   "sections": [
+    {
+     "heading": "Summary",
+     "kind": "summary"
+    },
+    {
+     "heading": "Experience",
+     "kind": "experience"
+    },
+    {
+     "heading": "Education",
+     "kind": "education"
+    },
+    {
+     "heading": "Skills",
+     "kind": "skills"
+    }
+   ],
+   "unlabelled_text": true,
+   "education": [
+    {
+     "institution": "Example University",
+     "level": "bachelor",
+     "major": "Computer Science",
+     "status": "completed",
+     "end": "2022",
+     "gpa": null,
+     "minor": null
+    }
+   ],
+   "experience": [
+    {
+     "organization": "Example Insurance Tech",
+     "title": "Java Developer",
+     "kind": "employment",
+     "start": "2022-06",
+     "end": "present",
+     "part_time": false
+    }
+   ],
+   "projects": [],
+   "certifications": [],
+   "skills": {
+    "Java": [
+     "employment",
+     "listed"
+    ],
+    "Spring Boot": [
+     "employment",
+     "listed"
+    ],
+    "Kafka": [
+     "listed"
+    ],
+    "AWS": [
+     "listed"
+    ],
+    "Kubernetes": [
+     "listed"
+    ]
+   },
+   "not_credited": {},
+   "durations": {
+    "professional": {
+     "exact_months": 55,
+     "uncertain_records": 0
+    },
+    "internship": {
+     "exact_months": 0,
+     "uncertain_records": 0
+    },
+    "research": {
+     "exact_months": 0,
+     "uncertain_records": 0
+    },
+    "teaching": {
+     "exact_months": 0,
+     "uncertain_records": 0
+    },
+    "total_work": {
+     "exact_months": 55,
+     "uncertain_records": 0
+    }
+   },
+   "flags": [],
+   "languages": [],
+   "unrecognized_listed": [],
+   "stuffing": {
+    "repeated_skills": [
+     "Java",
+     "Kafka",
+     "Spring Boot"
+    ],
+    "repeated_lines": true,
+    "duplicate_sections": [],
+    "keyword_section": false,
+    "copied_requirements": true
+   }
+  },
+  "T12": {
+   "sections": [
+    {
+     "heading": "Certifications",
+     "kind": "certifications"
+    },
+    {
+     "heading": "Experience",
+     "kind": "experience"
+    },
+    {
+     "heading": "Education",
+     "kind": "education"
+    },
+    {
+     "heading": "Skills",
+     "kind": "skills"
+    }
+   ],
+   "unlabelled_text": true,
+   "education": [
+    {
+     "institution": "Example Polytechnic College",
+     "level": "diploma",
+     "major": "Electronics and Communication Engineering",
+     "status": "completed",
+     "end": "2016",
+     "gpa": null,
+     "minor": null
+    }
+   ],
+   "experience": [
+    {
+     "organization": "Example Regional Bank",
+     "title": "Network Engineer",
+     "kind": "employment",
+     "start": "2019-11",
+     "end": "present",
+     "part_time": false
+    }
+   ],
+   "projects": [],
+   "certifications": [
+    {
+     "name": "Cisco Certified Network Associate (CCNA)",
+     "status": "expired"
+    },
+    {
+     "name": "Cisco Certified Network Professional (CCNP) Enterprise",
+     "status": "earned"
+    },
+    {
+     "name": "Juniper JNCIA-Junos",
+     "status": "exam_prep"
+    },
+    {
+     "name": "Wireshark Certified Network Analyst",
+     "status": "in_progress"
+    },
+    {
+     "name": "Python for Network Engineers",
+     "status": "course"
+    }
+   ],
+   "skills": {
+    "Wireshark": [
+     "employment",
+     "listed"
+    ],
+    "Python": [
+     "coursework",
+     "employment",
+     "listed"
+    ],
+    "Network Security": [
+     "listed"
+    ],
+    "Linux": [
+     "listed"
+    ]
+   },
+   "not_credited": {},
+   "durations": {
+    "professional": {
+     "exact_months": 86,
+     "uncertain_records": 0
+    },
+    "internship": {
+     "exact_months": 0,
+     "uncertain_records": 0
+    },
+    "research": {
+     "exact_months": 0,
+     "uncertain_records": 0
+    },
+    "teaching": {
+     "exact_months": 0,
+     "uncertain_records": 0
+    },
+    "total_work": {
+     "exact_months": 86,
+     "uncertain_records": 0
+    }
+   },
+   "flags": [],
+   "languages": [],
+   "unrecognized_listed": [
+    "Cisco IOS",
+    "Ansible"
+   ],
+   "stuffing": {
+    "repeated_skills": [],
+    "repeated_lines": false,
+    "duplicate_sections": [],
+    "keyword_section": false,
+    "copied_requirements": false
+   }
+  }
+ }
+}

@@ -1,0 +1,75 @@
+%PDF-1.3
+%ту╧╙
+1 0 obj
+<<
+/Producer (pypdf)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 1
+/Kids [ 4 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 5 0 R
+>>
+endobj
+5 0 obj
+<<
+/Length 900
+>>
+stream
+BT /F1 9 Tf
+1 0 0 1 40 760 Tm (Synthetic Candidate R11) Tj
+1 0 0 1 40 748 Tm (Former teacher moving into web development) Tj
+1 0 0 1 40 724 Tm (Seeking a junior front-end developer role.) Tj
+1 0 0 1 40 700 Tm (Classroom Quiz App Ч React and Firebase app used by my former students; I built it alone) Tj
+1 0 0 1 40 688 Tm (Recipe Finder Ч JavaScript app that calls a public REST API) Tj
+1 0 0 1 40 664 Tm (High School Mathematics Teacher, Example Unified School District, Aug 2014 Ц Jun 2024) Tj
+1 0 0 1 40 652 Tm (Х Taught algebra and statistics to 150 students per year) Tj
+1 0 0 1 40 640 Tm (Web Development Bootcamp Student, Example Coding Academy, Sep 2024 Ц Mar 2025) Tj
+1 0 0 1 40 616 Tm (Full-Stack Web Development Certificate, Example Coding Academy, 2025) Tj
+1 0 0 1 40 604 Tm (B.A. Mathematics, Example College, 2014) Tj
+1 0 0 1 40 580 Tm (HTML, CSS, JavaScript, React, Firebase, Git) Tj
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000113 00000 n 
+0000000162 00000 n 
+0000000370 00000 n 
+trailer
+<<
+/Size 6
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+1321
+%%EOF

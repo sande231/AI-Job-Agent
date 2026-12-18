@@ -1,0 +1,111 @@
+%PDF-1.3
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 2
+/Kids [ 4 0 R 6 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 5 0 R
+>>
+endobj
+5 0 obj
+<<
+/Length 594
+>>
+stream
+BT /F1 9 Tf
+1 0 0 1 40 772 Tm (Synthetic Candidate T02 ∑ Resume) Tj
+1 0 0 1 40 750 Tm (Synthetic Candidate T02) Tj
+1 0 0 1 40 738 Tm (Data engineer) Tj
+1 0 0 1 40 714 Tm (Education) Tj
+1 0 0 1 40 702 Tm (Diplom-Informatiker \(Diplom in Computer Science\), Example Technische Universit‰t, Germany, 2016) Tj
+1 0 0 1 40 690 Tm (Master of Science, Data Science, Example University \(online, part-time\), Jan 2025 ñ present) Tj
+1 0 0 1 40 666 Tm (Professional Experience) Tj
+1 0 0 1 40 654 Tm (Data Engineer, Example Energie GmbH, Munich ó 03.2017 ñ 12.2020) Tj
+1 0 0 1 280 24 Tm (Page 1 of 2) Tj
+ET
+endstream
+endobj
+6 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 7 0 R
+>>
+endobj
+7 0 obj
+<<
+/Length 556
+>>
+stream
+BT /F1 9 Tf
+1 0 0 1 40 772 Tm (Synthetic Candidate T02 ∑ Resume) Tj
+1 0 0 1 40 750 Tm (ï Built Spark and Kafka streaming jobs in Scala) Tj
+1 0 0 1 40 738 Tm (Senior Data Engineer, Example Mobility AG, Berlin ó 01.2021 ñ today) Tj
+1 0 0 1 40 726 Tm (ï Design dbt models on Databricks; maintain Airflow DAGs) Tj
+1 0 0 1 40 702 Tm (Languages) Tj
+1 0 0 1 40 690 Tm (German \(native\), English \(C1\), French \(A2\)) Tj
+1 0 0 1 40 666 Tm (Skills) Tj
+1 0 0 1 40 654 Tm (Scala, Spark, Kafka, dbt, Databricks, Airflow, SQL) Tj
+1 0 0 1 280 24 Tm (Page 2 of 2) Tj
+ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000119 00000 n 
+0000000168 00000 n 
+0000000376 00000 n 
+0000001021 00000 n 
+0000001229 00000 n 
+trailer
+<<
+/Size 8
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+1836
+%%EOF

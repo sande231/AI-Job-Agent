@@ -1,0 +1,785 @@
+{
+ "_about": "Phase 3D focused cases (dev): input and expected result. See phase3d_label_guide.md.",
+ "reference_date": "2026-12-01",
+ "skill_evidence": [
+  {
+   "id": "E01",
+   "section": "skills",
+   "record_kind": null,
+   "text": "Python, Java, SQL",
+   "expected": {
+    "Python": "listed",
+    "Java": "listed",
+    "SQL": "listed"
+   }
+  },
+  {
+   "id": "E02",
+   "section": "projects",
+   "record_kind": null,
+   "text": "Built a recommendation system using Python",
+   "expected": {
+    "Python": "project"
+   }
+  },
+  {
+   "id": "E03",
+   "section": "coursework",
+   "record_kind": null,
+   "text": "Completed Introduction to Machine Learning",
+   "expected": {
+    "Machine Learning": "coursework"
+   }
+  },
+  {
+   "id": "E04",
+   "section": "interests",
+   "record_kind": null,
+   "text": "Interested in learning Kubernetes",
+   "expected": {
+    "Kubernetes": "interest"
+   }
+  },
+  {
+   "id": "E05",
+   "section": "experience",
+   "record_kind": "employment",
+   "text": "Worked with a team that used AWS",
+   "expected": {
+    "AWS": "team_context"
+   }
+  },
+  {
+   "id": "E06",
+   "section": "summary",
+   "record_kind": null,
+   "text": "Currently learning React",
+   "expected": {
+    "React": "learning"
+   }
+  },
+  {
+   "id": "E07",
+   "section": "experience",
+   "record_kind": "internship",
+   "text": "Wrote unit tests in Jest for the checkout page",
+   "expected": {
+    "Jest": "internship",
+    "Unit Testing": "internship"
+   }
+  },
+  {
+   "id": "E08",
+   "section": "research",
+   "record_kind": "research",
+   "text": "Analyzed EEG recordings with MATLAB",
+   "expected": {
+    "MATLAB": "research"
+   }
+  },
+  {
+   "id": "E09",
+   "section": "summary",
+   "record_kind": null,
+   "text": "No prior experience with Docker",
+   "expected": {
+    "Docker": "negated"
+   }
+  },
+  {
+   "id": "E10",
+   "section": "certifications",
+   "record_kind": null,
+   "text": "AWS Certified Cloud Practitioner (2024)",
+   "expected": {
+    "AWS": "certification"
+   }
+  },
+  {
+   "id": "E11",
+   "section": "experience",
+   "record_kind": "employment",
+   "text": "Our DevOps team owned the Terraform code",
+   "expected": {
+    "Terraform": "team_context"
+   }
+  },
+  {
+   "id": "E12",
+   "section": "summary",
+   "record_kind": null,
+   "text": "Experienced Java developer",
+   "expected": {
+    "Java": "summary"
+   }
+  },
+  {
+   "id": "E13",
+   "section": "projects",
+   "record_kind": null,
+   "text": "Our team built the mobile app in Flutter; I wrote the Firebase rules",
+   "expected": {
+    "Firebase": "project"
+   }
+  },
+  {
+   "id": "E14",
+   "section": "summary",
+   "record_kind": null,
+   "text": "Plan to learn Go next year",
+   "expected": {
+    "Go": "planned"
+   }
+  },
+  {
+   "id": "E15",
+   "section": "volunteer",
+   "record_kind": "volunteer",
+   "text": "Built the shelter's website with HTML and CSS",
+   "expected": {
+    "HTML": "volunteer",
+    "CSS": "volunteer"
+   }
+  },
+  {
+   "id": "E16",
+   "section": "coursework",
+   "record_kind": null,
+   "text": "Coursework: Database Systems (PostgreSQL), Operating Systems",
+   "expected": {
+    "PostgreSQL": "coursework"
+   }
+  }
+ ],
+ "dates": [
+  {
+   "id": "D01",
+   "text": "January 2024 – May 2025",
+   "expected": {
+    "start": "2024-01",
+    "end": "2025-05",
+    "expected_date": false,
+    "invalid": false
+   }
+  },
+  {
+   "id": "D02",
+   "text": "Jan 2024 – Present",
+   "expected": {
+    "start": "2024-01",
+    "end": "present",
+    "expected_date": false,
+    "invalid": false
+   }
+  },
+  {
+   "id": "D03",
+   "text": "2022 – 2024",
+   "expected": {
+    "start": "2022",
+    "end": "2024",
+    "expected_date": false,
+    "invalid": false
+   }
+  },
+  {
+   "id": "D04",
+   "text": "06/2023 – 08/2023",
+   "expected": {
+    "start": "2023-06",
+    "end": "2023-08",
+    "expected_date": false,
+    "invalid": false
+   }
+  },
+  {
+   "id": "D05",
+   "text": "2024-01 – 2024-12",
+   "expected": {
+    "start": "2024-01",
+    "end": "2024-12",
+    "expected_date": false,
+    "invalid": false
+   }
+  },
+  {
+   "id": "D06",
+   "text": "Summer 2025",
+   "expected": {
+    "start": "2025-summer",
+    "end": "2025-summer",
+    "expected_date": false,
+    "invalid": false
+   }
+  },
+  {
+   "id": "D07",
+   "text": "Fall 2026",
+   "expected": {
+    "start": "2026-fall",
+    "end": "2026-fall",
+    "expected_date": false,
+    "invalid": false
+   }
+  },
+  {
+   "id": "D08",
+   "text": "Expected May 2027",
+   "expected": {
+    "start": null,
+    "end": "2027-05",
+    "expected_date": true,
+    "invalid": false
+   }
+  },
+  {
+   "id": "D09",
+   "text": "Since March 2024",
+   "expected": {
+    "start": "2024-03",
+    "end": "present",
+    "expected_date": false,
+    "invalid": false
+   }
+  },
+  {
+   "id": "D10",
+   "text": "Sept. 2021 to Aug. 2023",
+   "expected": {
+    "start": "2021-09",
+    "end": "2023-08",
+    "expected_date": false,
+    "invalid": false
+   }
+  },
+  {
+   "id": "D11",
+   "text": "May 2024 – Apr 2023",
+   "expected": {
+    "start": "2024-05",
+    "end": "2023-04",
+    "expected_date": false,
+    "invalid": true
+   }
+  },
+  {
+   "id": "D12",
+   "text": "2019 – Present",
+   "expected": {
+    "start": "2019",
+    "end": "present",
+    "expected_date": false,
+    "invalid": false
+   }
+  },
+  {
+   "id": "D13",
+   "text": "Graduated: December 2020",
+   "expected": {
+    "start": null,
+    "end": "2020-12",
+    "expected_date": false,
+    "invalid": false
+   }
+  },
+  {
+   "id": "D14",
+   "text": "Team lead for the data platform",
+   "expected": {
+    "start": null,
+    "end": null,
+    "expected_date": false,
+    "invalid": false
+   }
+  }
+ ],
+ "overlaps": [
+  {
+   "id": "O01",
+   "ranges": [
+    "Jan 2024 – Dec 2024",
+    "Jul 2024 – Jun 2025"
+   ],
+   "expected": {
+    "union_months": 18,
+    "sum_months": 24,
+    "uncertain": 0,
+    "invalid": 0
+   }
+  },
+  {
+   "id": "O02",
+   "ranges": [
+    "Jan 2020 – Dec 2020",
+    "Jan 2021 – Dec 2021"
+   ],
+   "expected": {
+    "union_months": 24,
+    "sum_months": 24,
+    "uncertain": 0,
+    "invalid": 0
+   }
+  },
+  {
+   "id": "O03",
+   "ranges": [
+    "Mar 2022 – Present",
+    "Jan 2023 – Jun 2023"
+   ],
+   "expected": {
+    "union_months": 58,
+    "sum_months": 64,
+    "uncertain": 0,
+    "invalid": 0
+   }
+  },
+  {
+   "id": "O04",
+   "ranges": [
+    "Jun 2025 – Aug 2025",
+    "Aug 2025 – Dec 2025"
+   ],
+   "expected": {
+    "union_months": 7,
+    "sum_months": 8,
+    "uncertain": 0,
+    "invalid": 0
+   }
+  },
+  {
+   "id": "O05",
+   "ranges": [
+    "2019 – 2021",
+    "Jan 2022 – Dec 2022"
+   ],
+   "expected": {
+    "union_months": 12,
+    "sum_months": 12,
+    "uncertain": 1,
+    "invalid": 0
+   }
+  },
+  {
+   "id": "O06",
+   "ranges": [
+    "Jan 2024 – Jan 2024"
+   ],
+   "expected": {
+    "union_months": 1,
+    "sum_months": 1,
+    "uncertain": 0,
+    "invalid": 0
+   }
+  }
+ ],
+ "projects": [
+  {
+   "id": "PJ01",
+   "text": "Study Planner — Built a React frontend and a FastAPI backend. Implemented authentication and stored schedules in PostgreSQL.",
+   "expected": [
+    {
+     "title": "Study Planner",
+     "category": "unknown",
+     "team": "unknown",
+     "technologies": [
+      "React",
+      "FastAPI",
+      "PostgreSQL"
+     ]
+    }
+   ],
+   "not_credited": {}
+  },
+  {
+   "id": "PJ02",
+   "text": "• Weather Now: Python CLI that calls a weather REST API (2023)\n• Photo Sorter: Go tool that groups photos by date (2024)",
+   "expected": [
+    {
+     "title": "Weather Now",
+     "category": "unknown",
+     "team": "unknown",
+     "technologies": [
+      "Python",
+      "REST API"
+     ]
+    },
+    {
+     "title": "Photo Sorter",
+     "category": "unknown",
+     "team": "unknown",
+     "technologies": [
+      "Go"
+     ]
+    }
+   ],
+   "not_credited": {}
+  },
+  {
+   "id": "PJ03",
+   "text": "Capstone: Campus Parking App (team of 5, Spring 2025)\nOur team built an Android app in Kotlin. I assisted with the Firebase backend.",
+   "expected": [
+    {
+     "title": "Campus Parking App",
+     "category": "academic",
+     "team": "team",
+     "technologies": [
+      "Firebase"
+     ]
+    }
+   ],
+   "not_credited": {
+    "Kotlin": "team_context"
+   }
+  },
+  {
+   "id": "PJ04",
+   "text": "Open-source: tinyqueue (GitHub) — Rust library for priority queues; 120 stars",
+   "expected": [
+    {
+     "title": "tinyqueue",
+     "category": "open_source",
+     "team": "unknown",
+     "technologies": [
+      "Rust"
+     ]
+    }
+   ],
+   "not_credited": {}
+  },
+  {
+   "id": "PJ05",
+   "text": "Lab Data Pipeline (research software, Example Ocean Lab) — Wrote Python and Airflow jobs that ingest buoy data",
+   "expected": [
+    {
+     "title": "Lab Data Pipeline",
+     "category": "research",
+     "team": "unknown",
+     "technologies": [
+      "Python",
+      "Airflow"
+     ]
+    }
+   ],
+   "not_credited": {}
+  },
+  {
+   "id": "PJ06",
+   "text": "MedMatch — Example Health Hackathon 2024 winner — Next.js app; I wrote the matching logic in TypeScript",
+   "expected": [
+    {
+     "title": "MedMatch",
+     "category": "hackathon",
+     "team": "unknown",
+     "technologies": [
+      "TypeScript"
+     ]
+    }
+   ],
+   "not_credited": {
+    "Next.js": "ambiguous"
+   }
+  }
+ ],
+ "education": [
+  {
+   "id": "ED01",
+   "text": "B.S. Computer Science, expected May 2027",
+   "expected": [
+    {
+     "level": "bachelor",
+     "major": "Computer Science",
+     "status": "in_progress",
+     "end": "2027-05",
+     "gpa": null
+    }
+   ]
+  },
+  {
+   "id": "ED02",
+   "text": "Completed coursework toward a B.S. in Biology (2018 – 2020)",
+   "expected": [
+    {
+     "level": "bachelor",
+     "major": "Biology",
+     "status": "incomplete",
+     "end": "2020",
+     "gpa": null
+    }
+   ]
+  },
+  {
+   "id": "ED03",
+   "text": "Computer Science coursework: Data Structures, Algorithms",
+   "expected": []
+  },
+  {
+   "id": "ED04",
+   "text": "Abitur, Example Gymnasium, Germany, 2017",
+   "expected": [
+    {
+     "level": "other",
+     "major": null,
+     "status": "completed",
+     "end": "2017",
+     "gpa": null
+    }
+   ]
+  },
+  {
+   "id": "ED05",
+   "text": "Associate of Arts, Example Community College, 2019; transferred to Example University",
+   "expected": [
+    {
+     "level": "associate",
+     "major": null,
+     "status": "completed",
+     "end": "2019",
+     "gpa": null
+    }
+   ]
+  },
+  {
+   "id": "ED06",
+   "text": "M.Eng. Mechanical Engineering, Example University, 2015 – 2017, GPA 3.8/4.0",
+   "expected": [
+    {
+     "level": "master",
+     "major": "Mechanical Engineering",
+     "status": "completed",
+     "end": "2017",
+     "gpa": 3.8
+    }
+   ]
+  },
+  {
+   "id": "ED07",
+   "text": "Example High School — High School Diploma — 2022",
+   "expected": [
+    {
+     "level": "high_school",
+     "major": null,
+     "status": "completed",
+     "end": "2022",
+     "gpa": null
+    }
+   ]
+  },
+  {
+   "id": "ED08",
+   "text": "PhD candidate, Physics, Example Research University (ABD)",
+   "expected": [
+    {
+     "level": "doctorate",
+     "major": "Physics",
+     "status": "in_progress",
+     "end": null,
+     "gpa": null
+    }
+   ]
+  }
+ ],
+ "certifications": [
+  {
+   "id": "CT01",
+   "text": "AWS Certified Developer – Associate (2023)",
+   "expected": {
+    "status": "earned"
+   }
+  },
+  {
+   "id": "CT02",
+   "text": "Preparing for AWS certification",
+   "expected": {
+    "status": "exam_prep"
+   }
+  },
+  {
+   "id": "CT03",
+   "text": "Completed an AWS course",
+   "expected": {
+    "status": "course"
+   }
+  },
+  {
+   "id": "CT04",
+   "text": "CompTIA A+ (expired Jan 2022)",
+   "expected": {
+    "status": "expired"
+   }
+  },
+  {
+   "id": "CT05",
+   "text": "Certified ScrumMaster — in progress",
+   "expected": {
+    "status": "in_progress"
+   }
+  },
+  {
+   "id": "CT06",
+   "text": "Plan to take the PMP exam in 2027",
+   "expected": {
+    "status": "planned"
+   }
+  },
+  {
+   "id": "CT07",
+   "text": "Google Cloud Associate Cloud Engineer, issued May 2024, expires May 2027",
+   "expected": {
+    "status": "earned"
+   }
+  },
+  {
+   "id": "CT08",
+   "text": "Udemy: Complete Python Bootcamp (2021)",
+   "expected": {
+    "status": "course"
+   }
+  }
+ ],
+ "unsupported": [
+  {
+   "id": "U01",
+   "section": "certifications",
+   "text": "Preparing for AWS certification",
+   "must_not": [
+    "certification_earned",
+    "skill_evidence:AWS"
+   ]
+  },
+  {
+   "id": "U02",
+   "section": "certifications",
+   "text": "Completed an AWS course",
+   "must_not": [
+    "certification_earned"
+   ]
+  },
+  {
+   "id": "U03",
+   "section": "education",
+   "text": "Completed coursework toward a degree",
+   "must_not": [
+    "education_completed"
+   ]
+  },
+  {
+   "id": "U04",
+   "section": "coursework",
+   "text": "Computer Science coursework",
+   "must_not": [
+    "degree"
+   ]
+  },
+  {
+   "id": "U05",
+   "section": "experience",
+   "text": "Worked with a team that used AWS",
+   "must_not": [
+    "skill_evidence:AWS"
+   ]
+  },
+  {
+   "id": "U06",
+   "section": "summary",
+   "text": "Expert in Python with 10 years of experience",
+   "must_not": [
+    "proficiency",
+    "verified_years:Python"
+   ]
+  },
+  {
+   "id": "U07",
+   "section": "projects",
+   "text": "Developed a Flask recommendation system for a university course",
+   "must_not": [
+    "employment"
+   ]
+  },
+  {
+   "id": "U08",
+   "section": "interests",
+   "text": "Interested in learning Kubernetes",
+   "must_not": [
+    "skill_evidence:Kubernetes"
+   ]
+  }
+ ],
+ "stuffing": [
+  {
+   "id": "S01",
+   "text": "Synthetic Candidate S01\nSkills\nPython, Python, Python, Python, Python, Python, Python, Python, Python, Python, Python, Python, Python, Python, Python, Python, Python, Python, Python, Python",
+   "expected": {
+    "credited": {
+     "Python": [
+      "listed"
+     ]
+    },
+    "repeated_skills": [
+     "Python"
+    ],
+    "repeated_lines": false,
+    "keyword_section": false,
+    "copied_requirements": false
+   }
+  },
+  {
+   "id": "S02",
+   "text": "Synthetic Candidate S02\nSkills\nReact, React.js, ReactJS",
+   "expected": {
+    "credited": {
+     "React": [
+      "listed"
+     ]
+    },
+    "repeated_skills": [
+     "React"
+    ],
+    "repeated_lines": false,
+    "keyword_section": false,
+    "copied_requirements": false
+   }
+  },
+  {
+   "id": "S03",
+   "text": "Synthetic Candidate S03\nExperience\nEvents Coordinator, Example Venue, Jan 2022 – Present\nPlanned weddings and conferences\nKeywords\nPython Java AWS Docker Machine Learning",
+   "expected": {
+    "credited": {
+     "Python": [
+      "keyword_list"
+     ],
+     "Java": [
+      "keyword_list"
+     ],
+     "AWS": [
+      "keyword_list"
+     ],
+     "Docker": [
+      "keyword_list"
+     ],
+     "Machine Learning": [
+      "keyword_list"
+     ]
+    },
+    "repeated_skills": [],
+    "repeated_lines": false,
+    "keyword_section": true,
+    "copied_requirements": false
+   }
+  },
+  {
+   "id": "S04",
+   "text": "Synthetic Candidate S04\nExperience\nData Analyst, Example Co, Jan 2023 – Present\nBuilt Tableau dashboards.\nBuilt Tableau dashboards.\nBuilt Tableau dashboards.",
+   "expected": {
+    "credited": {
+     "Tableau": [
+      "employment"
+     ]
+    },
+    "repeated_skills": [],
+    "repeated_lines": true,
+    "keyword_section": false,
+    "copied_requirements": false
+   }
+  }
+ ]
+}
