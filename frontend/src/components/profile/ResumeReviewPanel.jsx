@@ -4,11 +4,13 @@ import { getErrorMessage } from "../../api";
 import { displayValue, sourceBadge } from "../../profile";
 import { EDITABLE_IMPORT_FIELDS, IMPORT_FIELD_LABELS, defaultImportChoices, importDecisionBody, importSummary, reviewFields, wouldClear } from "../../profileWorkspace";
 import { countLabel } from "../../text";
+import { itemDetailText } from "../../evidence";
 import Button from "../ui/Button";
 import ConfirmDialog from "../ui/ConfirmDialog";
 import { registerUnsaved } from "../../unsavedChanges";
 
-const RECORD_LABELS = { education: "Education", experience: "Experience", projects: "Projects" };
+const RECORD_LABELS = { education: "Education", experience: "Experience", projects: "Projects", certifications: "Certifications" };
+
 
 // Review of a re-uploaded resume. Nothing changes until "Apply": for
 // each difference the user keeps the saved value (the default for values
@@ -163,6 +165,7 @@ function ResumeReviewPanel({ review, version, onApply, onDiscard }) {
                     <div>
                       <span className="resume-review-label">In the new resume</span>
                       <span className="profile-break">{item.text}</span>
+                      {itemDetailText(item.details) && <span className="profile-break profile-muted resume-review-details">{itemDetailText(item.details)}</span>}
                     </div>
                   </div>
                   <div className="resume-review-choices" role="radiogroup" aria-label={`${item.text}: keep or add`}>
@@ -183,6 +186,7 @@ function ResumeReviewPanel({ review, version, onApply, onDiscard }) {
                 <input type="checkbox" id={id} checked={Boolean(choices.items[key])} onChange={() => toggle("items", key)} />
                 <label htmlFor={id}>
                   <span className="profile-break">{item.text}</span>
+                  {itemDetailText(item.details) && <span className="profile-break profile-muted resume-review-details">{itemDetailText(item.details)}</span>}
                 </label>
               </div>
             );

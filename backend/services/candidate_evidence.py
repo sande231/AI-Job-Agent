@@ -384,13 +384,22 @@ def candidate_evidence(profile, reference_date=None):
                 if result == "exact":
                     break
         row = _timeline_row(item, reference_date)
+        if _added(review, item["id"]):
+            match = "exact"  # added from this resume line with "Add to profile"
         row["in_profile"] = match
         row["can_add"] = (_can_add("experience", match, matched, profile) and item["kind"] != "training"
                           and not _added(review, item["id"]))
         row["decision"] = _decision(review, item["id"])
         if matched is not None and structured and matched.get("start"):
             used_profile.add(matched.get("id"))
+            resume_dates_text = row["dates_text"]
             row.update(_profile_dates(matched, reference_date))
+            # "Corrected" only when the profile's dates differ from the resume's.
+            row["corrected"] = (row["start"], row["end"]) != (item["start"], item["end"])
+            if row["corrected"]:
+                row["resume_dates_text"] = resume_dates_text
+            else:
+                row["dates_text"] = resume_dates_text  # the same dates: keep the resume's own words
         timeline.append(row)
     if structured:
         for entry in experience_entries:
@@ -400,6 +409,7 @@ def candidate_evidence(profile, reference_date=None):
                 continue
             timeline.append(_profile_row(entry, reference_date))
 
+    _mark_overlaps(timeline, reference_date)
     totals = _totals(timeline, reference_date)
     timeline.sort(key=_timeline_order, reverse=True)
 
@@ -441,8 +451,11 @@ def candidate_evidence(profile, reference_date=None):
         need("no-headings", "no_headings", "No section headings were found",
              "Records were read from how each line looks. Check them before adding them.")
     for row in timeline:
-        if row["source"] == "resume" and row["flags"]:
-            need(f"dates:{row['id']}", "dates", _record_title(row), "; ".join(FLAG_LABELS[f] for f in row["flags"]))
+        # Overlapping roles are common (a part-time job while studying):
+        # shown on the timeline, not asked about.
+        problems = [f for f in row["flags"] if f != "overlap"]
+        if row["source"] == "resume" and problems:
+            need(f"dates:{row['id']}", "dates", _record_title(row), "; ".join(FLAG_LABELS[f] for f in problems))
         elif row["source"] == "resume" and row["dates_text"] and (row["duration"] is None or "range" in row["duration"]):
             need(f"dates:{row['id']}", "dates", _record_title(row), f"Dates are only approximate: {row['dates_text']}")
     for skill in skills:
@@ -527,18 +540,31 @@ def _timeline_row(item, reference_date):
         "duration": item["duration"], "duration_text": item["duration_text"],
         "skills": item["skills"], "flags": sorted(set(item["flags"])),
         "flag_labels": [FLAG_LABELS[f] for f in sorted(set(item["flags"]))], "quote": item["quote"],
-        "corrected": False,
+        "corrected": False, "resume_dates_text": None,
     }
+
+
+_MONTH_NAMES = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+
+
+def _month_words(value):
+    """'2019-08' -> 'Aug 2019' (the profile stores months only)."""
+    year, month = value.split("-")
+    return f"{_MONTH_NAMES[int(month) - 1]} {year}"
 
 
 def _profile_dates(entry, reference_date):
     end = "present" if entry.get("current") else entry.get("end")
-    text = f"{entry['start']} – {'Present' if end == 'present' else end}" if end else entry["start"]
+    start_text = _month_words(entry["start"])
+    if end:
+        text = f"{start_text} – {'Present' if end == 'present' else _month_words(end)}"
+    else:
+        text = start_text
     found = resume_dates.find_date_range(text, reference_date)
     duration = resume_dates.record_duration(found, reference_date) if found else None
     return {"start": entry["start"], "end": end, "dates_text": text, "duration": duration,
             "duration_text": resume_dates.duration_text(duration), "corrected": True, "source": "profile",
-            "flags": [], "flag_labels": []}
+            "flags": [], "flag_labels": [], "resume_dates_text": None}
 
 
 def _profile_row(entry, reference_date):
@@ -558,6 +584,25 @@ def _profile_row(entry, reference_date):
         row.update(_profile_dates(entry, reference_date))
         row["corrected"] = False
     return row
+
+
+def _mark_overlaps(timeline, reference_date):
+    """Overlaps on the final dates (a corrected date can add or remove one)."""
+    reference = resume_dates.reference_month(reference_date)
+    work = [r for r in timeline if r["kind"] not in ("volunteer", "training")]
+    found = [resume_dates.find_date_range(r["dates_text"], reference) if r["dates_text"] else None for r in work]
+    for row in timeline:
+        row["flags"] = [f for f in row["flags"] if f != "overlap"]
+        row["overlaps_with"] = []
+    for i, a in enumerate(work):
+        for j in range(i + 1, len(work)):
+            if resume_dates.definitely_overlap(found[i], found[j], reference):
+                for row, other in ((a, work[j]), (work[j], a)):
+                    row["overlaps_with"].append(_record_title(other))
+    for row in timeline:
+        if row["overlaps_with"]:
+            row["flags"] = sorted(set(row["flags"]) | {"overlap"})
+        row["flag_labels"] = [FLAG_LABELS[f] for f in row["flags"]]
 
 
 def _totals(timeline, reference_date):

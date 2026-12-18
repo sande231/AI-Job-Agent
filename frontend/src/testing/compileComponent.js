@@ -32,7 +32,9 @@ export async function compileModule(entryPath, shared = {}) {
     transform: { jsx: { runtime: "automatic" } },
     logLevel: "silent",
   });
-  const { output } = await bundle.generate({ format: "esm" });
+  // One module even when the component lazy-loads another (React.lazy):
+  // the lazy part is bundled in, so tests can render it without a server.
+  const { output } = await bundle.generate({ format: "esm", inlineDynamicImports: true });
 
   let code = output[0].code;
   for (const [specifier, url] of Object.entries(externals)) {

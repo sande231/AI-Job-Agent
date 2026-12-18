@@ -12,6 +12,7 @@ import './styles/applications.css'
 import './styles/preparation.css'
 import './styles/interviews.css'
 import './styles/profile.css'
+import './styles/evidence.css'
 import App from './App.jsx'
 
 createRoot(document.getElementById('root')).render(

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
 import { AlertCircle } from "lucide-react";
 
 import { apiRequest, getErrorMessage, isHttpStatus } from "../api";
@@ -18,6 +18,10 @@ import { recall, remember } from "../pageMemory";
 import { fetchEmptyCompleteness, isProfileConflict, withVersion } from "../profile";
 import { PREFERENCE_USE, PROFILE_SECTIONS, sanitizeProfileSection } from "../profileWorkspace";
 import { installBeforeUnload } from "../unsavedChanges";
+
+// Resume understanding (Phase 3D) loads only when its section is first
+// opened, so the rest of Profile & Resume stays as quick as before.
+const EvidenceSection = lazy(() => import("../components/profile/EvidenceSection"));
 
 installBeforeUnload();
 
@@ -71,6 +75,9 @@ function ProfilePage({ api = apiRequest }) {
   const [reviewError, setReviewError] = useState("");
   const [reviewRound, setReviewRound] = useState(0);
   const [showResumeText, setShowResumeText] = useState(false);
+  // Mounted on first open and then kept (its filters and tab survive switching sections).
+  const [evidenceOpened, setEvidenceOpened] = useState(false);
+  if (section === "evidence" && !evidenceOpened) setEvidenceOpened(true);
   const contentRef = useRef(null);
   const moved = useRef(false);
 
@@ -242,6 +249,20 @@ function ProfilePage({ api = apiRequest }) {
                 onChanged={(latest) => (latest ? setState((current) => ({ ...current, profile: latest })) : loadProfile({ quiet: true }))}
               />
             </>
+          )}
+          {panel(
+            "evidence",
+            evidenceOpened && (
+              <Suspense fallback={<SkeletonBlock height={160} />}>
+                <EvidenceSection
+                  profile={profile}
+                  active={section === "evidence"}
+                  api={api}
+                  onOpen={openSection}
+                  onChanged={(latest) => (latest ? setState((current) => ({ ...current, profile: latest })) : loadProfile({ quiet: true }))}
+                />
+              </Suspense>
+            )
           )}
           {panel("privacy", <PrivacySection />)}
         </div>

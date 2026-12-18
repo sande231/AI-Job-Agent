@@ -37,9 +37,9 @@ import {
 
 const TODAY = new Date(2026, 11, 16);
 
-test("the profile has the eleven requested sections in order", () => {
+test("the profile has the requested sections in order (Phase 3D adds Resume understanding after Resume)", () => {
   assert.deepEqual(PROFILE_SECTIONS.map((section) => section.id), [
-    "overview", "personal", "summary", "education", "experience", "projects", "skills", "certifications", "preferences", "resume", "privacy",
+    "overview", "personal", "summary", "education", "experience", "projects", "skills", "certifications", "preferences", "resume", "evidence", "privacy",
   ]);
   assert.equal(sanitizeProfileSection("projects"), "projects");
   assert.equal(sanitizeProfileSection("<script>"), "overview");

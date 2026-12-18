@@ -19,6 +19,7 @@ export const PROFILE_SECTIONS = [
   { id: "certifications", label: "Certifications & achievements" },
   { id: "preferences", label: "Job preferences" },
   { id: "resume", label: "Resume" },
+  { id: "evidence", label: "Resume understanding" },
   { id: "privacy", label: "Privacy & data use" },
 ];
 
