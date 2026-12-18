@@ -100,7 +100,11 @@ function Eligibility({ rows }) {
         {rows.map((row) => (
           <li key={row.key}>
             <span className="req-fact-value">{row.value}</span>
-            <Quote quote={row.quote} heading={row.heading} />
+            {row.quote ? (
+              <Quote quote={row.quote} heading={row.heading} />
+            ) : (
+              row.note && <span className="req-fact-note"> ({row.note})</span>
+            )}
           </li>
         ))}
       </ul>

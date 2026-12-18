@@ -52,12 +52,15 @@ test("3C.1 requirements: classes, choices, facts, eligibility and conflicts are 
     "Bachelor's degree or equivalent experience",
   ]);
   const facts = Object.fromEntries(found.facts.map((fact) => [fact.key, fact.value]));
-  assert.equal(facts.years, "At least 3 years");
-  assert.equal(facts["experience-with"], "Python: 3 years · SQL: 3 years");
+  assert.equal(facts.years, "At least 3 years (Python 3 years, SQL 3 years)");
   assert.equal(facts.degree, "Bachelor's degree in computer science — or equivalent experience");
   assert.equal(facts.employment, "Full-time");
   assert.equal(facts.arrangement, "Hybrid (2 days a week in the office)");
   assert.equal(facts["where-0"], "Must be in Maryland");
+  // The sponsorship contradiction is quoted in full in the "Unclear" note only.
+  const sponsorship = found.eligibility.find((row) => row.key === "sponsorship");
+  assert.equal(sponsorship.quote, "");
+  assert.match(sponsorship.note, /Unclear or contradictory/);
   assert.equal(facts["pay-0"], "$115,000 – $135,000 per year");
   assert.deepEqual(found.eligibility.map((row) => row.value), [
     "Work authorization required",
@@ -103,6 +106,47 @@ test("3C.1 requirements: pay, durations and choices read naturally and never gue
   );
   assert.equal(choiceText({ type: "alternative", options: [{ years: 3 }, { degree: "master" }] }), "3 years of experience or Master's degree");
   assert.equal(choiceText({ type: "unknown" }), "");
+});
+
+test("3C.1 requirements: a sentence with several facts is quoted once, and countries read naturally", () => {
+  const quote = "Remote, open to candidates in the United States.";
+  const evidence = { quote, rule: "remote" };
+  const found = postingRequirements({
+    skill_classes: {},
+    location: {
+      arrangements: ["Remote"],
+      evidence: [evidence],
+      restrictions: [{ kind: "country", value: "United States", evidence: { quote, rule: "country_restriction" } }],
+    },
+  });
+  assert.deepEqual(found.facts.map((fact) => [fact.value, fact.quote, fact.note]), [
+    ["Remote", quote, ""],
+    ["Must be in the United States", "", "same sentence as above"],
+  ]);
+});
+
+test("3C.1 requirements: employment quotes the description when it says so, and eligibility quotes a sentence once", () => {
+  const sentence = "Must be a U.S. citizen and able to obtain a Secret clearance.";
+  const found = postingRequirements({
+    skill_classes: {},
+    employment_types: [
+      { value: "Internship", source: "title", evidence: null },
+      { value: "Part-time", source: "description", evidence: { quote: "Part-time.", rule: "employment_type" } },
+    ],
+    eligibility: {
+      citizenship_required: true,
+      clearance: "Secret (must be able to obtain)",
+      statements: [
+        { topic: "citizenship", evidence: { quote: sentence } },
+        { topic: "clearance", evidence: { quote: sentence } },
+      ],
+    },
+  });
+  assert.deepEqual([found.facts[0].value, found.facts[0].quote, found.facts[0].note], ["Internship, Part-time", "Part-time.", ""]);
+  assert.deepEqual(found.eligibility.map((row) => [row.value, row.quote, row.note]), [
+    ["Citizenship required", sentence, ""],
+    ["Security clearance: Secret (must be able to obtain)", "", "same sentence as above"],
+  ]);
 });
 
 test("3C.1 requirements: a malformed response is shown only as far as it is valid", () => {

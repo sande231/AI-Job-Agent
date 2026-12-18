@@ -230,14 +230,13 @@ function experienceRows(experience, add) {
   } else if (low === 0) value = "No minimum (0 years accepted)";
   else if (durationText(low)) value = `At least ${durationText(low)}`;
   else if (experience.optional === true) value = "No experience needed";
-  add("years", "Experience", value, byRule("years_of_experience") || byRule("no_experience_needed"));
-
+  // Years asked for with particular skills, in the same row.
   const specific = experience.specific && typeof experience.specific === "object" ? experience.specific : {};
-  const named = Object.entries(specific).filter(([, years]) => isNumber(years));
-  if (named.length) {
-    add("experience-with", "Experience with", named.map(([area, years]) => `${area}: ${durationText(years)}`).join(" · "),
-      byRule("years_of_experience"));
-  }
+  const named = Object.entries(specific)
+    .filter(([, years]) => durationText(years))
+    .map(([area, years]) => `${area} ${durationText(years)}`);
+  if (named.length) value = value ? `${value} (${named.join(", ")})` : named.join(", ");
+  add("years", "Experience", value, byRule("years_of_experience") || byRule("no_experience_needed"));
   const LEVELS = { entry: "Entry level", new_grad: "New graduates", junior: "Junior", senior: "Senior" };
   add("level", "Level", LEVELS[experience.level] || "", byRule("experience_level"));
   if (experience.internship_experience === "required" || experience.internship_experience === "preferred") {
@@ -254,7 +253,7 @@ function educationRow(education, add) {
   if (education.status === "completed") details.push("completed");
   if (education.required === "preferred") details.push("preferred");
   if (education.required === "or_equivalent_experience") details.push("or equivalent experience");
-  if (education.required === "alternative") details.push("one of the alternatives below");
+  if (education.required === "alternative") details.push("or another option under “Either / or”");
   if (isNumber(education.min_gpa)) details.push(`minimum GPA ${education.min_gpa}`);
   if (education.returning_student === true) details.push("must be returning to school");
   const head = name ? `${name}${majors.length ? ` in ${joinWords(majors)}` : ""}` : "";
@@ -284,8 +283,11 @@ export function payText(item) {
   return `${where}${range}${kind}${PERIODS[item.period] || ""}${currency}`;
 }
 
+// "the United States", "the Netherlands"; "Canada".
+const place = (value) => (/^(united|netherlands|philippines|czech|bahamas)\b/i.test(value) ? `the ${value}` : value);
+
 const RESTRICTION_TEXT = {
-  country: (value) => `Must be in ${value}`,
+  country: (value) => `Must be in ${place(value)}`,
   state: (value) => `Must be in ${value}`,
   city: (value) => `Near ${value}`,
   region: (value) => `Must be in ${value}`,
@@ -330,15 +332,22 @@ function understoodFacts(raw) {
 
   const types = list(raw.employment_types);
   if (types.length) {
-    const first = types[0];
-    add("employment", "Employment", types.map((item) => text(item.value)).filter(Boolean).join(", "), first.evidence,
-      first.evidence ? "" : SOURCE_NOTES[first.source] || "");
+    // Quote the description when any type came from it; otherwise say where
+    // the type came from (the title or the job board).
+    const quoted = types.find((item) => item.evidence);
+    add("employment", "Employment", types.map((item) => text(item.value)).filter(Boolean).join(", "), quoted?.evidence,
+      quoted ? "" : SOURCE_NOTES[types[0].source] || "");
   }
   locationRows(raw.location, add);
   list(raw.compensation).forEach((item, index) => {
     add(`pay-${index}`, "Pay", payText(item), item.context || item.evidence, item.evidence ? "" : SOURCE_NOTES[item.source] || "");
   });
-  return rows;
+  // A sentence that gave several facts is quoted once, at its first fact.
+  return rows.map((row, index) =>
+    index > 0 && row.quote && row.quote === rows[index - 1].quote
+      ? { ...row, quote: "", heading: "", note: "same sentence as above" }
+      : row
+  );
 }
 
 const SPONSORSHIP_TEXT = {
@@ -380,9 +389,20 @@ function eligibilityRows(eligibility) {
     const value = describe[topic]();
     if (!value) continue;
     seen.add(topic);
-    rows.push({ key: topic, value, ...source(statement.evidence) });
+    // A contradiction is quoted in full in the "Unclear" note; quoting
+    // one side here would read as if it were the answer.
+    const conflicting = topic === "sponsorship" && eligibility.sponsorship === "conflicting";
+    rows.push(
+      conflicting
+        ? { key: topic, value, quote: "", heading: "", note: "see “Unclear or contradictory” above" }
+        : { key: topic, value, ...source(statement.evidence), note: "" }
+    );
   }
-  return rows;
+  return rows.map((row, index) =>
+    index > 0 && row.quote && row.quote === rows[index - 1].quote
+      ? { ...row, quote: "", heading: "", note: "same sentence as above" }
+      : row
+  );
 }
 
 function conflictRows(conflicts) {

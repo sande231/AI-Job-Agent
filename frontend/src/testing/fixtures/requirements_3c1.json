@@ -440,6 +440,20 @@
      "rule": "hybrid"
     },
     {
+     "quote": "Hybrid: two days a week in our Baltimore office.",
+     "start": 401,
+     "end": 449,
+     "section": "",
+     "rule": "onsite"
+    },
+    {
+     "quote": "Hybrid: two days a week in our Baltimore office.",
+     "start": 401,
+     "end": 449,
+     "section": "",
+     "rule": "office_days"
+    },
+    {
      "quote": "Remote work is not available; must reside in Maryland.",
      "start": 450,
      "end": 504,
