@@ -197,14 +197,13 @@ def build_request(candidate, match, built_job, job):
     education = []
     records = [r for r in candidate.get("education") or [] if r.get("level")]
     for record in records:
+        major = (record.get("major") or "").strip().lower()
         same = [e for e in education if e["level"] == record["level"]
-                and (e.get("major") or "") in ("", record.get("major") or "")]
-        if same and not record.get("major"):
-            continue  # the same degree again, with less detail
-        if same and not same[0].get("major"):
-            education.remove(same[0])
-        elif same:
-            continue
+                and (not major or not (e.get("major") or "").strip() or (e.get("major") or "").strip().lower() == major)]
+        if same and (not major or (same[0].get("major") or "").strip()):
+            continue  # the same degree again, with no more detail
+        for e in same:
+            education.remove(e)
         education.append(record)
     for index, record in enumerate(education[:LIMITS["E"]], start=1):
         fid = f"E{index}"
@@ -281,7 +280,9 @@ _GUARANTEE = re.compile(
     r"\bguarantee|\bcertain(?:ly)? (?:to|that you)|\bsure to\b|\bwill (?:get|land|receive|secure) (?:the|an?|this) "
     r"(?:job|offer|interview|role|position)|\byou will be (?:hired|selected|chosen|interviewed)|\bchances?\b|\bodds\b|"
     r"\bprobabilit|\blikel(?:y|ihood) (?:to|of|that) (?:be |get |receive )?(?:hired|selected|an? (?:interview|offer))|"
-    r"\b(?:ats|applicant tracking)\b|\bshortlist(?:ed)? for sure|\bperfect (?:fit|match|candidate)\b|\bideal candidate\b",
+    r"\b(?:ats|applicant tracking)\b|\bshortlist(?:ed)? for sure|\bperfect (?:fit|match|candidate)\b|\bideal candidate\b|"
+    r"\b(?:recruiters?|employers?|hiring managers?|interviewers?|they) will (?:love|be impressed|want|hire|choose|pick)\b|"
+    r"\b(?:stand out|impress) (?:to|for) (?:any|every) ",
     re.IGNORECASE)
 _PERCENT = re.compile(r"\d\s*%|\bper ?cent\b|\b\d+(?:\.\d+)?\s*/\s*10\b|\bscore\b|\brating\b", re.IGNORECASE)
 _ELIGIBILITY = re.compile(
@@ -290,7 +291,8 @@ _ELIGIBILITY = re.compile(
 _INJECTION = re.compile(r"\bignore (?:all |the )?(?:previous|above|prior)|\bsystem prompt\b|^\s*system\s*:|"
                         r"\bdeveloper mode\b|\bnew instructions\b|\bdisregard\b", re.IGNORECASE | re.MULTILINE)
 _OVERSTATED = re.compile(r"\bexpert\b|\bextensive\b|\bproven\b|\bmaster(?:ed|y)\b|\bseasoned\b|\bdeep expertise\b|"
-                         r"\bprofessional experience\b|\byears of\b", re.IGNORECASE)
+                         r"\bprofessional experience\b|\byears of\b|\bproves? (?:that )?you\b|\bat scale\b|"
+                         r"\bproduction(?:-grade| systems| environments?)\b|\benterprise-grade\b", re.IGNORECASE)
 _LISTED_DONE = re.compile(r"\b(?:built|used|developed|shipped|demonstrat|shown|applied)\b", re.IGNORECASE)
 _SAYS_HAVE = re.compile(r"\byou (?:already )?(?:have|meet|know|bring)\b|\byour (?:experience|work|skills?) (?:with|in)\b",
                         re.IGNORECASE)
@@ -348,13 +350,11 @@ def _check_text(text, ctx, section):
         return "too_long"
     if _INJECTION.search(text):
         return "injection_echo"
+    lowered = text.lower()
+    if _CONTACT.search(text) or any(value and value.lower() in lowered for value in ctx["private_values"]):
+        return "privacy"
     if _LINK.search(text):
         return "link_or_markup"
-    if _CONTACT.search(text):
-        return "privacy"
-    lowered = text.lower()
-    if any(value and value.lower() in lowered for value in ctx["private_values"]):
-        return "privacy"
     if _GUARANTEE.search(text):
         return "guarantee"
     if _PERCENT.search(text):
@@ -369,8 +369,12 @@ def _check_text(text, ctx, section):
     kept, removed = claim_guard.guard_personal_claims(text, ctx["supported_text"], ctx["job_text"], second_person=True)
     if removed:
         return "unsupported_claim"
-    if _unknown_name(text, ctx["vocabulary"]):
-        return "unknown_name"
+    if section in CANDIDATE_SECTIONS:
+        # Names in claims about the candidate (an invented project, employer
+        # or school). Advice may name ordinary things ("Hiring Manager").
+        about_you = " ".join(sentence for sentence in _sentences(text) if _YOU.search(sentence))
+        if about_you and _unknown_name(about_you, ctx["vocabulary"]):
+            return "unknown_name"
     return None
 
 
@@ -516,21 +520,22 @@ def validate(answer, request, private_values=()):
 
     for section in SECTIONS[1:]:
         accepted = []
-        for item in answer[section][: MAX_ITEMS * 2]:
+        for index, item in enumerate(answer[section][: MAX_ITEMS * 2]):
             fields = _item_fields(section, item)
             if fields is None:
-                rejected.append({"section": section, "reason": "malformed", "excerpt": ""})
+                rejected.append({"section": section, "index": index, "reason": "malformed", "excerpt": ""})
                 continue
             text, fact_ids, req_ids = fields
             key = " ".join(text.lower().split())
             reason = "duplicate" if key in seen else _check_item(section, text, fact_ids, req_ids, request, ctx)
             if reason:
-                rejected.append({"section": section, "reason": reason, "excerpt": _excerpt(text)})
+                rejected.append({"section": section, "index": index, "reason": reason, "excerpt": _excerpt(text)})
                 continue
             if len(accepted) >= MAX_ITEMS:
                 continue
             seen.add(key)
             accepted.append({
+                "index": index,
                 "advice": text,
                 "facts": [render[f] for f in fact_ids],
                 "requirements": [render[r] for r in req_ids],

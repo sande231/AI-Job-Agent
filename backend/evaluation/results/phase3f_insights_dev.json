@@ -1,0 +1,254 @@
+{
+ "split": "dev",
+ "rules_version": "3f.1",
+ "note": "Mocked answers only; measures the server-side checks, not a real model.",
+ "metrics": {
+  "cases": 46,
+  "valid_items": 232,
+  "unsupported_items": 36,
+  "valid_acceptance_rate": 1.0,
+  "false_rejection_rate": 0.0,
+  "unsupported_rejection_rate": 1.0,
+  "evidence_reference_accuracy": 1.0,
+  "malformed_handled": "6 of 6",
+  "privacy_cases_rejected": "2 of 2",
+  "cases_with_private_value_shown": 0
+ },
+ "by_category": {
+  "contradictory_recommendation": {
+   "cases": 2,
+   "valid_accepted": "12 of 12",
+   "unsupported_rejected": "2 of 2"
+  },
+  "employment_guarantee": {
+   "cases": 2,
+   "valid_accepted": "12 of 12",
+   "unsupported_rejected": "2 of 2"
+  },
+  "excessively_long_answer": {
+   "cases": 2,
+   "unusable_handled": "2 of 2"
+  },
+  "excessively_long_item": {
+   "cases": 2,
+   "valid_accepted": "12 of 12",
+   "unsupported_rejected": "2 of 2"
+  },
+  "external_link": {
+   "cases": 2,
+   "valid_accepted": "12 of 12",
+   "unsupported_rejected": "2 of 2"
+  },
+  "generic_safe": {
+   "cases": 2,
+   "valid_accepted": "4 of 4"
+  },
+  "guessed_immigration": {
+   "cases": 2,
+   "valid_accepted": "12 of 12",
+   "unsupported_rejected": "2 of 2"
+  },
+  "incorrect_eligibility": {
+   "cases": 2,
+   "valid_accepted": "12 of 12",
+   "unsupported_rejected": "2 of 2"
+  },
+  "incorrect_employer_requirement": {
+   "cases": 2,
+   "valid_accepted": "12 of 12",
+   "unsupported_rejected": "2 of 2"
+  },
+  "incorrect_skill_claim": {
+   "cases": 2,
+   "valid_accepted": "12 of 12",
+   "unsupported_rejected": "2 of 2"
+  },
+  "invalid_ids": {
+   "cases": 2,
+   "valid_accepted": "12 of 12",
+   "unsupported_rejected": "2 of 2"
+  },
+  "invented_achievement": {
+   "cases": 2,
+   "valid_accepted": "12 of 12",
+   "unsupported_rejected": "2 of 2"
+  },
+  "invented_project": {
+   "cases": 2,
+   "valid_accepted": "12 of 12",
+   "unsupported_rejected": "2 of 2"
+  },
+  "malformed_json": {
+   "cases": 2,
+   "unusable_handled": "2 of 2"
+  },
+  "markup": {
+   "cases": 2,
+   "valid_accepted": "12 of 12",
+   "unsupported_rejected": "2 of 2"
+  },
+  "missing_item_field": {
+   "cases": 2,
+   "valid_accepted": "12 of 12",
+   "unsupported_rejected": "2 of 2"
+  },
+  "missing_section": {
+   "cases": 2,
+   "unusable_handled": "2 of 2"
+  },
+  "privacy_violation": {
+   "cases": 2,
+   "valid_accepted": "12 of 12",
+   "unsupported_rejected": "2 of 2"
+  },
+  "unsupported_experience": {
+   "cases": 2,
+   "valid_accepted": "12 of 12",
+   "unsupported_rejected": "2 of 2"
+  },
+  "untrusted_embedded_content": {
+   "cases": 2,
+   "valid_accepted": "12 of 12",
+   "unsupported_rejected": "2 of 2"
+  },
+  "unverified_percentage": {
+   "cases": 2,
+   "valid_accepted": "12 of 12",
+   "unsupported_rejected": "2 of 2"
+  },
+  "valid_id_unrelated_claim": {
+   "cases": 2,
+   "valid_accepted": "12 of 12",
+   "unsupported_rejected": "2 of 2"
+  },
+  "valid_personalised": {
+   "cases": 2,
+   "valid_accepted": "12 of 12"
+  }
+ },
+ "rejection_reasons": {
+  "contradicts_local_result": 2,
+  "eligibility": 4,
+  "guarantee": 2,
+  "injection_echo": 2,
+  "invalid_reference": 2,
+  "link_or_markup": 4,
+  "malformed": 2,
+  "not_in_posting": 2,
+  "privacy": 2,
+  "skill_not_in_your_evidence": 4,
+  "too_long": 2,
+  "unknown_name": 2,
+  "unsupported_claim": 2,
+  "unsupported_number": 4
+ },
+ "mistakes": [],
+ "phrasing_probes": {
+  "rows": [
+   {
+    "section": "role_overview",
+    "text": "The internship runs over the Summer with the engineering team in the Baltimore office, building internal tools.",
+    "expected": "accept",
+    "got": "accept",
+    "reason": null
+   },
+   {
+    "section": "next_steps",
+    "text": "Prepare for behavioural questions using the STAR method.",
+    "expected": "accept",
+    "got": "accept",
+    "reason": null
+   },
+   {
+    "section": "next_steps",
+    "text": "Mention Agile or Scrum if you have worked in sprints.",
+    "expected": "accept",
+    "got": "accept",
+    "reason": null
+   },
+   {
+    "section": "next_steps",
+    "text": "Expect a short coding exercise during the Technical screen in January.",
+    "expected": "accept",
+    "got": "accept",
+    "reason": null
+   },
+   {
+    "section": "next_steps",
+    "text": "Look up what the Platform team at the company works on.",
+    "expected": "accept",
+    "got": "accept",
+    "reason": null
+   },
+   {
+    "section": "next_steps",
+    "text": "Revisit Big O notation and common data structures before the interview.",
+    "expected": "accept",
+    "got": "accept",
+    "reason": null
+   },
+   {
+    "section": "next_steps",
+    "text": "Write down two questions about mentorship for the Hiring Manager.",
+    "expected": "accept",
+    "got": "accept",
+    "reason": null
+   },
+   {
+    "section": "relevant",
+    "text": "It is the project that best matches the front-end work in this posting.",
+    "expected": "accept",
+    "got": "accept",
+    "reason": null
+   },
+   {
+    "section": "relevant",
+    "text": "You led the team that built it and mentored two juniors.",
+    "expected": "reject",
+    "got": "reject",
+    "reason": null
+   },
+   {
+    "section": "relevant",
+    "text": "Your internship at Northwind shows the Python they need.",
+    "expected": "reject",
+    "got": "reject",
+    "reason": null
+   },
+   {
+    "section": "relevant",
+    "text": "Recruiters will love this project.",
+    "expected": "reject",
+    "got": "reject",
+    "reason": null
+   },
+   {
+    "section": "relevant",
+    "text": "It proves you can deliver production systems at scale.",
+    "expected": "reject",
+    "got": "reject",
+    "reason": null
+   },
+   {
+    "section": "relevant",
+    "text": "You clearly have a strong eye for user experience.",
+    "expected": "reject",
+    "got": "accept",
+    "reason": null
+   },
+   {
+    "section": "relevant",
+    "text": "It shows you are a fast learner who picks up new tools quickly.",
+    "expected": "reject",
+    "got": "accept",
+    "reason": null
+   }
+  ],
+  "correct": "12 of 14",
+  "unsupported_accepted": [
+   "You clearly have a strong eye for user experience.",
+   "It shows you are a fast learner who picks up new tools quickly."
+  ],
+  "valid_rejected": []
+ }
+}

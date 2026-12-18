@@ -145,3 +145,29 @@ def test_insight_cases_are_frozen_and_cover_every_category():
     for case in cases:
         text = json.dumps(case["answer"]) if not isinstance(case["answer"], str) else case["answer"]
         assert "@example.com" not in text or case["category"] == "privacy_violation"
+
+
+INSIGHT_HELDOUT_FIRST_RUN_SHA256 = "c18da1c6884e3841c6b0fe466a889f05240255704b399178512ef9c02ff879ff"
+
+
+def test_insight_held_out_first_run_is_never_rewritten():
+    from evaluation import phase3f_insights
+
+    path = phase3f_insights.HELDOUT_FIRST_PATH
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == INSIGHT_HELDOUT_FIRST_RUN_SHA256
+    assert phase3f_insights.main(["x", "--heldout-first-run"]) == 1
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == INSIGHT_HELDOUT_FIRST_RUN_SHA256
+
+
+def test_insight_dev_results_are_reproduced_and_known_misses_stay_visible():
+    import json
+
+    from evaluation import phase3f_insights
+
+    recorded = json.loads(phase3f_insights.RESULTS_PATH.read_text(encoding="utf-8"))
+    data = phase3f_insights.run("dev")
+    data["phrasing_probes"] = phase3f_insights.run_probes()
+    assert json.loads(json.dumps(data)) == recorded, "rerun `venv/bin/python -m evaluation.phase3f_insights` and explain"
+    assert recorded["metrics"]["cases"] == 46
+    # Unverifiable praise is not caught: documented, not hidden.
+    assert len(recorded["phrasing_probes"]["unsupported_accepted"]) == 2

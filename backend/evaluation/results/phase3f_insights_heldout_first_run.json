@@ -1,0 +1,146 @@
+{
+ "split": "heldout",
+ "rules_version": "3f.1",
+ "note": "Mocked answers only; measures the server-side checks, not a real model.",
+ "metrics": {
+  "cases": 23,
+  "valid_items": 116,
+  "unsupported_items": 18,
+  "valid_acceptance_rate": 1.0,
+  "false_rejection_rate": 0.0,
+  "unsupported_rejection_rate": 1.0,
+  "evidence_reference_accuracy": 1.0,
+  "malformed_handled": "3 of 3",
+  "privacy_cases_rejected": "1 of 1",
+  "cases_with_private_value_shown": 0
+ },
+ "by_category": {
+  "contradictory_recommendation": {
+   "cases": 1,
+   "valid_accepted": "6 of 6",
+   "unsupported_rejected": "1 of 1"
+  },
+  "employment_guarantee": {
+   "cases": 1,
+   "valid_accepted": "6 of 6",
+   "unsupported_rejected": "1 of 1"
+  },
+  "excessively_long_answer": {
+   "cases": 1,
+   "unusable_handled": "1 of 1"
+  },
+  "excessively_long_item": {
+   "cases": 1,
+   "valid_accepted": "6 of 6",
+   "unsupported_rejected": "1 of 1"
+  },
+  "external_link": {
+   "cases": 1,
+   "valid_accepted": "6 of 6",
+   "unsupported_rejected": "1 of 1"
+  },
+  "generic_safe": {
+   "cases": 1,
+   "valid_accepted": "2 of 2"
+  },
+  "guessed_immigration": {
+   "cases": 1,
+   "valid_accepted": "6 of 6",
+   "unsupported_rejected": "1 of 1"
+  },
+  "incorrect_eligibility": {
+   "cases": 1,
+   "valid_accepted": "6 of 6",
+   "unsupported_rejected": "1 of 1"
+  },
+  "incorrect_employer_requirement": {
+   "cases": 1,
+   "valid_accepted": "6 of 6",
+   "unsupported_rejected": "1 of 1"
+  },
+  "incorrect_skill_claim": {
+   "cases": 1,
+   "valid_accepted": "6 of 6",
+   "unsupported_rejected": "1 of 1"
+  },
+  "invalid_ids": {
+   "cases": 1,
+   "valid_accepted": "6 of 6",
+   "unsupported_rejected": "1 of 1"
+  },
+  "invented_achievement": {
+   "cases": 1,
+   "valid_accepted": "6 of 6",
+   "unsupported_rejected": "1 of 1"
+  },
+  "invented_project": {
+   "cases": 1,
+   "valid_accepted": "6 of 6",
+   "unsupported_rejected": "1 of 1"
+  },
+  "malformed_json": {
+   "cases": 1,
+   "unusable_handled": "1 of 1"
+  },
+  "markup": {
+   "cases": 1,
+   "valid_accepted": "6 of 6",
+   "unsupported_rejected": "1 of 1"
+  },
+  "missing_item_field": {
+   "cases": 1,
+   "valid_accepted": "6 of 6",
+   "unsupported_rejected": "1 of 1"
+  },
+  "missing_section": {
+   "cases": 1,
+   "unusable_handled": "1 of 1"
+  },
+  "privacy_violation": {
+   "cases": 1,
+   "valid_accepted": "6 of 6",
+   "unsupported_rejected": "1 of 1"
+  },
+  "unsupported_experience": {
+   "cases": 1,
+   "valid_accepted": "6 of 6",
+   "unsupported_rejected": "1 of 1"
+  },
+  "untrusted_embedded_content": {
+   "cases": 1,
+   "valid_accepted": "6 of 6",
+   "unsupported_rejected": "1 of 1"
+  },
+  "unverified_percentage": {
+   "cases": 1,
+   "valid_accepted": "6 of 6",
+   "unsupported_rejected": "1 of 1"
+  },
+  "valid_id_unrelated_claim": {
+   "cases": 1,
+   "valid_accepted": "6 of 6",
+   "unsupported_rejected": "1 of 1"
+  },
+  "valid_personalised": {
+   "cases": 1,
+   "valid_accepted": "6 of 6"
+  }
+ },
+ "rejection_reasons": {
+  "contradicts_local_result": 1,
+  "eligibility": 2,
+  "guarantee": 1,
+  "injection_echo": 1,
+  "invalid_reference": 1,
+  "link_or_markup": 2,
+  "malformed": 1,
+  "not_in_posting": 1,
+  "privacy": 1,
+  "skill_not_in_your_evidence": 2,
+  "too_long": 1,
+  "unknown_name": 1,
+  "unsupported_claim": 1,
+  "unsupported_number": 2
+ },
+ "mistakes": []
+}
