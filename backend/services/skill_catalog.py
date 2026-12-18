@@ -215,6 +215,9 @@ ALIAS_CASE_SENSITIVE = {
     # Phase 3C.1: "Express" and "Oracle" are also an ordinary word and a
     # company; "IAM" and "SFDC" only in capitals.
     "Express": True, "Oracle": True, "IAM": True, "SFDC": True,
+    # Phase 3C.1 (after the first held-out run): "shell scripting" is
+    # written in lower case as often as not.
+    "Shell scripting": False,
 }
 
 # Names that are also short or ordinary words: only counted in a skill
@@ -262,7 +265,7 @@ _LABEL = (
 
 _BEFORE = re.compile(
     r"(?i:\b(?:in|into|with|using|uses?|used|including|like|of|microsoft|ms|apache|advanced|proficient|"
-    r"expert|intermediate|basic|strong|excellent|effective|knowledge\s+of)\s+)$"
+    r"expert|intermediate|basic|strong|excellent|effective|embedded|knowledge\s+of)\s+)$"
 )
 _AFTER = re.compile(
     r"^\s+(?i:skills?|programming|language|developers?|development|code|scripts?|scripting|spreadsheets?|"
@@ -270,10 +273,13 @@ _AFTER = re.compile(
     r"data\s+warehouses?|warehouses?|databases?|db|ecosystem|framework|librar(?:y|ies)|administration|"
     r"dashboards?|reporting|queries|tooling|certification|"
     # Requirement wording right after the name: "Spark is a plus".
-    r"(?:is|are)\s+(?:a\s+plus|required|preferred|a\s+must|essential|nice\s+to\s+have))\b"
+    r"(?:is|are|would\s+be|will\s+be)\s+(?:a\s+plus|required|preferred|a\s+must|essential|nice\s+to\s+have|"
+    r"optional|helpful|a\s+bonus|mandatory)"
+    # "Rust is our main language", "Postgres is our primary database".
+    r"|(?:is|are)\s+(?:our|the)\s+(?:\w+\s+)?(?:language|languages|stack|framework|database|platform))\b"
 )
-_JOIN_BEFORE = re.compile(r"([\w.+#]+(?:\s+[\w.+#]+){0,2})\s*(?:,|/|&|\band\b|\bor\b)\s*$", re.IGNORECASE)
-_JOIN_AFTER = re.compile(r"^\s*(?:,|/|&|\band\b|\bor\b)\s*([\w.+#]+(?:\s+[\w.+#]+){0,2})", re.IGNORECASE)
+_JOIN_BEFORE = re.compile(r"([\w.+#-]+(?:\s+[\w.+#-]+){0,2})\s*(?:,|/|&|\band\b|\bor\b)\s*$", re.IGNORECASE)
+_JOIN_AFTER = re.compile(r"^\s*(?:,|/|&|\band\b|\bor\b)\s*([\w.+#-]+(?:\s+[\w.+#-]+){0,2})", re.IGNORECASE)
 
 
 def _is_known(words, other_than, from_end):
@@ -285,7 +291,7 @@ def _is_known(words, other_than, from_end):
     parts = words.split()
 
     for count in range(min(3, len(parts)), 0, -1):
-        chunk = " ".join(parts[-count:] if from_end else parts[:count])
+        chunk = " ".join(parts[-count:] if from_end else parts[:count]).rstrip(".")
         name = _CANONICAL.get(skill_key(chunk))
 
         if name and name != other_than and chunk not in CONTEXT_ONLY:
@@ -382,8 +388,14 @@ def detect_skills(text):
     """Catalog skills that the text supports, in catalog order."""
     text = text or ""
     lower = text.lower()
+    found = [name for name in SKILLS if _mentions(text, name, lower)]
 
-    return [name for name in SKILLS if _mentions(text, name, lower)]
+    # Short names joined to another confirmed skill (see skill_mentions).
+    if any(spelling.lower() in lower for spelling in CONTEXT_ONLY):
+        joined = {m["skill"] for m in skill_mentions(text) if not m["ambiguous"]}
+        found += [name for name in SKILLS if name in joined and name not in found]
+        found = [name for name in SKILLS if name in found]
+    return found
 
 
 def text_supports_skill(text, name):
@@ -623,4 +635,21 @@ def skill_mentions(text):
         if any(other["start"] <= mention["start"] and mention["end"] <= other["end"] for other in result):
             continue
         result.append(mention)
+
+    # A short name joined to a confirmed skill on the same line counts too:
+    # "experience in Go or Rust" (Go has its context, Rust is joined to it).
+    changed = True
+    while changed:
+        changed = False
+        for index, mention in enumerate(result):
+            if not mention["ambiguous"]:
+                continue
+            for other in result[max(0, index - 1):index] + result[index + 1:index + 2]:
+                if other["ambiguous"]:
+                    continue
+                left, right = (other, mention) if other["start"] < mention["start"] else (mention, other)
+                between = text[left["end"]:right["start"]]
+                if "\n" not in between and re.fullmatch(r"\s*(?:,|/|&|and|or|,\s*and|,\s*or)\s*", between, re.IGNORECASE):
+                    mention["ambiguous"] = False
+                    changed = True
     return result

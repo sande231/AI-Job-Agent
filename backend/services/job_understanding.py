@@ -1448,3 +1448,32 @@ def understand_posting(title, description, search_details=None, location=None):
         "conflicts": conflicts,
         "ignored": posting.ignored,
     }
+
+
+def _group_skills(group):
+    names = set()
+    for item in group.get("items", []):
+        names |= _group_skills(item) if isinstance(item, dict) else {item}
+    return names
+
+
+def requirement_units(result):
+    """
+    The posting's required and preferred skills as units to satisfy: a
+    group ("Python or Java", "two of ...") is one unit, so its options are
+    never counted as separate missing requirements. Alternative
+    qualifications (degree or experience) are not skill units. No scoring
+    here (Phase 3C.1 does not compare a person with the posting).
+    """
+    units, grouped = [], set()
+
+    for group in result["groups"]:
+        if group["type"] == "alternative":
+            continue
+        grouped |= _group_skills(group)
+        units.append({key: value for key, value in group.items() if key != "evidence"})
+    for cls in ("required", "preferred"):
+        for item in result["skill_classes"][cls]:
+            if item["skill"] not in grouped:
+                units.append({"type": "skill", "skill": item["skill"], "class": cls})
+    return units
