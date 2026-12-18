@@ -401,7 +401,7 @@ function ApplicationDetailsDrawer({
 
           {/* C. AI analysis */}
           <div data-section="analysis">
-            <Section title="AI analysis" icon={Sparkles} collapsible={phone} defaultOpen={!phone}>
+            <Section title="Job match" icon={Sparkles} collapsible={phone} defaultOpen={!phone}>
               <ApplicationAnalysis application={application} onViewAnalysis={application.analysis_job_id ? () => onViewAnalysis(application) : null} />
             </Section>
           </div>

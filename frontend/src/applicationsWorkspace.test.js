@@ -152,7 +152,8 @@ test("drawer, not applied: overview, status, analysis, preparation, interview lo
   const Drawer = await compileComponent(here("components/applications/ApplicationDetailsDrawer.jsx"));
   const html = renderToHtml(Drawer, drawerProps(SAVED));
 
-  for (const title of ["Overview", "Status and dates", "AI analysis", "Preparation", "Interview", "Notes", "Application materials", "More actions"]) {
+  // Phase 3F: "Job match" (until then "AI analysis"; the local match comes first).
+  for (const title of ["Overview", "Status and dates", "Job match", "Preparation", "Interview", "Notes", "Application materials", "More actions"]) {
     assert.ok(html.includes(`</svg>${title}</h3>`), title);
   }
   assert.match(html, /role="dialog" aria-modal="true"/);

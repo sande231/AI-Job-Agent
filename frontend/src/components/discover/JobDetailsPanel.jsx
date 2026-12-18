@@ -158,9 +158,12 @@ function JobDetailsPanel({
     scrolls.current[part] = window.scrollY;
     setPart(key);
   };
+  // Only a change of part restores its scroll position: a refreshed job
+  // (a new match object) must not move the page.
+  const hasMatch = Boolean(match);
   useLayoutEffect(() => {
-    if (phone && match) window.scrollTo(0, scrolls.current[part] || 0);
-  }, [part, phone, match]);
+    if (phone && hasMatch) window.scrollTo({ top: scrolls.current[part] || 0, behavior: "instant" });
+  }, [part, phone, hasMatch]);
 
   return (
     <article className="jd" aria-label={`${item.title || "Untitled position"} details`}>

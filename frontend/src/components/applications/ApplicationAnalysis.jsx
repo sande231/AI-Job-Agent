@@ -23,9 +23,9 @@ const NOTICE_TONE = {
   unverified: "warning",
 };
 
-// The saved analysis of the linked job (GET only - never the AI).
-// Updating it is on the full analysis page, where it says it uses AI
-// credits.
+// The saved match of the linked job (GET only - never the AI). Phase 3F:
+// an AI analysis made earlier stays readable here, marked historical;
+// optional AI career insights are asked for in the job details.
 function LinkedAnalysis({ jobId, onViewAnalysis }) {
   const state = useSavedJob({ id: jobId });
   const job = state.job;
@@ -70,11 +70,13 @@ function LinkedAnalysis({ jobId, onViewAnalysis }) {
           <Disclosure title="How this job matches your profile" summary="Requirements, evidence, preferences">
             <LocalMatch job={job} />
           </Disclosure>
-          <h4 className="lm-subtitle">AI analysis (optional)</h4>
+          {/* Phase 3F (Decision 3): an AI analysis made earlier is kept,
+              read-only; optional AI career insights are in the job details. */}
+          <h4 className="lm-subtitle">{item.analysis === "none" ? "Optional AI career insights" : "Earlier AI analysis (historical)"}</h4>
         </>
       )}
       {match && item.analysis === "none" ? (
-        <p className="detail-muted">No AI analysis for this job. The match above does not need one.</p>
+        <p className="detail-muted">Optional, in the job details, and only when you ask. The match above does not need it.</p>
       ) : (
       <div className="match-summary">
         <MatchScoreRing score={item.score} category={item.score === null ? category : null} size={56} stroke={6} />

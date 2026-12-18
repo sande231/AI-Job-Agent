@@ -27,8 +27,12 @@ function DiscoveryTabs({ active, counts, onChange }) {
     if (!row) return undefined;
     measure();
     row.addEventListener("scroll", measure, { passive: true });
+    // The row and each tab: a tab grows when its count arrives or the web
+    // font loads, without the row itself changing size.
     const observer = typeof ResizeObserver === "function" ? new ResizeObserver(measure) : null;
     observer?.observe(row);
+    for (const tab of row.children) observer?.observe(tab);
+    document.fonts?.ready?.then(measure).catch(() => {});
     return () => {
       row.removeEventListener("scroll", measure);
       observer?.disconnect();
@@ -36,7 +40,13 @@ function DiscoveryTabs({ active, counts, onChange }) {
   }, [measure]);
 
   useEffect(() => {
-    rowRef.current?.querySelector(`[data-tab="${active}"]`)?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
+    const row = rowRef.current;
+    const index = TABS.findIndex((tab) => tab.id === active);
+    // The first and last tabs take the row to its ends (no half-scrolled
+    // start); others are brought into view only as far as needed.
+    if (row && index === 0) row.scrollLeft = 0;
+    else if (row && index === TABS.length - 1) row.scrollLeft = row.scrollWidth;
+    else row?.querySelector(`[data-tab="${active}"]`)?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
     measure();
   }, [active, measure]);
 

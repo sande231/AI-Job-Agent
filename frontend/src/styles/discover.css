@@ -215,12 +215,15 @@
 /* ---------- Tabs ---------- */
 
 .discovery-tabs-wrap {
-  position: relative;
+  display: flex;
+  align-items: stretch;
   border-bottom: 1px solid var(--color-border);
 }
 
 .discovery-tabs {
   display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
   gap: var(--space-0-5);
   padding: var(--space-1) var(--space-1) 0;
   overflow-x: auto;
@@ -231,30 +234,19 @@
   display: none;
 }
 
-/* Phase 3F: a side that hides tabs shows an arrow over a soft edge. */
+/* Phase 3F: an arrow beside the row on a side that hides tabs (never
+   drawn over a tab). */
 .discovery-tabs-scroll {
-  position: absolute;
-  top: var(--space-1);
-  bottom: 0;
-  z-index: 1;
   display: inline-flex;
+  flex: 0 0 28px;
   align-items: center;
   justify-content: center;
-  width: 32px;
+  margin-top: var(--space-1);
   padding: 0;
   border: none;
+  background: none;
   color: var(--color-text-secondary);
   cursor: pointer;
-}
-
-.discovery-tabs-scroll.is-before {
-  left: 0;
-  background: linear-gradient(to right, var(--color-card) 60%, rgb(255 255 255 / 0%));
-}
-
-.discovery-tabs-scroll.is-after {
-  right: 0;
-  background: linear-gradient(to left, var(--color-card) 60%, rgb(255 255 255 / 0%));
 }
 
 .discovery-tabs-scroll:hover {
@@ -1672,7 +1664,7 @@
     padding: var(--space-1);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
-    background: rgb(255 255 255 / 96%);
+    background: var(--color-card);
     box-shadow: var(--shadow-md);
   }
 
@@ -2508,7 +2500,7 @@
 @media (min-width: 1200px) {
   .jd-actions-top {
     position: sticky;
-    top: calc(-1 * var(--space-3));
+    top: 0;
     z-index: 4;
     margin: 0 calc(-1 * var(--space-3));
     padding: var(--space-1) var(--space-3);
@@ -2522,19 +2514,19 @@
 }
 
 /* Phones: one part of the details at a time (visual review item 5). */
+/* Two by two, so all four are always in view (no hidden scrolling, no
+   clipped focus ring), even at 320 px. */
 .jd-parts {
-  display: flex;
-  gap: 4px;
-  margin: 0 calc(-1 * var(--space-1));
-  padding: 4px var(--space-1);
-  overflow-x: auto;
-  scrollbar-width: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 2px 0;
 }
 
 .jd-part {
-  flex: 0 0 auto;
+  min-width: 0;
   min-height: 40px;
-  padding: 0 12px;
+  padding: 0 8px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-full);
   background: var(--color-card);

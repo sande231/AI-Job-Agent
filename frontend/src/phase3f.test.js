@@ -267,7 +267,10 @@ test("3F: phones show one part of the details at a time and keep each part's scr
     assert.match(panel, new RegExp(`"${label}"`));
   }
   assert.match(panel, /scrolls\.current\[part\] = window\.scrollY/);
-  assert.match(panel, /window\.scrollTo\(0, scrolls\.current\[part\] \|\| 0\)/);
+  assert.match(panel, /window\.scrollTo\(\{ top: scrolls\.current\[part\] \|\| 0, behavior: "instant" \}\)/);
+  // Only a change of part restores the position: a refreshed job (a new
+  // match object) must not move the page.
+  assert.match(panel, /\}, \[part, phone, hasMatch\]\);/);
   assert.match(panel, /aria-current=\{part === key \? "true" : undefined\}/);
   const css = read("./styles/discover.css");
   assert.match(css, /\.jd-actions-top \{\n {4}position: sticky;/, "wide screens: actions stay in view");
