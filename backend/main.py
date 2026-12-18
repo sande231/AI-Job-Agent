@@ -2798,6 +2798,11 @@ MOVED_DISCOVERED_STATUSES = (SAVED, APPLIED)
 LOCAL_RECOMMENDED_LABELS = ("strong", "good", "review")
 
 
+def local_recommended(match):
+    """In the main list: Strong, Good or Worth reviewing, not filtered out (Phase 3F)."""
+    return match["label"] in LOCAL_RECOMMENDED_LABELS and not match["excluded"] and not match.get("filtered")
+
+
 def find_application_for_job(job):
     """An application that already tracks this discovered job, or None."""
     def same(a, b):
@@ -3627,14 +3632,15 @@ def get_dashboard():
 
     # Phase 3E: top jobs by the same local match and order Discover
     # shows (no AI, no stored score). Only jobs labelled Strong, Good or
-    # Worth reviewing, without an excluded keyword and not already in
-    # Applications. A saved AI score is still shown, labelled as such.
+    # Worth reviewing, not filtered out (Phase 3F: an excluded keyword or a
+    # strict preference) and not already in Applications. A saved AI score
+    # is still shown, labelled as such.
     context = current_analysis_context()
     matches = local_matches(discovered_jobs)
     open_jobs = [job for job in discovered_jobs if job["status"] not in MOVED_DISCOVERED_STATUSES]
     recommended = sorted(
         (job for job in open_jobs
-         if matches[job["id"]]["label"] in LOCAL_RECOMMENDED_LABELS and not matches[job["id"]]["excluded"]),
+         if local_recommended(matches[job["id"]])),
         key=lambda job: matches[job["id"]]["rank"],
     )
     top_discovered_jobs = [
@@ -3642,11 +3648,13 @@ def get_dashboard():
         for job in recommended[:5]
     ]
     label_counts = {label: 0 for label in job_matching.LABELS}
-    excluded_count = 0
+    excluded_count = filtered_count = 0
     for job in open_jobs:
         match = matches[job["id"]]
         if match["excluded"]:
             excluded_count += 1
+        elif match.get("filtered"):
+            filtered_count += 1
         else:
             label_counts[match["label"]] += 1
 
@@ -3672,7 +3680,7 @@ def get_dashboard():
         "upcoming_interviews": upcoming_interviews,
         "top_discovered_jobs": top_discovered_jobs,
         "recommended_jobs_count": len(recommended),
-        "local_match_counts": {**label_counts, "excluded": excluded_count},
+        "local_match_counts": {**label_counts, "excluded": excluded_count, "filtered": filtered_count},
         "matching": matching_info(),
         "recent_applications": recent_applications,
         "review_jobs_count": len(review_jobs),

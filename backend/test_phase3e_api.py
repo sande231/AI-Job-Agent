@@ -248,9 +248,12 @@ def test_a_work_arrangement_preference_changes_the_dashboard_order(student):
     top = student.get("/dashboard").json()["top_discovered_jobs"]
     assert [job["company"] for job in top][:1] == ["Beta Co"]
     onsite = next(job for job in listed(student).values() if job["company"] == "Alpha Co")
-    # Never hidden: shown with the conflict named.
-    assert onsite["local_match"]["label"] == "preference_conflict"
+    # Never hidden: shown with the conflict named. Phase 3F: a flexible
+    # conflict keeps the label and ranks the job one step lower.
+    assert onsite["local_match"]["label"] == onsite["local_match"]["technical_label"]
     assert onsite["local_match"]["preference_conflicts"] == ["work_arrangements"]
+    assert onsite["local_match"]["flexible_conflicts"] == ["work_arrangements"]
+    assert not onsite["local_match"]["filtered"]
     assert student.get("/profile").json()["work_arrangements"] == ["Remote"]  # never rewritten
 
 
@@ -436,6 +439,9 @@ def build_frontend_fixture(client, monkeypatch):
         work_arrangements=["Remote", "Hybrid"], employment_types=["Internship"], experience_level="student",
         career_areas=["Software engineering"], preferred_locations=["Baltimore, MD"],
         preferred_technologies=["Python"], excluded_keywords=["commission only"],
+        # Phase 3F: employment type strict, so the fixture has a filtered job.
+        preference_modes={"work_arrangements": "prefer", "employment_types": "only",
+                          "preferred_locations": "prefer", "excluded_keywords": "exclude"},
     )).status_code == 200
     project = next(item for item in python_evidence(client) if item["kind"] == "project")
     flask = next(skill for skill in client.get("/profile/evidence").json()["skills"] if skill["name"] == "Flask")
@@ -466,9 +472,13 @@ def test_frontend_fixture_is_this_backends_real_response(client, monkeypatch):
     saved = json.loads(FIXTURE_PATH.read_text(encoding="utf-8"))
     assert built == saved, "Matching output changed: regenerate the frontend fixture with UPDATE_FIXTURES=1"
     labels = {job["local_match"]["label"] for job in built["jobs"]["jobs"]}
-    # The fixture shows the labels the pages must handle.
-    assert {"insufficient", "limited", "preference_conflict"} <= labels
+    # The fixture shows the labels and states the pages must handle. Phase
+    # 3F: "Preference conflict" is no longer a label; conflicts are flexible
+    # (marked, ranked lower) or strict (filtered out).
+    assert {"insufficient", "limited"} <= labels and "preference_conflict" not in labels
     assert any(job["local_match"]["excluded"] for job in built["jobs"]["jobs"])
+    assert any(job["local_match"]["filtered"] for job in built["jobs"]["jobs"])
+    assert any(job["local_match"]["flexible_conflicts"] for job in built["jobs"]["jobs"])
     assert "@" not in json.dumps(built)
 
 

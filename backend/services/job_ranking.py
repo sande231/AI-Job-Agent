@@ -1,14 +1,17 @@
 """
-Ordering saved jobs by local match (Phase 3E). A fixed, lexicographic
-order - each key only decides between jobs that are equal on every key
-before it. No weights, no totals, no probabilities.
+Ordering saved jobs by local match. A fixed, lexicographic order - each
+key only decides between jobs that are equal on every key before it. No
+weights, no totals, no probabilities.
 
-The app's order (POLICY_VERSION 3e.1; docs/PHASE3E_RANKING_POLICY.md
-explains each key and why the alternatives below were not chosen):
+The app's order (POLICY_VERSION 3f.1, policy "flexible_steps";
+docs/PHASE3E_RANKING_POLICY.md explains each key, and the Phase 3F section
+why it replaced the Phase 3E order):
 
-  1. jobs with an excluded keyword come last (shown under Other saved)
-  2. label: Strong, Good, Worth reviewing, Preference conflict, Limited,
-     Not enough information
+  1. jobs out of the main list come last: a strict ("only") preference
+     broken, or an excluded keyword (shown under "Filtered out")
+  2. step: the label (Strong, Good, Worth reviewing, Limited, Not enough
+     information), one step lower for each flexible preference conflict
+     - but never below the step just after Worth reviewing
   3. fewer qualification gaps (years, degree, enrollment, graduation
      window, level)
   4. fewer required skills not matched (no evidence, needs review,
@@ -20,23 +23,33 @@ explains each key and why the alternatives below were not chosen):
   9. fewer preference mismatches, then more preferences aligned
  10. newer posting first, then the job id (stable)
 
-Alternatives measured on the development data before choosing (see the
-offline comparison in docs/PHASE3E_EVALUATION.md):
-  career_first      the career area before the gaps and skills
-  preferences_last  preference conflicts are not a label; they only
-                    break ties after skills (more conflicts in the top 5)
+The Phase 3E policies ("3e", "career_first", "preferences_last") and the
+other Phase 3F candidates are kept for the offline ranking comparisons
+(docs/PHASE3E_EVALUATION.md, docs/PHASE3F_EVALUATION.md).
 """
 
-POLICY_VERSION = "3e.1"
+POLICY_VERSION = "3f.1"
+
+_SKILLS = ("gaps", "missing", "-covered", "-verified")
+_AFTER = ("-preferred_covered", "pref_conflicts", "-pref_aligned")
 
 POLICIES = {
-    "default": ("excluded", "label", "gaps", "missing", "-covered", "-verified", "career",
-                "-preferred_covered", "pref_conflicts", "-pref_aligned"),
-    "career_first": ("excluded", "label", "career", "gaps", "missing", "-covered", "-verified",
-                     "-preferred_covered", "pref_conflicts", "-pref_aligned"),
-    "preferences_last": ("excluded", "technical", "career", "gaps", "missing", "-covered", "-verified",
-                         "-preferred_covered", "hard_conflicts", "pref_conflicts", "-pref_aligned"),
+    # Phase 3E policies, unchanged ("keyword" = any excluded keyword and
+    # "label" = the Phase 3E label, where a hard conflict was a label).
+    "3e": ("keyword", "label") + _SKILLS + ("career",) + _AFTER,
+    "career_first": ("keyword", "label", "career") + _SKILLS + _AFTER,
+    "preferences_last": ("keyword", "technical", "career") + _SKILLS + ("-preferred_covered", "hard_conflicts",
+                                                                       "pref_conflicts", "-pref_aligned"),
+    # Phase 3F candidates (docs/PHASE3E_RANKING_POLICY.md, Phase 3F section).
+    "career_level": ("keyword", "label", "career", "level_fit") + _SKILLS + _AFTER,
+    "flexible": ("hidden", "tier_flex") + _SKILLS + ("career",) + _AFTER,
+    "flexible_conflicts_first": ("hidden", "tier_flex", "flex_conflicts") + _SKILLS + ("career",) + _AFTER,
+    "flexible_steps": ("hidden", "tier_steps") + _SKILLS + ("career",) + _AFTER,
+    "flexible_steps_conflicts_first": ("hidden", "tier_steps", "flex_conflicts") + _SKILLS + ("career",) + _AFTER,
+    "flexible_last": ("hidden", "technical") + _SKILLS + ("career", "-preferred_covered", "flex_conflicts",
+                                                          "pref_conflicts", "-pref_aligned"),
 }
+POLICIES["default"] = POLICIES["flexible_steps"]
 DEFAULT_POLICY = "default"
 
 

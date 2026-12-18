@@ -42,7 +42,7 @@ from services.job_requirements import extract_requirements
 from services.resume_understanding import DEMONSTRATED, RULES_VERSION as RESUME_RULES_VERSION, education_level
 from services.skill_catalog import RELATED, SKILLS, SUPPORTS, canonical_skill, skill_key, skill_relation
 
-MATCHING_RULES_VERSION = "3e.1"
+MATCHING_RULES_VERSION = "3f.1"
 
 # The skill catalog's own content decides its version: any change to a
 # skill, alias, support arrow or family gives a new value.
@@ -91,15 +91,39 @@ PREFERENCE_FIELDS = (
 PREFERENCE_NAMES = {
     "preferred_job_titles": "Job titles", "career_areas": "Career areas", "experience_level": "Experience level",
     "preferred_technologies": "Technologies", "employment_types": "Employment type",
-    "preferred_locations": "Locations", "work_arrangements": "Remote / hybrid / onsite",
+    "preferred_locations": "Location", "work_arrangements": "Work arrangement",
     "preferred_industries": "Industries", "excluded_keywords": "Excluded keywords",
 }
-# A conflict in one of these makes an otherwise aligned job a
-# "Preference conflict": they describe the job itself (where, how, what
-# kind, what level). Titles, areas, technologies and industries only
-# change the order among similar jobs. Excluded keywords put the job last
-# (under Other saved), still listed.
+# A clear conflict in one of these describes the job itself (where, how,
+# what kind, what level): the job ranks one label step lower per conflict
+# (Phase 3F), or is filtered out when the user made the preference strict.
+# Titles, areas, technologies and industries only change the order among
+# similar jobs.
 HARD_PREFERENCES = ("work_arrangements", "preferred_locations", "employment_types", "experience_level")
+
+# Phase 3F (Decision 2): how a clear conflict with each of these is used.
+#   "prefer" (flexible, the default): the job keeps its label and is
+#            ranked lower; it stays in the main list, marked.
+#   "only"   (strict, chosen explicitly by the user): the job leaves the
+#            main list for "Filtered out" - kept, never deleted. A job that
+#            does not say (no place, arrangement or type) is never
+#            filtered: unknown is not a conflict.
+# Excluded keywords: "exclude" (the Phase 3E behaviour, kept as the
+# default) leaves the job out of the main list; "warn" keeps it there,
+# marked and ranked lower. Experience level is always flexible.
+STRICT_CAPABLE = ("work_arrangements", "employment_types", "preferred_locations")
+DEFAULT_PREFERENCE_MODES = {"work_arrangements": "prefer", "employment_types": "prefer",
+                            "preferred_locations": "prefer", "excluded_keywords": "exclude"}
+PREFERENCE_MODE_VALUES = {"work_arrangements": ("prefer", "only"), "employment_types": ("prefer", "only"),
+                          "preferred_locations": ("prefer", "only"), "excluded_keywords": ("exclude", "warn")}
+
+
+def preference_modes(profile):
+    """The four modes, with the defaults for anything missing or unknown."""
+    stored = (profile or {}).get("preference_modes")
+    stored = stored if isinstance(stored, dict) else {}
+    return {field: stored.get(field) if stored.get(field) in PREFERENCE_MODE_VALUES[field] else default
+            for field, default in DEFAULT_PREFERENCE_MODES.items()}
 
 EVIDENCE_KIND_TEXT = {
     "project": "Project", "employment": "Work experience", "internship": "Internship", "research": "Research",
@@ -178,6 +202,7 @@ def candidate_fingerprint(profile, reference_month):
             "certifications", "headline", "career_goal", "education_entries", "experience_entries",
             "project_entries", "certification_entries", "evidence_review", "matching_exclusions") + PREFERENCE_FIELDS
     data = {key: profile.get(key) for key in keys}
+    data["preference_modes"] = preference_modes(profile)
     data["resume"] = hashlib.sha256((profile.get("resume_text") or "").encode("utf-8")).hexdigest()
     data["versions"] = [MATCHING_RULES_VERSION, CATALOG_VERSION, RESUME_RULES_VERSION, career_areas.RULES_VERSION]
     data["month"] = reference_month
@@ -301,6 +326,7 @@ def build_candidate(profile, reference_date=None):
         "level_source": level_source,
         "certifications": evidence["certifications"],
         "preferences": {key: profile.get(key) for key in PREFERENCE_FIELDS},
+        "preference_modes": preference_modes(profile),
         "empty": not has_any,
         "_memo": {},
     }
@@ -765,6 +791,16 @@ def _education(candidate, job):
         majors = _major_fit(edu.get("majors") or [], [r.get("major") for r in records_])
         if majors:
             items.append({"topic": "field", **majors})
+    elif (reading.get("eligibility") or {}).get("enrollment_required"):
+        # Phase 3F: "Currently enrolled in a degree program" with no degree
+        # level named. The same comparison as a "pursuing" degree above.
+        if candidate["enrolled"] or any(r["status"] == "in_progress" for r in known):
+            outcome, text = "meets", "The posting asks for current students; your profile shows studies in progress."
+        elif known:
+            outcome, text = "gap", "The posting asks for current students; your profile shows no studies in progress."
+        else:
+            outcome, text = "unknown", "The posting asks for current students; your profile does not show your studies."
+        items.append({"topic": "degree", "status": outcome, "text": text})
     if edu.get("min_gpa"):
         items.append({"topic": "gpa", "status": "unknown",
                       "text": f"The posting asks for a GPA of {edu['min_gpa']}; GPA is not part of your profile."})
@@ -998,7 +1034,7 @@ def _industry_pref(prefs, job):
     return _pref("unknown", "The posting does not say which industry it is in.")
 
 
-def _excluded_pref(prefs, job):
+def _excluded_pref(prefs, job, mode="exclude"):
     words = _clean(prefs.get("excluded_keywords"))
     if not words:
         return _pref("not_set", "")
@@ -1011,7 +1047,9 @@ def _excluded_pref(prefs, job):
             found.append({"word": word, "where": "description"})
     if found:
         text = "; ".join(f'"{f["word"]}" is in the {f["where"]}' for f in found)
-        return _pref("conflict", f"{text}. Listed last under Other saved - never deleted.", matched=found)
+        where = ("Left out of your main list (under Filtered out) - never deleted." if mode == "exclude"
+                 else "Shown with a warning and ranked lower.")
+        return _pref("conflict", f"{text}. {where}", matched=found)
     return _pref("aligned", "None of your excluded keywords appear.")
 
 
@@ -1050,6 +1088,7 @@ def match(candidate, job, detail=False, components=ALL_COMPONENTS):
     level = _level(candidate, job)
     education = _education(candidate, job)
     prefs = candidate["preferences"]
+    modes = candidate.get("preference_modes") or DEFAULT_PREFERENCE_MODES
     preferences = {
         "preferred_job_titles": _titles_pref(prefs, job, career),
         "career_areas": _areas_pref(prefs, career),
@@ -1059,7 +1098,7 @@ def match(candidate, job, detail=False, components=ALL_COMPONENTS):
         "preferred_locations": _location_pref(prefs, job),
         "work_arrangements": _arrangement_pref(prefs, job),
         "preferred_industries": _industry_pref(prefs, job),
-        "excluded_keywords": _excluded_pref(prefs, job),
+        "excluded_keywords": _excluded_pref(prefs, job, modes["excluded_keywords"]),
     }
 
     # Gaps: requirements the profile clearly does not meet (absence of
@@ -1090,7 +1129,14 @@ def match(candidate, job, detail=False, components=ALL_COMPONENTS):
     hard_conflicts = [f for f in HARD_PREFERENCES if preferences[f]["status"] == "conflict"]
     soft_conflicts = [f for f in PREFERENCE_FIELDS if f not in HARD_PREFERENCES and f != "excluded_keywords"
                       and preferences[f]["status"] == "conflict"]
-    excluded_by = preferences["excluded_keywords"].get("matched") or []
+    keyword_matches = preferences["excluded_keywords"].get("matched") or []
+    use_prefs = "preferences" in components
+    excluded_by = keyword_matches if modes["excluded_keywords"] == "exclude" else []
+    warned_by = keyword_matches if modes["excluded_keywords"] == "warn" else []
+    # Strict ("only") conflicts filter the job out of the main list;
+    # every other clear conflict with a hard preference is flexible.
+    strict_conflicts = [f for f in hard_conflicts if f in STRICT_CAPABLE and modes.get(f) == "only"]
+    flexible_conflicts = [f for f in hard_conflicts if f not in strict_conflicts]
 
     eligibility = [{"topic": s.get("topic"), "quote": (s.get("evidence") or {}).get("quote") or s.get("quote")}
                    for s in (reading.get("eligibility") or {}).get("statements") or []]
@@ -1107,11 +1153,20 @@ def match(candidate, job, detail=False, components=ALL_COMPONENTS):
 
     technical = _technical_label(req, career["status"] if "career" in components else "unknown",
                                  gaps, insufficient_reason, components, job, experience, education, level)
+    # Phase 3F: the label is the match on qualifications (skills,
+    # experience, education, career area and level). Preference conflicts
+    # are a separate dimension (ranked lower, or filtered when strict).
     label = technical
-    if "preferences" in components and technical in ("strong", "good", "review") and hard_conflicts:
-        label = "preference_conflict"
+    # The Phase 3E label (a hard conflict replaced the label), kept for the
+    # offline comparison of rankings only.
+    label_3e = technical
+    if use_prefs and technical in ("strong", "good", "review") and hard_conflicts:
+        label_3e = "preference_conflict"
+    filtered_by = strict_conflicts if use_prefs else []
+    flexible = (flexible_conflicts if use_prefs else []) + (["excluded_keywords"] if use_prefs and warned_by else [])
 
-    reasons = _reasons(label, technical, req, pref, career, gaps, hard_conflicts, preferences, insufficient_reason, basis)
+    reasons = _reasons(label, technical, req, pref, career, gaps, flexible, filtered_by, preferences,
+                       insufficient_reason, basis)
     coverage = {
         "basis": basis,
         "required": req,
@@ -1131,8 +1186,15 @@ def match(candidate, job, detail=False, components=ALL_COMPONENTS):
         "label_text": LABELS[label],
         "technical_label": technical,
         "technical_label_text": LABELS[technical],
+        "label_3e": label_3e,
         "excluded": bool(excluded_by),
         "excluded_by": excluded_by,
+        # Phase 3F: strict preferences broken (the job is under "Filtered
+        # out"), keywords that only warn, and the flexible conflicts.
+        "filtered": bool(filtered_by),
+        "filtered_by": filtered_by,
+        "warned_by": warned_by,
+        "flexible_conflicts": flexible,
         "coverage": coverage,
         "career": {"status": career["status"], "label": career["label"], "job_areas": career["job_areas"]},
         "level": {"status": level["status"], "job": level.get("job")},
@@ -1168,10 +1230,25 @@ def match(candidate, job, detail=False, components=ALL_COMPONENTS):
             "evidence_note": ("Skills only in a keyword list need your review before they count. Ignored evidence and "
                               "skills you excluded are not used."),
         })
+    tier = LABEL_ORDER[technical]
     result["_order"] = {
         "excluded": bool(excluded_by),
-        "label": LABEL_ORDER[label],
-        "technical": LABEL_ORDER[technical],
+        # Phase 3E semantics (any excluded keyword; the 3E label), for the
+        # 3E policies and the reproduction of the 3E results.
+        "keyword": bool(keyword_matches),
+        "label": LABEL_ORDER[label_3e],
+        "label_3e": LABEL_ORDER[label_3e],
+        "technical": tier,
+        # Phase 3F: out of the main list (strict filter or excluded keyword).
+        "hidden": bool(excluded_by) or bool(filtered_by),
+        # One label step lower for a job with any flexible conflict.
+        "tier_flex": tier + (1 if flexible and tier <= LABEL_ORDER["review"] else 0),
+        # One label step lower per flexible conflict, never below the step
+        # just after "Worth reviewing" (Limited stays Limited).
+        "tier_steps": min(tier + len(flexible), LABEL_ORDER["preference_conflict"])
+        if flexible and tier <= LABEL_ORDER["review"] else tier,
+        "flex_conflicts": len(flexible),
+        "level_fit": _LEVEL_FIT.get(level["status"], 2),
         "career": career_areas.ALIGNMENT_ORDER[career["status"]] if "career" in components else 0,
         "gaps": len(gaps),
         "missing": req["missing"] + req["excluded"] + req["review"],
@@ -1183,6 +1260,9 @@ def match(candidate, job, detail=False, components=ALL_COMPONENTS):
         "hard_conflicts": len(hard_conflicts) if "preferences" in components else 0,
     }
     return result
+
+
+_LEVEL_FIT = {"aligned": 0, "stretch": 1, "below": 1, "unknown": 2, "above": 3, "well_below": 3}
 
 
 def _flat(candidate):
@@ -1249,13 +1329,16 @@ def _coverage_text(req, basis):
     return f"{req['covered']} of {req['total']} {noun} matched"
 
 
-def _reasons(label, technical, req, pref, career, gaps, hard, preferences, insufficient, basis):
+def _reasons(label, technical, req, pref, career, gaps, flexible, filtered_by, preferences, insufficient, basis):
     reasons = []
     if insufficient:
         return [insufficient]
-    if label == "preference_conflict":
-        names = ", ".join(PREFERENCE_NAMES[f].lower() for f in hard)
-        reasons.append(f"{LABELS[technical]} on skills and experience, but it conflicts with your {names}.")
+    if filtered_by:
+        names = ", ".join(PREFERENCE_NAMES[f].lower() for f in filtered_by)
+        reasons.append(f"Filtered out: it breaks your strict {names} preference.")
+    elif flexible:
+        names = ", ".join(PREFERENCE_NAMES[f].lower() for f in flexible)
+        reasons.append(f"Ranked lower: it conflicts with your {names} preference.")
     reasons.append(career["text"])
     if req["total"]:
         line = _coverage_text(req, basis)

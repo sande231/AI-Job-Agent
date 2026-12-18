@@ -115,3 +115,13 @@ def test_phase3e_dev_results_are_reproduced_exactly():
         "docs/PHASE3E_EVALUATION.md."
     )
     assert json.loads(json.dumps(phase3e.run_set3a())) == json.loads(phase3e.SET3A_PATH.read_text(encoding="utf-8"))
+
+
+# The Phase 3E record made with rules 3e.1 (kept when Phase 3F changed the
+# rules; evaluation/results/phase3e_dev.json now holds the current rules).
+PHASE3E_DEV_RULES_3E1_SHA256 = "f75f59cab987172f9e1cf81806d84af4c515b58a7e412fb7a80645da9baf2128"
+
+
+def test_phase3e_results_made_with_rules_3e1_are_kept_unchanged():
+    path = EVALUATION / "results" / "phase3e_dev_rules_3e1.json"
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == PHASE3E_DEV_RULES_3E1_SHA256

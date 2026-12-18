@@ -818,9 +818,13 @@ def test_profile_always_has_every_field(client):
         "location_parts", "skill_categories", "language_details", "resume",
         # Phase 3E: skills left out of local job matching.
         "matching_exclusions",
+        # Phase 3F: flexible or strict preferences (defaults: flexible).
+        "preference_modes",
     }
     assert profile["skills"] == []
     assert profile["matching_exclusions"] == []
+    assert profile["preference_modes"] == {"work_arrangements": "prefer", "employment_types": "prefer",
+                                           "preferred_locations": "prefer", "excluded_keywords": "exclude"}
     assert "resume_text" not in profile
 
 

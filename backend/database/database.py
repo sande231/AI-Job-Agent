@@ -484,7 +484,7 @@ PROFILE_LIST_COLUMNS = (
 )
 
 # Columns stored as JSON objects.
-PROFILE_DICT_COLUMNS = ("field_sources", "skill_sources", "skill_meta", "evidence_review")
+PROFILE_DICT_COLUMNS = ("field_sources", "skill_sources", "skill_meta", "evidence_review", "preference_modes")
 
 # Added in Phase 1, step 7 (ADD COLUMN only - old rows keep their data).
 PROFILE_EXTRA_COLUMNS = (
@@ -519,6 +519,14 @@ PROFILE_3D_COLUMNS = (
 # stay in the profile; restoring one removes it from this list.
 PROFILE_3E_COLUMNS = (
     ("matching_exclusions", "TEXT"),
+)
+
+# Added in Phase 3F (ADD COLUMN only): how each preference is used -
+# flexible ("prefer") or strict ("only"); excluded keywords "exclude" or
+# "warn". NULL (every existing profile) means the defaults: flexible, and
+# excluded keywords left out of the main list as in Phase 3E.
+PROFILE_3F_COLUMNS = (
+    ("preference_modes", "TEXT"),
 )
 
 # NOT NULL columns of the original table and their empty value.
@@ -566,7 +574,7 @@ def create_resume_profile_table():
         # Raised by every profile write; edits must name the version
         # they started from (two tabs cannot overwrite each other).
         ("profile_version", "INTEGER NOT NULL DEFAULT 0"),
-    ] + list(PROFILE_2F_COLUMNS) + list(PROFILE_3D_COLUMNS) + list(PROFILE_3E_COLUMNS)
+    ] + list(PROFILE_2F_COLUMNS) + list(PROFILE_3D_COLUMNS) + list(PROFILE_3E_COLUMNS) + list(PROFILE_3F_COLUMNS)
 
     for column_name, column_type in new_columns:
         try:

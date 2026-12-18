@@ -547,6 +547,14 @@ class SkillsetSection(_Strict):
         return result
 
 
+class PreferenceModes(_Strict):
+    """Phase 3F: flexible ("prefer") or strict ("only") preferences."""
+    work_arrangements: Literal["prefer", "only"] = "prefer"
+    employment_types: Literal["prefer", "only"] = "prefer"
+    preferred_locations: Literal["prefer", "only"] = "prefer"
+    excluded_keywords: Literal["exclude", "warn"] = "exclude"
+
+
 class JobPreferencesSection(_Strict):
     preferred_job_titles: list[str]
     employment_types: list[str]
@@ -557,6 +565,8 @@ class JobPreferencesSection(_Strict):
     preferred_technologies: list[str]
     excluded_keywords: list[str]
     career_areas: list[str]
+    # Optional: left out, the saved modes stay as they are.
+    preference_modes: Optional[PreferenceModes] = None
 
     @field_validator("preferred_job_titles", "preferred_locations", "preferred_industries", "career_areas", mode="before")
     @classmethod

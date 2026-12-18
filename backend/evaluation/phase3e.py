@@ -48,7 +48,9 @@ SET3A_PATH = dataset.HERE / "results" / "phase3e_set3a.json"
 HELDOUT_FIRST_PATH = dataset.HERE / "results" / "phase3e_heldout_first_run.json"
 REFERENCE_DATE = "2026-12-01"
 SYSTEMS = ("A_legacy_keyword", "B_basic_coverage", "C_requirements", "D_evidence", "E_full")
-E_POLICIES = ("default", "career_first", "preferences_last")
+# The Phase 3E policies; "3e" was the app's order in Phase 3E (Phase 3F keeps
+# these results reproducible with the Phase 3E label and keyword rule).
+E_POLICIES = ("3e", "career_first", "preferences_last")
 RECOMMENDED_LABELS = ("strong", "good", "review")
 
 
@@ -131,14 +133,14 @@ def run_systems(candidate, jobs):
     # E: everything, with the app's policy and the two alternatives.
     results = {j: job_matching.match(built, readings[j]) for j in order}
     for policy in E_POLICIES:
-        name = "E_full" if policy == job_ranking.DEFAULT_POLICY else f"E_alt_{policy}"
+        name = "E_full" if policy == "3e" else f"E_alt_{policy}"
         items = [(j, posted[j], dict(results[j])) for j in order]
         ranked = job_ranking.rank(items, policy)
         keys = {j: job_ranking.tie_key(results[j], policy) for j in order}
         out[name] = {"order": ranked, "blocks": _blocks_from_keys([(j, keys[j]) for j in ranked]),
-                     "recommended": {j for j in order if results[j]["label"] in RECOMMENDED_LABELS
-                                     and not results[j]["excluded"]},
-                     "shown": {j: results[j]["label_text"] for j in order},
+                     "recommended": {j for j in order if results[j]["label_3e"] in RECOMMENDED_LABELS
+                                     and not results[j]["_order"]["keyword"]},
+                     "shown": {j: job_matching.LABELS[results[j]["label_3e"]] for j in order},
                      "results": results}
     return out, built
 
@@ -248,7 +250,7 @@ def _unsupported(candidate, jobs_by_id, systems):
 
 def evaluate(candidates, jobs, grades, label):
     jobs_by_id = {j["id"]: j for j in jobs}
-    per = {name: {} for name in SYSTEMS + tuple(f"E_alt_{p}" for p in E_POLICIES if p != "default")}
+    per = {name: {} for name in SYSTEMS + tuple(f"E_alt_{p}" for p in E_POLICIES if p != "3e")}
     labels, unsupported, explain = {}, {}, {}
     for candidate in candidates:
         cid = candidate["id"]
@@ -257,11 +259,11 @@ def evaluate(candidates, jobs, grades, label):
         for name in per:
             per[name][cid] = candidate_metrics(systems[name], grades[cid], hard=hard)
         results = systems["E_full"]["results"]
-        labels[cid] = {lab: sorted(j for j, r in results.items() if r["label"] == lab)
+        labels[cid] = {lab: sorted(j for j, r in results.items() if r["label_3e"] == lab)
                        for lab in ("strong", "good", "review", "preference_conflict", "limited", "insufficient")}
-        labels[cid]["excluded"] = sorted(j for j, r in results.items() if r["excluded"])
+        labels[cid]["excluded"] = sorted(j for j, r in results.items() if r["_order"]["keyword"])
         unsupported[cid] = _unsupported(candidate, jobs_by_id, systems)
-        explain[cid] = {j: {"label": results[j]["label"], "career": results[j]["career"]["status"],
+        explain[cid] = {j: {"label": results[j]["label_3e"], "career": results[j]["career"]["status"],
                             "coverage": results[j]["coverage"]["text"], "gaps": results[j]["gaps"],
                             "conflicts": results[j]["preference_conflicts"], "grade": grades[cid][j]}
                         for j in systems["E_full"]["order"][:10]}

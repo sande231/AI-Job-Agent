@@ -468,7 +468,7 @@ def check_api_reads(client, before, profile_kind):
         # and every saved job gets a local match (no AI, no new data needed).
         assert body.get("matching_exclusions", []) == []
         for job in client.get("/discovered-jobs").json()["jobs"]:
-            assert job["local_match"]["rules_version"] == "3e.1"
+            assert job["local_match"]["rules_version"] == "3f.1"
         assert client.get("/dashboard").json()["matching"]["uses_ai"] is False
         completeness = client.get("/profile/completeness").json()["completeness"]
         assert completeness["total"] == 11

@@ -355,6 +355,8 @@ EXTRA_COLUMNS = (
     "resume_uploaded_at", "resume_file_size", "evidence_review",
     # Phase 3E: skills left out of local matching (names, no resume text).
     "matching_exclusions",
+    # Phase 3F: flexible or strict use of four preferences.
+    "preference_modes",
 )
 
 
@@ -424,6 +426,10 @@ def public_profile(profile):
     # Phase 3E: skills the user left out of local job matching (kept in
     # the profile; can be brought back at any time).
     result["matching_exclusions"] = matching_exclusions(profile)
+    # Phase 3F: flexible ("prefer") or strict ("only") preferences, with
+    # the defaults filled in (an existing profile is never made strict).
+    from services.job_matching import preference_modes
+    result["preference_modes"] = preference_modes(profile)
 
     return result
 
@@ -667,6 +673,15 @@ def save_v2_section(section, body, expected_version=None):
         values = body.model_dump()
         for field in V2_PLAIN_FIELDS[section]:
             put(field, values.get(field))
+
+    # Phase 3F: only changed when the request names the modes (an older
+    # page that does not send them changes nothing).
+    if section == "job_preferences" and getattr(body, "preference_modes", None) is not None:
+        from services.job_matching import preference_modes
+        modes = body.preference_modes.model_dump()
+        if preference_modes(profile) != modes:
+            update["preference_modes"] = modes
+            changed.append("preference_modes")
 
     if section == "identity":
         values = body.model_dump()

@@ -21,7 +21,7 @@ def profile(**fields):
     data["evidence_review"] = fields.get("evidence_review") or {}
     data["skill_sources"] = fields.get("skill_sources") or {}
     for key in ("experience_level", "career_areas", "preferred_technologies", "excluded_keywords",
-                "matching_exclusions", "evidence_review"):
+                "matching_exclusions", "evidence_review", "preference_modes"):
         if key in fields:
             data[key] = fields[key]
     return data
@@ -223,8 +223,12 @@ def test_a_chosen_level_marks_a_much_lower_job_as_a_conflict_but_keeps_it():
     prof = profile(resume=resume, skills=["Python"], career_areas=["Backend"], experience_level="senior")
     result = run(prof, job("Backend Engineer Intern", "Requirements: Python. Git."))
     assert result["preference_detail"]["experience_level"]["status"] == "conflict"
-    assert result["label"] == "preference_conflict"
-    assert not result["excluded"]
+    # Phase 3F: the label stays the qualifications match; the conflict is a
+    # separate, flexible dimension (Phase 3E made it the label).
+    assert result["label"] == result["technical_label"] != "preference_conflict"
+    assert result["label_3e"] == "preference_conflict"
+    assert result["flexible_conflicts"] == ["experience_level"]
+    assert not result["excluded"] and not result["filtered"]
 
 
 # ---------------------------------------------------------------- career areas
@@ -277,12 +281,13 @@ def test_empty_preferences_are_not_configured_and_cost_nothing():
     assert bare["preference_conflicts"] == []
 
 
-def test_a_hard_preference_conflict_labels_but_never_hides_the_job():
+def test_a_flexible_preference_conflict_keeps_the_label_and_never_hides_the_job():
     posting = job("Software Engineering Intern", "Onsite in New York. Requirements: Python and Git.", location="New York, NY")
     result = run(student(work_arrangements=["Remote"]), posting)
-    assert result["label"] == "preference_conflict"
-    assert result["technical_label"] in ("strong", "good", "review")
+    assert result["label"] == result["technical_label"] in ("strong", "good", "review")
     assert "work_arrangements" in result["preference_conflicts"]
+    assert result["flexible_conflicts"] == ["work_arrangements"] and not result["filtered"]
+    assert result["reasons"][0] == "Ranked lower: it conflicts with your work arrangement preference."
 
 
 def test_excluded_keywords_move_a_job_to_excluded_but_keep_its_label():
@@ -403,3 +408,77 @@ def test_years_below_the_ask_say_when_other_work_was_not_counted():
                  job("Software Engineer", "Requirements: Python. 2+ years of professional software engineering experience."))
     assert result["experience"]["status"] == "below"
     assert "your roles in this area cover no time (other work:" in result["experience"]["text"]
+
+
+
+# ---------------------------------------------------------------- Phase 3F: flexible and strict preferences
+
+ONSITE_NY = job("Software Engineering Intern", "Onsite in New York. Requirements: Python and Git.", location="New York, NY")
+
+
+def test_existing_profiles_keep_flexible_preferences_and_excluded_keywords_out():
+    assert job_matching.preference_modes({}) == job_matching.DEFAULT_PREFERENCE_MODES
+    assert job_matching.preference_modes({"preference_modes": {"work_arrangements": "always", "excluded_keywords": "warn"}}) \
+        == {**job_matching.DEFAULT_PREFERENCE_MODES, "excluded_keywords": "warn"}
+
+
+def test_a_strict_preference_filters_the_job_out_but_keeps_it():
+    result = run(student(work_arrangements=["Remote"], preference_modes={"work_arrangements": "only"}), ONSITE_NY)
+    assert result["filtered"] and result["filtered_by"] == ["work_arrangements"]
+    assert result["flexible_conflicts"] == [] and not result["excluded"]
+    assert result["label"] in ("strong", "good", "review")
+    assert result["reasons"][0] == "Filtered out: it breaks your strict work arrangement preference."
+
+
+def test_unknown_details_never_break_a_strict_preference():
+    unclear = job("Software Engineering Intern", "Requirements: Python and Git.", location="")
+    result = run(student(work_arrangements=["Hybrid"], preferred_locations=["Baltimore, MD"], employment_types=["Internship"],
+                         preference_modes={"work_arrangements": "only", "preferred_locations": "only",
+                                           "employment_types": "only"}), unclear)
+    assert not result["filtered"], result["preference_detail"]
+
+
+def test_an_excluded_keyword_can_warn_instead_of_filtering():
+    posting = job("Senior Software Engineer", "Requirements: Python.", location="Remote")
+    warned = run(student(excluded_keywords=["Senior"], preference_modes={"excluded_keywords": "warn"}), posting)
+    assert not warned["excluded"] and warned["warned_by"][0]["word"] == "Senior"
+    assert "excluded_keywords" in warned["flexible_conflicts"]
+    assert "Shown with a warning" in warned["preference_detail"]["excluded_keywords"]["text"]
+    excluded = run(student(excluded_keywords=["Senior"]), posting)
+    assert excluded["excluded"] and "under Filtered out" in excluded["preference_detail"]["excluded_keywords"]["text"]
+
+
+def _ranked(results):
+    items = [(name, "2026-11-01", result) for name, result in results.items()]
+    return job_ranking.rank(items)
+
+
+def test_a_strong_job_with_one_flexible_conflict_ranks_above_worth_reviewing():
+    prof = student(work_arrangements=["Remote"])
+    strong = run(prof, ONSITE_NY, detail=False)
+    review = run(prof, job("Backend Engineer", "Remote. Requirements: Python, Docker, Kubernetes, AWS.", location="Remote"),
+                 detail=False)
+    assert strong["technical_label"] == "strong" and review["label"] == "review" and not review["preference_conflicts"]
+    assert _ranked({"strong_conflict": strong, "review": review}) == ["strong_conflict", "review"]
+    # Phase 3E put every conflict after every Worth reviewing job.
+    keyed = sorted([("strong_conflict", strong), ("review", review)], key=lambda x: job_ranking.tie_key(x[1], "3e"))
+    assert [name for name, _ in keyed] == ["review", "strong_conflict"]
+
+
+def test_each_flexible_conflict_is_one_step_and_strict_ones_come_last():
+    prof = student(work_arrangements=["Remote"], preferred_locations=["Baltimore, MD"])
+    two = run(prof, ONSITE_NY, detail=False)
+    assert len(two["flexible_conflicts"]) == 2 and two["_order"]["tier_steps"] == 2
+    strict = run(student(work_arrangements=["Remote"], preference_modes={"work_arrangements": "only"}), ONSITE_NY, detail=False)
+    limited = run(prof, job("Payroll Clerk", "Remote. Requirements: payroll and bookkeeping.", location="Remote"), detail=False)
+    assert _ranked({"strict": strict, "limited": limited, "two": two}) == ["two", "limited", "strict"]
+
+
+def test_enrollment_without_a_degree_level_is_compared():
+    posting = job("Data Analyst Intern", "Requirements:\n- Currently enrolled in a degree program\n- SQL\n- Excel")
+    graduate = profile(resume="Synthetic Candidate\nEducation\nB.S. Accounting, Example University, 2020\nSkills\nSQL, Excel",
+                       skills=["SQL", "Excel"], education="B.S. Accounting, Example University")
+    result = run(graduate, posting)
+    assert {"topic": "degree", "status": "gap",
+            "text": "The posting asks for current students; your profile shows no studies in progress."} in result["education"]
+    assert run(student(skills=["SQL", "Excel"]), posting)["education"][0]["status"] == "meets"
