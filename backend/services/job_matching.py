@@ -1143,6 +1143,8 @@ def match(candidate, job, detail=False, components=ALL_COMPONENTS):
         "location_note": location_note,
         "reasons": reasons[:3],
         "insufficient": bool(insufficient_reason),
+        # The skills the posting names (names only), for filtering lists.
+        "job_skills": _job_skill_names(required, preferred, job),
     }
     if detail:
         result.update({
@@ -1187,6 +1189,16 @@ def _flat(candidate):
     flat["_have"] = [(k, v) for k, v in flat["skills"].items() if v["strength"]]
     flat["_memo"] = {}
     return flat
+
+
+def _job_skill_names(required, preferred, job, limit=15):
+    names, seen = [], set()
+    for name in [n for u in required + preferred + job["mentioned"] for n in u["names"]]:
+        key = skill_key(name)
+        if key not in seen:
+            seen.add(key)
+            names.append(canonical_skill(name))
+    return names[:limit]
 
 
 def _technical_label(req, career, gaps, insufficient, components, job, experience, education, level):

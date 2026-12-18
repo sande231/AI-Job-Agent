@@ -181,6 +181,11 @@
       "0 of 3 required skills matched."
      ],
      "insufficient": false,
+     "job_skills": [
+      "HTML",
+      "JavaScript",
+      "React"
+     ],
      "rank": 8,
      "tied_with_next": false
     }
@@ -361,6 +366,11 @@
       "3 of 3 required skills matched (2 shown in your work, projects or studies)."
      ],
      "insufficient": false,
+     "job_skills": [
+      "Python",
+      "Git",
+      "PostgreSQL"
+     ],
      "rank": 3,
      "tied_with_next": false
     }
@@ -532,6 +542,7 @@
       "The posting has too little text to compare."
      ],
      "insufficient": true,
+     "job_skills": [],
      "rank": 7,
      "tied_with_next": false
     }
@@ -710,6 +721,7 @@
       "The posting asks for 3+ years; your profile shows no work history."
      ],
      "insufficient": false,
+     "job_skills": [],
      "rank": 5,
      "tied_with_next": false
     }
@@ -892,6 +904,10 @@
       "The posting asks for 7+ years; your profile shows no work history."
      ],
      "insufficient": false,
+     "job_skills": [
+      "Go",
+      "Kubernetes"
+     ],
      "rank": 6,
      "tied_with_next": false
     }
@@ -1076,6 +1092,12 @@
       "1 of 1 preferred skills matched."
      ],
      "insufficient": false,
+     "job_skills": [
+      "SQL",
+      "Excel",
+      "Tableau",
+      "Python"
+     ],
      "rank": 4,
      "tied_with_next": false
     }
@@ -1251,6 +1273,14 @@
       "0 of 1 preferred skills matched."
      ],
      "insufficient": false,
+     "job_skills": [
+      "Python",
+      "Java",
+      "Flask",
+      "Django",
+      "Docker",
+      "AWS"
+     ],
      "rank": 2,
      "tied_with_next": false
     }
@@ -1427,6 +1457,11 @@
       "3 of 3 required skills matched (2 shown in your work, projects or studies)."
      ],
      "insufficient": false,
+     "job_skills": [
+      "Python",
+      "PostgreSQL",
+      "Git"
+     ],
      "rank": 1,
      "tied_with_next": false
     }
@@ -1553,6 +1588,11 @@
     "0 of 3 required skills matched."
    ],
    "insufficient": false,
+   "job_skills": [
+    "HTML",
+    "JavaScript",
+    "React"
+   ],
    "requirements": [
     {
      "text": "HTML",
@@ -1791,6 +1831,11 @@
     "3 of 3 required skills matched (2 shown in your work, projects or studies)."
    ],
    "insufficient": false,
+   "job_skills": [
+    "Python",
+    "Git",
+    "PostgreSQL"
+   ],
    "requirements": [
     {
      "text": "Python",
@@ -2053,6 +2098,7 @@
     "The posting has too little text to compare."
    ],
    "insufficient": true,
+   "job_skills": [],
    "requirements": [],
    "preferred_requirements": [],
    "other_mentions": [],
@@ -2240,6 +2286,7 @@
     "The posting asks for 3+ years; your profile shows no work history."
    ],
    "insufficient": false,
+   "job_skills": [],
    "requirements": [],
    "preferred_requirements": [],
    "other_mentions": [],
@@ -2437,6 +2484,10 @@
     "The posting asks for a bachelor's degree; yours is expected May 2028 (an expected degree is not a completed one)."
    ],
    "insufficient": false,
+   "job_skills": [
+    "Go",
+    "Kubernetes"
+   ],
    "requirements": [
     {
      "text": "Go",
@@ -2671,6 +2722,12 @@
     "1 of 1 preferred skills matched."
    ],
    "insufficient": false,
+   "job_skills": [
+    "SQL",
+    "Excel",
+    "Tableau",
+    "Python"
+   ],
    "requirements": [
     {
      "text": "SQL",
@@ -2942,6 +2999,14 @@
     "0 of 1 preferred skills matched."
    ],
    "insufficient": false,
+   "job_skills": [
+    "Python",
+    "Java",
+    "Flask",
+    "Django",
+    "Docker",
+    "AWS"
+   ],
    "requirements": [
     {
      "text": "Python or Java",
@@ -3241,6 +3306,11 @@
     "3 of 3 required skills matched (2 shown in your work, projects or studies)."
    ],
    "insufficient": false,
+   "job_skills": [
+    "Python",
+    "PostgreSQL",
+    "Git"
+   ],
    "requirements": [
     {
      "text": "Python",
@@ -3576,6 +3646,11 @@
       "3 of 3 required skills matched (2 shown in your work, projects or studies)."
      ],
      "insufficient": false,
+     "job_skills": [
+      "Python",
+      "PostgreSQL",
+      "Git"
+     ],
      "rank": 1,
      "tied_with_next": false
     }
@@ -3751,6 +3826,14 @@
       "0 of 1 preferred skills matched."
      ],
      "insufficient": false,
+     "job_skills": [
+      "Python",
+      "Java",
+      "Flask",
+      "Django",
+      "Docker",
+      "AWS"
+     ],
      "rank": 2,
      "tied_with_next": false
     }
