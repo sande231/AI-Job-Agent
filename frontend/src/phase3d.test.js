@@ -205,7 +205,8 @@ test("3D: a profile sub-section, lazy-loaded, reading only /profile/evidence - n
   assert.match(page, /lazy\(\(\) => import\("\.\.\/components\/profile\/EvidenceSection"\)\)/);
   const component = read("./components/profile/EvidenceSection.jsx");
   const paths = [...component.matchAll(/"(\/[a-z/-]+)"/g)].map((match) => match[1]);
-  assert.deepEqual([...new Set(paths)].sort(), ["/profile/evidence", "/profile/evidence/add", "/profile/evidence/review"]);
+  // Phase 3E adds one local endpoint: leave a skill out of matching (no AI).
+  assert.deepEqual([...new Set(paths)].sort(), ["/profile/evidence", "/profile/evidence/add", "/profile/evidence/review", "/profile/matching/exclusions"]);
   assert.doesNotMatch(component, /\/ai\/|suggest|openai/i);
   // The helpers load with the section only (not with the Profile page).
   assert.doesNotMatch(page, /from "\.\.\/evidence"/);

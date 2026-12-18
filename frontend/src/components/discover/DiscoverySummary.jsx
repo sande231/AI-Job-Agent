@@ -22,13 +22,19 @@ function RunSummary({ summary, planText, onDismiss }) {
           {summary.checked !== null && ` · ${countLabel(summary.checked, "job")} checked`} ·{" "}
           {countLabel(summary.saved, "new job")} saved · {summary.skipped} skipped
         </p>
+        {summary.saved > 0 && summary.recommended !== null && (
+          <p className="run-summary-detail">
+            {summary.recommended} of the new jobs {summary.recommended === 1 ? "is" : "are"} in “Recommended”; the rest are in
+            “Other saved”. Compared with your profile on this server - no AI was used.
+          </p>
+        )}
         {details.length > 0 && <p className="run-summary-detail">Skipped: {details.join(", ")}.</p>}
         {(summary.notEnoughInformation > 0 || summary.needsReview > 0) && (
           <p className="run-summary-detail">
             In “Other saved”:{" "}
             {[
               summary.notEnoughInformation > 0 &&
-                `${countLabel(summary.notEnoughInformation, "posting")} without enough information to analyze (no AI used)`,
+                `${countLabel(summary.notEnoughInformation, "posting")} without enough information to compare`,
               summary.needsReview > 0 && `${countLabel(summary.needsReview, "analysis", "analyses")} with claims that could not be verified`,
             ]
               .filter(Boolean)
@@ -127,9 +133,9 @@ function DiscoverySummary({
           </div>
           <div className="ds-action">
             <Button variant="primary" icon={Sparkles} onClick={onDiscover} disabled={busy}>
-              {discovering ? "Analyzing jobs..." : "Discover & Analyze"}
+              {discovering ? "Finding jobs..." : "Find & Save Jobs"}
             </Button>
-            <span className="ds-cost is-ai">Uses AI credits · one analysis per new job</span>
+            <span className="ds-cost">Job search · matched on this server · no AI</span>
           </div>
         </div>
       </div>
@@ -138,7 +144,7 @@ function DiscoverySummary({
         <div className="run-progress" role="status">
           <Loader2 className="spin" size={16} aria-hidden="true" />
           {discovering
-            ? "Searching the job board and analyzing new jobs against your resume. This can take a minute. The lists below show your earlier results until it finishes."
+            ? "Searching the job board, saving new jobs and comparing them with your profile (no AI). The lists below show your earlier results until it finishes."
             : "Loading live listings from the job board. Live Results shows the earlier preview until it finishes."}
         </div>
       )}

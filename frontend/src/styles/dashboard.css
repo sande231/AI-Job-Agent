@@ -666,3 +666,14 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Phase 3E: the local match label in Top Recommended Jobs. */
+.item-row .match-label-pill {
+  flex-shrink: 0;
+  width: 92px;
+}
+
+.item-note.is-plain {
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}

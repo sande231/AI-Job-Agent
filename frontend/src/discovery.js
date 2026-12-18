@@ -4,6 +4,7 @@
 // file calls the backend, and nothing guesses: a fact the posting does
 // not state stays null and is shown as unknown.
 
+import { LABEL_ORDER, MATCH_LABELS, localMatchOf, localTabFor } from "./localMatch.js";
 import { fitItems } from "./preferences.js";
 
 export const TABS = [
@@ -33,6 +34,15 @@ export function savedTabFor(status) {
   return null;
 }
 
+// Phase 3E: a saved job's tab follows its local match (Strong, Good or
+// Worth reviewing, not excluded: Recommended; anything else: Other
+// saved), never the AI score. Without a local match (an older backend):
+// its status, as before. null: moved to Applications.
+export function savedTabForJob(raw) {
+  if (savedTabFor(raw?.status) === null) return null;
+  return localTabFor(raw) || savedTabFor(raw?.status);
+}
+
 // The AI score breakdown (backend services/ai_service.py, SCORE_LIMITS).
 export const SCORE_PARTS = [
   { key: "technical_skills", label: "Technical Skills", max: 40 },
@@ -53,13 +63,21 @@ export const DEFAULT_FILTERS = Object.freeze({
   employment: [],
   minMatch: 0,
   statuses: [],
-  preference: "any", // any | no-conflicts | all-match
+  preference: "any", // any | no-conflicts | conflicts | all-match
   skills: [],
+  // Phase 3E (local match)
+  labels: [],
+  careerAreas: [],
+  levels: [],
+  needsReview: false,
+  excluded: "any", // any | hide | only
 });
 
 const SORTS = {
-  "match-desc": "Highest match",
-  "match-asc": "Lowest match",
+  best: "Best match",
+  required: "Most required skills matched",
+  "match-desc": "Highest AI score",
+  "match-asc": "Lowest AI score",
   newest: "Newest posted",
   recent: "Recently found",
   company: "Company (A–Z)",
@@ -177,6 +195,7 @@ export function toListJob(raw, tab, index = 0) {
   const fit = fitItems(raw?.preference_fit).map((item) => ({ ...item, label: PREFERENCE_NAMES[item.key] || item.label }));
   const matching = uniqueSkills(raw?.matching_skills);
   const missing = uniqueSkills(raw?.missing_skills);
+  const match = tab === "skipped" ? null : localMatchOf(raw);
   const saved = isSavedTab(tab);
   const state = saved ? analysisState(raw) : null;
   const checks = raw?.analysis_checks && typeof raw.analysis_checks === "object" ? raw.analysis_checks : null;
@@ -221,10 +240,16 @@ export function toListJob(raw, tab, index = 0) {
     partialDescription: facts.description_is_partial === true,
     matchingSkills: matching,
     missingSkills: missing,
-    // AI-identified skills of the job (matching first). Empty = unknown.
-    skills: [...matching, ...missing.filter((skill) => !matching.some((m) => m.toLowerCase() === skill.toLowerCase()))],
+    // The skills the posting names (local reading); without a local
+    // match, the AI-identified ones (matching first). Empty = unknown.
+    skills: match
+      ? uniqueSkills(match.skills)
+      : [...matching, ...missing.filter((skill) => !matching.some((m) => m.toLowerCase() === skill.toLowerCase()))],
     fit,
-    conflicts: fit.filter((item) => item.status === "conflict").map((item) => item.label),
+    // Preferences the job conflicts with: the local match's (all nine
+    // preferences) when there is one.
+    conflicts: match ? match.conflicts : fit.filter((item) => item.status === "conflict").map((item) => item.label),
+    match,
     reason: text(raw?.reason),
     reasonKind: tab === "skipped" ? skipReasonKind(raw?.reason) : null,
   };
@@ -252,8 +277,16 @@ function byFrequency(values) {
 // Only the choices the current jobs actually have.
 export function filterOptions(jobs) {
   const list = Array.isArray(jobs) ? jobs : [];
+  const matched = list.filter((job) => job.match);
+  const labelCounts = Object.fromEntries(LABEL_ORDER.map((label) => [label, matched.filter((job) => job.match.label === label).length]));
 
   return {
+    labels: LABEL_ORDER.filter((label) => labelCounts[label] > 0).map((label) => ({ value: label, label: MATCH_LABELS[label].text, count: labelCounts[label] })),
+    careerAreas: byFrequency(matched.flatMap((job) => job.match.career.areas)).map((entry) => ({ value: entry.name, label: entry.name, count: entry.count })),
+    levels: byFrequency(matched.map((job) => job.match.level.job).filter(Boolean)).map((entry) => ({ value: entry.name, label: entry.name, count: entry.count })),
+    reviewCount: matched.filter((job) => job.match.needsReview).length,
+    conflictCount: list.filter((job) => job.conflicts.length > 0).length,
+    excludedCount: matched.filter((job) => job.match.excluded).length,
     locations: byFrequency(list.map((job) => job.location).filter(Boolean)).map((entry) => entry.name).sort((a, b) => a.localeCompare(b)),
     arrangements: ARRANGEMENTS.filter((value) => list.some((job) => job.arrangements.includes(value))),
     employment: EMPLOYMENT_TYPES.filter((value) => list.some((job) => job.employment === value)),
@@ -284,6 +317,13 @@ export function filterJobs(jobs, filters = DEFAULT_FILTERS) {
     if (f.minMatch > 0 && (job.score === null || job.score < f.minMatch)) return false;
     if (f.statuses.length && !f.statuses.includes(job.status)) return false;
     if (f.preference === "no-conflicts" && job.conflicts.length > 0) return false;
+    if (f.preference === "conflicts" && job.conflicts.length === 0) return false;
+    if (f.labels.length && !(job.match && f.labels.includes(job.match.label))) return false;
+    if (f.careerAreas.length && !(job.match && job.match.career.areas.some((area) => f.careerAreas.includes(area)))) return false;
+    if (f.levels.length && !(job.match && f.levels.includes(job.match.level.job))) return false;
+    if (f.needsReview && !job.match?.needsReview) return false;
+    if (f.excluded === "hide" && job.match?.excluded) return false;
+    if (f.excluded === "only" && !job.match?.excluded) return false;
     if (f.preference === "all-match" && (job.fit.length === 0 || job.fit.some((item) => item.status !== "match"))) return false;
     if (f.skills.length && !f.skills.every((skill) => job.skills.some((name) => sameText(name, skill)))) return false;
     return true;
@@ -303,9 +343,16 @@ export function activeFilterChips(filters = DEFAULT_FILTERS) {
   if (f.location) chips.push({ key: "location", label: f.location, clear: (c) => ({ ...c, location: "" }) });
   for (const value of f.arrangements) chips.push({ key: `arr-${value}`, label: value, clear: without("arrangements", value) });
   for (const value of f.employment) chips.push({ key: `emp-${value}`, label: value, clear: without("employment", value) });
-  if (f.minMatch > 0) chips.push({ key: "minMatch", label: `${f.minMatch}%+ match`, clear: (c) => ({ ...c, minMatch: 0 }) });
+  for (const value of f.labels) chips.push({ key: `label-${value}`, label: MATCH_LABELS[value]?.text || value, clear: without("labels", value) });
+  for (const value of f.careerAreas) chips.push({ key: `area-${value}`, label: value, clear: without("careerAreas", value) });
+  for (const value of f.levels) chips.push({ key: `level-${value}`, label: value, clear: without("levels", value) });
+  if (f.needsReview) chips.push({ key: "review", label: "Needs review", clear: (c) => ({ ...c, needsReview: false }) });
+  if (f.excluded === "hide") chips.push({ key: "excluded", label: "Hide excluded", clear: (c) => ({ ...c, excluded: "any" }) });
+  if (f.excluded === "only") chips.push({ key: "excluded", label: "Excluded by your keywords", clear: (c) => ({ ...c, excluded: "any" }) });
+  if (f.minMatch > 0) chips.push({ key: "minMatch", label: `AI score ${f.minMatch}+`, clear: (c) => ({ ...c, minMatch: 0 }) });
   for (const value of f.statuses) chips.push({ key: `status-${value}`, label: `Status: ${value}`, clear: without("statuses", value) });
   if (f.preference === "no-conflicts") chips.push({ key: "pref", label: "No preference conflicts", clear: (c) => ({ ...c, preference: "any" }) });
+  if (f.preference === "conflicts") chips.push({ key: "pref", label: "Preference conflicts", clear: (c) => ({ ...c, preference: "any" }) });
   if (f.preference === "all-match") chips.push({ key: "pref", label: "Matches all preferences", clear: (c) => ({ ...c, preference: "any" }) });
   for (const value of f.skills) chips.push({ key: `skill-${value}`, label: `Skill: ${value}`, clear: without("skills", value) });
 
@@ -323,6 +370,8 @@ export function sortOptions(jobs, tab) {
   const list = Array.isArray(jobs) ? jobs : [];
   const ids = [];
 
+  if (list.some((job) => job.match && job.match.rank !== null)) ids.push("best");
+  if (list.some((job) => job.match)) ids.push("required");
   if (list.some((job) => job.score !== null)) ids.push("match-desc", "match-asc");
   if (list.some((job) => job.postedAt)) ids.push("newest");
   if (isSavedTab(tab)) ids.push("recent");
@@ -335,6 +384,7 @@ export function sortOptions(jobs, tab) {
 export function defaultSort(tab, jobs) {
   const options = sortOptions(jobs, tab).map((option) => option.id);
 
+  if (tab !== "live" && options.includes("best")) return "best";
   if (tab !== "live" && options.includes("match-desc")) return "match-desc";
   return isSavedTab(tab) ? "recent" : "source";
 }
@@ -359,7 +409,16 @@ const scoreRank = (job) => (job.score === null ? 2 : job.outdated ? 1 : 0);
 export function sortJobs(jobs, sort) {
   const list = [...(Array.isArray(jobs) ? jobs : [])];
   const byTitle = (a, b) => a.title.localeCompare(b.title) || a.index - b.index;
+  const rank = (job) => (job.match && job.match.rank !== null ? job.match.rank : null);
   const compare = {
+    // The server's order (docs/PHASE3E_RANKING_POLICY.md): the same on
+    // every page.
+    best: (a, b) => nullsLast(rank(a), rank(b), (x, y) => x - y) || a.index - b.index,
+    required: (a, b) =>
+      nullsLast(a.match?.required.covered ?? null, b.match?.required.covered ?? null, (x, y) => y - x) ||
+      nullsLast(a.match?.required.verified ?? null, b.match?.required.verified ?? null, (x, y) => y - x) ||
+      nullsLast(rank(a), rank(b), (x, y) => x - y) ||
+      a.index - b.index,
     "match-desc": (a, b) => scoreRank(a) - scoreRank(b) || nullsLast(a.score, b.score, (x, y) => y - x) || byTitle(a, b),
     "match-asc": (a, b) => scoreRank(a) - scoreRank(b) || nullsLast(a.score, b.score, (x, y) => x - y) || byTitle(a, b),
     newest: (a, b) => nullsLast(a.postedAt, b.postedAt, (x, y) => y - x) || byTitle(a, b),
@@ -486,7 +545,7 @@ export function descriptionBlocks(value) {
 
 export const LONG_DESCRIPTION = 1200;
 
-// What the last "Discover & Analyze" run did, from its real response.
+// What the last "Find & Save Jobs" run did, from its real response.
 export function discoverySummary(result) {
   const skipped = Array.isArray(result?.skipped_jobs) ? result.skipped_jobs : [];
   const count = (kind) => skipped.filter((job) => skipReasonKind(job.reason) === kind).length;
@@ -508,6 +567,11 @@ export function discoverySummary(result) {
     ).length,
     aiFailed: count("ai-failed"),
     lowScore: count("low-score"),
+    // Phase 3E: new jobs whose local match puts them in "Recommended"
+    // (null: an older response without local matches).
+    recommended: (Array.isArray(result?.saved_jobs) ? result.saved_jobs : []).some((job) => job?.local_match)
+      ? result.saved_jobs.filter((job) => localTabFor(job) === "recommended").length
+      : null,
   };
 }
 

@@ -10,12 +10,17 @@ function CheckGroup({ legend, options, values, onChange, hint }) {
       <legend>{legend}</legend>
       {hint && <p className="filter-hint">{hint}</p>}
       <div className="filter-options">
-        {options.map((option) => (
-          <label key={option} className={`filter-option${values.includes(option) ? " is-checked" : ""}`}>
-            <input type="checkbox" checked={values.includes(option)} onChange={() => onChange(toggleValue(values, option))} />
-            {option}
-          </label>
-        ))}
+        {options.map((entry) => {
+          // A plain string, or { value, label, count } (counts of the jobs in this tab).
+          const option = typeof entry === "string" ? { value: entry, label: entry } : entry;
+          return (
+            <label key={option.value} className={`filter-option${values.includes(option.value) ? " is-checked" : ""}`}>
+              <input type="checkbox" checked={values.includes(option.value)} onChange={() => onChange(toggleValue(values, option.value))} />
+              {option.label}
+              {typeof option.count === "number" && <span className="filter-count">{option.count}</span>}
+            </label>
+          );
+        })}
       </div>
     </fieldset>
   );
@@ -27,8 +32,63 @@ function CheckGroup({ legend, options, values, onChange, hint }) {
 function JobFilters({ filters, options, onChange }) {
   const set = (patch) => onChange({ ...filters, ...patch });
 
+  const labels = options.labels || [];
+  const careerAreas = options.careerAreas || [];
+  const levels = options.levels || [];
+
   return (
     <div className="job-filters">
+      <CheckGroup
+        legend="Match"
+        hint="The label from comparing each job with your profile (no AI)."
+        options={labels}
+        values={filters.labels || []}
+        onChange={(next) => set({ labels: next })}
+      />
+
+      {(options.reviewCount > 0 || options.excludedCount > 0) && (
+        <fieldset className="filter-group">
+          <legend>Review</legend>
+          <div className="filter-options is-stacked">
+            {options.reviewCount > 0 && (
+              <label className={`filter-option${filters.needsReview ? " is-checked" : ""}`}>
+                <input type="checkbox" checked={Boolean(filters.needsReview)} onChange={() => set({ needsReview: !filters.needsReview })} />
+                Has a requirement that needs your review
+                <span className="filter-count">{options.reviewCount}</span>
+              </label>
+            )}
+            {options.excludedCount > 0 &&
+              [
+                ["any", "Show jobs with an excluded keyword"],
+                ["hide", "Hide jobs with an excluded keyword"],
+                ["only", "Only jobs with an excluded keyword"],
+              ].map(([value, label]) => (
+                <label key={value} className={`filter-option${(filters.excluded || "any") === value ? " is-checked" : ""}`}>
+                  <input type="radio" name="excluded-filter" checked={(filters.excluded || "any") === value} onChange={() => set({ excluded: value })} />
+                  {label}
+                  {value === "only" && <span className="filter-count">{options.excludedCount}</span>}
+                </label>
+              ))}
+          </div>
+        </fieldset>
+      )}
+
+      <CheckGroup
+        legend="Career area"
+        hint="Read from the job title and duties."
+        options={careerAreas}
+        values={filters.careerAreas || []}
+        onChange={(next) => set({ careerAreas: next })}
+      />
+
+      <CheckGroup
+        legend="Job level"
+        hint="As the posting states it. Unknown levels are not matched."
+        options={levels}
+        values={filters.levels || []}
+        onChange={(next) => set({ levels: next })}
+      />
+
       {options.locations.length > 1 && (
         <label className="filter-group">
           <span className="filter-legend">Location</span>
@@ -61,11 +121,11 @@ function JobFilters({ filters, options, onChange }) {
 
       {options.hasScores && (
         <label className="filter-group">
-          <span className="filter-legend">Minimum match</span>
+          <span className="filter-legend">Minimum AI score (from an AI analysis)</span>
           <select value={filters.minMatch} onChange={(event) => set({ minMatch: Number(event.target.value) })}>
             {MIN_MATCH_OPTIONS.map((value) => (
               <option key={value} value={value}>
-                {value === 0 ? "Any match" : `${value}% or higher`}
+                {value === 0 ? "Any" : `${value} or higher`}
               </option>
             ))}
           </select>
@@ -76,13 +136,14 @@ function JobFilters({ filters, options, onChange }) {
         <CheckGroup legend="Status" options={options.statuses} values={filters.statuses} onChange={(statuses) => set({ statuses })} />
       )}
 
-      {options.hasFit && (
+      {(options.hasFit || options.conflictCount > 0) && (
         <fieldset className="filter-group">
           <legend>Preference compatibility</legend>
           <div className="filter-options is-stacked">
             {[
               ["any", "Show all"],
               ["no-conflicts", "Hide jobs with conflicts"],
+              ["conflicts", `Only jobs with conflicts${options.conflictCount ? ` (${options.conflictCount})` : ""}`],
               ["all-match", "Only jobs that match all preferences"],
             ].map(([value, label]) => (
               <label key={value} className={`filter-option${filters.preference === value ? " is-checked" : ""}`}>
@@ -100,14 +161,18 @@ function JobFilters({ filters, options, onChange }) {
       )}
 
       <CheckGroup
-        legend="Required skills"
-        hint="Skills identified by the saved AI analyses. Jobs without an analysis are not matched."
+        legend={labels.length ? "Technologies" : "Required skills"}
+        hint={
+          labels.length
+            ? "Skills the posting names. A job must name every one you choose."
+            : "Skills identified by the saved AI analyses. Jobs without an analysis are not matched."
+        }
         options={options.skills}
         values={filters.skills}
         onChange={(skills) => set({ skills })}
       />
 
-      {!options.arrangements.length && !options.employment.length && !options.hasScores && options.locations.length < 2 && !options.skills.length && (
+      {!labels.length && !options.arrangements.length && !options.employment.length && !options.hasScores && options.locations.length < 2 && !options.skills.length && (
         <p className="filter-hint">These jobs have no details to filter by yet. Use the search box instead.</p>
       )}
     </div>

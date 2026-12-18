@@ -17,6 +17,7 @@ import {
   overlapText,
   overviewItems,
   repeatedText,
+  exclusionBody,
   reviewBody,
   reviewKindLabel,
   rowDatesText,
@@ -83,10 +84,15 @@ function Quote({ children }) {
 
 // ---------------------------------------------------------------- skills
 
-function SkillRow({ skill }) {
+// Phase 3E: in a skill's evidence, "Ignore in matching" leaves out one
+// item (other evidence still counts); "Leave out of matching" leaves out
+// the whole skill. Both are undone the same way and change nothing in
+// the resume or the profile.
+function SkillRow({ skill, excluded = false, busy = "", onDecide, onExclude }) {
   const [open, setOpen] = useState(false);
   const id = useId();
   const repeated = repeatedText(skill);
+  const canAct = Boolean(onDecide && onExclude);
 
   return (
     <li className="evidence-skill">
@@ -94,6 +100,7 @@ function SkillRow({ skill }) {
         <ChevronDown size={16} aria-hidden="true" className="evidence-chevron" />
         <span className="evidence-skill-name">{skill.name}</span>
         <span className={`evidence-support support-${skill.support}`}>{skill.support_label}</span>
+        {excluded && <span className="evidence-support support-excluded">Excluded from matching</span>}
         {skillSummaryText(skill) && <span className="evidence-skill-summary">{skillSummaryText(skill)}</span>}
       </button>
       <div id={id} className="evidence-skill-body" hidden={!open}>
@@ -102,13 +109,27 @@ function SkillRow({ skill }) {
             <h4 className="evidence-mini-title">Where your resume shows it</h4>
             <ul className="evidence-quotes">
               {skill.evidence.map((item) => (
-                <li key={`${item.start}-${item.kind}`}>
+                <li key={`${item.start}-${item.kind}`} className={item.decision === "ignored" ? "is-ignored" : undefined}>
                   <span className="evidence-quote-label">
                     {item.label}
                     {item.record ? ` - ${item.record}` : ""}
+                    {item.decision === "ignored" && " · Ignored in matching"}
                   </span>
                   <Quote>{item.quote}</Quote>
                   {item.section && <span className="evidence-quote-section">Section: {item.section}</span>}
+                  {canAct && item.id && (
+                    <span className="evidence-item-actions">
+                      {item.decision === "ignored" ? (
+                        <Button size="sm" variant="ghost" icon={Undo2} disabled={Boolean(busy)} onClick={() => onDecide(item.id, "undo")}>
+                          Use in matching again
+                        </Button>
+                      ) : (
+                        <Button size="sm" variant="ghost" icon={EyeOff} disabled={Boolean(busy)} onClick={() => onDecide(item.id, "ignored")}>
+                          Ignore in matching
+                        </Button>
+                      )}
+                    </span>
+                  )}
                 </li>
               ))}
             </ul>
@@ -145,13 +166,32 @@ function SkillRow({ skill }) {
               <dd>{repeated}</dd>
             </div>
           )}
+          <div>
+            <dt>Job matching</dt>
+            <dd>{excluded ? "Left out - not used to match jobs." : "Used to match jobs."}</dd>
+          </div>
         </dl>
+        {canAct && (
+          <div className="evidence-item-actions">
+            <Button
+              size="sm"
+              variant="secondary"
+              icon={excluded ? Undo2 : EyeOff}
+              disabled={Boolean(busy)}
+              onClick={() => onExclude(skill.name, excluded ? "restore" : "exclude")}
+            >
+              {excluded ? "Use this skill in matching again" : "Leave this skill out of matching"}
+            </Button>
+            <span className="profile-field-help">Your resume and profile are not changed.</span>
+          </div>
+        )}
       </div>
     </li>
   );
 }
 
-function SkillsPanel({ evidence }) {
+function SkillsPanel({ evidence, exclusions = [], busy, onDecide, onExclude }) {
+  const excludedKeys = new Set(exclusions.map((name) => String(name).toLowerCase()));
   const [filter, setFilter] = useState("all");
   const [query, setQuery] = useState("");
   const [showAll, setShowAll] = useState(false);
@@ -167,7 +207,8 @@ function SkillsPanel({ evidence }) {
     <>
       <p className="profile-field-help">
         Each skill shows the exact words in your resume that support it. A skill only listed, only in a keyword list, or mentioned
-        as an interest or plan is shown as such - it is not counted as use. No levels or ratings are given.
+        as an interest or plan is shown as such - it is not counted as use. No levels or ratings are given. Job matching uses
+        this evidence: you can ignore one item, or leave a whole skill out of matching, and undo either at any time.
       </p>
       <FilterBar label="Show skills" filters={SKILL_FILTERS} value={filter} counts={skillFilterCounts(skills)} onChange={setFilter} />
       <label className="evidence-search">
@@ -179,7 +220,16 @@ function SkillsPanel({ evidence }) {
         <p className="profile-muted">No skills match.</p>
       ) : (
         <ul className="evidence-skill-list" aria-label="Skills and their evidence">
-          {visible.map((skill) => <SkillRow key={skill.id} skill={skill} />)}
+          {visible.map((skill) => (
+            <SkillRow
+              key={skill.id}
+              skill={skill}
+              excluded={excludedKeys.has(String(skill.name).toLowerCase())}
+              busy={busy}
+              onDecide={onDecide}
+              onExclude={onExclude}
+            />
+          ))}
         </ul>
       )}
       {shown.length > visible.length && (
@@ -591,6 +641,7 @@ function EvidenceSection({ profile, active, onChanged, onOpen, api = apiRequest,
 
   const onAdd = (item) => post(`add:${item}`, "/profile/evidence/add", { item });
   const onDecide = (item, decision) => post(`review:${item}`, "/profile/evidence/review", reviewBody(item, decision));
+  const onExclude = (skill, action) => post(`exclude:${skill}`, "/profile/matching/exclusions", exclusionBody(skill, action));
 
   const evidence = state.evidence;
   const header = (
@@ -649,7 +700,9 @@ function EvidenceSection({ profile, active, onChanged, onOpen, api = apiRequest,
     review: evidence.needs_review?.length || 0,
   };
   const panels = {
-    skills: <SkillsPanel evidence={evidence} />,
+    skills: (
+      <SkillsPanel evidence={evidence} exclusions={profile?.matching_exclusions || []} busy={busy} onDecide={onDecide} onExclude={onExclude} />
+    ),
     experience: <TimelinePanel evidence={evidence} busy={busy} onAdd={onAdd} />,
     projects: <ProjectsPanel evidence={evidence} busy={busy} onAdd={onAdd} />,
     education: <EducationPanel evidence={evidence} busy={busy} onAdd={onAdd} />,
@@ -711,7 +764,8 @@ function EvidenceSection({ profile, active, onChanged, onOpen, api = apiRequest,
 
           <p className="profile-field-help evidence-footnote">
             Read from your saved resume text ({countLabel(evidence.word_count, "word")}) with reading rules {evidence.rules_version}. Months are
-            counted up to {monthLabel(evidence.reference_month) || evidence.reference_month}. Matching jobs does not use this view yet.
+            counted up to {monthLabel(evidence.reference_month) || evidence.reference_month}. Job matching on Discover and the Dashboard uses
+            this evidence, without the items you ignored or the skills you left out.
           </p>
         </>
       )}

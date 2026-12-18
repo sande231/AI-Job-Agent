@@ -246,7 +246,7 @@ test("filter options only offer what the jobs have", () => {
 test("active filter chips each clear only their own filter", () => {
   const filters = { ...DEFAULT_FILTERS, query: " data ", arrangements: ["Remote", "Hybrid"], minMatch: 70, preference: "no-conflicts", skills: ["SQL"] };
   const chips = activeFilterChips(filters);
-  assert.deepEqual(chips.map((chip) => chip.label), ["“data”", "Remote", "Hybrid", "70%+ match", "No preference conflicts", "Skill: SQL"]);
+  assert.deepEqual(chips.map((chip) => chip.label), ["“data”", "Remote", "Hybrid", "AI score 70+", "No preference conflicts", "Skill: SQL"]);
 
   const afterRemote = chips[1].clear(filters);
   assert.deepEqual(afterRemote.arrangements, ["Hybrid"]);
@@ -396,9 +396,12 @@ test("discovery summary counts come from the real response", () => {
   });
   assert.deepEqual(summary, {
     checked: 6, saved: 2, skipped: 4, duplicates: 2, changedDescriptions: 1, preferences: 1, noDescription: 0,
-    notEnoughInformation: 0, needsReview: 0, aiFailed: 1, lowScore: 0,
+    notEnoughInformation: 0, needsReview: 0, aiFailed: 1, lowScore: 0, recommended: null,
   });
   assert.equal(discoverySummary({}).checked, null, "unknown stays unknown");
+  // Phase 3E: new jobs in "Recommended" by their local match.
+  const saved = [{ status: "Discovered", local_match: { label: "good" } }, { status: "Discovered", local_match: { label: "limited" } }];
+  assert.equal(discoverySummary({ saved_count: 2, saved_jobs: saved }).recommended, 1);
 });
 
 test("preference summary lists only the preferences that are set", () => {
@@ -529,7 +532,8 @@ test("details panel: score-only job asks for a full analysis and claims nothing"
   const JobDetailsPanel = await compileComponent(here("components/discover/JobDetailsPanel.jsx"));
   const idle = { busy: false, message: "", error: "" };
   const html = renderToHtml(JobDetailsPanel, { job: SAMPLE[3], tab: "recommended", reanalyze: idle });
-  assert.match(html, /Get Full Analysis/);
+  // Phase 3E: "Get AI analysis" (until then "Get Full Analysis").
+  assert.match(html, /Get AI analysis/);
   assert.match(html, /No score breakdown was saved/);
   assert.match(html, /Skills analysis is not available/);
   assert.doesNotMatch(html, /AI Insights/);
@@ -561,7 +565,7 @@ test("details panel: live and skipped jobs are not offered AI or saving", async 
   const JobDetailsPanel = await compileComponent(here("components/discover/JobDetailsPanel.jsx"));
   const live = renderToHtml(JobDetailsPanel, { job: { title: "Live Intern", company: "Demo", job_url: "https://example.com/l" }, tab: "live" });
   assert.match(live, /Live preview only/);
-  assert.doesNotMatch(live, /Save to Applications|Reanalyze|Get Full Analysis/);
+  assert.doesNotMatch(live, /Save to Applications|Reanalyze|Get Full Analysis|Get AI analysis/);
 
   const duplicate = renderToHtml(JobDetailsPanel, { job: { id: 3, title: "Dup", reason: "Job already discovered" }, tab: "skipped", onOpenSaved: noop });
   assert.match(duplicate, /Already discovered/);

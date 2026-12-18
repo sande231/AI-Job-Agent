@@ -136,8 +136,9 @@ test("job preferences say honestly what each one does", () => {
   for (const field of SECTIONS.job_preferences.fields) {
     assert.ok(PREFERENCE_USE[field.key], field.key);
   }
-  for (const key of ["preferred_technologies", "excluded_keywords", "career_areas", "experience_level"]) {
-    assert.equal(PREFERENCE_USE[key].tone, "saved", key);
+  // Phase 3E: every preference is used by local matching (until 3E four were saved only).
+  for (const field of SECTIONS.job_preferences.fields) {
+    assert.equal(PREFERENCE_USE[field.key].tone, "used", field.key);
   }
   const keys = SECTIONS.job_preferences.fields.map((field) => field.key).join(" ");
   assert.doesNotMatch(keys, /visa|salary|relocat|gender|race|disab|veteran|travel/);
@@ -227,8 +228,13 @@ test("preference notes say what Discover really does with each field", async () 
   assert.match(PREFERENCE_USE.employment_types.text, /Internship only adds "intern"/);
   assert.match(PREFERENCE_USE.employment_types.text, /Full-time only asks for full-time jobs and leaves internships out/);
   assert.match(PREFERENCE_USE.employment_types.text, /both or neither: no filter/);
-  for (const key of ["experience_level", "preferred_technologies", "excluded_keywords", "career_areas"]) {
-    assert.equal(PREFERENCE_USE[key].tone, "saved", key);
-    assert.match(PREFERENCE_USE[key].text, /not (used|filtered)/i, key);
+  // Requirement preferences mark a conflict and never hide a job; the others only change the order.
+  for (const key of ["work_arrangements", "preferred_locations", "employment_types", "experience_level"]) {
+    assert.match(PREFERENCE_USE[key].text, /Preference conflict/, key);
   }
+  for (const key of ["preferred_technologies", "preferred_industries"]) {
+    assert.match(PREFERENCE_USE[key].text, /only changes the order/, key);
+  }
+  assert.match(PREFERENCE_USE.excluded_keywords.text, /never deleted/);
+  assert.doesNotMatch(Object.values(PREFERENCE_USE).map((use) => use.text).join(" "), /skipped before|not used/i);
 });

@@ -1,6 +1,7 @@
-import { AlertTriangle, History } from "lucide-react";
+import { AlertTriangle, EyeOff, History } from "lucide-react";
 
 import { isSavedTab, postingAge, stateCategory } from "../../discovery";
+import { excludedText, matchSummaryText } from "../../localMatch";
 import StatusBadge from "../ui/StatusBadge";
 import CompanyMark from "./CompanyMark";
 
@@ -14,12 +15,16 @@ const SKIP_LABELS = {
 };
 
 // One compact row of the job list. The whole row is a button; the
-// selected row is marked with aria-current.
+// selected row is marked with aria-current. With a local match (Phase
+// 3E) the row shows its label and what is matched; an AI score is not
+// shown here (it is in the details, under "AI analysis").
 function JobListItem({ job, selected, onSelect, onKeyDown, now }) {
   const category = stateCategory(job.state, job.score);
   const age = postingAge(job.postedAt, now);
   const facts = [job.location || "Location not provided", ...job.extraArrangements, job.employment, age].filter(Boolean);
-  const tags = job.matchingSkills.slice(0, 3);
+  const match = job.match;
+  const tags = match ? [] : job.matchingSkills.slice(0, 3);
+  const coverage = match ? [match.coverageText, match.reviewText].filter(Boolean).join(" · ") : "";
 
   return (
     <li className="job-row-item">
@@ -41,9 +46,16 @@ function JobListItem({ job, selected, onSelect, onKeyDown, now }) {
           {job.tab === "skipped" && (
             <span className="job-row-reason">{SKIP_LABELS[job.reasonKind] || SKIP_LABELS.other}</span>
           )}
-          {job.outdated && (
+          {!match && job.outdated && (
             <span className="job-row-reason">
               <History size={13} aria-hidden="true" /> Outdated analysis
+            </span>
+          )}
+          {coverage && <span className="job-row-coverage">{coverage}</span>}
+          {match?.excluded && (
+            <span className="job-row-conflict is-excluded">
+              <EyeOff size={13} aria-hidden="true" />
+              {excludedText(match)}
             </span>
           )}
           {job.conflicts.length > 0 && (
@@ -55,7 +67,11 @@ function JobListItem({ job, selected, onSelect, onKeyDown, now }) {
         </span>
 
         <span className="job-row-side">
-          {job.score !== null ? (
+          {match ? (
+            <span className={`match-label-pill tone-${match.tone}`} title={matchSummaryText(match)}>
+              {match.labelText}
+            </span>
+          ) : job.score !== null ? (
             <span className={`match-pill tone-${category.tone}`} title={category.label}>
               {job.score}%<span className="sr-only"> match, {category.label}</span>
             </span>

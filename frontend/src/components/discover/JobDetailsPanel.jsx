@@ -1,3 +1,4 @@
+import { useState } from "react";
 import {
   AlertTriangle,
   ArrowLeft,
@@ -13,11 +14,14 @@ import {
   RefreshCw,
   SkipForward,
   Sparkles,
+  Target,
 } from "lucide-react";
 
 import { analysisCaption, analysisNotice, checkNotes, eligibilityTopic } from "../../analysis";
 import { formatDate, formatSalary, isSavedTab, matchCategory, postingAge, stateCategory, toListJob } from "../../discovery";
+import { AI_ANALYSIS_NOT_SENT, AI_ANALYSIS_SENT, localMatchOf } from "../../localMatch";
 import Button from "../ui/Button";
+import ConfirmDialog from "../ui/ConfirmDialog";
 import { SkeletonBlock } from "../ui/LoadingSkeleton";
 import StatusBadge from "../ui/StatusBadge";
 import { postingRequirements, requirementsSummary } from "../../requirements";
@@ -27,6 +31,7 @@ import CompanyMark from "./CompanyMark";
 import Section from "./DetailSection";
 import JobActions from "./JobActions";
 import JobDescription from "./JobDescription";
+import LocalMatch from "./LocalMatch";
 import MatchScoreRing from "./MatchScoreRing";
 import PostingRequirements from "./PostingRequirements";
 import PreferenceMatch from "./PreferenceMatch";
@@ -58,7 +63,7 @@ function skipDetail(item) {
 }
 
 function reanalyzeLabel(kind) {
-  if (kind === "score-only" || kind === "none") return "Get Full Analysis";
+  if (kind === "score-only" || kind === "none") return "Get AI analysis";
   if (kind === "outdated" || kind === "unverified") return "Reanalyze";
   return "Reanalyze Job";
 }
@@ -132,6 +137,14 @@ function JobDetailsPanel({
   const age = postingAge(item.postedAt);
   // Only in a single job's details response (GET /discovered-jobs/{id}).
   const requirements = postingRequirements(job?.requirements);
+  // Phase 3E: the local match (no AI). The AI analysis is optional and
+  // shown apart from it, never mixed into it.
+  const match = localMatchOf(job);
+  const [confirming, setConfirming] = useState(false);
+  const runAnalysis = () => {
+    setConfirming(false);
+    reanalyze?.run();
+  };
 
   return (
     <article className="jd" aria-label={`${item.title || "Untitled position"} details`}>
@@ -194,8 +207,8 @@ function JobDetailsPanel({
       {tab === "live" && (
         <p className="detail-notice tone-info">
           <Info size={16} aria-hidden="true" />
-          Live preview only - this job has not been analyzed or saved. “Discover &amp; Analyze” analyzes new jobs
-          that fit your preferences (uses AI credits).
+          Live preview only - this job is not saved. “Find &amp; Save Jobs” saves new jobs and compares them with your
+          profile on this server (no AI).
         </p>
       )}
 
@@ -214,9 +227,24 @@ function JobDetailsPanel({
         </div>
       )}
 
-      {/* B. AI match summary */}
+      {/* How this job matches your profile (Phase 3E, local, no AI) */}
+      {match && (
+        <Section title="How this job matches your profile" icon={Target} collapsible={phone}>
+          <LocalMatch job={job} onOpenProfile={onEditPreferences} />
+        </Section>
+      )}
+
+      {/* B. AI analysis (optional, separate from the local match) */}
       {(isSaved || item.score !== null) && (
-        <Section title="AI Match Summary" icon={Sparkles}>
+        <Section title={match ? "AI analysis (optional)" : "AI Match Summary"} icon={Sparkles} collapsible={phone && Boolean(match)} defaultOpen={!match || !phone}>
+          {match && (
+            <p className="detail-muted ai-separate-note">
+              {item.analysis === "none"
+                ? "No AI analysis for this job. The match above does not need one. An AI analysis adds a written opinion and a score; it is optional and asks first."
+                : "Made by an AI model when it was requested. Separate from the match above, which does not use it."}
+            </p>
+          )}
+          {(!match || item.analysis !== "none") && (
           <div className="match-summary">
             <MatchScoreRing score={item.score} category={item.score === null ? category : null} />
             <div className="match-summary-text">
@@ -235,8 +263,9 @@ function JobDetailsPanel({
               )}
             </div>
           </div>
+          )}
 
-          {notice && (
+          {notice && !(match && item.analysis === "none") && (
             <p className={`detail-notice tone-${NOTICE_TONE[notice.kind] || "neutral"}`}>
               <AlertTriangle size={16} aria-hidden="true" />
               {notice.text}
@@ -251,7 +280,7 @@ function JobDetailsPanel({
 
           {isSaved && reanalyze && canReanalyze && (
             <div className="reanalyze-row">
-              <Button variant="secondary" icon={RefreshCw} onClick={reanalyze.run} disabled={reanalyze.busy}>
+              <Button variant="secondary" icon={RefreshCw} onClick={() => setConfirming(true)} disabled={reanalyze.busy}>
                 {reanalyze.busy ? "Analyzing..." : reanalyzeLabel(notice?.kind)}
               </Button>
               <span className="credit-note">
@@ -276,9 +305,9 @@ function JobDetailsPanel({
         </Section>
       )}
 
-      {/* C. Score breakdown */}
-      {isSaved && (
-        <Section title="Score Breakdown" collapsible={phone}>
+      {/* C. Score breakdown (AI) */}
+      {isSaved && (!match || item.analysis !== "none") && (
+        <Section title={match ? "AI score breakdown" : "Score Breakdown"} collapsible={phone}>
           {complete ? (
             <ScoreBreakdown breakdown={job.score_breakdown} score={item.score} />
           ) : (
@@ -287,9 +316,9 @@ function JobDetailsPanel({
         </Section>
       )}
 
-      {/* D. Skills */}
-      {isSaved && (
-        <Section title="Skills Analysis" collapsible={phone}>
+      {/* D. Skills (AI) */}
+      {isSaved && (!match || item.analysis !== "none") && (
+        <Section title={match ? "AI skills analysis" : "Skills Analysis"} collapsible={phone}>
           <SkillsAnalysis
             matching={item.matchingSkills}
             missing={item.missingSkills}
@@ -311,7 +340,8 @@ function JobDetailsPanel({
         <Section
           title="What the posting asks for"
           icon={ListChecks}
-          collapsible={phone}
+          collapsible={phone || Boolean(match)}
+          defaultOpen={!match}
           summary={requirementsSummary(requirements)}
           summaryTone="neutral"
         >
@@ -323,7 +353,7 @@ function JobDetailsPanel({
           assessed against the candidate. Phase 3C.1 shows these inside
           "What the posting asks for" when the response has them, so they
           are not shown twice. */}
-      {isSaved && item.eligibility.length > 0 && !requirements?.eligibility?.length && (
+      {isSaved && !match && item.eligibility.length > 0 && !requirements?.eligibility?.length && (
         <Section title="Eligibility stated in the posting" icon={Quote} collapsible={phone}>
           <ul className="eligibility-quotes">
             {item.eligibility.map((entry) => (
@@ -344,10 +374,12 @@ function JobDetailsPanel({
         </Section>
       )}
 
-      {/* G. Preferences */}
-      <Section title="Preference Compatibility" collapsible={phone} defaultOpen={false} summary={fitText}>
-        <PreferenceMatch fit={job?.preference_fit} onEditPreferences={onEditPreferences} />
-      </Section>
+      {/* G. Preferences (the local match above has all nine) */}
+      {!match && (
+        <Section title="Preference Compatibility" collapsible={phone} defaultOpen={false} summary={fitText}>
+          <PreferenceMatch fit={job?.preference_fit} onEditPreferences={onEditPreferences} />
+        </Section>
+      )}
 
       {/* F. Description */}
       <Section title="Job Description" collapsible={phone}>
@@ -358,6 +390,40 @@ function JobDetailsPanel({
           jobUrl={job?.job_url}
         />
       </Section>
+
+      <ConfirmDialog
+        open={confirming}
+        title="Run an AI analysis of this job?"
+        message="Optional. The match on this page does not need it."
+        confirmLabel="Run AI analysis"
+        onConfirm={runAnalysis}
+        onCancel={() => setConfirming(false)}
+      >
+        <div className="iq-ai-confirm">
+          <p className="iq-ai-cost">
+            <Sparkles size={14} aria-hidden="true" /> Uses AI credits: one request, only now. An analysis that is already up to date is
+            reused at no cost.
+          </p>
+          <div className="iq-ai-lists">
+            <div>
+              <h3>Sent to the AI</h3>
+              <ul>
+                {AI_ANALYSIS_SENT.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3>Never sent</h3>
+              <ul>
+                {AI_ANALYSIS_NOT_SENT.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </ConfirmDialog>
 
       <div className="jd-sticky-actions">
         <JobActions compact jobUrl={job?.job_url} save={save} canSave={canSave} onViewApplication={onViewApplication} />

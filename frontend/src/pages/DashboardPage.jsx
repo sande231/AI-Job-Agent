@@ -276,9 +276,11 @@ function DashboardPage({ onNavigate = () => {}, onViewJob = () => {} }) {
             icon={Sparkles}
             title="Top Recommended Jobs"
             description={
-              reviewCount > 0
-                ? `Highest match scores · ${countLabel(reviewCount, "job")} to review`
-                : "Highest match scores from your saved analyses"
+              dashboard.matching
+                ? `${countLabel(dashboard.recommended_jobs_count ?? 0, "recommended job")} · best match first · compared on this server, no AI`
+                : reviewCount > 0
+                  ? `Highest match scores · ${countLabel(reviewCount, "job")} to review`
+                  : "Highest match scores from your saved analyses"
             }
             actions={
               <Button variant="ghost" size="sm" onClick={() => onNavigate("discover")}>

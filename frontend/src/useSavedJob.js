@@ -1,5 +1,5 @@
 // One saved (discovered) job in the details panel: its latest saved
-// analysis, "Get Full Analysis" / "Reanalyze", and "Save to Applications".
+// analysis, "Get AI analysis" / "Reanalyze" (after the panel's consent dialog), and "Save to Applications".
 //
 // - Opening a job only reads GET /discovered-jobs/{id} (never the AI).
 // - The AI runs only when the user presses the reanalyze button; the

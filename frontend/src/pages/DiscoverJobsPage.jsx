@@ -19,7 +19,7 @@ import {
   TABS,
   discoverySummary,
   isSavedTab,
-  savedTabFor,
+  savedTabForJob,
   effectiveSort,
   filterJobs,
   filterOptions,
@@ -36,13 +36,13 @@ import { countLabel } from "../text";
 const SAVED_STATUSES = [...RECOMMENDED_STATUSES, ...OTHER_SAVED_STATUSES];
 
 // The saved jobs Discover Jobs lists, each with the tab it is shown in
-// (_tab). A job keeps its tab when it is saved to Applications (it stays
-// visible, marked Saved) and moves only when a reanalysis gives it the
-// status of the other tab.
+// (_tab): its local match decides (Phase 3E, see savedTabForJob). A job
+// keeps its tab when it is saved to Applications (it stays visible,
+// marked Saved) and moves only when its local match changes.
 function savedJobs(result) {
   return (result.jobs || [])
     .filter((job) => SAVED_STATUSES.includes(job.status))
-    .map((job) => ({ ...job, _tab: savedTabFor(job.status) }));
+    .map((job) => ({ ...job, _tab: savedTabForJob(job) }));
 }
 const TAB_LABELS = { recommended: "Recommended jobs", other: "Other saved jobs", live: "Live results", skipped: "Skipped jobs" };
 const TAB_NAMES = Object.fromEntries(TABS.map((entry) => [entry.id, entry.label]));
@@ -308,21 +308,22 @@ function DiscoverJobsPage({ onNavigate = () => {} }) {
   const replaceJob = (updated) => {
     const previous = recommended.jobs.find((job) => job.id === updated.id);
     const from = previous?._tab;
-    const to = savedTabFor(updated?.status);
+    const to = savedTabForJob({ ...previous, ...updated });
 
     setRecommended((current) => ({
       ...current,
       jobs: current.jobs.map((job) => (job.id === updated.id ? { ...job, ...updated, _tab: to || job._tab } : job)),
     }));
 
-    // A reanalysis can move a job between the saved tabs (for example a
-    // strong match that is now a Low match): follow it there and say so.
+    // A changed local match can move a job between the saved tabs (an AI
+    // reanalysis never does): follow it there and say so.
     if (from && to && from !== to) {
       const key = `job-${updated.id}`;
       setTab(to);
       setSelectedByTab((current) => ({ ...current, [to]: key }));
       setFiltersByTab((current) => ({ ...current, [to]: DEFAULT_FILTERS }));
-      const text = `“${updated.title || "This job"}” is now ${updated.status === "Low match" ? "a Low match" : `“${updated.status}”`} and moved to ${TAB_NAMES[to]}. Its status in Discover Jobs was updated; nothing else changed.`;
+      const label = updated.local_match?.label_text;
+      const text = `“${updated.title || "This job"}” ${label ? `is now “${label}”` : "changed"} and moved to ${TAB_NAMES[to]}. Nothing else changed.`;
       setNotice(text);
       setMoved({ key, text });
     }
@@ -409,14 +410,14 @@ function DiscoverJobsPage({ onNavigate = () => {} }) {
         <EmptyState
           icon={Sparkles}
           title="No recommended jobs yet"
-          description="“Discover & Analyze” searches live listings and analyzes new jobs against your resume. It uses AI credits - one analysis per new job."
+          description="“Find & Save Jobs” searches live listings and saves new jobs. Each one is compared with your profile on this server by fixed rules - no AI, no credits. Jobs marked Strong, Good or Worth reviewing appear here."
         />
       ),
       other: (
         <EmptyState
           icon={ListFilter}
           title="No other saved jobs"
-          description="Saved jobs that are not recommended appear here: postings without enough information to analyze, analyses with claims that could not be verified, and jobs whose new analysis is a Low match. Nothing is deleted."
+          description="Saved jobs that are not recommended appear here: Limited alignment, Preference conflict, Not enough information, and jobs with a keyword you excluded. Nothing is deleted - every job can still be opened and saved."
         />
       ),
       live: (
@@ -441,7 +442,7 @@ function DiscoverJobsPage({ onNavigate = () => {} }) {
           title={skipped === null ? "No discovery run yet" : "Nothing was skipped"}
           description={
             skipped === null
-              ? "Jobs that “Discover & Analyze” does not save - duplicates, preference conflicts, low scores - are listed here with the reason."
+              ? "Jobs that “Find & Save Jobs” does not save again - jobs already saved - are listed here with the reason."
               : "Every job found in the last run was saved."
           }
         />

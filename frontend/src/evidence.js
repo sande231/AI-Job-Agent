@@ -210,6 +210,14 @@ export function reviewBody(item, decision) {
   return { item: String(item || ""), decision };
 }
 
+// Phase 3E: leave one skill out of job matching, or bring it back.
+export function exclusionBody(skill, action) {
+  if (!["exclude", "restore"].includes(action)) throw new Error("Unknown action");
+  const name = String(skill || "").trim();
+  if (!name || name.length > 100) throw new Error("Unknown skill");
+  return { skill: name, action };
+}
+
 export function evidenceStatusMessage(evidence) {
   if (!evidence) return "";
   if (evidence.status === "no_resume") return "No resume text is saved. Upload a PDF resume in the Resume section to see what it shows.";

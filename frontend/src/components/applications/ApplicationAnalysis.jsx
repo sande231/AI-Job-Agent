@@ -3,8 +3,10 @@ import { AlertTriangle, Clock, ExternalLink } from "lucide-react";
 import { analysisCaption, analysisNotice, checkNotes } from "../../analysis";
 import { matchScore } from "../../applications";
 import { stateCategory, toListJob } from "../../discovery";
+import { localMatchOf } from "../../localMatch";
 import { useSavedJob } from "../../useSavedJob";
 import AIInsights from "../discover/AIInsights";
+import LocalMatch from "../discover/LocalMatch";
 import MatchScoreRing from "../discover/MatchScoreRing";
 import ScoreBreakdown from "../discover/ScoreBreakdown";
 import SkillsAnalysis from "../discover/SkillsAnalysis";
@@ -53,9 +55,27 @@ function LinkedAnalysis({ jobId, onViewAnalysis }) {
   const caption = analysisCaption(job);
   const category = stateCategory(item.state, item.score);
   const complete = item.analysis === "complete";
+  // Phase 3E: the local match comes first; the AI analysis is optional
+  // and shown apart from it. Neither ever changes the application.
+  const match = localMatchOf(job);
 
   return (
     <div className="app-analysis is-compact">
+      {match && (
+        <>
+          <div className="lm-head">
+            <span className={`match-label-pill is-large tone-${match.tone}`}>{match.labelText}</span>
+            <p className="lm-help">{[match.coverageText, match.conflicts.length ? `Conflicts with: ${match.conflicts.join(", ")}` : ""].filter(Boolean).join(" · ")}</p>
+          </div>
+          <Disclosure title="How this job matches your profile" summary="Requirements, evidence, preferences">
+            <LocalMatch job={job} />
+          </Disclosure>
+          <h4 className="lm-subtitle">AI analysis (optional)</h4>
+        </>
+      )}
+      {match && item.analysis === "none" ? (
+        <p className="detail-muted">No AI analysis for this job. The match above does not need one.</p>
+      ) : (
       <div className="match-summary">
         <MatchScoreRing score={item.score} category={item.score === null ? category : null} size={56} stroke={6} />
         <div className="match-summary-text">
@@ -68,6 +88,7 @@ function LinkedAnalysis({ jobId, onViewAnalysis }) {
           )}
         </div>
       </div>
+      )}
 
       {notice && (
         <p className={`detail-notice tone-${NOTICE_TONE[notice.kind] || "neutral"}`}>
@@ -88,6 +109,7 @@ function LinkedAnalysis({ jobId, onViewAnalysis }) {
         </Disclosure>
       )}
 
+      {!(match && item.analysis === "none") && (
       <Disclosure
         title="Skills"
         summary={complete ? `${item.matchingSkills.length} matching · ${item.missingSkills.length} missing` : "Not available"}
@@ -100,6 +122,7 @@ function LinkedAnalysis({ jobId, onViewAnalysis }) {
           unverified={item.unverifiedClaims}
         />
       </Disclosure>
+      )}
 
       {complete && (
         <Disclosure title="AI insights" summary="Recommendation, strengths, gaps">
@@ -109,7 +132,7 @@ function LinkedAnalysis({ jobId, onViewAnalysis }) {
 
       {onViewAnalysis && (
         <Button size="sm" variant="secondary" icon={ExternalLink} onClick={onViewAnalysis}>
-          Open full analysis
+          {match ? "Open job details" : "Open full analysis"}
         </Button>
       )}
     </div>

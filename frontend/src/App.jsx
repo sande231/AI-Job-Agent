@@ -11,15 +11,17 @@ import {
 } from "./api";
 
 import DashboardPage from "./pages/DashboardPage";
-import DiscoverJobsPage from "./pages/DiscoverJobsPage";
 import ApplicationsPage from "./pages/ApplicationsPage";
-import JobDetailsPage from "./pages/JobDetailsPage";
-import PreparationPage from "./pages/PreparationPage";
 import { recall, remember, restoreScroll } from "./pageMemory";
 import { confirmLeave } from "./unsavedChanges";
 import LoadingSkeleton from "./components/ui/LoadingSkeleton";
 
 // Loaded when first opened (keeps the first download small).
+// Loaded when first opened (Phase 3E moved Discover, job details and
+// preparation here, to keep the first download small).
+const DiscoverJobsPage = lazy(() => import("./pages/DiscoverJobsPage"));
+const JobDetailsPage = lazy(() => import("./pages/JobDetailsPage"));
+const PreparationPage = lazy(() => import("./pages/PreparationPage"));
 const InterviewsPage = lazy(() => import("./pages/InterviewsPage"));
 const InterviewPrepPage = lazy(() => import("./pages/InterviewPrepPage"));
 const ProfilePage = lazy(() => import("./pages/ProfilePage"));

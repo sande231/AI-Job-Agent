@@ -428,17 +428,22 @@ export const EXPERIENCE_LEVELS = [
   { value: "senior", label: "Senior" },
 ];
 
-// What each preference really does today (services/job_preferences.py).
+// What each preference really does today (search: services/job_preferences.py;
+// matching: services/job_matching.py, Phase 3E). Matching runs on this
+// server without AI; preferences are never sent to the AI. "Requirement"
+// preferences give a job the label "Preference conflict" when the
+// posting clearly conflicts; the others only change the order. No job
+// is ever hidden or deleted because of a preference.
 export const PREFERENCE_USE = {
-  preferred_job_titles: { tone: "used", text: "Used by Discover: each title is searched (up to the search limit). With none, default internship searches are used." },
-  employment_types: { tone: "used", text: "Used by Discover: Internship only adds \"intern\" to each searched title; Full-time only asks for full-time jobs and leaves internships out; both or neither: no filter. Also shown as a fit check on results." },
-  preferred_locations: { tone: "used", text: "Used by Discover: each location is searched and checked on results." },
-  work_arrangements: { tone: "used", text: "Used by Discover: Remote adds a remote search; a job whose posting names only an arrangement you did not choose is skipped before any AI analysis." },
-  preferred_industries: { tone: "used", text: "Shown as a fit check on job results. Does not change the search." },
-  experience_level: { tone: "saved", text: "Saved for your reference. Not used by Discover or matching yet." },
-  preferred_technologies: { tone: "saved", text: "Saved for your reference. Not used by Discover or matching yet." },
-  excluded_keywords: { tone: "saved", text: "Saved for your reference. Jobs are not filtered by these yet." },
-  career_areas: { tone: "saved", text: "Saved for your reference. Not used by Discover or matching yet." },
+  preferred_job_titles: { tone: "used", text: "Searched by Discover (up to the search limit; with none, default internship searches). In matching, a job whose title is one of these comes earlier in the list." },
+  employment_types: { tone: "used", text: "Searched by Discover: Internship only adds \"intern\" to each searched title; Full-time only asks for full-time jobs and leaves internships out; both or neither: no filter. In matching, a requirement: a posting that clearly says another type is marked \"Preference conflict\" (still shown)." },
+  preferred_locations: { tone: "used", text: "Searched by Discover. In matching, a requirement: a job clearly elsewhere is marked \"Preference conflict\" (still shown). Remote jobs limited to a place are checked against it." },
+  work_arrangements: { tone: "used", text: "Remote adds a remote search. In matching, a requirement: a posting that names only an arrangement you did not choose is marked \"Preference conflict\" - it is saved and shown, never skipped." },
+  preferred_industries: { tone: "used", text: "In matching, only changes the order: a job in one of these industries comes earlier. Does not change the search." },
+  experience_level: { tone: "used", text: "In matching, a requirement: a job clearly above your level is marked \"Preference conflict\" (still shown). Internships stay open to experienced people." },
+  preferred_technologies: { tone: "used", text: "In matching, only changes the order: a job that asks for one of these comes earlier." },
+  excluded_keywords: { tone: "used", text: "In matching, a job whose title or description contains one of these is moved to \"Other saved\" and marked - never deleted, and you can still open it." },
+  career_areas: { tone: "used", text: "In matching, the career areas you are aiming for. They take priority over the areas your resume suggests, so a career change is respected." },
 };
 
 // ---------------------------------------------------------------- resume
@@ -613,7 +618,7 @@ export const PRIVACY_FACTS = {
     "Headline, summary, education, skills, experience, projects, certifications and spoken languages.",
   ],
   aiActions: [
-    "Job match analysis on Discover (and re-analysis)",
+    "AI job analysis on Discover - only when you press it and confirm (job matching itself never uses AI)",
     "Application materials, cover letters and answer suggestions",
     "Interview questions with suggested answers",
     "Professional summary suggestion on this page",

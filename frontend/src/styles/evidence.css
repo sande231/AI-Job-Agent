@@ -524,3 +524,22 @@
   display: block;
   font-size: var(--text-sm);
 }
+
+/* Phase 3E: matching controls in Resume understanding. */
+.evidence-support.support-excluded {
+  border-color: var(--color-border);
+  background: var(--color-subtle);
+  color: var(--color-text-secondary);
+}
+
+.evidence-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-top: 4px;
+}
+
+.evidence-quotes li.is-ignored .evidence-quote {
+  opacity: 0.6;
+}
