@@ -73,7 +73,14 @@ test("3E: Recommended holds Strong, Good and Worth reviewing jobs without an exc
   const excluded = byTitle("Web Developer Intern (Commission Only)");
   assert.equal(localMatchOf(excluded).label, "review", "keeps its label");
   assert.equal(localTabFor(excluded), "other", "but is not recommended");
-  assert.equal(localTabFor(byTitle("Software Engineering Intern", "Lone Star Labs")), "other", "a preference conflict is not hidden, only not recommended");
+  // Phase 3F (Decision 2): a flexible preference conflict no longer
+  // decides the tab; it lowers the job's place instead. (Rules 3e.1 moved
+  // this job to Other.) A strict filter still keeps a job out of
+  // Recommended, and nothing is dropped.
+  const conflict = byTitle("Software Engineering Intern", "Lone Star Labs");
+  assert.ok(localMatchOf(conflict).flexibleConflicts.length > 0, "the conflict is still reported");
+  assert.equal(localTabFor(conflict), "recommended", "a flexible conflict is not hidden");
+  assert.equal(localTabFor(byTitle("Payroll Clerk")), "other", "a strict filter keeps it out of Recommended");
   // The Dashboard's top jobs are exactly the Recommended tab in Best match order.
   const best = sortJobs(recommended, "best").map((job) => job.id);
   assert.deepEqual(fixture.dashboard.top_discovered_jobs.map((job) => job.id), best.slice(0, 5));
@@ -113,16 +120,21 @@ test("3E: filters by label, career area, level, technology, conflicts and exclud
   const options = filterOptions(all);
   assert.deepEqual(options.labels.map((entry) => entry.value), LABEL_ORDER.filter((label) => all.some((job) => job.match.label === label)));
   assert.equal(options.labels.reduce((sum, entry) => sum + entry.count, 0), all.length);
-  assert.equal(options.excludedCount, 1);
+  // Phase 3F: the excluded keyword job plus the two the fixture's strict
+  // employment type filters out (Payroll Clerk, Senior Software Engineer).
+  assert.equal(options.excludedCount, 3);
   assert.ok(options.conflictCount >= 2);
   assert.ok(options.careerAreas.some((entry) => entry.value === "Backend development"));
   assert.ok(options.levels.some((entry) => entry.value === "Internship or student"));
   assert.ok(options.skills.includes("Python"), "technologies come from the posting, not the AI");
 
   const only = (patch) => filterJobs(all, { ...DEFAULT_FILTERS, ...patch }).map((job) => job.title);
-  assert.deepEqual(only({ labels: ["preference_conflict"] }), ["Software Engineering Intern"]);
-  assert.deepEqual(only({ excluded: "only" }), ["Web Developer Intern (Commission Only)"]);
-  assert.ok(!only({ excluded: "hide" }).includes("Web Developer Intern (Commission Only)"));
+  // Phase 3F: the label is the technical one; preferences are shown apart.
+  assert.deepEqual(only({ labels: ["strong"] }), ["Software Engineering Intern", "Software Engineering Intern"]);
+  assert.deepEqual(only({ excluded: "only" }).sort(), ["Payroll Clerk", "Senior Software Engineer", "Web Developer Intern (Commission Only)"]);
+  for (const title of ["Web Developer Intern (Commission Only)", "Payroll Clerk", "Senior Software Engineer"]) {
+    assert.ok(!only({ excluded: "hide" }).includes(title), title);
+  }
   assert.ok(only({ preference: "conflicts" }).every((title) => all.find((job) => job.title === title).conflicts.length > 0));
   assert.deepEqual(only({ skills: ["Tableau"] }), ["Data Analyst Intern"]);
   assert.ok(only({ levels: ["Senior"] }).every((title) => title === "Senior Software Engineer"));
@@ -130,7 +142,7 @@ test("3E: filters by label, career area, level, technology, conflicts and exclud
   assert.equal(filterJobs(all, DEFAULT_FILTERS).length, all.length, "no filter removes nothing");
 
   const chips = activeFilterChips({ ...DEFAULT_FILTERS, labels: ["strong"], needsReview: true, excluded: "only", preference: "conflicts" });
-  assert.deepEqual(chips.map((chip) => chip.label), ["Strong alignment", "Needs review", "Excluded by your keywords", "Preference conflicts"]);
+  assert.deepEqual(chips.map((chip) => chip.label), ["Strong alignment", "Needs review", "Filtered out", "Preference conflicts"]);
   for (const chip of chips) {
     assert.equal(activeFilterChips(chip.clear({ ...DEFAULT_FILTERS, labels: ["strong"], needsReview: true, excluded: "only", preference: "conflicts" })).length, 3);
   }
@@ -185,8 +197,13 @@ test("3E: a list row shows the label and the facts, never an AI percentage", asy
 
   const [excluded] = toListJobs([byTitle("Web Developer Intern (Commission Only)")], "other");
   assert.match(text(renderToHtml(JobListItem, { job: excluded, selected: false, onSelect: noop })), /Contains a keyword you excluded: “commission only”/);
-  const [conflict] = toListJobs([byTitle("Software Engineering Intern", "Lone Star Labs")], "other");
-  assert.match(text(renderToHtml(JobListItem, { job: conflict, selected: false, onSelect: noop })), /Conflicts: Work arrangement, Locations Preference conflict/);
+  // Phase 3F: the label is about skills and experience; the conflict is
+  // its own line (rules 3e.1 put "Preference conflict" in the label).
+  const [conflict] = toListJobs([byTitle("Software Engineering Intern", "Lone Star Labs")], "recommended");
+  const conflictRow = text(renderToHtml(JobListItem, { job: conflict, selected: false, onSelect: noop }));
+  assert.match(conflictRow, /Conflicts: Work arrangement, Locations/);
+  assert.match(conflictRow, /Strong alignment/);
+  assert.doesNotMatch(conflictRow, /Preference conflict/);
   const [payroll] = toListJobs([byTitle("Payroll Clerk")], "other");
   assert.doesNotMatch(text(renderToHtml(JobListItem, { job: payroll, selected: false, onSelect: noop })), /88/, "the AI score is not on the card");
 });
@@ -202,17 +219,23 @@ test("3E: job details explain the match, keep the AI analysis apart and ask befo
   assert.match(html, /The posting says Experience with Flask or Django Flask: Verified match Django: Related skill \(through Flask\)/);
   assert.match(html, /Project · Course Planner · Flask Built a Flask web app in Python that stores plans in PostgreSQL/);
   assert.match(html, /Your preferences/);
-  assert.match(html, /AI analysis \(optional\)/);
-  assert.match(html, /No AI analysis for this job/);
-  assert.match(html, /Get AI analysis/);
+  // Phase 3F (Decision 3): the one-step "AI analysis (optional)" section
+  // is replaced by optional AI career insights, loaded only for this job
+  // and asking before any request (its dialog starts closed).
+  assert.match(html, /Optional AI career insights/);
+  assert.doesNotMatch(html, /Get AI analysis|AI analysis \(optional\)/);
   assert.match(html, /not a prediction of an interview or an offer/);
-  assert.doesNotMatch(html, /Preference Compatibility|AI score breakdown|Run an AI analysis of this job\?/, "old fit view replaced; dialog closed");
-  const source = read("./components/discover/JobDetailsPanel.jsx");
-  assert.doesNotMatch(source, /onClick=\{reanalyze\.run\}/, "the button opens the dialog first");
-  assert.match(source, /title="Run an AI analysis of this job\?"/);
+  assert.doesNotMatch(html, /Preference Compatibility|AI score breakdown|Get AI career insights for this job\?/, "old fit view replaced; dialog closed");
+  const source = read("./components/discover/CareerInsights.jsx");
+  assert.match(source, /onClick=\{\(\) => setConfirming\("new"\)\}/, "the button opens the dialog first");
+  assert.match(source, /"Get AI career insights for this job\?"/);
+  assert.match(read("./components/discover/JobDetailsPanel.jsx"), /lazy\(\(\) => import\("\.\/CareerInsights"\)\)/);
 
-  const conflict = text(renderToHtml(Panel, { job: detailOf(byTitle("Software Engineering Intern", "Lone Star Labs")), tab: "other", reanalyze: idle }));
-  assert.match(conflict, /On skills and experience alone: Strong alignment/);
+  // Phase 3F: the label is about skills and experience; the conflict is
+  // reported beside it and explains the lower place.
+  const conflict = text(renderToHtml(Panel, { job: detailOf(byTitle("Software Engineering Intern", "Lone Star Labs")), tab: "recommended", reanalyze: idle }));
+  assert.match(conflict, /Skills and experience Strong alignment Your preferences 2 preference conflicts/);
+  assert.match(conflict, /so it is ranked 2 steps lower than its qualifications alone would place it/);
   const data = text(renderToHtml(Panel, { job: detailOf(byTitle("Data Analyst Intern")), tab: "other", reanalyze: idle }));
   assert.match(data, /limited to Maryland by the posting. Only you know whether that includes you/);
   assert.match(data, /Quoted only. It never changes the label/);
@@ -274,9 +297,14 @@ test("3E: Profile helper text and pages say matching needs no AI", () => {
   assert.match(app, /lazy\(\(\) => import\("\.\/pages\/DiscoverJobsPage"\)\)/, "Discover loads on first open");
 });
 
-test("3E: on phones a saved AI analysis opens with its note; only an empty AI section starts closed", () => {
+// Phase 3F: an earlier AI analysis is historical and read-only; it is never
+// shown without its note and never mixed into the local comparison.
+test("3E: an earlier AI analysis stays readable, with its note, apart from the local match", () => {
   const panel = read("./components/discover/JobDetailsPanel.jsx");
-  const section = panel.match(/<Section title=\{match \? "AI analysis \(optional\)"[^>]*>/)?.[0] || "";
-  assert.match(section, /collapsible=\{phone && Boolean\(match\)\}/);
-  assert.match(section, /defaultOpen=\{!match \|\| !phone \|\| item\.analysis !== "none"\}/, "an old score is never shown without its note");
+  const start = panel.indexOf('<Section title="Earlier AI analysis (historical)"');
+  assert.ok(start > 0);
+  const section = panel.slice(start, panel.indexOf("</Section>", start));
+  assert.match(section, /Kept as it was and never updated/);
+  assert.match(section, /\{notice && \(/, "an old score is never shown without its note");
+  assert.match(panel, /const historical = isSaved && Boolean\(match\) && item\.analysis !== "none";/);
 });

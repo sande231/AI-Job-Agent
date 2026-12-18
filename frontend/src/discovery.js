@@ -286,7 +286,8 @@ export function filterOptions(jobs) {
     levels: byFrequency(matched.map((job) => job.match.level.job).filter(Boolean)).map((entry) => ({ value: entry.name, label: entry.name, count: entry.count })),
     reviewCount: matched.filter((job) => job.match.needsReview).length,
     conflictCount: list.filter((job) => job.conflicts.length > 0).length,
-    excludedCount: matched.filter((job) => job.match.excluded).length,
+    // Phase 3F: out of the main list - an excluded keyword or a strict preference.
+    excludedCount: matched.filter((job) => job.match.excluded || job.match.filtered).length,
     locations: byFrequency(list.map((job) => job.location).filter(Boolean)).map((entry) => entry.name).sort((a, b) => a.localeCompare(b)),
     arrangements: ARRANGEMENTS.filter((value) => list.some((job) => job.arrangements.includes(value))),
     employment: EMPLOYMENT_TYPES.filter((value) => list.some((job) => job.employment === value)),
@@ -322,8 +323,8 @@ export function filterJobs(jobs, filters = DEFAULT_FILTERS) {
     if (f.careerAreas.length && !(job.match && job.match.career.areas.some((area) => f.careerAreas.includes(area)))) return false;
     if (f.levels.length && !(job.match && f.levels.includes(job.match.level.job))) return false;
     if (f.needsReview && !job.match?.needsReview) return false;
-    if (f.excluded === "hide" && job.match?.excluded) return false;
-    if (f.excluded === "only" && !job.match?.excluded) return false;
+    if (f.excluded === "hide" && (job.match?.excluded || job.match?.filtered)) return false;
+    if (f.excluded === "only" && !(job.match?.excluded || job.match?.filtered)) return false;
     if (f.preference === "all-match" && (job.fit.length === 0 || job.fit.some((item) => item.status !== "match"))) return false;
     if (f.skills.length && !f.skills.every((skill) => job.skills.some((name) => sameText(name, skill)))) return false;
     return true;
@@ -347,8 +348,8 @@ export function activeFilterChips(filters = DEFAULT_FILTERS) {
   for (const value of f.careerAreas) chips.push({ key: `area-${value}`, label: value, clear: without("careerAreas", value) });
   for (const value of f.levels) chips.push({ key: `level-${value}`, label: value, clear: without("levels", value) });
   if (f.needsReview) chips.push({ key: "review", label: "Needs review", clear: (c) => ({ ...c, needsReview: false }) });
-  if (f.excluded === "hide") chips.push({ key: "excluded", label: "Hide excluded", clear: (c) => ({ ...c, excluded: "any" }) });
-  if (f.excluded === "only") chips.push({ key: "excluded", label: "Excluded by your keywords", clear: (c) => ({ ...c, excluded: "any" }) });
+  if (f.excluded === "hide") chips.push({ key: "excluded", label: "Hide filtered out", clear: (c) => ({ ...c, excluded: "any" }) });
+  if (f.excluded === "only") chips.push({ key: "excluded", label: "Filtered out", clear: (c) => ({ ...c, excluded: "any" }) });
   if (f.minMatch > 0) chips.push({ key: "minMatch", label: `AI score ${f.minMatch}+`, clear: (c) => ({ ...c, minMatch: 0 }) });
   for (const value of f.statuses) chips.push({ key: `status-${value}`, label: `Status: ${value}`, clear: without("statuses", value) });
   if (f.preference === "no-conflicts") chips.push({ key: "pref", label: "No preference conflicts", clear: (c) => ({ ...c, preference: "any" }) });
@@ -591,4 +592,13 @@ export function preferenceSummary(profile) {
     const values = uniqueSkills(profile[key]);
     return values.length ? [{ key, label, values }] : [];
   });
+}
+
+// Which ends of a horizontally scrolled row hide content (1px tolerance
+// for rounding). Used by the Discover tabs (Phase 3F, visual review item 1).
+export function overflowSides({ scrollLeft, scrollWidth, clientWidth }) {
+  return {
+    before: scrollLeft > 1,
+    after: scrollLeft + clientWidth < scrollWidth - 1,
+  };
 }

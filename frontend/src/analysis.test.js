@@ -24,10 +24,14 @@ test("no notice for a complete, current analysis", () => {
   assert.equal(analysisNotice(null), null);
 });
 
-test("score-only and missing analyses say so (and mention the cost)", () => {
+// Phase 3F (Decision 3): the notices no longer offer reanalysis (so they
+// no longer quote its cost); they say the earlier result is kept as it was.
+test("score-only and missing analyses say so, without offering reanalysis", () => {
   const scoreOnly = analysisNotice({ analysis_status: "score_only", match_score: 60 });
   assert.equal(scoreOnly.kind, "score-only");
-  assert.match(scoreOnly.text, /OpenAI request/);
+  assert.match(scoreOnly.text, /Only a match score was saved/);
+  assert.doesNotMatch(scoreOnly.text, /Reanalyze/);
+  assert.match(analysisNotice({ analysis_status: "none" }).text, /ask before any request/);
 
   assert.equal(analysisNotice({ analysis_status: "none" }).kind, "none");
 });
@@ -55,7 +59,9 @@ test("a profile edit marks the analysis as possibly outdated", () => {
 
   assert.equal(notice.kind, "outdated");
   assert.match(notice.text, /Your profile \(skills, experience or other details\) has changed since this analysis/);
-  assert.match(notice.text, /Reanalyze to update it/);
+  // Phase 3F (Decision 3): kept for reference, no longer offered for reanalysis.
+  assert.match(notice.text, /no longer updated/);
+  assert.doesNotMatch(notice.text, /Reanalyze/);
 });
 
 test("older complete analysis without a date has an unknown age", () => {

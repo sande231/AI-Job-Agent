@@ -1286,3 +1286,25 @@
     font-size: var(--text-lg);
   }
 }
+
+/* Phase 3F: how a job preference is used (flexible or strict). */
+.profile-field-mode {
+  display: block;
+  flex-basis: 100%;
+  margin-top: 2px;
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+}
+
+.profile-field-mode-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.profile-field-mode-edit label {
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}

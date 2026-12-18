@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { AlertCircle, ListFilter, Radar, SearchX, Sparkles, SkipForward } from "lucide-react";
+import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { AlertCircle, Filter, ListFilter, Radar, SearchX, Sparkles, SkipForward } from "lucide-react";
 
 import { apiRequest, getErrorMessage, isHttpStatus } from "../api";
 import DiscoverySummary from "../components/discover/DiscoverySummary";
@@ -29,9 +29,13 @@ import {
   toListJobs,
 } from "../discovery";
 import { getDiscoveryState, saveDiscoveryState } from "../discoveryStore";
+import { isFilteredOut } from "../localMatch";
 import { WIDE_QUERY, useMediaQuery } from "../useMediaQuery";
 import { planSummary } from "../preferences";
 import { countLabel } from "../text";
+
+// Phase 3F: local trends load only when opened.
+const JobTrendsDrawer = lazy(() => import("../components/discover/JobTrendsDrawer"));
 
 const SAVED_STATUSES = [...RECOMMENDED_STATUSES, ...OTHER_SAVED_STATUSES];
 
@@ -87,13 +91,14 @@ function revealRow(container, key) {
 // Results / Skipped) with local search, filters and sorting, and the
 // selected job's details. Searching, filtering, sorting and opening a
 // job never call the AI; only "Discover & Analyze" and the details
-// panel's reanalyze button do, and both say so.
-function DiscoverJobsPage({ onNavigate = () => {} }) {
+// panel's optional AI career insights (after asking) do, and both say so.
+function DiscoverJobsPage({ onNavigate = () => {}, onOpenInterviewPrep }) {
   // Where the user left this page (see discoveryStore.js).
   const [initial] = useState(getDiscoveryState);
 
   const [tab, setTab] = useState(initial.tab);
   const [filtersByTab, setFiltersByTab] = useState(initial.filters);
+  const [trendsOpen, setTrendsOpen] = useState(false);
   const [sortByTab, setSortByTab] = useState(initial.sort);
   const [selectedByTab, setSelectedByTab] = useState(initial.selected);
   const [mobileView, setMobileView] = useState(initial.mobileView);
@@ -333,6 +338,14 @@ function DiscoverJobsPage({ onNavigate = () => {} }) {
     setRecommended((current) => ({ ...current, jobs: current.jobs.filter((job) => job.id !== removed.id) }));
   };
 
+  // Phase 3F (Decision 2): jobs left out by a strict preference or an
+  // excluded keyword are kept under Other saved; one step shows them.
+  const viewFilteredOut = () => {
+    setTab("other");
+    setMobileView("list");
+    setFiltersByTab((current) => ({ ...current, other: { ...DEFAULT_FILTERS, excluded: "only" } }));
+  };
+
   const openSaved = (id) => {
     const key = `job-${id}`;
     const target = recommended.jobs.find((job) => job.id === id)?._tab || "recommended";
@@ -417,7 +430,7 @@ function DiscoverJobsPage({ onNavigate = () => {} }) {
         <EmptyState
           icon={ListFilter}
           title="No other saved jobs"
-          description="Saved jobs that are not recommended appear here: Limited alignment, Preference conflict, Not enough information, and jobs with a keyword you excluded. Nothing is deleted - every job can still be opened and saved."
+          description="Saved jobs that are not recommended appear here: Limited alignment, Not enough information, and jobs filtered out by a strict preference or a keyword you excluded. Nothing is deleted - every job can still be opened and saved."
         />
       ),
       live: (
@@ -491,6 +504,7 @@ function DiscoverJobsPage({ onNavigate = () => {} }) {
         onBack={backToResults}
         backLabel="Back to results"
         onEditPreferences={() => onNavigate("profile")}
+        onOpenInterviews={onOpenInterviewPrep}
       />
     );
   } else if (selected) {
@@ -508,12 +522,14 @@ function DiscoverJobsPage({ onNavigate = () => {} }) {
   }
 
   const showWorkspace = !(isSavedTab(tab) && recommended.status !== "ready") && all.length > 0;
+  const filteredOutCount = lists.other.filter((job) => isFilteredOut(job.match)).length;
 
   return (
     <div className={`discover-page is-${mobileView}`}>
       <DiscoverySummary
         preferences={preferences}
         onEditPreferences={() => onNavigate("profile")}
+        onOpenTrends={() => setTrendsOpen(true)}
         onPreview={previewLiveJobs}
         onDiscover={discoverAndAnalyze}
         previewing={busy === "preview"}
@@ -529,6 +545,23 @@ function DiscoverJobsPage({ onNavigate = () => {} }) {
       <div className={`discover-workspace${showWorkspace ? "" : " is-empty"}`}>
         <div className="discover-list-pane">
           <DiscoveryTabs active={tab} counts={counts} onChange={changeTab} />
+          {tab === "recommended" && recommended.status === "ready" && filteredOutCount > 0 && (
+            <div className="filtered-out-note" role="note">
+              <Filter size={15} aria-hidden="true" />
+              <span>
+                {countLabel(filteredOutCount, "saved job is", "saved jobs are")} filtered out by a strict preference or an excluded keyword -
+                kept, not deleted.
+              </span>
+              <span className="filtered-out-actions">
+                <Button size="sm" variant="ghost" onClick={viewFilteredOut}>
+                  View filtered-out jobs
+                </Button>
+                <Button size="sm" variant="ghost" onClick={() => onNavigate("profile")}>
+                  Change preferences
+                </Button>
+              </span>
+            </div>
+          )}
           {all.length > 0 && (
             <DiscoveryToolbar
               filters={filters}
@@ -578,6 +611,17 @@ function DiscoverJobsPage({ onNavigate = () => {} }) {
         onChange={setFilters}
         shown={visible.length}
       />
+      {trendsOpen && (
+        <Suspense fallback={null}>
+          <JobTrendsDrawer
+            open={trendsOpen}
+            onClose={() => setTrendsOpen(false)}
+            currentIds={isSavedTab(tab) ? visible.map((job) => job.id).filter((id) => id !== null && id !== undefined) : []}
+            currentLabel={isSavedTab(tab) ? `The jobs listed now (${TAB_NAMES[tab]})` : "The jobs listed now (saved tabs only)"}
+            careerAreas={filterOptions(recommended.jobs.length ? toListJobs(recommended.jobs, "recommended") : []).careerAreas.map((entry) => entry.value)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

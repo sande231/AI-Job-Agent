@@ -158,7 +158,7 @@ function App() {
     switch (activePage) {
       case "discover":
         return (
-          <DiscoverJobsPage onNavigate={navigate} />
+          <DiscoverJobsPage onNavigate={navigate} onOpenInterviewPrep={openInterviewPrep} />
         );
 
       case "job-details":
@@ -172,6 +172,7 @@ function App() {
             }}
             allowSave={!["applications", "preparation", "interview-prep"].includes(detailsOrigin)}
             onNavigate={navigate}
+            onOpenInterviewPrep={openInterviewPrep}
           />
         );
 

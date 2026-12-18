@@ -59,9 +59,9 @@ function JobFilters({ filters, options, onChange }) {
             )}
             {options.excludedCount > 0 &&
               [
-                ["any", "Show jobs with an excluded keyword"],
-                ["hide", "Hide jobs with an excluded keyword"],
-                ["only", "Only jobs with an excluded keyword"],
+                ["any", "Show filtered-out jobs (strict preferences or excluded keywords)"],
+                ["hide", "Hide filtered-out jobs"],
+                ["only", "Only filtered-out jobs"],
               ].map(([value, label]) => (
                 <label key={value} className={`filter-option${(filters.excluded || "any") === value ? " is-checked" : ""}`}>
                   <input type="radio" name="excluded-filter" checked={(filters.excluded || "any") === value} onChange={() => set({ excluded: value })} />

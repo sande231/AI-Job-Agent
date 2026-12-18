@@ -1,30 +1,39 @@
-// Phase 3E: the local match (backend services/job_matching.py, rules
-// 3e.1) - how a saved job compares with the profile, worked out on the
+// Phase 3E/3F: the local match (backend services/job_matching.py, rules
+// 3f.1) - how a saved job compares with the profile, worked out on the
 // server by fixed rules, without the AI. Display helpers only: nothing
 // here calls the backend, and nothing is recalculated or guessed. A
 // label is not a probability of an interview or an offer.
+//
+// Phase 3F: the label describes skills and experience only. Preferences
+// are a separate dimension: a flexible conflict ranks the job lower and
+// is named; a strict one ("Only show") filters it out of the main list
+// (kept, never deleted).
 
-// Label definitions: docs/PHASE3E_RANKING_POLICY.md.
+// Label definitions: docs/PHASE3E_RANKING_POLICY.md. The help text is a
+// definition, never a claim about one job: the job's own summary comes
+// from its structured results (local_match.explanation).
 export const MATCH_LABELS = {
   strong: {
     text: "Strong alignment",
     tone: "success",
-    help: "Every required skill the posting names is matched, at least half of them shown in your work, projects or studies, in one of your career areas, with no gap found.",
+    help: "On skills and experience: every required skill the posting names is matched, at least half of them shown in your work, projects or studies, in one of your career areas.",
   },
   good: {
     text: "Good alignment",
     tone: "info",
-    help: "Most of what the posting asks for is matched, in one of your career areas or a related one, with no gap found.",
+    help: "On skills and experience: most of what the posting asks for is matched, in one of your career areas or a related one.",
   },
   review: {
     text: "Worth reviewing",
     tone: "neutral",
-    help: "Some of what the posting asks for is matched. Worth a look - read the details before deciding.",
+    help: "Some of what the posting asks for is matched. Read the details before deciding.",
   },
+  // Rules 3e.1 only (an older backend); Phase 3F keeps the skills label
+  // and names the conflict separately.
   preference_conflict: {
     text: "Preference conflict",
     tone: "warning",
-    help: "Your skills align, but the job conflicts with a preference you set (work arrangement, location, employment type or level). Shown, never hidden.",
+    help: "Your skills align, but the job conflicts with a preference you set. Shown, never hidden.",
   },
   limited: {
     text: "Limited alignment",
@@ -41,8 +50,8 @@ export const MATCH_LABELS = {
 export const LABEL_ORDER = ["strong", "good", "review", "preference_conflict", "limited", "insufficient"];
 
 // Recommended (Discover's first tab, Dashboard's top jobs): these
-// labels, not excluded by a keyword. Everything else stays in "Other
-// saved" - nothing is removed.
+// labels, not excluded by a keyword and not filtered out by a strict
+// preference. Everything else stays in "Other saved" - nothing is removed.
 export const RECOMMENDED_LABELS = ["strong", "good", "review"];
 
 // Requirement outcomes (backend OUTCOME_LABELS).
@@ -146,6 +155,13 @@ export function localMatchOf(raw) {
     level: { status: match.level?.status || "unknown", job: text(match.level?.job) },
     conflicts: list(match.preference_conflicts).map((key) => PREFERENCE_NAME[key] || key),
     conflictKeys: list(match.preference_conflicts),
+    // Phase 3F: strict filters (out of the main list) and flexible conflicts (ranked lower).
+    filtered: match.filtered === true,
+    filteredBy: list(match.filtered_by).map((key) => PREFERENCE_NAME[key] || key),
+    flexibleConflicts: list(match.flexible_conflicts).map((key) => PREFERENCE_NAME[key] || key),
+    warnedBy: list(match.warned_by).map((item) => text(item?.word)).filter(Boolean),
+    explanation: match.explanation && typeof match.explanation === "object" ? match.explanation : null,
+    guidance: match.guidance && typeof match.guidance === "object" ? match.guidance : null,
     softMismatches: list(match.soft_preference_mismatches).map((key) => PREFERENCE_NAME[key] || key),
     needsReview: count(match.review) > 0,
     reasons: list(match.reasons).map(text).filter(Boolean),
@@ -161,7 +177,19 @@ export function localMatchOf(raw) {
 }
 
 export function isRecommended(match) {
-  return Boolean(match) && !match.excluded && RECOMMENDED_LABELS.includes(match.label);
+  return Boolean(match) && !match.excluded && !match.filtered && RECOMMENDED_LABELS.includes(match.label);
+}
+
+// Out of the main list: an excluded keyword or a strict preference.
+export function isFilteredOut(match) {
+  return Boolean(match) && (match.excluded || match.filtered);
+}
+
+// "Strict: Work arrangement" / "Contains “commission only”" - why a job is filtered out.
+export function filteredText(match) {
+  if (!match) return "";
+  if (match.filtered) return `Filtered out by your strict ${match.filteredBy.join(", ").toLowerCase()} preference`;
+  return match.excluded ? excludedText(match) : "";
 }
 
 // The saved-jobs tab of a job with a local match.
@@ -174,7 +202,7 @@ export function localTabFor(raw) {
 export function matchSummaryText(match) {
   if (!match) return "";
   const parts = [match.labelText, match.coverageText];
-  if (match.excluded) parts.push(excludedText(match));
+  if (match.excluded || match.filtered) parts.push(filteredText(match));
   else if (match.conflicts.length) parts.push(`Conflicts with: ${match.conflicts.join(", ")}`);
   return parts.filter(Boolean).join(". ");
 }
@@ -271,8 +299,56 @@ export function labelCounts(jobs) {
   return counts;
 }
 
+// Compact preferences (visual review item 6): "6 aligned, 2 conflicts,
+// 1 unknown", conflicts and important unknowns first; the full table only
+// on request. From the server's explanation when present.
+export function preferenceSummary(raw) {
+  const fromServer = raw?.explanation?.preferences;
+  if (fromServer && typeof fromServer === "object") {
+    return {
+      text: text(fromServer.text) || "No preferences set",
+      configured: count(fromServer.configured),
+      conflicts: list(fromServer.conflicts).map((item) => ({
+        key: text(item?.field),
+        name: text(item?.name),
+        text: text(item?.text),
+        strict: item?.strict === true,
+      })),
+      unknowns: list(fromServer.important_unknowns).map((item) => ({ key: text(item?.field), name: text(item?.name), text: text(item?.text) })),
+    };
+  }
+  const rows = preferenceRows(raw);
+  const by = (status) => rows.filter((row) => row.status === status);
+  const parts = [];
+  if (by("aligned").length) parts.push(`${by("aligned").length} aligned`);
+  if (by("partial").length) parts.push(`${by("partial").length} partly aligned`);
+  if (by("conflict").length) parts.push(`${by("conflict").length} ${by("conflict").length === 1 ? "conflict" : "conflicts"}`);
+  if (by("unknown").length) parts.push(`${by("unknown").length} unknown`);
+  return {
+    text: parts.join(", ") || "No preferences set",
+    configured: rows.filter((row) => row.status !== "not_set").length,
+    conflicts: by("conflict").map((row) => ({ key: row.key, name: row.name.toLowerCase(), text: row.text, strict: false })),
+    unknowns: [],
+  };
+}
+
+// "3 required qualification groups · 4 individual technologies mentioned"
+// (visual review item 3): an "or" group counts once.
+export function requirementCountText(raw) {
+  const counts = raw?.explanation?.counts;
+  if (!counts) return "";
+  const groups = count(counts.required_groups);
+  const techs = count(counts.required_technologies);
+  if (!groups) return "";
+  const groupText = `${groups} required ${groups === 1 ? "qualification" : "qualifications"}${counts.basis === "required" ? "" : " named"}`;
+  if (techs <= groups) return groupText;
+  return `${groupText} · ${techs} individual technologies mentioned (one of several options counts once)`;
+}
+
 // Asked before every AI analysis of a job (details panel): what is sent
-// and what is not. Matching never needs it.
+// and what is not. Matching never needs it. Phase 3F: the one-step AI
+// analysis is retired from the normal workflow (Decision 3); these lists
+// describe what earlier analyses were sent.
 export const AI_ANALYSIS_SENT = [
   "The job's title, company and description",
   "Your resume text and profile facts, with your name, email, phone, address and links removed",

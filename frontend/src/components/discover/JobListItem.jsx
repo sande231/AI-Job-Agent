@@ -1,7 +1,7 @@
-import { AlertTriangle, EyeOff, History } from "lucide-react";
+import { AlertTriangle, EyeOff, Filter, History } from "lucide-react";
 
 import { isSavedTab, postingAge, stateCategory } from "../../discovery";
-import { excludedText, matchSummaryText } from "../../localMatch";
+import { excludedText, filteredText, matchSummaryText } from "../../localMatch";
 import StatusBadge from "../ui/StatusBadge";
 import CompanyMark from "./CompanyMark";
 
@@ -18,13 +18,24 @@ const SKIP_LABELS = {
 // selected row is marked with aria-current. With a local match (Phase
 // 3E) the row shows its label and what is matched; an AI score is not
 // shown here (it is in the details, under "AI analysis").
+//
+// Phase 3F (visual review item 9): one label, then plain text - title,
+// company, location, arrangement, type, posting age, required coverage,
+// the one conflict that matters most and up to three technologies. No
+// status badge beside a local label (the two used to disagree). A long
+// title wraps to two lines and stays whole in the tooltip and to screen
+// readers.
 function JobListItem({ job, selected, onSelect, onKeyDown, now }) {
   const category = stateCategory(job.state, job.score);
   const age = postingAge(job.postedAt, now);
   const facts = [job.location || "Location not provided", ...job.extraArrangements, job.employment, age].filter(Boolean);
   const match = job.match;
-  const tags = match ? [] : job.matchingSkills.slice(0, 3);
+  const tags = (match ? match.skills : job.matchingSkills).slice(0, 3);
   const coverage = match ? [match.coverageText, match.reviewText].filter(Boolean).join(" · ") : "";
+  // One conflict line: a strict filter or an excluded keyword first, then
+  // flexible preference conflicts.
+  const filtered = match?.filtered ? filteredText(match) : "";
+  const showStatus = !match && job.status && isSavedTab(job.tab);
 
   return (
     <li className="job-row-item">
@@ -52,17 +63,23 @@ function JobListItem({ job, selected, onSelect, onKeyDown, now }) {
             </span>
           )}
           {coverage && <span className="job-row-coverage">{coverage}</span>}
-          {match?.excluded && (
+          {filtered ? (
+            <span className="job-row-conflict is-excluded">
+              <Filter size={13} aria-hidden="true" />
+              {filtered}
+            </span>
+          ) : match?.excluded ? (
             <span className="job-row-conflict is-excluded">
               <EyeOff size={13} aria-hidden="true" />
               {excludedText(match)}
             </span>
-          )}
-          {job.conflicts.length > 0 && (
-            <span className="job-row-conflict">
-              <AlertTriangle size={13} aria-hidden="true" />
-              Conflicts: {job.conflicts.join(", ")}
-            </span>
+          ) : (
+            job.conflicts.length > 0 && (
+              <span className="job-row-conflict">
+                <AlertTriangle size={13} aria-hidden="true" />
+                Conflicts: {job.conflicts.join(", ")}
+              </span>
+            )
           )}
         </span>
 
@@ -80,14 +97,15 @@ function JobListItem({ job, selected, onSelect, onKeyDown, now }) {
           )}
         </span>
 
-        {(tags.length > 0 || (job.status && isSavedTab(job.tab))) && (
+        {(tags.length > 0 || showStatus) && (
           <span className="job-row-foot">
-            {job.status && isSavedTab(job.tab) && <StatusBadge status={job.status} className="job-row-status" />}
-            {tags.map((tag) => (
-              <span key={tag} className="job-row-tag">
-                {tag}
+            {showStatus && <StatusBadge status={job.status} className="job-row-status" />}
+            {tags.length > 0 && (
+              <span className="job-row-tech">
+                <span className="sr-only">Technologies: </span>
+                {tags.join(" · ")}
               </span>
-            ))}
+            )}
           </span>
         )}
       </button>

@@ -56,6 +56,7 @@ function RunSummary({ summary, planText, onDismiss }) {
 function DiscoverySummary({
   preferences,
   onEditPreferences,
+  onOpenTrends,
   onPreview,
   onDiscover,
   previewing,
@@ -139,6 +140,14 @@ function DiscoverySummary({
           </div>
         </div>
       </div>
+      {onOpenTrends && (
+        <div className="ds-trends">
+          <button type="button" className="link-button" onClick={onOpenTrends}>
+            What your saved jobs ask for
+          </button>
+          <span className="ds-cost">Counted on this server · no AI</span>
+        </div>
+      )}
 
       {busy && (
         <div className="run-progress" role="status">

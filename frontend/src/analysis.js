@@ -46,7 +46,7 @@ export function analysisNotice(job) {
       kind: "unverified",
       text:
         "Some claims could not be verified against your profile, so this analysis has no match label and " +
-        "is not recommended. Review the posting yourself, or reanalyze (one OpenAI request).",
+        "is not recommended. Review the posting yourself; the local match above does not depend on it.",
     };
   }
 
@@ -58,8 +58,8 @@ export function analysisNotice(job) {
       kind: "score-only",
       text:
         "Only a match score was saved for this job (it was found " +
-        "before full analyses were stored). Reanalyze to get the " +
-        "full breakdown - this uses one OpenAI request.",
+        "before full analyses were stored). It is kept as it was; " +
+        "the local match does not use it.",
     };
   }
 
@@ -67,8 +67,8 @@ export function analysisNotice(job) {
     return {
       kind: "none",
       text:
-        "No AI analysis has been saved for this job yet. Reanalyze " +
-        "to create one - this uses one OpenAI request.",
+        "No AI analysis has been saved for this job. The local match " +
+        "needs none; optional AI career insights ask before any request.",
     };
   }
 
@@ -83,7 +83,7 @@ export function analysisNotice(job) {
       kind: "outdated",
       text:
         `${[...new Set(why)].join(" ")} The earlier result is kept for reference and is not a current ` +
-        "recommendation. Reanalyze to update it (one OpenAI request).",
+        "recommendation. It is no longer updated (Phase 3F); the local match is current.",
     };
   }
 

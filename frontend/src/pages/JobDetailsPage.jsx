@@ -15,6 +15,7 @@ function JobDetailsPage({
   // false when opened from Applications (the job is already there).
   allowSave = true,
   onNavigate = () => {},
+  onOpenInterviewPrep,
 }) {
   if (!job?.id) {
     return (
@@ -43,6 +44,7 @@ function JobDetailsPage({
         backLabel={backLabel}
         onViewApplication={() => onNavigate("applications")}
         onEditPreferences={() => onNavigate("profile")}
+        onOpenInterviews={onOpenInterviewPrep}
       />
     </div>
   );

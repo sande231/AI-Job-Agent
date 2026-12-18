@@ -22,6 +22,7 @@ function SavedJobDetails({
   onBack,
   backLabel,
   onEditPreferences,
+  onOpenInterviews,
 }) {
   const state = useSavedJob(job, { onUpdated, onSaved, onRemoved });
   const current = state.job;
@@ -57,13 +58,13 @@ function SavedJobDetails({
       job={current}
       tab="recommended"
       loadError={state.loadError}
-      reanalyze={state.reanalyze}
       save={save}
       canSave={allowSave && SAVABLE.includes(current.status)}
       onViewApplication={onViewApplication}
       onBack={onBack}
       backLabel={backLabel}
       onEditPreferences={onEditPreferences}
+      onOpenInterviews={onOpenInterviews}
     />
   );
 }

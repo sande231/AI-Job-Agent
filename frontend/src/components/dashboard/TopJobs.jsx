@@ -80,7 +80,7 @@ function TopJobs({ jobs, onViewJob, onDiscover }) {
               </span>
               {job.analysis_outdated === true && (
                 <span className="item-note">
-                  <History size={12} aria-hidden="true" /> Outdated analysis - reanalyze in Discover Jobs
+                  <History size={12} aria-hidden="true" /> Outdated AI analysis - kept for reference
                 </span>
               )}
             </span>

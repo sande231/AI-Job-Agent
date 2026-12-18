@@ -149,6 +149,60 @@ SECTIONS.job_preferences = {
   ],
 };
 
+// Phase 3F (Decision 2): how a preference is used. Flexible is the
+// default and is never changed to strict without the user choosing it
+// here. Strict ("only") moves a conflicting job to "Filtered out" - kept,
+// never deleted. A posting that does not say is never filtered out.
+export const PREFERENCE_MODES = {
+  work_arrangements: {
+    fallback: "prefer",
+    options: [
+      { value: "prefer", label: "Prefer these - rank other jobs lower" },
+      { value: "only", label: "Only show these - filter other jobs out" },
+    ],
+  },
+  employment_types: {
+    fallback: "prefer",
+    options: [
+      { value: "prefer", label: "Prefer these - rank other jobs lower" },
+      { value: "only", label: "Only show these - filter other jobs out" },
+    ],
+  },
+  preferred_locations: {
+    fallback: "prefer",
+    options: [
+      { value: "prefer", label: "Prefer these - rank other jobs lower" },
+      { value: "only", label: "Only show these - filter other jobs out" },
+    ],
+  },
+  excluded_keywords: {
+    fallback: "exclude",
+    options: [
+      { value: "exclude", label: "Leave matching jobs out of the main results" },
+      { value: "warn", label: "Warn me - keep them in the results, ranked lower" },
+    ],
+  },
+};
+
+export const STRICT_MODE_NOTE =
+  "Filtered jobs stay saved under Discover Jobs > Other saved > Filtered out. A posting that does not say (for example no arrangement given) is never filtered out - that detail is shown as unknown.";
+
+// The saved modes, with the default for anything missing or unexpected.
+export function preferenceModesOf(profile) {
+  const saved = profile?.preference_modes && typeof profile.preference_modes === "object" ? profile.preference_modes : {};
+  return Object.fromEntries(
+    Object.entries(PREFERENCE_MODES).map(([key, config]) => [
+      key,
+      config.options.some((option) => option.value === saved[key]) ? saved[key] : config.fallback,
+    ]),
+  );
+}
+
+export function modeLabel(key, value) {
+  const config = PREFERENCE_MODES[key];
+  return config?.options.find((option) => option.value === value)?.label || "";
+}
+
 export function fieldsOf(section) {
   return SECTIONS[section]?.fields || [];
 }
@@ -178,6 +232,10 @@ export function toForm(section, profile) {
     }
   }
 
+  if (section === "job_preferences") {
+    form.preference_modes = preferenceModesOf(profile);
+  }
+
   return form;
 }
 
@@ -203,6 +261,12 @@ export function toRequestBody(section, form) {
       const text = String(value ?? "").trim();
       body[field.key] = text || null;
     }
+  }
+
+  // Sent only by this section, and only as the user left it (the server
+  // keeps the saved modes when it is left out).
+  if (section === "job_preferences" && form.preference_modes) {
+    body.preference_modes = preferenceModesOf({ preference_modes: form.preference_modes });
   }
 
   return body;

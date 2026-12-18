@@ -1,9 +1,12 @@
-// One saved (discovered) job in the details panel: its latest saved
-// analysis, "Get AI analysis" / "Reanalyze" (after the panel's consent dialog), and "Save to Applications".
+// One saved (discovered) job in the details panel: its latest details and
+// "Save to Applications".
 //
 // - Opening a job only reads GET /discovered-jobs/{id} (never the AI).
-// - The AI runs only when the user presses the reanalyze button; the
-//   backend reuses the saved analysis when it is already up to date.
+// - Phase 3F (Decision 3): the old one-step AI analysis ("Reanalyze") is
+//   retired from the normal workflow; the optional AI career insights ask
+//   first in their own component (CareerInsights.jsx). The deprecated
+//   reanalysis endpoint stays on the server for
+//   compatibility, but no page calls it.
 // - Saving creates a "Saved" application with no applied date
 //   (POST /discovered-jobs/{id}/apply). It never marks a job Applied.
 //
@@ -24,7 +27,6 @@ export function useSavedJob(job, { onUpdated, onSaved, onRemoved } = {}) {
   const id = job?.id ?? null;
   const [latest, setLatest] = useState(null);
   const [loadState, setLoadState] = useState({ loading: id !== null, error: "" });
-  const [reanalyze, setReanalyze] = useState({ busy: false, message: "", error: "", kept: false });
   const [save, setSave] = useState({ busy: false, result: null, error: "" });
   const callbacks = useRef({ onUpdated, onSaved, onRemoved });
 
@@ -59,37 +61,6 @@ export function useSavedJob(job, { onUpdated, onSaved, onRemoved } = {}) {
   }, [id]);
 
   const current = latest || job;
-
-  const runReanalyze = async () => {
-    if (id === null || reanalyze.busy) {
-      return;
-    }
-
-    setReanalyze({ busy: true, message: "", error: "", kept: false });
-
-    try {
-      const result = await apiRequest(`/discovered-jobs/${id}/reanalyze`, { method: "POST" });
-
-      if (result?.job) {
-        setLatest(result.job);
-        callbacks.current.onUpdated?.(result.job);
-      }
-
-      setReanalyze({
-        busy: false,
-        error: "",
-        kept: false,
-        message: result?.reused_saved_analysis
-          ? result.message
-          : "Job analysis refreshed successfully.",
-      });
-    } catch (error) {
-      // Failed, unverified (502) or conflicting (409) answers never change
-      // the saved analysis on the server.
-      const kept = isHttpStatus(error, 502) || isHttpStatus(error, 409);
-      setReanalyze({ busy: false, message: "", error: getErrorMessage(error), kept });
-    }
-  };
 
   const saveToApplications = async () => {
     if (id === null || save.busy || save.result) {
@@ -128,7 +99,6 @@ export function useSavedJob(job, { onUpdated, onSaved, onRemoved } = {}) {
     job: current,
     loading: loadState.loading && !latest,
     loadError: loadState.error,
-    reanalyze: { ...reanalyze, run: runReanalyze },
     save: { ...save, run: saveToApplications },
   };
 }

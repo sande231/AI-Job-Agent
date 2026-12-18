@@ -1,17 +1,18 @@
-import { useState } from "react";
+import { Suspense, lazy, useLayoutEffect, useRef, useState } from "react";
 import {
   AlertTriangle,
   ArrowLeft,
   BriefcaseBusiness,
   CalendarDays,
   Clock,
+  Compass,
   DollarSign,
   Globe,
+  History,
   Info,
   ListChecks,
   MapPin,
   Quote,
-  RefreshCw,
   SkipForward,
   Sparkles,
   Target,
@@ -19,9 +20,8 @@ import {
 
 import { analysisCaption, analysisNotice, checkNotes, eligibilityTopic } from "../../analysis";
 import { formatDate, formatSalary, isSavedTab, matchCategory, postingAge, stateCategory, toListJob } from "../../discovery";
-import { AI_ANALYSIS_NOT_SENT, AI_ANALYSIS_SENT, localMatchOf } from "../../localMatch";
+import { MATCH_LABELS, localMatchOf, preferenceSummary } from "../../localMatch";
 import Button from "../ui/Button";
-import ConfirmDialog from "../ui/ConfirmDialog";
 import { SkeletonBlock } from "../ui/LoadingSkeleton";
 import StatusBadge from "../ui/StatusBadge";
 import { postingRequirements, requirementsSummary } from "../../requirements";
@@ -31,12 +31,25 @@ import CompanyMark from "./CompanyMark";
 import Section from "./DetailSection";
 import JobActions from "./JobActions";
 import JobDescription from "./JobDescription";
+import LocalGuidance from "./LocalGuidance";
 import LocalMatch from "./LocalMatch";
 import MatchScoreRing from "./MatchScoreRing";
 import PostingRequirements from "./PostingRequirements";
 import PreferenceMatch from "./PreferenceMatch";
 import ScoreBreakdown from "./ScoreBreakdown";
 import SkillsAnalysis from "./SkillsAnalysis";
+
+// Phase 3F: the optional AI part loads only when a saved job is opened.
+const CareerInsights = lazy(() => import("./CareerInsights"));
+
+// Phones: one part of the details at a time (visual review item 5), each
+// keeping its own scroll position.
+const DETAIL_PARTS = [
+  ["overview", "Overview"],
+  ["match", "Match details"],
+  ["description", "Job description"],
+  ["ai", "AI insights"],
+];
 
 const NOTICE_TONE = {
   outdated: "warning",
@@ -60,12 +73,6 @@ function skipDetail(item) {
 
   const rest = item.reason.replace(/^job already discovered\s*(?:-\s*)?/i, "");
   return rest ? rest.charAt(0).toUpperCase() + rest.slice(1) : "";
-}
-
-function reanalyzeLabel(kind) {
-  if (kind === "score-only" || kind === "none") return "Get AI analysis";
-  if (kind === "outdated" || kind === "unverified") return "Reanalyze";
-  return "Reanalyze Job";
 }
 
 function Meta({ icon: Icon, children }) {
@@ -112,7 +119,6 @@ function JobDetailsPanel({
   job,
   tab = "recommended",
   loadError = "",
-  reanalyze = null,
   save = null,
   canSave = false,
   onViewApplication,
@@ -120,6 +126,8 @@ function JobDetailsPanel({
   backLabel = "Back to results",
   onEditPreferences,
   onOpenSaved,
+  onOpenInterviews,
+  insightsView = null,
 }) {
   const item = toListJob(job, tab);
   // Phones: the longer analysis sections can be folded away.
@@ -130,21 +138,29 @@ function JobDetailsPanel({
   const notes = isSaved ? checkNotes(job) : [];
   const caption = isSaved ? analysisCaption(job) : "";
   const category = isSaved ? stateCategory(item.state, item.score) : matchCategory(item.score);
-  // Nothing to send to the AI: reanalysis would be refused (no AI call).
-  const canReanalyze = item.state !== "insufficient_information";
   const complete = item.analysis === "complete";
   const salary = formatSalary(item.salary);
   const age = postingAge(item.postedAt);
   // Only in a single job's details response (GET /discovered-jobs/{id}).
   const requirements = postingRequirements(job?.requirements);
-  // Phase 3E: the local match (no AI). The AI analysis is optional and
-  // shown apart from it, never mixed into it.
+  // Phase 3E: the local match (no AI). The AI is optional and shown
+  // apart from it, never mixed into it.
   const match = localMatchOf(job);
-  const [confirming, setConfirming] = useState(false);
-  const runAnalysis = () => {
-    setConfirming(false);
-    reanalyze?.run();
+  const prefs = match ? preferenceSummary(match.raw) : null;
+  const summaryLines = Array.isArray(match?.explanation?.summary) ? match.explanation.summary.slice(0, 2) : [];
+  // Phase 3F (Decision 3): the old one-step AI analysis is no longer
+  // offered; one made earlier stays readable, marked as historical.
+  const historical = isSaved && Boolean(match) && item.analysis !== "none";
+  const [part, setPart] = useState("overview");
+  const scrolls = useRef({});
+  const showPart = (key) => !phone || !match || part === key;
+  const choosePart = (key) => {
+    scrolls.current[part] = window.scrollY;
+    setPart(key);
   };
+  useLayoutEffect(() => {
+    if (phone && match) window.scrollTo(0, scrolls.current[part] || 0);
+  }, [part, phone, match]);
 
   return (
     <article className="jd" aria-label={`${item.title || "Untitled position"} details`}>
@@ -178,8 +194,26 @@ function JobDetailsPanel({
         </div>
       </header>
 
-      {/* Wide screens: actions under the header. Phones: the same actions
-          in a bar that stays at the bottom while scrolling (below). */}
+      {/* Phones: one part at a time, with the title always above. */}
+      {phone && match && (
+        <nav className="jd-parts" aria-label="Job details sections">
+          {DETAIL_PARTS.map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              className={`jd-part${part === key ? " is-active" : ""}`}
+              aria-current={part === key ? "true" : undefined}
+              onClick={() => choosePart(key)}
+            >
+              {label}
+            </button>
+          ))}
+        </nav>
+      )}
+
+      {/* Wide screens: actions under the header, kept in view while the
+          details scroll. Phones: the same actions in a bar that stays at
+          the bottom while scrolling (below). */}
       <div className="jd-actions-top">
         <JobActions jobUrl={job?.job_url} save={save} canSave={canSave} onViewApplication={onViewApplication} />
       </div>
@@ -227,26 +261,111 @@ function JobDetailsPanel({
         </div>
       )}
 
+      {/* Phones, Overview: the short version, written from the results. */}
+      {phone && match && part === "overview" && (
+        <section className="jd-section jd-overview" aria-label="Overview">
+          <p className="jd-overview-line">
+            <span className={`match-label-pill tone-${MATCH_LABELS[match.technicalLabel]?.tone || match.tone}`}>
+              {MATCH_LABELS[match.technicalLabel]?.text || match.labelText}
+            </span>
+            {prefs?.configured > 0 && <span className="detail-muted">Preferences: {prefs.text}</span>}
+          </p>
+          {match.coverageText && <p className="jd-overview-fact">{match.coverageText}</p>}
+          {summaryLines.map((line) => (
+            <p key={line} className="jd-overview-fact">
+              {line}
+            </p>
+          ))}
+          <Button size="sm" variant="secondary" onClick={() => choosePart("match")}>
+            See match details
+          </Button>
+        </section>
+      )}
+
       {/* How this job matches your profile (Phase 3E, local, no AI) */}
-      {match && (
-        <Section title="How this job matches your profile" icon={Target} collapsible={phone}>
+      {match && showPart("match") && (
+        <Section title="How this job matches your profile" icon={Target}>
           <LocalMatch job={job} onOpenProfile={onEditPreferences} />
         </Section>
       )}
 
-      {/* B. AI analysis (optional, separate from the local match). On phones
-          it starts closed only when there is no analysis: a saved one opens
-          with its "earlier analysis" note, never with the score alone. */}
-      {(isSaved || item.score !== null) && (
-        <Section title={match ? "AI analysis (optional)" : "AI Match Summary"} icon={Sparkles} collapsible={phone && Boolean(match)} defaultOpen={!match || !phone || item.analysis !== "none"}>
-          {match && (
-            <p className="detail-muted ai-separate-note">
-              {item.analysis === "none"
-                ? "No AI analysis for this job. The match above does not need one. An AI analysis adds a written opinion and a score; it is optional and asks first."
-                : "Made by an AI model when it was requested. Separate from the match above, which does not use it."}
+      {/* Phase 3F: free guidance from the same results (no AI). */}
+      {match?.guidance && showPart("match") && (
+        <Section title="Preparing for this job" icon={Compass} collapsible={!phone} defaultOpen={!phone}>
+          <LocalGuidance
+            guidance={match.guidance}
+            application={job?.application || null}
+            onOpenInterviews={onOpenInterviews && job?.application ? () => onOpenInterviews(job.application) : undefined}
+          />
+        </Section>
+      )}
+
+      {/* Phase 3F: optional AI career insights (asks first; saved per job). */}
+      {isSaved && match && showPart("ai") && (
+        <Section title="Optional AI career insights" icon={Sparkles}>
+          <Suspense fallback={<p className="detail-muted">Loading...</p>}>
+            <CareerInsights jobId={item.id} initialView={insightsView} />
+          </Suspense>
+        </Section>
+      )}
+
+      {/* An AI analysis made earlier (before Phase 3F): kept, read-only. */}
+      {historical && showPart("ai") && (
+        <Section title="Earlier AI analysis (historical)" icon={History} collapsible defaultOpen={false}>
+          <p className="detail-muted ai-separate-note">
+            Made by an AI model when it was requested, before AI career insights replaced it. Kept as it was and never updated; separate
+            from the comparison above, which does not use it.
+          </p>
+          <div className="match-summary">
+            <MatchScoreRing score={item.score} category={item.score === null ? category : null} />
+            <div className="match-summary-text">
+              <p className={`match-category tone-${category.tone}`}>
+                {category.label}
+                {item.outdated && <span className="match-category-note"> · earlier analysis</span>}
+              </p>
+              {item.analysis === "score-only" && <p className="detail-muted">Only a match score was saved.</p>}
+              {caption && (
+                <p className="detail-muted">
+                  <Clock size={14} aria-hidden="true" /> {caption}
+                </p>
+              )}
+            </div>
+          </div>
+          {notice && (
+            <p className={`detail-notice tone-${NOTICE_TONE[notice.kind] || "neutral"}`}>
+              <AlertTriangle size={16} aria-hidden="true" />
+              {notice.text}
             </p>
           )}
-          {(!match || item.analysis !== "none") && (
+          {notes.map((note) => (
+            <p key={note.kind} className={`detail-notice tone-${note.tone}`}>
+              <Info size={16} aria-hidden="true" />
+              {note.text}
+            </p>
+          ))}
+          {complete && (
+            <>
+              <h4 className="lm-subtitle">AI score breakdown</h4>
+              <ScoreBreakdown breakdown={job.score_breakdown} score={item.score} />
+              <h4 className="lm-subtitle">AI skills analysis</h4>
+              <SkillsAnalysis
+                matching={item.matchingSkills}
+                missing={item.missingSkills}
+                available={complete}
+                related={item.relatedClaims}
+                unverified={item.unverifiedClaims}
+              />
+              <h4 className="lm-subtitle">AI insights</h4>
+              <AIInsights job={job} />
+            </>
+          )}
+        </Section>
+      )}
+
+      {/* Without a local match (live previews, skipped jobs, an older
+          backend): the AI summary as before, read-only. */}
+      {!match && (isSaved || item.score !== null) && (
+        <Section title="AI Match Summary" icon={Sparkles} collapsible={phone}>
           <div className="match-summary">
             <MatchScoreRing score={item.score} category={item.score === null ? category : null} />
             <div className="match-summary-text">
@@ -265,9 +384,7 @@ function JobDetailsPanel({
               )}
             </div>
           </div>
-          )}
-
-          {notice && !(match && item.analysis === "none") && (
+          {notice && (
             <p className={`detail-notice tone-${NOTICE_TONE[notice.kind] || "neutral"}`}>
               <AlertTriangle size={16} aria-hidden="true" />
               {notice.text}
@@ -279,37 +396,10 @@ function JobDetailsPanel({
               {note.text}
             </p>
           ))}
-
-          {isSaved && reanalyze && canReanalyze && (
-            <div className="reanalyze-row">
-              <Button variant="secondary" icon={RefreshCw} onClick={() => setConfirming(true)} disabled={reanalyze.busy}>
-                {reanalyze.busy ? "Analyzing..." : reanalyzeLabel(notice?.kind)}
-              </Button>
-              <span className="credit-note">
-                <span className="credit-badge">Uses AI credits</span>
-                One AI request. An analysis that is already up to date is reused at no cost.
-              </span>
-            </div>
-          )}
-          {reanalyze?.message && (
-            <p className="detail-notice tone-success" role="status">
-              {reanalyze.message}
-            </p>
-          )}
-          {reanalyze?.error && (
-            <p className="detail-notice tone-error" role="alert">
-              <span>
-                <strong>Analysis failed.</strong> {reanalyze.error}
-                {reanalyze.kept && " Your saved analysis was not changed."}
-              </span>
-            </p>
-          )}
         </Section>
       )}
-
-      {/* C. Score breakdown (AI) */}
-      {isSaved && (!match || item.analysis !== "none") && (
-        <Section title={match ? "AI score breakdown" : "Score Breakdown"} collapsible={phone}>
+      {!match && isSaved && (
+        <Section title="Score Breakdown" collapsible={phone}>
           {complete ? (
             <ScoreBreakdown breakdown={job.score_breakdown} score={item.score} />
           ) : (
@@ -317,10 +407,8 @@ function JobDetailsPanel({
           )}
         </Section>
       )}
-
-      {/* D. Skills (AI) */}
-      {isSaved && (!match || item.analysis !== "none") && (
-        <Section title={match ? "AI skills analysis" : "Skills Analysis"} collapsible={phone}>
+      {!match && isSaved && (
+        <Section title="Skills Analysis" collapsible={phone}>
           <SkillsAnalysis
             matching={item.matchingSkills}
             missing={item.missingSkills}
@@ -338,7 +426,7 @@ function JobDetailsPanel({
 
       {/* What the posting asks for (Phase 3C): read from its text by fixed
           rules, shown for checking. It does not change the score. */}
-      {requirements && (
+      {requirements && showPart("description") && (
         <Section
           title="What the posting asks for"
           icon={ListChecks}
@@ -352,9 +440,7 @@ function JobDetailsPanel({
       )}
 
       {/* What the posting itself says about eligibility - quoted, never
-          assessed against the candidate. Phase 3C.1 shows these inside
-          "What the posting asks for" when the response has them, so they
-          are not shown twice. */}
+          assessed against the candidate. */}
       {isSaved && !match && item.eligibility.length > 0 && !requirements?.eligibility?.length && (
         <Section title="Eligibility stated in the posting" icon={Quote} collapsible={phone}>
           <ul className="eligibility-quotes">
@@ -369,8 +455,8 @@ function JobDetailsPanel({
         </Section>
       )}
 
-      {/* E. Insights */}
-      {isSaved && complete && (
+      {/* E. Insights (older backend only; otherwise under the historical analysis) */}
+      {isSaved && complete && !match && (
         <Section title="AI Insights" icon={Sparkles} collapsible={phone} defaultOpen={false}>
           <AIInsights job={job} />
         </Section>
@@ -384,48 +470,16 @@ function JobDetailsPanel({
       )}
 
       {/* F. Description */}
-      <Section title="Job Description" collapsible={phone}>
-        <JobDescription
-          text={job?.description}
-          partial={item.partialDescription}
-          source={job?.source}
-          jobUrl={job?.job_url}
-        />
-      </Section>
-
-      <ConfirmDialog
-        open={confirming}
-        title="Run an AI analysis of this job?"
-        message="Optional. The match on this page does not need it."
-        confirmLabel="Run AI analysis"
-        onConfirm={runAnalysis}
-        onCancel={() => setConfirming(false)}
-      >
-        <div className="iq-ai-confirm">
-          <p className="iq-ai-cost">
-            <Sparkles size={14} aria-hidden="true" /> Uses AI credits: one request, only now. An analysis that is already up to date is
-            reused at no cost.
-          </p>
-          <div className="iq-ai-lists">
-            <div>
-              <h3>Sent to the AI</h3>
-              <ul>
-                {AI_ANALYSIS_SENT.map((line) => (
-                  <li key={line}>{line}</li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3>Never sent</h3>
-              <ul>
-                {AI_ANALYSIS_NOT_SENT.map((line) => (
-                  <li key={line}>{line}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </ConfirmDialog>
+      {showPart("description") && (
+        <Section title="Job Description" collapsible={phone && !match}>
+          <JobDescription
+            text={job?.description}
+            partial={item.partialDescription}
+            source={job?.source}
+            jobUrl={job?.job_url}
+          />
+        </Section>
+      )}
 
       <div className="jd-sticky-actions">
         <JobActions compact jobUrl={job?.job_url} save={save} canSave={canSave} onViewApplication={onViewApplication} />

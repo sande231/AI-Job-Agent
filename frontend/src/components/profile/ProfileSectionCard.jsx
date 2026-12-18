@@ -4,8 +4,12 @@ import { getErrorMessage } from "../../api";
 import CopyButton from "../ui/CopyButton";
 import { changedLabels } from "../../profileWorkspace";
 import {
+  PREFERENCE_MODES,
   SECTIONS,
+  STRICT_MODE_NOTE,
   fieldValue,
+  modeLabel,
+  preferenceModesOf,
   isDirty,
   safeLink,
   isProfileConflict,
@@ -244,6 +248,10 @@ function ProfileSectionCard({ section, profile, onSave, onReload, onDirty, field
   };
 
   const sources = profile?.sources || {};
+  const hasModes = section === "job_preferences";
+  const savedModes = hasModes ? preferenceModesOf(profile) : {};
+  const updateMode = (key) => (event) =>
+    setForm((current) => ({ ...current, preference_modes: { ...current.preference_modes, [key]: event.target.value } }));
 
   return (
     <section className="profile-section-card" aria-labelledby={`${section}-title`}>
@@ -283,6 +291,9 @@ function ProfileSectionCard({ section, profile, onSave, onReload, onDirty, field
                   <DisplayValue field={field} value={value} />
                   {field.copy && value && <CopyButton text={value} what={field.label} />}
                   {note && <span className={`profile-field-use tone-${note.tone}`}>{note.text}</span>}
+                  {hasModes && PREFERENCE_MODES[field.key] && (
+                    <span className="profile-field-mode">{modeLabel(field.key, savedModes[field.key])}</span>
+                  )}
                 </dd>
               </div>
             );
@@ -330,6 +341,19 @@ function ProfileSectionCard({ section, profile, onSave, onReload, onDirty, field
                   ) : null}
                   {fieldNotes[field.key] && (
                     <p className={`profile-field-use tone-${fieldNotes[field.key].tone}`}>{fieldNotes[field.key].text}</p>
+                  )}
+                  {hasModes && PREFERENCE_MODES[field.key] && form.preference_modes && (
+                    <div className="profile-field-mode-edit">
+                      <label htmlFor={`${id}-mode`}>How to use it</label>
+                      <select id={`${id}-mode`} className="profile-input" value={form.preference_modes[field.key]} onChange={updateMode(field.key)}>
+                        {PREFERENCE_MODES[field.key].options.map((option) => (
+                          <option key={option.value} value={option.value}>
+                            {option.label}
+                          </option>
+                        ))}
+                      </select>
+                      {form.preference_modes[field.key] === "only" && <p className="profile-field-help">{STRICT_MODE_NOTE}</p>}
+                    </div>
                   )}
                 </div>
               );

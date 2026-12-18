@@ -472,7 +472,10 @@ test("list row shows the essentials, not the full breakdown", async () => {
   assert.match(html, /Baltimore, MD · Hybrid · Internship · 5 days ago/);
   assert.match(html, /84%/);
   assert.match(html, /Discovered/);
-  assert.equal((html.match(/job-row-tag"/g) || []).length, 3, "at most three skills");
+  // Phase 3F (item 9): technologies are quiet text, not badges.
+  assert.match(html, /<span class="sr-only">Technologies: <\/span>[^<]*/);
+  assert.equal((html.match(/job-row-tech"[^>]*>.*?<\/span>([^<]*)/)?.[1] || "").split(" · ").length, 3, "at most three skills");
+  assert.doesNotMatch(html, /job-row-tag"/);
   assert.doesNotMatch(html, /Technical Skills|Score Breakdown/);
   assert.doesNotMatch(html, /<img/, "initials only - no external logos");
 
@@ -521,8 +524,9 @@ test("details panel: complete analysis shows every section and the posting facts
   assert.match(html, /\$45,000 – \$52,000/);
   assert.match(html, /stated by employer/);
   assert.match(html, /Source: Adzuna/);
-  assert.match(html, /Reanalyze Job/);
-  assert.match(html, /Uses AI credits/);
+  // Phase 3F (Decision 3): the one-step AI analysis is retired from the
+  // normal workflow; the saved analysis stays readable.
+  assert.doesNotMatch(html, /Reanalyze|Get AI analysis|Uses AI credits/);
   assert.match(html, /Save to Applications/);
   assert.match(html, /rel="noopener noreferrer"/);
   assert.match(html, /shares only a short excerpt/);
@@ -532,21 +536,22 @@ test("details panel: score-only job asks for a full analysis and claims nothing"
   const JobDetailsPanel = await compileComponent(here("components/discover/JobDetailsPanel.jsx"));
   const idle = { busy: false, message: "", error: "" };
   const html = renderToHtml(JobDetailsPanel, { job: SAMPLE[3], tab: "recommended", reanalyze: idle });
-  // Phase 3E: "Get AI analysis" (until then "Get Full Analysis").
-  assert.match(html, /Get AI analysis/);
+  // Phase 3F (Decision 3): no "Get AI analysis" any more (it was "Get
+  // Full Analysis" before Phase 3E); nothing is claimed either way.
+  assert.doesNotMatch(html, /Get AI analysis|Reanalyze/);
   assert.match(html, /No score breakdown was saved/);
   assert.match(html, /Skills analysis is not available/);
   assert.doesNotMatch(html, /AI Insights/);
 });
 
-// Phase 3B: the button says "Reanalyze" (until then "Update Analysis") and
-// the earlier result is marked as an earlier analysis.
-test("details panel: outdated analysis warns and offers Reanalyze", async () => {
+// Phase 3B: the earlier result is marked as an earlier analysis. Phase 3F
+// (Decision 3): it is no longer offered for reanalysis.
+test("details panel: outdated analysis warns and is marked as earlier", async () => {
   const JobDetailsPanel = await compileComponent(here("components/discover/JobDetailsPanel.jsx"));
   const idle = { busy: false, message: "", error: "" };
   const html = renderToHtml(JobDetailsPanel, { job: { ...SAMPLE[2], outdated_reasons: ["resume_changed"] }, tab: "recommended", reanalyze: idle });
   assert.match(html, /Your resume has changed since this analysis\./);
-  assert.match(html, />Reanalyze</);
+  assert.doesNotMatch(html, />Reanalyze</);
   assert.match(html, /earlier analysis/);
   assert.match(html, /Conflicts/);
 });
@@ -598,12 +603,13 @@ test("searching, filtering, sorting and selecting never call the API", () => {
   }
 });
 
-test("opening a job only reads it; the AI runs only from the reanalyze button", () => {
+test("opening a job only reads it; no page calls the retired reanalysis", () => {
   const hook = read("useSavedJob.js");
   const loadEffect = hook.slice(hook.indexOf("useEffect(() => {\n    if (id === null)"), hook.indexOf("const current = latest || job;"));
   assert.match(loadEffect, /apiRequest\(`\/discovered-jobs\/\$\{id\}`\)/);
   assert.doesNotMatch(loadEffect, /reanalyze|method: "POST"/);
-  assert.match(hook, /const runReanalyze = async/);
+  // Phase 3F (Decision 3): the deprecated endpoint stays on the server, unused.
+  assert.doesNotMatch(hook, /\/reanalyze/);
 
   const page = read("pages/DiscoverJobsPage.jsx");
   assert.doesNotMatch(page, /\/reanalyze/, "the page never triggers analysis by itself");

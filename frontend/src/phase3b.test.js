@@ -3,6 +3,7 @@
 // posting's own eligibility statements, and the Dashboard's outdated
 // marker. Synthetic data only; nothing here calls the backend.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
@@ -22,6 +23,7 @@ import {
 import { compileComponent, renderToHtml } from "./testing/compileComponent.js";
 
 const here = (path) => fileURLToPath(new URL(path, import.meta.url));
+const read = (path) => readFileSync(here(path), "utf8");
 const noop = () => {};
 const BREAKDOWN = { technical_skills: 30, experience_projects: 18, education: 12, role_relevance: 7, preferred_qualifications: 5 };
 
@@ -212,7 +214,8 @@ test("details: unverified claims are shown, the score is not", () => {
   assert.match(html, /your profile shows SQL/);
   assert.match(html, /personal circumstances/);
   assert.doesNotMatch(html, /72<small>/);
-  assert.match(html, />Reanalyze</);
+  // Phase 3F (Decision 3): no reanalysis offered; the warning stays.
+  assert.doesNotMatch(html, />Reanalyze</);
 });
 
 test("details: the posting's eligibility statements are quoted, never assessed", () => {
@@ -228,15 +231,13 @@ test("details: the posting's eligibility statements are quoted, never assessed",
   assert.match(html, /does not assess whether it applies to you/);
 });
 
-test("details: a failed reanalysis says the saved analysis was kept", () => {
-  const html = renderToHtml(JobDetailsPanel, {
-    job: job(),
-    tab: "recommended",
-    reanalyze: { ...idle, error: "The AI returned a response that could not be used. Please try again.", kept: true },
-  });
-
-  assert.match(html, /Analysis failed\./);
-  assert.match(html, /Your saved analysis was not changed\./);
+// Phase 3F (Decision 3): reanalysis is retired; its successor (AI career
+// insights) keeps the earlier result when a new request fails.
+test("details: a failed AI request keeps the earlier result", () => {
+  const source = read("./components/discover/CareerInsights.jsx");
+  assert.match(source, /AI career insights failed\./);
+  assert.match(source, /insight \? " Your earlier insights were kept\." : ""/);
+  assert.doesNotMatch(read("./components/discover/JobDetailsPanel.jsx"), /reanalyze/i);
 });
 
 test("list row: one state label, an outdated note, no repeated badges", () => {
@@ -260,7 +261,9 @@ test("dashboard: an outdated top job is marked and uses the same label", () => {
     onDiscover: noop,
   });
 
-  assert.equal((html.match(/Outdated analysis/g) || []).length, 1);
+  // Phase 3F: "Outdated AI analysis - kept for reference" (no reanalysis).
+  assert.equal((html.match(/Outdated AI analysis/g) || []).length, 1);
+  assert.doesNotMatch(html, /reanalyze/i);
   assert.equal((html.match(/Strong match/g) || []).length, 2);
 });
 
