@@ -64,3 +64,53 @@ def test_phase3f_data_holds_no_personal_details():
     for job in dataset.jobs_phase3f():
         assert job["job_url"].startswith("https://jobs.example.com/")
         assert not email.search(job["description"]) and not phone.search(job["description"])
+
+
+# ---------------------------------------------------------------------------
+# Recorded results (evaluation/phase3f.py)
+
+PHASE3F_HELDOUT_FIRST_RUN_SHA256 = "03888bd604b7221390856d2698eafe51939eabc3b9536095a37ddb36ba8cefc8"
+
+
+def test_phase3f_first_held_out_run_is_never_rewritten():
+    from evaluation import phase3f
+
+    digest = hashlib.sha256(phase3f.HELDOUT_FIRST_PATH.read_bytes()).hexdigest()
+    assert digest == PHASE3F_HELDOUT_FIRST_RUN_SHA256
+    assert phase3f.main(["phase3f", "--heldout-first-run"]) == 1  # refuses to write again
+    assert hashlib.sha256(phase3f.HELDOUT_FIRST_PATH.read_bytes()).hexdigest() == digest
+
+
+def test_phase3f_first_held_out_run_numbers():
+    """The figures quoted in docs/PHASE3F_EVALUATION.md (tie-aware)."""
+    import json
+
+    from evaluation import phase3f
+
+    first = json.loads(phase3f.HELDOUT_FIRST_PATH.read_text(encoding="utf-8"))
+    means = first["means"]
+    assert means["A_3e"]["tie_aware"]["ndcg_at_10"] == 0.884
+    assert means["D4_flexible_steps"]["tie_aware"]["ndcg_at_10"] == 0.904
+    assert means["D4_flexible_steps"]["unfilled_top5"] == 4 and means["A_3e"]["unfilled_top5"] == 11
+    assert all(m["strict_violations_in_main"] == 0 for m in means.values())
+    # No held-out candidate is worse with the chosen policy.
+    assert min(first["ndcg10_change_vs_A"]["D4_flexible_steps"].values()) >= 0
+
+
+def test_phase3f_dev_results_are_reproduced_exactly():
+    import json
+
+    from evaluation import phase3f
+
+    assert json.loads(json.dumps(phase3f.dev_results())) == json.loads(phase3f.RESULTS_PATH.read_text(encoding="utf-8")), (
+        "Phase 3F results changed: rerun `venv/bin/python -m evaluation.phase3f` and explain it in "
+        "docs/PHASE3F_EVALUATION.md."
+    )
+
+
+def test_the_app_uses_the_policy_chosen_on_development_data():
+    from services import job_ranking
+
+    assert job_ranking.POLICIES["default"] == job_ranking.POLICIES["flexible_steps"]
+    # The Phase 3E order stays available for comparison.
+    assert job_ranking.POLICIES["3e"][:2] == ("keyword", "label")
