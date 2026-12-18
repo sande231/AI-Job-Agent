@@ -51,7 +51,8 @@ from services.job_preferences import INTERN_PATTERN
 from services.posting_checks import ELIGIBILITY_PATTERNS, sentences, suspicious_sentences
 from services.job_understanding import RULES_VERSION, posting_text, understand_posting
 
-# "3c.1" was the Phase 3C extractor; Phase 3C.1 rules are "3c1.1".
+# "3c.1" was the Phase 3C extractor; Phase 3C.1 rules are "3c1.x"
+# (history in services/job_understanding.py).
 EXTRACTOR_VERSION = RULES_VERSION
 
 _BULLET = re.compile(r"^\s*(?:[-*•·\u2022]|\d{1,2}[.)])\s*")

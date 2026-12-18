@@ -342,3 +342,10 @@ def test_lists_never_read_descriptions_and_details_do(client, monkeypatch, main_
     assert [g["type"] for g in detail["groups"]] == ["any"]
     assert detail["compensation"][0]["currency"] == "USD"
     assert detail["location"]["restrictions"][0]["kind"] == "country"
+
+
+def test_every_reading_names_its_rules_version():
+    from services.job_understanding import RULES_VERSION
+
+    assert RULES_VERSION == "3c1.2"
+    assert read("Python required.")["rules_version"] == RULES_VERSION
