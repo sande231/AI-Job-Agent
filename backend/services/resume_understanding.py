@@ -36,7 +36,10 @@ import re
 from services import resume_dates
 from services.skill_catalog import CATEGORY, skill_mentions
 
-RULES_VERSION = "3d.3"
+RULES_VERSION = "3d.4"
+
+# An upper-case letter, accented ones included (field names written in French, Spanish, German ...).
+_UPPER = "[A-ZÀ-ÖØ-Þ]"
 
 # ---------------------------------------------------------------------------
 # Section headings
@@ -1081,7 +1084,7 @@ def _major(text, degree_match):
         studied = re.search(r"\bstudied\s+(.+?)\s+at\b", text, re.IGNORECASE)
         if studied:
             return studied.group(1).strip()
-        other = re.search(r"\b(?:Licence|Abitur|Baccalaureate)\s+(?:en|in|de)\s+([A-Z][\w ]+?)(?:,|$)", text)
+        other = re.search(r"\b(?:Licence|Abitur|Baccalaureate)\s+(?:en|in|de)\s+(" + _UPPER + r"[\w ]+?)(?:,|$)", text)
         return other.group(1).strip() if other else None
     after = text[degree_match.start():]
     named = _DEGREE_NAMES.match(after)
@@ -1096,7 +1099,8 @@ def _major(text, degree_match):
         return bracket.group(1).strip()
     if re.match(r"^[\w-]*\s*\((?:\w+\s+)?in\s+", text[degree_match.start():]):
         return bracket.group(1).strip() if bracket else None
-    match = re.match(r"^\s*(?:,\s*|\s+(?:in|of|en|de|im|in der)\s+|:\s*|\s+)?(?:in\s+)?([A-Z][A-Za-z&' ]*?[A-Za-z])\s*(?=$|[,;(|—–]|\s+-\s+|\s+at\s+|\s+\d)", after)
+    # Letters include accented ones ("Mathématiques", "Ingeniería"): rules 3d.4.
+    match = re.match(r"^\s*(?:,\s*|\s+(?:in|of|en|de|im|in der)\s+|:\s*|\s+)?(?:in\s+)?(" + _UPPER + r"(?:[^\W\d_]|[&' ])*?[^\W\d_])\s*(?=$|[,;(|—–]|\s+-\s+|\s+at\s+|\s+\d)", after)
     if not match:
         return None
     major = match.group(1).strip()

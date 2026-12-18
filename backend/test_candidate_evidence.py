@@ -369,8 +369,9 @@ def test_frontend_fixture_is_this_backends_real_response(client):
     assert any(row["flags"] for row in rich["timeline"]) and rich["ignored"]
 
 
-def test_each_request_reads_the_resume_once(client, monkeypatch):
+def test_upload_and_the_view_each_read_the_resume_once(client, monkeypatch):
     # No repeated parsing: one reading per upload and one per view request.
+    # (Adding a record reads twice: once to find it, once for the new view.)
     from services import candidate_evidence as evidence_module
     from services import resume_understanding
 

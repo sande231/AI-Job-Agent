@@ -267,6 +267,48 @@ def test_only_an_earned_certification_supports_a_skill():
     assert result["skills"]["AWS"]["kinds"] == [] and result["skills"]["Azure"]["kinds"] == []
 
 
+# ---------------------------------------------------------------- rules added after the first held-out run (3d.2)
+
+def test_a_lowercase_school_word_is_not_an_institution():
+    result = read("Synthetic Person\nEducation\nTook some community college classes toward an A.A. in History\n"
+                  "Example Valley College, A.S. Biology, 2019\n")
+    institutions = [entry["institution"] for entry in result["education"]]
+    assert "Example Valley College" in institutions
+    assert not any(name and name.lower().startswith(("took", "some", "community college classes")) for name in institutions)
+
+
+def test_an_em_dash_ends_a_certification_name():
+    [entry] = read("Synthetic Person\nCertifications\nExample Cloud Practitioner (ECP) — Example Vendor, 2024\n")["certifications"]
+    assert entry["name"] == "Example Cloud Practitioner (ECP)" and entry["status"] == "earned"
+
+
+def test_a_sentence_without_a_title_is_a_description_and_keeps_its_own_clause():
+    result = read("Synthetic Person\nProjects\nWeather Dashboard — Personal project\n"
+                  "Classmates wrote the Angular screens; I wrote the Flask API\n")
+    assert result["skills"]["Flask"]["kinds"] == ["project"]
+    assert result["skills"]["Angular"]["kinds"] == []
+    assert len(result["projects"]) == 1
+
+
+@pytest.mark.parametrize("line,level,major", [
+    # The named foreign qualifications keep the field after en / de / in.
+    ("Licence de Mathématiques, Example Université, 2018", "other", "Mathématiques"),
+    # Accented letters belong to the field (rules 3d.4; it was dropped before).
+    ("Master of Science in Économie, Example School, 2020", "master", "Économie"),
+    ("Diplom in Elektrotechnik, Example Universität, 2015", "diploma", "Elektrotechnik"),
+])
+def test_a_field_written_in_another_language_is_kept_as_written(line, level, major):
+    [entry] = read(f"Synthetic Person\nEducation\n{line}\n")["education"]
+    assert (entry["level"], entry["major"], entry["status"]) == (level, major, "completed")
+
+
+def test_coursework_joined_onto_an_education_line_is_split_off():
+    result = read("Synthetic Person\nEducation\nExample Tech Institute, B.S. Physics, 2025 Coursework: Statistics, Deep Learning\n")
+    [entry] = result["education"]
+    assert entry["institution"] == "Example Tech Institute" and entry["major"] == "Physics"
+    assert result["skills"]["Deep Learning"]["kinds"] == ["coursework"]
+
+
 # ---------------------------------------------------------------- traceability
 
 def test_every_quote_is_the_exact_text_at_its_offsets():
