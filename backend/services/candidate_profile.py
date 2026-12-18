@@ -30,7 +30,7 @@ import re
 from database.database import (
     get_pending_resume_import,
     get_resume_profile_from_db,
-    upsert_resume_profile,
+    upsert_resume_profile as _write_profile_row,
 )
 from models.resume_profile import ResumeProfile
 from services.contact_extractor import extract_contact_info
@@ -38,8 +38,22 @@ from services.experience_extractor import extract_experience
 from services.job_analysis import now_utc
 from services.profile_extractor import extract_basic_profile
 from services.project_extractor import extract_projects
+
+
+def upsert_resume_profile(values, expected_version=None):
+    """
+    Every profile write goes through here: after it, local job matching
+    forgets what it derived from the old profile (Phase 3E), so removed
+    resume text or ignored evidence never stays in memory.
+    """
+    result = _write_profile_row(values, expected_version=expected_version)
+    from services.job_matching import clear_caches
+
+    clear_caches(candidate_only=True)
+    return result
 from services import profile_records as records
 from services.skill_catalog import (
+    canonical_skill,
     dedupe_skills,
     detect_skills,
     skill_key,
@@ -339,6 +353,8 @@ EXTRA_COLUMNS = (
     "education_entries", "experience_entries", "project_entries",
     "certification_entries", "skill_meta", "resume_filename",
     "resume_uploaded_at", "resume_file_size", "evidence_review",
+    # Phase 3E: skills left out of local matching (names, no resume text).
+    "matching_exclusions",
 )
 
 
@@ -405,6 +421,9 @@ def public_profile(profile):
     result["skill_categories"] = records.skill_categories(profile.get("skills"), profile.get("skill_meta"))
     result["language_details"] = ((profile.get("skill_meta") or {}).get("languages") or {})
     result["resume"] = resume_details(profile)
+    # Phase 3E: skills the user left out of local job matching (kept in
+    # the profile; can be brought back at any time).
+    result["matching_exclusions"] = matching_exclusions(profile)
 
     return result
 
@@ -1188,3 +1207,36 @@ def add_evidence_record(item_id, expected_version):
     }
     upsert_resume_profile(update, expected_version=expected_version)
     return kind
+
+
+# ---------------------------------------------------------
+# Skills left out of local job matching (Phase 3E)
+# ---------------------------------------------------------
+
+MAX_MATCHING_EXCLUSIONS = 200
+
+
+class TooManyMatchingExclusions(Exception):
+    """The list of excluded skills is full."""
+
+
+def matching_exclusions(profile):
+    return [s for s in ((profile or {}).get("matching_exclusions") or []) if isinstance(s, str) and s.strip()]
+
+
+def set_matching_exclusion(skill, action, expected_version):
+    """
+    Leave one skill out of local job matching ("exclude"), or bring it
+    back ("restore"). The skill itself, its evidence and the resume are
+    never changed: only this list is. Returns the new list.
+    """
+    name = canonical_skill(skill)
+    key = skill_key(name)
+    current = matching_exclusions(get_resume_profile_from_db())
+    kept = [s for s in current if skill_key(canonical_skill(s)) != key]
+    if action == "exclude":
+        if len(kept) >= MAX_MATCHING_EXCLUSIONS:
+            raise TooManyMatchingExclusions(name)
+        kept.append(name)
+    upsert_resume_profile({"matching_exclusions": kept, "updated_at": now_utc()}, expected_version=expected_version)
+    return kept

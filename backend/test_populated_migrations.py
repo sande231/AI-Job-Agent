@@ -44,7 +44,7 @@ UPCOMING_INTERVIEW_DATE = "2030-01-15 10:00:00"
 
 
 def test_all_historical_schemas_are_present():
-    assert len(SCHEMAS) == 9
+    assert len(SCHEMAS) == 10
 
 
 def _columns(connection, table):
@@ -464,6 +464,12 @@ def check_api_reads(client, before, profile_kind):
         evidence = client.get("/profile/evidence")
         assert evidence.status_code == 200, evidence.text
         assert evidence.json()["ignored"] == [] and evidence.json()["local_only"] is True
+        # Phase 3E: no skill is excluded from matching in an older profile,
+        # and every saved job gets a local match (no AI, no new data needed).
+        assert body.get("matching_exclusions", []) == []
+        for job in client.get("/discovered-jobs").json()["jobs"]:
+            assert job["local_match"]["rules_version"] == "3e.1"
+        assert client.get("/dashboard").json()["matching"]["uses_ai"] is False
         completeness = client.get("/profile/completeness").json()["completeness"]
         assert completeness["total"] == 11
         if profile_kind == "incomplete":

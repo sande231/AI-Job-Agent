@@ -200,28 +200,31 @@ def test_ai_features_use_the_edited_profile(uploaded, monkeypatch, route):
     assert_profile_sent_safely(prompt_text(prompts))
 
 
-def test_live_discovery_and_reanalysis_use_the_edited_profile(uploaded, monkeypatch, main_module):
+def test_live_discovery_sends_nothing_and_reanalysis_uses_the_edited_profile(uploaded, monkeypatch, main_module):
     edit_profile(uploaded)
     fake_adzuna(monkeypatch, main_module, [adzuna_job()])
     prompts = fake_ai(monkeypatch)
 
     saved = uploaded.post("/jobs/live-discover-and-save").json()
+    assert prompts == []  # Phase 3E: discovery matches locally, no AI
+
+    job_id = saved["saved_jobs"][0]["id"]
+    uploaded.post(f"/discovered-jobs/{job_id}/reanalyze")
     assert_profile_sent_safely(prompt_text(prompts))
 
     prompts.clear()
-    job_id = saved["saved_jobs"][0]["id"]
     uploaded.post(f"/discovered-jobs/{job_id}/reanalyze?force=true")
     assert_profile_sent_safely(prompt_text(prompts))
 
 
-def test_sample_discovery_uses_the_edited_profile(uploaded, monkeypatch, main_module):
+def test_sample_discovery_never_sends_the_profile_to_the_ai(uploaded, monkeypatch, main_module):
     edit_profile(uploaded)
     monkeypatch.setattr(main_module, "get_sample_internships", lambda: [adzuna_job()])
     prompts = fake_ai(monkeypatch)
 
-    uploaded.post("/jobs/discover-and-save")
+    saved = uploaded.post("/jobs/discover-and-save").json()
 
-    assert_profile_sent_safely(prompt_text(prompts))
+    assert prompts == [] and saved["saved_count"] == 1
 
 
 def test_editing_the_profile_never_calls_the_ai(uploaded, monkeypatch):
@@ -240,13 +243,14 @@ def test_editing_the_profile_never_calls_the_ai(uploaded, monkeypatch):
 
 @pytest.fixture
 def analyzed(uploaded, monkeypatch, main_module):
-    """One job saved by live discovery with a complete analysis."""
+    """One job saved by live discovery, then analyzed on request (the only way since Phase 3E)."""
     fake_adzuna(monkeypatch, main_module, [adzuna_job()])
     fake_ai(monkeypatch)
     saved = uploaded.post("/jobs/live-discover-and-save").json()
     job_id = saved["saved_jobs"][0]["id"]
+    analyzed = uploaded.post(f"/discovered-jobs/{job_id}/reanalyze").json()
 
-    assert saved["saved_jobs"][0]["outdated_reasons"] == []
+    assert analyzed["job"]["outdated_reasons"] == []
     return job_id
 
 

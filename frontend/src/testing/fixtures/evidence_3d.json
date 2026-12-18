@@ -92,13 +92,15 @@
     ],
     "evidence": [
      {
+      "id": "ev:airflow:internship:691f209fe8",
       "kind": "internship",
       "label": "Used in an internship",
       "section": "EXPERIENCE",
       "record": "Data Engineering Intern, Example Health",
       "quote": "Wrote SQL checks and Airflow jobs for nightly data loads",
       "start": 338,
-      "end": 394
+      "end": 394,
+      "decision": null
      }
     ],
     "not_credited": [],
@@ -130,40 +132,48 @@
     ],
     "evidence": [
      {
+      "id": "ev:aws:employment:36b55262a9",
       "kind": "employment",
       "label": "Supported by work experience",
       "section": "EXPERIENCE",
       "record": "Software Engineer, Example Logistics",
       "quote": "Deploy services with Docker on AWS",
       "start": 248,
-      "end": 282
+      "end": 282,
+      "decision": null
      },
      {
+      "id": "ev:aws:certification:ce3384e39b",
       "kind": "certification",
       "label": "Named in an earned certification",
       "section": "CERTIFICATIONS",
       "record": "AWS Certified Cloud Practitioner",
       "quote": "AWS Certified Cloud Practitioner, Amazon Web Services, 2024",
       "start": 1312,
-      "end": 1371
+      "end": 1371,
+      "decision": null
      },
      {
+      "id": "ev:aws:certification:ce3384e39b",
       "kind": "certification",
       "label": "Named in an earned certification",
       "section": "CERTIFICATIONS",
       "record": "AWS Certified Cloud Practitioner",
       "quote": "AWS Certified Cloud Practitioner, Amazon Web Services, 2024",
       "start": 1312,
-      "end": 1371
+      "end": 1371,
+      "decision": null
      },
      {
+      "id": "ev:aws:listed:55357933a7",
       "kind": "listed",
       "label": "Listed in your skills",
       "section": "SKILLS",
       "record": null,
       "quote": "AWS",
       "start": 1570,
-      "end": 1573
+      "end": 1573,
+      "decision": null
      }
     ],
     "not_credited": [],
@@ -193,22 +203,26 @@
     ],
     "evidence": [
      {
+      "id": "ev:docker:employment:36b55262a9",
       "kind": "employment",
       "label": "Supported by work experience",
       "section": "EXPERIENCE",
       "record": "Software Engineer, Example Logistics",
       "quote": "Deploy services with Docker on AWS",
       "start": 248,
-      "end": 282
+      "end": 282,
+      "decision": null
      },
      {
+      "id": "ev:docker:listed:e982f17bcb",
       "kind": "listed",
       "label": "Listed in your skills",
       "section": "SKILLS",
       "record": null,
       "quote": "Docker",
       "start": 1562,
-      "end": 1568
+      "end": 1568,
+      "decision": null
      }
     ],
     "not_credited": [],
@@ -238,22 +252,26 @@
     ],
     "evidence": [
      {
+      "id": "ev:fastapi:employment:7337ff0fa7",
       "kind": "employment",
       "label": "Supported by work experience",
       "section": "EXPERIENCE",
       "record": "Software Engineer, Example Logistics",
       "quote": "Build FastAPI services in Python backed by PostgreSQL",
       "start": 192,
-      "end": 245
+      "end": 245,
+      "decision": null
      },
      {
+      "id": "ev:fastapi:project:c5b8a44636",
       "kind": "project",
       "label": "Used in a project",
       "section": "PROJECTS",
       "record": "Study Planner",
       "quote": "I built a React and TypeScript frontend and a FastAPI backend;",
       "start": 760,
-      "end": 822
+      "end": 822,
+      "decision": null
      }
     ],
     "not_credited": [],
@@ -281,13 +299,15 @@
     ],
     "evidence": [
      {
+      "id": "ev:flask:project:c29fd4cdcd",
       "kind": "project",
       "label": "Used in a project",
       "section": "PROJECTS",
       "record": "Food Bank Finder",
       "quote": "I assisted with the Flask API",
       "start": 1063,
-      "end": 1092
+      "end": 1092,
+      "decision": null
      }
     ],
     "not_credited": [],
@@ -316,22 +336,26 @@
     ],
     "evidence": [
      {
+      "id": "ev:java:teaching:c7ea849462",
       "kind": "teaching",
       "label": "Used in teaching",
       "section": "EXPERIENCE",
       "record": "Teaching Assistant, Example State University",
       "quote": "Led weekly Java lab sessions for 30 students",
       "start": 463,
-      "end": 507
+      "end": 507,
+      "decision": null
      },
      {
+      "id": "ev:java:listed:23524be9db",
       "kind": "listed",
       "label": "Listed in your skills",
       "section": "SKILLS",
       "record": null,
       "quote": "Java",
       "start": 1525,
-      "end": 1529
+      "end": 1529,
+      "decision": null
      }
     ],
     "not_credited": [
@@ -370,22 +394,26 @@
     ],
     "evidence": [
      {
+      "id": "ev:postgresql:employment:7337ff0fa7",
       "kind": "employment",
       "label": "Supported by work experience",
       "section": "EXPERIENCE",
       "record": "Software Engineer, Example Logistics",
       "quote": "Build FastAPI services in Python backed by PostgreSQL",
       "start": 192,
-      "end": 245
+      "end": 245,
+      "decision": null
      },
      {
+      "id": "ev:postgresql:project:5e9b59721b",
       "kind": "project",
       "label": "Used in a project",
       "section": "PROJECTS",
       "record": "Study Planner",
       "quote": "I designed the PostgreSQL schema",
       "start": 823,
-      "end": 855
+      "end": 855,
+      "decision": null
      }
     ],
     "not_credited": [],
@@ -415,22 +443,26 @@
     ],
     "evidence": [
      {
+      "id": "ev:python:employment:7337ff0fa7",
       "kind": "employment",
       "label": "Supported by work experience",
       "section": "EXPERIENCE",
       "record": "Software Engineer, Example Logistics",
       "quote": "Build FastAPI services in Python backed by PostgreSQL",
       "start": 192,
-      "end": 245
+      "end": 245,
+      "decision": null
      },
      {
+      "id": "ev:python:listed:4235227b51",
       "kind": "listed",
       "label": "Listed in your skills",
       "section": "SKILLS",
       "record": null,
       "quote": "Python",
       "start": 1512,
-      "end": 1518
+      "end": 1518,
+      "decision": null
      }
     ],
     "not_credited": [],
@@ -458,13 +490,15 @@
     ],
     "evidence": [
      {
+      "id": "ev:r:research:432343b31a",
       "kind": "research",
       "label": "Used in research",
       "section": "EXPERIENCE",
       "record": "Research Assistant, Example State University Data Lab",
       "quote": "Analyzed survey data with R and pandas",
       "start": 677,
-      "end": 715
+      "end": 715,
+      "decision": null
      }
     ],
     "not_credited": [],
@@ -494,22 +528,26 @@
     ],
     "evidence": [
      {
+      "id": "ev:react:project:c5b8a44636",
       "kind": "project",
       "label": "Used in a project",
       "section": "PROJECTS",
       "record": "Study Planner",
       "quote": "I built a React and TypeScript frontend and a FastAPI backend;",
       "start": 760,
-      "end": 822
+      "end": 822,
+      "decision": null
      },
      {
+      "id": "ev:react:listed:6b810c90aa",
       "kind": "listed",
       "label": "Listed in your skills",
       "section": "SKILLS",
       "record": null,
       "quote": "React",
       "start": 1543,
-      "end": 1548
+      "end": 1548,
+      "decision": null
      }
     ],
     "not_credited": [],
@@ -538,22 +576,26 @@
     ],
     "evidence": [
      {
+      "id": "ev:sql:internship:691f209fe8",
       "kind": "internship",
       "label": "Used in an internship",
       "section": "EXPERIENCE",
       "record": "Data Engineering Intern, Example Health",
       "quote": "Wrote SQL checks and Airflow jobs for nightly data loads",
       "start": 338,
-      "end": 394
+      "end": 394,
+      "decision": null
      },
      {
+      "id": "ev:sql:listed:db1dfd45b1",
       "kind": "listed",
       "label": "Listed in your skills",
       "section": "SKILLS",
       "record": null,
       "quote": "SQL",
       "start": 1520,
-      "end": 1523
+      "end": 1523,
+      "decision": null
      }
     ],
     "not_credited": [],
@@ -583,22 +625,26 @@
     ],
     "evidence": [
      {
+      "id": "ev:typescript:project:c5b8a44636",
       "kind": "project",
       "label": "Used in a project",
       "section": "PROJECTS",
       "record": "Study Planner",
       "quote": "I built a React and TypeScript frontend and a FastAPI backend;",
       "start": 760,
-      "end": 822
+      "end": 822,
+      "decision": null
      },
      {
+      "id": "ev:typescript:listed:fb9da861bd",
       "kind": "listed",
       "label": "Listed in your skills",
       "section": "SKILLS",
       "record": null,
       "quote": "TypeScript",
       "start": 1550,
-      "end": 1560
+      "end": 1560,
+      "decision": null
      }
     ],
     "not_credited": [],
@@ -625,13 +671,15 @@
     ],
     "evidence": [
      {
+      "id": "ev:data structures:coursework:5948daa905",
       "kind": "coursework",
       "label": "Studied in a course",
       "section": "EDUCATION",
       "record": "Example State University",
       "quote": "Data Structures, Machine Learning, Database Systems",
       "start": 1245,
-      "end": 1296
+      "end": 1296,
+      "decision": null
      }
     ],
     "not_credited": [],
@@ -658,13 +706,15 @@
     ],
     "evidence": [
      {
+      "id": "ev:machine learning:coursework:5948daa905",
       "kind": "coursework",
       "label": "Studied in a course",
       "section": "EDUCATION",
       "record": "Example State University",
       "quote": "Data Structures, Machine Learning, Database Systems",
       "start": 1245,
-      "end": 1296
+      "end": 1296,
+      "decision": null
      }
     ],
     "not_credited": [],
@@ -691,13 +741,15 @@
     ],
     "evidence": [
      {
+      "id": "ev:javascript:listed:b6e13ad53d",
       "kind": "listed",
       "label": "Listed in your skills",
       "section": "SKILLS",
       "record": null,
       "quote": "JavaScript",
       "start": 1531,
-      "end": 1541
+      "end": 1541,
+      "decision": null
      }
     ],
     "not_credited": [],
@@ -724,13 +776,15 @@
     ],
     "evidence": [
      {
+      "id": "ev:kubernetes:listed:adc1f5c870",
       "kind": "listed",
       "label": "Listed in your skills",
       "section": "SKILLS",
       "record": null,
       "quote": "Kubernetes",
       "start": 1575,
-      "end": 1585
+      "end": 1585,
+      "decision": null
      }
     ],
     "not_credited": [
@@ -766,13 +820,15 @@
     ],
     "evidence": [
      {
+      "id": "ev:tableau:listed:e4ff4ad07c",
       "kind": "listed",
       "label": "Listed in your skills",
       "section": "SKILLS",
       "record": null,
       "quote": "Tableau",
       "start": 1587,
-      "end": 1594
+      "end": 1594,
+      "decision": null
      }
     ],
     "not_credited": [],

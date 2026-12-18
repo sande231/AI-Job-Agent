@@ -933,11 +933,13 @@ def test_live_discovery_without_resume_is_400(client):
     )
 
 
-def test_live_discovery_skips_jobs_whose_ai_analysis_failed(
+def test_live_discovery_saves_jobs_even_when_the_ai_would_fail(
     client,
     main_module,
     monkeypatch,
 ):
+    # Until Phase 3E discovery ran one AI analysis per job and skipped
+    # the job when it failed. Discovery no longer calls the AI.
     save_resume()
 
     monkeypatch.setattr(
@@ -960,9 +962,9 @@ def test_live_discovery_skips_jobs_whose_ai_analysis_failed(
 
     body = response.json()
 
-    assert body["saved_count"] == 0
-    assert "AI analysis failed" in body["skipped_jobs"][0]["reason"]
-    assert database.get_discovered_jobs_from_db() == []
+    assert body["saved_count"] == 1 and body["skipped_count"] == 0
+    [saved] = database.get_discovered_jobs_from_db()
+    assert saved["match_score"] is None and saved["status"] == "Discovered"
 
 
 # ---------------------------------------------------------

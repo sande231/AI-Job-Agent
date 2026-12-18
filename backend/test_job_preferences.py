@@ -319,9 +319,16 @@ def test_live_discovery_with_preferences(uploaded, monkeypatch):
     body = uploaded.post("/jobs/live-discover-and-save").json()
 
     assert len(calls) == 2  # Baltimore + remote anywhere
-    assert len(prompts) == 1  # only the job that may fit was analyzed
+    # Phase 3E: discovery makes no AI request, and a job that conflicts
+    # with a preference is saved and labelled instead of skipped.
+    # Until Phase 3E: one AI analysis for the job that might fit, and
+    # "Does not fit your preferences: The posting says Onsite ..." here.
+    assert prompts == []
     reasons = {job["job_url"]: job["reason"] for job in body["skipped_jobs"]}
-    assert reasons["https://www.adzuna.com/land/ad/2"].startswith("Does not fit your preferences: The posting says Onsite")
+    assert "https://www.adzuna.com/land/ad/2" not in reasons
+    onsite_saved = next(job for job in body["saved_jobs"] if job["job_url"] == "https://www.adzuna.com/land/ad/2")
+    assert "work_arrangements" in onsite_saved["local_match"]["preference_conflicts"]
+    assert onsite_saved["preference_fit"]["work_arrangement"]["status"] == "conflict"
     # Phase 3B: an empty posting is no longer skipped (lost) - it is kept
     # for a manual look, with no score and still no AI call (see prompts).
     # Until Phase 3B: skipped with "The posting has no description to analyze".
@@ -495,9 +502,14 @@ def test_adzuna_posting_date_and_stated_salary_are_kept(monkeypatch):
 def test_api_returns_posting_facts_for_saved_preview_and_skipped_jobs(uploaded, monkeypatch):
     onsite = adzuna_result("Backend Engineer Intern", "https://www.adzuna.com/land/ad/2",
                            location="Towson, Maryland", description="Strictly on-site position.")
-    fake_requests(monkeypatch, [[onsite], [], [onsite]])
+    fake_requests(monkeypatch, [[onsite], [], [onsite], [], [onsite]])
     prompts = fake_ai(monkeypatch)
 
+    first = uploaded.post("/jobs/live-discover-and-save").json()
+    [saved_now] = first["saved_jobs"]
+    assert saved_now["posting_facts"]["work_arrangements"] == ["Onsite"]
+    assert saved_now["preference_fit"]["work_arrangement"]["status"] == "conflict"
+    # Found again: listed as already saved, with the same facts.
     body = uploaded.post("/jobs/live-discover-and-save").json()
     [skipped] = body["skipped_jobs"]
     assert skipped["posting_facts"]["work_arrangements"] == ["Onsite"]
@@ -509,6 +521,6 @@ def test_api_returns_posting_facts_for_saved_preview_and_skipped_jobs(uploaded, 
     assert preview["jobs"][0]["posting_facts"]["description_is_partial"] is True
 
     database.save_discovered_job_to_db("Data Intern", "Example Co", "Remote role.", source="Sample Jobs")
-    saved = uploaded.get("/discovered-jobs").json()["jobs"]
-    assert saved[-1]["posting_facts"]["work_arrangements"] == ["Remote"]
-    assert saved[-1]["posting_facts"]["salary"] is None
+    saved = {job["title"]: job for job in uploaded.get("/discovered-jobs").json()["jobs"]}
+    assert saved["Data Intern"]["posting_facts"]["work_arrangements"] == ["Remote"]
+    assert saved["Data Intern"]["posting_facts"]["salary"] is None

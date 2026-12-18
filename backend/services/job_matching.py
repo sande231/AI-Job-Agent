@@ -37,7 +37,7 @@ from datetime import date
 
 from services import career_areas, locations, resume_dates
 from services import profile_records as records
-from services.candidate_evidence import candidate_evidence
+from services.candidate_evidence import candidate_evidence, evidence_item_id
 from services.job_requirements import extract_requirements
 from services.resume_understanding import DEMONSTRATED, RULES_VERSION as RESUME_RULES_VERSION, education_level
 from services.skill_catalog import RELATED, SKILLS, SUPPORTS, canonical_skill, skill_key, skill_relation
@@ -115,13 +115,6 @@ _STUDIED = ("coursework", "certification")
 _LISTED = ("listed", "summary")
 
 
-def evidence_item_id(skill_name, kind, quote):
-    """Stable id of one piece of evidence: the same words give the same id after any re-upload."""
-    words = " ".join((quote or "").lower().split())
-    digest = hashlib.sha1(words.encode("utf-8")).hexdigest()[:10]
-    return f"ev:{skill_key(canonical_skill(skill_name))}:{kind}:{digest}"
-
-
 def _strength(kinds):
     kinds = set(kinds)
     if kinds & set(DEMONSTRATED):
@@ -191,6 +184,26 @@ def candidate_fingerprint(profile, reference_month):
     return hashlib.sha256(json.dumps(data, sort_keys=True, default=str).encode("utf-8")).hexdigest()
 
 
+def _quote_words(quote):
+    return " ".join((quote or "").lower().split())
+
+
+def _through(have, blocked):
+    """
+    (strength, items) of a supporting skill, without the sentences the
+    person ignored as evidence for the skill being checked: ignoring
+    "Python" in a project sentence must not bring that same sentence back
+    through Flask. None when nothing is left.
+    """
+    if not blocked:
+        return have["strength"], have["items"]
+    kept = [item for item in have["items"] if _quote_words(item["quote"]) not in blocked]
+    if len(kept) == len(have["items"]):
+        return have["strength"], have["items"]
+    strength = _strength([item["kind"] for item in kept])
+    return (strength, kept) if strength in ("demonstrated", "studied", "listed") else (None, [])
+
+
 def build_candidate(profile, reference_date=None):
     """Everything matching needs about the candidate, worked out once for many jobs."""
     profile = profile or {}
@@ -204,11 +217,12 @@ def build_candidate(profile, reference_date=None):
     for entry in evidence["skills"]:
         name = canonical_skill(entry["name"])
         key = skill_key(name)
-        items, ignored = [], 0
+        items, ignored, ignored_quotes = [], 0, set()
         for item in entry["evidence"]:
-            item_id = evidence_item_id(name, item["kind"], item["quote"])
+            item_id = item.get("id") or evidence_item_id(name, item["kind"], item["quote"])
             if (review.get(item_id) or {}).get("decision") == "ignored":
                 ignored += 1
+                ignored_quotes.add(_quote_words(item["quote"]))
                 continue
             items.append({"id": item_id, "kind": item["kind"], "kind_label": EVIDENCE_KIND_TEXT.get(item["kind"], item["kind"]),
                           "section": item["section"], "record": item["record"], "quote": item["quote"]})
@@ -234,11 +248,11 @@ def build_candidate(profile, reference_date=None):
             match = _STATED_YEARS.search(stated.get("text") or "")
             years = float(match.group(1)) if match else None
         skills[key] = {"name": name, "strength": strength, "items": items, "ignored_items": ignored,
-                       "excluded": key in exclusions, "stated_years": years, "in_profile": entry["in_profile"]}
+                       "ignored_quotes": ignored_quotes, "excluded": key in exclusions, "stated_years": years, "in_profile": entry["in_profile"]}
     for key in exclusions:
         if key not in skills:
             skills[key] = {"name": canonical_skill(key), "strength": None, "items": [], "ignored_items": 0,
-                           "excluded": True, "stated_years": None, "in_profile": False}
+                           "ignored_quotes": set(), "excluded": True, "stated_years": None, "in_profile": False}
 
     reference = resume_dates.reference_month(reference_date)
     timeline = [r for r in evidence["timeline"] if r["kind"] not in ("training",)]
@@ -315,17 +329,21 @@ def skill_outcome(candidate, name):
         result = {"outcome": "self_reported", "via": None, "evidence": entry["items"]}
     # Evidence for a skill that supports this one (PostgreSQL -> SQL).
     best = None
+    blocked = entry["ignored_quotes"] if entry else None
     for have_key, have in candidate["_have"]:
         if have_key == key:
             continue
         relation = skill_relation(have["name"], canonical)
-        if relation == "supports":
-            outcome = "supported" if have["strength"] in ("demonstrated", "studied") else "self_reported"
-            option = {"outcome": outcome, "via": have["name"], "evidence": have["items"]}
-        elif relation == "related":
-            option = {"outcome": "related", "via": have["name"], "evidence": have["items"]}
-        else:
+        if relation not in ("supports", "related"):
             continue
+        strength, items = _through(have, blocked)
+        if strength is None:
+            continue
+        if relation == "supports":
+            outcome = "supported" if strength in ("demonstrated", "studied") else "self_reported"
+            option = {"outcome": outcome, "via": have["name"], "evidence": items}
+        else:
+            option = {"outcome": "related", "via": have["name"], "evidence": items}
         if best is None or _OUTCOME_ORDER[option["outcome"]] < _OUTCOME_ORDER[best["outcome"]]:
             best = option
     if result is None or (best and result["outcome"] != "excluded"

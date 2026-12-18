@@ -393,3 +393,18 @@ class EvidenceAddRecord(_Section):
         if text is None or not re.fullmatch(r"(?:experience|project|education|certification):[0-9a-f]{12}", text):
             raise ValueError("is not a known record")
         return text
+
+
+class MatchingExclusionChange(_Section):
+    """Leave one skill out of local job matching, or bring it back (Phase 3E)."""
+
+    skill: str
+    action: Literal["exclude", "restore"]
+
+    @field_validator("skill", mode="before")
+    @classmethod
+    def check_skill(cls, value):
+        text = _clean_text(value, 100)
+        if text is None:
+            raise ValueError("is required")
+        return text

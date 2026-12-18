@@ -32,7 +32,7 @@ from services.resume_understanding import (
     RULES_VERSION,
     understand_resume,
 )
-from services.skill_catalog import skill_key, skill_mentions
+from services.skill_catalog import canonical_skill, skill_key, skill_mentions
 
 # Fewer words than this and the text is treated as too little to read.
 LITTLE_TEXT_WORDS = 40
@@ -244,6 +244,19 @@ def profile_skills_from_resume(resume_text, understanding):
 # The evidence view
 # ---------------------------------------------------------------------------
 
+def evidence_item_id(skill_name, kind, quote):
+    """
+    Phase 3E: the id of one piece of evidence for one skill. The same
+    words give the same id after a re-upload or a spacing change, so an
+    "Ignore" choice stays with the words it was made for.
+    """
+    import hashlib
+
+    words = " ".join((quote or "").lower().split())
+    digest = hashlib.sha1(words.encode("utf-8")).hexdigest()[:10]
+    return f"ev:{skill_key(canonical_skill(skill_name))}:{kind}:{digest}"
+
+
 def _skill_lines(entry):
     """'Used in 2 projects', 'Listed in your skills' ... (counts, no scores)."""
     lines = []
@@ -336,11 +349,16 @@ def candidate_evidence(profile, reference_date=None):
         seen_keys.add(key)
         support = _support(entry["kinds"])
         repeated = understanding["stuffing"]["repeated_skills"].get(name)
-        evidence = [
-            {"kind": item["kind"], "label": EVIDENCE_KIND_LABELS[item["kind"]], "section": item["section"],
-             "record": item["record"], "quote": item["quote"], "start": item["start"], "end": item["end"]}
-            for item in entry["evidence"] if item["credited"]
-        ]
+        evidence = []
+        for item in entry["evidence"]:
+            if not item["credited"]:
+                continue
+            item_id = evidence_item_id(name, item["kind"], item["quote"])
+            evidence.append({"id": item_id, "kind": item["kind"], "label": EVIDENCE_KIND_LABELS[item["kind"]],
+                             "section": item["section"], "record": item["record"], "quote": item["quote"],
+                             "start": item["start"], "end": item["end"],
+                             # Phase 3E: "ignored" leaves only this item out of job matching.
+                             "decision": _decision(review, item_id)})
         not_credited = [
             {"reason": item["reason"], "label": REASON_LABELS.get(item["reason"], "Not counted"),
              "section": item["section"], "quote": item["quote"], "start": item["start"], "end": item["end"]}

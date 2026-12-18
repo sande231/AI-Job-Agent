@@ -816,8 +816,11 @@ def test_profile_always_has_every_field(client):
         "career_areas", "education_entries", "experience_entries",
         "project_entries", "certification_entries", "records_saved",
         "location_parts", "skill_categories", "language_details", "resume",
+        # Phase 3E: skills left out of local job matching.
+        "matching_exclusions",
     }
     assert profile["skills"] == []
+    assert profile["matching_exclusions"] == []
     assert "resume_text" not in profile
 
 
@@ -905,8 +908,6 @@ def test_ai_requests_never_contain_personal_details(
             "title": "Intern", "company": "Example",
             "description": REALISTIC_JOB_TEXT,
         }),
-        ("post", "/jobs/discover-and-save", None),
-        ("post", "/jobs/live-discover-and-save", None),
         ("post", f"/applications/{application_id}/generate-materials", None),
         ("post", f"/applications/{application_id}/interview-prep", None),
         ("post", f"/applications/{application_id}/form-assistance", None),
@@ -922,6 +923,12 @@ def test_ai_requests_never_contain_personal_details(
         if path.endswith("/interview-prep"):
             # Deprecated in Phase 2G (the UI uses the workspace instead).
             assert response.headers.get("Deprecation") == "true"
+
+    # Phase 3E: discovery saves and matches jobs locally - no AI request.
+    for path in ("/jobs/discover-and-save", "/jobs/live-discover-and-save"):
+        before = len(prompts)
+        assert client.post(path).status_code == 200, path
+        assert len(prompts) == before, f"{path} called the AI"
 
     for prompt in prompts:
         assert_no_personal_details(prompt)

@@ -141,18 +141,37 @@ def fake_adzuna(monkeypatch, main_module, jobs):
     )
 
 
-def discover_one(client, monkeypatch, main_module, **job_changes):
-    """Upload the resume and save one job through live discovery."""
+def found_job(client, monkeypatch, main_module, **job_changes):
+    """Upload the resume and save one job through live discovery (no AI); its id."""
     upload(client, FULL_RESUME)
     fake_adzuna(monkeypatch, main_module, [adzuna_job(**job_changes)])
-    fake_ai(monkeypatch)
+    response = client.post("/jobs/live-discover-and-save")
+    assert response.status_code == 200, response.text
+    return response.json()["saved_jobs"][0]["id"]
+
+
+def discover_one(client, monkeypatch, main_module, **job_changes):
+    """
+    Upload the resume, save one job through live discovery (no AI since
+    Phase 3E) and ask for its AI analysis - the one way an analysis is
+    made now.
+    """
+    upload(client, FULL_RESUME)
+    fake_adzuna(monkeypatch, main_module, [adzuna_job(**job_changes)])
+    prompts = fake_ai(monkeypatch)
 
     response = client.post("/jobs/live-discover-and-save")
 
     assert response.status_code == 200, response.text
     assert response.json()["saved_count"] == 1
+    assert prompts == []
+    job_id = response.json()["saved_jobs"][0]["id"]
 
-    return response.json()["saved_jobs"][0]["id"]
+    analyzed = client.post(f"/discovered-jobs/{job_id}/reanalyze")
+    assert analyzed.status_code == 200, analyzed.text
+    assert len(prompts) == 1
+
+    return job_id
 
 
 def raw_row(job_id):
@@ -320,7 +339,26 @@ def test_fingerprint_ignores_whitespace_only_changes():
 # Live discovery saves the complete analysis
 # ---------------------------------------------------------
 
-def test_live_discovery_saves_the_complete_analysis(
+def test_live_discovery_saves_the_job_without_any_ai_request(
+    client, monkeypatch, main_module
+):
+    upload(client, FULL_RESUME)
+    fake_adzuna(monkeypatch, main_module, [adzuna_job()])
+    prompts = fake_ai(monkeypatch)
+
+    response = client.post("/jobs/live-discover-and-save").json()
+
+    assert prompts == [] and response["ai_requests"] == 0
+    row = raw_row(response["saved_jobs"][0]["id"])
+    assert row["status"] == "Discovered"
+    for field in ANALYSIS_FIELDS:
+        assert row[field] is None, field
+    saved = response["saved_jobs"][0]
+    assert saved["analysis_status"] == "none"
+    assert saved["local_match"]["label"] in ("strong", "good", "review", "preference_conflict", "limited", "insufficient")
+
+
+def test_analysis_on_request_saves_the_complete_analysis(
     client, monkeypatch, main_module
 ):
     job_id = discover_one(client, monkeypatch, main_module)
@@ -364,7 +402,13 @@ def test_saved_analysis_is_returned_complete_and_current(
     # stays light; every other field must be identical.
     listed = client.get("/discovered-jobs").json()["jobs"]
     assert "requirements" in job
-    assert listed == [{key: value for key, value in job.items() if key != "requirements"}]
+    details_only = ("requirements", "local_match")
+    assert [{k: v for k, v in item.items() if k != "local_match"} for item in listed] == [
+        {key: value for key, value in job.items() if key not in details_only}]
+    # Phase 3E: the local match agrees; only the details explain it in full.
+    for key in ("label", "coverage", "career", "preference_summary", "rank"):
+        assert listed[0]["local_match"][key] == job["local_match"][key], key
+    assert "requirements" in job["local_match"] and "requirements" not in listed[0]["local_match"]
 
 
 def test_discovery_response_matches_what_was_saved(
@@ -375,8 +419,11 @@ def test_discovery_response_matches_what_was_saved(
     fake_ai(monkeypatch)
 
     saved = client.post("/jobs/live-discover-and-save").json()["saved_jobs"][0]
+    shown = client.get(f"/discovered-jobs/{saved['id']}").json()["job"]
 
-    assert saved == client.get(f"/discovered-jobs/{saved['id']}").json()["job"]
+    assert {k: v for k, v in saved.items() if k != "local_match"} == \
+        {k: v for k, v in shown.items() if k != "local_match"}
+    assert saved["local_match"]["label"] == shown["local_match"]["label"]
 
 
 def test_review_status_jobs_also_keep_their_analysis(
@@ -384,29 +431,31 @@ def test_review_status_jobs_also_keep_their_analysis(
 ):
     upload(client, FULL_RESUME)
     fake_adzuna(monkeypatch, main_module, [adzuna_job()])
+    saved = client.post("/jobs/live-discover-and-save").json()["saved_jobs"]
     fake_ai(monkeypatch, reply=ai_reply(score_breakdown={
         **BREAKDOWN, "technical_skills": 15,
     }))  # 60 -> "Review"
 
-    saved = client.post("/jobs/live-discover-and-save").json()["saved_jobs"]
+    job = client.post(f"/discovered-jobs/{saved[0]['id']}/reanalyze").json()["job"]
 
-    assert saved[0]["status"] == "Review"
-    assert saved[0]["analysis_status"] == "complete"
-    assert saved[0]["strengths"]
+    assert job["status"] == "Review"
+    assert job["analysis_status"] == "complete"
+    assert job["strengths"]
 
 
-def test_sample_discovery_saves_the_complete_analysis(client, monkeypatch):
+def test_sample_discovery_saves_every_new_job_without_ai(client, monkeypatch):
     upload(client, FULL_RESUME)
-    fake_ai(monkeypatch)
+    prompts = fake_ai(monkeypatch)
 
     response = client.post("/jobs/discover-and-save").json()
 
-    assert response["saved_count"] > 0
+    assert prompts == [] and response["ai_requests"] == 0
+    assert response["saved_count"] == 3 and response["skipped_count"] == 0
 
     for job in response["saved_jobs"]:
-        assert job["analysis_status"] == "complete"
-        assert job["analysis_outdated"] is False
-        assert job["improvement_suggestions"]
+        assert job["analysis_status"] == "none"
+        assert job["match_score"] is None
+        assert job["local_match"]["rules_version"] == "3e.1"
 
 
 # ---------------------------------------------------------
@@ -496,18 +545,20 @@ def test_manual_duplicate_is_still_409(client):
 # Failed AI responses never overwrite a saved analysis
 # ---------------------------------------------------------
 
-def test_failed_ai_during_live_discovery_saves_nothing(
+def test_live_discovery_never_depends_on_the_ai(
     client, monkeypatch, main_module
 ):
+    # Phase 3E: an AI that would fail (or no AI at all) changes nothing:
+    # discovery does not call it.
     upload(client, FULL_RESUME)
     fake_adzuna(monkeypatch, main_module, [adzuna_job()])
-    fake_ai(monkeypatch, reply="not json")
+    prompts = fake_ai(monkeypatch, reply="not json")
 
     response = client.post("/jobs/live-discover-and-save").json()
 
-    assert response["saved_count"] == 0
-    assert "AI analysis failed" in response["skipped_jobs"][0]["reason"]
-    assert database.get_discovered_jobs_from_db() == []
+    assert prompts == []
+    assert response["saved_count"] == 1 and response["skipped_count"] == 0
+    assert len(database.get_discovered_jobs_from_db()) == 1
 
 
 @pytest.mark.parametrize("reply, status, code", [
@@ -1033,6 +1084,8 @@ def test_discovery_and_reanalysis_prompts_stay_redacted(
     job_id = client.post(
         "/jobs/live-discover-and-save"
     ).json()["saved_jobs"][0]["id"]
+    assert prompts == []  # discovery itself never asks the AI (Phase 3E)
+    client.post(f"/discovered-jobs/{job_id}/reanalyze")
     client.post(f"/discovered-jobs/{job_id}/reanalyze?force=true")
 
     assert len(prompts) == 2

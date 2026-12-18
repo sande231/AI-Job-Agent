@@ -60,7 +60,6 @@ from services.job_discovery_service import (
     search_multiple_internship_categories,
 )
 from services.job_preferences import (
-    clear_conflict,
     posting_facts,
     preference_fit,
     search_plan_for,
@@ -108,9 +107,16 @@ from services.candidate_profile import (
     EvidenceRecordAlreadyInProfile,
     add_evidence_record,
     review_evidence_item,
+    TooManyMatchingExclusions,
+    matching_exclusions,
+    set_matching_exclusion,
 )
 from services.candidate_evidence import candidate_evidence
-from models.profile_edit import SECTION_MODELS, EvidenceAddRecord, EvidenceReviewDecision, PersonalSection, ResumeImportDecision
+from services import job_matching, job_ranking
+from models.profile_edit import (
+    SECTION_MODELS, EvidenceAddRecord, EvidenceReviewDecision, MatchingExclusionChange, PersonalSection,
+    ResumeImportDecision,
+)
 from models.profile_records import V2_SECTION_MODELS, SummarySuggestionRequest
 from services.claim_guard import guard_lines, guard_personal_claims, replacement_warning
 from services.ai_candidate import private_values_for_ai
@@ -225,8 +231,6 @@ from services.application_lifecycle import (
 from services.job_analysis import (
     ANALYSIS_COMPLETE,
     ISSUE_INSUFFICIENT,
-    STATE_OUTDATED,
-    STATE_VALID,
     analysis_columns,
     analysis_status,
     describe_job,
@@ -365,6 +369,76 @@ def describe_saved_job(job_id, context=None):
         context = current_analysis_context()
 
     return describe_job(job, **context, with_requirements=True)
+
+
+# ---------------------------------------------------------
+# Local matching (Phase 3E): no AI, nothing stored, worked out when asked
+# ---------------------------------------------------------
+
+def local_candidate(profile=None):
+    """
+    (candidate, key) for local matching. Without a profile, an empty
+    candidate (every job is "Not enough information"). Never calls the AI.
+    """
+    if profile is None:
+        profile = load_candidate_profile() or {}
+    return job_matching.candidate_for(profile)
+
+
+def _posted_at(job):
+    return (job.get("search_details") or {}).get("created") or None
+
+
+def _public_match(result):
+    return {key: value for key, value in result.items() if not key.startswith("_")}
+
+
+def local_matches(jobs, candidate=None):
+    """
+    {job id: compact local match with "rank"} for these jobs, ordered by
+    services/job_ranking.py. The same jobs give the same answer on every
+    page (Discover, Dashboard, job details).
+    """
+    candidate, key = candidate or local_candidate()
+    items = []
+    for job in jobs:
+        result = dict(job_matching.match_saved(candidate, key, job))
+        items.append((job["id"], _posted_at(job), result))
+    job_ranking.rank(items)
+    return {job_id: _public_match(result) for job_id, _, result in items}
+
+
+def local_match_detail(job, candidate=None):
+    """The full explanation for one job (single-job views only)."""
+    candidate, key = candidate or local_candidate()
+    return _public_match(job_matching.match_saved(candidate, key, job, detail=True))
+
+
+def saved_job_match_detail(job_id):
+    """One saved job's full local match, with the same rank the list gives it (every view agrees)."""
+    candidate = local_candidate()
+    saved = get_discovered_jobs_from_db()
+    matches = local_matches(saved, candidate)
+    job = next(item for item in saved if item["id"] == job_id)
+    detail = local_match_detail(job, candidate)
+    detail.update({key: matches[job_id][key] for key in ("rank", "tied_with_next")})
+    return detail
+
+
+def matching_info(profile=None):
+    """Which rules produced the local matches (shown as 'how this is worked out')."""
+    return {
+        "rules_version": job_matching.MATCHING_RULES_VERSION,
+        "policy_version": job_ranking.POLICY_VERSION,
+        "catalog_version": job_matching.CATALOG_VERSION,
+        "local_only": True,
+        "uses_ai": False,
+    }
+
+
+def with_local_match(described, matches):
+    described["local_match"] = matches.get(described["id"])
+    return described
 
 
 def contact_fields_for_forms(profile):
@@ -903,6 +977,33 @@ def add_profile_evidence(body: EvidenceAddRecord, expected_version: int = EXPECT
             "profile": public_profile(load_candidate_profile())}
 
 
+@app.post("/profile/matching/exclusions")
+def change_matching_exclusion(body: MatchingExclusionChange, expected_version: int = EXPECTED_VERSION):
+    """
+    Leave one skill out of local job matching, or bring it back (Phase
+    3E). The skill stays in the profile and the resume is not changed;
+    only the list of excluded skills is. No AI call.
+    """
+    if load_candidate_profile() is None:
+        raise NotFoundError("No resume profile yet.", code="profile_not_found")
+
+    try:
+        exclusions = set_matching_exclusion(body.skill, body.action, expected_version)
+    except TooManyMatchingExclusions:
+        raise ConflictError("The list of skills left out of matching is full.", code="matching_exclusions_full")
+    except ProfileVersionConflict:
+        raise profile_changed_elsewhere()
+
+    saved = load_candidate_profile()
+    return {
+        "message": ("Left out of job matching. You can bring it back at any time." if body.action == "exclude"
+                    else "Used in job matching again."),
+        "matching_exclusions": exclusions,
+        "evidence": candidate_evidence(saved),
+        "profile": public_profile(saved),
+    }
+
+
 @app.post("/profile/summary/suggest")
 def suggest_summary(body: SummarySuggestionRequest = Body(default=SummarySuggestionRequest())):
     """
@@ -1079,10 +1180,16 @@ def get_application_analysis(application_id: int):
             code="analysis_not_found",
         )
 
+    described = describe_job(job, **current_analysis_context(), with_requirements=True)
+    # Phase 3E: the local match, worked out now (the application's own
+    # status, notes and materials are never changed by it).
+    described["local_match"] = saved_job_match_detail(job["id"])
+
     return {
         "application_id": application_id,
         "discovered_job_id": job["id"],
-        "job": describe_job(job, **current_analysis_context(), with_requirements=True),
+        "job": described,
+        "matching": matching_info(),
     }
 
 
@@ -1753,16 +1860,25 @@ def save_discovered_job(job: DiscoveredJob):
 
 @app.get("/discovered-jobs")
 def get_discovered_jobs():
+    """
+    Saved jobs with their saved AI analysis (if any) and, from Phase 3E,
+    a local match for each (label, counts, order). Never calls the AI.
+    The evidence and requirement-by-requirement explanation are only in
+    GET /discovered-jobs/{id}.
+    """
+    saved = get_discovered_jobs_from_db()
     context = current_analysis_context()
+    matches = local_matches(saved)
     jobs = [
-        describe_job(job, **context)
-        for job in get_discovered_jobs_from_db()
+        with_local_match(describe_job(job, **context), matches)
+        for job in saved
     ]
 
     return {
         "message": "Discovered jobs retrieved successfully",
         "total_jobs": len(jobs),
         "jobs": jobs,
+        "matching": matching_info(),
     }
 
 
@@ -1770,9 +1886,12 @@ def get_discovered_jobs():
 def get_discovered_job(job_id: int):
     """One job with its saved analysis. Never calls the AI."""
     require_discovered_job(job_id)
+    described = describe_saved_job(job_id)
+    described["local_match"] = saved_job_match_detail(job_id)
 
     return {
-        "job": describe_saved_job(job_id),
+        "job": described,
+        "matching": matching_info(),
     }
 
 
@@ -1802,7 +1921,7 @@ def reanalyze_discovered_job(job_id: int, force: bool = False):
                 "resume, profile and this job description."
             ),
             "reused_saved_analysis": True,
-            "job": describe_saved_job(job_id, context),
+            "job": {**describe_saved_job(job_id, context), "local_match": saved_job_match_detail(job_id)},
         }
 
     with one_job_analysis(job_id):
@@ -1853,7 +1972,9 @@ def reanalyze_discovered_job(job_id: int, force: bool = False):
     return {
         "message": "Job reanalyzed successfully",
         "reused_saved_analysis": False,
-        "job": describe_saved_job(job_id, context),
+        # The local match does not depend on the AI answer; it is sent
+        # back so the page keeps showing it.
+        "job": {**describe_saved_job(job_id, context), "local_match": saved_job_match_detail(job_id)},
     }
 
 
@@ -2463,20 +2584,54 @@ def save_insufficient_job(job, quality):
     )
 
 
+def save_found_job(job):
+    """
+    Save one newly found posting without any AI call (Phase 3E): status
+    "Discovered", no score, matched locally when it is shown. A posting
+    with too little text is kept as "Needs review" (as since Phase 3B).
+    AI analysis is only ever run when the user asks for it on one job.
+    """
+    quality = description_quality(job["title"], job.get("description"))
+
+    if not quality["sufficient"]:
+        return save_insufficient_job(job, quality)
+
+    return save_discovered_job_to_db(
+        title=job["title"],
+        company=job["company"],
+        description=job.get("description") or "",
+        location=job.get("location"),
+        job_url=job.get("job_url"),
+        source=job.get("source"),
+        status=match_policy.DISCOVERED,
+        search_details=job.get("search_details"),
+    )
+
+
+def saved_with_local_matches(job_ids, context):
+    """The saved jobs as Discover shows them, with their local matches."""
+    if not job_ids:
+        return []
+    matches = local_matches(get_discovered_jobs_from_db())
+    return [with_local_match(describe_saved_job(job_id, context), matches) for job_id in job_ids]
+
+
 @app.post("/jobs/discover-and-save")
 def discover_and_save_jobs():
+    """
+    Save the sample postings that are not saved yet. No AI request
+    (Phase 3E): every new posting is kept and matched locally; nothing is
+    dropped because of a score.
+    """
     saved_profile = require_candidate_profile()
-    saved_resume_text = resume_text_for_ai(saved_profile)
     context = analysis_context(saved_profile)
 
     jobs = get_sample_internships()
 
-    saved_jobs = []
+    saved_ids = []
     skipped_jobs = []
 
     for job in jobs:
-        # Check duplicates BEFORE calling OpenAI (the saved job already
-        # has its analysis).
         if discovered_job_exists(
             job["title"],
             job["company"],
@@ -2489,58 +2644,9 @@ def discover_and_save_jobs():
 
             continue
 
-        quality = description_quality(job["title"], job["description"])
+        saved_ids.append(save_found_job(job))
 
-        if not quality["sufficient"]:
-            discovered_job_id = save_insufficient_job(job, quality)
-            saved_jobs.append(describe_saved_job(discovered_job_id, context))
-            continue
-
-        analysis, checks = run_match_analysis(
-            saved_profile, job["title"], job["company"], job["description"],
-        )
-
-        if analysis.get("analysis_failed"):
-            skipped_jobs.append({
-                **job,
-                "reason": "AI analysis failed - try again later",
-            })
-
-            continue
-
-        match_score = analysis["match_score"]
-        status = system_status_for(analysis, checks)
-
-        # Sample jobs keep only strong matches - and any answer that
-        # needs a look (claims not verified), so it is not lost.
-        if match_score >= match_policy.STRONG_MIN or status == match_policy.NEEDS_REVIEW:
-            discovered_job_id = save_discovered_job_to_db(
-                title=job["title"],
-                company=job["company"],
-                description=job["description"],
-                location=job["location"],
-                job_url=job["job_url"],
-                source=job["source"],
-                status=status,
-                **analysis_columns(
-                    analysis,
-                    saved_profile["resume_text"],
-                    job["description"],
-                    profile_hash=context["profile_hash"],
-                    checks=checks,
-                ),
-            )
-
-            saved_jobs.append(
-                describe_saved_job(discovered_job_id, context)
-            )
-
-        else:
-            skipped_jobs.append({
-                **job,
-                "match_score": match_score,
-                "reason": "Match score below 70",
-            })
+    saved_jobs = saved_with_local_matches(saved_ids, context)
 
     return {
         "message": "Job discovery and saving completed",
@@ -2549,6 +2655,8 @@ def discover_and_save_jobs():
         "skipped_count": len(skipped_jobs),
         "saved_jobs": saved_jobs,
         "skipped_jobs": skipped_jobs,
+        "ai_requests": 0,
+        "matching": matching_info(),
     }
 
 @app.get("/jobs/live-preview")
@@ -2576,20 +2684,36 @@ def live_jobs_preview():
         job["preference_fit"] = preference_fit(job, preferences)
         job["posting_facts"] = posting_facts(job)
 
+    # Phase 3E: matched locally too (no AI), so unsaved results can be
+    # compared the same way as saved ones.
+    candidate = local_candidate(profile)
+    previews = [{**job, "id": f"preview-{index}"} for index, job in enumerate(jobs)]
+    matches = local_matches(previews, candidate)
+    for index, job in enumerate(jobs):
+        job["local_match"] = matches[f"preview-{index}"]
+
     return {
         "message": "Live internships retrieved successfully",
         "search": search,
         "notes": plan["notes"],
         "total_jobs": len(jobs),
         "jobs": jobs,
+        "matching": matching_info(),
     }
 
 
 
 @app.post("/jobs/live-discover-and-save")
 def live_discover_and_save_jobs():
+    """
+    Find real postings (Adzuna, the candidate's search plan) and save the
+    new ones. Phase 3E: no AI request here. Every new posting is saved
+    and matched locally - one that conflicts with a preference is kept and
+    labelled, never dropped; nothing is dropped because of a score. A
+    posting found again keeps its saved analysis; a changed description
+    replaces the text (the saved AI analysis is then marked outdated).
+    """
     saved_profile = require_candidate_profile()
-    saved_resume_text = resume_text_for_ai(saved_profile)
     context = analysis_context(saved_profile)
 
     # Real jobs from Adzuna, searched with the candidate's preferences
@@ -2601,13 +2725,10 @@ def live_discover_and_save_jobs():
         plan=plan,
     )
 
-    saved_jobs = []
+    saved_ids = []
     skipped_jobs = []
 
     for job in jobs:
-
-        # Check duplicate BEFORE calling OpenAI: the saved job keeps
-        # its saved analysis, so no repeated AI call is needed.
         existing_job = find_discovered_job(
             job["title"],
             job["company"],
@@ -2618,8 +2739,9 @@ def live_discover_and_save_jobs():
             reason = "Job already discovered"
 
             # The posting's text changed since it was saved: keep the
-            # newer text; the saved analysis is then shown as possibly
-            # outdated (no automatic, paid re-analysis).
+            # newer text; a saved AI analysis is then shown as possibly
+            # outdated (no automatic, paid re-analysis). The local match
+            # follows the new text at once.
             new_description = job.get("description") or ""
 
             if (
@@ -2643,81 +2765,12 @@ def live_discover_and_save_jobs():
             })
             continue
 
-        # No paid AI analysis for a posting that clearly conflicts with
-        # the candidate's work-arrangement choice, or has no text.
-        conflict = clear_conflict(job, saved_profile)
+        saved_ids.append(save_found_job(job))
 
-        if conflict:
-            skipped_jobs.append({
-                **job,
-                "reason": f"Does not fit your preferences: {conflict}",
-            })
-            continue
+    saved_jobs = saved_with_local_matches(saved_ids, context)
 
-        # Too little information for a reliable match: kept for a manual
-        # look, with no score and no AI call (Phase 3B; until then an
-        # empty posting was skipped and a very short one was scored).
-        quality = description_quality(job["title"], job.get("description"))
-
-        if not quality["sufficient"]:
-            discovered_job_id = save_insufficient_job(job, quality)
-            saved_jobs.append(describe_saved_job(discovered_job_id, context))
-            continue
-
-        # AI resume/job analysis, validated and checked against evidence
-        analysis, checks = run_match_analysis(
-            saved_profile, job["title"], job["company"], job["description"],
-        )
-
-        if analysis.get("analysis_failed"):
-            skipped_jobs.append({
-                **job,
-                "reason": "AI analysis failed - try again later",
-            })
-            continue
-
-        match_score = analysis["match_score"]
-
-        # One score policy (services/match_policy.py):
-        # 70-100 Strong -> Discovered, 55-69 Moderate -> Review,
-        # 0-54 Low -> not kept. Claims that could not be verified ->
-        # Needs review; text that looks like instructions to an AI ->
-        # at most Review.
-        status = system_status_for(analysis, checks)
-
-        if status == match_policy.LOW_MATCH:
-            skipped_jobs.append({
-                **job,
-                "match_score": match_score,
-                "reason": "Match score below review threshold",
-            })
-            continue
-
-        # Save strong/review jobs WITH their complete analysis
-        discovered_job_id = save_discovered_job_to_db(
-            title=job["title"],
-            company=job["company"],
-            description=job["description"],
-            location=job["location"],
-            job_url=job["job_url"],
-            source=job["source"],
-            status=status,
-            search_details=job.get("search_details"),
-            **analysis_columns(
-                analysis,
-                saved_profile["resume_text"],
-                job["description"],
-                profile_hash=context["profile_hash"],
-                checks=checks,
-            ),
-        )
-
-        saved_jobs.append(
-            describe_saved_job(discovered_job_id, context)
-        )
-
-    # Shown in the Skipped list: same read-only facts as live results
-    # (no AI involved).
+    # Shown in the "Already saved" list: same read-only facts as live
+    # results (no AI involved).
     preferences = {key: saved_profile.get(key) for key in PREFERENCE_FIELDS}
 
     for skipped in skipped_jobs:
@@ -2733,11 +2786,16 @@ def live_discover_and_save_jobs():
         "skipped_count": len(skipped_jobs),
         "saved_jobs": saved_jobs,
         "skipped_jobs": skipped_jobs,
+        "ai_requests": 0,
+        "matching": matching_info(),
     }
 
 # Statuses a discovered job gets once it is in Applications
 # ("Applied" = moved by an older version).
 MOVED_DISCOVERED_STATUSES = (SAVED, APPLIED)
+
+# Local labels that make a job a recommendation (Dashboard, Discover).
+LOCAL_RECOMMENDED_LABELS = ("strong", "good", "review")
 
 
 def find_application_for_job(job):
@@ -3567,30 +3625,30 @@ def get_dashboard():
     discovered_jobs = get_discovered_jobs_from_db()
     applications = get_applications_from_db()
 
-    # The same descriptions Discover Jobs shows (state, label, outdated),
-    # so both pages agree. Only analyses with a score that can be
-    # trusted are ranked: current ones first, then outdated ones (marked
-    # as such). Not enough information / unverified / not analyzed jobs
-    # are never top jobs.
+    # Phase 3E: top jobs by the same local match and order Discover
+    # shows (no AI, no stored score). Only jobs labelled Strong, Good or
+    # Worth reviewing, not moved to Excluded and not already in
+    # Applications. A saved AI score is still shown, labelled as such.
     context = current_analysis_context()
-    ranked = [
-        describe_job(job, **context)
-        for job in discovered_jobs
-        if job["status"] in match_policy.RECOMMENDED_STATUSES
+    matches = local_matches(discovered_jobs)
+    open_jobs = [job for job in discovered_jobs if job["status"] not in MOVED_DISCOVERED_STATUSES]
+    recommended = sorted(
+        (job for job in open_jobs
+         if matches[job["id"]]["label"] in LOCAL_RECOMMENDED_LABELS and not matches[job["id"]]["excluded"]),
+        key=lambda job: matches[job["id"]]["rank"],
+    )
+    top_discovered_jobs = [
+        with_local_match(describe_job(job, **context), matches)
+        for job in recommended[:5]
     ]
-    ranked = [
-        job for job in ranked
-        if job["analysis_state"] in (STATE_VALID, STATE_OUTDATED)
-    ]
-
-    top_discovered_jobs = sorted(
-        ranked,
-        key=lambda job: (
-            job["analysis_state"] == STATE_VALID,
-            job["match_score"] if job["match_score"] is not None else -1,
-        ),
-        reverse=True,
-    )[:5]
+    label_counts = {label: 0 for label in job_matching.LABELS}
+    excluded_count = 0
+    for job in open_jobs:
+        match = matches[job["id"]]
+        if match["excluded"]:
+            excluded_count += 1
+        else:
+            label_counts[match["label"]] += 1
 
     recent_applications = applications[:5]
 
@@ -3613,6 +3671,9 @@ def get_dashboard():
         "application_stats": application_statistics(applications),
         "upcoming_interviews": upcoming_interviews,
         "top_discovered_jobs": top_discovered_jobs,
+        "recommended_jobs_count": len(recommended),
+        "local_match_counts": {**label_counts, "excluded": excluded_count},
+        "matching": matching_info(),
         "recent_applications": recent_applications,
         "review_jobs_count": len(review_jobs),
         "offers_count": len(offers),

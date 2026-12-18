@@ -479,6 +479,8 @@ PROFILE_LIST_COLUMNS = (
     "work_arrangements", "preferred_industries",
     # Phase 2F
     "preferred_technologies", "excluded_keywords", "career_areas",
+    # Phase 3E
+    "matching_exclusions",
 )
 
 # Columns stored as JSON objects.
@@ -510,6 +512,13 @@ PROFILE_2F_COLUMNS = (
 # in the Resume understanding view, as item ids without resume text.
 PROFILE_3D_COLUMNS = (
     ("evidence_review", "TEXT"),
+)
+
+# Added in Phase 3E (ADD COLUMN only): skills the user chose to leave out
+# of local job matching, as a list of skill names. The skills themselves
+# stay in the profile; restoring one removes it from this list.
+PROFILE_3E_COLUMNS = (
+    ("matching_exclusions", "TEXT"),
 )
 
 # NOT NULL columns of the original table and their empty value.
@@ -557,7 +566,7 @@ def create_resume_profile_table():
         # Raised by every profile write; edits must name the version
         # they started from (two tabs cannot overwrite each other).
         ("profile_version", "INTEGER NOT NULL DEFAULT 0"),
-    ] + list(PROFILE_2F_COLUMNS) + list(PROFILE_3D_COLUMNS)
+    ] + list(PROFILE_2F_COLUMNS) + list(PROFILE_3D_COLUMNS) + list(PROFILE_3E_COLUMNS)
 
     for column_name, column_type in new_columns:
         try:
