@@ -72,3 +72,15 @@ def test_a_mode_change_needs_the_current_profile_version(client):
     response = client.put(f"/profile/sections/job_preferences?expected_version={stale}", json=body)
     assert response.status_code == 409
     assert client.get("/profile").json()["preference_modes"]["work_arrangements"] == "prefer"
+
+
+def test_job_details_carry_the_free_explanation_and_the_list_does_not(client, no_ai):
+    assert upload(client, RESUME).status_code == 200
+    onsite_and_remote()
+    jobs = listed(client)
+    assert all("explanation" not in job["local_match"] for job in jobs.values())
+    job_id = next(iter(jobs))
+    match = client.get(f"/discovered-jobs/{job_id}").json()["job"]["local_match"]
+    assert match["explanation"]["summary"] and match["guidance"]["skill_gaps"]
+    assert match["explanation"]["counts"]["required_groups"] == 2
+    assert no_ai == []  # never the AI

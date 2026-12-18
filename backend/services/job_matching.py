@@ -181,7 +181,7 @@ def _education_records(profile, evidence):
         status = entry.get("status")
         if status == "not_completed":
             status = "incomplete"
-        out.append({"level": education_level(text) or None, "major": entry.get("field_of_study"),
+        out.append({"level": education_level(text)[0], "major": entry.get("field_of_study"),
                     "status": status, "end": entry.get("end"), "source": "profile", "text": text})
     return out
 
@@ -328,6 +328,14 @@ def build_candidate(profile, reference_date=None):
         "preferences": {key: profile.get(key) for key in PREFERENCE_FIELDS},
         "preference_modes": preference_modes(profile),
         "empty": not has_any,
+        # Phase 3F: what the explanation, project suggestions and AI
+        # insights may name (titles and kinds only, no contact details).
+        "projects": [{"title": p.get("title"), "category": p.get("category_label") or "Project",
+                      "description": p.get("description") or ""} for p in evidence.get("projects") or [] if p.get("title")],
+        "roles": [{"title": r.get("title"), "organization": r.get("organization"), "kind": r.get("kind"),
+                   "kind_label": r.get("kind_label"), "duration_text": r.get("duration_text")}
+                  for r in timeline if r.get("title")],
+        "coursework": [c for e in evidence.get("education") or [] for c in (e.get("coursework") or []) if c],
         "_memo": {},
     }
     candidate["_have"] = [(k, v) for k, v in skills.items() if v["strength"] in ("demonstrated", "studied", "listed")
@@ -648,16 +656,23 @@ def _experience(candidate, job):
     if specific and set(specific) and all(i["status"] == "unknown" for i in result["items"]) and len(specific) == 1:
         result.update(status="unknown", text=result["items"][0]["text"])
         return result
+    # Phase 3F: plain wording ("No relevant employment duration was
+    # verified" instead of "your roles cover no time").
+    def in_area():
+        if relevant:
+            return f"your roles in this area add up to {_months_words(relevant)}"
+        return "no relevant employment duration was verified"
     if relevant >= need:
         status = "meets"
-        text = f"The posting asks for {range_text}; your roles in this area cover {_months_words(relevant)}."
+        text = (f"The posting asks for {range_text}; your roles in this area add up to {_months_words(relevant)}."
+                if relevant else f"The posting asks for {range_text}.")
     elif total >= need and other_rows:
         status = "uncertain"
-        text = (f"The posting asks for {range_text}; your roles in this area cover {_months_words(relevant)}, and "
-                f"other work covers more. Whether that counts is the employer's call.")
+        text = (f"The posting asks for {range_text}; {in_area()}. Your other work adds up to more "
+                f"({_months_words(total)}); whether that counts is the employer's call.")
     elif candidate["uncertain_records"]:
         status = "uncertain"
-        text = (f"The posting asks for {range_text}; roles with exact dates cover {_months_words(relevant)}, and "
+        text = (f"The posting asks for {range_text}; roles with exact dates add up to {_months_words(relevant)}, and "
                 f"{_plural(candidate['uncertain_records'], 'role has', 'roles have')} unclear dates.")
     elif not candidate["timeline"]:
         status = "unknown" if not candidate["education"] else "below"
@@ -666,10 +681,10 @@ def _experience(candidate, job):
     else:
         status = "below"
         if other_rows:
-            text = (f"The posting asks for {range_text}; your roles in this area cover {_months_words(relevant)} "
-                    f"(other work: {_months_words(total)}).")
+            text = (f"The posting asks for {range_text}; {in_area()} (other work: {_months_words(total)}, "
+                    "not in this area).")
         else:
-            text = f"The posting asks for {range_text}; your roles cover {_months_words(relevant)}."
+            text = f"The posting asks for {range_text}; {in_area()}."
     if status == "meets" and high and relevant > (high + 2) * 12:
         status = "above_range"
         text = f"The posting asks for {range_text}; you have more ({_months_words(relevant)}). Never a reason to hide it."

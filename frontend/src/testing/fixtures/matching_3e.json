@@ -751,7 +751,7 @@
      ],
      "insufficient": false,
      "job_skills": [],
-     "rank": 7,
+     "rank": 8,
      "tied_with_next": false
     }
    },
@@ -823,11 +823,11 @@
     "local_match": {
      "rules_version": "3f.1",
      "catalog_version": "250d86253681",
-     "label": "limited",
-     "label_text": "Limited alignment",
-     "technical_label": "limited",
-     "technical_label_text": "Limited alignment",
-     "label_3e": "limited",
+     "label": "review",
+     "label_text": "Worth reviewing",
+     "technical_label": "review",
+     "technical_label_text": "Worth reviewing",
+     "label_3e": "preference_conflict",
      "excluded": false,
      "excluded_by": [],
      "filtered": true,
@@ -880,7 +880,7 @@
       "job": "Senior"
      },
      "experience_status": "below",
-     "gaps": 2,
+     "gaps": 1,
      "review": 0,
      "preferences": {
       "preferred_job_titles": {
@@ -948,7 +948,7 @@
       "Go",
       "Kubernetes"
      ],
-     "rank": 8,
+     "rank": 7,
      "tied_with_next": false
     }
    },
@@ -1778,7 +1778,156 @@
    "insufficient_reason": null,
    "evidence_note": "Skills only in a keyword list need your review before they count. Ignored evidence and skills you excluded are not used.",
    "rank": 6,
-   "tied_with_next": false
+   "tied_with_next": false,
+   "explanation": {
+    "version": "3f.1",
+    "summary": [
+     "None of the 3 required qualifications are matched yet.",
+     "JavaScript and React have no evidence in your profile - that does not mean you lack it.",
+     "You left HTML out of matching.",
+     "It is in one of your career areas (Frontend development).",
+     "It contains “commission only”, a keyword you excluded, so it is under Filtered out (kept, not deleted)."
+    ],
+    "recommended": false,
+    "ranking_note": "Out of your main list (under Filtered out). It stays saved and can be opened.",
+    "supported": [],
+    "to_review": [
+     {
+      "text": "HTML",
+      "class": "required",
+      "outcome": "excluded",
+      "label": "Excluded from matching",
+      "note": ""
+     },
+     {
+      "text": "JavaScript",
+      "class": "required",
+      "outcome": "none",
+      "label": "No evidence found",
+      "note": ""
+     },
+     {
+      "text": "React",
+      "class": "required",
+      "outcome": "none",
+      "label": "No evidence found",
+      "note": ""
+     }
+    ],
+    "preferences": {
+     "counts": {
+      "aligned": 4,
+      "partial": 0,
+      "conflict": 2,
+      "unknown": 1,
+      "not_set": 2
+     },
+     "text": "4 aligned, 2 conflicts, 1 unknown",
+     "configured": 7,
+     "conflicts": [
+      {
+       "field": "preferred_technologies",
+       "name": "technologies",
+       "text": "The posting does not mention your preferred technologies.",
+       "strict": false
+      },
+      {
+       "field": "excluded_keywords",
+       "name": "excluded keywords",
+       "text": "\"commission only\" is in the title. Left out of your main list (under Filtered out) - never deleted.",
+       "strict": false
+      }
+     ],
+     "important_unknowns": [
+      {
+       "field": "preferred_locations",
+       "name": "location",
+       "text": "Remote. The posting does not say where you can work from."
+      }
+     ],
+     "not_configured": [
+      "job titles",
+      "industries"
+     ]
+    },
+    "unknown_details": [],
+    "counts": {
+     "required_groups": 3,
+     "required_technologies": 3,
+     "preferred_groups": 0,
+     "preferred_technologies": 0,
+     "basis": "required"
+    },
+    "has_eligibility_statements": false
+   },
+   "guidance": {
+    "version": "3f.1",
+    "skill_gaps": [
+     {
+      "text": "HTML",
+      "class": "required",
+      "kind": "excluded",
+      "label": "You left this out of matching",
+      "step": "You left HTML out of matching. Bring it back in Resume understanding if it applies."
+     },
+     {
+      "text": "JavaScript",
+      "class": "required",
+      "kind": "insufficient",
+      "label": "No supporting evidence found",
+      "step": "If you have used JavaScript, add a real example to your profile. If not, review the basics or practise with a small project before applying - do not claim experience you do not have."
+     },
+     {
+      "text": "React",
+      "class": "required",
+      "kind": "insufficient",
+      "label": "No supporting evidence found",
+      "step": "If you have used React, add a real example to your profile. If not, review the basics or practise with a small project before applying - do not claim experience you do not have."
+     }
+    ],
+    "projects": {
+     "highlight": [],
+     "expand": [
+      {
+       "kind": "expand",
+       "project": "Course Planner",
+       "category": "Academic project",
+       "skills": [],
+       "text": "It relates to web apps in this posting; worth describing more fully if it fits."
+      }
+     ],
+     "new_project": [
+      {
+       "kind": "new_project",
+       "skills": [
+        "JavaScript",
+        "React"
+       ],
+       "text": "Suggested practice (not completed work): a small project using JavaScript and React would give you something real to show."
+      }
+     ],
+     "learning": []
+    },
+    "resume_emphasis": [],
+    "interview": {
+     "topics": [
+      {
+       "kind": "technical",
+       "topic": "JavaScript",
+       "text": "The basics of JavaScript - the posting asks for it and your profile does not show it yet."
+      },
+      {
+       "kind": "technical",
+       "topic": "React",
+       "text": "The basics of React - the posting asks for it and your profile does not show it yet."
+      }
+     ],
+     "questions": []
+    },
+    "next_steps": [
+     "Check the 2 requirements without enough evidence below."
+    ]
+   }
   },
   "7": {
    "rules_version": "3f.1",
@@ -2068,7 +2217,169 @@
    "insufficient_reason": null,
    "evidence_note": "Skills only in a keyword list need your review before they count. Ignored evidence and skills you excluded are not used.",
    "rank": 3,
-   "tied_with_next": false
+   "tied_with_next": false,
+   "explanation": {
+    "version": "3f.1",
+    "summary": [
+     "All 3 required qualifications are matched: Python and PostgreSQL shown in your work, projects or studies; Git only listed in your skills.",
+     "Your experience and education meet what the posting states.",
+     "It is in one of your career areas (Software engineering).",
+     "It conflicts with your work arrangement and location preferences (The posting says Onsite; you chose Remote, Hybrid; Austin, TX is not one of your locations), so it is ranked 2 steps lower than its qualifications alone would place it."
+    ],
+    "recommended": true,
+    "ranking_note": "Ranked lower because of 2 preference conflicts; its qualifications are shown on their own above.",
+    "supported": [
+     {
+      "text": "Python",
+      "class": "required",
+      "outcome": "supported",
+      "label": "Verified match",
+      "shown_in": [
+       "Course Planner (project)"
+      ]
+     },
+     {
+      "text": "Git",
+      "class": "required",
+      "outcome": "self_reported",
+      "label": "Listed skill",
+      "shown_in": []
+     },
+     {
+      "text": "PostgreSQL",
+      "class": "required",
+      "outcome": "supported",
+      "label": "Verified match",
+      "shown_in": [
+       "Course Planner (project)"
+      ]
+     }
+    ],
+    "to_review": [],
+    "preferences": {
+     "counts": {
+      "aligned": 5,
+      "partial": 0,
+      "conflict": 2,
+      "unknown": 0,
+      "not_set": 2
+     },
+     "text": "5 aligned, 2 conflicts",
+     "configured": 7,
+     "conflicts": [
+      {
+       "field": "preferred_locations",
+       "name": "location",
+       "text": "Austin, TX is not one of your locations.",
+       "strict": false
+      },
+      {
+       "field": "work_arrangements",
+       "name": "work arrangement",
+       "text": "The posting says Onsite; you chose Remote, Hybrid.",
+       "strict": false
+      }
+     ],
+     "important_unknowns": [],
+     "not_configured": [
+      "job titles",
+      "industries"
+     ]
+    },
+    "unknown_details": [],
+    "counts": {
+     "required_groups": 3,
+     "required_technologies": 3,
+     "preferred_groups": 0,
+     "preferred_technologies": 0,
+     "basis": "required"
+    },
+    "has_eligibility_statements": true
+   },
+   "guidance": {
+    "version": "3f.1",
+    "skill_gaps": [
+     {
+      "text": "Python",
+      "class": "required",
+      "kind": "evidence",
+      "label": "Required skill with evidence",
+      "step": "Be ready to explain how you used Python from Course Planner (project)."
+     },
+     {
+      "text": "Git",
+      "class": "required",
+      "kind": "self_reported",
+      "label": "Listed skill (no project or role shows it)",
+      "step": "Git is only in your skills list. If a project or job used it, add that real example to your resume or profile."
+     },
+     {
+      "text": "PostgreSQL",
+      "class": "required",
+      "kind": "evidence",
+      "label": "Required skill with evidence",
+      "step": "Be ready to explain how you used PostgreSQL from Course Planner (project)."
+     }
+    ],
+    "projects": {
+     "highlight": [
+      {
+       "kind": "highlight",
+       "project": "Course Planner",
+       "category": "Academic project",
+       "skills": [
+        "Python",
+        "PostgreSQL"
+       ],
+       "text": "It shows Python and PostgreSQL, which the posting asks for."
+      }
+     ],
+     "expand": [],
+     "new_project": [],
+     "learning": []
+    },
+    "resume_emphasis": [
+     {
+      "kind": "highlight",
+      "text": "Keep Course Planner easy to find, and name Python and PostgreSQL in it - the posting asks for them."
+     },
+     {
+      "kind": "clarify",
+      "text": "Git is only in your skills list. If a project or job used it, say so in that entry."
+     }
+    ],
+    "interview": {
+     "topics": [
+      {
+       "kind": "technical",
+       "topic": "Python",
+       "text": "How you used Python in Course Planner (project)."
+      },
+      {
+       "kind": "technical",
+       "topic": "Git",
+       "text": "How you used Git."
+      },
+      {
+       "kind": "technical",
+       "topic": "PostgreSQL",
+       "text": "How you used PostgreSQL in Course Planner (project)."
+      },
+      {
+       "kind": "project_story",
+       "topic": "Course Planner",
+       "text": "Walk through Course Planner: what you built, your part and what you learned."
+      }
+     ],
+     "questions": [
+      "The posting has an eligibility statement - read it, and ask the employer if you are unsure."
+     ]
+    },
+    "next_steps": [
+     "Make sure Course Planner is easy to find in your resume.",
+     "Note the questions to ask the employer."
+    ]
+   }
   },
   "6": {
    "rules_version": "3f.1",
@@ -2256,7 +2567,66 @@
    "insufficient_reason": "The posting has too little text to compare.",
    "evidence_note": "Skills only in a keyword list need your review before they count. Ignored evidence and skills you excluded are not used.",
    "rank": 5,
-   "tied_with_next": false
+   "tied_with_next": false,
+   "explanation": {
+    "version": "3f.1",
+    "summary": [
+     "The posting has too little text to compare.",
+     "Nothing is guessed: add to your profile, or read the posting yourself."
+    ],
+    "recommended": false,
+    "ranking_note": "",
+    "supported": [],
+    "to_review": [],
+    "preferences": {
+     "counts": {
+      "aligned": 4,
+      "partial": 0,
+      "conflict": 0,
+      "unknown": 3,
+      "not_set": 2
+     },
+     "text": "4 aligned, 3 unknown",
+     "configured": 7,
+     "conflicts": [],
+     "important_unknowns": [
+      {
+       "field": "preferred_locations",
+       "name": "location",
+       "text": "Remote. The posting does not say where you can work from."
+      }
+     ],
+     "not_configured": [
+      "job titles",
+      "industries"
+     ]
+    },
+    "unknown_details": [],
+    "counts": {
+     "required_groups": 0,
+     "required_technologies": 0,
+     "preferred_groups": 0,
+     "preferred_technologies": 0,
+     "basis": "none"
+    },
+    "has_eligibility_statements": false
+   },
+   "guidance": {
+    "version": "3f.1",
+    "skill_gaps": [],
+    "projects": {
+     "highlight": [],
+     "expand": [],
+     "new_project": [],
+     "learning": []
+    },
+    "resume_emphasis": [],
+    "interview": {
+     "topics": [],
+     "questions": []
+    },
+    "next_steps": []
+   }
   },
   "5": {
    "rules_version": "3f.1",
@@ -2457,17 +2827,92 @@
    "unknowns": [],
    "insufficient_reason": null,
    "evidence_note": "Skills only in a keyword list need your review before they count. Ignored evidence and skills you excluded are not used.",
-   "rank": 7,
-   "tied_with_next": false
+   "rank": 8,
+   "tied_with_next": false,
+   "explanation": {
+    "version": "3f.1",
+    "summary": [
+     "The posting names no skills this app can compare, so the match rests on the other checks.",
+     "Gap: The posting asks for 3+ years; your profile shows no work history.",
+     "The posting does not make its area of work clear.",
+     "It is filtered out of your main list because it breaks your strict employment type preference (kept, not deleted).",
+     "It conflicts with your work arrangement and experience level preferences (The posting says Onsite; you chose Remote, Hybrid; Mid level - well above your level), so it is ranked 2 steps lower than its qualifications alone would place it."
+    ],
+    "recommended": false,
+    "ranking_note": "Out of your main list (under Filtered out). It stays saved and can be opened.",
+    "supported": [],
+    "to_review": [],
+    "preferences": {
+     "counts": {
+      "aligned": 1,
+      "partial": 1,
+      "conflict": 3,
+      "unknown": 2,
+      "not_set": 2
+     },
+     "text": "1 aligned, 1 partly aligned, 3 conflicts, 2 unknown",
+     "configured": 7,
+     "conflicts": [
+      {
+       "field": "experience_level",
+       "name": "experience level",
+       "text": "Mid level - well above your level.",
+       "strict": false
+      },
+      {
+       "field": "employment_types",
+       "name": "employment type",
+       "text": "The posting says Full-time; you chose Internship.",
+       "strict": true
+      },
+      {
+       "field": "work_arrangements",
+       "name": "work arrangement",
+       "text": "The posting says Onsite; you chose Remote, Hybrid.",
+       "strict": false
+      }
+     ],
+     "important_unknowns": [],
+     "not_configured": [
+      "job titles",
+      "industries"
+     ]
+    },
+    "unknown_details": [],
+    "counts": {
+     "required_groups": 0,
+     "required_technologies": 0,
+     "preferred_groups": 0,
+     "preferred_technologies": 0,
+     "basis": "none"
+    },
+    "has_eligibility_statements": false
+   },
+   "guidance": {
+    "version": "3f.1",
+    "skill_gaps": [],
+    "projects": {
+     "highlight": [],
+     "expand": [],
+     "new_project": [],
+     "learning": []
+    },
+    "resume_emphasis": [],
+    "interview": {
+     "topics": [],
+     "questions": []
+    },
+    "next_steps": []
+   }
   },
   "4": {
    "rules_version": "3f.1",
    "catalog_version": "250d86253681",
-   "label": "limited",
-   "label_text": "Limited alignment",
-   "technical_label": "limited",
-   "technical_label_text": "Limited alignment",
-   "label_3e": "limited",
+   "label": "review",
+   "label_text": "Worth reviewing",
+   "technical_label": "review",
+   "technical_label_text": "Worth reviewing",
+   "label_3e": "preference_conflict",
    "excluded": false,
    "excluded_by": [],
    "filtered": true,
@@ -2520,7 +2965,7 @@
     "job": "Senior"
    },
    "experience_status": "below",
-   "gaps": 2,
+   "gaps": 1,
    "review": 0,
    "preferences": {
     "preferred_job_titles": {
@@ -2582,8 +3027,7 @@
     "Filtered out: it breaks your strict employment type preference.",
     "Software engineering - one of your career areas.",
     "0 of 2 required skills matched.",
-    "The posting asks for 7+ years; your profile shows no work history.",
-    "The posting asks for a bachelor's degree; yours is expected May 2028 (an expected degree is not a completed one)."
+    "The posting asks for 7+ years; your profile shows no work history."
    ],
    "insufficient": false,
    "job_skills": [
@@ -2636,8 +3080,8 @@
    "education": [
     {
      "topic": "degree",
-     "status": "in_progress",
-     "text": "The posting asks for a bachelor's degree; yours is expected May 2028 (an expected degree is not a completed one)."
+     "status": "meets",
+     "text": "The posting asks for a bachelor's degree; your profile shows one."
     },
     {
      "topic": "field",
@@ -2705,14 +3149,153 @@
    },
    "eligibility": [],
    "gap_list": [
-    "The posting asks for 7+ years; your profile shows no work history.",
-    "The posting asks for a bachelor's degree; yours is expected May 2028 (an expected degree is not a completed one)."
+    "The posting asks for 7+ years; your profile shows no work history."
    ],
    "unknowns": [],
    "insufficient_reason": null,
    "evidence_note": "Skills only in a keyword list need your review before they count. Ignored evidence and skills you excluded are not used.",
-   "rank": 8,
-   "tied_with_next": false
+   "rank": 7,
+   "tied_with_next": false,
+   "explanation": {
+    "version": "3f.1",
+    "summary": [
+     "None of the 2 required qualifications are matched yet.",
+     "Go and Kubernetes have no evidence in your profile - that does not mean you lack it.",
+     "Gap: The posting asks for 7+ years; your profile shows no work history.",
+     "It is in one of your career areas (Software engineering).",
+     "It is filtered out of your main list because it breaks your strict employment type preference (kept, not deleted).",
+     "It conflicts with your work arrangement, location and experience level preferences (The posting says Onsite; you chose Remote, Hybrid; Austin, TX is not one of your locations; Senior - well above your level), so it is ranked 3 steps lower than its qualifications alone would place it."
+    ],
+    "recommended": false,
+    "ranking_note": "Out of your main list (under Filtered out). It stays saved and can be opened.",
+    "supported": [],
+    "to_review": [
+     {
+      "text": "Go",
+      "class": "required",
+      "outcome": "none",
+      "label": "No evidence found",
+      "note": ""
+     },
+     {
+      "text": "Kubernetes",
+      "class": "required",
+      "outcome": "none",
+      "label": "No evidence found",
+      "note": ""
+     }
+    ],
+    "preferences": {
+     "counts": {
+      "aligned": 2,
+      "partial": 0,
+      "conflict": 5,
+      "unknown": 0,
+      "not_set": 2
+     },
+     "text": "2 aligned, 5 conflicts",
+     "configured": 7,
+     "conflicts": [
+      {
+       "field": "experience_level",
+       "name": "experience level",
+       "text": "Senior - well above your level.",
+       "strict": false
+      },
+      {
+       "field": "preferred_technologies",
+       "name": "technologies",
+       "text": "The posting does not mention your preferred technologies.",
+       "strict": false
+      },
+      {
+       "field": "employment_types",
+       "name": "employment type",
+       "text": "The posting says Full-time; you chose Internship.",
+       "strict": true
+      },
+      {
+       "field": "preferred_locations",
+       "name": "location",
+       "text": "Austin, TX is not one of your locations.",
+       "strict": false
+      },
+      {
+       "field": "work_arrangements",
+       "name": "work arrangement",
+       "text": "The posting says Onsite; you chose Remote, Hybrid.",
+       "strict": false
+      }
+     ],
+     "important_unknowns": [],
+     "not_configured": [
+      "job titles",
+      "industries"
+     ]
+    },
+    "unknown_details": [],
+    "counts": {
+     "required_groups": 2,
+     "required_technologies": 2,
+     "preferred_groups": 0,
+     "preferred_technologies": 0,
+     "basis": "required"
+    },
+    "has_eligibility_statements": false
+   },
+   "guidance": {
+    "version": "3f.1",
+    "skill_gaps": [
+     {
+      "text": "Go",
+      "class": "required",
+      "kind": "insufficient",
+      "label": "No supporting evidence found",
+      "step": "If you have used Go, add a real example to your profile. If not, review the basics or practise with a small project before applying - do not claim experience you do not have."
+     },
+     {
+      "text": "Kubernetes",
+      "class": "required",
+      "kind": "insufficient",
+      "label": "No supporting evidence found",
+      "step": "If you have used Kubernetes, add a real example to your profile. If not, review the basics or practise with a small project before applying - do not claim experience you do not have."
+     }
+    ],
+    "projects": {
+     "highlight": [],
+     "expand": [],
+     "new_project": [
+      {
+       "kind": "new_project",
+       "skills": [
+        "Go",
+        "Kubernetes"
+       ],
+       "text": "Suggested practice (not completed work): a small project using Go and Kubernetes would give you something real to show."
+      }
+     ],
+     "learning": []
+    },
+    "resume_emphasis": [],
+    "interview": {
+     "topics": [
+      {
+       "kind": "technical",
+       "topic": "Go",
+       "text": "The basics of Go - the posting asks for it and your profile does not show it yet."
+      },
+      {
+       "kind": "technical",
+       "topic": "Kubernetes",
+       "text": "The basics of Kubernetes - the posting asks for it and your profile does not show it yet."
+      }
+     ],
+     "questions": []
+    },
+    "next_steps": [
+     "Check the 2 requirements without enough evidence below."
+    ]
+   }
   },
   "3": {
    "rules_version": "3f.1",
@@ -2998,7 +3581,174 @@
    "insufficient_reason": null,
    "evidence_note": "Skills only in a keyword list need your review before they count. Ignored evidence and skills you excluded are not used.",
    "rank": 4,
-   "tied_with_next": false
+   "tied_with_next": false,
+   "explanation": {
+    "version": "3f.1",
+    "summary": [
+     "1 of 3 required qualifications are matched: SQL shown in your work, projects or studies.",
+     "Excel and Tableau have no evidence in your profile - that does not mean you lack it.",
+     "It is in a different career area (Data analysis) from the ones you chose."
+    ],
+    "recommended": false,
+    "ranking_note": "",
+    "supported": [
+     {
+      "text": "SQL",
+      "class": "required",
+      "outcome": "supported",
+      "label": "Verified match",
+      "shown_in": [
+       "Course Planner (project)"
+      ]
+     },
+     {
+      "text": "Python",
+      "class": "preferred",
+      "outcome": "supported",
+      "label": "Verified match",
+      "shown_in": [
+       "Course Planner (project)"
+      ]
+     }
+    ],
+    "to_review": [
+     {
+      "text": "Excel",
+      "class": "required",
+      "outcome": "none",
+      "label": "No evidence found",
+      "note": ""
+     },
+     {
+      "text": "Tableau",
+      "class": "required",
+      "outcome": "none",
+      "label": "No evidence found",
+      "note": ""
+     }
+    ],
+    "preferences": {
+     "counts": {
+      "aligned": 6,
+      "partial": 0,
+      "conflict": 1,
+      "unknown": 0,
+      "not_set": 2
+     },
+     "text": "6 aligned, 1 conflict",
+     "configured": 7,
+     "conflicts": [
+      {
+       "field": "career_areas",
+       "name": "career areas",
+       "text": "Data analysis is not one of your career areas.",
+       "strict": false
+      }
+     ],
+     "important_unknowns": [],
+     "not_configured": [
+      "job titles",
+      "industries"
+     ]
+    },
+    "unknown_details": [
+     "Remote, limited to Maryland by the posting. Only you know whether that includes you."
+    ],
+    "counts": {
+     "required_groups": 3,
+     "required_technologies": 3,
+     "preferred_groups": 1,
+     "preferred_technologies": 1,
+     "basis": "required"
+    },
+    "has_eligibility_statements": true
+   },
+   "guidance": {
+    "version": "3f.1",
+    "skill_gaps": [
+     {
+      "text": "SQL",
+      "class": "required",
+      "kind": "evidence",
+      "label": "Required skill with evidence",
+      "step": "Be ready to explain how you used SQL from Course Planner (project)."
+     },
+     {
+      "text": "Excel",
+      "class": "required",
+      "kind": "insufficient",
+      "label": "No supporting evidence found",
+      "step": "If you have used Excel, add a real example to your profile. If not, review the basics or practise with a small project before applying - do not claim experience you do not have."
+     },
+     {
+      "text": "Tableau",
+      "class": "required",
+      "kind": "insufficient",
+      "label": "No supporting evidence found",
+      "step": "If you have used Tableau, add a real example to your profile. If not, review the basics or practise with a small project before applying - do not claim experience you do not have."
+     },
+     {
+      "text": "Python",
+      "class": "preferred",
+      "kind": "evidence",
+      "label": "Required skill with evidence",
+      "step": "Be ready to explain how you used Python from Course Planner (project)."
+     }
+    ],
+    "projects": {
+     "highlight": [],
+     "expand": [
+      {
+       "kind": "expand",
+       "project": "Course Planner",
+       "category": "Academic project",
+       "skills": [
+        "Python"
+       ],
+       "text": "It relates to Python in this posting; worth describing more fully if it fits."
+      }
+     ],
+     "new_project": [
+      {
+       "kind": "new_project",
+       "skills": [
+        "Excel",
+        "Tableau"
+       ],
+       "text": "Suggested practice (not completed work): a small project using Excel and Tableau would give you something real to show."
+      }
+     ],
+     "learning": []
+    },
+    "resume_emphasis": [],
+    "interview": {
+     "topics": [
+      {
+       "kind": "technical",
+       "topic": "SQL",
+       "text": "How you used SQL in Course Planner (project)."
+      },
+      {
+       "kind": "technical",
+       "topic": "Excel",
+       "text": "The basics of Excel - the posting asks for it and your profile does not show it yet."
+      },
+      {
+       "kind": "technical",
+       "topic": "Tableau",
+       "text": "The basics of Tableau - the posting asks for it and your profile does not show it yet."
+      }
+     ],
+     "questions": [
+      "Where exactly can the work be done from?",
+      "The posting has an eligibility statement - read it, and ask the employer if you are unsure."
+     ]
+    },
+    "next_steps": [
+     "Check the 2 requirements without enough evidence below.",
+     "Note the questions to ask the employer."
+    ]
+   }
   },
   "2": {
    "rules_version": "3f.1",
@@ -3309,7 +4059,173 @@
    "insufficient_reason": null,
    "evidence_note": "Skills only in a keyword list need your review before they count. Ignored evidence and skills you excluded are not used.",
    "rank": 2,
-   "tied_with_next": false
+   "tied_with_next": false,
+   "explanation": {
+    "version": "3f.1",
+    "summary": [
+     "2 of 3 required qualifications are matched: Python (for Python or Java) and Flask (for Flask or Django) shown in your work, projects or studies.",
+     "Docker has no evidence in your profile - that does not mean you lack it.",
+     "It is in one of your career areas (Backend development)."
+    ],
+    "recommended": true,
+    "ranking_note": "",
+    "supported": [
+     {
+      "text": "Python or Java",
+      "class": "required",
+      "outcome": "supported",
+      "label": "Verified match",
+      "shown_in": [
+       "Course Planner (project)"
+      ]
+     },
+     {
+      "text": "Flask or Django",
+      "class": "required",
+      "outcome": "supported",
+      "label": "Verified match",
+      "shown_in": [
+       "Course Planner (project)"
+      ]
+     }
+    ],
+    "to_review": [
+     {
+      "text": "Docker",
+      "class": "required",
+      "outcome": "none",
+      "label": "No evidence found",
+      "note": ""
+     }
+    ],
+    "preferences": {
+     "counts": {
+      "aligned": 7,
+      "partial": 0,
+      "conflict": 0,
+      "unknown": 0,
+      "not_set": 2
+     },
+     "text": "7 aligned",
+     "configured": 7,
+     "conflicts": [],
+     "important_unknowns": [],
+     "not_configured": [
+      "job titles",
+      "industries"
+     ]
+    },
+    "unknown_details": [],
+    "counts": {
+     "required_groups": 3,
+     "required_technologies": 5,
+     "preferred_groups": 1,
+     "preferred_technologies": 1,
+     "basis": "required"
+    },
+    "has_eligibility_statements": false
+   },
+   "guidance": {
+    "version": "3f.1",
+    "skill_gaps": [
+     {
+      "text": "Python or Java",
+      "class": "required",
+      "kind": "evidence",
+      "label": "Required skill with evidence",
+      "step": "Be ready to explain how you used Python from Course Planner (project)."
+     },
+     {
+      "text": "Flask or Django",
+      "class": "required",
+      "kind": "evidence",
+      "label": "Required skill with evidence",
+      "step": "Be ready to explain how you used Flask from Course Planner (project)."
+     },
+     {
+      "text": "Docker",
+      "class": "required",
+      "kind": "insufficient",
+      "label": "No supporting evidence found",
+      "step": "If you have used Docker, add a real example to your profile. If not, review the basics or practise with a small project before applying - do not claim experience you do not have."
+     },
+     {
+      "text": "AWS",
+      "class": "preferred",
+      "kind": "preferred_missing",
+      "label": "Preferred, no evidence found",
+      "step": "Optional: the posting prefers AWS. Reviewing the basics could help, but it is not required."
+     }
+    ],
+    "projects": {
+     "highlight": [
+      {
+       "kind": "highlight",
+       "project": "Course Planner",
+       "category": "Academic project",
+       "skills": [
+        "Python",
+        "Flask"
+       ],
+       "text": "It shows Python and Flask, which the posting asks for."
+      }
+     ],
+     "expand": [
+      {
+       "kind": "expand",
+       "project": "Course Planner",
+       "category": "Academic project",
+       "skills": [
+        "Docker"
+       ],
+       "text": "If you want to practise Docker, extending Course Planner is one way - only describe it once you have done it."
+      }
+     ],
+     "new_project": [],
+     "learning": [
+      {
+       "kind": "learning",
+       "skill": "AWS",
+       "text": "Learning opportunity: AWS (preferred in this posting)."
+      }
+     ]
+    },
+    "resume_emphasis": [
+     {
+      "kind": "highlight",
+      "text": "Keep Course Planner easy to find, and name Python and Flask in it - the posting asks for them."
+     }
+    ],
+    "interview": {
+     "topics": [
+      {
+       "kind": "technical",
+       "topic": "Python or Java",
+       "text": "How you used Python in Course Planner (project)."
+      },
+      {
+       "kind": "technical",
+       "topic": "Flask or Django",
+       "text": "How you used Flask in Course Planner (project)."
+      },
+      {
+       "kind": "technical",
+       "topic": "Docker",
+       "text": "The basics of Docker - the posting asks for it and your profile does not show it yet."
+      },
+      {
+       "kind": "project_story",
+       "topic": "Course Planner",
+       "text": "Walk through Course Planner: what you built, your part and what you learned."
+      }
+     ],
+     "questions": []
+    },
+    "next_steps": [
+     "Check the 1 requirement without enough evidence below.",
+     "Make sure Course Planner is easy to find in your resume."
+    ]
+   }
   },
   "1": {
    "rules_version": "3f.1",
@@ -3592,7 +4508,161 @@
    "insufficient_reason": null,
    "evidence_note": "Skills only in a keyword list need your review before they count. Ignored evidence and skills you excluded are not used.",
    "rank": 1,
-   "tied_with_next": false
+   "tied_with_next": false,
+   "explanation": {
+    "version": "3f.1",
+    "summary": [
+     "All 3 required qualifications are matched: Python and PostgreSQL shown in your work, projects or studies; Git only listed in your skills.",
+     "Your experience and education meet what the posting states.",
+     "It is in one of your career areas (Software engineering)."
+    ],
+    "recommended": true,
+    "ranking_note": "",
+    "supported": [
+     {
+      "text": "Python",
+      "class": "required",
+      "outcome": "supported",
+      "label": "Verified match",
+      "shown_in": [
+       "Course Planner (project)"
+      ]
+     },
+     {
+      "text": "PostgreSQL",
+      "class": "required",
+      "outcome": "supported",
+      "label": "Verified match",
+      "shown_in": [
+       "Course Planner (project)"
+      ]
+     },
+     {
+      "text": "Git",
+      "class": "required",
+      "outcome": "self_reported",
+      "label": "Listed skill",
+      "shown_in": []
+     }
+    ],
+    "to_review": [],
+    "preferences": {
+     "counts": {
+      "aligned": 6,
+      "partial": 0,
+      "conflict": 0,
+      "unknown": 1,
+      "not_set": 2
+     },
+     "text": "6 aligned, 1 unknown",
+     "configured": 7,
+     "conflicts": [],
+     "important_unknowns": [
+      {
+       "field": "preferred_locations",
+       "name": "location",
+       "text": "Remote. The posting does not say where you can work from."
+      }
+     ],
+     "not_configured": [
+      "job titles",
+      "industries"
+     ]
+    },
+    "unknown_details": [],
+    "counts": {
+     "required_groups": 3,
+     "required_technologies": 3,
+     "preferred_groups": 0,
+     "preferred_technologies": 0,
+     "basis": "required"
+    },
+    "has_eligibility_statements": true
+   },
+   "guidance": {
+    "version": "3f.1",
+    "skill_gaps": [
+     {
+      "text": "Python",
+      "class": "required",
+      "kind": "evidence",
+      "label": "Required skill with evidence",
+      "step": "Be ready to explain how you used Python from Course Planner (project)."
+     },
+     {
+      "text": "PostgreSQL",
+      "class": "required",
+      "kind": "evidence",
+      "label": "Required skill with evidence",
+      "step": "Be ready to explain how you used PostgreSQL from Course Planner (project)."
+     },
+     {
+      "text": "Git",
+      "class": "required",
+      "kind": "self_reported",
+      "label": "Listed skill (no project or role shows it)",
+      "step": "Git is only in your skills list. If a project or job used it, add that real example to your resume or profile."
+     }
+    ],
+    "projects": {
+     "highlight": [
+      {
+       "kind": "highlight",
+       "project": "Course Planner",
+       "category": "Academic project",
+       "skills": [
+        "Python",
+        "PostgreSQL"
+       ],
+       "text": "It shows Python and PostgreSQL, which the posting asks for."
+      }
+     ],
+     "expand": [],
+     "new_project": [],
+     "learning": []
+    },
+    "resume_emphasis": [
+     {
+      "kind": "highlight",
+      "text": "Keep Course Planner easy to find, and name Python and PostgreSQL in it - the posting asks for them."
+     },
+     {
+      "kind": "clarify",
+      "text": "Git is only in your skills list. If a project or job used it, say so in that entry."
+     }
+    ],
+    "interview": {
+     "topics": [
+      {
+       "kind": "technical",
+       "topic": "Python",
+       "text": "How you used Python in Course Planner (project)."
+      },
+      {
+       "kind": "technical",
+       "topic": "PostgreSQL",
+       "text": "How you used PostgreSQL in Course Planner (project)."
+      },
+      {
+       "kind": "technical",
+       "topic": "Git",
+       "text": "How you used Git."
+      },
+      {
+       "kind": "project_story",
+       "topic": "Course Planner",
+       "text": "Walk through Course Planner: what you built, your part and what you learned."
+      }
+     ],
+     "questions": [
+      "The posting has an eligibility statement - read it, and ask the employer if you are unsure."
+     ]
+    },
+    "next_steps": [
+     "Make sure Course Planner is easy to find in your resume.",
+     "Note the questions to ask the employer."
+    ]
+   }
   }
  },
  "dashboard": {

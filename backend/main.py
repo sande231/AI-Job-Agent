@@ -112,7 +112,7 @@ from services.candidate_profile import (
     set_matching_exclusion,
 )
 from services.candidate_evidence import candidate_evidence
-from services import job_matching, job_ranking
+from services import job_explanation, job_matching, job_ranking
 from models.profile_edit import (
     SECTION_MODELS, EvidenceAddRecord, EvidenceReviewDecision, MatchingExclusionChange, PersonalSection,
     ResumeImportDecision,
@@ -422,6 +422,10 @@ def saved_job_match_detail(job_id):
     job = next(item for item in saved if item["id"] == job_id)
     detail = local_match_detail(job, candidate)
     detail.update({key: matches[job_id][key] for key in ("rank", "tied_with_next")})
+    # Phase 3F: the free local explanation and guidance (fixed templates
+    # over the results above; no AI, nothing sent).
+    detail["explanation"] = job_explanation.explain(detail)
+    detail["guidance"] = job_explanation.guidance(candidate[0], detail, job_matching.job_for(job)[0])
     return detail
 
 

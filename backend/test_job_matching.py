@@ -407,7 +407,9 @@ def test_years_below_the_ask_say_when_other_work_was_not_counted():
     result = run(profile(resume=resume, skills=["Python"]),
                  job("Software Engineer", "Requirements: Python. 2+ years of professional software engineering experience."))
     assert result["experience"]["status"] == "below"
-    assert "your roles in this area cover no time (other work:" in result["experience"]["text"]
+    # Phase 3F wording (visual review): never "your roles cover no time".
+    assert result["experience"]["text"] == ("The posting asks for 2+ years; no relevant employment duration was verified "
+                                            "(other work: 5 months, not in this area).")
 
 
 
@@ -482,3 +484,13 @@ def test_enrollment_without_a_degree_level_is_compared():
     assert {"topic": "degree", "status": "gap",
             "text": "The posting asks for current students; your profile shows no studies in progress."} in result["education"]
     assert run(student(skills=["SQL", "Excel"]), posting)["education"][0]["status"] == "meets"
+
+
+def test_education_typed_on_the_profile_counts_without_a_resume():
+    # Phase 3F fix: the level of a profile education entry was stored as a
+    # (level, match) pair and never compared.
+    prof = profile(skills=["Python"], education="B.S. Computer Science, Example University")
+    candidate = job_matching.build_candidate(prof, REF)
+    assert [r["level"] for r in candidate["education"] if r["source"] == "profile"] == ["bachelor"]
+    result = run(prof, job("Software Engineer", "Requirements:\n- Bachelor's degree in Computer Science\n- Python"))
+    assert result["education"][0]["status"] == "meets"
