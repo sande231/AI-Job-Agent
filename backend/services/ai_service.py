@@ -1007,3 +1007,97 @@ Return ONLY valid JSON using exactly this structure:
         return {"summary": "", "error": "AI returned an invalid JSON response."}
 
     return {"summary": result["summary"].strip()}
+
+
+# ---------------------------------------------------------------------------
+# Phase 3F: optional AI career insights for one job. The request is built
+# and the answer checked in services/career_insights.py; this only sends
+# it. One request, never retried (max_retries=0), not stored by the API.
+# ---------------------------------------------------------------------------
+
+CAREER_INSIGHTS_INSTRUCTIONS = f"""
+You write short, optional career insights about ONE job posting for one
+candidate, who is described only by structured facts. {UNTRUSTED_DATA_RULE}
+
+Rules:
+- Candidate facts have ids: S (skill), P (project), W (role), E
+  (education). Requirements have ids R. Refer to candidate facts ONLY by
+  id. Never write project names, employers, job titles, schools, dates or
+  numbers about the candidate: the app shows the facts itself.
+- Never say the candidate has a skill, experience, result, credential or
+  responsibility the cited facts do not show. A skill marked "listed
+  only" has no project or role showing it: say so if you mention it.
+- Each requirement comes with this app's result. Those results are final:
+  do not re-score them, rank the job or contradict them.
+- Never give a score, percentage, chance, probability or guarantee of
+  being interviewed, hired or selected.
+- Never comment on visas, sponsorship, citizenship, work authorization,
+  residency or eligibility.
+- No links, web addresses, HTML, markdown, course or certificate names,
+  prices or other external resources. Do not write application
+  materials.
+- Address the candidate as "you". Plain, specific sentences; no filler.
+  At most 6 items per list, each under 300 characters.
+  Leave a list empty rather than pad it.
+
+Fields:
+- role_overview: what the role involves, from the posting only (2-3 sentences).
+- fit: why the candidate's background may fit; each item cites the
+  requirement_ids it addresses and the fact_ids that show it.
+- relevant: one fact_id each, with why it matters for this posting.
+- requirements_to_review: one requirement_id each, with practical advice
+  (add a real example if one exists, review the topic, practise with a
+  small project, prepare to explain, or ask whether equivalents count).
+- resume_emphasis: one fact_id each, saying what to make clearer, using
+  only what that fact shows.
+- interview_topics: a topic, with related ids and how to prepare.
+- next_steps: up to three concrete steps.
+"""
+
+_IDS = {"type": "array", "items": {"type": "string"}}
+
+
+def _strict_object(properties):
+    return {"type": "object", "additionalProperties": False, "required": list(properties), "properties": properties}
+
+
+CAREER_INSIGHTS_SCHEMA = _strict_object({
+    "role_overview": {"type": "string"},
+    "fit": {"type": "array", "items": _strict_object({"text": {"type": "string"}, "requirement_ids": _IDS,
+                                                      "fact_ids": _IDS})},
+    "relevant": {"type": "array", "items": _strict_object({"fact_id": {"type": "string"}, "requirement_ids": _IDS,
+                                                           "text": {"type": "string"}})},
+    "requirements_to_review": {"type": "array", "items": _strict_object({"requirement_id": {"type": "string"},
+                                                                         "text": {"type": "string"}})},
+    "resume_emphasis": {"type": "array", "items": _strict_object({"fact_id": {"type": "string"},
+                                                                  "text": {"type": "string"}})},
+    "interview_topics": {"type": "array", "items": _strict_object({"topic": {"type": "string"}, "requirement_ids": _IDS,
+                                                                   "fact_ids": _IDS, "text": {"type": "string"}})},
+    "next_steps": {"type": "array", "items": _strict_object({"text": {"type": "string"}})},
+})
+
+CAREER_INSIGHTS_TIMEOUT_SECONDS = 90
+
+
+def generate_career_insights(payload):
+    """
+    One AI request with the structured payload from
+    services/career_insights.build_request. Returns (answer dict or None,
+    model name). Never retried: a failed or timed-out request is reported,
+    not repeated.
+    """
+    client = _get_client()
+    if hasattr(client, "with_options"):
+        client = client.with_options(max_retries=0, timeout=CAREER_INSIGHTS_TIMEOUT_SECONDS)
+    message = untrusted_data_message("Write career insights for this candidate and this one job posting.", payload)
+    response = client.responses.create(
+        model=AI_MODEL,
+        instructions=CAREER_INSIGHTS_INSTRUCTIONS,
+        input=message,
+        text={"format": {"type": "json_schema", "name": "career_insights", "schema": CAREER_INSIGHTS_SCHEMA,
+                         "strict": True}},
+        store=False,
+    )
+    model = getattr(response, "model", None)
+    return _parse_json_object(getattr(response, "output_text", None)), (
+        model if isinstance(model, str) and model.strip() else AI_MODEL)

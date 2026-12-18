@@ -240,6 +240,24 @@ ANALYSIS_REPLY = {
     "improvement_suggestions": ["Learn Tableau."], "recommendation": "Apply.", "explanation": "Core skills match.",
 }
 
+INSIGHTS_REPLY = {
+    "role_overview": "The role builds weekly reports for the product team.", "fit": [], "relevant": [],
+    "requirements_to_review": [], "resume_emphasis": [], "interview_topics": [], "next_steps": [],
+}
+INSIGHTS_JOB_DESCRIPTION = (
+    "Requirements:\n- Python\n- SQL\nBuild weekly reports for the product team and present them every Monday "
+    "to the analytics group.\nContact the recruiter at hiring@example.org with questions."
+)
+
+
+def saved_discover_job():
+    from database import database
+
+    return database.save_discovered_job_to_db(
+        title=JOB["title"], company=JOB["company"], description=INSIGHTS_JOB_DESCRIPTION, location="Remote",
+        job_url="https://jobs.example.com/insights-privacy", source="Synthetic")
+
+
 # (feature, reply, how to trigger it) - the six AI text features, then the
 # two other AI calls (the deprecated one-shot preparation and job analysis).
 FEATURES = {
@@ -256,6 +274,9 @@ FEATURES = {
     "deprecated one-shot interview preparation": (PREP_REPLY, lambda c: c.client.post(
         f"/applications/{c.interviewing}/interview-prep")),
     "job match analysis": (ANALYSIS_REPLY, lambda c: c.client.post("/ai-match", json=JOB)),
+    # Phase 3F: structured facts only (see services/career_insights.py).
+    "AI career insights": (INSIGHTS_REPLY, lambda c: c.client.post(
+        f"/discovered-jobs/{saved_discover_job()}/career-insights?confirm=true")),
 }
 
 
@@ -285,7 +306,13 @@ EXPECTED_IN_PAYLOAD = {
     "thank-you note": (JOB["title"], "Contoso Example", "Technical"),
     "deprecated one-shot interview preparation": CANDIDATE_FACTS + (JOB["title"],),
     "job match analysis": CANDIDATE_FACTS + ("weekly reports",),
+    # Facts, not names: the project and school are never sent.
+    "AI career insights": ("Python", "SQL", JOB["title"], JOB["company"], "weekly reports", '\\"P1\\"', '\\"E1\\"'),
 }
+# Phase 3F: AI career insights send structured facts only - no resume
+# text, school, employer or project names, and no recruiter contact.
+NOT_IN_INSIGHTS = ("Example State University", "Survey reporting tool", "Survey Lab", "hiring@example.org",
+                   "used by 12 students")
 # The thank-you note gets no candidate material at all.
 NOT_IN_THANK_YOU = CANDIDATE_FACTS
 
@@ -305,9 +332,12 @@ def test_ai_payload_contains_what_the_contract_allows(feature, candidate, monkey
     if feature == "thank-you note":
         for fact in NOT_IN_THANK_YOU:
             assert fact not in payload
+    if feature == "AI career insights":
+        for fact in NOT_IN_INSIGHTS:
+            assert fact not in payload, f"AI career insights sent {fact!r}"
 
     # Personal circumstances leave a visible placeholder, never a half sentence.
-    if feature not in ("thank-you note",):
+    if feature not in ("thank-you note", "AI career insights"):
         assert "[personal detail removed]" in payload
 
 
@@ -322,6 +352,13 @@ def test_no_ai_request_without_an_explicit_action(candidate, monkeypatch):
                  f"/applications/{c.preparing}/preparation", f"/applications/{c.interviewing}/interview-prep",
                  f"/applications/{c.preparing}/analysis"):
         c.client.get(path)
+    # Phase 3F: job details, the saved insight and local trends are free.
+    job_id = saved_discover_job()
+    for path in (f"/discovered-jobs/{job_id}", f"/discovered-jobs/{job_id}/career-insights"):
+        assert c.client.get(path).status_code == 200
+    assert c.client.post("/job-trends", json={"scope": "discovered"}).status_code == 200
+    # Insights refuse to run without confirm=true.
+    assert c.client.post(f"/discovered-jobs/{job_id}/career-insights").status_code == 400
     # The summary suggestion refuses to run without confirm=true.
     assert c.client.post("/profile/summary/suggest", json={"text": "draft"}).status_code == 400
     assert ai.requests == []

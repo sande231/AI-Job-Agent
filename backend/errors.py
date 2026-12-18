@@ -102,6 +102,11 @@ class ExternalServiceError(ApiError):
     code = "external_service_error"
 
 
+class ServiceTimeoutError(ApiError):
+    status_code = 504
+    code = "service_timeout"
+
+
 class ServiceNotConfiguredError(ApiError):
     status_code = 503
     code = "service_not_configured"
@@ -278,6 +283,15 @@ async def handle_openai_error(request, exc):
             503,
             "ai_service_not_configured",
             "The AI service is not set up correctly on the server.",
+        )
+
+    if isinstance(exc, openai.RateLimitError) and getattr(exc, "code", None) == "insufficient_quota":
+        # Phase 3F: the provider says the account has no credits left.
+        return error_response(
+            503,
+            "ai_credits_exhausted",
+            "The AI account has run out of credits or reached its spending "
+            "limit. Nothing was saved. Free local results still work.",
         )
 
     if isinstance(exc, openai.RateLimitError):

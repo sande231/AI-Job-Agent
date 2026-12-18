@@ -105,6 +105,9 @@ def create_all_tables():
     from database.interviews import create_interview_tables
     create_interview_tables()
 
+    from database.career_insights import create_career_insights_table
+    create_career_insights_table()
+
 
 @pytest.fixture
 def client(main_module, tmp_path, monkeypatch):

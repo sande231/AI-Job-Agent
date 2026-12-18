@@ -3,11 +3,17 @@ from fastapi.exceptions import RequestValidationError
 from pydantic import ValidationError
 from fastapi.middleware.cors import CORSMiddleware
 import io
+import logging
+import os
 import sqlite3
 import threading
+
+import openai
 from contextlib import asynccontextmanager, contextmanager
 from datetime import date
 from typing import Optional
+
+logger = logging.getLogger(__name__)
 
 from services.email_service import (
     build_application_report,
@@ -38,6 +44,7 @@ from errors import (
     ExternalServiceError,
     NotFoundError,
     ServiceNotConfiguredError,
+    ServiceTimeoutError,
     ValidationFailedError,
     ai_claims_unsupported,
     ai_response_unusable,
@@ -81,6 +88,7 @@ from services.ai_service import (
     generate_interview_questions,
     generate_thank_you_note,
     suggest_profile_summary,
+    generate_career_insights,
 )
 from services import match_policy
 from services.analysis_checks import verify_analysis, without_personal_assumptions
@@ -112,7 +120,7 @@ from services.candidate_profile import (
     set_matching_exclusion,
 )
 from services.candidate_evidence import candidate_evidence
-from services import career_areas, job_explanation, job_matching, job_ranking, job_trends
+from services import career_areas, career_insights, job_explanation, job_matching, job_ranking, job_trends
 from models.profile_edit import (
     SECTION_MODELS, EvidenceAddRecord, EvidenceReviewDecision, MatchingExclusionChange, PersonalSection,
     ResumeImportDecision,
@@ -131,6 +139,7 @@ from services.email_classifier import (
 )
 from models.discovered_job import DiscoveredJob
 from models.insights import TrendsRequest
+from database import career_insights as insights_db
 from models.job import Job
 from models.profile import Profile
 from models.match_request import MatchRequest
@@ -289,6 +298,7 @@ create_interview_reminders_table()
 create_discovered_jobs_table()
 materials_db.create_application_materials_tables()
 interviews_db.create_interview_tables()
+insights_db.create_career_insights_table()
 
 
 # =========================================================
@@ -909,6 +919,9 @@ def remove_profile_resume(confirm: bool = False, expected_version: int = EXPECTE
         remove_resume(expected_version)
     except ProfileVersionConflict:
         raise profile_changed_elsewhere()
+    # Phase 3F: saved AI career insights are built from the resume's
+    # evidence; they go with it.
+    insights_db.delete_all()
 
     return {
         "message": "The resume text was removed. Your profile fields were not changed.",
@@ -1928,6 +1941,148 @@ def job_trends_for(body: TrendsRequest):
     candidate, _ = local_candidate()
     return {"trends": job_trends.trends(jobs, None if candidate.get("empty") else candidate, label),
             "matching": matching_info()}
+
+
+# ---------------------------------------------------------------------------
+# Phase 3F: optional AI career insights (services/career_insights.py)
+# ---------------------------------------------------------------------------
+
+_insights_running = set()
+_insights_running_lock = threading.Lock()
+
+
+@contextmanager
+def one_job_insight(job_id):
+    """One insight request per job at a time: a second click gets 409, never a second paid request."""
+    with _insights_running_lock:
+        if job_id in _insights_running:
+            raise ConflictError("AI career insights for this job are already being prepared. Wait for them to finish.",
+                                code="insight_in_progress")
+        _insights_running.add(job_id)
+    try:
+        yield
+    finally:
+        with _insights_running_lock:
+            _insights_running.discard(job_id)
+
+
+def ai_configured():
+    """Whether an AI key is set (the key itself never leaves the server)."""
+    return bool((os.getenv("OPENAI_API_KEY") or "").strip())
+
+
+def insight_request_for(job):
+    candidate, key = local_candidate()
+    detail = local_match_detail(job, (candidate, key))
+    built, _ = job_matching.job_for(job)
+    return candidate, career_insights.build_request(candidate, detail, built, job)
+
+
+def insight_outdated_reasons(saved, request):
+    reasons = []
+    if saved["candidate_fingerprint"] != request["candidate_fingerprint"]:
+        reasons.append("profile_changed")
+    if saved["job_fingerprint"] != request["job_fingerprint"]:
+        reasons.append("job_description_changed")
+    if saved["matching_version"] != job_matching.MATCHING_RULES_VERSION:
+        reasons.append("matching_rules_changed")
+    if saved["rules_version"] != career_insights.INSIGHTS_RULES_VERSION:
+        reasons.append("insight_rules_changed")
+    return reasons
+
+
+def insight_view(job_id, request, candidate):
+    saved = insights_db.get_for_job(job_id)
+    with _insights_running_lock:
+        running = job_id in _insights_running
+    insight = None
+    if saved and saved["content"]:
+        reasons = insight_outdated_reasons(saved, request)
+        insight = {"content": saved["content"], "created_at": saved["created_at"], "model": saved["model"],
+                   "outdated_reasons": reasons, "current": not reasons}
+    if running:
+        state = "pending"
+    elif insight:
+        state = "available" if insight["current"] else "outdated"
+    elif not ai_configured():
+        state = "unavailable"
+    else:
+        state = "none"
+    description_words = len((request["job_text"] or "").split())
+    return {
+        "state": state,
+        "insight": insight,
+        "ai_configured": ai_configured(),
+        "can_request": not candidate.get("empty") and description_words >= job_matching.MIN_DESCRIPTION_WORDS,
+        "profile_empty": bool(candidate.get("empty")),
+        "request": career_insights.describe_request(request),
+        "rules_version": career_insights.INSIGHTS_RULES_VERSION,
+    }
+
+
+@app.get("/discovered-jobs/{job_id}/career-insights")
+def get_career_insights(job_id: int):
+    """The saved insight and its state. Free: never calls the AI."""
+    job = require_discovered_job(job_id)
+    candidate, request = insight_request_for(job)
+    return insight_view(job_id, request, candidate)
+
+
+@app.post("/discovered-jobs/{job_id}/career-insights")
+def create_career_insights(job_id: int, confirm: bool = False, force: bool = False):
+    """
+    At most ONE AI request, only after the person confirmed (confirm=true).
+    A current saved insight is returned at no cost unless force=true (which
+    the page asks to confirm again). Never retried. An answer that cannot
+    be used is not saved, and any earlier insight is kept.
+    """
+    job = require_discovered_job(job_id)
+    if not confirm:
+        raise BadRequestError("Getting AI career insights needs your confirmation first.", code="confirmation_required")
+    with one_job_insight(job_id):
+        candidate, request = insight_request_for(job)
+        view = insight_view(job_id, request, candidate)
+        if view["insight"] and view["insight"]["current"] and not force:
+            return {**view, "state": "available", "reused": True, "requests_made": 0}
+        if candidate.get("empty"):
+            raise BadRequestError("Add your resume or profile first: the insights are about your information.",
+                                  code="profile_needed")
+        if not view["can_request"]:
+            raise BadRequestError("This posting has too little description to write insights about.",
+                                  code="job_description_too_short")
+        try:
+            answer, model = generate_career_insights(request["payload"])
+        except openai.APITimeoutError:
+            raise ServiceTimeoutError("The AI service took too long to answer. Nothing was saved, and it was not "
+                                      "retried automatically.", code="ai_service_timeout")
+        profile = load_candidate_profile() or {}
+        private = [value for value, _ in private_values_for_ai(profile)]
+        content, problem = career_insights.validate(answer, request, private)
+        if content is None:
+            logger.warning("AI career insights for job %s not used: %s", job_id, problem)
+            if problem == "malformed":
+                raise ExternalServiceError("The AI answer could not be used, so nothing was saved. It was not retried "
+                                           "automatically.", code="ai_response_unusable")
+            raise ExternalServiceError("Nothing in the AI answer could be checked against your information, so "
+                                       "nothing was saved. It was not retried automatically.", code="ai_claims_unverified")
+        insights_db.save_for_job(job_id, content, request["candidate_fingerprint"], request["job_fingerprint"],
+                                 career_insights.INSIGHTS_RULES_VERSION, job_matching.MATCHING_RULES_VERSION, model,
+                                 now_utc())
+        view = insight_view(job_id, request, candidate)
+    return {**view, "state": "available", "reused": False, "requests_made": 1}
+
+
+@app.delete("/discovered-jobs/{job_id}/career-insights")
+def delete_career_insights(job_id: int):
+    require_discovered_job(job_id)
+    return {"deleted": insights_db.delete_for_job(job_id)}
+
+
+@app.delete("/career-insights")
+def delete_all_career_insights(confirm: bool = False):
+    if not confirm:
+        raise BadRequestError("Removing every saved AI career insight needs confirmation.", code="confirmation_required")
+    return {"deleted": insights_db.delete_all()}
 
 
 @app.post("/discovered-jobs/{job_id}/reanalyze")
