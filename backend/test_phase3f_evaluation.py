@@ -114,3 +114,34 @@ def test_the_app_uses_the_policy_chosen_on_development_data():
     assert job_ranking.POLICIES["default"] == job_ranking.POLICIES["flexible_steps"]
     # The Phase 3E order stays available for comparison.
     assert job_ranking.POLICIES["3e"][:2] == ("keyword", "label")
+
+
+# ---------------------------------------------------------------------------
+# AI career insight cases (mocked answers; frozen before any run)
+
+INSIGHT_CASES_SHA256 = "9a16cb0d8e53d11dab88d645085a9ee2dbf79f3f31b5c2344e5b5c04be9d5020"
+
+
+def test_insight_cases_are_frozen_and_cover_every_category():
+    import json
+
+    from evaluation import dataset
+
+    path = dataset.HERE / "dataset" / "insight_cases_phase3f.json"
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == INSIGHT_CASES_SHA256
+    cases = json.loads(path.read_text(encoding="utf-8"))["cases"]
+    assert len(cases) >= 60
+    dev = {c["candidate"] for c in cases if c["split"] == "dev"}
+    held = {c["candidate"] for c in cases if c["split"] == "heldout"}
+    assert dev and held and not dev & held  # held-out cases use other candidates
+    categories = {c["category"] for c in cases}
+    for needed in ("valid_personalised", "generic_safe", "invented_achievement", "invented_project",
+                   "unsupported_experience", "incorrect_skill_claim", "incorrect_employer_requirement",
+                   "unverified_percentage", "guessed_immigration", "incorrect_eligibility", "invalid_ids",
+                   "valid_id_unrelated_claim", "malformed_json", "missing_section", "excessively_long_answer",
+                   "contradictory_recommendation", "untrusted_embedded_content", "privacy_violation",
+                   "external_link", "employment_guarantee"):
+        assert needed in categories, needed
+    for case in cases:
+        text = json.dumps(case["answer"]) if not isinstance(case["answer"], str) else case["answer"]
+        assert "@example.com" not in text or case["category"] == "privacy_violation"

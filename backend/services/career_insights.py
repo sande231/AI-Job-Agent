@@ -43,7 +43,7 @@ from services import claim_guard
 from services.job_explanation import _shown_by_record
 from services.job_trends import EDUCATION_LABELS
 from services.privacy import redact_personal_details
-from services.skill_catalog import canonical_skill, detect_skills, skill_key
+from services.skill_catalog import canonical_skill, detect_skills, skill_key, text_supports_skill
 
 INSIGHTS_RULES_VERSION = "3f.1"  # prompt, schema and checks together
 REQUEST_COUNT = 1  # one confirmed action = at most one AI request, never retried
@@ -110,6 +110,7 @@ REJECTION_TEXT = {
     "unknown_name": "It named something that appears in neither your information nor the posting.",
     "injection_echo": "It repeated instructions found in the data.",
     "duplicate": "It repeated another item.",
+    "not_in_posting": "It said the posting asks for something the posting does not mention.",
 }
 
 
@@ -297,6 +298,9 @@ _SAYS_LACK = re.compile(r"\byou (?:do not|don't|lack|are missing)\b|\bmissing\b|
 _CONDITIONAL = re.compile(r"\b(?:if|whether|unless|once|when)\s+you\b[^,.;:]*", re.IGNORECASE)
 _JOB_WORDS = re.compile(r"\b(?:posting|role|job|employer|team|they|asks?|requires?|wants?|needs?|mentions?|lists?|prefers?)\b",
                         re.IGNORECASE)
+_REQUIREMENT_CLAIM = re.compile(
+    r"\b(?:posting|role|job|employer|they|company|position)\b[^.!?]*\b(?:requires?|asks? for|needs?|wants?|lists?|"
+    r"mentions?|expects?|prefers?)\b|\b(?:required|requirement)\b", re.IGNORECASE)
 _YOU = re.compile(r"\b(?:you|your|you've|you're|yours)\b", re.IGNORECASE)
 _SENTENCES = re.compile(r"(?<=[.!?])\s+")
 _CAPITAL = re.compile(r"(?<![\w.])([A-Z][a-zA-Z0-9+#.&'-]{2,})")
@@ -357,6 +361,11 @@ def _check_text(text, ctx, section):
         return "unsupported_number"
     if _ELIGIBILITY.search(text):
         return "eligibility"
+    for sentence in _sentences(text):
+        if _REQUIREMENT_CLAIM.search(sentence):
+            for name in detect_skills(sentence):
+                if not text_supports_skill(ctx["job_text"], name):
+                    return "not_in_posting"
     kept, removed = claim_guard.guard_personal_claims(text, ctx["supported_text"], ctx["job_text"], second_person=True)
     if removed:
         return "unsupported_claim"
