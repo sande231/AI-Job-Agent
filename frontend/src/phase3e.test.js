@@ -273,3 +273,10 @@ test("3E: Profile helper text and pages say matching needs no AI", () => {
   const app = read("./App.jsx");
   assert.match(app, /lazy\(\(\) => import\("\.\/pages\/DiscoverJobsPage"\)\)/, "Discover loads on first open");
 });
+
+test("3E: on phones a saved AI analysis opens with its note; only an empty AI section starts closed", () => {
+  const panel = read("./components/discover/JobDetailsPanel.jsx");
+  const section = panel.match(/<Section title=\{match \? "AI analysis \(optional\)"[^>]*>/)?.[0] || "";
+  assert.match(section, /collapsible=\{phone && Boolean\(match\)\}/);
+  assert.match(section, /defaultOpen=\{!match \|\| !phone \|\| item\.analysis !== "none"\}/, "an old score is never shown without its note");
+});

@@ -234,9 +234,11 @@ function JobDetailsPanel({
         </Section>
       )}
 
-      {/* B. AI analysis (optional, separate from the local match) */}
+      {/* B. AI analysis (optional, separate from the local match). On phones
+          it starts closed only when there is no analysis: a saved one opens
+          with its "earlier analysis" note, never with the score alone. */}
       {(isSaved || item.score !== null) && (
-        <Section title={match ? "AI analysis (optional)" : "AI Match Summary"} icon={Sparkles} collapsible={phone && Boolean(match)} defaultOpen={!match || !phone}>
+        <Section title={match ? "AI analysis (optional)" : "AI Match Summary"} icon={Sparkles} collapsible={phone && Boolean(match)} defaultOpen={!match || !phone || item.analysis !== "none"}>
           {match && (
             <p className="detail-muted ai-separate-note">
               {item.analysis === "none"
