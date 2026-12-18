@@ -175,6 +175,22 @@ def test_an_onsite_description_under_a_remote_listing_is_a_conflict():
     assert [c["kind"] for c in result["conflicts"]] == ["location"]
 
 
+def test_remote_that_is_ruled_out_is_not_remote():
+    for text in ("Remote work is not available; must reside in Maryland.", "This is not a remote role. Onsite in Austin."):
+        assert "Remote" not in read(text)["location"]["arrangements"], text
+
+
+def test_each_location_fact_names_its_own_rule():
+    location = read("Remote, but applicants must reside in Maryland.")["location"]
+    assert location["restrictions"][0]["evidence"]["rule"] == "state_restriction"
+
+
+def test_a_group_keeps_the_heading_it_sat_under():
+    group = read("Requirements:\n- Experience with Spark or Databricks")["groups"][0]
+    assert group["evidence"]["heading"] == "Requirements"
+    assert group["evidence"]["quote"] == "Experience with Spark or Databricks"
+
+
 def test_work_authorization_is_not_a_location_restriction():
     assert read("Applicants must be authorized to work in the United States.")["location"]["restrictions"] == []
 

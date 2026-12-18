@@ -392,12 +392,12 @@ def _connector(between):
     return word, either
 
 
-def _groups_in_clause(text, start, end, mentions, cls, section):
+def _groups_in_clause(text, start, end, mentions, cls, line):
     """Logic between the skills of one requirement clause."""
     if cls not in ("required", "preferred") or len(mentions) < 2:
         return []
     groups = []
-    evidence = _evidence(text, start, end, section, "skill_logic")
+    evidence = _ev(text, start, end, line, "skill_logic")
 
     # "at least two of Python, Java and C++"
     prefix = text[start:mentions[0]["start"]]
@@ -589,6 +589,12 @@ _TITLE_COOP = re.compile(r"\bco-?op\b", re.IGNORECASE)
 
 _REMOTE = re.compile(r"\b(?:fully remote|remote(?![- ]sensing)|work from home|wfh|telecommute)\b", re.IGNORECASE)
 _HYBRID = re.compile(r"\bhybrid\b", re.IGNORECASE)
+# "Remote work is not available", "This is not a remote role".
+_NOT_REMOTE = re.compile(
+    r"\bremote\b[^.;]{0,25}\b(?:not (?:available|an option|possible|offered)|unavailable)\b"
+    r"|\b(?:no|not a|not)\s+remote\b",
+    re.IGNORECASE,
+)
 _ONSITE = re.compile(
     r"\b(?:on[- ]?site|in[- ]office|in[- ]person|office[- ]based)\b"
     r"|\b(?:in|from|at) (?:our|the) [\w ,.]{0,40}?\b(?:office|lab|facility|warehouse|store)\b"
@@ -891,7 +897,7 @@ def _read_skills(posting):
                     best[mention["skill"]] = (cls, evidence, mention["match"], mention["version"])
                 elif current[3] is None and mention["version"]:
                     best[mention["skill"]] = current[:3] + (mention["version"],)
-            groups.extend(_groups_in_clause(posting.text, clause_start, clause_end, kept, cls, line.section or ""))
+            groups.extend(_groups_in_clause(posting.text, clause_start, clause_end, kept, cls, line))
 
     classes = {name: [] for name in SKILL_CLASSES}
     for skill, (cls, evidence, match, version) in best.items():
@@ -1199,11 +1205,14 @@ def _read_location(posting, conflicts):
         ev = None
 
         def note(rule):
+            # Evidence for one fact, named by its own rule.
             nonlocal ev
-            ev = ev or _ev(posting.text, start, end, line, rule)
-            return ev
+            found = _ev(posting.text, start, end, line, rule)
+            ev = ev or found
+            return found
 
-        if _REMOTE.search(sentence) and not re.search(r"\bremote\s+(?:sensing|monitoring|patient)", sentence, re.IGNORECASE):
+        if (_REMOTE.search(sentence) and not _NOT_REMOTE.search(sentence)
+                and not re.search(r"\bremote\s+(?:sensing|monitoring|patient)", sentence, re.IGNORECASE)):
             if "Remote" not in arrangements:
                 arrangements.append("Remote")
             remote_evidence = remote_evidence or note("remote")
