@@ -1,23 +1,31 @@
 # AI Job Agent — Project Handoff
 
-> **Status (2026-12-17, late): Phase 3C (skill intelligence and job
-> requirement extraction) is complete** on `phase2-ui-redesign`. It is local
-> only (not pushed, not merged) and waits for the user's review.
+> **Status (2026-12-17, night): Phase 3C.1 (job understanding completion,
+> evaluation expansion and reliability verification) is complete** on
+> `phase2-ui-redesign`. It is local only (not pushed, not merged) and waits
+> for the user's review.
 > - Phase 3D has NOT started.
 > - `main` and `origin/main` are still `55ef9ab`.
 > - The real database fingerprint is unchanged (`ef8938cc34fe9533`).
-> - See the "Phase 3C" section below and
->   `docs/PHASE3C_SKILLS_AND_REQUIREMENTS.md`.
+> - See the "Phase 3C.1" section below and
+>   `docs/PHASE3C1_JOB_UNDERSTANDING.md`.
 >
 > Remaining, in order:
-> 1. **User review of Phase 3C**, including the screenshots in
->    `~/AI-Job-Agent-review/phase3c-screenshots-2026-12-17/`.
-> 2. **Phase 3D, only after approval.** Project vs paid-work evidence and
->    using the extracted requirements in matching
->    (`docs/PHASE3C_SKILLS_AND_REQUIREMENTS.md` §9).
+> 1. **User review of Phase 3C.1**, including the screenshots in
+>    `~/AI-Job-Agent-review/phase3c1-screenshots-2026-12-17/`.
+> 2. **Phase 3D, only after approval:**
+>    - candidate evidence (roles and projects, years);
+>    - resume keyword sections;
+>    - using the requirements in matching
+>    (`docs/PHASE3C1_JOB_UNDERSTANDING.md` §5 and §8).
 > 3. **Optional backup bundle, if asked.**
 >
 > Nothing pushed; publication stays postponed.
+
+> Earlier status (2026-12-17, late): Phase 3C (skill intelligence and job
+> requirement extraction) was completed and approved; Phase 3C.1 then
+> completed the parts of its original specification that 3C had not
+> covered.
 
 > Earlier status (2026-12-17): **Phase 3B (matching correctness, AI safeguards and
 > analysis reliability) is complete** and was approved by the user. GitHub publication is postponed by the user; nothing has been
@@ -3532,3 +3540,43 @@ database change.
 4. Discover state is in memory only; a browser reload resets it.
 5. Applications, Interviews and Profile still use the older styles.
 
+
+
+## Phase 3C.1 (2026-12-17): job understanding completion, evaluation expansion, reliability
+
+The user approved Phase 3C and asked for the parts of its original
+specification that the 3C report had not covered. Details, figures and
+caveats are in `docs/PHASE3C1_JOB_UNDERSTANDING.md`.
+
+Steps (local commits `429f38e` … `1b18d7e`):
+
+- [x] 1. Backup bundle `…20261217-182940.after-phase3c.bundle`, verified
+  by a restore.
+- [x] 2. Audit of the 3C specification against the code (doc §1).
+- [x] 3. Hand-labelled dev and held-out data. The held-out split was
+  frozen before any rule; same author, so it is not an independent
+  evaluation.
+- [x] 4. Evaluator; the unchanged 3C code was measured on the new data
+  first.
+- [x] 5. Catalog: 132 skills, 93 aliases, 11 categories, directional
+  relationships, versions, ambiguous names.
+- [x] 6. Posting reader (`services/job_understanding.py`, rules `3c1.2`):
+  - classes, logic and alternatives;
+  - experience, education, employment, location, pay and eligibility;
+  - conflicts;
+  - exact evidence.
+- [x] 7. First held-out run recorded as-is; general fixes followed.
+- [x] 8. Legacy matcher: one credit per skill. Tie-aware ranking metrics
+  and the ranking investigation (C9).
+- [x] 9. Performance: one shared capped text, input limits, a benchmark.
+- [x] 10. UI: the fuller "What the posting asks for", with screenshots at
+  desktop and phone widths.
+- [x] 11. Regression: backend 1320 passed, frontend 428 passed, lint
+  clean, build OK, every evaluation unchanged or explained.
+- [x] 12. Docs: this section, the 3C.1 doc, the baseline doc §12,
+  TESTING and the evaluation README.
+
+Rules kept:
+- no database change, no AI calls, no network;
+- no score, ranking or status change in the app;
+- the deprecated endpoints are kept with their protections.

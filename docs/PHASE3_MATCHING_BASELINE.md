@@ -415,3 +415,31 @@ irrelevant top-5 jobs fell from 15 to 13. No grade was changed.
 "GitHub") was added after the first held-out run showed that false
 positive: preferred precision 0.909 → 1.0. The other held-out numbers are
 from the first run.
+
+## 12. Phase 3C.1 results (2026-12-17)
+
+- `phase3c_results.json` is now frozen, with its hash pinned.
+- `run_baseline.py` writes `phase3c1_results.json` instead.
+- Label names are put into catalog spelling before comparing (for
+  example "Network security"). The labels themselves are unchanged.
+
+Changes against 3C:
+- **Legacy matcher:** a profile skill that is repeated or aliased counts
+  once. The figures stay at P@5 0.444, nDCG@10 0.753, MRR 0.836, with 0
+  false matches.
+- **Tie-aware means** (new, exact expected values over every order of
+  tied scores):
+  - legacy nDCG@10 is 0.766 (0.862 without C9);
+  - the catalog overlap probe is 0.835 with the fixed job order but
+    0.736 tie-aware, so the fixed order had flattered it.
+- **3C requirement sets:**
+  - development set: required P/R 1.0 / 0.982;
+  - former held-out set, now a regression set: 1.0 / 0.828 (was 0.808).
+  - The five misses are explained in `docs/PHASE3C1_JOB_UNDERSTANDING.md`
+    §4.3. Four of them come from H07's duty sentence, which 3C.1 classes
+    as "responsibility".
+- The nDCG history (0.833 → 0.817 → 0.753) is investigated in
+  `docs/PHASE3C1_JOB_UNDERSTANDING.md` §5. The 3B → 3C drop is entirely
+  C9.
+- The new 3C.1 data and results are described in
+  `docs/PHASE3C1_JOB_UNDERSTANDING.md` §3-4.

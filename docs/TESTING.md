@@ -12,9 +12,9 @@ npm run lint      # oxlint
 npm run build     # also catches import and syntax errors
 ```
 
-Results at the end of Phase 3C (2026-12-17): backend 1159 passed and 0
-xfailed; frontend 417 passed; lint has no warnings; the build succeeds.
-(End of Phase 3B: 1032 passed, 406 passed. End of Phase 3A: 875 passed and 8 xfailed, 390 passed.
+Results at the end of Phase 3C.1 (2026-12-17): backend 1320 passed and 0
+xfailed; frontend 428 passed; lint has no warnings; the build succeeds.
+(End of Phase 3C: 1159 passed, 417 passed. End of Phase 3B: 1032 passed, 406 passed. End of Phase 3A: 875 passed and 8 xfailed, 390 passed.
 End of Phase 2G.1: 866 passed, 390 passed.)
 
 Phase 3A added `backend/test_matching_baseline.py` and the offline
@@ -62,6 +62,26 @@ temporary database, a fake AI with scripted answers per job, and outbound
 connections blocked). They are kept outside the repository, in
 `~/AI-Job-Agent-review/phase3b-screenshots-2026-12-17/`, which has its own
 README.
+
+Phase 3C.1 added:
+
+- `backend/test_skill_catalog_phase3c1.py`: catalog counts, categories,
+  directional relationships, longest match, versions and the ambiguous
+  pairs (Java/JavaScript, Go the verb, R&D, Rust Belt, "excel at"...).
+- `backend/test_job_understanding.py`: the posting reader. It covers
+  classes, groups, experience, education, employment, location, pay,
+  eligibility, conflicts and exact evidence. It also checks that lists
+  never run the reader and that opening a job makes no AI call.
+- `backend/test_phase3c1_evaluation.py`: the 3C.1 data files and the
+  recorded runs are hash-pinned, and the results file is reproduced
+  exactly.
+- `frontend/src/phase3c1.test.js`: the fuller "What the posting asks for".
+  Its input is the backend's real output for a synthetic posting
+  (`src/testing/fixtures/requirements_3c1.json`).
+- `evaluation/phase3c1.py` and `evaluation/benchmark_phase3c1.py`; see
+  `backend/evaluation/README.md`.
+- Screenshots: `~/AI-Job-Agent-review/phase3c1-screenshots-2026-12-17/`
+  (temporary backend, fake AI, outbound connections blocked).
 
 Phase 3C added:
 

@@ -70,6 +70,17 @@ Phase 3C adds "What the posting asks for" to Job Details:
 - It uses only the posting, never your resume or profile.
 - It does not repeat or interpret the eligibility statements.
 
+Phase 3C.1 shows the posting's eligibility statements inside that section
+(work authorization, sponsorship, citizenship, clearance, export control,
+CPT/OPT, enrollment):
+
+- The posting's exact words are shown, with "This describes the posting.
+  The app does not judge whether it applies to you."
+- Nothing is compared with you, and nothing about your status is asked,
+  inferred or stored.
+- When a posting contradicts itself (for example on sponsorship), both
+  sentences are shown and neither is treated as the answer.
+
 AI text is a draft. A guard removes whole sentences that claim things
 your profile does not support (for example, years of experience or
 skills you have not listed). Written drafts (summary, cover letter,
