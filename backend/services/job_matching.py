@@ -535,9 +535,12 @@ def _evaluate_unit(candidate, unit, detail):
                              for r in items] if kind != "skill" else None
         via = next((r["via"] for r in items if r.get("via") and r["outcome"] == outcome), None)
         result["via"] = via
-        evidence = []
+        evidence, shown = [], set()
         for r in (order if kind != "skill" else items):
             for item in r["evidence"][:3]:
+                if item["id"] in shown:  # the same item through another option (Django via Flask)
+                    continue
+                shown.add(item["id"])
                 evidence.append({"id": item["id"], "skill": r["skill"] if not r.get("via") else r["via"],
                                  "kind": item["kind_label"], "record": item["record"], "quote": item["quote"]})
             if len(evidence) >= 4:

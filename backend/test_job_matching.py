@@ -376,3 +376,9 @@ def test_caches_hold_only_the_current_candidate_and_can_be_cleared():
 def test_job_level_from_the_title(title, expected):
     built = job_matching.build_job(job(title, "Requirements: Python."))
     assert built["level"] == expected
+
+
+def test_evidence_shown_once_when_two_options_rest_on_it():
+    result = run(student(), job(description="Requirements:\n- Experience with Flask or Django\n"))
+    shown = [item["id"] for item in result["requirements"][0]["your_evidence"]]
+    assert shown and len(shown) == len(set(shown))
