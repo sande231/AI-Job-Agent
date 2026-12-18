@@ -95,3 +95,40 @@ def test_phase3c1_covers_technical_and_nontechnical_jobs_and_formats():
 def test_unknown_phase3c1_split_is_refused():
     with pytest.raises(ValueError):
         dataset.jobs_phase3c1("test")
+
+
+# ---------------------------------------------------------------- results
+
+import json  # noqa: E402
+
+from evaluation import phase3c1  # noqa: E402
+
+# Recorded before any held-out error was looked at (3674e99), and the
+# unchanged Phase 3C code on the new data (0bfea21). Never rewritten.
+PHASE3C1_FROZEN_RESULTS_SHA256 = {
+    "results/phase3c1_heldout_first_run.json": "cd94fe40af8e43c8148f9d9b0b9dde5afecf4a40237af85c1df9d5ddaaf7f66c",
+    "results/phase3c1_before_changes.json": "66318a05dcc2c22e4918c1ef34838c9354a72c94c27a40bd5155f10e3260e470",
+}
+
+
+def test_phase3c1_recorded_runs_are_unchanged():
+    for name, digest in PHASE3C1_FROZEN_RESULTS_SHA256.items():
+        assert hashlib.sha256((EVALUATION / name).read_bytes()).hexdigest() == digest, name
+
+
+def test_phase3c1_results_are_reproduced_exactly():
+    saved = json.loads(phase3c1.RESULTS_PATH.read_text(encoding="utf-8"))
+    assert phase3c1.current() == saved, (
+        "Phase 3C.1 results changed. If intended, regenerate with `venv/bin/python -m evaluation.phase3c1` "
+        "and explain the difference in docs/PHASE3C1_JOB_UNDERSTANDING.md."
+    )
+
+
+def test_phase3c1_first_held_out_run_numbers():
+    """The first-run figures quoted in docs/PHASE3C1_JOB_UNDERSTANDING.md (before the fixes)."""
+    first = json.loads(phase3c1.FIRST_RUN_PATH.read_text(encoding="utf-8"))["heldout"]
+    assert first["skill_cases"]["normalization"]["cases_correct"] == 47
+    assert first["skill_cases"]["ambiguous"]["cases_correct"] == 23
+    assert first["snippets"]["alternatives"]["cases_fully_correct"] == "9/10"
+    assert first["snippets"]["negation"]["cases_fully_correct"] == "8/10"
+    assert first["jobs"]["evidence_exact"] == "182/182"

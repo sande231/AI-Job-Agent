@@ -531,6 +531,35 @@ def report(split, detail=None):
     }
 
 
+RESULTS_PATH = dataset.HERE / "results" / "phase3c1_evaluation.json"
+FIRST_RUN_PATH = dataset.HERE / "results" / "phase3c1_heldout_first_run.json"
+BEFORE_PATH = dataset.HERE / "results" / "phase3c1_before_changes.json"
+
+
+def current():
+    """Both splits with full detail (the held-out split has been run, so its errors are shown)."""
+    return {
+        "_about": "Phase 3C.1 rules on the Phase 3C.1 data. The first held-out run, before any fix, is "
+                  "results/phase3c1_heldout_first_run.json; the unchanged Phase 3C code is "
+                  "results/phase3c1_before_changes.json.",
+        "dev": report("dev", detail=True),
+        "heldout": report("heldout", detail=True),
+    }
+
+
+def main(argv):
+    if argv and argv[0] in dataset.PHASE3C1_SPLITS:
+        print(json.dumps(report(argv[0]), indent=1, ensure_ascii=False))
+        return 0
+    text = json.dumps(current(), indent=1, ensure_ascii=False) + "\n"
+    if "--check" in argv:
+        same = RESULTS_PATH.read_text(encoding="utf-8") == text
+        print("unchanged" if same else "CHANGED")
+        return 0 if same else 1
+    RESULTS_PATH.write_text(text, encoding="utf-8")
+    print(f"written: {RESULTS_PATH.name}")
+    return 0
+
+
 if __name__ == "__main__":
-    split = sys.argv[1] if len(sys.argv) > 1 else "dev"
-    print(json.dumps(report(split), indent=1, ensure_ascii=False))
+    sys.exit(main(sys.argv[1:]))
