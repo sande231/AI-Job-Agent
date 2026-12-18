@@ -935,7 +935,8 @@
     "Co-op"
    ],
    "work_arrangements": [
-    "Hybrid"
+    "Hybrid",
+    "Onsite"
    ],
    "location": {
     "restrictions": [],
@@ -1479,5 +1480,8 @@
    },
    "family": "finance"
   }
- }
+ },
+ "_corrections": [
+  "2026-12-17, dev only: D13 work_arrangements [\"Hybrid\"] -> [\"Hybrid\", \"Onsite\"]. The label contradicted the guide written before it (\"Remote, Hybrid, Onsite (as in 3C)\": Onsite is kept with Hybrid when the posting says on-site in words; D13 says \"two days per week onsite\"). Found when a Phase 3C test and this label disagreed."
+ ]
 }

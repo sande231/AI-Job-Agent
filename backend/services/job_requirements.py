@@ -36,15 +36,24 @@ Limits:
   recognised.
 - Nothing here changes a match score or a ranking yet (Phase 3C shows it
   read-only).
+
+Phase 3C.1: the richer reading in services/job_understanding.py is added
+to the result (skill_classes, groups, experience, education,
+employment_types, location, compensation, eligibility details, conflicts,
+exact evidence with offsets). The Phase 3C keys stay, so older callers keep
+working; "skills" and "ignored" are now derived from the 3C.1 classes, so
+the two never disagree.
 """
 
 import re
 
 from services.job_preferences import INTERN_PATTERN, detected_arrangements
 from services.posting_checks import ELIGIBILITY_PATTERNS, plain_text, sentences, suspicious_sentences
+from services.job_understanding import RULES_VERSION, posting_text, understand_posting
 from services.skill_catalog import detect_skills
 
-EXTRACTOR_VERSION = "3c.1"
+# "3c.1" was the Phase 3C extractor; Phase 3C.1 rules are "3c1.1".
+EXTRACTOR_VERSION = RULES_VERSION
 
 _BULLET = re.compile(r"^\s*(?:[-*•·\u2022]|\d{1,2}[.)])\s*")
 
@@ -530,21 +539,77 @@ def extract_requirements(title, description, search_details=None, location=None)
         for sentence in sentences(line)
     }
 
-    ignored = [{"reason": "instructions_to_ai", "text": _quote(s)} for s in sorted(suspicious)] + ignored
+    understood = understand_posting(title, description, search_details, location)
+    eligibility = _eligibility(usable)
+    _merge_eligibility(eligibility, understood["eligibility"])
+    graduation = understood["graduation_window"]
 
     return {
         "version": EXTRACTOR_VERSION,
-        "skills": skills,
+        "skills": _legacy_skills(understood["skill_classes"]),
         "min_years": _min_years(usable, preferred_sentences),
         "degree": _degree(usable, preferred_sentences),
-        "graduation_window": _graduation_window(usable),
+        "graduation_window": (
+            {"from": graduation["from"], "to": graduation["to"], "quote": graduation["evidence"]["quote"],
+             "evidence": graduation["evidence"]} if graduation else None
+        ),
         "employment_type": _employment_type(title, usable, details),
-        "work_arrangements": _arrangements(title, location, usable),
+        "work_arrangements": understood["location"]["arrangements"],
         "location_restriction": _location_restriction(usable),
         "salary": _salary(usable, details),
-        "eligibility": _eligibility(usable),
-        "ignored": ignored,
+        "eligibility": eligibility,
+        "ignored": _legacy_ignored(understood),
+        # Phase 3C.1
+        "rules_version": understood["rules_version"],
+        "truncated": understood["truncated"],
+        "skill_classes": understood["skill_classes"],
+        "ambiguous_mentions": understood["ambiguous_mentions"],
+        "groups": understood["groups"],
+        "experience": understood["experience"],
+        "education": understood["education"],
+        "employment_types": understood["employment_types"],
+        "location": understood["location"],
+        "compensation": understood["compensation"],
+        "conflicts": understood["conflicts"],
     }
+
+
+def _legacy_skills(classes):
+    """The Phase 3C shape: required, preferred and other (everything else named)."""
+    def listing(names):
+        return [
+            {"skill": item["skill"], "quote": item["evidence"]["quote"], "class": cls}
+            for cls in names for item in classes[cls]
+        ]
+    return {
+        "required": listing(["required"]),
+        "preferred": listing(["preferred"]),
+        "other": listing(["responsibility", "company", "informational"]),
+    }
+
+
+def _legacy_ignored(understood):
+    result = [
+        {"reason": item["reason"], "text": item["evidence"]["quote"], "evidence": item["evidence"]}
+        for item in understood["ignored"]
+    ]
+    result += [
+        {"reason": "negated", "text": item["evidence"]["quote"], "skill": item["skill"], "evidence": item["evidence"]}
+        for item in understood["skill_classes"]["not_required"]
+    ]
+    return result
+
+
+def _merge_eligibility(legacy, understood):
+    """Phase 3C keys plus the 3C.1 ones; the 3C.1 reading decides sponsorship."""
+    for key, value in understood.items():
+        if key in ("sponsorship_evidence",):
+            continue
+        if key in ("citizenship_required", "clearance") and legacy.get(key) is not None and value is None:
+            continue
+        legacy[key] = value
+    evidence = understood["sponsorship_evidence"]
+    legacy["sponsorship_quote"] = evidence[0]["quote"] if evidence else None
 
 
 def requirement_skills(requirements):

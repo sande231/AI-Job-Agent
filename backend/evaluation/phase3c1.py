@@ -130,7 +130,9 @@ def _window(value):
 def _group_shape(group):
     shaped = {"type": group["type"], "class": group.get("class")}
     if group["type"] == "alternative":
-        shaped["options"] = group["options"]
+        # Alternative qualifications are compared on their options: the
+        # labels did not record a class for them.
+        shaped = {"type": "alternative", "options": group["options"]}
     else:
         shaped["items"] = [_group_shape(item) if isinstance(item, dict) else item for item in group["items"]]
     if group["type"] == "at_least":

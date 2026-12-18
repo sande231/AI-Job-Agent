@@ -365,7 +365,13 @@ def test_ai_match_returns_requirements_next_to_the_unchanged_analysis(client, mo
 def test_quotes_keep_the_label_and_drop_the_bullet():
     result = extract("Nice to have:\n- Docker\n- 1+ years with Spark\nRequired: Python, SQL.")
     quotes = {item["skill"]: item["quote"] for kind in ("required", "preferred") for item in result["skills"][kind]}
-    assert quotes["Docker"] == "Nice to have: Docker"
+    # Phase 3C.1: a quote is the posting's exact text. A heading on its own
+    # line is reported next to the quote, never joined into it (3C joined
+    # it: "Nice to have: Docker"). A label on the same line is exact text
+    # and stays.
+    assert quotes["Docker"] == "Docker"
+    docker = result["skill_classes"]["preferred"][0]
+    assert docker["skill"] == "Docker" and docker["evidence"]["heading"] == "Nice to have"
     assert quotes["Python"] == "Required: Python, SQL."
     assert extract("What you'll need:\n- 2+ years of experience with Go")["min_years"]["quote"] == (
         "2+ years of experience with Go"
