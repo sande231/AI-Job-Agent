@@ -341,6 +341,15 @@ def _write(path, data):
     path.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+def dev_results():
+    """What evaluation/results/phase3e_dev.json holds: the dev run and the preference expectations."""
+    dev = run("dev")
+    jobs = dataset.jobs_phase3e("dev") + dataset.jobs_phase3e("heldout")
+    dev["preference_expectations"] = preference_accuracy({c["id"]: c for c in dataset.candidates_phase3e("dev")},
+                                                         {j["id"]: j for j in jobs})
+    return dev
+
+
 def main(argv):
     from evaluation.run_baseline import _make_safe
 
@@ -356,10 +365,7 @@ def main(argv):
         _write(HELDOUT_FIRST_PATH, held)
         print(f"wrote {HELDOUT_FIRST_PATH.name}")
         return 0
-    dev = run("dev")
-    jobs = dataset.jobs_phase3e("dev") + dataset.jobs_phase3e("heldout")
-    dev["preference_expectations"] = preference_accuracy({c["id"]: c for c in dataset.candidates_phase3e("dev")},
-                                                         {j["id"]: j for j in jobs})
+    dev = dev_results()
     set3a = run_set3a()
     if "--check" in argv:
         same = json.loads(RESULTS_PATH.read_text()) == json.loads(json.dumps(dev)) and \

@@ -74,3 +74,44 @@ def test_phase3e_data_holds_no_personal_details():
         for job in dataset.jobs_phase3e(split):
             assert job["job_url"].startswith("https://jobs.example.com/")
             assert not email.search(job["description"]) and not phone.search(job["description"])
+
+
+# ---------------------------------------------------------------------------
+# Recorded results (evaluation/phase3e.py)
+
+PHASE3E_HELDOUT_FIRST_RUN_SHA256 = "2f0b41ac3722ad105f46ae8369b55961ba9d76d9a35b068454e13546190c5ecc"
+
+
+def test_phase3e_first_held_out_run_is_never_rewritten():
+    from evaluation import phase3e
+
+    digest = hashlib.sha256(phase3e.HELDOUT_FIRST_PATH.read_bytes()).hexdigest()
+    assert digest == PHASE3E_HELDOUT_FIRST_RUN_SHA256
+    assert phase3e.main(["phase3e", "--heldout-first-run"]) == 1  # refuses to write again
+    assert hashlib.sha256(phase3e.HELDOUT_FIRST_PATH.read_bytes()).hexdigest() == digest
+
+
+def test_phase3e_first_held_out_run_numbers():
+    """The figures quoted in docs/PHASE3E_EVALUATION.md (rules 3e.1, default policy, tie-aware)."""
+    import json
+
+    from evaluation import phase3e
+
+    first = json.loads(phase3e.HELDOUT_FIRST_PATH.read_text(encoding="utf-8"))
+    e = first["means"]["E_full"]["tie_aware"]
+    assert (e["precision_at_5"], e["ndcg_at_10"], e["mrr"], e["recall_at_10"]) == (0.533, 0.901, 1.0, 0.972)
+    a = first["means"]["A_legacy_keyword"]["tie_aware"]
+    assert (a["precision_at_5"], a["ndcg_at_10"], a["mrr"]) == (0.472, 0.693, 0.81)
+    assert first["preference_expectations"]["agree"] == first["preference_expectations"]["total"] == 8
+
+
+def test_phase3e_dev_results_are_reproduced_exactly():
+    import json
+
+    from evaluation import phase3e
+
+    assert json.loads(json.dumps(phase3e.dev_results())) == json.loads(phase3e.RESULTS_PATH.read_text(encoding="utf-8")), (
+        "Phase 3E results changed: rerun `venv/bin/python -m evaluation.phase3e` and explain it in "
+        "docs/PHASE3E_EVALUATION.md."
+    )
+    assert json.loads(json.dumps(phase3e.run_set3a())) == json.loads(phase3e.SET3A_PATH.read_text(encoding="utf-8"))
