@@ -316,7 +316,8 @@ def test_no_ai_request_without_an_explicit_action(candidate, monkeypatch):
     ai = RecordingAI({})
     monkeypatch.setattr(ai_service, "_get_client", lambda: ai)
     c = candidate
-    for path in ("/profile", "/profile/completeness", "/profile/resume", "/profile/resume-import", "/dashboard",
+    # Phase 3D: the Resume understanding view is read locally too.
+    for path in ("/profile", "/profile/completeness", "/profile/resume", "/profile/resume-import", "/profile/evidence", "/dashboard",
                  "/applications", "/interviews", "/discovered-jobs", f"/applications/{c.preparing}/documents",
                  f"/applications/{c.preparing}/preparation", f"/applications/{c.interviewing}/interview-prep",
                  f"/applications/{c.preparing}/analysis"):

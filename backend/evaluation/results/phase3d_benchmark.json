@@ -1,0 +1,68 @@
+{
+ "resumes_in_dataset": 32,
+ "reading": {
+  "1": {
+   "seconds_total": 0.001,
+   "ms_per_resume": 0.9
+  },
+  "10": {
+   "seconds_total": 0.008,
+   "ms_per_resume": 0.75
+  },
+  "100": {
+   "seconds_total": 0.066,
+   "ms_per_resume": 0.66
+  }
+ },
+ "evidence_view": {
+  "1": {
+   "seconds_total": 0.015,
+   "ms_per_resume": 14.92
+  },
+  "10": {
+   "seconds_total": 0.008,
+   "ms_per_resume": 0.84
+  },
+  "100": {
+   "seconds_total": 0.077,
+   "ms_per_resume": 0.77
+  }
+ },
+ "long_resumes": {
+  "3_resumes_joined": {
+   "words": 317,
+   "evidence_view_ms": 5.8,
+   "peak_memory_mb": 0.11
+  },
+  "10x_longest": {
+   "words": 1320,
+   "evidence_view_ms": 22.6,
+   "peak_memory_mb": 0.3
+  },
+  "40x_longest": {
+   "words": 5280,
+   "evidence_view_ms": 109.1,
+   "peak_memory_mb": 1.4
+  }
+ },
+ "many_skills": {
+  "skills_listed": 150,
+  "skills_recognised": 132,
+  "evidence_view_ms": 17.5,
+  "peak_memory_mb": 0.41
+ },
+ "pdf": {
+  "dataset_multi_page": {
+   "pages": 2,
+   "bytes": 2481,
+   "extract_ms": 2.0,
+   "peak_memory_mb": 0.07
+  },
+  "synthetic_long": {
+   "pages": 10,
+   "bytes": 34830,
+   "extract_ms": 33.6,
+   "peak_memory_mb": 0.45
+  }
+ }
+}

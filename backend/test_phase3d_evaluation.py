@@ -130,3 +130,41 @@ def test_phase3d_baseline_numbers():
     assert (dev["experience"]["tp"], dev["experience"]["fp"], dev["experience"]["fn"]) == (26, 28, 13)
     assert (dev["projects"]["tp"], dev["projects"]["fp"], dev["projects"]["fn"]) == (4, 9, 8)
     assert dev["certifications"]["tp"] == 0 and dev["evidence_kinds"]["tp"] == 0
+
+
+# ---------------------------------------------------------------------------
+# Offline ranking experiment (evaluation/phase3d_ranking.py)
+
+def test_phase3d_ranking_is_reproduced_exactly():
+    from evaluation import phase3d_ranking
+
+    saved = json.loads(phase3d_ranking.RESULTS_PATH.read_text(encoding="utf-8"))
+    assert json.loads(json.dumps(phase3d_ranking.run())) == saved, (
+        "Ranking experiment changed: rerun `venv/bin/python -m evaluation.phase3d_ranking` and explain it in "
+        "docs/PHASE3D_EVALUATION.md."
+    )
+
+
+def test_ranking_experiment_input_a_is_the_production_formula_unchanged():
+    from evaluation import phase3d_ranking
+
+    saved = json.loads(phase3d_ranking.RESULTS_PATH.read_text(encoding="utf-8"))
+    production = json.loads((phase3d_ranking.dataset.HERE / "results" / "phase3c1_results.json").read_text(encoding="utf-8"))
+    for formula in ("legacy_keyword_matcher", "catalog_overlap_probe"):
+        a = saved["formulas"][formula]["A_profile_skills"]
+        b = production["ranking"][formula]
+        for key in ("mean_precision_at_5", "mean_ndcg_at_10", "mean_mrr", "tie_aware_means", "means_without_C9"):
+            assert a[key] == b[key], (formula, key)
+
+
+def test_ranking_experiment_only_drops_keyword_only_skills_of_c9():
+    from evaluation import phase3d_ranking
+
+    saved = json.loads(phase3d_ranking.RESULTS_PATH.read_text(encoding="utf-8"))
+    dropped = {cid: items["B_without_unsupported"] for cid, items in saved["skills_dropped"].items() if items["B_without_unsupported"]}
+    assert list(dropped) == ["C9"]
+    assert len(dropped["C9"]) == 13 and all(item.endswith("(only in a keyword list)") for item in dropped["C9"])
+    # Unfilled places (score 0) are reported apart from wrong recommendations.
+    legacy_b = saved["formulas"]["legacy_keyword_matcher"]["B_without_unsupported"]
+    assert legacy_b["per_candidate"]["C9"]["top5_explained"]["top5_unfilled_score_0"] == 5
+    assert legacy_b["per_candidate"]["C9"]["top5_explained"]["top5_irrelevant_scored_above_0"] == 0

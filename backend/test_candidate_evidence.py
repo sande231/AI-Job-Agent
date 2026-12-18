@@ -367,3 +367,38 @@ def test_frontend_fixture_is_this_backends_real_response(client):
     assert {p["category"] for p in rich["projects"]} == {"personal", "academic", "hackathon"}
     assert {c["status"] for c in rich["certifications"]} == {"earned", "expired", "in_progress", "exam_prep"}
     assert any(row["flags"] for row in rich["timeline"]) and rich["ignored"]
+
+
+def test_each_request_reads_the_resume_once(client, monkeypatch):
+    # No repeated parsing: one reading per upload and one per view request.
+    from services import candidate_evidence as evidence_module
+    from services import resume_understanding
+
+    calls = []
+    real = resume_understanding.understand_resume
+
+    def counting(*args, **kwargs):
+        calls.append(1)
+        return real(*args, **kwargs)
+
+    monkeypatch.setattr(resume_understanding, "understand_resume", counting)
+    monkeypatch.setattr(evidence_module, "understand_resume", counting)
+    assert upload(client, RESUME).status_code == 200
+    assert len(calls) == 1
+    calls.clear()
+    evidence(client)
+    assert len(calls) == 1
+
+
+def test_logs_carry_no_resume_text(client, caplog):
+    import logging
+
+    caplog.set_level(logging.DEBUG)
+    upload(client, RESUME)
+    body = evidence(client)
+    review(client, "skill:kubernetes", "ignored")
+    role = next(row for row in body["timeline"] if row["title"] == "Data Analyst")
+    add(client, role["id"])
+    logged = "\n".join(record.getMessage() for record in caplog.records)
+    for private in ("Example Grocers", "Tableau dashboards", "Synthetic Candidate E01", "Study Planner", "Interested in learning"):
+        assert private not in logged, private
