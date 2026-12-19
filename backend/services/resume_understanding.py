@@ -361,6 +361,11 @@ _FOR_AN = re.compile(r"\bfor (?:a|an|the)\s+$", re.IGNORECASE)
 _CLAUSE_SPLIT = re.compile(r"(?<=[;:])\s+|(?<=[a-z0-9)])\.\s+(?=[A-Za-z])|\s+[—–]\s+")
 _YEARS = re.compile(r"\b(\d{1,2})\+?\s*(?:years?|yrs?)\b", re.IGNORECASE)
 
+# Words that make a line about a certification a course toward it.
+_CREDENTIAL_COURSE = re.compile(
+    r"\b(?:course(?:work|s)?|class(?:es)?|training|prep(?:aration)?|studying|studied|study|"
+    r"boot ?camp|modules?|lessons?|curriculum|review)\b", re.IGNORECASE)
+
 REASON_LABELS = {
     "interest": "Mentioned as an interest",
     "learning": "Mentioned as currently learning",
@@ -423,8 +428,10 @@ class _Reader:
     def _add(self, mention, kind, section, record, quote, start, reason=None, credited=True):
         # Phase 3G.1: a course toward a certification is not the
         # certification (an earned certification, or the skill listed by
-        # the person, still counts).
-        if credited and kind == "coursework" and mention["skill"] in CREDENTIAL_SKILLS:
+        # the person, still counts) - in Education and Training, and also
+        # in a job or project line ("Completed CompTIA A+ coursework").
+        if (credited and mention["skill"] in CREDENTIAL_SKILLS and kind not in ("certification", "listed")
+                and (kind == "coursework" or _CREDENTIAL_COURSE.search(quote))):
             credited, reason = False, "credential_course"
         self.evidence.append({
             "skill": mention["skill"], "kind": kind, "credited": credited, "reason": reason,

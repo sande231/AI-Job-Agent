@@ -90,6 +90,42 @@ def test_a_course_toward_a_certification_is_not_the_certification():
     assert earned["CompTIA A+"]["kinds"] == ["certification"]
 
 
+_COURSE_WORDINGS = {
+    "training": "Training\n{c} preparation course (in progress)\n",
+    "education coursework": "Education\nB.S. Information Technology, Example University, May 2026\n"
+                            "Relevant coursework: {c} exam preparation, Network Security\n",
+    "review course": "Courses\n{c} review course, 2025\n",
+    "job bullet": "Experience\nIT Support Technician, Example Co, Jan 2024 - Present\n"
+                  "- Completed {c} coursework through the employer\n- Reset passwords\n",
+    "project bullet": "Projects\nHome Lab, 2025\n- Built a lab while studying for {c}\n",
+}
+
+
+@pytest.mark.parametrize("credential", sorted(CREDENTIAL_SKILLS))
+@pytest.mark.parametrize("wording", sorted(_COURSE_WORDINGS))
+def test_coursework_alone_never_credits_a_certification(credential, wording):
+    resume = _COURSE_WORDINGS[wording].format(c=credential) + "Skills\nTroubleshooting"
+    skill = _evidence(resume).get(credential)
+    assert skill is None or skill["kinds"] == [], (credential, wording, skill and skill["kinds"])
+    # ...so a posting that requires it does not count it as met.
+    built = job_matching.build_candidate({"resume_text": "Synthetic Candidate T\n" + resume}, REFERENCE)
+    job = {"id": "T1", "title": "IT Support Specialist", "company": "Example Co", "location": "Remote",
+           "description": f"Requirements:\n- {credential} certification\n- Troubleshooting"}
+    assert credential not in job_matching.match(built, job_matching.build_job(job), detail=True)["matched_skills"]
+
+
+@pytest.mark.parametrize("credential", sorted(CREDENTIAL_SKILLS))
+def test_an_earned_certification_still_counts_in_any_section(credential):
+    assert _evidence(f"Certifications\n{credential} certified, 2025\n")[credential]["kinds"] == ["certification"]
+    work = _evidence(f"Experience\nIT Support Technician, Example Co, Jan 2024 - Present\n- Earned {credential} certification\n")
+    assert work[credential]["kinds"] == ["employment"]
+
+
+def test_using_a_framework_at_work_is_not_a_course():
+    skills = _evidence("Experience\nService Desk Analyst, Example Co, Jan 2023 - Present\n- Applied ITIL incident management to tickets\n")
+    assert skills["ITIL"]["kinds"] == ["employment"]
+
+
 @pytest.mark.parametrize("title, areas", [
     ("Administrative Assistant", {"administrative"}),
     ("Medical Receptionist", {"administrative", "healthcare_admin"}),
