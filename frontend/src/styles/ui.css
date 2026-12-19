@@ -427,6 +427,8 @@ button.ui-stat-card:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  /* Phase 3G.1: at least 24 px tall (WCAG 2.5.8 target size). */
+  min-height: 24px;
   padding: 2px 0;
   border: none;
   border-radius: var(--radius-xs);
