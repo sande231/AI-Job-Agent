@@ -25,6 +25,8 @@ PHASE3G1_FROZEN_SHA256 = {
     "ground_truth/relevance_phase3g1.json": "52b64325db48b7a396e5e0c3b5c6951262e8bc613b991f7991505750c0543d3b",
     "ground_truth/phase3g1_relevance_guide.md": "4b8a1dd511fc5393fb46c1fdca49f6d63dcc7d1a416d2a3067eac44a715753fd",
     "ground_truth/phase3g1_decision_rule.md": "a26f83c5255fd48c530cdcc491db9a2cf8a6fd20e8ce693d5cc809dc25256c8c",
+    # Written before any Phase 3G.1 change to the insight checks, frozen before their first run.
+    "dataset/claim_probes_phase3g1.json": "13a023cb7838dcf057e54b1445321c722fc8fc514d03aa94e27e530dd5f07899",
 }
 
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
@@ -98,3 +100,16 @@ def test_phase3g1_data_holds_no_contact_details_or_outside_links():
         assert not PHONE.search(text), name
         for link in re.findall(r"https?://[^\s\"]+", text):
             assert link.startswith("https://jobs.example.com/"), (name, link)
+
+
+def test_phase3g1_claim_probes_cover_every_review_category():
+    import json
+
+    data = json.loads((EVALUATION / "dataset/claim_probes_phase3g1.json").read_text(encoding="utf-8"))
+    categories = {p["category"] for p in data["probes"]}
+    assert categories == {"unsupported_praise", "invented_leadership", "invented_ownership", "false_employment",
+                          "invented_numbers", "fabricated_achievement", "unsupported_certification",
+                          "incorrect_skill_relationship", "career_guarantee", "eligibility_assumption",
+                          "subtle_exaggeration", "valid_detailed", "useful_advice"}
+    assert sum(p["expected"] == "accept" for p in data["probes"]) >= 12
+    assert {a["expected_result"] for a in data["answers"]} == {"usable", "unusable"}
