@@ -1,0 +1,91 @@
+{
+ "rule": "evaluation/ground_truth/phase3g1_decision_rule.md (committed in f0e8a98, before any change)",
+ "engines": {
+  "before": {
+   "matching_rules": "3g.1",
+   "catalog": null
+  },
+  "after": {
+   "matching_rules": "3g.2",
+   "catalog": null
+  }
+ },
+ "checks": {
+  "1_quality": {
+   "value": {
+    "ndcg_at_10_change": 0.25,
+    "missed_requirements": [
+     208,
+     49
+    ],
+    "missed_cut": 0.764
+   },
+   "pass": true
+  },
+  "2_no_candidate_drop_over_0.100": {
+   "value": -0.07,
+   "pass": true
+  },
+  "3_no_group_or_area_drop_over_0.030": {
+   "value": {
+    "groups": {
+     "student": 0.235,
+     "new_graduate": 0.03,
+     "career_changer": 0.344,
+     "experienced": 0.095,
+     "incomplete_profile": 0.668,
+     "keyword_heavy": 0.007,
+     "overlapping_roles": 0.641,
+     "ambiguous_goals": 0.161,
+     "returning": 0.396
+    },
+    "areas": {
+     "administrative": 0.512,
+     "marketing": 0.0,
+     "customer_service": 0.768,
+     "accounting": -0.006,
+     "human_resources": 0.848,
+     "it_support": 0.099,
+     "cybersecurity": 0.0,
+     "healthcare_admin": 0.641,
+     "sales": 0.046,
+     "operations": 0.347,
+     "data": 0.059,
+     "software": 0.011
+    }
+   },
+   "pass": true
+  },
+  "4_strict_zero_and_empty_slots_not_more": {
+   "value": {
+    "strict": 0,
+    "empty_top5": [
+     13,
+     5
+    ]
+   },
+   "pass": true
+  },
+  "5_false_skill_matches_not_higher": {
+   "value": [
+    12,
+    10
+   ],
+   "pass": true
+  },
+  "6_regression_sets_and_c2_c9": {
+   "value": {
+    "phase3g_dev": 0.012,
+    "phase3f_dev": 0.025,
+    "phase3e_dev": 0.005,
+    "set3a": -0.002,
+    "C2_C9_unchanged": true
+   },
+   "pass": true
+  }
+ },
+ "kept": true,
+ "decision": "Keep the Phase 3G.1 engine",
+ "ranking_policy": "D4 stays the default (not reconsidered in this phase)",
+ "note": "Decided on development data only, before the held-out run."
+}
