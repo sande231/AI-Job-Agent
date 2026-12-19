@@ -2,7 +2,7 @@ import { useId, useState } from "react";
 import { AlertCircle, AlertTriangle, CheckCircle2, FilePlus2, PenLine, Save, Sparkles } from "lucide-react";
 
 import { getErrorMessage } from "../../api";
-import { countsText, findDocument, formatTimestamp, isDirty, outdatedText, versionSourceLabel } from "../../materials";
+import { countsText, findDocument, formatTimestamp, isDirty, leftOutSkillsText, outdatedText, versionSourceLabel } from "../../materials";
 import Button from "../ui/Button";
 import ConfirmDialog from "../ui/ConfirmDialog";
 import AiConfirmDialog from "../interviewPrep/AiConfirmDialog";
@@ -33,6 +33,7 @@ function CoverLetterSection({ materials, draft, onDraftChange, editable, hasResu
   const text = draft ? draft.text : savedText;
   const showEditor = Boolean(letter) || writing || Boolean(draft);
   const outdated = outdatedText(letter?.current?.outdated_reasons);
+  const leftOut = leftOutSkillsText(letter?.current?.mentions_left_out_skills);
 
   const fail = (error) => {
     const conflict = error?.code === "document_conflict";
@@ -248,6 +249,12 @@ function CoverLetterSection({ materials, draft, onDraftChange, editable, hasResu
             <p className="detail-notice tone-warning">
               <AlertTriangle size={16} aria-hidden="true" />
               <span>{outdated}</span>
+            </p>
+          )}
+          {leftOut && (
+            <p className="detail-notice tone-warning">
+              <AlertTriangle size={16} aria-hidden="true" />
+              <span>{leftOut}</span>
             </p>
           )}
 

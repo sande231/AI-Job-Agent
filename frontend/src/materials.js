@@ -31,16 +31,31 @@ export function versionSourceLabel(version) {
 
 // Why a saved version may need another look. Nothing is ever changed
 // automatically when the profile or the job changes.
+// Phase 3G.1: "privacy" - an AI version written before the candidate
+// changed which skills are left out or which evidence is ignored.
+const OUTDATED_PARTS = {
+  profile: "your profile",
+  job: "this job's details",
+  privacy: "the skills you leave out or the evidence you ignore",
+};
+
 export function outdatedText(reasons) {
-  const list = reasons || [];
+  const known = (reasons || []).filter((reason) => OUTDATED_PARTS[reason]);
+  if (known.length === 0) return "";
+  const parts = known.map((reason) => OUTDATED_PARTS[reason]);
+  const what = parts.length === 1 ? parts[0] : `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`;
+  const verb = known.length === 1 && known[0] === "profile" ? "has" : "have";
+  return `Since this version was written, ${what} ${verb} changed. Review it before using it; nothing was changed automatically.`;
+}
+
+// Phase 3G.1: saved text that names a skill the candidate has since left
+// out (their own skill names, shown only to them). Nothing is changed or
+// deleted automatically; it is never sent to the AI again.
+export function leftOutSkillsText(skills) {
+  const list = (skills || []).filter(Boolean);
   if (list.length === 0) return "";
-  const what =
-    list.includes("profile") && list.includes("job")
-      ? "your profile and this job's details have"
-      : list.includes("profile")
-        ? "your profile has"
-        : "this job's details have";
-  return `Since this version was written, ${what} changed. Review it before using it; nothing was changed automatically.`;
+  const names = list.length === 1 ? list[0] : `${list.slice(0, -1).join(", ")} and ${list[list.length - 1]}`;
+  return `This text names ${names} - ${list.length === 1 ? "a skill" : "skills"} you have since left out of matching. Review or remove it before using it; nothing was changed automatically.`;
 }
 
 export function formatTimestamp(value) {

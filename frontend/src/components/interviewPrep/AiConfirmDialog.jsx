@@ -38,20 +38,22 @@ function AiConfirmDialog({ open, title, purpose, preview, result, confirmLabel, 
   const request = errorRequest || state.request;
   const summary = aiRequestSummary(request);
   const ready = Boolean(request?.consent_key) && !state.failure;
+  // Also before the first fetch has started (the first render after opening).
+  const loading = state.loading || (Boolean(open && preview) && !request && !state.failure && !error);
 
   return (
     <ConfirmDialog
       open={open}
       title={title}
       message={purpose}
-      confirmLabel={state.loading ? "Checking what would be sent..." : confirmLabel}
+      confirmLabel={loading ? "Checking what would be sent..." : confirmLabel}
       confirmDisabled={!ready}
       busy={busy}
       error={error || state.failure}
       onConfirm={() => ready && onConfirm(request.consent_key)}
       onCancel={onCancel}
     >
-      <div className="iq-ai-confirm ai-request-summary" aria-busy={state.loading ? "true" : undefined}>
+      <div className="iq-ai-confirm ai-request-summary" aria-busy={loading ? "true" : undefined}>
         <p className="iq-ai-cost">
           <Sparkles size={14} aria-hidden="true" /> {summary ? summary.cost : "Uses AI credits: one request, only when you confirm."}
         </p>

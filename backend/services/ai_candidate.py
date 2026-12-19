@@ -371,18 +371,30 @@ def _clean_resume(text, items, choices, literal_names, counts):
     return _tidy(text)
 
 
+def _quote_pattern(quote):
+    """The quote's words in order, any case, any punctuation or spacing between them (None when too short)."""
+    words = re.findall(r"[A-Za-z0-9+#]+", quote or "")
+    if len(words) < _MIN_QUOTE_WORDS:
+        return None
+    return re.compile(r"(?<![A-Za-z0-9])" + r"[\W_]+".join(re.escape(word) for word in words) + r"(?![A-Za-z0-9])",
+                      re.IGNORECASE)
+
+
 def _clean(text, choices, items, literal_names, counts):
-    """A profile fact, headline or draft: blocked skills removed, and ignored sentences copied from the resume."""
+    """
+    A profile fact, headline or draft: blocked skills removed, and the
+    ignored skill removed wherever an ignored sentence was copied (in any
+    case or punctuation: "I built ..." in a draft is the same sentence).
+    """
     if not text:
         return text
     for item in items:
-        quote = item["quote"] or ""
-        if len(_words(quote).split()) < _MIN_QUOTE_WORDS:
+        pattern = _quote_pattern(item["quote"])
+        if pattern is None:
             continue
-        if quote in text:
-            text = text.replace(quote, _mark_ignored(quote, {item["key"]}, counts))
-        elif _words(quote) == _words(text):
-            text = _mark_ignored(text, {item["key"]}, counts)
+        for found in reversed(list(pattern.finditer(text))):
+            start, end = found.span()
+            text = text[:start] + _mark_ignored(text[start:end], {item["key"]}, counts) + text[end:]
     text, n = _mark(text, set(choices["blocked"]), literal_names=literal_names)
     counts["excluded"] += n
     return _tidy(text)
@@ -401,10 +413,12 @@ def _verify(parts, choices, items, literal_names):
         if any(_literal(name).search(text) for name in literal_names):
             return False
         for item in items:
-            quote = item["quote"] or ""
-            if (len(_words(quote).split()) >= _MIN_QUOTE_WORDS and quote in text
-                    and any(skill_key(m["skill"]) == item["key"] for m in skill_mentions(quote))):
-                return False
+            pattern = _quote_pattern(item["quote"])
+            if pattern is None:
+                continue
+            for found in pattern.finditer(text):
+                if any(skill_key(m["skill"]) == item["key"] for m in skill_mentions(found.group(0))):
+                    return False
     return True
 
 

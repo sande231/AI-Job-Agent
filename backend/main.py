@@ -1681,9 +1681,13 @@ def materials_error(error):
 
 
 def current_fingerprints(application):
+    profile = load_candidate_profile()
     return {
-        "profile": profile_fingerprint(load_candidate_profile()),
+        "profile": profile_fingerprint(profile),
         "job": job_fingerprint(application),
+        "privacy": privacy_fingerprint(profile) if profile else None,
+        # Phase 3G.1: shown to the candidate only (never sent anywhere).
+        "_profile": profile,
     }
 
 
@@ -1697,7 +1701,11 @@ def describe_document(document, fingerprints):
             "restored_from": version["restored_from"],
             "created_at": version["created_at"],
             "updated_at": version["updated_at"],
-            "outdated_reasons": outdated_reasons(version, fingerprints["profile"], fingerprints["job"]),
+            "outdated_reasons": outdated_reasons(version, fingerprints["profile"], fingerprints["job"],
+                                                 fingerprints.get("privacy")),
+            # Phase 3G.1: skills the candidate has since left out that this
+            # text still names (for them to review; nothing is deleted).
+            "mentions_left_out_skills": mentions_left_out_skills(version["content"], fingerprints.get("_profile")),
         }
 
     current = document.get("current")
@@ -3657,6 +3665,20 @@ def interview_checklist(application_id):
     }
 
 
+def questions_with_privacy_notes(questions):
+    """
+    Phase 3G.1: an AI question or suggested answer that names a skill the
+    candidate has since left out is marked for review (shown to them only;
+    nothing is changed or deleted, and it is never sent to the AI again).
+    """
+    profile = load_candidate_profile()
+    for question in questions:
+        text = " ".join(str(question.get(key) or "") for key in ("question", "hint", "ai_suggestion"))
+        question["mentions_left_out_skills"] = (mentions_left_out_skills(text, profile)
+                                                if profile and question.get("source") == "ai" else [])
+    return questions
+
+
 @app.get("/applications/{application_id}/interview-prep")
 def get_interview_prep(application_id: int):
     """Read-only: opening the workspace never changes anything or calls the AI."""
@@ -3672,7 +3694,7 @@ def get_interview_prep(application_id: int):
         "editable": is_submitted(application),
         "rounds": [describe_round(item) for item in interviews_db.rounds_for(application_id)],
         "checklist": interview_checklist(application_id),
-        "questions": interviews_db.list_questions(application_id),
+        "questions": questions_with_privacy_notes(interviews_db.list_questions(application_id)),
         "categories": list(interview_rules.QUESTION_CATEGORIES),
         "reminders": interviews_db.sent_reminders([application_id]).get(application_id, []),
         "email_reminders": {"enabled": is_email_scheduler_enabled()},

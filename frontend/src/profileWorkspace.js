@@ -658,9 +658,10 @@ export const PRIVACY_FACTS = {
   sent: [
     "Your resume text, with your name, email, phone, location and links removed.",
     "Headline, summary, education, skills, experience, projects, certifications and spoken languages.",
+    "Skills you leave out of matching and evidence you mark Ignore (Resume understanding) are taken out first - for every AI action, not only matching. The AI is not told what was taken out. A job posting is sent as written, so it may still name such a skill.",
   ],
   aiActions: [
-    "AI job analysis on Discover - only when you press it and confirm (job matching itself never uses AI)",
+    "AI career insights in a job's details on Discover - only when you press it and confirm (job matching itself never uses AI)",
     "Application materials, cover letters and answer suggestions",
     "Interview questions with suggested answers",
     "Professional summary suggestion on this page",

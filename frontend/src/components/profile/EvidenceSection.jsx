@@ -113,7 +113,7 @@ function SkillRow({ skill, excluded = false, busy = "", onDecide, onExclude }) {
                   <span className="evidence-quote-label">
                     {item.label}
                     {item.record ? ` - ${item.record}` : ""}
-                    {item.decision === "ignored" && " · Ignored in matching"}
+                    {item.decision === "ignored" && " · Ignored in matching and AI"}
                   </span>
                   <Quote>{item.quote}</Quote>
                   {item.section && <span className="evidence-quote-section">Section: {item.section}</span>}
@@ -168,7 +168,7 @@ function SkillRow({ skill, excluded = false, busy = "", onDecide, onExclude }) {
           )}
           <div>
             <dt>Job matching</dt>
-            <dd>{excluded ? "Left out - not used to match jobs." : "Used to match jobs."}</dd>
+            <dd>{excluded ? "Left out - not used to match jobs and not sent to any AI feature." : "Used to match jobs."}</dd>
           </div>
         </dl>
         {canAct && (
@@ -182,7 +182,7 @@ function SkillRow({ skill, excluded = false, busy = "", onDecide, onExclude }) {
             >
               {excluded ? "Use this skill in matching again" : "Leave this skill out of matching"}
             </Button>
-            <span className="profile-field-help">Your resume and profile are not changed.</span>
+            <span className="profile-field-help">Your resume and profile are not changed. A skill left out of matching is also taken out of everything sent to the AI.</span>
           </div>
         )}
       </div>
@@ -208,7 +208,7 @@ function ExcludedSkills({ names = [], busy = "", onExclude }) {
           </li>
         ))}
       </ul>
-      <p className="profile-field-help">Your profile is not changed.</p>
+      <p className="profile-field-help">Your profile is not changed. These skills are also taken out of everything sent to the AI.</p>
     </div>
   );
 }
@@ -231,7 +231,9 @@ function SkillsPanel({ evidence, exclusions = [], busy, onDecide, onExclude }) {
       <p className="profile-field-help">
         Each skill shows the exact words in your resume that support it. A skill only listed, only in a keyword list, or mentioned
         as an interest or plan is shown as such - it is not counted as use. No levels or ratings are given. Job matching uses
-        this evidence: you can ignore one item, or leave a whole skill out of matching, and undo either at any time.
+        this evidence: you can ignore one item, or leave a whole skill out of matching, and undo either at any time. The same
+        choices apply to every AI feature (insights, cover letters, answers, practice questions and summaries): what you ignore
+        or leave out is taken out before anything is sent, and the AI is not told what was taken out.
       </p>
       <FilterBar label="Show skills" filters={SKILL_FILTERS} value={filter} counts={skillFilterCounts(skills)} onChange={setFilter} />
       <label className="evidence-search">
@@ -790,8 +792,8 @@ function EvidenceSection({ profile, active, onChanged, onOpen, api = apiRequest,
 
           <p className="profile-field-help evidence-footnote">
             Read from your saved resume text ({countLabel(evidence.word_count, "word")}) with reading rules {evidence.rules_version}. Months are
-            counted up to {monthLabel(evidence.reference_month) || evidence.reference_month}. Job matching on Discover and the Dashboard uses
-            this evidence, without the items you ignored or the skills you left out.
+            counted up to {monthLabel(evidence.reference_month) || evidence.reference_month}. Job matching on Discover and the Dashboard, and
+            every AI feature, use this evidence without the items you ignored or the skills you left out.
           </p>
         </>
       )}

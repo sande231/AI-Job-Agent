@@ -3,7 +3,7 @@ import { AlertCircle, AlertTriangle, CheckCircle2, Download, FilePlus2, FileText
 
 import { getErrorMessage } from "../../api";
 import { documentFileName, downloadText } from "../../documentExport";
-import { DOC_TYPE_LABELS, countsText, formatTimestamp, outdatedText, versionSourceLabel } from "../../materials";
+import { DOC_TYPE_LABELS, countsText, formatTimestamp, leftOutSkillsText, outdatedText, versionSourceLabel } from "../../materials";
 import { unresolvedPlaceholders } from "../../text";
 import { registerUnsaved } from "../../unsavedChanges";
 import Button from "../ui/Button";
@@ -25,6 +25,7 @@ function DocumentRow({ doc, application, materials, editable, open, onToggle, on
   const [notice, setNotice] = useState(null);
   const [dialog, setDialog] = useState(null);
   const outdated = outdatedText(doc.current?.outdated_reasons);
+  const leftOut = leftOutSkillsText(doc.current?.mentions_left_out_skills);
   const text = doc.current?.content ?? "";
   const dirty = editing !== null && editing.text !== text;
 
@@ -89,8 +90,8 @@ function DocumentRow({ doc, application, materials, editable, open, onToggle, on
           </p>
         </div>
         <span className={`status-badge tone-${doc.review_state === "reviewed" ? "success" : "warning"}`}>{doc.review_state === "reviewed" ? "Reviewed" : "Draft"}</span>
-        {outdated && (
-          <span className="status-badge tone-warning" title={outdated}>
+        {(outdated || leftOut) && (
+          <span className="status-badge tone-warning" title={[outdated, leftOut].filter(Boolean).join(" ")}>
             <AlertTriangle size={12} aria-hidden="true" /> May need review
           </span>
         )}
@@ -102,6 +103,12 @@ function DocumentRow({ doc, application, materials, editable, open, onToggle, on
             <p className="detail-notice tone-warning">
               <AlertTriangle size={16} aria-hidden="true" />
               <span>{outdated}</span>
+            </p>
+          )}
+          {leftOut && (
+            <p className="detail-notice tone-warning">
+              <AlertTriangle size={16} aria-hidden="true" />
+              <span>{leftOut}</span>
             </p>
           )}
 

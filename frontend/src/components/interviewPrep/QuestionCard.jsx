@@ -2,6 +2,7 @@ import { useId, useState } from "react";
 import { AlertTriangle, CheckCircle2, ChevronDown, Circle, Info, Sparkles, Trash2 } from "lucide-react";
 
 import { CATEGORY_LABELS, LIMITS, STAR_PARTS, answerSaveBlock, cleanStar, draftChanged, hasAnswer, placeholders, starFilled, starToText } from "../../interviewPrep";
+import { leftOutSkillsText } from "../../materials";
 import Button from "../ui/Button";
 import ConfirmDialog from "../ui/ConfirmDialog";
 import CopyButton from "../ui/CopyButton";
@@ -93,6 +94,12 @@ function QuestionCard({ question, draft, onDraft, expanded, onToggle, editable, 
         {question.hint && (
           <p className="iq-hint">
             <Info size={14} aria-hidden="true" /> {question.hint}
+          </p>
+        )}
+
+        {question.mentions_left_out_skills?.length > 0 && (
+          <p className="detail-notice tone-warning">
+            <AlertTriangle size={14} aria-hidden="true" /> {leftOutSkillsText(question.mentions_left_out_skills)}
           </p>
         )}
 

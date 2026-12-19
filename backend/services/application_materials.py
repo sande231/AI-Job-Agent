@@ -233,8 +233,13 @@ def profile_fingerprint(profile):
     }, sort_keys=True))
 
 
-def outdated_reasons(version, current_profile_fp, current_job_fp):
-    """Why a stored version may need review (unknown fingerprints are not flagged)."""
+def outdated_reasons(version, current_profile_fp, current_job_fp, current_privacy_fp=None):
+    """
+    Why a stored version may need review (unknown fingerprints are not
+    flagged). Phase 3G.1: "privacy" - an AI version written before the
+    candidate changed which skills are left out or which evidence is
+    ignored.
+    """
     reasons = []
 
     if version.get("profile_fingerprint") and current_profile_fp and version["profile_fingerprint"] != current_profile_fp:
@@ -242,6 +247,9 @@ def outdated_reasons(version, current_profile_fp, current_job_fp):
 
     if version.get("job_fingerprint") and current_job_fp and version["job_fingerprint"] != current_job_fp:
         reasons.append("job")
+
+    if version.get("privacy_fingerprint") and current_privacy_fp and version["privacy_fingerprint"] != current_privacy_fp:
+        reasons.append("privacy")
 
     return reasons
 

@@ -92,6 +92,13 @@ def create_application_materials_tables():
                 CREATE INDEX IF NOT EXISTS idx_document_versions_document
                 ON application_document_versions (document_id)
             """)
+            # Phase 3G.1: the privacy choices (skills left out, evidence
+            # ignored) an AI version was written with. ADD COLUMN only -
+            # existing rows keep everything and get NULL (unknown, never
+            # flagged).
+            existing = {row[1] for row in connection.execute("PRAGMA table_info(application_document_versions)")}
+            if "privacy_fingerprint" not in existing:
+                connection.execute("ALTER TABLE application_document_versions ADD COLUMN privacy_fingerprint TEXT")
             connection.execute("""
                 CREATE TABLE IF NOT EXISTS application_preparation (
                     application_id INTEGER PRIMARY KEY,
@@ -107,7 +114,8 @@ def create_application_materials_tables():
 # ---------------------------------------------------------------- reading
 
 _DOC_COLUMNS = "id, application_id, doc_type, slot, title, review_state, current_version, revision, created_at, updated_at"
-_VERSION_COLUMNS = "version, content, source, restored_from, profile_fingerprint, job_fingerprint, created_at, updated_at"
+_VERSION_COLUMNS = ("version, content, source, restored_from, profile_fingerprint, job_fingerprint, created_at, updated_at, "
+                    "privacy_fingerprint")
 
 
 def _document(row):
@@ -198,10 +206,13 @@ def _insert_version(connection, document_id, version, content, source, fingerpri
     connection.execute(
         """
         INSERT INTO application_document_versions
-            (document_id, version, content, source, restored_from, profile_fingerprint, job_fingerprint, created_at, updated_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            (document_id, version, content, source, restored_from, profile_fingerprint, job_fingerprint, created_at, updated_at,
+             privacy_fingerprint)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """,
-        (document_id, version, content, source, restored_from, fingerprints.get("profile"), fingerprints.get("job"), stamp, stamp),
+        (document_id, version, content, source, restored_from, fingerprints.get("profile"), fingerprints.get("job"), stamp, stamp,
+         # Only an AI version depends on what the AI was allowed to see.
+         fingerprints.get("privacy") if source == "ai" else None),
     )
 
 
