@@ -220,7 +220,7 @@ export function useApplications() {
   // for this visit; it is not saved anywhere.
   const generateMaterials = async (application) => {
     const result = await run(application, {
-      request: () => apiRequest(`/applications/${application.id}/generate-materials`, { method: "POST" }),
+      request: () => apiRequest(`/applications/${application.id}/generate-materials?confirm=true`, { method: "POST" }),
       announceErrors: false,
     });
 

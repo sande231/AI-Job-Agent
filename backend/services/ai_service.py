@@ -5,6 +5,7 @@ import os
 import re
 
 from dotenv import load_dotenv
+import openai
 from openai import OpenAI
 
 from errors import ServiceNotConfiguredError
@@ -195,8 +196,46 @@ def _get_client():
             code="ai_service_not_configured",
         )
 
-    _client = OpenAI(api_key=api_key)
+    _client = build_client(api_key)
     return _client
+
+
+# Phase 3G: no automatic paid retries anywhere, and a bounded wait. The SDK
+# default (2 retries, a 10-minute read timeout) could send one confirmed
+# action up to three times; every feature now sends at most one request.
+AI_MAX_RETRIES = 0
+AI_CONNECT_TIMEOUT_SECONDS = 10
+AI_TIMEOUT_SECONDS = {
+    "match_analysis": 90,          # deprecated one-step analysis (/ai-match, reanalyze)
+    "application_materials": 120,  # cover letter and resume tips
+    "interview_preparation": 90,   # deprecated one-shot preparation
+    "form_answers": 120,
+    "interview_questions": 90,
+    "thank_you_note": 60,
+    "profile_summary": 60,
+    "career_insights": 90,
+}
+
+
+def build_client(api_key, **options):
+    """The one place an OpenAI client is made: never retried, bounded timeout."""
+    return OpenAI(api_key=api_key, max_retries=AI_MAX_RETRIES,
+                  timeout=openai.Timeout(max(AI_TIMEOUT_SECONDS.values()), connect=AI_CONNECT_TIMEOUT_SECONDS),
+                  **options)
+
+
+def client_for(feature):
+    """
+    The client for one feature's single request: max_retries=0 and that
+    feature's timeout, applied per request too (also to any client a test
+    or a caller supplied).
+    """
+    client = _get_client()
+    if hasattr(client, "with_options"):
+        client = client.with_options(
+            max_retries=AI_MAX_RETRIES,
+            timeout=openai.Timeout(AI_TIMEOUT_SECONDS[feature], connect=AI_CONNECT_TIMEOUT_SECONDS))
+    return client
 
 
 class _NotFinite(ValueError):
@@ -506,7 +545,7 @@ def analyze_resume_and_job(
         },
     )
 
-    response = _get_client().responses.create(
+    response = client_for("match_analysis").responses.create(
         model=AI_MODEL,
         instructions=ANALYSIS_INSTRUCTIONS,
         input=message,
@@ -588,7 +627,7 @@ Return ONLY valid JSON using exactly this structure:
 }}
 """
 
-    response = _get_client().responses.create(
+    response = client_for("application_materials").responses.create(
         model=AI_MODEL,
         input=prompt,
         store=False,
@@ -660,7 +699,7 @@ Return ONLY valid JSON using exactly this structure:
 }}
 """
 
-    response = _get_client().responses.create(
+    response = client_for("interview_preparation").responses.create(
         model=AI_MODEL,
         input=prompt,
         store=False,
@@ -760,7 +799,7 @@ Return ONLY valid JSON using exactly this structure:
 }}
 """
 
-    response = _get_client().responses.create(
+    response = client_for("form_answers").responses.create(
         model=AI_MODEL,
         input=prompt,
         store=False,
@@ -884,7 +923,7 @@ Return ONLY valid JSON using exactly this structure:
 }}
 """
 
-    response = _get_client().responses.create(
+    response = client_for("interview_questions").responses.create(
         model=AI_MODEL,
         input=prompt,
         store=False,
@@ -932,7 +971,7 @@ Return ONLY valid JSON using exactly this structure:
 }}
 """
 
-    response = _get_client().responses.create(
+    response = client_for("thank_you_note").responses.create(
         model=AI_MODEL,
         input=prompt,
         store=False,
@@ -995,7 +1034,7 @@ Return ONLY valid JSON using exactly this structure:
 }}
 """
 
-    response = _get_client().responses.create(
+    response = client_for("profile_summary").responses.create(
         model=AI_MODEL,
         input=prompt,
         store=False,
@@ -1076,7 +1115,7 @@ CAREER_INSIGHTS_SCHEMA = _strict_object({
     "next_steps": {"type": "array", "items": _strict_object({"text": {"type": "string"}})},
 })
 
-CAREER_INSIGHTS_TIMEOUT_SECONDS = 90
+CAREER_INSIGHTS_TIMEOUT_SECONDS = AI_TIMEOUT_SECONDS["career_insights"]
 
 
 def generate_career_insights(payload):
@@ -1086,9 +1125,7 @@ def generate_career_insights(payload):
     model name). Never retried: a failed or timed-out request is reported,
     not repeated.
     """
-    client = _get_client()
-    if hasattr(client, "with_options"):
-        client = client.with_options(max_retries=0, timeout=CAREER_INSIGHTS_TIMEOUT_SECONDS)
+    client = client_for("career_insights")
     message = untrusted_data_message("Write career insights for this candidate and this one job posting.", payload)
     response = client.responses.create(
         model=AI_MODEL,

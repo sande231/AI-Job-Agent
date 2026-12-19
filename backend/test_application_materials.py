@@ -254,7 +254,7 @@ def test_draft_saves_update_the_users_version_and_new_version_adds_one(client, p
 def test_editing_an_ai_version_never_overwrites_it(client, profile, fake_ai):
     fake_ai()
     app_id = add_application()
-    generated = client.post(f"/applications/{app_id}/documents/generate-cover-letter", json={}).json()
+    generated = client.post(f"/applications/{app_id}/documents/generate-cover-letter?confirm=true", json={}).json()
     letter = next(d for d in generated["documents"] if d["doc_type"] == "cover_letter")
     assert letter["current"]["source"] == "ai"
 
@@ -356,7 +356,7 @@ def test_submitted_applications_keep_documents_viewable_but_not_editable(client,
         create(client, app_id, doc_type="resume_suggestions", content="Tip"),
         client.post(f"{url}/restore", json={"version": 1, "expected_revision": 1}),
         client.put(f"/applications/{app_id}/preparation", json={"expected_revision": 0, "checklist": {}}),
-        client.post(f"/applications/{app_id}/documents/generate-cover-letter", json={}),
+        client.post(f"/applications/{app_id}/documents/generate-cover-letter?confirm=true", json={}),
     ):
         assert response.status_code == 409
         assert code(response) == "preparation_closed"
@@ -368,7 +368,7 @@ def test_materials_never_change_the_application(client, profile, fake_ai):
     before = dict(database.get_application_by_id(app_id))
     document = create(client, app_id).json()
     client.put(f"/applications/{app_id}/documents/{document['id']}", json={"expected_revision": 1, "review_state": "reviewed"})
-    client.post(f"/applications/{app_id}/documents/generate-cover-letter", json={})
+    client.post(f"/applications/{app_id}/documents/generate-cover-letter?confirm=true", json={})
     client.put(f"/applications/{app_id}/preparation", json={"expected_revision": 0, "checklist": {"final_review": "done"}})
     assert dict(database.get_application_by_id(app_id)) == before
 
@@ -423,7 +423,7 @@ def test_application_delete_is_atomic(client, profile, monkeypatch):
 def test_generation_stores_new_versions_with_local_contact_details(client, profile, fake_ai):
     ai = fake_ai()
     app_id = add_application()
-    response = client.post(f"/applications/{app_id}/documents/generate-cover-letter", json={})
+    response = client.post(f"/applications/{app_id}/documents/generate-cover-letter?confirm=true", json={})
     assert response.status_code == 200
     body = response.json()
     by_type = {d["doc_type"]: d for d in body["documents"]}
@@ -438,7 +438,7 @@ def test_generation_stores_new_versions_with_local_contact_details(client, profi
 
     # A second generation adds a version; the first stays.
     again = client.post(
-        f"/applications/{app_id}/documents/generate-cover-letter",
+        f"/applications/{app_id}/documents/generate-cover-letter?confirm=true",
         json={"expected_revision": by_type["cover_letter"]["revision"]},
     ).json()
     letter = next(d for d in again["documents"] if d["doc_type"] == "cover_letter")
@@ -449,7 +449,7 @@ def test_generation_stores_new_versions_with_local_contact_details(client, profi
 def test_raw_ai_payload_is_not_stored(client, profile, fake_ai):
     fake_ai({**GOOD_MATERIALS, "debug": "SECRET-RAW-FIELD"})
     app_id = add_application()
-    client.post(f"/applications/{app_id}/documents/generate-cover-letter", json={})
+    client.post(f"/applications/{app_id}/documents/generate-cover-letter?confirm=true", json={})
     stored = json.dumps([table_rows(t) for t in ("application_documents", "application_document_versions", "application_preparation")])
     assert "SECRET-RAW-FIELD" not in stored
     assert "skills_to_emphasize" not in stored
@@ -461,7 +461,7 @@ def test_failed_generation_keeps_everything_as_it_was(client, profile, fake_ai, 
     app_id = add_application()
     document = create(client, app_id, content="Dear Hiring Manager, my draft.").json()
     fake_ai(reply)
-    response = client.post(f"/applications/{app_id}/documents/generate-cover-letter", json={"expected_revision": document["revision"]})
+    response = client.post(f"/applications/{app_id}/documents/generate-cover-letter?confirm=true", json={"expected_revision": document["revision"]})
     assert response.status_code in (502, 500)
     assert "boom" not in response.text
     detail = client.get(f"/applications/{app_id}/documents/{document['id']}").json()
@@ -475,7 +475,7 @@ def test_generation_from_a_stale_tab_is_refused_before_the_ai_is_called(client, 
     app_id = add_application()
     document = create(client, app_id).json()
     client.put(f"/applications/{app_id}/documents/{document['id']}", json={"expected_revision": 1, "content": "Dear Hiring Manager, newer."})
-    response = client.post(f"/applications/{app_id}/documents/generate-cover-letter", json={"expected_revision": 1})
+    response = client.post(f"/applications/{app_id}/documents/generate-cover-letter?confirm=true", json={"expected_revision": 1})
     assert response.status_code == 409
     assert ai.prompts == []
 
@@ -491,10 +491,10 @@ def test_duplicate_generation_is_refused_while_one_is_running(client, profile, f
     ai = fake_ai(slow)
     app_id = add_application()
     results = {}
-    worker = threading.Thread(target=lambda: results.setdefault("first", client.post(f"/applications/{app_id}/documents/generate-cover-letter", json={})))
+    worker = threading.Thread(target=lambda: results.setdefault("first", client.post(f"/applications/{app_id}/documents/generate-cover-letter?confirm=true", json={})))
     worker.start()
     assert started.wait(5)
-    second = client.post(f"/applications/{app_id}/documents/generate-cover-letter", json={})
+    second = client.post(f"/applications/{app_id}/documents/generate-cover-letter?confirm=true", json={})
     release.set()
     worker.join(5)
 
@@ -503,14 +503,14 @@ def test_duplicate_generation_is_refused_while_one_is_running(client, profile, f
     assert results["first"].status_code == 200
     assert len(ai.prompts) == 1
     # The lock is released afterwards.
-    assert client.post(f"/applications/{app_id}/documents/generate-cover-letter", json={}).status_code == 200
+    assert client.post(f"/applications/{app_id}/documents/generate-cover-letter?confirm=true", json={}).status_code == 200
 
 
 def test_generation_needs_a_resume_and_makes_no_ai_call_without_one(client, main_module, monkeypatch, fake_ai):
     ai = fake_ai()
     monkeypatch.setattr(main_module, "load_candidate_profile", lambda: None)
     app_id = add_application()
-    response = client.post(f"/applications/{app_id}/documents/generate-cover-letter", json={})
+    response = client.post(f"/applications/{app_id}/documents/generate-cover-letter?confirm=true", json={})
     assert response.status_code == 400
     assert ai.prompts == []
 
@@ -658,7 +658,7 @@ INVENTED_LETTER = (
 def test_cover_letter_drops_invented_claims_and_keeps_real_ones(client, profile, fake_ai):
     fake_ai({**GOOD_MATERIALS, "cover_letter": INVENTED_LETTER, "resume_suggestions": ["Lead with the FastAPI project", "Say you increased revenue by 20%"]})
     app_id = add_application()
-    response = client.post(f"/applications/{app_id}/documents/generate-cover-letter", json={})
+    response = client.post(f"/applications/{app_id}/documents/generate-cover-letter?confirm=true", json={})
     assert response.status_code == 200
     body = response.json()
     letter = next(d for d in body["documents"] if d["doc_type"] == "cover_letter")["current"]["content"]
@@ -680,7 +680,7 @@ def test_cover_letter_drops_invented_claims_and_keeps_real_ones(client, profile,
 def test_cover_letter_of_only_invented_claims_is_not_stored(client, profile, fake_ai):
     fake_ai({**GOOD_MATERIALS, "cover_letter": "I worked at Initech for five years and saved $2M."})
     app_id = add_application()
-    response = client.post(f"/applications/{app_id}/documents/generate-cover-letter", json={})
+    response = client.post(f"/applications/{app_id}/documents/generate-cover-letter?confirm=true", json={})
     assert response.status_code == 502
     assert code(response) == "ai_claims_unsupported"
     assert table_rows("application_documents") == []

@@ -48,6 +48,7 @@ from errors import (
     ValidationFailedError,
     ai_claims_unsupported,
     ai_response_unusable,
+    ai_service_timeout,
     application_not_found,
     discovered_job_not_found,
     register_error_handlers,
@@ -595,6 +596,43 @@ def require_usable_ai_result(result):
     return result
 
 
+# ---------------------------------------------------------------------------
+# Phase 3G: paid AI requests need a deliberate confirmation, and one action
+# sends at most one request (no automatic retries - services/ai_service.py).
+# ---------------------------------------------------------------------------
+
+def require_paid_confirmation(confirm, action):
+    """
+    400 confirmation_required, before anything is sent, unless the caller
+    confirmed (confirm=true). Every paid endpoint calls it, including the
+    deprecated ones; a manual retry is a new action and needs it again.
+    """
+    if not confirm:
+        raise BadRequestError(
+            f"{action} uses AI credits (one request) and needs your confirmation first. Nothing was sent.",
+            code="confirmation_required",
+        )
+
+
+_paid_running = set()
+_paid_running_lock = threading.Lock()
+
+
+@contextmanager
+def one_paid_request(key):
+    """One request per action at a time: a double click or a duplicate call gets 409, never a second paid request."""
+    with _paid_running_lock:
+        if key in _paid_running:
+            raise ConflictError("The same AI request is already running. Wait for it to finish - nothing extra was sent.",
+                                code="generation_in_progress")
+        _paid_running.add(key)
+    try:
+        yield
+    finally:
+        with _paid_running_lock:
+            _paid_running.discard(key)
+
+
 def insufficient_description(quality):
     """422: the posting says too little for a reliable match (no AI call)."""
     return ValidationFailedError(
@@ -921,6 +959,7 @@ def remove_profile_resume(confirm: bool = False, expected_version: int = EXPECTE
         raise profile_changed_elsewhere()
     # Phase 3F: saved AI career insights are built from the resume's
     # evidence; they go with it.
+    note_insight_removal()
     insights_db.delete_all()
 
     return {
@@ -1214,18 +1253,25 @@ def get_application_analysis(application_id: int):
 
 
 @app.post("/applications/{application_id}/generate-materials")
-def generate_application_materials_endpoint(application_id: int):
+def generate_application_materials_endpoint(application_id: int, confirm: bool = False):
+    """
+    Uses AI credits: one request, only with confirm=true (Phase 3G; earlier
+    callers that sent no confirmation now get 400 and nothing is sent). The
+    result is returned only - nothing is stored.
+    """
     application = require_application(application_id)
+    require_paid_confirmation(confirm, "Generating a cover letter and tips")
     saved_profile = require_candidate_profile()
 
-    materials = require_usable_ai_result(
-        generate_application_materials(
-            resume_text=resume_text_for_ai(saved_profile),
-            job_title=application["title"],
-            company=application["company"],
-            job_description=application["description"],
+    with one_paid_request(("materials", application_id)):
+        materials = require_usable_ai_result(
+            generate_application_materials(
+                resume_text=resume_text_for_ai(saved_profile),
+                job_title=application["title"],
+                company=application["company"],
+                job_description=application["description"],
+            )
         )
-    )
 
     materials, claim_warnings = guarded_materials(materials, saved_profile, application)
     # e.g. sign the cover letter with the saved name - done here,
@@ -1244,7 +1290,7 @@ def generate_application_materials_endpoint(application_id: int):
 
 
 @app.post("/applications/{application_id}/interview-prep", deprecated=True)
-def generate_interview_prep(application_id: int, response: Response):
+def generate_interview_prep(application_id: int, response: Response, confirm: bool = False):
     """
     Deprecated (Phase 2G): the older one-shot AI interview preparation.
     The app no longer calls it - the interview preparation workspace
@@ -1258,16 +1304,19 @@ def generate_interview_prep(application_id: int, response: Response):
     response.headers["Deprecation"] = "true"
     response.headers["Link"] = '</applications/{id}/interview-prep>; rel="successor-version"'
     application = require_application(application_id)
+    # Phase 3G: a paid request, so it needs confirm=true like every other one.
+    require_paid_confirmation(confirm, "The old one-shot interview preparation")
     saved_profile = require_candidate_profile()
 
-    preparation = require_usable_ai_result(
-        generate_interview_preparation(
-            resume_text=resume_text_for_ai(saved_profile),
-            job_title=application["title"],
-            company=application["company"],
-            job_description=application["description"],
+    with one_paid_request(("interview-prep", application_id)):
+        preparation = require_usable_ai_result(
+            generate_interview_preparation(
+                resume_text=resume_text_for_ai(saved_profile),
+                job_title=application["title"],
+                company=application["company"],
+                job_description=application["description"],
+            )
         )
-    )
 
     # Phase 3B: the same claim and privacy protections as every other AI
     # feature (until then the AI's lists were returned as they came).
@@ -1288,7 +1337,8 @@ FORM_ASSISTANCE_STATUSES = NOT_SUBMITTED_STATUSES  # Saved, Preparing
 
 
 @app.post("/applications/{application_id}/form-assistance")
-def generate_form_assistance(application_id: int):
+def generate_form_assistance(application_id: int, confirm: bool = False):
+    """Uses AI credits: one request, only with confirm=true (Phase 3G)."""
     application = require_application(application_id)
 
     # Checked before anything else, so no AI request is ever made for
@@ -1301,16 +1351,18 @@ def generate_form_assistance(application_id: int):
             code="form_assistance_not_available",
         )
 
+    require_paid_confirmation(confirm, "Drafting form answers")
     saved_profile = require_candidate_profile()
 
-    answers = require_usable_ai_result(
-        generate_application_form_answers(
-            resume_text=resume_text_for_ai(saved_profile),
-            job_title=application["title"],
-            company=application["company"],
-            job_description=application["description"],
+    with one_paid_request(("form-assistance", application_id)):
+        answers = require_usable_ai_result(
+            generate_application_form_answers(
+                resume_text=resume_text_for_ai(saved_profile),
+                job_title=application["title"],
+                company=application["company"],
+                job_description=application["description"],
+            )
         )
-    )
 
     answers, claim_warnings = guarded_form_answers(answers, saved_profile, application)
     answers = restore_personal_details(answers, saved_profile)
@@ -1724,7 +1776,8 @@ def delete_application_document(application_id: int, document_id: int, confirm: 
 
 
 @app.post("/applications/{application_id}/documents/generate-cover-letter")
-def generate_cover_letter_document(application_id: int, body: GenerateCoverLetter = Body(default=GenerateCoverLetter())):
+def generate_cover_letter_document(application_id: int, body: GenerateCoverLetter = Body(default=GenerateCoverLetter()),
+                                   confirm: bool = False):
     """
     Uses AI credits: one request, only when the user presses the button.
     The result is stored as a NEW version (cover letter and resume
@@ -1733,6 +1786,7 @@ def generate_cover_letter_document(application_id: int, body: GenerateCoverLette
     """
     application = require_application(application_id)
     require_preparation_open(application, "generate a cover letter")
+    require_paid_confirmation(confirm, "Generating a cover letter")
     saved_profile = require_candidate_profile()
 
     existing = {document["doc_type"]: document for document in materials_db.list_documents(application_id)}
@@ -1974,6 +2028,25 @@ def job_trends_for(body: TrendsRequest):
 _insights_running = set()
 _insights_running_lock = threading.Lock()
 
+# Phase 3G: removals while a request is running. Every removal (one job,
+# all insights, the resume) bumps a counter; an answer that arrives after a
+# removal is never saved, so a late reply cannot bring removed insights back.
+_insight_removals = {"all": 0}
+_insight_removals_lock = threading.Lock()
+
+
+def insight_removal_mark(job_id):
+    with _insight_removals_lock:
+        return (_insight_removals["all"], _insight_removals.get(job_id, 0))
+
+
+def note_insight_removal(job_id=None):
+    with _insight_removals_lock:
+        if job_id is None:
+            _insight_removals["all"] += 1
+        else:
+            _insight_removals[job_id] = _insight_removals.get(job_id, 0) + 1
+
 
 @contextmanager
 def one_job_insight(job_id):
@@ -2015,6 +2088,13 @@ def insight_outdated_reasons(saved, request):
     return reasons
 
 
+def consent_changed(sent_request, now_request):
+    """Whether what would be sent now differs from what was sent (or confirmed)."""
+    return career_insights.consent_key(sent_request) != career_insights.consent_key(now_request) or \
+        sent_request["candidate_fingerprint"] != now_request["candidate_fingerprint"] or \
+        sent_request["job_fingerprint"] != now_request["job_fingerprint"]
+
+
 def insight_view(job_id, request, candidate):
     saved = insights_db.get_for_job(job_id)
     with _insights_running_lock:
@@ -2053,12 +2133,17 @@ def get_career_insights(job_id: int):
 
 
 @app.post("/discovered-jobs/{job_id}/career-insights")
-def create_career_insights(job_id: int, confirm: bool = False, force: bool = False):
+def create_career_insights(job_id: int, confirm: bool = False, force: bool = False, consent: str = ""):
     """
-    At most ONE AI request, only after the person confirmed (confirm=true).
-    A current saved insight is returned at no cost unless force=true (which
-    the page asks to confirm again). Never retried. An answer that cannot
-    be used is not saved, and any earlier insight is kept.
+    At most ONE AI request, only after the person confirmed (confirm=true)
+    what would be sent: consent is the consent_key from the dialog
+    (GET .../career-insights). If what would be sent changed since then
+    (profile, exclusions, ignored evidence or the job), nothing is sent and
+    409 consent_outdated asks again. A current saved insight is returned at
+    no cost unless force=true (which the page asks to confirm again). Never
+    retried. An answer that cannot be used is not saved, and any earlier
+    insight is kept. An answer that arrives after a removal or a change of
+    the profile or job is not saved either.
     """
     job = require_discovered_job(job_id)
     if not confirm:
@@ -2074,11 +2159,29 @@ def create_career_insights(job_id: int, confirm: bool = False, force: bool = Fal
         if not view["can_request"]:
             raise BadRequestError("This posting has too little description to write insights about.",
                                   code="job_description_too_short")
+        if not consent:
+            raise BadRequestError("Review what would be sent and confirm it first. Nothing was sent.",
+                                  code="consent_required", details=[{"request": view["request"]}])
+        if consent != view["request"]["consent_key"]:
+            raise ConflictError("What would be sent has changed since you confirmed (your profile, your choices about "
+                                "your evidence, or this job changed). Review it and confirm again. Nothing was sent.",
+                                code="consent_outdated", details=[{"request": view["request"]}])
+        removals = insight_removal_mark(job_id)
         try:
             answer, model = generate_career_insights(request["payload"])
         except openai.APITimeoutError:
-            raise ServiceTimeoutError("The AI service took too long to answer. Nothing was saved, and it was not "
-                                      "retried automatically.", code="ai_service_timeout")
+            raise ai_service_timeout()
+        # The answer belongs to what was sent. If the job, the profile or the
+        # saved insights changed while the AI was answering, it is not saved.
+        current_job = get_discovered_job_by_id(job_id)
+        if current_job is None:
+            raise ConflictError("This job was removed while the AI was answering, so the answer was not saved. The "
+                                "request may still count as used.", code="insight_not_saved_changed")
+        now_candidate, now_request = insight_request_for(current_job)
+        if consent_changed(request, now_request) or insight_removal_mark(job_id) != removals:
+            raise ConflictError("Your profile, this job or the saved insights changed while the AI was answering, so "
+                                "the answer was not saved. The request may still count as used. Your current "
+                                "information is unchanged.", code="insight_not_saved_changed")
         profile = load_candidate_profile() or {}
         private = [value for value, _ in private_values_for_ai(profile)]
         content, problem = career_insights.validate(answer, request, private)
@@ -2089,28 +2192,41 @@ def create_career_insights(job_id: int, confirm: bool = False, force: bool = Fal
                                            "automatically.", code="ai_response_unusable")
             raise ExternalServiceError("Nothing in the AI answer could be checked against your information, so "
                                        "nothing was saved. It was not retried automatically.", code="ai_claims_unverified")
-        insights_db.save_for_job(job_id, content, request["candidate_fingerprint"], request["job_fingerprint"],
-                                 career_insights.INSIGHTS_RULES_VERSION, job_matching.MATCHING_RULES_VERSION, model,
-                                 now_utc())
+        with _insight_removals_lock:
+            # Checked again under the lock that removals take, so a removal
+            # cannot slip in between the check and the save.
+            if (_insight_removals["all"], _insight_removals.get(job_id, 0)) != removals:
+                raise ConflictError("The saved insights were removed while the AI was answering, so the answer was "
+                                    "not saved. The request may still count as used.", code="insight_not_saved_changed")
+            insights_db.save_for_job(job_id, content, request["candidate_fingerprint"], request["job_fingerprint"],
+                                     career_insights.INSIGHTS_RULES_VERSION, job_matching.MATCHING_RULES_VERSION, model,
+                                     now_utc())
         view = insight_view(job_id, request, candidate)
     return {**view, "state": "available", "reused": False, "requests_made": 1}
 
 
 @app.delete("/discovered-jobs/{job_id}/career-insights")
 def delete_career_insights(job_id: int):
+    """Free. Removes this job's saved insight; an answer still on its way is then not saved."""
     require_discovered_job(job_id)
-    return {"deleted": insights_db.delete_for_job(job_id)}
+    with _insight_removals_lock:
+        _insight_removals[job_id] = _insight_removals.get(job_id, 0) + 1
+        deleted = insights_db.delete_for_job(job_id)
+    return {"deleted": deleted}
 
 
 @app.delete("/career-insights")
 def delete_all_career_insights(confirm: bool = False):
     if not confirm:
         raise BadRequestError("Removing every saved AI career insight needs confirmation.", code="confirmation_required")
-    return {"deleted": insights_db.delete_all()}
+    with _insight_removals_lock:
+        _insight_removals["all"] += 1
+        deleted = insights_db.delete_all()
+    return {"deleted": deleted}
 
 
 @app.post("/discovered-jobs/{job_id}/reanalyze", deprecated=True)
-def reanalyze_discovered_job(job_id: int, force: bool = False):
+def reanalyze_discovered_job(job_id: int, force: bool = False, confirm: bool = False):
     """
     Deprecated (Phase 3F, Decision 3): the old one-step AI analysis. No page
     calls it any more - optional AI career insights replace it - but it
@@ -2118,6 +2234,8 @@ def reanalyze_discovered_job(job_id: int, force: bool = False):
     any migration are checked. Saved analyses stay readable everywhere.
     """
     job = require_discovered_job(job_id)
+    # Phase 3G: no page calls it; an unconfirmed legacy call sends nothing.
+    require_paid_confirmation(confirm, "The old one-step AI analysis")
     profile = require_candidate_profile()
 
     context = analysis_context(profile)
@@ -2306,13 +2424,15 @@ def upload_resume(
 
 
 @app.post("/ai-match", deprecated=True)
-def ai_match(job: Job):
+def ai_match(job: Job, confirm: bool = False):
     """
     Deprecated (Phase 3F, Decision 3): the old one-step AI match of a
     pasted posting. No page calls it - matching is local and optional AI
     career insights replace it - but it keeps working, unchanged, until
     its consumers are checked.
     """
+    # Phase 3G: no page calls it; an unconfirmed legacy call sends nothing.
+    require_paid_confirmation(confirm, "The old one-step AI match")
     saved_profile = require_candidate_profile()
 
     quality = description_quality(job.title, job.description)
@@ -2320,9 +2440,10 @@ def ai_match(job: Job):
     if not quality["sufficient"]:
         raise insufficient_description(quality)
 
-    analysis, checks = run_match_analysis(
-        saved_profile, job.title, job.company, job.description,
-    )
+    with one_paid_request(("ai-match",)):
+        analysis, checks = run_match_analysis(
+            saved_profile, job.title, job.company, job.description,
+        )
     ai_analysis = require_usable_ai_result(analysis)
 
     # No label for an analysis whose claims could not be verified.
@@ -3743,7 +3864,8 @@ def one_interview_request(key):
 
 
 @app.post("/applications/{application_id}/interview-questions/generate")
-def generate_interview_questions_endpoint(application_id: int, body: GenerateQuestions = Body(default=GenerateQuestions())):
+def generate_interview_questions_endpoint(application_id: int, body: GenerateQuestions = Body(default=GenerateQuestions()),
+                                         confirm: bool = False):
     """
     Uses AI credits: one request, only when the user confirms. New
     questions are ADDED; existing questions and every saved answer stay
@@ -3751,6 +3873,7 @@ def generate_interview_questions_endpoint(application_id: int, body: GenerateQue
     """
     application = require_application(application_id)
     require_interview_allowed(application, "prepare for an interview")
+    require_paid_confirmation(confirm, "Suggesting practice questions")
     categories = list(dict.fromkeys(body.categories or interview_rules.QUESTION_CATEGORIES))
 
     if not set(categories) <= set(interview_rules.QUESTION_CATEGORIES):
@@ -3804,13 +3927,14 @@ def generate_interview_questions_endpoint(application_id: int, body: GenerateQue
 
 
 @app.post("/interviews/{round_id}/thank-you/generate")
-def generate_thank_you_endpoint(round_id: int):
+def generate_thank_you_endpoint(round_id: int, confirm: bool = False):
     """
     Uses AI credits. Returns a draft only - it is not stored and never
     sent. Only the job title, company and interview type are used.
     """
     item, application = require_round(round_id)
     require_interview_allowed(application, "draft a thank-you note")
+    require_paid_confirmation(confirm, "Drafting a thank-you note")
 
     with one_interview_request(("thank-you", round_id)):
         result = generate_thank_you_note(

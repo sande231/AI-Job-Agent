@@ -206,7 +206,7 @@ def test_a_profile_can_be_created_without_a_resume(client):
     assert saved["has_resume"] is False
     assert "An uploaded resume" in saved["completeness"]["missing"]
     # AI features still need a resume.
-    assert client.post("/ai-match", json={
+    assert client.post("/ai-match?confirm=true", json={
         "title": "x", "company": "y", "description": "z",
     }).status_code == 400
 

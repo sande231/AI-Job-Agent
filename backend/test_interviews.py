@@ -456,7 +456,7 @@ def test_list_shows_interviews_and_who_can_be_scheduled(client):
 
 def test_checklist_states_progress_and_conflicts(client):
     app_id = add_application("Interview")
-    empty = client.get(f"/applications/{app_id}/interview-prep").json()["checklist"]
+    empty = client.get(f"/applications/{app_id}/interview-prep?confirm=true").json()["checklist"]
     assert empty["revision"] == 0
     assert len(empty["items"]) == 10
 
@@ -555,7 +555,7 @@ def test_generation_adds_questions_and_never_touches_saved_answers(client, profi
     own = client.post(f"/applications/{app_id}/interview-questions", json={"category": "behavioral", "question": "Tell me about a time you used SQL to solve a problem."}).json()
     client.put(f"/interview-questions/{own['id']}", json={"expected_revision": 1, "answer": "PRIVATE-ANSWER my own words"})
 
-    response = client.post(f"/applications/{app_id}/interview-questions/generate", json={"round_id": item["id"]})
+    response = client.post(f"/applications/{app_id}/interview-questions/generate?confirm=true", json={"round_id": item["id"]})
     assert response.status_code == 200
     body = response.json()
     assert (body["added"], body["skipped"], body["dropped"]) == (2, 1, 2)
@@ -585,7 +585,7 @@ def test_failed_generation_stores_nothing(client, profile, fake_ai, reply):
     app_id = add_application("Interview")
     client.post(f"/applications/{app_id}/interview-questions/starter", json={"categories": ["intro"]})
     before = interviews_db.list_questions(app_id)
-    response = client.post(f"/applications/{app_id}/interview-questions/generate", json={})
+    response = client.post(f"/applications/{app_id}/interview-questions/generate?confirm=true", json={})
     assert response.status_code in (500, 502)
     assert interviews_db.list_questions(app_id) == before
 
@@ -593,7 +593,7 @@ def test_failed_generation_stores_nothing(client, profile, fake_ai, reply):
 def test_generation_is_refused_before_the_ai_for_unsubmitted_applications(client, profile, fake_ai):
     ai = fake_ai()
     app_id = add_application("Preparing")
-    response = client.post(f"/applications/{app_id}/interview-questions/generate", json={})
+    response = client.post(f"/applications/{app_id}/interview-questions/generate?confirm=true", json={})
     assert code(response) == "mark_as_applied_first"
     assert ai.prompts == []
 
@@ -603,7 +603,7 @@ def test_one_generation_at_a_time(client, profile, fake_ai, main_module):
     app_id = add_application("Interview")
     main_module._interview_generating.add(("questions", app_id))
     try:
-        response = client.post(f"/applications/{app_id}/interview-questions/generate", json={})
+        response = client.post(f"/applications/{app_id}/interview-questions/generate?confirm=true", json={})
         assert code(response) == "generation_in_progress"
         assert ai.prompts == []
     finally:
@@ -614,7 +614,7 @@ def test_thank_you_draft_is_generic_local_and_not_stored(client, profile, fake_a
     ai = fake_ai({"subject": "Thank you", "body": "Dear [Interviewer name],\nThank you for discussing [specific topic you discussed].\nBest,\n[Candidate Name]"})
     app_id = add_application("Interview")
     item = schedule(client, app_id, notes=PRIVATE_NOTE, interviewer_details=PRIVATE_INTERVIEWER, meeting_link=PRIVATE_LINK).json()["round"]
-    response = client.post(f"/interviews/{item['id']}/thank-you/generate")
+    response = client.post(f"/interviews/{item['id']}/thank-you/generate?confirm=true")
     assert response.status_code == 200
     body = response.json()
     assert body["stored"] is False
@@ -633,7 +633,7 @@ def test_thank_you_draft_drops_invented_claims_about_the_candidate(client, profi
     )})
     app_id = add_application("Interview")
     item = schedule(client, app_id).json()["round"]
-    body = client.post(f"/interviews/{item['id']}/thank-you/generate").json()
+    body = client.post(f"/interviews/{item['id']}/thank-you/generate?confirm=true").json()
     assert "Initech" not in body["body"] and "three years" not in body["body"]
     assert "Thank you for the conversation about the Data Intern role." in body["body"]
     assert body["warnings"][0]["kind"] == "claim_removed"

@@ -21,6 +21,7 @@ Status codes used:
     500  unexpected error    a bug - details go to the server log only
     502  external error      OpenAI / Adzuna / Gmail returned an error
     503  not available       a service is not configured or temporarily down
+    504  timeout             the AI service did not answer in time (never retried)
 
 "message" is always written for the user. Internal details (stack
 traces, exception text, URLs that contain API keys, file paths) are
@@ -107,6 +108,19 @@ class ServiceTimeoutError(ApiError):
     code = "service_timeout"
 
 
+# Phase 3G: shared wording for a request that ran out of time.
+AI_TIMEOUT_MESSAGE = (
+    "The AI service did not answer in time. Nothing was saved, and the "
+    "request was not retried automatically. The provider may still count "
+    "a request that timed out, so whether it was billed is unknown - check "
+    "your AI account's usage page. Trying again is a new request."
+)
+
+
+def ai_service_timeout():
+    return ServiceTimeoutError(AI_TIMEOUT_MESSAGE, code="ai_service_timeout")
+
+
 class ServiceNotConfiguredError(ApiError):
     status_code = 503
     code = "service_not_configured"
@@ -141,8 +155,9 @@ def resume_required():
 
 def ai_response_unusable():
     return ExternalServiceError(
-        "The AI returned a response that could not be used. "
-        "Please try again.",
+        "The AI returned a response that could not be used, so nothing "
+        "was saved or changed. It was not retried automatically; trying "
+        "again is a new request and uses AI credits.",
         code="ai_response_invalid",
     )
 
@@ -285,6 +300,15 @@ async def handle_openai_error(request, exc):
             "The AI service is not set up correctly on the server.",
         )
 
+    if isinstance(exc, openai.APITimeoutError):
+        # Phase 3G: checked before APIConnectionError (its parent class).
+        # Never retried; the provider may still count the request.
+        return error_response(
+            504,
+            "ai_service_timeout",
+            AI_TIMEOUT_MESSAGE,
+        )
+
     if isinstance(exc, openai.RateLimitError) and getattr(exc, "code", None) == "insufficient_quota":
         # Phase 3F: the provider says the account has no credits left.
         return error_response(
@@ -299,22 +323,25 @@ async def handle_openai_error(request, exc):
             503,
             "ai_service_busy",
             "The AI service is busy or has reached its usage limit. "
-            "Please try again later.",
+            "Nothing was saved, and it was not retried automatically. "
+            "You can try again later; that is a new request.",
         )
 
     if isinstance(exc, openai.APIConnectionError):
         return error_response(
             503,
             "ai_service_unavailable",
-            "The AI service could not be reached. "
-            "Check your internet connection and try again.",
+            "The AI service could not be reached. Nothing was saved, and "
+            "it was not retried automatically. Check your internet "
+            "connection; trying again is a new request.",
         )
 
     return error_response(
         502,
         "ai_service_error",
-        "The AI service could not complete this request. "
-        "Please try again.",
+        "The AI service could not complete this request. Nothing was "
+        "saved, and it was not retried automatically. Trying again is a "
+        "new request.",
     )
 
 

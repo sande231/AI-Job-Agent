@@ -269,6 +269,7 @@ test("no browser alert/confirm dialogs and no browser storage in the workspace",
 test("the AI is reachable only from the materials button", () => {
   const hook = read("./useApplications.js");
   assert.equal((hook.match(/generate-materials/g) || []).length, 1);
+  assert.match(hook, /generate-materials\?confirm=true/);
   assert.doesNotMatch(hook, /interview-prep|form-assistance|reanalyze|\/emails/);
 
   // Effects only read the list and the status review.
@@ -280,8 +281,11 @@ test("the AI is reachable only from the materials button", () => {
 
   const drawer = read("./components/applications/ApplicationDetailsDrawer.jsx");
   assert.equal((drawer.match(/onGenerateMaterials\(/g) || []).length, 1);
-  assert.match(drawer, /const generateMaterials = async \(\) => \{\n    setMaterialsState/);
-  assert.match(drawer, /onClick=\{generateMaterials\}/);
+  // Phase 3G: the button opens a confirmation; only its Send button calls the AI.
+  assert.match(drawer, /const generateMaterials = async \(\) => \{\n    setMaterialsConfirm\(false\);\n    setMaterialsState/);
+  assert.match(drawer, /onClick=\{\(\) => setMaterialsConfirm\(true\)\}/);
+  assert.doesNotMatch(drawer, /onClick=\{generateMaterials\}/);
+  assert.match(drawer, /open=\{materialsConfirm\}[\s\S]*?Uses AI credits: one request when you press Send[\s\S]*?onConfirm=\{generateMaterials\}/);
   for (const effectBody of drawer.split("useEffect(").slice(1)) {
     assert.doesNotMatch(effectBody.slice(0, effectBody.indexOf("}, [")), /onGenerate|onSave|onSchedule|onRequest|onMark|onCorrect/);
   }

@@ -19,28 +19,32 @@ export const INSIGHT_OUTDATED_REASONS = {
   insight_rules_changed: "this app's checks for AI insights changed",
 };
 
-// The confirmation dialog (spec section 14): what is generated, what it
-// may cost, what is saved and what never changes. What is sent comes
-// from the server (request.sent / request.never_sent).
+// The confirmation dialog: short, but cost, what is sent and not sent,
+// storage, cancelling and the limits of the checks are all stated before
+// anything is sent (Phase 3G). What is sent comes from the server
+// (request.sent / request.never_sent).
 export const INSIGHT_CONSENT = {
-  generated: "Seven short sections about this job: role overview, why your background may fit, relevant skills and experience, requirements to review, resume emphasis, interview topics and next steps.",
-  cost: "Uses AI credits: one request, only when you confirm. It is not retried automatically.",
-  saved: "The checked insights are saved for this job until you remove them, or remove your resume. The request itself is not saved.",
-  unchanged: "Your resume, profile, preferences, match labels, ranking and application status are never changed by it.",
-  checked: "Every suggestion is checked on this server against your information before it is shown; anything that cannot be checked is left out and listed.",
+  cost: "Uses AI credits: one request when you press Send. It is not retried automatically. Cancel sends nothing.",
+  saved: "The checked insights are saved for this job until you remove them (free) or remove your resume. The request itself is not stored.",
+  checked: "AI text can be wrong. This server checks each item against your information and leaves out what it cannot check, but the checks cannot catch every mistake.",
+  unchanged: "Your resume, profile, preferences, match labels and application status are not changed by it.",
+  changed: "What would be sent changed since you opened this (your profile, your evidence choices or the posting). Review it again before sending.",
 };
 
 export const INSIGHT_ERRORS = {
   ai_service_not_configured: "AI is not set up on this server. Everything else on this page works without it.",
   ai_credits_exhausted: "The AI account has run out of credits or reached its limit. Nothing was saved.",
   ai_service_busy: "The AI service is busy or at its usage limit. Nothing was saved; try again later.",
-  ai_service_timeout: "The AI service took too long to answer. Nothing was saved, and it was not retried.",
+  ai_service_timeout: "The AI service did not answer in time. Nothing was saved and it was not retried. The provider may still count the request, so whether it was billed is unknown.",
   ai_service_unavailable: "The AI service could not be reached. Nothing was saved.",
   ai_response_unusable: "The AI answer could not be used, so nothing was saved. It was not retried.",
   ai_claims_unverified: "Nothing in the AI answer could be checked against your information, so nothing was saved.",
   insight_in_progress: "AI career insights for this job are already being prepared.",
   profile_needed: "Add your resume or profile first: the insights are about your information.",
   job_description_too_short: "This posting has too little description to write insights about.",
+  consent_required: "Review what would be sent and confirm it first. Nothing was sent.",
+  consent_outdated: "What would be sent changed since you confirmed. Nothing was sent - review it and confirm again.",
+  insight_not_saved_changed: "Your information, this job or the saved insights changed while the AI was answering, so the answer was not saved. The request may still count as used.",
 };
 
 function list(value) {

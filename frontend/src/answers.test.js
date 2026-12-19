@@ -97,7 +97,8 @@ test("answer drafts are requested only by the confirmed button, with no body", (
   assert.match(section, /const response = await requestAiDrafts\(api, applicationId\);/);
   assert.match(section, /onClick=\{\(\) => setDialog\("generate"\)\}/);
   assert.match(section, /confirmLabel="Generate drafts"\s+onConfirm=\{generate\}/);
-  assert.match(code("formAssistance.js"), /return api\(`\/applications\/\$\{applicationId\}\/form-assistance`, \{\n\s+method: "POST",\n\s+\}\);/);
+  // Phase 3G: the server refuses a paid request without confirm=true; the dialog is the only way to send it.
+  assert.match(code("formAssistance.js"), /return api\(`\/applications\/\$\{applicationId\}\/form-assistance\?confirm=true`, \{\n\s+method: "POST",\n\s+\}\);/);
   // Saving sends the answer text and the original AI draft only.
   assert.match(section, /materials\.create\(\{ doc_type: "answer", slot: card\.key, content: card\.text, review_state: reviewState, ai_original: answers\.ai\?\.\[card\.key\] \|\| null \}\)/);
 });

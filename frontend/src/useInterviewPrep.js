@@ -152,7 +152,7 @@ export function useInterviewPrep(applicationId, api = apiRequest) {
   // Uses AI credits - call only after the user confirmed.
   const generate = (categories, roundId) =>
     once("generate", async () => {
-      const result = await api(`/applications/${applicationId}/interview-questions/generate`, { method: "POST", body: { categories, round_id: roundId || null } });
+      const result = await api(`/applications/${applicationId}/interview-questions/generate?confirm=true`, { method: "POST", body: { categories, round_id: roundId || null } });
       replaceQuestions(result.questions);
       return { ok: true, data: result };
     });
@@ -174,7 +174,7 @@ export function useInterviewPrep(applicationId, api = apiRequest) {
   // Uses AI credits - call only after the user confirmed. Not stored.
   const draftThankYou = (round) =>
     once(`thanks-${round.id}`, async () => {
-      const result = await api(`/interviews/${round.id}/thank-you/generate`, { method: "POST" });
+      const result = await api(`/interviews/${round.id}/thank-you/generate?confirm=true`, { method: "POST" });
       return { ok: true, data: result };
     });
 

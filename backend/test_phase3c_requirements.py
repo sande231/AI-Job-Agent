@@ -348,7 +348,7 @@ def test_requirements_are_read_only_and_leave_score_and_lists_alone(client, monk
 def test_ai_match_returns_requirements_next_to_the_unchanged_analysis(client, monkeypatch):
     upload(client, FULL_RESUME)
     fake_ai(monkeypatch)
-    response = client.post("/ai-match", json={
+    response = client.post("/ai-match?confirm=true", json={
         "title": "Data Intern", "company": "Example Labs",
         "description": "Required: Python, SQL. Experience with dashboards. Kubernetes is a plus.",
     })

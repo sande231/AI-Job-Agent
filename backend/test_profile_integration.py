@@ -191,11 +191,11 @@ def test_ai_features_use_the_edited_profile(uploaded, monkeypatch, route):
     prompts = fake_ai(monkeypatch)
 
     if route == "ai-match":
-        uploaded.post("/ai-match", json={
+        uploaded.post("/ai-match?confirm=true", json={
             "title": "Intern", "company": "Example", "description": REALISTIC_JOB_TEXT,
         })
     else:
-        uploaded.post(f"/applications/{add_application()}/{route}")
+        uploaded.post(f"/applications/{add_application()}/{route}?confirm=true")
 
     assert_profile_sent_safely(prompt_text(prompts))
 
@@ -209,11 +209,11 @@ def test_live_discovery_sends_nothing_and_reanalysis_uses_the_edited_profile(upl
     assert prompts == []  # Phase 3E: discovery matches locally, no AI
 
     job_id = saved["saved_jobs"][0]["id"]
-    uploaded.post(f"/discovered-jobs/{job_id}/reanalyze")
+    uploaded.post(f"/discovered-jobs/{job_id}/reanalyze?confirm=true")
     assert_profile_sent_safely(prompt_text(prompts))
 
     prompts.clear()
-    uploaded.post(f"/discovered-jobs/{job_id}/reanalyze?force=true")
+    uploaded.post(f"/discovered-jobs/{job_id}/reanalyze?force=true&confirm=true")
     assert_profile_sent_safely(prompt_text(prompts))
 
 
@@ -248,7 +248,7 @@ def analyzed(uploaded, monkeypatch, main_module):
     fake_ai(monkeypatch)
     saved = uploaded.post("/jobs/live-discover-and-save").json()
     job_id = saved["saved_jobs"][0]["id"]
-    analyzed = uploaded.post(f"/discovered-jobs/{job_id}/reanalyze").json()
+    analyzed = uploaded.post(f"/discovered-jobs/{job_id}/reanalyze?confirm=true").json()
 
     assert analyzed["job"]["outdated_reasons"] == []
     return job_id
@@ -309,12 +309,12 @@ def test_reanalyze_after_profile_edit_calls_ai_once_then_reuses(uploaded, analyz
     put(uploaded, "skills", {"skills": current_skills() + ["Docker"]})
     prompts = fake_ai(monkeypatch)
 
-    first = uploaded.post(f"/discovered-jobs/{analyzed}/reanalyze").json()
+    first = uploaded.post(f"/discovered-jobs/{analyzed}/reanalyze?confirm=true").json()
     assert first["reused_saved_analysis"] is False
     assert first["job"]["outdated_reasons"] == []
     assert "Docker" in prompt_text(prompts)
 
-    second = uploaded.post(f"/discovered-jobs/{analyzed}/reanalyze").json()
+    second = uploaded.post(f"/discovered-jobs/{analyzed}/reanalyze?confirm=true").json()
     assert second["reused_saved_analysis"] is True
     assert len(prompts) == 1
 

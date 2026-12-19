@@ -280,7 +280,7 @@ def test_form_assistance_endpoint_returns_only_safe_answers(
     # No "with" block: startup events (the scheduler) do not run.
     client = TestClient(main_module.app)
 
-    response = client.post("/applications/7/form-assistance")
+    response = client.post("/applications/7/form-assistance?confirm=true")
 
     assert response.status_code == 200
 
@@ -308,7 +308,7 @@ def test_form_answers_drop_invented_personal_claims(monkeypatch, main_module):
     )
     monkeypatch.setattr(main_module, "load_candidate_profile", lambda: {"name": "Test User", "resume_text": "Built a FastAPI job tracker in Python."})
 
-    response = TestClient(main_module.app).post("/applications/7/form-assistance")
+    response = TestClient(main_module.app).post("/applications/7/form-assistance?confirm=true")
     assert response.status_code == 200
     body = response.json()
     assert body["answers"]["relevant_experience"] == "I built a FastAPI job tracker."

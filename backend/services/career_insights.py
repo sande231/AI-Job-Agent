@@ -82,12 +82,11 @@ SUPPORT_WORDS = {"demonstrated": "shown in projects or work", "studied": "studie
                  "listed": "listed only (no project or role shows it)"}
 
 NEVER_SENT = (
-    "Your name, email, phone and contact links",
-    "Your location and your job preferences",
+    "Your name, contact details, location and job preferences",
     "Salary, visa and work authorization details",
-    "Application answers, interview notes, meeting links and saved answers",
+    "Application answers, interview notes and saved answers",
     "Your resume text and evidence quotations",
-    "Project, employer and school names, and dates",
+    "Names of your projects, past employers and schools, and dates",
     "Skills you left out of matching and evidence you ignored",
 )
 
@@ -244,6 +243,15 @@ def build_request(candidate, match, built_job, job):
     }
 
 
+def consent_key(request):
+    """
+    A short fingerprint of exactly what would be sent (Phase 3G). The
+    confirmation dialog carries it back; if what would be sent has changed
+    since the person saw the dialog, the server asks again before sending.
+    """
+    return _sha(request["payload"])[:20]
+
+
 def describe_request(request):
     """What the confirmation dialog lists (counts and kinds, no values)."""
     facts = request["facts"]
@@ -255,18 +263,15 @@ def describe_request(request):
         count = kinds.get(kind, 0)
         return f"{count} {one if count == 1 else many}" if count else ""
 
-    sent = ["This job's title, company and description (contact lines and visa, eligibility and salary sentences removed)",
+    sent = ["The posting: the hiring company's name, the job title and the description (contact lines and visa, "
+            "eligibility and salary sentences removed)",
             f"{len(request['requirements'])} requirements from the posting and this app's result for each"]
-    for text in (n("skill", "matching skill and how it is supported", "matching skills and how each is supported"),
-                 n("project", "project: its kind and the skills it shows (no name or description)",
-                   "projects: their kind and the skills they show (no names or descriptions)"),
-                 n("role", "role: its kind, length and skills shown (no title or employer)",
-                   "roles: their kind, length and skills shown (no titles or employers)"),
-                 n("education", "education record: level, field and status (no school or dates)",
-                   "education records: level, field and status (no schools or dates)")):
-        if text:
-            sent.append(text)
-    return {"sent": sent, "never_sent": list(NEVER_SENT), "requests": REQUEST_COUNT}
+    about_you = [text for text in (n("skill", "skill", "skills"), n("project", "project", "projects"),
+                                   n("role", "role", "roles"), n("education", "education record", "education records"))
+                 if text]
+    if about_you:
+        sent.append(f"About you: {_join(about_you)} - as kinds, lengths and the skills each shows, never their names")
+    return {"sent": sent, "never_sent": list(NEVER_SENT), "requests": REQUEST_COUNT, "consent_key": consent_key(request)}
 
 
 # ---------------------------------------------------------------------------

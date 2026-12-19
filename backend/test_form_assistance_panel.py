@@ -102,7 +102,7 @@ def row(application_id):
 
 
 def generate(client, application_id, **kwargs):
-    return client.post(f"/applications/{application_id}/form-assistance", **kwargs)
+    return client.post(f"/applications/{application_id}/form-assistance?confirm=true", **kwargs)
 
 
 # ---------------------------------------------------------
@@ -312,7 +312,7 @@ def test_ai_crash_does_not_leak_details(client, with_profile, fake_ai):
     before = row(application_id)
     fake_ai(RuntimeError("secret-internal-detail sk-test-123"))
 
-    response = client.post(f"/applications/{application_id}/form-assistance")
+    response = client.post(f"/applications/{application_id}/form-assistance?confirm=true")
 
     assert response.status_code == 500
     assert "secret-internal-detail" not in response.text
@@ -375,7 +375,7 @@ def test_form_assistance_is_refused_after_preparation(client, monkeypatch, statu
         description="Python", status=status,
     )
 
-    response = client.post(f"/applications/{application_id}/form-assistance")
+    response = client.post(f"/applications/{application_id}/form-assistance?confirm=true")
 
     assert response.status_code == 409
     error = response.json()["error"]
@@ -393,6 +393,6 @@ def test_form_assistance_status_check_allows_preparation(client, status):
     )
 
     # No resume yet: the status check passes and the next check answers.
-    response = client.post(f"/applications/{application_id}/form-assistance")
+    response = client.post(f"/applications/{application_id}/form-assistance?confirm=true")
 
     assert response.json()["error"]["code"] == "resume_required"

@@ -264,20 +264,25 @@ FEATURES = {
     "profile summary suggestion": (SUMMARY_REPLY, lambda c: c.client.post(
         "/profile/summary/suggest", json={"confirm": True, "text": "Draft summary: I like data. " + SALARY})),
     "cover letter (document)": (MATERIALS_REPLY, lambda c: c.client.post(
-        f"/applications/{c.preparing}/documents/generate-cover-letter", json={})),
+        f"/applications/{c.preparing}/documents/generate-cover-letter?confirm=true", json={})),
     "cover letter and resume suggestions (drawer)": (MATERIALS_REPLY, lambda c: c.client.post(
-        f"/applications/{c.preparing}/generate-materials")),
-    "form answers": (FORM_REPLY, lambda c: c.client.post(f"/applications/{c.preparing}/form-assistance")),
+        f"/applications/{c.preparing}/generate-materials?confirm=true")),
+    "form answers": (FORM_REPLY, lambda c: c.client.post(f"/applications/{c.preparing}/form-assistance?confirm=true")),
     "interview practice questions and suggested answers": (QUESTIONS_REPLY, lambda c: c.client.post(
-        f"/applications/{c.interviewing}/interview-questions/generate", json={"round_id": c.round_id})),
-    "thank-you note": (THANK_YOU_REPLY, lambda c: c.client.post(f"/interviews/{c.round_id}/thank-you/generate")),
+        f"/applications/{c.interviewing}/interview-questions/generate?confirm=true", json={"round_id": c.round_id})),
+    "thank-you note": (THANK_YOU_REPLY, lambda c: c.client.post(f"/interviews/{c.round_id}/thank-you/generate?confirm=true")),
     "deprecated one-shot interview preparation": (PREP_REPLY, lambda c: c.client.post(
-        f"/applications/{c.interviewing}/interview-prep")),
-    "job match analysis": (ANALYSIS_REPLY, lambda c: c.client.post("/ai-match", json=JOB)),
+        f"/applications/{c.interviewing}/interview-prep?confirm=true")),
+    "job match analysis": (ANALYSIS_REPLY, lambda c: c.client.post("/ai-match?confirm=true", json=JOB)),
     # Phase 3F: structured facts only (see services/career_insights.py).
-    "AI career insights": (INSIGHTS_REPLY, lambda c: c.client.post(
-        f"/discovered-jobs/{saved_discover_job()}/career-insights?confirm=true")),
+    "AI career insights": (INSIGHTS_REPLY, lambda c: confirmed_insights(c.client, saved_discover_job())),
 }
+
+
+def confirmed_insights(client, job_id):
+    """Confirm like the page does (Phase 3G): with the consent key of what the dialog showed."""
+    key = client.get(f"/discovered-jobs/{job_id}/career-insights").json()["request"]["consent_key"]
+    return client.post(f"/discovered-jobs/{job_id}/career-insights?confirm=true&consent={key}")
 
 
 @pytest.mark.parametrize("feature", list(FEATURES))

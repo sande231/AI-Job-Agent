@@ -66,13 +66,18 @@ export function InsightContent({ content }) {
   );
 }
 
-export function ConsentLists({ request }) {
+export function ConsentLists({ request, changed = false }) {
   return (
     <div className="iq-ai-confirm">
+      {changed && (
+        <p className="detail-notice tone-warning" role="alert">
+          <AlertTriangle size={16} aria-hidden="true" />
+          {INSIGHT_CONSENT.changed}
+        </p>
+      )}
       <p className="iq-ai-cost">
         <Sparkles size={14} aria-hidden="true" /> {INSIGHT_CONSENT.cost}
       </p>
-      <p className="ci-consent-line">{INSIGHT_CONSENT.generated}</p>
       <div className="iq-ai-lists">
         <div>
           <h3>Sent to the AI</h3>
@@ -91,9 +96,8 @@ export function ConsentLists({ request }) {
           </ul>
         </div>
       </div>
-      <p className="ci-consent-line">{INSIGHT_CONSENT.checked}</p>
       <p className="ci-consent-line">{INSIGHT_CONSENT.saved}</p>
-      <p className="ci-consent-line">{INSIGHT_CONSENT.unchanged}</p>
+      <p className="ci-consent-line">{INSIGHT_CONSENT.checked}</p>
     </div>
   );
 }
@@ -109,6 +113,7 @@ function CareerInsights({ jobId, initialView = null }) {
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState("");
   const [confirming, setConfirming] = useState(null); // "new" | "regenerate" | "delete"
+  const [consentChanged, setConsentChanged] = useState(false);
 
   useEffect(() => {
     if (initialView || jobId === null || jobId === undefined) return undefined;
@@ -121,17 +126,30 @@ function CareerInsights({ jobId, initialView = null }) {
     };
   }, [jobId, initialView]);
 
+  // One request, only from the dialog. The dialog's consent key tells the
+  // server exactly what was shown; if that changed, nothing is sent and the
+  // dialog opens again with the new description (Phase 3G).
   const request = async (force) => {
+    const kind = confirming;
     setConfirming(null);
+    setConsentChanged(false);
     setBusy(true);
     setFailure("");
     try {
-      const data = await apiRequest(`/discovered-jobs/${jobId}/career-insights?confirm=true${force ? "&force=true" : ""}`, {
+      const key = encodeURIComponent(view?.request?.consent_key || "");
+      const data = await apiRequest(`/discovered-jobs/${jobId}/career-insights?confirm=true&consent=${key}${force ? "&force=true" : ""}`, {
         method: "POST",
       });
       setView(data);
     } catch (error) {
-      setFailure(insightErrorText(error));
+      const fresh = error?.code === "consent_outdated" && error?.details?.[0]?.request;
+      if (fresh) {
+        setView((current) => (current ? { ...current, request: fresh } : current));
+        setConsentChanged(true);
+        setConfirming(kind);
+      } else {
+        setFailure(insightErrorText(error));
+      }
     } finally {
       setBusy(false);
     }
@@ -218,26 +236,32 @@ function CareerInsights({ jobId, initialView = null }) {
       )}
 
       {!pending && (
-        <div className="reanalyze-row">
-          {!insight && (
-            <Button variant="secondary" icon={Sparkles} onClick={() => setConfirming("new")} disabled={!canAsk}>
-              Get AI career insights
-            </Button>
-          )}
+        <div className="reanalyze-row ci-actions">
+          {/* The credit warning sits right next to the button that spends (Phase 3G). */}
+          <span className="ci-action">
+            {!insight && (
+              <Button variant="secondary" icon={Sparkles} onClick={() => setConfirming("new")} disabled={!canAsk}>
+                Get AI career insights
+              </Button>
+            )}
+            {insight && (
+              <Button variant="secondary" icon={Sparkles} onClick={() => setConfirming("regenerate")} disabled={!canAsk}>
+                {outdated ? "Get updated insights" : "Regenerate"}
+              </Button>
+            )}
+            {view.ai_configured && (
+              <span className="credit-note">
+                <span className="credit-badge">Uses AI credits</span>
+                One request, only after you confirm.
+              </span>
+            )}
+          </span>
           {insight && (
-            <Button variant="secondary" icon={Sparkles} onClick={() => setConfirming("regenerate")} disabled={!canAsk}>
-              {outdated ? "Get updated insights" : "Regenerate"}
-            </Button>
-          )}
-          {insight && (
-            <Button variant="ghost" icon={Trash2} onClick={() => setConfirming("delete")}>
-              Remove
-            </Button>
-          )}
-          {view.ai_configured && (
-            <span className="credit-note">
-              <span className="credit-badge">Uses AI credits</span>
-              One request, only after you confirm.
+            <span className="ci-action">
+              <Button variant="ghost" icon={Trash2} onClick={() => setConfirming("delete")}>
+                Remove
+              </Button>
+              <span className="credit-note">Free - no AI request.</span>
             </span>
           )}
         </div>
@@ -253,15 +277,18 @@ function CareerInsights({ jobId, initialView = null }) {
         }
         confirmLabel={confirming === "regenerate" ? "Send one new request" : "Send one request"}
         onConfirm={() => request(confirming === "regenerate")}
-        onCancel={() => setConfirming(null)}
+        onCancel={() => {
+          setConfirming(null);
+          setConsentChanged(false);
+        }}
       >
-        <ConsentLists request={view.request} />
+        <ConsentLists request={view.request} changed={consentChanged} />
       </ConfirmDialog>
       <ConfirmDialog
         open={confirming === "delete"}
         tone="danger"
         title="Remove the saved AI career insights?"
-        message="Only this job's saved insights are removed. Nothing else changes."
+        message="Free: no AI request. Only this job's saved insights are removed; nothing else changes."
         confirmLabel="Remove"
         onConfirm={remove}
         onCancel={() => setConfirming(null)}

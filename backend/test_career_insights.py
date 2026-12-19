@@ -76,7 +76,10 @@ def get_insight(client, job_id):
 
 
 def post_insight(client, job_id, **params):
-    query = "&".join(f"{k}={str(v).lower()}" for k, v in {"confirm": True, **params}.items())
+    """Confirms like the page does (Phase 3G): with the consent key of what the dialog showed."""
+    if "consent" not in params:
+        params["consent"] = get_insight(client, job_id)["request"]["consent_key"]
+    query = "&".join(f"{k}={v if k == 'consent' else str(v).lower()}" for k, v in {"confirm": True, **params}.items())
     return client.post(f"/discovered-jobs/{job_id}/career-insights?{query}")
 
 
@@ -112,7 +115,10 @@ def test_one_confirmed_action_is_one_request_never_retried_and_reuse_is_free(stu
     assert first.status_code == 200, first.text
     body = first.json()
     assert body["requests_made"] == 1 and body["reused"] is False and body["state"] == "available"
-    assert ai.options == [{"max_retries": 0, "timeout": ai_service.CAREER_INSIGHTS_TIMEOUT_SECONDS}]
+    # Never retried, bounded wait (Phase 3G: a timeout object with a short connect limit).
+    assert len(ai.options) == 1 and ai.options[0]["max_retries"] == 0
+    assert ai.options[0]["timeout"].read == ai_service.CAREER_INSIGHTS_TIMEOUT_SECONDS == 90
+    assert ai.options[0]["timeout"].connect == ai_service.AI_CONNECT_TIMEOUT_SECONDS
     again = post_insight(student, job_id).json()
     assert again["requests_made"] == 0 and again["reused"] is True
     assert get_insight(student, job_id)["state"] == "available"
@@ -368,5 +374,5 @@ def test_the_old_one_step_analysis_is_deprecated_but_still_works(client):
     # The same old prompt behind /ai-match: also deprecated, still served
     # (no profile here, so it stops before any AI request).
     assert client.get("/openapi.json").json()["paths"]["/ai-match"]["post"].get("deprecated") is True
-    response = client.post("/ai-match", json={"title": "Analyst", "company": "Example", "description": "Python and SQL."})
+    response = client.post("/ai-match?confirm=true", json={"title": "Analyst", "company": "Example", "description": "Python and SQL."})
     assert response.status_code != 405 and response.status_code < 500

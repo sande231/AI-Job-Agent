@@ -124,6 +124,7 @@ function ApplicationDetailsDrawer({
   const [interviewInput, setInterviewInput] = useState(() => interviewInputValue(application.interview_date));
   const [interviewState, setInterviewState] = useState({ error: "", saved: "" });
   const [materialsState, setMaterialsState] = useState({ busy: false, error: "" });
+  const [materialsConfirm, setMaterialsConfirm] = useState(false);
   const [focusTarget, setFocusTarget] = useState(() => (initialAction ? { action: initialAction, n: 0 } : null));
 
   const notesDirty = notesDraft !== null && notesDraft !== stored;
@@ -222,7 +223,10 @@ function ApplicationDetailsDrawer({
     setInterviewState(result.ok ? { error: "", saved: "Interview saved." } : { error: result.error, saved: "" });
   };
 
+  // Phase 3G: paid, so only after the confirmation dialog (it used to send
+  // on the first click).
   const generateMaterials = async () => {
+    setMaterialsConfirm(false);
     setMaterialsState({ busy: true, error: "" });
     const result = await onGenerateMaterials(application);
     setMaterialsState({ busy: false, error: result.ok ? "" : result.error || "Another change to this application is still running." });
@@ -499,7 +503,7 @@ function ApplicationDetailsDrawer({
           <div data-section="materials">
             <Section title="Application materials" icon={FileText} collapsible={phone} defaultOpen={!phone}>
               <div className="reanalyze-row">
-                <Button variant="secondary" icon={Sparkles} onClick={generateMaterials} disabled={busy || materialsState.busy}>
+                <Button variant="secondary" icon={Sparkles} onClick={() => setMaterialsConfirm(true)} disabled={busy || materialsState.busy}>
                   {materialsState.busy ? "Generating..." : materials ? "Generate again" : "Generate cover letter & tips"}
                 </Button>
                 <span className="credit-note">
@@ -586,6 +590,14 @@ function ApplicationDetailsDrawer({
         </div>
       </div>
 
+      <ConfirmDialog
+        open={materialsConfirm}
+        title={materials ? "Generate the cover letter and tips again?" : "Generate a cover letter and tips?"}
+        message="Uses AI credits: one request when you press Send. It is not retried automatically, and Cancel sends nothing. Your resume text (without your name, contact details or job preferences) and this job's title, company and description are sent. The result is shown here only and is not saved."
+        confirmLabel="Send one request"
+        onConfirm={generateMaterials}
+        onCancel={() => setMaterialsConfirm(false)}
+      />
       <ConfirmDialog
         open={discardOpen}
         tone="danger"

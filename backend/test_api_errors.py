@@ -472,7 +472,7 @@ def test_ai_route_for_missing_application_is_404(client, route):
     save_resume()
 
     assert_error(
-        client.post(f"/applications/999/{route}"),
+        client.post(f"/applications/999/{route}?confirm=true"),
         404,
         "application_not_found",
     )
@@ -483,7 +483,7 @@ def test_ai_route_without_resume_is_400(client, route):
     application_id = add_application("Preparing")
 
     error = assert_error(
-        client.post(f"/applications/{application_id}/{route}"),
+        client.post(f"/applications/{application_id}/{route}?confirm=true"),
         400,
         "resume_required",
     )
@@ -501,7 +501,7 @@ def test_ai_route_with_unusable_ai_answer_is_502(
     application_id = add_application("Preparing")
     fake_ai(monkeypatch, "Sorry, I cannot produce JSON today.")
 
-    response = client.post(f"/applications/{application_id}/{route}")
+    response = client.post(f"/applications/{application_id}/{route}?confirm=true")
 
     assert_error(response, 502, "ai_response_invalid")
     assert "Sorry, I cannot" not in response.text
@@ -539,7 +539,7 @@ def test_ai_route_still_works(
     application_id = add_application("Preparing")
     fake_ai(monkeypatch, json.dumps(ai_answer))
 
-    response = client.post(f"/applications/{application_id}/{route}")
+    response = client.post(f"/applications/{application_id}/{route}?confirm=true")
 
     assert response.status_code == 200
     assert result_key in response.json()
@@ -559,7 +559,7 @@ def test_missing_openai_key_is_503_without_naming_secrets(
 
     with caplog.at_level(logging.ERROR, logger="ai_job_agent"):
         response = client.post(
-            f"/applications/{application_id}/interview-prep"
+            f"/applications/{application_id}/interview-prep?confirm=true"
         )
 
     assert_error(response, 503, "ai_service_not_configured")
@@ -574,7 +574,8 @@ def test_missing_openai_key_is_503_without_naming_secrets(
         (openai.PermissionDeniedError, 503, "ai_service_not_configured"),
         (openai.RateLimitError, 503, "ai_service_busy"),
         (openai.APIConnectionError, 503, "ai_service_unavailable"),
-        (openai.APITimeoutError, 503, "ai_service_unavailable"),
+        # Phase 3G: a timeout is 504 (not 503) and says billing may be unknown.
+        (openai.APITimeoutError, 504, "ai_service_timeout"),
         (openai.InternalServerError, 502, "ai_service_error"),
     ],
 )
@@ -590,7 +591,7 @@ def test_openai_failures_map_to_friendly_errors(
     failing_ai(monkeypatch, make_exception(exception_class))
 
     response = client.post(
-        f"/applications/{application_id}/generate-materials"
+        f"/applications/{application_id}/generate-materials?confirm=true"
     )
 
     assert_error(response, status, code)
@@ -610,7 +611,7 @@ def test_reanalyze_with_ai_answer_missing_breakdown_is_502_not_500(
     before = database.get_discovered_job_by_id(job_id)
     fake_ai(monkeypatch, json.dumps({"recommendation": "Apply"}))
 
-    response = client.post(f"/discovered-jobs/{job_id}/reanalyze")
+    response = client.post(f"/discovered-jobs/{job_id}/reanalyze?confirm=true")
 
     assert_error(response, 502, "ai_response_invalid")
     assert database.get_discovered_job_by_id(job_id) == before
@@ -618,7 +619,7 @@ def test_reanalyze_with_ai_answer_missing_breakdown_is_502_not_500(
 
 def test_ai_match_without_resume_is_400(client):
     assert_error(
-        client.post("/ai-match", json={
+        client.post("/ai-match?confirm=true", json={
             "title": "Intern",
             "company": "Example",
             "description": "Python",
@@ -633,7 +634,7 @@ def test_ai_match_with_unusable_ai_answer_is_502(client, monkeypatch):
     fake_ai(monkeypatch, "not json")
 
     assert_error(
-        client.post("/ai-match", json={
+        client.post("/ai-match?confirm=true", json={
             "title": "Intern",
             "company": "Example",
             "description": REALISTIC_JOB_TEXT,
@@ -695,7 +696,7 @@ def test_reanalyze_missing_job_is_404(client):
     save_resume()
 
     assert_error(
-        client.post("/discovered-jobs/999/reanalyze"),
+        client.post("/discovered-jobs/999/reanalyze?confirm=true"),
         404,
         "discovered_job_not_found",
     )
@@ -705,7 +706,7 @@ def test_reanalyze_without_resume_is_400(client):
     job_id = add_discovered_job()
 
     assert_error(
-        client.post(f"/discovered-jobs/{job_id}/reanalyze"),
+        client.post(f"/discovered-jobs/{job_id}/reanalyze?confirm=true"),
         400,
         "resume_required",
     )
@@ -722,7 +723,7 @@ def test_failed_reanalysis_keeps_existing_analysis(client, monkeypatch):
     fake_ai(monkeypatch, "not json")
 
     assert_error(
-        client.post(f"/discovered-jobs/{job_id}/reanalyze"),
+        client.post(f"/discovered-jobs/{job_id}/reanalyze?confirm=true"),
         502,
         "ai_response_invalid",
     )
@@ -739,7 +740,7 @@ def test_reanalyze_still_works(client, monkeypatch):
     job_id = add_discovered_job()
     fake_ai(monkeypatch, json.dumps(GOOD_ANALYSIS))
 
-    response = client.post(f"/discovered-jobs/{job_id}/reanalyze")
+    response = client.post(f"/discovered-jobs/{job_id}/reanalyze?confirm=true")
 
     assert response.status_code == 200
     assert response.json()["job"]["match_score"] == 73

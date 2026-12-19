@@ -190,7 +190,9 @@ test("3F: insight states render from real responses; nothing is requested while 
   assert.match(states.unavailable, /AI is not set up on this server/);
   assert.doesNotMatch(states.unavailable, />Get AI career insights</);
   // Errors are explained without codes, and say nothing was saved.
-  assert.match(insightErrorText({ code: "ai_service_timeout" }), /Nothing was saved, and it was not retried/);
+  assert.match(insightErrorText({ code: "ai_service_timeout" }), /Nothing was saved and it was not retried/);
+  // Phase 3G: after a timeout the provider may still bill; the text says so.
+  assert.match(insightErrorText({ code: "ai_service_timeout" }), /whether it was billed is unknown/);
   assert.match(insightErrorText({ code: "ai_credits_exhausted" }), /Nothing was saved/);
 });
 
@@ -199,7 +201,13 @@ test("3F: the consent dialog lists what is sent and what never is, from the serv
   for (const line of insights.none.request.sent) assert.ok(html.includes(line), line);
   for (const line of insights.none.request.never_sent) assert.ok(html.includes(line), line);
   assert.match(html, /Skills you left out of matching and evidence you ignored/);
-  assert.match(html, /Uses AI credits: one request, only when you confirm/);
+  // Phase 3G: shorter, but cost, cancelling, storage and the limits of the checks stay before sending.
+  assert.match(html, /Uses AI credits: one request when you press Send/);
+  assert.match(html, /Cancel sends nothing/);
+  assert.match(html, /saved for this job until you remove them \(free\)/);
+  assert.match(html, /the checks cannot catch every mistake/);
+  assert.match(html, /hiring company's name/);
+  assert.match(html, /past employers/);
 });
 
 test("3F: AI career insights are loaded only for an opened saved job; reading is free and no page reanalyzes", () => {

@@ -433,7 +433,7 @@ def test_ai_match_after_restart_no_longer_drops_contact_details(
     job_id = add_greenhouse_job()
     recording_ai(monkeypatch)
 
-    assert client.post("/ai-match", json={
+    assert client.post("/ai-match?confirm=true", json={
         "title": "Intern", "company": "Example", "description": REALISTIC_JOB_TEXT,
     }).status_code == 200
     assert client.post("/jobs/discover-and-save").status_code == 200
@@ -516,7 +516,7 @@ def test_form_assistance_marks_missing_contact_details_for_the_user(
     recording_ai(monkeypatch)
 
     data = client.post(
-        f"/applications/{application_id}/form-assistance"
+        f"/applications/{application_id}/form-assistance?confirm=true"
     ).json()
 
     assert data["contact_fields"]["name"] == "Sam Lee"
@@ -842,7 +842,7 @@ def test_every_endpoint_sees_the_same_profile(
 
     profile = client.get("/profile").json()
 
-    matched = client.post("/ai-match", json={
+    matched = client.post("/ai-match?confirm=true", json={
         "title": "Intern", "company": "Example", "description": REALISTIC_JOB_TEXT,
     }).json()
 
@@ -865,7 +865,7 @@ def test_every_endpoint_sees_the_same_profile(
     ).json()
 
     form = client.post(
-        f"/applications/{application_id}/form-assistance"
+        f"/applications/{application_id}/form-assistance?confirm=true"
     ).json()
 
     assert uploaded == profile
@@ -908,14 +908,14 @@ def test_ai_requests_never_contain_personal_details(
     )
 
     calls = [
-        ("post", "/ai-match", {
+        ("post", "/ai-match?confirm=true", {
             "title": "Intern", "company": "Example",
             "description": REALISTIC_JOB_TEXT,
         }),
-        ("post", f"/applications/{application_id}/generate-materials", None),
-        ("post", f"/applications/{application_id}/interview-prep", None),
-        ("post", f"/applications/{application_id}/form-assistance", None),
-        ("post", f"/discovered-jobs/{job_id}/reanalyze", None),
+        ("post", f"/applications/{application_id}/generate-materials?confirm=true", None),
+        ("post", f"/applications/{application_id}/interview-prep?confirm=true", None),
+        ("post", f"/applications/{application_id}/form-assistance?confirm=true", None),
+        ("post", f"/discovered-jobs/{job_id}/reanalyze?confirm=true", None),
     ]
 
     for method, path, body in calls:
@@ -966,7 +966,7 @@ def test_saved_details_are_put_back_locally_after_the_ai_call(
     application_id = add_application()
 
     materials = client.post(
-        f"/applications/{application_id}/generate-materials"
+        f"/applications/{application_id}/generate-materials?confirm=true"
     ).json()["materials"]
 
     assert NAME in materials["cover_letter"]
@@ -1016,11 +1016,11 @@ def test_profile_work_does_not_log_personal_details(
     upload(client, FULL_RESUME)
     upload(client, [NAME, "Skills: Docker"])
     client.get("/profile")
-    client.post("/ai-match", json={
+    client.post("/ai-match?confirm=true", json={
         "title": "Intern", "company": "Example", "description": "Python",
     })
     client.post(f"/discovered-jobs/{job_id}/prepare-application")
-    client.post(f"/applications/{application_id}/form-assistance")
+    client.post(f"/applications/{application_id}/form-assistance?confirm=true")
 
     printed = capsys.readouterr()
     logged = "\n".join(record.getMessage() for record in caplog.records)

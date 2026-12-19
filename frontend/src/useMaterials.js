@@ -69,7 +69,7 @@ export function useMaterials(applicationId, api = apiRequest) {
 
   // Uses AI credits.
   const generateCoverLetter = async (expectedRevision) => {
-    const data = await api(`${base}/generate-cover-letter`, {
+    const data = await api(`${base}/generate-cover-letter?confirm=true`, {
       method: "POST",
       body: expectedRevision ? { expected_revision: expectedRevision } : {},
     });

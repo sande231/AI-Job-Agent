@@ -167,7 +167,7 @@ def discover_one(client, monkeypatch, main_module, **job_changes):
     assert prompts == []
     job_id = response.json()["saved_jobs"][0]["id"]
 
-    analyzed = client.post(f"/discovered-jobs/{job_id}/reanalyze")
+    analyzed = client.post(f"/discovered-jobs/{job_id}/reanalyze?confirm=true")
     assert analyzed.status_code == 200, analyzed.text
     assert len(prompts) == 1
 
@@ -438,7 +438,7 @@ def test_review_status_jobs_also_keep_their_analysis(
         **BREAKDOWN, "technical_skills": 15,
     }))  # 60 -> "Review"
 
-    job = client.post(f"/discovered-jobs/{saved[0]['id']}/reanalyze").json()["job"]
+    job = client.post(f"/discovered-jobs/{saved[0]['id']}/reanalyze?confirm=true").json()["job"]
 
     assert job["status"] == "Review"
     assert job["analysis_status"] == "complete"
@@ -580,7 +580,7 @@ def test_failed_reanalysis_leaves_saved_analysis_untouched(
     before = raw_row(job_id)
     fake_ai(monkeypatch, reply=reply)
 
-    response = client.post(f"/discovered-jobs/{job_id}/reanalyze?force=true")
+    response = client.post(f"/discovered-jobs/{job_id}/reanalyze?force=true&confirm=true")
 
     assert response.status_code == status
     assert response.json()["error"]["code"] == code
@@ -599,7 +599,7 @@ def test_ai_outage_during_reanalysis_leaves_analysis_untouched(
     before = raw_row(job_id)
     fake_ai(monkeypatch, error=make_exception(exception_class))
 
-    response = client.post(f"/discovered-jobs/{job_id}/reanalyze?force=true")
+    response = client.post(f"/discovered-jobs/{job_id}/reanalyze?force=true&confirm=true")
 
     assert response.status_code == 503
     assert response.json()["error"]["code"] == code
@@ -617,7 +617,7 @@ def test_reanalyze_reuses_a_current_analysis_without_ai_call(
     before = raw_row(job_id)
     prompts = fake_ai(monkeypatch)
 
-    response = client.post(f"/discovered-jobs/{job_id}/reanalyze")
+    response = client.post(f"/discovered-jobs/{job_id}/reanalyze?confirm=true")
 
     assert response.status_code == 200
     assert response.json()["reused_saved_analysis"] is True
@@ -637,7 +637,7 @@ def test_forced_reanalysis_calls_ai_and_replaces_analysis(
         model="gpt-5-newer",
     )
 
-    response = client.post(f"/discovered-jobs/{job_id}/reanalyze?force=true")
+    response = client.post(f"/discovered-jobs/{job_id}/reanalyze?force=true&confirm=true")
 
     assert response.status_code == 200
     assert response.json()["reused_saved_analysis"] is False
@@ -671,7 +671,7 @@ def test_resume_change_marks_analysis_outdated_until_reanalyzed(
     assert job["outdated_reasons"] == ["resume_changed"]
 
     prompts = fake_ai(monkeypatch)
-    response = client.post(f"/discovered-jobs/{job_id}/reanalyze")
+    response = client.post(f"/discovered-jobs/{job_id}/reanalyze?confirm=true")
 
     assert len(prompts) == 1
     assert response.json()["reused_saved_analysis"] is False
@@ -696,7 +696,7 @@ def test_score_only_job_gets_its_first_full_analysis_on_request(
     job_id = add_score_only_job()
     prompts = fake_ai(monkeypatch)
 
-    response = client.post(f"/discovered-jobs/{job_id}/reanalyze")
+    response = client.post(f"/discovered-jobs/{job_id}/reanalyze?confirm=true")
 
     assert len(prompts) == 1
     assert response.json()["job"]["analysis_status"] == "complete"
@@ -704,7 +704,7 @@ def test_score_only_job_gets_its_first_full_analysis_on_request(
 
 
 def test_reanalyze_unknown_job_is_404(client):
-    response = client.post("/discovered-jobs/999/reanalyze")
+    response = client.post("/discovered-jobs/999/reanalyze?confirm=true")
 
     assert response.status_code == 404
 
@@ -759,7 +759,7 @@ def test_application_shows_the_latest_analysis(
     ).json()["application_id"]
     fake_ai(monkeypatch, reply=ai_reply(explanation="Fresh view."))
 
-    client.post(f"/discovered-jobs/{job_id}/reanalyze?force=true")
+    client.post(f"/discovered-jobs/{job_id}/reanalyze?force=true&confirm=true")
 
     analysis = client.get(f"/applications/{application_id}/analysis").json()
     assert analysis["job"]["explanation"] == "Fresh view."
@@ -1090,8 +1090,8 @@ def test_discovery_and_reanalysis_prompts_stay_redacted(
         "/jobs/live-discover-and-save"
     ).json()["saved_jobs"][0]["id"]
     assert prompts == []  # discovery itself never asks the AI (Phase 3E)
-    client.post(f"/discovered-jobs/{job_id}/reanalyze")
-    client.post(f"/discovered-jobs/{job_id}/reanalyze?force=true")
+    client.post(f"/discovered-jobs/{job_id}/reanalyze?confirm=true")
+    client.post(f"/discovered-jobs/{job_id}/reanalyze?force=true&confirm=true")
 
     assert len(prompts) == 2
 

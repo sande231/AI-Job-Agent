@@ -204,12 +204,12 @@ function recordingApi(responses = {}) {
 }
 
 test("generating drafts sends no answers to the backend", async () => {
-  const { api, calls } = recordingApi({ "/applications/7/form-assistance": { answers: {} } });
+  const { api, calls } = recordingApi({ "/applications/7/form-assistance?confirm=true": { answers: {} } });
 
   await requestAiDrafts(api, 7);
 
   assert.equal(calls.length, 1);
-  assert.equal(calls[0].path, "/applications/7/form-assistance");
+  assert.equal(calls[0].path, "/applications/7/form-assistance?confirm=true");
   assert.deepEqual(calls[0].options, { method: "POST" });
 });
 
