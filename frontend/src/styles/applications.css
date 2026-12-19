@@ -325,6 +325,12 @@ button.next-action-item:focus-visible {
   content: "· ";
 }
 
+/* On the tinted pills the muted grey was 4.37:1 (Phase 3G audit). */
+.next-action-item.tone-warning .next-action-detail,
+.next-action-item.tone-ai .next-action-detail {
+  color: var(--color-text-secondary);
+}
+
 /* In the drawer header the actions are buttons in their own right. */
 .next-action.is-list .next-action-item {
   min-height: 32px;

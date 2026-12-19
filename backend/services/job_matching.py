@@ -718,7 +718,7 @@ def _experience(candidate, job):
                 if relevant else f"The posting asks for {range_text}.")
     elif transfer and with_transfer >= need:
         status = "transferable"
-        roles = _join_names([f"{row['title']} ({row.get('duration_text') or 'dates given'})" for row, _ in transfer], "and")
+        roles = _join_names([f"{row['title']} role ({row.get('duration_text') or 'dates given'})" for row, _ in transfer], "and")
         skills = _join_names(sorted({name for _, names in transfer for name in names}), "and")
         text = (f"The posting asks for {range_text}; {in_area()}. Your {roles} {'is' if len(transfer) == 1 else 'are'} "
                 f"in another area but used {skills}, which the posting asks for. This app counts that as related "
