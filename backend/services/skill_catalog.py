@@ -181,6 +181,16 @@ SKILLS = {
     "Object-Oriented Programming": (("OOP",), False),
     "Communication": (("Communication Skills", "Written Communication", "Verbal Communication"), False),
     "Project Management": ((), False),
+    # Phase 3G: IT support and marketing tools (career changers and
+    # nontechnical candidates had postings with no recognised skills).
+    "Windows": (("Microsoft Windows",), True),
+    "Active Directory": ((), False),
+    "CompTIA A+": ((), False),
+    "Troubleshooting": ((), False),
+    "HubSpot": ((), False),
+    "Google Analytics": ((), False),
+    "SEO": (("Search Engine Optimization",), True),
+    "Canva": ((), True),
 }
 
 
@@ -229,6 +239,8 @@ CONTEXT_ONLY = {
     # "Mr. Jenkins", "Snowflake-shaped", "communication from leadership",
     # "pandas at the zoo", "worked at Oracle").
     "Bootstrap", "Jenkins", "Snowflake", "Cassandra", "Communication", "Pandas", "Express", "Oracle",
+    # Phase 3G: "windows and doors", "troubleshooting a late bus".
+    "Windows", "Troubleshooting",
 }
 
 # A name that is the start of a different, longer skill: "React" inside
@@ -460,6 +472,8 @@ CATEGORIES = {
                  "Identity and Access Management", "Incident Response"],
     "business_tools": ["Jira", "Confluence", "Figma", "Salesforce", "SAP", "ServiceNow", "Microsoft 365",
                        "Google Workspace", "Postman"],
+    "it_support": ["Windows", "Active Directory", "CompTIA A+", "Troubleshooting"],
+    "marketing": ["HubSpot", "Google Analytics", "SEO", "Canva"],
     "practice": ["Unit Testing", "Pytest", "Jest", "Agile", "Data Structures", "Algorithms",
                  "Object-Oriented Programming", "Communication", "Project Management"],
 }

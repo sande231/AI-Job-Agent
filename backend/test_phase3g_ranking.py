@@ -1,0 +1,158 @@
+"""
+Phase 3G ranking work: transferable experience for career changers
+(matching rules 3g.1), the IT support and marketing catalog additions,
+the D4/D2/D5 comparison script and the preserved 3f.1 results.
+
+Synthetic data only (the Phase 3F and 3G evaluation candidates).
+"""
+
+import copy
+import hashlib
+import json
+from pathlib import Path
+
+from evaluation import dataset
+
+EVALUATION = Path(__file__).resolve().parent / "evaluation"
+REFERENCE = "2026-12-01"
+
+# Results made with matching rules 3f.1, before the 3G engine changes.
+RULES_3F1 = {
+    "results/phase3f_dev_rules_3f1.json": "d41b198abe9e8f6143c09ada83182b83c1310d2b793eee6e0b9a3bc4a827a960",
+    "results/phase3e_dev_rules_3f1.json": "abbc56c9f89e49e889898537e98a87c95a1722dfae89b40d2a4a4dd29e9014c1",
+    "results/phase3e_set3a_rules_3f1.json": "f8919cd879f815ef29b9783ae40fa0bd00e306ab99612cf10d50a19129aabbb7",
+}
+
+
+def _fc09():
+    return copy.deepcopy(next(c for c in dataset.candidates_phase3f("dev") if c["id"] == "FC09"))
+
+
+def _job(job_id):
+    return next(j for j in dataset.jobs_phase3f() if j["id"] == job_id)
+
+
+def _match(candidate, job, **profile_changes):
+    from evaluation import phase3f
+    from services import job_matching
+
+    profile = phase3f.profile_for(candidate)
+    profile.update(profile_changes)
+    built = job_matching.build_candidate(profile, REFERENCE)
+    return job_matching.match(built, job_matching.build_job(job), detail=True), built
+
+
+def _with_job(job, requirement_lines):
+    job = copy.deepcopy(job)
+    job["description"] = job["description"].replace("- 2+ years of experience", "\n".join(requirement_lines))
+    return job
+
+
+def test_results_made_with_rules_3f1_are_kept_unchanged():
+    for name, digest in RULES_3F1.items():
+        assert hashlib.sha256((EVALUATION / name).read_bytes()).hexdigest() == digest, name
+
+
+def test_fc09_accounting_work_that_used_excel_counts_as_related_years_not_skill_years():
+    from services import job_matching
+
+    assert job_matching.MATCHING_RULES_VERSION == "3g.1"
+    match, _ = _match(_fc09(), _job("FJ22"))
+    experience = match["experience"]
+    assert experience["status"] == "transferable"
+    assert experience["transferable"] == [{"title": "Staff Accountant", "months": 62, "skills": ["Excel"]}]
+    # Says what it is, and never turns the role into years of a skill.
+    assert "used Excel, which the posting asks for" in experience["text"]
+    assert "not as years of Excel" in experience["text"]
+    assert "employer's call" in experience["text"]
+    assert match["technical_label"] == "strong"
+    assert "Experience could not be compared exactly" not in match["unknowns"]
+
+
+def test_the_employer_question_stays_for_transferable_years():
+    from services import job_explanation
+    from services.job_matching import build_job
+
+    match, _ = _match(_fc09(), _job("FJ22"))
+    questions = job_explanation.interview_topics(match, build_job(_job("FJ22")), {"highlight": []})["questions"]
+    assert "Would your other work count toward the years the posting asks for?" in questions
+
+
+def test_a_skill_only_listed_or_from_a_project_does_not_make_the_role_transferable():
+    candidate = _fc09()
+    # SQL and Power BI come from the project and the skills list, not from the accounting role.
+    job = copy.deepcopy(_job("FJ22"))
+    job["description"] = job["description"].replace("- Excel\n", "")
+    assert "Excel" not in job["description"]
+    match, _ = _match(candidate, job)
+    assert match["experience"]["status"] == "uncertain"
+    assert "transferable" not in match["experience"]
+
+
+def test_years_of_a_named_skill_are_never_filled_from_another_area():
+    job = _with_job(_job("FJ22"), ["- 2+ years of Excel experience"])
+    match, _ = _match(_fc09(), job)
+    assert match["experience"]["status"] != "transferable"
+
+
+def test_ignored_or_excluded_evidence_does_not_count():
+    candidate = _fc09()
+    match, built = _match(candidate, _job("FJ22"))
+    role_item = next(i for i in built["skills"]["excel"]["items"] if i["kind"] == "employment")
+    ignored, _ = _match(candidate, _job("FJ22"), evidence_review={role_item["id"]: {"decision": "ignored"}})
+    assert ignored["experience"]["status"] == "uncertain"
+    excluded, _ = _match(candidate, _job("FJ22"), matching_exclusions=["Excel"])
+    assert excluded["experience"]["status"] != "transferable"
+
+
+def test_too_few_months_stay_uncertain():
+    candidate = _fc09()
+    for section in candidate["resume_sections"]:
+        section["lines"] = [line.replace("Jul 2020 - Aug 2025", "Jan 2025 - Aug 2025") for line in section["lines"]]
+    candidate["resume_text"] = dataset.resume_text(candidate)
+    match, _ = _match(candidate, _job("FJ22"))
+    assert match["experience"]["status"] != "transferable"
+
+
+def test_it_support_and_marketing_tools_are_recognised_only_in_a_skill_context():
+    from services.skill_catalog import detect_skills
+
+    assert detect_skills("Skills: CompTIA A+, Troubleshooting, Windows, Active Directory") == [
+        "Windows", "Active Directory", "CompTIA A+", "Troubleshooting"]
+    assert detect_skills("Canva, SEO, HubSpot and Google Analytics") == ["HubSpot", "Google Analytics", "SEO", "Canva"]
+    assert detect_skills("We replaced the windows and doors.") == []
+    assert detect_skills("Troubleshooting a late bus is part of the day.") == []
+    assert detect_skills("Close the Windows before you leave.") == []
+
+
+def test_teacher_moving_into_it_support_has_postings_with_compared_skills():
+    from evaluation import phase3f
+    from services import job_matching
+
+    candidate = next(c for c in dataset.candidates_phase3g("dev") if c["id"] == "GC07")
+    job = next(j for j in dataset.jobs_phase3g() if j["id"] == "GJ33")
+    built = job_matching.build_candidate(phase3f.profile_for(candidate), REFERENCE)
+    match = job_matching.match(built, job_matching.build_job(job))
+    assert match["coverage"]["text"] == "3 of 3 required qualifications matched"
+    assert match["technical_label"] in ("strong", "good")
+
+
+def test_phase3g_dev_results_are_reproduced_exactly():
+    from evaluation import phase3g
+
+    assert json.loads(json.dumps(phase3g.dev_results())) == json.loads(phase3g.RESULTS_PATH.read_text(encoding="utf-8")), (
+        "Phase 3G results changed: rerun `venv/bin/python -m evaluation.phase3g` and explain it in "
+        "docs/PHASE3G_EVALUATION.md."
+    )
+
+
+def test_the_comparison_keeps_c2_c9_and_has_no_strict_violations():
+    from evaluation import phase3g
+
+    data = json.loads(phase3g.RESULTS_PATH.read_text(encoding="utf-8"))
+    set3a = data["regression"]["set3a"]["means"]["D4_flexible_steps"]
+    assert set3a["C2"]["ndcg_at_10"] == 0.972 and set3a["C9"]["mrr"] == 1.0
+    for block in (data["phase3g_dev"]["final"], *data["regression"].values()):
+        for name in phase3g.SHOWN:
+            if name != "A_3e":
+                assert block["means"][name]["strict_violations_in_main"] == 0, (block["label"], name)

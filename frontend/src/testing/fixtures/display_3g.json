@@ -66,8 +66,8 @@
    "description_is_partial": false
   },
   "local_match": {
-   "rules_version": "3f.1",
-   "catalog_version": "250d86253681",
+   "rules_version": "3g.1",
+   "catalog_version": "b363c7f8d86c",
    "label": "review",
    "label_text": "Worth reviewing",
    "technical_label": "review",
@@ -521,8 +521,8 @@
    "conflicts": []
   },
   "local_match": {
-   "rules_version": "3f.1",
-   "catalog_version": "250d86253681",
+   "rules_version": "3g.1",
+   "catalog_version": "b363c7f8d86c",
    "label": "review",
    "label_text": "Worth reviewing",
    "technical_label": "review",

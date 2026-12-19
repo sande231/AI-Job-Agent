@@ -40,19 +40,44 @@
     },
     "preferred": {
      "tp": 17,
-     "fp": 0,
+     "fp": 2,
      "fn": 0,
-     "precision": 1.0,
+     "precision": 0.895,
      "recall": 1.0,
-     "f1": 1.0
+     "f1": 0.944,
+     "errors": [
+      {
+       "case": "D06",
+       "missing": [],
+       "extra": [
+        "CompTIA A+"
+       ]
+      },
+      {
+       "case": "D17",
+       "missing": [],
+       "extra": [
+        "HubSpot"
+       ]
+      }
+     ]
     },
     "responsibility": {
      "tp": 26,
-     "fp": 0,
+     "fp": 1,
      "fn": 0,
-     "precision": 1.0,
+     "precision": 0.963,
      "recall": 1.0,
-     "f1": 1.0
+     "f1": 0.981,
+     "errors": [
+      {
+       "case": "D06",
+       "missing": [],
+       "extra": [
+        "Windows"
+       ]
+      }
+     ]
     },
     "company": {
      "tp": 2,
@@ -80,11 +105,11 @@
     },
     "any_class": {
      "tp": 86,
-     "fp": 0,
+     "fp": 3,
      "fn": 0,
-     "precision": 1.0,
+     "precision": 0.966,
      "recall": 1.0,
-     "f1": 1.0
+     "f1": 0.983
     }
    },
    "fields": {
@@ -248,7 +273,23 @@
      "positive": "7/7",
      "wrong": 0,
      "missed": 0,
-     "absent": "13/13"
+     "absent": "12/13",
+     "errors": [
+      {
+       "case": "D17",
+       "expected": [],
+       "got": [
+        {
+         "type": "any",
+         "class": "preferred",
+         "items": [
+          "Salesforce",
+          "HubSpot"
+         ]
+        }
+       ]
+      }
+     ]
     },
     "ignored.instructions_to_ai": {
      "positive": "1/1",
@@ -293,7 +334,7 @@
      "absent": "1/1"
     }
    },
-   "evidence_exact": "224/224"
+   "evidence_exact": "228/228"
   },
   "snippets": {
    "alternatives": {

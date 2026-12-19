@@ -42,7 +42,7 @@ from services.job_requirements import extract_requirements
 from services.resume_understanding import DEMONSTRATED, RULES_VERSION as RESUME_RULES_VERSION, education_level
 from services.skill_catalog import RELATED, SKILLS, SUPPORTS, canonical_skill, skill_key, skill_relation
 
-MATCHING_RULES_VERSION = "3f.1"
+MATCHING_RULES_VERSION = "3g.1"
 
 # The skill catalog's own content decides its version: any change to a
 # skill, alias, support arrow or family gives a new value.
@@ -627,6 +627,29 @@ def _months_words(months):
     return resume_dates.months_words(months) if months else "no time"
 
 
+def _transferable(candidate, job, rows):
+    """[(role row, [required skills the role itself shows])] for roles outside the job's area."""
+    required = {skill_key(canonical_skill(n)) for u in job["units"] if u["class"] == "required" for n in u["names"]}
+    out = []
+    for row in rows:
+        if row.get("kind") == "volunteer" or not (row.get("duration") or {}).get("months"):
+            continue
+        record = ", ".join(x for x in (row.get("title"), row.get("organization")) if x)
+        shown = []
+        for key in required:
+            entry = candidate["skills"].get(key)
+            if not entry or entry.get("excluded"):
+                continue
+            # Evidence from this role itself (ignored items are already left out).
+            if any(item.get("record") == record and item.get("kind") not in ("listed", "project", "education",
+                                                                              "course", "certification")
+                   for item in entry.get("items") or []):
+                shown.append(entry["name"])
+        if shown:
+            out.append((row, sorted(shown)))
+    return out
+
+
 def _experience(candidate, job):
     exp = job["reading"]["experience"]
     low, high = exp.get("min_years"), exp.get("max_years")
@@ -682,10 +705,26 @@ def _experience(candidate, job):
         if relevant:
             return f"your roles in this area add up to {_months_words(relevant)}"
         return "no relevant employment duration was verified"
+    # Phase 3G: transferable experience. A role in another area counts
+    # toward a GENERAL number of years (not years of a named skill) when
+    # the role itself shows a skill the posting requires - an accountant's
+    # Excel work for a data job. It is never turned into years of that
+    # skill, and the text says whether it counts is the employer's call.
+    transfer = _transferable(candidate, job, other_rows) if not specific else []
+    with_transfer = _role_months(relevant_rows + [row for row, _ in transfer], candidate["reference"]) if transfer else 0
     if relevant >= need:
         status = "meets"
         text = (f"The posting asks for {range_text}; your roles in this area add up to {_months_words(relevant)}."
                 if relevant else f"The posting asks for {range_text}.")
+    elif transfer and with_transfer >= need:
+        status = "transferable"
+        roles = _join_names([f"{row['title']} ({row.get('duration_text') or 'dates given'})" for row, _ in transfer], "and")
+        skills = _join_names(sorted({name for _, names in transfer for name in names}), "and")
+        text = (f"The posting asks for {range_text}; {in_area()}. Your {roles} {'is' if len(transfer) == 1 else 'are'} "
+                f"in another area but used {skills}, which the posting asks for. This app counts that as related "
+                f"experience - not as years of {skills} - and whether it counts is the employer's call.")
+        result["transferable"] = [{"title": row["title"], "months": _role_months([row], candidate["reference"]),
+                                   "skills": names} for row, names in transfer]
     elif total >= need and other_rows:
         status = "uncertain"
         text = (f"The posting asks for {range_text}; {in_area()}. Your other work adds up to more "

@@ -164,7 +164,7 @@ def _qualification_sentence(match):
     if degree:
         tail = " It asks for no number of years." if experience.get("status") == "not_stated" else ""
         return "Your education meets what the posting states." + tail
-    if experience.get("status") == "uncertain":
+    if experience.get("status") in ("uncertain", "transferable"):
         return experience.get("text")
     return ""
 
@@ -478,7 +478,7 @@ def interview_topics(match, job, projects):
     for item in match.get("education") or []:
         if item.get("status") == "alternative":
             questions.append("Does the employer accept equivalent experience instead of the degree?")
-    if (match.get("experience") or {}).get("status") == "uncertain":
+    if (match.get("experience") or {}).get("status") in ("uncertain", "transferable"):
         questions.append("Would your other work count toward the years the posting asks for?")
     if match.get("eligibility"):
         questions.append("The posting has an eligibility statement - read it, and ask the employer if you are unsure.")
