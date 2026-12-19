@@ -495,3 +495,13 @@ def test_a_regenerated_summary_never_brings_back_a_left_out_skill_from_the_draft
     assert "I automate servers with" in sent  # the draft is sent, without the skills
     for marker in LEFT_OUT:
         assert marker not in sent
+
+
+def test_the_legacy_matcher_no_longer_points_to_a_retired_endpoint(client):
+    response = client.post("/match-job", json={
+        "profile": {"name": "Synthetic Candidate", "education": "", "career_goal": "", "skills": ["Python"]},
+        "job": {"title": "Engineer", "company": "Example Co", "description": "Python"},
+    })
+    assert response.status_code == 200 and response.headers["Deprecation"] == "true"
+    assert response.headers["Link"] == '</discovered-jobs>; rel="successor-version"'
+    assert client.post("/ai-match?confirm=true", json={"title": "A", "company": "B", "description": "Python"}).status_code == 410

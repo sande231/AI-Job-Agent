@@ -1223,11 +1223,12 @@ def create_profile(profile: Profile):
 def match_job(request: MatchRequest, response: Response):
     """
     Deprecated keyword matcher (no screen uses it). Whole-word skill
-    matching since Phase 3B; the app's match score is POST /ai-match and
-    the Discover Jobs analysis. Kept for older API clients.
+    matching since Phase 3B. Phase 3G.1: POST /ai-match is retired, so the
+    successor is adding the job to Discover (POST /discovered-jobs), whose
+    free local match replaces both. Kept for older API clients.
     """
     response.headers["Deprecation"] = "true"
-    response.headers["Link"] = '</ai-match>; rel="successor-version"'
+    response.headers["Link"] = '</discovered-jobs>; rel="successor-version"'
 
     if not request.profile.skills:
         raise ValidationFailedError(

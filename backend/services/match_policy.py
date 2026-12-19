@@ -17,7 +17,13 @@ It never touches a status the user chose (Saved, Applied, ...).
 
 ANALYSIS_VERSION is stored with every analysis. When the rules here or
 the analysis checks change, bump it: older analyses are then shown as
-"made with earlier matching rules" until the user reanalyzes them.
+"made with earlier matching rules".
+
+Phase 3G.1: the one-step AI job analysis (POST /discovered-jobs/{id}/reanalyze)
+is retired, so no new analysis is made here any more. Saved analyses keep
+their status and version; the free local match (job_matching) is what the
+app shows and ranks by. LOW_MATCH and the other statuses stay for those
+saved records.
 """
 
 import math
