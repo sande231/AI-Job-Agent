@@ -1,0 +1,107 @@
+{
+ "rule": "evaluation/ground_truth/phase3g2_decision_rule.md (committed before any change)",
+ "engines": {
+  "before": {
+   "matching_rules": "3g.2",
+   "catalog": null
+  },
+  "after": {
+   "matching_rules": "3g.3",
+   "catalog": null
+  }
+ },
+ "checks": {
+  "1_incorrect_experience_claims": {
+   "value": [
+    7,
+    1
+   ],
+   "pass": true
+  },
+  "2_false_skill_matches": {
+   "value": [
+    26,
+    0
+   ],
+   "pass": true
+  },
+  "3_skill_recall_and_precision": {
+   "value": {
+    "precision": [
+     0.883,
+     1.0
+    ],
+    "recall": [
+     0.85,
+     0.963
+    ]
+   },
+   "pass": true
+  },
+  "4_ndcg_not_lower_by_over_0.010": {
+   "value": 0.044,
+   "pass": true
+  },
+  "5_no_candidate_drop_over_0.100": {
+   "value": 0.0,
+   "pass": true
+  },
+  "6_strict_zero_and_empty_slots_not_more": {
+   "value": {
+    "strict": 0,
+    "empty_top5": [
+     9,
+     8
+    ]
+   },
+   "pass": true
+  },
+  "7_incomplete_profiles": {
+   "value": {
+    "strong_labels": 0,
+    "relevant_in_main": [
+     2,
+     4
+    ],
+    "relevant_jobs_without_hints": []
+   },
+   "pass": true
+  },
+  "8_regression_sets": {
+   "value": {
+    "phase3g1_dev": -0.005,
+    "phase3g1_heldout": 0.054,
+    "phase3g_dev": -0.003,
+    "phase3f_dev": 0.0,
+    "phase3e_dev": -0.003,
+    "set3a": 0.0,
+    "C2_C9_unchanged": true,
+    "false_matches_3g1": {
+     "phase3g1_dev": [
+      10,
+      10
+     ],
+     "phase3g1_heldout": [
+      16,
+      16
+     ]
+    },
+    "missed_requirements_3g1": {
+     "phase3g1_dev": [
+      49,
+      49
+     ],
+     "phase3g1_heldout": [
+      49,
+      49
+     ]
+    }
+   },
+   "pass": true
+  }
+ },
+ "kept": true,
+ "decision": "Keep the Phase 3G.2 engine",
+ "ranking_policy": "D4 stays the default (its keys are not changed)",
+ "note": "Decided on development data only, before the held-out run."
+}

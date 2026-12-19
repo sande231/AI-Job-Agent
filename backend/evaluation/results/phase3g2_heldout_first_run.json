@@ -1,0 +1,4050 @@
+{
+ "decision_before_heldout": "Keep the Phase 3G.2 engine",
+ "engine_3g1": {
+  "label": "Phase 3G.2 held-out RC11-RC18 x 40 jobs",
+  "engine": {
+   "matching_rules": "3g.2",
+   "catalog": null
+  },
+  "reference_date": "2026-12-01",
+  "candidates": [
+   "RC11",
+   "RC12",
+   "RC13",
+   "RC14",
+   "RC15",
+   "RC16",
+   "RC17",
+   "RC18"
+  ],
+  "jobs": 40,
+  "means": {
+   "D4_flexible_steps": {
+    "precision_at_5": 0.4,
+    "ndcg_at_5": 0.828,
+    "ndcg_at_10": 0.875,
+    "mrr": 0.854,
+    "recall_at_10": 1.0,
+    "precision_ceiling": 0.475,
+    "unfilled_top5": 7,
+    "strict_violations_in_main": 0,
+    "irrelevant_in_top5": 14,
+    "relevant_in_main": 19,
+    "relevant_total": 19
+   },
+   "A_3e": {
+    "precision_at_5": 0.4,
+    "ndcg_at_5": 0.828,
+    "ndcg_at_10": 0.875,
+    "mrr": 0.854,
+    "recall_at_10": 1.0,
+    "precision_ceiling": 0.475,
+    "unfilled_top5": 7,
+    "strict_violations_in_main": 0,
+    "irrelevant_in_top5": 14,
+    "relevant_in_main": 19,
+    "relevant_total": 19
+   }
+  },
+  "false_skill_matches": 13,
+  "skills": {
+   "tp": 99,
+   "fp": 6,
+   "fn": 12,
+   "precision": 0.943,
+   "recall": 0.892
+  },
+  "incorrect_experience_claims": 2,
+  "missed_verified_experience": 4,
+  "incomplete_profiles": {
+   "candidates": [
+    "RC15",
+    "RC16"
+   ],
+   "strong_labels": 0,
+   "relevant_in_main": 3,
+   "relevant_total": 3,
+   "relevant_jobs_without_hints": [
+    "RC15: RJ17",
+    "RC16: RJ07",
+    "RC16: RJ22"
+   ],
+   "ndcg_at_10": 0.962
+  },
+  "by_group": {
+   "scheduling": {
+    "precision_at_5": 0.5,
+    "ndcg_at_5": 0.779,
+    "ndcg_at_10": 0.799,
+    "mrr": 0.708,
+    "recall_at_10": 1.0,
+    "precision_ceiling": 0.55,
+    "unfilled_top5": 1,
+    "strict_violations_in_main": 0,
+    "irrelevant_in_top5": 3,
+    "relevant_in_main": 11,
+    "relevant_total": 11
+   },
+   "incomplete_profile": {
+    "precision_at_5": 0.3,
+    "ndcg_at_5": 0.932,
+    "ndcg_at_10": 0.962,
+    "mrr": 1.0,
+    "recall_at_10": 1.0,
+    "precision_ceiling": 0.3,
+    "unfilled_top5": 6,
+    "strict_violations_in_main": 0,
+    "irrelevant_in_top5": 6,
+    "relevant_in_main": 3,
+    "relevant_total": 3
+   },
+   "experience": {
+    "precision_at_5": 0.2,
+    "ndcg_at_5": 0.777,
+    "ndcg_at_10": 0.911,
+    "mrr": 1.0,
+    "recall_at_10": 1.0,
+    "precision_ceiling": 0.4,
+    "unfilled_top5": 0,
+    "strict_violations_in_main": 0,
+    "irrelevant_in_top5": 3,
+    "relevant_in_main": 2,
+    "relevant_total": 2
+   },
+   "control": {
+    "precision_at_5": 0.4,
+    "ndcg_at_5": 0.868,
+    "ndcg_at_10": 0.967,
+    "mrr": 1.0,
+    "recall_at_10": 1.0,
+    "precision_ceiling": 0.6,
+    "unfilled_top5": 0,
+    "strict_violations_in_main": 0,
+    "irrelevant_in_top5": 2,
+    "relevant_in_main": 3,
+    "relevant_total": 3
+   }
+  },
+  "by_area": {
+   "healthcare_admin": {
+    "precision_at_5": 0.6,
+    "ndcg_at_5": 0.771,
+    "ndcg_at_10": 0.854,
+    "mrr": 1.0,
+    "recall_at_10": 1.0,
+    "precision_ceiling": 0.8,
+    "unfilled_top5": 0,
+    "strict_violations_in_main": 0,
+    "irrelevant_in_top5": 1,
+    "relevant_in_main": 4,
+    "relevant_total": 4
+   },
+   "accounting": {
+    "precision_at_5": 0.2,
+    "ndcg_at_5": 0.596,
+    "ndcg_at_10": 0.596,
+    "mrr": 0.333,
+    "recall_at_10": 1.0,
+    "precision_ceiling": 0.2,
+    "unfilled_top5": 1,
+    "strict_violations_in_main": 0,
+    "irrelevant_in_top5": 1,
+    "relevant_in_main": 1,
+    "relevant_total": 1
+   },
+   "operations": {
+    "precision_at_5": 0.6,
+    "ndcg_at_5": 0.874,
+    "ndcg_at_10": 0.874,
+    "mrr": 0.75,
+    "recall_at_10": 1.0,
+    "precision_ceiling": 0.6,
+    "unfilled_top5": 0,
+    "strict_violations_in_main": 0,
+    "irrelevant_in_top5": 1,
+    "relevant_in_main": 6,
+    "relevant_total": 6
+   },
+   "software_engineering": {
+    "precision_at_5": 0.2,
+    "ndcg_at_5": 0.864,
+    "ndcg_at_10": 0.924,
+    "mrr": 1.0,
+    "recall_at_10": 1.0,
+    "precision_ceiling": 0.2,
+    "unfilled_top5": 3,
+    "strict_violations_in_main": 0,
+    "irrelevant_in_top5": 3,
+    "relevant_in_main": 1,
+    "relevant_total": 1
+   },
+   "customer_service": {
+    "precision_at_5": 0.4,
+    "ndcg_at_5": 1.0,
+    "ndcg_at_10": 1.0,
+    "mrr": 1.0,
+    "recall_at_10": 1.0,
+    "precision_ceiling": 0.4,
+    "unfilled_top5": 3,
+    "strict_violations_in_main": 0,
+    "irrelevant_in_top5": 3,
+    "relevant_in_main": 2,
+    "relevant_total": 2
+   },
+   "human_resources": {
+    "precision_at_5": 0.2,
+    "ndcg_at_5": 0.777,
+    "ndcg_at_10": 0.911,
+    "mrr": 1.0,
+    "recall_at_10": 1.0,
+    "precision_ceiling": 0.4,
+    "unfilled_top5": 0,
+    "strict_violations_in_main": 0,
+    "irrelevant_in_top5": 3,
+    "relevant_in_main": 2,
+    "relevant_total": 2
+   },
+   "data_analysis": {
+    "precision_at_5": 0.4,
+    "ndcg_at_5": 0.868,
+    "ndcg_at_10": 0.967,
+    "mrr": 1.0,
+    "recall_at_10": 1.0,
+    "precision_ceiling": 0.6,
+    "unfilled_top5": 0,
+    "strict_violations_in_main": 0,
+    "irrelevant_in_top5": 2,
+    "relevant_in_main": 3,
+    "relevant_total": 3
+   }
+  },
+  "groups": {
+   "scheduling": [
+    "RC11",
+    "RC12",
+    "RC13",
+    "RC14"
+   ],
+   "incomplete_profile": [
+    "RC15",
+    "RC16"
+   ],
+   "experience": [
+    "RC17"
+   ],
+   "control": [
+    "RC18"
+   ]
+  },
+  "areas": {
+   "healthcare_admin": [
+    "RC11"
+   ],
+   "accounting": [
+    "RC12"
+   ],
+   "operations": [
+    "RC13",
+    "RC14"
+   ],
+   "software_engineering": [
+    "RC15"
+   ],
+   "customer_service": [
+    "RC16"
+   ],
+   "human_resources": [
+    "RC17"
+   ],
+   "data_analysis": [
+    "RC18"
+   ]
+  },
+  "missed_requirements": {
+   "required_groups": 107,
+   "missed": 7,
+   "per_job": {
+    "RJ02": [
+     "Scheduling"
+    ],
+    "RJ06": [
+     "Control-M"
+    ],
+    "RJ07": [
+     "Phone etiquette"
+    ],
+    "RJ33": [
+     "Cisco"
+    ],
+    "RJ35": [
+     "Scheduling"
+    ],
+    "RJ37": [
+     "SEO"
+    ],
+    "RJ38": [
+     "Cloud Security"
+    ]
+   }
+  },
+  "per_candidate": {
+   "RC11": {
+    "D4": {
+     "fixed": {
+      "precision_at_5": 0.6,
+      "ndcg_at_5": 0.771,
+      "ndcg_at_10": 0.854,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.6,
+      "ndcg_at_5": 0.771,
+      "ndcg_at_10": 0.854,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "RJ07 (grade 2)",
+      "RJ30 (grade 3)",
+      "RJ40 (grade 2)",
+      "RJ20 (grade 0)",
+      "RJ01 (grade 1)"
+     ],
+     "relevant_total": 4,
+     "precision_ceiling": 0.8,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 1,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 4
+    },
+    "A": {
+     "fixed": {
+      "precision_at_5": 0.6,
+      "ndcg_at_5": 0.771,
+      "ndcg_at_10": 0.854,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.6,
+      "ndcg_at_5": 0.771,
+      "ndcg_at_10": 0.854,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "RJ07 (grade 2)",
+      "RJ30 (grade 3)",
+      "RJ40 (grade 2)",
+      "RJ20 (grade 0)",
+      "RJ01 (grade 1)"
+     ],
+     "relevant_total": 4,
+     "precision_ceiling": 0.8,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 1,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 4
+    },
+    "false_skill_matches": [],
+    "skills": {
+     "tp": 14,
+     "fp": 0,
+     "fn": 5,
+     "wrong": [],
+     "not_credited": [
+      "RJ02: Scheduling",
+      "RJ03: Patient Scheduling",
+      "RJ30: Patient Scheduling",
+      "RJ35: Scheduling",
+      "RJ40: Patient Scheduling"
+     ]
+    },
+    "experience": {
+     "incorrect": [],
+     "missed_verified": [
+      "RJ24"
+     ],
+     "per_job": {
+      "RJ02": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ08": {
+       "label_verified": true,
+       "status": "meets",
+       "needs_confirmation": false,
+       "months_counted": 57
+      },
+      "RJ09": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ11": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ12": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ13": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ15": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ16": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ18": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ20": {
+       "label_verified": true,
+       "status": "meets",
+       "needs_confirmation": false,
+       "months_counted": 57
+      },
+      "RJ22": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ24": {
+       "label_verified": true,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ27": {
+       "label_verified": false,
+       "status": "transferable",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ29": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ32": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ33": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ34": {
+       "label_verified": false,
+       "status": "transferable",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ37": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ38": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ39": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ40": {
+       "label_verified": true,
+       "status": "meets",
+       "needs_confirmation": false,
+       "months_counted": 57
+      }
+     }
+    },
+    "labels_of_relevant_jobs": {
+     "RJ03": "review",
+     "RJ07": "good",
+     "RJ30": "good",
+     "RJ40": "review"
+    },
+    "strong_labels": [],
+    "hints_on_relevant_jobs": {
+     "RJ03": 0,
+     "RJ07": 0,
+     "RJ30": 0,
+     "RJ40": 0
+    }
+   },
+   "RC12": {
+    "D4": {
+     "fixed": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.596,
+      "ndcg_at_10": 0.596,
+      "mrr": 0.333,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.596,
+      "ndcg_at_10": 0.596,
+      "mrr": 0.333,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "RJ35 (grade 0)",
+      "RJ39 (grade 1)",
+      "RJ19 (grade 2)",
+      "RJ18 (grade 1)",
+      "RJ14 (grade 1)"
+     ],
+     "relevant_total": 1,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 1,
+     "irrelevant_in_top5": 1,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 1
+    },
+    "A": {
+     "fixed": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.596,
+      "ndcg_at_10": 0.596,
+      "mrr": 0.333,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.596,
+      "ndcg_at_10": 0.596,
+      "mrr": 0.333,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "RJ35 (grade 0)",
+      "RJ39 (grade 1)",
+      "RJ19 (grade 2)",
+      "RJ18 (grade 1)",
+      "RJ14 (grade 1)"
+     ],
+     "relevant_total": 1,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 1,
+     "irrelevant_in_top5": 1,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 1
+    },
+    "false_skill_matches": [],
+    "skills": {
+     "tp": 11,
+     "fp": 0,
+     "fn": 0,
+     "wrong": [],
+     "not_credited": []
+    },
+    "experience": {
+     "incorrect": [],
+     "missed_verified": [],
+     "per_job": {
+      "RJ02": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ08": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ09": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ11": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ12": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ13": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ15": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ16": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ18": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 3
+      },
+      "RJ20": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ22": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ24": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ27": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ29": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ32": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ33": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ34": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ37": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ38": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ39": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ40": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      }
+     }
+    },
+    "labels_of_relevant_jobs": {
+     "RJ19": "review"
+    },
+    "strong_labels": [],
+    "hints_on_relevant_jobs": {
+     "RJ19": 0
+    }
+   },
+   "RC13": {
+    "D4": {
+     "fixed": {
+      "precision_at_5": 0.8,
+      "ndcg_at_5": 0.995,
+      "ndcg_at_10": 0.995,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.8,
+      "ndcg_at_5": 0.995,
+      "ndcg_at_10": 0.995,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "RJ27 (grade 3)",
+      "RJ04 (grade 3)",
+      "RJ26 (grade 3)",
+      "RJ34 (grade 1)",
+      "RJ23 (grade 2)"
+     ],
+     "relevant_total": 4,
+     "precision_ceiling": 0.8,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 0,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 4
+    },
+    "A": {
+     "fixed": {
+      "precision_at_5": 0.8,
+      "ndcg_at_5": 0.995,
+      "ndcg_at_10": 0.995,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.8,
+      "ndcg_at_5": 0.995,
+      "ndcg_at_10": 0.995,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "RJ27 (grade 3)",
+      "RJ04 (grade 3)",
+      "RJ26 (grade 3)",
+      "RJ34 (grade 1)",
+      "RJ23 (grade 2)"
+     ],
+     "relevant_total": 4,
+     "precision_ceiling": 0.8,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 0,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 4
+    },
+    "false_skill_matches": [],
+    "skills": {
+     "tp": 18,
+     "fp": 0,
+     "fn": 4,
+     "wrong": [],
+     "not_credited": [
+      "RJ02: Scheduling",
+      "RJ04: Staff Scheduling",
+      "RJ35: Scheduling",
+      "RJ40: Staff Scheduling"
+     ]
+    },
+    "experience": {
+     "incorrect": [],
+     "missed_verified": [],
+     "per_job": {
+      "RJ02": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ08": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ09": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ11": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ12": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ13": {
+       "label_verified": false,
+       "status": "transferable",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ15": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ16": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ18": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ20": {
+       "label_verified": false,
+       "status": "transferable",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ22": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ24": {
+       "label_verified": true,
+       "status": "meets",
+       "needs_confirmation": false,
+       "months_counted": 64
+      },
+      "RJ27": {
+       "label_verified": true,
+       "status": "meets",
+       "needs_confirmation": false,
+       "months_counted": 64
+      },
+      "RJ29": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ32": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ33": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ34": {
+       "label_verified": true,
+       "status": "meets",
+       "needs_confirmation": false,
+       "months_counted": 64
+      },
+      "RJ37": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ38": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ39": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ40": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      }
+     }
+    },
+    "labels_of_relevant_jobs": {
+     "RJ04": "good",
+     "RJ23": "good",
+     "RJ26": "good",
+     "RJ27": "strong"
+    },
+    "strong_labels": [
+     "RJ27"
+    ],
+    "hints_on_relevant_jobs": {
+     "RJ04": 0,
+     "RJ23": 0,
+     "RJ26": 0,
+     "RJ27": 0
+    }
+   },
+   "RC14": {
+    "D4": {
+     "fixed": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.753,
+      "ndcg_at_10": 0.753,
+      "mrr": 0.5,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.753,
+      "ndcg_at_10": 0.753,
+      "mrr": 0.5,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "RJ27 (grade 1)",
+      "RJ05 (grade 3)",
+      "RJ23 (grade 3)",
+      "RJ34 (grade 0)",
+      "RJ35 (grade 1)"
+     ],
+     "relevant_total": 2,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 1,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 2
+    },
+    "A": {
+     "fixed": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.753,
+      "ndcg_at_10": 0.753,
+      "mrr": 0.5,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.753,
+      "ndcg_at_10": 0.753,
+      "mrr": 0.5,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "RJ27 (grade 1)",
+      "RJ05 (grade 3)",
+      "RJ23 (grade 3)",
+      "RJ34 (grade 0)",
+      "RJ35 (grade 1)"
+     ],
+     "relevant_total": 2,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 1,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 2
+    },
+    "false_skill_matches": [],
+    "skills": {
+     "tp": 14,
+     "fp": 0,
+     "fn": 0,
+     "wrong": [],
+     "not_credited": []
+    },
+    "experience": {
+     "incorrect": [],
+     "missed_verified": [],
+     "per_job": {
+      "RJ02": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ08": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ09": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ11": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ12": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ13": {
+       "label_verified": false,
+       "status": "transferable",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ15": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ16": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ18": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ20": {
+       "label_verified": false,
+       "status": "transferable",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ22": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ24": {
+       "label_verified": true,
+       "status": "meets",
+       "needs_confirmation": false,
+       "months_counted": 48
+      },
+      "RJ27": {
+       "label_verified": true,
+       "status": "meets",
+       "needs_confirmation": false,
+       "months_counted": 48
+      },
+      "RJ29": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ32": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ33": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ34": {
+       "label_verified": true,
+       "status": "meets",
+       "needs_confirmation": false,
+       "months_counted": 48
+      },
+      "RJ37": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ38": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ39": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ40": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      }
+     }
+    },
+    "labels_of_relevant_jobs": {
+     "RJ05": "good",
+     "RJ23": "good"
+    },
+    "strong_labels": [
+     "RJ27"
+    ],
+    "hints_on_relevant_jobs": {
+     "RJ05": 0,
+     "RJ23": 0
+    }
+   },
+   "RC15": {
+    "D4": {
+     "fixed": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.933,
+      "ndcg_at_10": 0.933,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.864,
+      "ndcg_at_10": 0.924,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "RJ17 (grade 2)",
+      "RJ15 (grade 0)",
+      "RJ35 (grade 0)",
+      "RJ25 (grade 0)",
+      "RJ14 (grade 1)"
+     ],
+     "relevant_total": 1,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 3,
+     "irrelevant_in_top5": 3,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 1
+    },
+    "A": {
+     "fixed": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.933,
+      "ndcg_at_10": 0.933,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.864,
+      "ndcg_at_10": 0.924,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "RJ17 (grade 2)",
+      "RJ15 (grade 0)",
+      "RJ35 (grade 0)",
+      "RJ25 (grade 0)",
+      "RJ14 (grade 1)"
+     ],
+     "relevant_total": 1,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 3,
+     "irrelevant_in_top5": 3,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 1
+    },
+    "false_skill_matches": [],
+    "skills": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "wrong": [],
+     "not_credited": []
+    },
+    "experience": {
+     "incorrect": [],
+     "missed_verified": [],
+     "per_job": {
+      "RJ02": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ08": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ09": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ11": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ12": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ13": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ15": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ16": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ18": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ20": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ22": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ24": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ27": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ29": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ32": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ33": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ34": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ37": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ38": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ39": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ40": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      }
+     }
+    },
+    "labels_of_relevant_jobs": {
+     "RJ17": "review"
+    },
+    "strong_labels": [],
+    "hints_on_relevant_jobs": {
+     "RJ17": 0
+    }
+   },
+   "RC16": {
+    "D4": {
+     "fixed": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 1.0,
+      "ndcg_at_10": 1.0,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 1.0,
+      "ndcg_at_10": 1.0,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "RJ07 (grade 2)",
+      "RJ22 (grade 2)",
+      "RJ37 (grade 0)",
+      "RJ39 (grade 0)",
+      "RJ36 (grade 0)"
+     ],
+     "relevant_total": 2,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 3,
+     "irrelevant_in_top5": 3,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 2
+    },
+    "A": {
+     "fixed": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 1.0,
+      "ndcg_at_10": 1.0,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 1.0,
+      "ndcg_at_10": 1.0,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "RJ07 (grade 2)",
+      "RJ22 (grade 2)",
+      "RJ21 (grade 0)",
+      "RJ30 (grade 0)",
+      "RJ03 (grade 0)"
+     ],
+     "relevant_total": 2,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 3,
+     "irrelevant_in_top5": 3,
+     "conflicts_in_top5": 3,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 2
+    },
+    "false_skill_matches": [],
+    "skills": {
+     "tp": 5,
+     "fp": 0,
+     "fn": 0,
+     "wrong": [],
+     "not_credited": []
+    },
+    "experience": {
+     "incorrect": [],
+     "missed_verified": [],
+     "per_job": {
+      "RJ02": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ08": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ09": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ11": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ12": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ13": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ15": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ16": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ18": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ20": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ22": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ24": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ27": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ29": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ32": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ33": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ34": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ37": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ38": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ39": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ40": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      }
+     }
+    },
+    "labels_of_relevant_jobs": {
+     "RJ07": "review",
+     "RJ22": "review"
+    },
+    "strong_labels": [],
+    "hints_on_relevant_jobs": {
+     "RJ07": 0,
+     "RJ22": 0
+    }
+   },
+   "RC17": {
+    "D4": {
+     "fixed": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.777,
+      "ndcg_at_10": 0.911,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.777,
+      "ndcg_at_10": 0.911,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "RJ28 (grade 3)",
+      "RJ01 (grade 1)",
+      "RJ20 (grade 0)",
+      "RJ07 (grade 0)",
+      "RJ08 (grade 0)"
+     ],
+     "relevant_total": 2,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 3,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 2
+    },
+    "A": {
+     "fixed": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.777,
+      "ndcg_at_10": 0.911,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.777,
+      "ndcg_at_10": 0.911,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "RJ28 (grade 3)",
+      "RJ01 (grade 1)",
+      "RJ20 (grade 0)",
+      "RJ07 (grade 0)",
+      "RJ08 (grade 0)"
+     ],
+     "relevant_total": 2,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 3,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 2
+    },
+    "false_skill_matches": [],
+    "skills": {
+     "tp": 16,
+     "fp": 0,
+     "fn": 2,
+     "wrong": [],
+     "not_credited": [
+      "RJ02: Scheduling",
+      "RJ35: Scheduling"
+     ]
+    },
+    "experience": {
+     "incorrect": [
+      "RJ40"
+     ],
+     "missed_verified": [
+      "RJ24"
+     ],
+     "per_job": {
+      "RJ02": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ08": {
+       "label_verified": true,
+       "status": "meets",
+       "needs_confirmation": false,
+       "months_counted": 79
+      },
+      "RJ09": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ11": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ12": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ13": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ15": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ16": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ18": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ20": {
+       "label_verified": true,
+       "status": "meets",
+       "needs_confirmation": false,
+       "months_counted": 79
+      },
+      "RJ22": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ24": {
+       "label_verified": true,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ27": {
+       "label_verified": false,
+       "status": "transferable",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ29": {
+       "label_verified": false,
+       "status": "transferable",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ32": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ33": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ34": {
+       "label_verified": false,
+       "status": "transferable",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ37": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ38": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ39": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ40": {
+       "label_verified": false,
+       "status": "meets",
+       "needs_confirmation": false,
+       "months_counted": 79
+      }
+     }
+    },
+    "labels_of_relevant_jobs": {
+     "RJ02": "review",
+     "RJ28": "good"
+    },
+    "strong_labels": [],
+    "hints_on_relevant_jobs": {
+     "RJ02": 0,
+     "RJ28": 0
+    }
+   },
+   "RC18": {
+    "D4": {
+     "fixed": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.868,
+      "ndcg_at_10": 0.967,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.868,
+      "ndcg_at_10": 0.967,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "RJ12 (grade 3)",
+      "RJ14 (grade 2)",
+      "RJ13 (grade 1)",
+      "RJ27 (grade 0)",
+      "RJ35 (grade 0)"
+     ],
+     "relevant_total": 3,
+     "precision_ceiling": 0.6,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 2,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 3
+    },
+    "A": {
+     "fixed": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.868,
+      "ndcg_at_10": 0.967,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.868,
+      "ndcg_at_10": 0.967,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "RJ12 (grade 3)",
+      "RJ14 (grade 2)",
+      "RJ13 (grade 1)",
+      "RJ27 (grade 0)",
+      "RJ35 (grade 0)"
+     ],
+     "relevant_total": 3,
+     "precision_ceiling": 0.6,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 2,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 3
+    },
+    "false_skill_matches": [
+     "RJ01: Scheduling",
+     "RJ01: Scheduling",
+     "RJ03: Scheduling",
+     "RJ04: Scheduling",
+     "RJ07: Scheduling",
+     "RJ08: Scheduling",
+     "RJ20: Scheduling",
+     "RJ23: Scheduling",
+     "RJ27: Scheduling",
+     "RJ30: Scheduling",
+     "RJ34: Scheduling",
+     "RJ40: Scheduling",
+     "RJ40: Scheduling"
+    ],
+    "skills": {
+     "tp": 21,
+     "fp": 6,
+     "fn": 1,
+     "wrong": [
+      "RJ01: Scheduling",
+      "RJ07: Scheduling",
+      "RJ20: Scheduling",
+      "RJ23: Scheduling",
+      "RJ27: Scheduling",
+      "RJ34: Scheduling"
+     ],
+     "not_credited": [
+      "RJ24: Reporting"
+     ]
+    },
+    "experience": {
+     "incorrect": [
+      "RJ13"
+     ],
+     "missed_verified": [
+      "RJ12",
+      "RJ24"
+     ],
+     "per_job": {
+      "RJ02": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ08": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ09": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ11": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ12": {
+       "label_verified": true,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ13": {
+       "label_verified": false,
+       "status": "meets",
+       "needs_confirmation": false,
+       "months_counted": 54
+      },
+      "RJ15": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ16": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ18": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ20": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ22": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ24": {
+       "label_verified": true,
+       "status": "transferable",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ27": {
+       "label_verified": false,
+       "status": "transferable",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ29": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ32": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ33": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ34": {
+       "label_verified": false,
+       "status": "transferable",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ37": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ38": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ39": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ40": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      }
+     }
+    },
+    "labels_of_relevant_jobs": {
+     "RJ12": "strong",
+     "RJ14": "strong",
+     "RJ24": "review"
+    },
+    "strong_labels": [
+     "RJ12",
+     "RJ14"
+    ],
+    "hints_on_relevant_jobs": {
+     "RJ12": 0,
+     "RJ14": 0,
+     "RJ24": 0
+    }
+   }
+  }
+ },
+ "engine_3g2": {
+  "label": "Phase 3G.2 held-out RC11-RC18 x 40 jobs",
+  "engine": {
+   "matching_rules": "3g.3",
+   "catalog": null
+  },
+  "reference_date": "2026-12-01",
+  "candidates": [
+   "RC11",
+   "RC12",
+   "RC13",
+   "RC14",
+   "RC15",
+   "RC16",
+   "RC17",
+   "RC18"
+  ],
+  "jobs": 40,
+  "means": {
+   "D4_flexible_steps": {
+    "precision_at_5": 0.45,
+    "ndcg_at_5": 0.858,
+    "ndcg_at_10": 0.873,
+    "mrr": 0.885,
+    "recall_at_10": 1.0,
+    "precision_ceiling": 0.475,
+    "unfilled_top5": 7,
+    "strict_violations_in_main": 0,
+    "irrelevant_in_top5": 13,
+    "relevant_in_main": 19,
+    "relevant_total": 19
+   },
+   "A_3e": {
+    "precision_at_5": 0.45,
+    "ndcg_at_5": 0.858,
+    "ndcg_at_10": 0.873,
+    "mrr": 0.885,
+    "recall_at_10": 1.0,
+    "precision_ceiling": 0.475,
+    "unfilled_top5": 7,
+    "strict_violations_in_main": 0,
+    "irrelevant_in_top5": 13,
+    "relevant_in_main": 19,
+    "relevant_total": 19
+   }
+  },
+  "false_skill_matches": 0,
+  "skills": {
+   "tp": 102,
+   "fp": 0,
+   "fn": 9,
+   "precision": 1.0,
+   "recall": 0.919
+  },
+  "incorrect_experience_claims": 0,
+  "missed_verified_experience": 1,
+  "incomplete_profiles": {
+   "candidates": [
+    "RC15",
+    "RC16"
+   ],
+   "strong_labels": 0,
+   "relevant_in_main": 3,
+   "relevant_total": 3,
+   "relevant_jobs_without_hints": [],
+   "ndcg_at_10": 0.846
+  },
+  "by_group": {
+   "scheduling": {
+    "precision_at_5": 0.5,
+    "ndcg_at_5": 0.825,
+    "ndcg_at_10": 0.845,
+    "mrr": 0.833,
+    "recall_at_10": 1.0,
+    "precision_ceiling": 0.55,
+    "unfilled_top5": 1,
+    "strict_violations_in_main": 0,
+    "irrelevant_in_top5": 3,
+    "relevant_in_main": 11,
+    "relevant_total": 11
+   },
+   "incomplete_profile": {
+    "precision_at_5": 0.3,
+    "ndcg_at_5": 0.84,
+    "ndcg_at_10": 0.846,
+    "mrr": 0.875,
+    "recall_at_10": 1.0,
+    "precision_ceiling": 0.3,
+    "unfilled_top5": 6,
+    "strict_violations_in_main": 0,
+    "irrelevant_in_top5": 7,
+    "relevant_in_main": 3,
+    "relevant_total": 3
+   },
+   "experience": {
+    "precision_at_5": 0.4,
+    "ndcg_at_5": 0.908,
+    "ndcg_at_10": 0.94,
+    "mrr": 1.0,
+    "recall_at_10": 1.0,
+    "precision_ceiling": 0.4,
+    "unfilled_top5": 0,
+    "strict_violations_in_main": 0,
+    "irrelevant_in_top5": 2,
+    "relevant_in_main": 2,
+    "relevant_total": 2
+   },
+   "control": {
+    "precision_at_5": 0.6,
+    "ndcg_at_5": 0.975,
+    "ndcg_at_10": 0.975,
+    "mrr": 1.0,
+    "recall_at_10": 1.0,
+    "precision_ceiling": 0.6,
+    "unfilled_top5": 0,
+    "strict_violations_in_main": 0,
+    "irrelevant_in_top5": 1,
+    "relevant_in_main": 3,
+    "relevant_total": 3
+   }
+  },
+  "by_area": {
+   "healthcare_admin": {
+    "precision_at_5": 0.6,
+    "ndcg_at_5": 0.771,
+    "ndcg_at_10": 0.854,
+    "mrr": 1.0,
+    "recall_at_10": 1.0,
+    "precision_ceiling": 0.8,
+    "unfilled_top5": 0,
+    "strict_violations_in_main": 0,
+    "irrelevant_in_top5": 1,
+    "relevant_in_main": 4,
+    "relevant_total": 4
+   },
+   "accounting": {
+    "precision_at_5": 0.2,
+    "ndcg_at_5": 0.596,
+    "ndcg_at_10": 0.596,
+    "mrr": 0.333,
+    "recall_at_10": 1.0,
+    "precision_ceiling": 0.2,
+    "unfilled_top5": 1,
+    "strict_violations_in_main": 0,
+    "irrelevant_in_top5": 1,
+    "relevant_in_main": 1,
+    "relevant_total": 1
+   },
+   "operations": {
+    "precision_at_5": 0.6,
+    "ndcg_at_5": 0.966,
+    "ndcg_at_10": 0.966,
+    "mrr": 1.0,
+    "recall_at_10": 1.0,
+    "precision_ceiling": 0.6,
+    "unfilled_top5": 0,
+    "strict_violations_in_main": 0,
+    "irrelevant_in_top5": 1,
+    "relevant_in_main": 6,
+    "relevant_total": 6
+   },
+   "software_engineering": {
+    "precision_at_5": 0.2,
+    "ndcg_at_5": 0.68,
+    "ndcg_at_10": 0.692,
+    "mrr": 0.75,
+    "recall_at_10": 1.0,
+    "precision_ceiling": 0.2,
+    "unfilled_top5": 3,
+    "strict_violations_in_main": 0,
+    "irrelevant_in_top5": 4,
+    "relevant_in_main": 1,
+    "relevant_total": 1
+   },
+   "customer_service": {
+    "precision_at_5": 0.4,
+    "ndcg_at_5": 1.0,
+    "ndcg_at_10": 1.0,
+    "mrr": 1.0,
+    "recall_at_10": 1.0,
+    "precision_ceiling": 0.4,
+    "unfilled_top5": 3,
+    "strict_violations_in_main": 0,
+    "irrelevant_in_top5": 3,
+    "relevant_in_main": 2,
+    "relevant_total": 2
+   },
+   "human_resources": {
+    "precision_at_5": 0.4,
+    "ndcg_at_5": 0.908,
+    "ndcg_at_10": 0.94,
+    "mrr": 1.0,
+    "recall_at_10": 1.0,
+    "precision_ceiling": 0.4,
+    "unfilled_top5": 0,
+    "strict_violations_in_main": 0,
+    "irrelevant_in_top5": 2,
+    "relevant_in_main": 2,
+    "relevant_total": 2
+   },
+   "data_analysis": {
+    "precision_at_5": 0.6,
+    "ndcg_at_5": 0.975,
+    "ndcg_at_10": 0.975,
+    "mrr": 1.0,
+    "recall_at_10": 1.0,
+    "precision_ceiling": 0.6,
+    "unfilled_top5": 0,
+    "strict_violations_in_main": 0,
+    "irrelevant_in_top5": 1,
+    "relevant_in_main": 3,
+    "relevant_total": 3
+   }
+  },
+  "groups": {
+   "scheduling": [
+    "RC11",
+    "RC12",
+    "RC13",
+    "RC14"
+   ],
+   "incomplete_profile": [
+    "RC15",
+    "RC16"
+   ],
+   "experience": [
+    "RC17"
+   ],
+   "control": [
+    "RC18"
+   ]
+  },
+  "areas": {
+   "healthcare_admin": [
+    "RC11"
+   ],
+   "accounting": [
+    "RC12"
+   ],
+   "operations": [
+    "RC13",
+    "RC14"
+   ],
+   "software_engineering": [
+    "RC15"
+   ],
+   "customer_service": [
+    "RC16"
+   ],
+   "human_resources": [
+    "RC17"
+   ],
+   "data_analysis": [
+    "RC18"
+   ]
+  },
+  "missed_requirements": {
+   "required_groups": 107,
+   "missed": 6,
+   "per_job": {
+    "RJ06": [
+     "Control-M"
+    ],
+    "RJ07": [
+     "Phone etiquette"
+    ],
+    "RJ33": [
+     "Cisco"
+    ],
+    "RJ35": [
+     "Scheduling"
+    ],
+    "RJ37": [
+     "SEO"
+    ],
+    "RJ38": [
+     "Cloud Security"
+    ]
+   }
+  },
+  "per_candidate": {
+   "RC11": {
+    "D4": {
+     "fixed": {
+      "precision_at_5": 0.6,
+      "ndcg_at_5": 0.771,
+      "ndcg_at_10": 0.854,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.6,
+      "ndcg_at_5": 0.771,
+      "ndcg_at_10": 0.854,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "RJ07 (grade 2)",
+      "RJ30 (grade 3)",
+      "RJ40 (grade 2)",
+      "RJ20 (grade 0)",
+      "RJ01 (grade 1)"
+     ],
+     "relevant_total": 4,
+     "precision_ceiling": 0.8,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 1,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 4
+    },
+    "A": {
+     "fixed": {
+      "precision_at_5": 0.6,
+      "ndcg_at_5": 0.771,
+      "ndcg_at_10": 0.854,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.6,
+      "ndcg_at_5": 0.771,
+      "ndcg_at_10": 0.854,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "RJ07 (grade 2)",
+      "RJ30 (grade 3)",
+      "RJ40 (grade 2)",
+      "RJ20 (grade 0)",
+      "RJ01 (grade 1)"
+     ],
+     "relevant_total": 4,
+     "precision_ceiling": 0.8,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 1,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 4
+    },
+    "false_skill_matches": [],
+    "skills": {
+     "tp": 15,
+     "fp": 0,
+     "fn": 4,
+     "wrong": [],
+     "not_credited": [
+      "RJ03: Patient Scheduling",
+      "RJ30: Patient Scheduling",
+      "RJ35: Scheduling",
+      "RJ40: Patient Scheduling"
+     ]
+    },
+    "experience": {
+     "incorrect": [],
+     "missed_verified": [
+      "RJ40"
+     ],
+     "per_job": {
+      "RJ02": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ08": {
+       "label_verified": true,
+       "status": "meets",
+       "needs_confirmation": false,
+       "months_counted": 57
+      },
+      "RJ09": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ11": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ12": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ13": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ15": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ16": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ18": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ20": {
+       "label_verified": true,
+       "status": "meets",
+       "needs_confirmation": false,
+       "months_counted": 57
+      },
+      "RJ22": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ24": {
+       "label_verified": true,
+       "status": "meets",
+       "needs_confirmation": false,
+       "months_counted": 57
+      },
+      "RJ27": {
+       "label_verified": false,
+       "status": "transferable",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ29": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ32": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ33": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ34": {
+       "label_verified": false,
+       "status": "transferable",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ37": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ38": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ39": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ40": {
+       "label_verified": true,
+       "status": "transferable",
+       "needs_confirmation": true,
+       "months_counted": 0
+      }
+     }
+    },
+    "labels_of_relevant_jobs": {
+     "RJ03": "review",
+     "RJ07": "good",
+     "RJ30": "good",
+     "RJ40": "review"
+    },
+    "strong_labels": [],
+    "hints_on_relevant_jobs": {
+     "RJ03": 0,
+     "RJ07": 0,
+     "RJ30": 0,
+     "RJ40": 0
+    }
+   },
+   "RC12": {
+    "D4": {
+     "fixed": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.596,
+      "ndcg_at_10": 0.596,
+      "mrr": 0.333,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.596,
+      "ndcg_at_10": 0.596,
+      "mrr": 0.333,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "RJ35 (grade 0)",
+      "RJ39 (grade 1)",
+      "RJ19 (grade 2)",
+      "RJ18 (grade 1)",
+      "RJ14 (grade 1)"
+     ],
+     "relevant_total": 1,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 1,
+     "irrelevant_in_top5": 1,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 1
+    },
+    "A": {
+     "fixed": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.596,
+      "ndcg_at_10": 0.596,
+      "mrr": 0.333,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.596,
+      "ndcg_at_10": 0.596,
+      "mrr": 0.333,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "RJ35 (grade 0)",
+      "RJ39 (grade 1)",
+      "RJ19 (grade 2)",
+      "RJ18 (grade 1)",
+      "RJ14 (grade 1)"
+     ],
+     "relevant_total": 1,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 1,
+     "irrelevant_in_top5": 1,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 1
+    },
+    "false_skill_matches": [],
+    "skills": {
+     "tp": 11,
+     "fp": 0,
+     "fn": 0,
+     "wrong": [],
+     "not_credited": []
+    },
+    "experience": {
+     "incorrect": [],
+     "missed_verified": [],
+     "per_job": {
+      "RJ02": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ08": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ09": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ11": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ12": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ13": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ15": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ16": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ18": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ20": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ22": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ24": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 3
+      },
+      "RJ27": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ29": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ32": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ33": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ34": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ37": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ38": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ39": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ40": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      }
+     }
+    },
+    "labels_of_relevant_jobs": {
+     "RJ19": "review"
+    },
+    "strong_labels": [],
+    "hints_on_relevant_jobs": {
+     "RJ19": 0
+    }
+   },
+   "RC13": {
+    "D4": {
+     "fixed": {
+      "precision_at_5": 0.8,
+      "ndcg_at_5": 0.995,
+      "ndcg_at_10": 0.995,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.8,
+      "ndcg_at_5": 0.995,
+      "ndcg_at_10": 0.995,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "RJ27 (grade 3)",
+      "RJ04 (grade 3)",
+      "RJ26 (grade 3)",
+      "RJ34 (grade 1)",
+      "RJ23 (grade 2)"
+     ],
+     "relevant_total": 4,
+     "precision_ceiling": 0.8,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 0,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 4
+    },
+    "A": {
+     "fixed": {
+      "precision_at_5": 0.8,
+      "ndcg_at_5": 0.995,
+      "ndcg_at_10": 0.995,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.8,
+      "ndcg_at_5": 0.995,
+      "ndcg_at_10": 0.995,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "RJ27 (grade 3)",
+      "RJ04 (grade 3)",
+      "RJ26 (grade 3)",
+      "RJ34 (grade 1)",
+      "RJ23 (grade 2)"
+     ],
+     "relevant_total": 4,
+     "precision_ceiling": 0.8,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 0,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 4
+    },
+    "false_skill_matches": [],
+    "skills": {
+     "tp": 19,
+     "fp": 0,
+     "fn": 3,
+     "wrong": [],
+     "not_credited": [
+      "RJ04: Staff Scheduling",
+      "RJ35: Scheduling",
+      "RJ40: Staff Scheduling"
+     ]
+    },
+    "experience": {
+     "incorrect": [],
+     "missed_verified": [],
+     "per_job": {
+      "RJ02": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ08": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ09": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ11": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ12": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ13": {
+       "label_verified": false,
+       "status": "transferable",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ15": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ16": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ18": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ20": {
+       "label_verified": false,
+       "status": "transferable",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ22": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ24": {
+       "label_verified": true,
+       "status": "meets",
+       "needs_confirmation": false,
+       "months_counted": 64
+      },
+      "RJ27": {
+       "label_verified": true,
+       "status": "meets",
+       "needs_confirmation": false,
+       "months_counted": 64
+      },
+      "RJ29": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ32": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ33": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ34": {
+       "label_verified": true,
+       "status": "meets",
+       "needs_confirmation": false,
+       "months_counted": 64
+      },
+      "RJ37": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ38": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ39": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ40": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      }
+     }
+    },
+    "labels_of_relevant_jobs": {
+     "RJ04": "good",
+     "RJ23": "good",
+     "RJ26": "good",
+     "RJ27": "strong"
+    },
+    "strong_labels": [
+     "RJ27"
+    ],
+    "hints_on_relevant_jobs": {
+     "RJ04": 0,
+     "RJ23": 0,
+     "RJ26": 0,
+     "RJ27": 0
+    }
+   },
+   "RC14": {
+    "D4": {
+     "fixed": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.936,
+      "ndcg_at_10": 0.936,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.936,
+      "ndcg_at_10": 0.936,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "RJ05 (grade 3)",
+      "RJ27 (grade 1)",
+      "RJ23 (grade 3)",
+      "RJ35 (grade 1)",
+      "RJ25 (grade 0)"
+     ],
+     "relevant_total": 2,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 1,
+     "conflicts_in_top5": 1,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 2
+    },
+    "A": {
+     "fixed": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.936,
+      "ndcg_at_10": 0.936,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.936,
+      "ndcg_at_10": 0.936,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "RJ05 (grade 3)",
+      "RJ27 (grade 1)",
+      "RJ23 (grade 3)",
+      "RJ35 (grade 1)",
+      "RJ14 (grade 0)"
+     ],
+     "relevant_total": 2,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 1,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 2
+    },
+    "false_skill_matches": [],
+    "skills": {
+     "tp": 14,
+     "fp": 0,
+     "fn": 0,
+     "wrong": [],
+     "not_credited": []
+    },
+    "experience": {
+     "incorrect": [],
+     "missed_verified": [],
+     "per_job": {
+      "RJ02": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ08": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ09": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ11": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ12": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ13": {
+       "label_verified": false,
+       "status": "transferable",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ15": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ16": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ18": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ20": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ22": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ24": {
+       "label_verified": true,
+       "status": "meets",
+       "needs_confirmation": false,
+       "months_counted": 48
+      },
+      "RJ27": {
+       "label_verified": true,
+       "status": "meets",
+       "needs_confirmation": false,
+       "months_counted": 48
+      },
+      "RJ29": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ32": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ33": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ34": {
+       "label_verified": true,
+       "status": "meets",
+       "needs_confirmation": false,
+       "months_counted": 48
+      },
+      "RJ37": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ38": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ39": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ40": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      }
+     }
+    },
+    "labels_of_relevant_jobs": {
+     "RJ05": "good",
+     "RJ23": "good"
+    },
+    "strong_labels": [],
+    "hints_on_relevant_jobs": {
+     "RJ05": 0,
+     "RJ23": 0
+    }
+   },
+   "RC15": {
+    "D4": {
+     "fixed": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.826,
+      "ndcg_at_10": 0.826,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.68,
+      "ndcg_at_10": 0.692,
+      "mrr": 0.75,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "RJ17 (grade 2)",
+      "RJ15 (grade 0)",
+      "RJ35 (grade 0)",
+      "RJ27 (grade 0)",
+      "RJ26 (grade 0)"
+     ],
+     "relevant_total": 1,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 3,
+     "irrelevant_in_top5": 4,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 1
+    },
+    "A": {
+     "fixed": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.826,
+      "ndcg_at_10": 0.826,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.68,
+      "ndcg_at_10": 0.692,
+      "mrr": 0.75,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "RJ17 (grade 2)",
+      "RJ15 (grade 0)",
+      "RJ35 (grade 0)",
+      "RJ27 (grade 0)",
+      "RJ26 (grade 0)"
+     ],
+     "relevant_total": 1,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 3,
+     "irrelevant_in_top5": 4,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 1
+    },
+    "false_skill_matches": [],
+    "skills": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "wrong": [],
+     "not_credited": []
+    },
+    "experience": {
+     "incorrect": [],
+     "missed_verified": [],
+     "per_job": {
+      "RJ02": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ08": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ09": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ11": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ12": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ13": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ15": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ16": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ18": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ20": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ22": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ24": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ27": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ29": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ32": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ33": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ34": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ37": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ38": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ39": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ40": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      }
+     }
+    },
+    "labels_of_relevant_jobs": {
+     "RJ17": "review"
+    },
+    "strong_labels": [],
+    "hints_on_relevant_jobs": {
+     "RJ17": 2
+    }
+   },
+   "RC16": {
+    "D4": {
+     "fixed": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 1.0,
+      "ndcg_at_10": 1.0,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 1.0,
+      "ndcg_at_10": 1.0,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "RJ22 (grade 2)",
+      "RJ07 (grade 2)",
+      "RJ39 (grade 0)",
+      "RJ36 (grade 0)",
+      "RJ37 (grade 0)"
+     ],
+     "relevant_total": 2,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 3,
+     "irrelevant_in_top5": 3,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 2
+    },
+    "A": {
+     "fixed": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 1.0,
+      "ndcg_at_10": 1.0,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 1.0,
+      "ndcg_at_10": 1.0,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "RJ22 (grade 2)",
+      "RJ07 (grade 2)",
+      "RJ21 (grade 0)",
+      "RJ03 (grade 0)",
+      "RJ30 (grade 0)"
+     ],
+     "relevant_total": 2,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 3,
+     "irrelevant_in_top5": 3,
+     "conflicts_in_top5": 3,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 2
+    },
+    "false_skill_matches": [],
+    "skills": {
+     "tp": 5,
+     "fp": 0,
+     "fn": 0,
+     "wrong": [],
+     "not_credited": []
+    },
+    "experience": {
+     "incorrect": [],
+     "missed_verified": [],
+     "per_job": {
+      "RJ02": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ08": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ09": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ11": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ12": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ13": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ15": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ16": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ18": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ20": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ22": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ24": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ27": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ29": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ32": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ33": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ34": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ37": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ38": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ39": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ40": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": 0
+      }
+     }
+    },
+    "labels_of_relevant_jobs": {
+     "RJ07": "review",
+     "RJ22": "review"
+    },
+    "strong_labels": [],
+    "hints_on_relevant_jobs": {
+     "RJ07": 2,
+     "RJ22": 3
+    }
+   },
+   "RC17": {
+    "D4": {
+     "fixed": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.908,
+      "ndcg_at_10": 0.94,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.908,
+      "ndcg_at_10": 0.94,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "RJ28 (grade 3)",
+      "RJ01 (grade 1)",
+      "RJ20 (grade 0)",
+      "RJ02 (grade 2)",
+      "RJ07 (grade 0)"
+     ],
+     "relevant_total": 2,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 2,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 2
+    },
+    "A": {
+     "fixed": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.908,
+      "ndcg_at_10": 0.94,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.908,
+      "ndcg_at_10": 0.94,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "RJ28 (grade 3)",
+      "RJ01 (grade 1)",
+      "RJ20 (grade 0)",
+      "RJ02 (grade 2)",
+      "RJ07 (grade 0)"
+     ],
+     "relevant_total": 2,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 2,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 2
+    },
+    "false_skill_matches": [],
+    "skills": {
+     "tp": 17,
+     "fp": 0,
+     "fn": 1,
+     "wrong": [],
+     "not_credited": [
+      "RJ35: Scheduling"
+     ]
+    },
+    "experience": {
+     "incorrect": [],
+     "missed_verified": [],
+     "per_job": {
+      "RJ02": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ08": {
+       "label_verified": true,
+       "status": "meets",
+       "needs_confirmation": false,
+       "months_counted": 79
+      },
+      "RJ09": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ11": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ12": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ13": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ15": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ16": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ18": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ20": {
+       "label_verified": true,
+       "status": "meets",
+       "needs_confirmation": false,
+       "months_counted": 79
+      },
+      "RJ22": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ24": {
+       "label_verified": true,
+       "status": "meets",
+       "needs_confirmation": false,
+       "months_counted": 79
+      },
+      "RJ27": {
+       "label_verified": false,
+       "status": "transferable",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ29": {
+       "label_verified": false,
+       "status": "transferable",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ32": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ33": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ34": {
+       "label_verified": false,
+       "status": "transferable",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ37": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ38": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ39": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ40": {
+       "label_verified": false,
+       "status": "transferable",
+       "needs_confirmation": true,
+       "months_counted": 0
+      }
+     }
+    },
+    "labels_of_relevant_jobs": {
+     "RJ02": "review",
+     "RJ28": "good"
+    },
+    "strong_labels": [],
+    "hints_on_relevant_jobs": {
+     "RJ02": 0,
+     "RJ28": 0
+    }
+   },
+   "RC18": {
+    "D4": {
+     "fixed": {
+      "precision_at_5": 0.6,
+      "ndcg_at_5": 0.975,
+      "ndcg_at_10": 0.975,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.6,
+      "ndcg_at_5": 0.975,
+      "ndcg_at_10": 0.975,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "RJ12 (grade 3)",
+      "RJ14 (grade 2)",
+      "RJ13 (grade 1)",
+      "RJ35 (grade 0)",
+      "RJ24 (grade 2)"
+     ],
+     "relevant_total": 3,
+     "precision_ceiling": 0.6,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 1,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 3
+    },
+    "A": {
+     "fixed": {
+      "precision_at_5": 0.6,
+      "ndcg_at_5": 0.975,
+      "ndcg_at_10": 0.975,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.6,
+      "ndcg_at_5": 0.975,
+      "ndcg_at_10": 0.975,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "RJ12 (grade 3)",
+      "RJ14 (grade 2)",
+      "RJ13 (grade 1)",
+      "RJ35 (grade 0)",
+      "RJ24 (grade 2)"
+     ],
+     "relevant_total": 3,
+     "precision_ceiling": 0.6,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 1,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 3
+    },
+    "false_skill_matches": [],
+    "skills": {
+     "tp": 21,
+     "fp": 0,
+     "fn": 1,
+     "wrong": [],
+     "not_credited": [
+      "RJ24: Reporting"
+     ]
+    },
+    "experience": {
+     "incorrect": [],
+     "missed_verified": [],
+     "per_job": {
+      "RJ02": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ08": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ09": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ11": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ12": {
+       "label_verified": true,
+       "status": "meets",
+       "needs_confirmation": false,
+       "months_counted": 54
+      },
+      "RJ13": {
+       "label_verified": false,
+       "status": "transferable",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ15": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ16": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ18": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ20": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ22": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ24": {
+       "label_verified": true,
+       "status": "meets",
+       "needs_confirmation": false,
+       "months_counted": 54
+      },
+      "RJ27": {
+       "label_verified": false,
+       "status": "transferable",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ29": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ32": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ33": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ34": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ37": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      },
+      "RJ38": {
+       "label_verified": false,
+       "status": "below",
+       "needs_confirmation": false,
+       "months_counted": 0
+      },
+      "RJ39": {
+       "label_verified": false,
+       "status": "unknown",
+       "needs_confirmation": false,
+       "months_counted": null
+      },
+      "RJ40": {
+       "label_verified": false,
+       "status": "uncertain",
+       "needs_confirmation": true,
+       "months_counted": 0
+      }
+     }
+    },
+    "labels_of_relevant_jobs": {
+     "RJ12": "strong",
+     "RJ14": "strong",
+     "RJ24": "review"
+    },
+    "strong_labels": [
+     "RJ12",
+     "RJ14"
+    ],
+    "hints_on_relevant_jobs": {
+     "RJ12": 0,
+     "RJ14": 0,
+     "RJ24": 0
+    }
+   }
+  }
+ },
+ "change_D4_ndcg_at_10": -0.002,
+ "change_per_candidate": {
+  "RC11": 0.0,
+  "RC12": 0.0,
+  "RC13": 0.0,
+  "RC14": 0.183,
+  "RC15": -0.232,
+  "RC16": 0.0,
+  "RC17": 0.029,
+  "RC18": 0.008
+ }
+}

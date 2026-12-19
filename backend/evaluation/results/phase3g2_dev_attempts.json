@@ -1,0 +1,23 @@
+{
+ "note": "Every Phase 3G.2 development attempt on RC01-RC10 (and the regression sets), in order, before the decision and before any held-out run. Attempts 1 and 2 were printed during development and copied here by hand; attempt 3 is the final engine, reproduced exactly by results/phase3g2_dev.json. No held-out data was run or seen during these attempts.",
+ "baseline_3g1": {"ndcg_at_10": 0.855, "precision_at_5": 0.4, "mrr": 0.843, "false_skill_matches": 26, "incorrect_experience_claims": 7, "missed_verified_experience": 12, "skill_precision": 0.883, "skill_recall": 0.85, "missed_requirements": 7, "unfilled_top5": 9, "incomplete_relevant_in_main": "2/4", "incomplete_relevant_without_hints": 4},
+ "attempts": [
+  {"attempt": 1,
+   "change": "All three corrections first written: senses of scheduling (automated, project, own interviews, attending excluded); Microsoft/MS vendor aliases; what the years are of read from the posting's own words (general / area); related-area work transferable, never verified; Strong needs confirmed experience; thin profiles: review label, unshown skills not counted as missing, hints listed; unknowns in kinds.",
+   "result": {"ndcg_at_10": 0.909, "false_skill_matches": 0, "incorrect_experience_claims": 1, "missed_verified_experience": 0, "skill_precision": 1.0, "skill_recall": 0.963, "missed_requirements": 6, "unfilled_top5": 8, "incomplete_relevant_in_main": "4/4", "incomplete_relevant_without_hints": 0},
+   "regression_ndcg_change": {"phase3g1_dev": 0.003, "phase3g1_heldout": 0.055, "phase3g_dev": -0.003, "phase3f_dev": 0.0, "phase3e_dev": -0.003, "set3a": -0.002},
+   "checks": "all 8 pass",
+   "followed_by": "an existing test failed: 'N+ years of Machine Learning experience' got an area scope and the named-skill years were dropped. Narrowed in attempt 2."},
+  {"attempt": 2,
+   "change": "Years of a named skill are dropped only when the posting's years are of an area AND same-area roles verify them (coursework still never gives skill years).",
+   "result": {"ndcg_at_10": 0.905},
+   "checks": "all 8 pass"},
+  {"attempt": 3,
+   "change": "A thin profile with no work history at all: stated years are 'unknown' (not 'below'), so missing information is not shown as a shortfall.",
+   "result": {"ndcg_at_10": 0.899, "precision_at_5": 0.43, "mrr": 0.828, "false_skill_matches": 0, "incorrect_experience_claims": 1, "missed_verified_experience": 0, "skill_precision": 1.0, "skill_recall": 0.963, "missed_requirements": 6, "unfilled_top5": 8, "incomplete_relevant_in_main": "4/4", "incomplete_relevant_without_hints": 0},
+   "regression_ndcg_change": {"phase3g1_dev": -0.005, "phase3g1_heldout": 0.054, "phase3g_dev": -0.003, "phase3f_dev": 0.0, "phase3e_dev": -0.003, "set3a": 0.0},
+   "checks": "all 8 pass",
+   "kept": true,
+   "known_costs": ["MRR on RC01-RC10 0.843 -> 0.828 (not a decision criterion; reported)", "Phase 3G.1 dev HC08 (thin profile): nDCG@10 0.668 -> 0.580, MRR 1.0 -> 0.361, irrelevant in top 5 2 -> 1 (the grade-2 receptionist posting now ties with grade-1 office postings once unshown skills are not counted as missing)", "the remaining incorrect experience claim is RC01/RJ29: the label says 35 months of HR, the engine counts 36 (Jan 2024 to the Dec 2026 reference month, both inclusive) - a counting/label disagreement, labels left unchanged"]}
+ ]
+}

@@ -88,3 +88,53 @@ def test_phase3g2_data_holds_no_contact_details_or_outside_links():
         assert not PHONE.search(text), name
         for url in re.findall(r"https?://[^\s\"]+", text):
             assert url.startswith("https://jobs.example.com/"), url
+
+
+# ---------------------------------------------------------------- after the corrections
+
+# The decision (development data only), every attempt, and the one
+# held-out run: written once, never rewritten.
+PHASE3G2_RECORDED_SHA256 = {
+    "results/phase3g2_decision.json": "408f747987e55c774fb58a5583960b6e1a91ec426c5f1d3817410817c8ce91cb",
+    "results/phase3g2_dev_attempts.json": "ed396c62405858820dcbef3659daff3b7d82061a15ffada8efa8e5bb2601b7b8",
+    "results/phase3g2_heldout_first_run.json": "51ee4943110c3b0eb18e15844b6161223eaf7bf44490a5e27ecf3d7166efbae3",
+}
+
+# Results made with matching rules 3g.2 (Phase 3G.1), kept when Phase 3G.2
+# changed the rules to 3g.3; the files without the suffix hold the current
+# rules (the precedent of the _rules_3e1, _rules_3f1 and _rules_3g1 files).
+RULES_3G2 = {
+    "results/phase3e_dev_rules_3g2.json": "022bcf4ae53c056b39ca32b18e61877a4180f7fd1505927705499d4e3cdb36c8",
+    "results/phase3e_set3a_rules_3g2.json": "bc0c4f697d1e020f69bc722e15c62261caffa2a1178e76be69303e6b6651fdc2",
+    "results/phase3f_dev_rules_3g2.json": "d444ff10fe186f8085c367e1adffaad39e4bd86416f7f916579c8354479473b4",
+    "results/phase3g_dev_rules_3g2.json": "6657ce94654098ba437053cc765b62d730494cff2baab3b1f38bcccc2c5d4aec",
+    "results/phase3g1_dev_rules_3g2.json": "82c44865daa10b810f44e4c577346ba3abf81fd6608c5dc436da5c6f80e63c55",
+}
+
+
+def test_the_decision_attempts_and_held_out_run_are_kept_unchanged():
+    for name, digest in {**PHASE3G2_RECORDED_SHA256, **RULES_3G2}.items():
+        assert hashlib.sha256((EVALUATION / name).read_bytes()).hexdigest() == digest, name
+
+
+def test_the_decision_was_recorded_before_the_held_out_run():
+    import json
+
+    decision = json.loads((EVALUATION / "results/phase3g2_decision.json").read_text(encoding="utf-8"))
+    held = json.loads((EVALUATION / "results/phase3g2_heldout_first_run.json").read_text(encoding="utf-8"))
+    assert decision["kept"] is True and all(check["pass"] for check in decision["checks"].values())
+    assert held["decision_before_heldout"] == decision["decision"]
+    # Reported as it is: one held-out candidate (RC15, an incomplete profile)
+    # is lower by more than the development limit of 0.100.
+    assert held["change_per_candidate"]["RC15"] == -0.232
+
+
+def test_phase3g2_dev_results_are_reproduced_exactly():
+    import json
+
+    from evaluation import phase3g2
+
+    assert json.loads(json.dumps(phase3g2.dev_results())) == json.loads(phase3g2.RESULTS_PATH.read_text(encoding="utf-8")), (
+        "Phase 3G.2 dev results changed: rerun `venv/bin/python -m evaluation.phase3g2` and explain it in "
+        "docs/PHASE3G2_EVALUATION.md (never after the held-out run to tune a rule)."
+    )
