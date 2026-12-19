@@ -98,6 +98,13 @@ class ValidationFailedError(ApiError):
     code = "validation_error"
 
 
+class GoneError(ApiError):
+    """410: a retired endpoint (Phase 3G.1). It sends nothing and names its replacement."""
+    status_code = 410
+    code = "endpoint_retired"
+    headers = {"Deprecation": "true"}
+
+
 class ExternalServiceError(ApiError):
     status_code = 502
     code = "external_service_error"
@@ -209,6 +216,7 @@ async def handle_api_error(request, exc):
         exc.code,
         exc.message,
         exc.details,
+        headers=getattr(exc, "headers", None),
     )
 
 

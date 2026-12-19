@@ -212,9 +212,10 @@ def _get_client():
 AI_MAX_RETRIES = 0
 AI_CONNECT_TIMEOUT_SECONDS = 10
 AI_TIMEOUT_SECONDS = {
-    "match_analysis": 90,          # deprecated one-step analysis (/ai-match, reanalyze)
+    # The one-step analysis: no endpoint calls it since Phase 3G.1 (retired);
+    # kept for the frozen Phase 3A baseline, which runs on a fake client.
+    "match_analysis": 90,
     "application_materials": 120,  # cover letter and resume tips
-    "interview_preparation": 90,   # deprecated one-shot preparation
     "form_answers": 120,
     "interview_questions": 90,
     "thank_you_note": 60,
@@ -648,80 +649,6 @@ Return ONLY valid JSON using exactly this structure:
             "cover_letter": "",
             "resume_suggestions": [],
             "skills_to_emphasize": [],
-            "error": "AI returned an invalid JSON response.",
-        }
-
-    return result
-
-
-def generate_interview_preparation(
-    resume_text: str,
-    job_title: str,
-    company: str,
-    job_description: str,
-):
-    # Safety net: never send contact details to the AI, even if a
-    # caller forgot to redact them (main.py also removes the name).
-    resume_text = redact_personal_details(resume_text)
-
-    prompt = f"""
-You are an AI interview preparation assistant.
-
-Prepare the candidate for an interview using ONLY information
-supported by the resume and the job description.
-
-STRICT RULES:
-- Never invent candidate experience.
-- Never invent candidate skills.
-- Never invent projects.
-- Never invent education.
-- Do not claim the candidate knows a technology unless the
-  resume supports it.
-- Questions should be realistic for a student/internship role.
-- Use the candidate's real projects when suggesting talking points.
-- Clearly identify technical areas that should be reviewed.
-- Do not create fake interview history or achievements.
-
-RESUME:
-{resume_text}
-
-JOB TITLE:
-{job_title}
-
-COMPANY:
-{company}
-
-JOB DESCRIPTION:
-{job_description}
-
-Return ONLY valid JSON using exactly this structure:
-
-{{
-  "likely_interview_questions": [],
-  "technical_topics_to_review": [],
-  "project_talking_points": [],
-  "questions_to_ask_interviewer": [],
-  "preparation_advice": []
-}}
-"""
-
-    response = client_for("interview_preparation").responses.create(
-        model=AI_MODEL,
-        input=prompt,
-        store=False,
-    )
-
-    ai_text = response.output_text
-
-    result = _parse_json_object(ai_text)
-
-    if result is None:
-        return {
-            "likely_interview_questions": [],
-            "technical_topics_to_review": [],
-            "project_talking_points": [],
-            "questions_to_ask_interviewer": [],
-            "preparation_advice": [],
             "error": "AI returned an invalid JSON response.",
         }
 

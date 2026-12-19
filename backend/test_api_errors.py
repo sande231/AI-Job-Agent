@@ -460,9 +460,10 @@ def test_schedule_interview_normalizes_date(client):
 # AI features for an application
 # ---------------------------------------------------------
 
+# Phase 3G.1: "interview-prep" (the one-shot preparation) is retired - see
+# test_retired_endpoints_are_410_and_send_nothing below.
 AI_APPLICATION_ROUTES = [
     "generate-materials",
-    "interview-prep",
     "form-assistance",
 ]
 
@@ -517,11 +518,6 @@ def test_ai_route_with_unusable_ai_answer_is_502(
             "materials",
         ),
         (
-            "interview-prep",
-            {"likely_interview_questions": ["Why us?"]},
-            "preparation",
-        ),
-        (
             "form-assistance",
             {"why_this_role": "I like APIs."},
             "answers",
@@ -559,7 +555,7 @@ def test_missing_openai_key_is_503_without_naming_secrets(
 
     with caplog.at_level(logging.ERROR, logger="ai_job_agent"):
         response = client.post(
-            f"/applications/{application_id}/interview-prep?confirm=true"
+            f"/applications/{application_id}/generate-materials?confirm=true"
         )
 
     assert_error(response, 503, "ai_service_not_configured")
@@ -598,50 +594,37 @@ def test_openai_failures_map_to_friendly_errors(
     assert "sk-secret" not in response.text
 
 
-def test_reanalyze_with_ai_answer_missing_breakdown_is_502_not_500(
-    client, monkeypatch
-):
+@pytest.mark.parametrize("with_resume", [False, True])
+@pytest.mark.parametrize("path, body", [
+    ("/discovered-jobs/{job}/reanalyze?confirm=true", None),
+    ("/discovered-jobs/999/reanalyze?confirm=true", None),
+    ("/ai-match?confirm=true", {"title": "Intern", "company": "Example", "description": "Python"}),
+    ("/applications/{application}/interview-prep?confirm=true", None),
+    ("/applications/999/interview-prep", None),
+])
+def test_retired_endpoints_are_410_and_send_nothing(client, monkeypatch, with_resume, path, body):
     """
-    Found in Step 3: a reply without score_breakdown crashed (500).
-    Since Step 4 such a reply is an unusable analysis: 502, and the
-    job's saved analysis is left unchanged.
+    Phase 3G.1 replaces the error tests of the three retired endpoints
+    (404 for a missing job, 400 without a resume, 502 for a bad AI answer,
+    a failed reanalysis keeping the saved analysis): whatever the state,
+    each answers 410 with its replacement and touches nothing.
     """
-    save_resume()
-    job_id = add_discovered_job()
+    if with_resume:
+        save_resume()
+    job_id = add_discovered_job(score_breakdown=GOOD_ANALYSIS["score_breakdown"], matching_skills=["Python"],
+                                recommendation="Apply")
+    application_id = add_application("Interview")
     before = database.get_discovered_job_by_id(job_id)
-    fake_ai(monkeypatch, json.dumps({"recommendation": "Apply"}))
+    calls = []
+    monkeypatch.setattr(ai_service, "_get_client", lambda: calls.append(1))
 
-    response = client.post(f"/discovered-jobs/{job_id}/reanalyze?confirm=true")
+    response = client.post(path.format(job=job_id, application=application_id), json=body)
 
-    assert_error(response, 502, "ai_response_invalid")
+    error = assert_error(response, 410, "endpoint_retired")
+    assert "Nothing was sent to the AI" in error["message"]
+    assert response.headers["Deprecation"] == "true"
+    assert calls == []
     assert database.get_discovered_job_by_id(job_id) == before
-
-
-def test_ai_match_without_resume_is_400(client):
-    assert_error(
-        client.post("/ai-match?confirm=true", json={
-            "title": "Intern",
-            "company": "Example",
-            "description": "Python",
-        }),
-        400,
-        "resume_required",
-    )
-
-
-def test_ai_match_with_unusable_ai_answer_is_502(client, monkeypatch):
-    save_resume()
-    fake_ai(monkeypatch, "not json")
-
-    assert_error(
-        client.post("/ai-match?confirm=true", json={
-            "title": "Intern",
-            "company": "Example",
-            "description": REALISTIC_JOB_TEXT,
-        }),
-        502,
-        "ai_response_invalid",
-    )
 
 
 def test_keyword_match_with_no_skills_is_422(client):
@@ -690,63 +673,6 @@ def test_save_duplicate_discovered_job_is_409(client):
     )
 
     assert len(database.get_discovered_jobs_from_db()) == 1
-
-
-def test_reanalyze_missing_job_is_404(client):
-    save_resume()
-
-    assert_error(
-        client.post("/discovered-jobs/999/reanalyze?confirm=true"),
-        404,
-        "discovered_job_not_found",
-    )
-
-
-def test_reanalyze_without_resume_is_400(client):
-    job_id = add_discovered_job()
-
-    assert_error(
-        client.post(f"/discovered-jobs/{job_id}/reanalyze?confirm=true"),
-        400,
-        "resume_required",
-    )
-
-
-def test_failed_reanalysis_keeps_existing_analysis(client, monkeypatch):
-    """Regression: a bad AI answer used to overwrite the job with zeros."""
-    save_resume()
-    job_id = add_discovered_job(
-        score_breakdown=GOOD_ANALYSIS["score_breakdown"],
-        matching_skills=["Python"],
-        recommendation="Apply",
-    )
-    fake_ai(monkeypatch, "not json")
-
-    assert_error(
-        client.post(f"/discovered-jobs/{job_id}/reanalyze?confirm=true"),
-        502,
-        "ai_response_invalid",
-    )
-
-    job = database.get_discovered_job_by_id(job_id)
-
-    assert job["match_score"] == 80
-    assert job["matching_skills"] == ["Python"]
-    assert job["recommendation"] == "Apply"
-
-
-def test_reanalyze_still_works(client, monkeypatch):
-    save_resume()
-    job_id = add_discovered_job()
-    fake_ai(monkeypatch, json.dumps(GOOD_ANALYSIS))
-
-    response = client.post(f"/discovered-jobs/{job_id}/reanalyze?confirm=true")
-
-    assert response.status_code == 200
-    assert response.json()["job"]["match_score"] == 73
-    assert "analysis_failed" not in json.dumps(
-        database.get_discovered_job_by_id(job_id)
-    )
 
 
 def test_move_missing_job_to_applications_is_404(client):

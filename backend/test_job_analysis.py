@@ -31,6 +31,7 @@ import pytest
 
 from database import database
 from services import ai_service
+from testing_analysis import save_old_analysis
 from services.job_analysis import (
     analysis_columns,
     find_job_for_application,
@@ -150,11 +151,12 @@ def found_job(client, monkeypatch, main_module, **job_changes):
     return response.json()["saved_jobs"][0]["id"]
 
 
-def discover_one(client, monkeypatch, main_module, **job_changes):
+def discover_one(client, monkeypatch, main_module, reply=None, **job_changes):
     """
     Upload the resume, save one job through live discovery (no AI since
-    Phase 3E) and ask for its AI analysis - the one way an analysis is
-    made now.
+    Phase 3E) and give it the analysis the retired one-step AI analysis
+    would have saved (Phase 3G.1: written directly, testing_analysis.py -
+    databases from earlier versions hold such analyses).
     """
     upload(client, FULL_RESUME)
     fake_adzuna(monkeypatch, main_module, [adzuna_job(**job_changes)])
@@ -167,9 +169,8 @@ def discover_one(client, monkeypatch, main_module, **job_changes):
     assert prompts == []
     job_id = response.json()["saved_jobs"][0]["id"]
 
-    analyzed = client.post(f"/discovered-jobs/{job_id}/reanalyze?confirm=true")
-    assert analyzed.status_code == 200, analyzed.text
-    assert len(prompts) == 1
+    save_old_analysis(main_module, job_id, reply or ai_reply(), model=MODEL_SNAPSHOT)
+    assert prompts == []
 
     return job_id
 
@@ -358,7 +359,7 @@ def test_live_discovery_saves_the_job_without_any_ai_request(
     assert saved["local_match"]["label"] in ("strong", "good", "review", "preference_conflict", "limited", "insufficient")
 
 
-def test_analysis_on_request_saves_the_complete_analysis(
+def test_a_saved_analysis_keeps_every_field(
     client, monkeypatch, main_module
 ):
     job_id = discover_one(client, monkeypatch, main_module)
@@ -431,14 +432,11 @@ def test_discovery_response_matches_what_was_saved(
 def test_review_status_jobs_also_keep_their_analysis(
     client, monkeypatch, main_module
 ):
-    upload(client, FULL_RESUME)
-    fake_adzuna(monkeypatch, main_module, [adzuna_job()])
-    saved = client.post("/jobs/live-discover-and-save").json()["saved_jobs"]
-    fake_ai(monkeypatch, reply=ai_reply(score_breakdown={
+    job_id = discover_one(client, monkeypatch, main_module, reply=ai_reply(score_breakdown={
         **BREAKDOWN, "technical_skills": 15,
     }))  # 60 -> "Review"
 
-    job = client.post(f"/discovered-jobs/{saved[0]['id']}/reanalyze?confirm=true").json()["job"]
+    job = client.get(f"/discovered-jobs/{job_id}").json()["job"]
 
     assert job["status"] == "Review"
     assert job["analysis_status"] == "complete"
@@ -544,7 +542,7 @@ def test_manual_duplicate_is_still_409(client):
 
 
 # ---------------------------------------------------------
-# Failed AI responses never overwrite a saved analysis
+# Discovery never depends on the AI
 # ---------------------------------------------------------
 
 def test_live_discovery_never_depends_on_the_ai(
@@ -563,93 +561,47 @@ def test_live_discovery_never_depends_on_the_ai(
     assert len(database.get_discovered_jobs_from_db()) == 1
 
 
-@pytest.mark.parametrize("reply, status, code", [
-    ("not json", 502, "ai_response_invalid"),
-    (json.dumps({}), 502, "ai_response_invalid"),
-    (ai_reply(score_breakdown={"technical_skills": 40}), 502,
-     "ai_response_invalid"),
-    (ai_reply(
-        matching_skills=[], missing_skills=[], strengths=[], gaps=[],
-        improvement_suggestions=[], recommendation="", explanation="",
-    ), 502, "ai_response_invalid"),
-])
-def test_failed_reanalysis_leaves_saved_analysis_untouched(
-    client, monkeypatch, main_module, reply, status, code
-):
-    job_id = discover_one(client, monkeypatch, main_module)
-    before = raw_row(job_id)
-    fake_ai(monkeypatch, reply=reply)
-
-    response = client.post(f"/discovered-jobs/{job_id}/reanalyze?force=true&confirm=true")
-
-    assert response.status_code == status
-    assert response.json()["error"]["code"] == code
-    assert raw_row(job_id) == before
-
-
-@pytest.mark.parametrize("exception_class, code", [
-    (openai.RateLimitError, "ai_service_busy"),
-    (openai.APIConnectionError, "ai_service_unavailable"),
-    (openai.AuthenticationError, "ai_service_not_configured"),
-])
-def test_ai_outage_during_reanalysis_leaves_analysis_untouched(
-    client, monkeypatch, main_module, exception_class, code
-):
-    job_id = discover_one(client, monkeypatch, main_module)
-    before = raw_row(job_id)
-    fake_ai(monkeypatch, error=make_exception(exception_class))
-
-    response = client.post(f"/discovered-jobs/{job_id}/reanalyze?force=true&confirm=true")
-
-    assert response.status_code == 503
-    assert response.json()["error"]["code"] == code
-    assert raw_row(job_id) == before
-
-
 # ---------------------------------------------------------
-# Reanalysis
+# Phase 3G.1: the one-step AI analysis is retired; saved ones stay
 # ---------------------------------------------------------
 
-def test_reanalyze_reuses_a_current_analysis_without_ai_call(
-    client, monkeypatch, main_module
-):
+@pytest.mark.parametrize("path", ["/discovered-jobs/{id}/reanalyze?confirm=true",
+                                  "/discovered-jobs/{id}/reanalyze?force=true&confirm=true",
+                                  "/discovered-jobs/999/reanalyze?confirm=true"])
+def test_the_retired_reanalysis_sends_nothing_and_changes_nothing(client, monkeypatch, main_module, path):
+    """
+    Replaces the Phase 3B-3G reanalysis tests (reuse, forced, failed and
+    unavailable AI answers): the endpoint no longer reads the job or calls
+    the AI at all, so a saved analysis can never be overwritten by it.
+    """
     job_id = discover_one(client, monkeypatch, main_module)
+    before = raw_row(job_id)
+    prompts = fake_ai(monkeypatch, reply=ai_reply(explanation="NEW"))
+
+    response = client.post(path.replace("{id}", str(job_id)))
+
+    assert response.status_code == 410
+    error = response.json()["error"]
+    assert error["code"] == "endpoint_retired"
+    assert "career insights" in error["message"] and "Nothing was sent" in error["message"]
+    assert prompts == []
+    assert raw_row(job_id) == before
+    assert client.get(f"/discovered-jobs/{job_id}").json()["job"]["analysis_status"] == "complete"
+
+
+def test_a_score_only_job_stays_as_it_was(client, monkeypatch):
+    upload(client, FULL_RESUME)
+    job_id = add_score_only_job()
     before = raw_row(job_id)
     prompts = fake_ai(monkeypatch)
 
-    response = client.post(f"/discovered-jobs/{job_id}/reanalyze?confirm=true")
+    assert client.post(f"/discovered-jobs/{job_id}/reanalyze?confirm=true").status_code == 410
 
-    assert response.status_code == 200
-    assert response.json()["reused_saved_analysis"] is True
-    assert "already up to date" in response.json()["message"]
-    assert prompts == []
-    assert raw_row(job_id) == before
+    assert prompts == [] and raw_row(job_id) == before
+    assert client.get(f"/discovered-jobs/{job_id}").json()["job"]["analysis_status"] == "score_only"
 
 
-def test_forced_reanalysis_calls_ai_and_replaces_analysis(
-    client, monkeypatch, main_module
-):
-    job_id = discover_one(client, monkeypatch, main_module)
-    before = raw_row(job_id)
-    prompts = fake_ai(
-        monkeypatch,
-        reply=ai_reply(explanation="Updated explanation."),
-        model="gpt-5-newer",
-    )
-
-    response = client.post(f"/discovered-jobs/{job_id}/reanalyze?force=true&confirm=true")
-
-    assert response.status_code == 200
-    assert response.json()["reused_saved_analysis"] is False
-    assert len(prompts) == 1
-
-    after = raw_row(job_id)
-    assert after["explanation"] == "Updated explanation."
-    assert after["analysis_model"] == "gpt-5-newer"
-    assert after["analyzed_at"] >= before["analyzed_at"]
-
-
-def test_resume_change_marks_analysis_outdated_until_reanalyzed(
+def test_resume_change_marks_a_saved_analysis_outdated(
     client, monkeypatch, main_module
 ):
     job_id = discover_one(client, monkeypatch, main_module)
@@ -670,13 +622,6 @@ def test_resume_change_marks_analysis_outdated_until_reanalyzed(
     assert job["analysis_outdated"] is True
     assert job["outdated_reasons"] == ["resume_changed"]
 
-    prompts = fake_ai(monkeypatch)
-    response = client.post(f"/discovered-jobs/{job_id}/reanalyze?confirm=true")
-
-    assert len(prompts) == 1
-    assert response.json()["reused_saved_analysis"] is False
-    assert response.json()["job"]["analysis_outdated"] is False
-
 
 def test_uploading_the_same_resume_again_is_not_a_change(
     client, monkeypatch, main_module
@@ -687,26 +632,6 @@ def test_uploading_the_same_resume_again_is_not_a_change(
 
     job = client.get(f"/discovered-jobs/{job_id}").json()["job"]
     assert job["analysis_outdated"] is False
-
-
-def test_score_only_job_gets_its_first_full_analysis_on_request(
-    client, monkeypatch
-):
-    upload(client, FULL_RESUME)
-    job_id = add_score_only_job()
-    prompts = fake_ai(monkeypatch)
-
-    response = client.post(f"/discovered-jobs/{job_id}/reanalyze?confirm=true")
-
-    assert len(prompts) == 1
-    assert response.json()["job"]["analysis_status"] == "complete"
-    assert response.json()["job"]["match_score"] == 80
-
-
-def test_reanalyze_unknown_job_is_404(client):
-    response = client.post("/discovered-jobs/999/reanalyze?confirm=true")
-
-    assert response.status_code == 404
 
 
 def test_get_unknown_job_is_404(client):
@@ -757,9 +682,8 @@ def test_application_shows_the_latest_analysis(
     application_id = client.post(
         f"/discovered-jobs/{job_id}/apply"
     ).json()["application_id"]
-    fake_ai(monkeypatch, reply=ai_reply(explanation="Fresh view."))
-
-    client.post(f"/discovered-jobs/{job_id}/reanalyze?force=true&confirm=true")
+    # An analysis saved later (by an earlier version) is the one shown.
+    save_old_analysis(main_module, job_id, ai_reply(explanation="Fresh view."))
 
     analysis = client.get(f"/applications/{application_id}/analysis").json()
     assert analysis["job"]["explanation"] == "Fresh view."
@@ -1079,9 +1003,12 @@ def test_saved_job_rows_contain_no_personal_details(
     assert len(row["analysis_resume_hash"]) == 64
 
 
-def test_discovery_and_reanalysis_prompts_stay_redacted(
-    client, monkeypatch, main_module
-):
+def test_the_retired_analysis_prompt_stays_redacted(client, monkeypatch, main_module):
+    """
+    The one-step analysis prompt is no longer sent by any endpoint (Phase
+    3G.1); the function is kept for the frozen Phase 3A evaluation, so its
+    redaction is still checked - with the candidate text the app prepares.
+    """
     upload(client, FULL_RESUME)
     fake_adzuna(monkeypatch, main_module, [adzuna_job()])
     prompts = fake_ai(monkeypatch)
@@ -1090,10 +1017,10 @@ def test_discovery_and_reanalysis_prompts_stay_redacted(
         "/jobs/live-discover-and-save"
     ).json()["saved_jobs"][0]["id"]
     assert prompts == []  # discovery itself never asks the AI (Phase 3E)
-    client.post(f"/discovered-jobs/{job_id}/reanalyze?confirm=true")
-    client.post(f"/discovered-jobs/{job_id}/reanalyze?force=true&confirm=true")
+    profile = main_module.load_candidate_profile()
+    ai_service.analyze_resume_and_job(main_module.resume_text_for_ai(profile), adzuna_job()["description"])
 
-    assert len(prompts) == 2
+    assert len(prompts) == 1
 
     for prompt in prompts:
         assert_no_personal_details(prompt)

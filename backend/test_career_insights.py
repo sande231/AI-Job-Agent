@@ -372,13 +372,14 @@ def test_frontend_insights_fixture_is_this_backends_real_response(student, ai, m
     assert "@" not in json.dumps(built) and "sk-" not in json.dumps(built)
 
 
-def test_the_old_one_step_analysis_is_deprecated_but_still_works(client):
-    # Phase 3F, Decision 3: retired from the pages, kept for compatibility.
-    operation = client.get("/openapi.json").json()["paths"]["/discovered-jobs/{job_id}/reanalyze"]["post"]
-    assert operation.get("deprecated") is True
-    assert client.post("/discovered-jobs/999999/reanalyze").status_code == 404
-    # The same old prompt behind /ai-match: also deprecated, still served
-    # (no profile here, so it stops before any AI request).
-    assert client.get("/openapi.json").json()["paths"]["/ai-match"]["post"].get("deprecated") is True
+def test_the_old_one_step_analysis_is_retired(client):
+    # Phase 3F, Decision 3: retired from the pages. Phase 3G.1: retired
+    # (410 Gone, nothing sent), still listed as deprecated so old scripts
+    # get a clear answer naming the insights.
+    for path in ("/discovered-jobs/{job_id}/reanalyze", "/ai-match"):
+        operation = client.get("/openapi.json").json()["paths"][path]["post"]
+        assert operation.get("deprecated") is True
+    response = client.post("/discovered-jobs/999999/reanalyze")
+    assert response.status_code == 410 and "career insights" in response.json()["error"]["message"]
     response = client.post("/ai-match?confirm=true", json={"title": "Analyst", "company": "Example", "description": "Python and SQL."})
-    assert response.status_code != 405 and response.status_code < 500
+    assert response.status_code == 410

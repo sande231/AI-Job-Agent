@@ -5,6 +5,8 @@ import { getErrorMessage } from "../../api";
 import { countsText, findDocument, formatTimestamp, isDirty, outdatedText, versionSourceLabel } from "../../materials";
 import Button from "../ui/Button";
 import ConfirmDialog from "../ui/ConfirmDialog";
+import AiConfirmDialog from "../interviewPrep/AiConfirmDialog";
+import { AI_FEATURES } from "../../aiRequest";
 import CopyButton from "../ui/CopyButton";
 import { SkeletonBlock } from "../ui/LoadingSkeleton";
 import PrepSection from "./PrepSection";
@@ -76,7 +78,7 @@ function CoverLetterSection({ materials, draft, onDraftChange, editable, hasResu
       newVersion ? "Saved as a new version." : "Draft saved.",
     );
 
-  const generate = async () => {
+  const generate = async (consent) => {
     setDialog(null);
     let warnings = [];
     const ok = await run(
@@ -88,7 +90,7 @@ function CoverLetterSection({ materials, draft, onDraftChange, editable, hasResu
           const saved = await materials.update(letter.id, { expected_revision: baseRevision(), content: text, new_version: true });
           revision = saved.revision;
         }
-        const data = await materials.generateCoverLetter(revision);
+        const data = await materials.generateCoverLetter(revision, consent);
         warnings = Array.isArray(data?.warnings) ? data.warnings : [];
         onDraftChange(null);
         setWriting(false);
@@ -321,14 +323,15 @@ function CoverLetterSection({ materials, draft, onDraftChange, editable, hasResu
         </>
       )}
 
-      <ConfirmDialog
+      <AiConfirmDialog
         open={dialog?.type === "generate"}
         title={letter ? "Regenerate the cover letter?" : "Generate a cover letter draft?"}
-        message={
+        purpose={
           letter
-            ? `This sends one request to the AI and may use AI credits. The new draft becomes the current version; ${dirty ? "your unsaved changes are first saved as their own version, and " : ""}every earlier version stays in the history.`
-            : "This sends one request to the AI and may use AI credits. It uses your saved profile and resume (without your contact details) and this job description."
+            ? `The new draft becomes the current version; ${dirty ? "your unsaved changes are first saved as their own version, and " : ""}every earlier version stays in the history.`
+            : "Writes a first draft from your saved profile and resume and this job description."
         }
+        preview={{ feature: AI_FEATURES.COVER_LETTER, application_id: materials.applicationId }}
         confirmLabel={letter ? "Regenerate" : "Generate draft"}
         onConfirm={generate}
         onCancel={() => setDialog(null)}

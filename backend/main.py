@@ -2,7 +2,9 @@ from fastapi import Body, FastAPI, UploadFile, File, Query, Response
 from fastapi.exceptions import RequestValidationError
 from pydantic import ValidationError
 from fastapi.middleware.cors import CORSMiddleware
+import hashlib
 import io
+import json
 import logging
 import os
 import sqlite3
@@ -42,6 +44,7 @@ from errors import (
     BadRequestError,
     ConflictError,
     ExternalServiceError,
+    GoneError,
     NotFoundError,
     ServiceNotConfiguredError,
     ServiceTimeoutError,
@@ -50,6 +53,7 @@ from errors import (
     ai_response_unusable,
     ai_service_timeout,
     application_not_found,
+    ApiError,
     discovered_job_not_found,
     register_error_handlers,
     resume_required,
@@ -82,9 +86,7 @@ from services.job_matcher import analyze_job
 from services.application_matcher import match_email_to_application
 from services.ai_service import (
     USER_INPUT_REQUIRED,
-    analyze_resume_and_job,
     generate_application_materials,
-    generate_interview_preparation,
     generate_application_form_answers,
     generate_interview_questions,
     generate_thank_you_note,
@@ -92,9 +94,7 @@ from services.ai_service import (
     generate_career_insights,
 )
 from services import match_policy
-from services.analysis_checks import verify_analysis, without_personal_assumptions
-from services.posting_checks import description_quality, eligibility_statements
-from services.job_requirements import extract_requirements
+from services.posting_checks import description_quality
 from services.ats_detector import detect_ats_platform
 from services.apply_adapters import get_adapter_for_url
 
@@ -129,10 +129,15 @@ from models.profile_edit import (
 from models.profile_records import V2_SECTION_MODELS, SummarySuggestionRequest
 from services.claim_guard import guard_lines, guard_personal_claims, replacement_warning
 from services.ai_candidate import private_values_for_ai
-from services.privacy import redact_personal_details
 from services.skill_catalog import catalog as skill_catalog
 from services.privacy import restore_personal_details
-from services.ai_candidate import ai_profile_fingerprint, candidate_text_for_ai
+from services.ai_candidate import (
+    CandidatePreparationError,
+    ai_profile_fingerprint,
+    mentions_left_out_skills,
+    prepare_candidate,
+    privacy_fingerprint,
+)
 
 from services.email_classifier import (
     is_job_related_email,
@@ -140,8 +145,8 @@ from services.email_classifier import (
 )
 from models.discovered_job import DiscoveredJob
 from models.insights import TrendsRequest
+from models.ai_requests import AiRequestPreview
 from database import career_insights as insights_db
-from models.job import Job
 from models.profile import Profile
 from models.match_request import MatchRequest
 from models.application import (
@@ -221,9 +226,7 @@ from database.database import (
     find_discovered_job_by_url,
     get_discovered_job_by_id,
     update_discovered_job_status,
-    update_discovered_job_analysis,
     update_discovered_job_description,
-    AnalysisConflict,
     update_application_notes,
     mark_application_applied,
     update_application_applied_date,
@@ -240,15 +243,11 @@ from services.application_lifecycle import (
     review_applications,
 )
 from services.job_analysis import (
-    ANALYSIS_COMPLETE,
     ISSUE_INSUFFICIENT,
-    analysis_columns,
-    analysis_status,
     describe_job,
     issue,
     find_job_for_application,
     fingerprint,
-    is_current_analysis,
     now_utc,
 )
 
@@ -339,17 +338,42 @@ def require_candidate_profile():
     return profile
 
 
+def privacy_not_guaranteed():
+    """422: the privacy preparation could not be guaranteed, so nothing is sent (Phase 3G.1)."""
+    return ValidationFailedError(
+        "This app could not take every skill you left out of matching and every evidence item you marked "
+        "Ignore out of what would be sent, so nothing was sent. Review those choices in Profile & Resume "
+        "(Resume understanding) and try again.",
+        code="privacy_preparation_failed",
+    )
+
+
+def prepared_candidate(profile, draft="", headline=None):
+    """
+    What any AI feature may be told about the candidate (Phase 3G.1,
+    services/ai_candidate.prepare_candidate): redacted resume and profile
+    facts with excluded skills and ignored evidence taken out. 422 - and
+    nothing sent - when that cannot be guaranteed; never the raw text.
+    """
+    try:
+        return prepare_candidate(profile, draft=draft, headline=headline)
+    except CandidatePreparationError:
+        raise privacy_not_guaranteed()
+
+
 def resume_text_for_ai(profile):
     """
     What every AI feature is told about the candidate: the resume text
-    without name, contact details, location and links, plus the
-    profile facts the candidate confirmed (services/ai_candidate.py).
+    without name, contact details, location and links, plus the profile
+    facts the candidate confirmed - with the skills left out of matching
+    and the evidence marked Ignore taken out (Phase 3G.1).
     """
-    return candidate_text_for_ai(profile)
+    return prepared_candidate(profile)["text"]
 
 
-def require_resume_text_for_ai():
-    return resume_text_for_ai(require_candidate_profile())
+def candidate_text_for_ai(profile):
+    """The permitted candidate text, used as support by the claim guards (never the raw resume)."""
+    return resume_text_for_ai(profile) if profile else ""
 
 
 def analysis_context(profile):
@@ -483,12 +507,14 @@ def job_context_text(application):
     return "\n".join(str(application.get(key) or "") for key in ("title", "company", "description"))
 
 
-def guarded_materials(materials, profile, application):
+def guarded_materials(materials, profile, application, supported=None):
     """
     Cover letter and resume suggestions without unsupported personal
-    claims (whole sentences removed), plus a warning for the user.
+    claims (whole sentences removed), plus a warning for the user. The
+    support is the permitted candidate text that was sent (Phase 3G.1), so
+    an excluded skill or ignored evidence never counts as support.
     """
-    supported = candidate_text_for_ai(profile)
+    supported = candidate_text_for_ai(profile) if supported is None else supported
     context = job_context_text(application)
     removed = []
     result = dict(materials)
@@ -507,65 +533,12 @@ def guarded_materials(materials, profile, application):
     return result, [warning] if warning else []
 
 
-INTERVIEW_PREP_LISTS = (
-    "likely_interview_questions",
-    "technical_topics_to_review",
-    "project_talking_points",
-    "questions_to_ask_interviewer",
-    "preparation_advice",
-)
-
-
-def guarded_interview_preparation(preparation, profile, application):
-    """
-    The deprecated one-shot interview preparation with the same
-    protections as the other AI features (Phase 3B): only lists of text,
-    unsupported personal claims removed (claim_guard), and nothing about
-    visa, sponsorship, citizenship or other personal traits.
-    """
-    supported = candidate_text_for_ai(profile)
-    context = job_context_text(application)
-    removed = []
-    result = {}
-    assumptions = 0
-
-    for field in INTERVIEW_PREP_LISTS:
-        value = preparation.get(field)
-        lines = [item.strip() for item in value if isinstance(item, str) and item.strip()] if isinstance(value, list) else []
-        cleaned = []
-
-        for line in lines:
-            text, count = without_personal_assumptions(line)
-            assumptions += count
-            if text:
-                cleaned.append(text)
-
-        # Talking points and advice speak to the candidate ("you").
-        second_person = field in ("project_talking_points", "preparation_advice")
-        result[field], gone = guard_lines(cleaned, supported, context, second_person=second_person)
-        removed.extend(gone)
-
-    warnings = []
-    warning = replacement_warning(removed)
-
-    if warning:
-        warnings.append(warning)
-
-    if assumptions:
-        warnings.append(
-            "Removed text that made assumptions about personal circumstances "
-            "(such as visa or citizenship)."
-        )
-
-    return result, warnings
-
-
-def guarded_form_answers(answers, profile, application):
+def guarded_form_answers(answers, profile, application, supported=None):
     """
     Suggested form answers without unsupported personal claims. Answers
     marked for the user's own input (USER_INPUT_REQUIRED) are untouched.
     """
-    supported = candidate_text_for_ai(profile)
+    supported = candidate_text_for_ai(profile) if supported is None else supported
     context = job_context_text(application)
     removed = []
 
@@ -633,45 +606,126 @@ def one_paid_request(key):
             _paid_running.discard(key)
 
 
-def insufficient_description(quality):
-    """422: the posting says too little for a reliable match (no AI call)."""
-    return ValidationFailedError(
-        "This job description does not contain enough information for a "
-        "reliable match. " + quality["reason"] + " Nothing was sent to the AI.",
-        code="insufficient_job_description",
-    )
+# ---------------------------------------------------------------------------
+# Phase 3G.1: what each AI writing feature sends, shown before it is
+# confirmed, and a consent key for exactly that content. If what would be
+# sent changes between the confirmation and the send (profile, privacy
+# choices, the job), nothing is sent and the dialog asks again; if it
+# changes while the AI is answering, the answer is not used or saved.
+# ---------------------------------------------------------------------------
+
+AI_NEVER_SENT = (
+    "Your name, email, phone, location and profile links",
+    "Your job preferences",
+    "Work authorization, visa, salary and demographic answers",
+    "Application notes, saved answers, interview notes, interviewer details and meeting links",
+    "Skills you left out of matching and evidence you marked Ignore",
+)
+
+AI_WRITING_FEATURES = {
+    "cover_letter": {"action": "Generating a cover letter", "candidate": True, "job": "full",
+                     "storage": "Saved as a new version of this application's cover letter. Earlier versions and your edits are kept."},
+    "materials": {"action": "Generating a cover letter and tips", "candidate": True, "job": "full",
+                  "storage": "Shown here only. Nothing is saved."},
+    "form_answers": {"action": "Drafting form answers", "candidate": True, "job": "full",
+                     "storage": "Shown for you to review. Nothing is saved until you save it."},
+    "practice_questions": {"action": "Suggesting practice questions", "candidate": True, "job": "full",
+                           "storage": "Added to your practice questions. Existing questions and answers stay as they are."},
+    "thank_you": {"action": "Drafting a thank-you note", "candidate": False, "job": "title",
+                  "storage": "Shown as a draft only. It is not saved and never sent."},
+    "summary": {"action": "Suggesting a summary", "candidate": True, "job": None,
+                "storage": "A suggestion only. Your summary does not change until you save it."},
+}
 
 
-def run_match_analysis(profile, title, company, description):
+def ai_request_for(feature, profile, application=None, interview_type="", draft="", categories=None):
     """
-    One AI match analysis (Phase 3B): the request separates rules from
-    the untrusted posting and candidate data, the answer is validated
-    strictly (services/ai_service.py) and its claims are checked against
-    the evidence (services/analysis_checks.py).
-
-    Returns (analysis, checks). On failure analysis["analysis_failed"] is
-    True and checks is None - never saved, never a score. Not retried.
+    Exactly what one AI writing request would send (inputs), the privacy
+    preparation it used and its consent key. No AI call.
     """
-    analysis = analyze_resume_and_job(
-        resume_text_for_ai(profile),
-        description,
-        job_title=title,
-        company=company,
-    )
+    spec = AI_WRITING_FEATURES[feature]
+    inputs = {"feature": feature}
+    prepared = None
+    if spec["candidate"]:
+        if feature == "summary":
+            prepared = prepared_candidate(profile, draft=draft, headline=(profile or {}).get("headline") or "")
+            inputs.update(candidate=prepared["text"], draft=prepared["draft"], headline=prepared["headline"])
+        else:
+            prepared = prepared_candidate(profile)
+            inputs["candidate"] = prepared["text"]
+    if application is not None and spec["job"]:
+        inputs["job"] = {"title": application.get("title") or "", "company": application.get("company") or ""}
+        if spec["job"] == "full":
+            inputs["job"]["description"] = application.get("description") or ""
+    if interview_type:
+        inputs["interview_type"] = interview_type
+    if categories:
+        inputs["categories"] = list(categories)
+    key = hashlib.sha256(json.dumps(inputs, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()[:20]
+    return {"feature": feature, "inputs": inputs, "prepared": prepared, "consent_key": key}
 
-    if analysis.get("analysis_failed"):
-        return analysis, None
 
-    return verify_analysis(analysis, profile, title, description)
+def describe_ai_request(request):
+    """What the confirmation dialog shows: counts and kinds, never the text itself."""
+    feature, inputs, prepared = request["feature"], request["inputs"], request["prepared"]
+    spec = AI_WRITING_FEATURES[feature]
+    sent = []
+    if "candidate" in inputs:
+        sent.append("Your resume text and profile facts, without your name, contact details, location or links")
+    if feature == "summary":
+        sent.append("Your summary draft (also if it is not saved yet)")
+    if "job" in inputs:
+        sent.append("This job's title, company and description" if "description" in inputs["job"]
+                    else "This job's title and company")
+    if "interview_type" in inputs:
+        sent.append("The interview type (not the round name)")
+    privacy = None
+    if prepared is not None:
+        removed = prepared["removed"]
+        left, ignored = removed["skills_left_out"], removed["items_ignored"]
+        parts = []
+        if left:
+            parts.append(f"{left} skill{'s' if left != 1 else ''} you left out")
+        if ignored:
+            parts.append(f"{ignored} evidence item{'s' if ignored != 1 else ''} you marked Ignore")
+        privacy = {"skills_left_out": left, "items_ignored": ignored,
+                   "text": (f"Taken out before sending: {' and '.join(parts)}. The AI is not told what was taken out."
+                            if parts else "Skills you leave out of matching and evidence you mark Ignore are taken out "
+                                          "before sending. You have none at the moment.")}
+    return {"feature": feature, "requests": 1, "retried_automatically": False,
+            "cost": "Uses AI credits: one request when you press Send. It is not retried automatically. Cancel sends nothing.",
+            "sent": sent, "never_sent": list(AI_NEVER_SENT) if prepared is not None else
+            ["Anything from your resume or profile", *AI_NEVER_SENT[2:4]],
+            "privacy": privacy, "storage": spec["storage"], "consent_key": request["consent_key"]}
 
 
-def system_status_for(analysis, checks):
-    """The recommendation status for a checked analysis (match_policy)."""
-    return match_policy.recommendation_status(
-        analysis.get("match_score"),
-        reliable=checks["reliable"],
-        needs_review=checks["injection_suspected"],
-    )
+def require_ai_consent(consent, request):
+    """400 without a consent key, 409 when what would be sent changed since the dialog (nothing is sent)."""
+    if not consent:
+        raise BadRequestError("Review what would be sent and confirm it first. Nothing was sent.",
+                              code="consent_required", details=[{"request": describe_ai_request(request)}])
+    if consent != request["consent_key"]:
+        raise ConflictError("What would be sent has changed since you confirmed (your profile, your privacy "
+                            "choices or this job changed). Review it and confirm again. Nothing was sent.",
+                            code="consent_outdated", details=[{"request": describe_ai_request(request)}])
+
+
+def ai_result_still_current(request, rebuild):
+    """
+    After the AI answered: the answer belongs to what was sent. If the
+    record was removed, or the profile, privacy choices or job changed
+    while it ran, the answer is not used or saved (409).
+    """
+    message = ("{what} while the AI was answering, so the answer was not used or saved. The request may still "
+               "count as used. Nothing was sent again.")
+    try:
+        now = rebuild()
+    except ApiError:
+        raise ConflictError(message.format(what="Something this request used was removed or changed"),
+                            code="ai_result_discarded")
+    if now["consent_key"] != request["consent_key"]:
+        raise ConflictError(message.format(what="Your profile, your privacy choices or this job changed"),
+                            code="ai_result_discarded")
 
 
 def require_notification_email():
@@ -1061,6 +1115,43 @@ def change_matching_exclusion(body: MatchingExclusionChange, expected_version: i
     }
 
 
+@app.post("/ai/requests/preview")
+def preview_ai_request(body: AiRequestPreview):
+    """
+    Phase 3G.1: what one AI writing request would send, the privacy
+    choices applied to it and where the result goes - for the confirmation
+    dialog. Never calls the AI and costs nothing. The returned consent_key
+    must be passed back (consent=...) with the request itself; if anything
+    that would be sent changes in between, the request is refused with
+    409 consent_outdated and nothing is sent.
+    """
+    feature = body.feature
+    if feature not in AI_WRITING_FEATURES:
+        raise ValidationFailedError("Unknown AI feature.", code="invalid_feature")
+    if feature == "summary":
+        profile = load_candidate_profile()
+        if profile is None:
+            raise NotFoundError("No profile yet. Add your details or upload a resume first.", code="profile_not_found")
+        return {"request": describe_ai_request(ai_request_for("summary", profile, draft=body.text or ""))}
+    if feature == "thank_you":
+        if body.round_id is None:
+            raise ValidationFailedError("Choose the interview the note is for.", code="round_required")
+        item, application = require_round(body.round_id)
+        request = ai_request_for("thank_you", None, application,
+                                 interview_type=INTERVIEW_TYPE_LABELS.get(item["interview_type"], ""))
+        return {"request": describe_ai_request(request)}
+    if body.application_id is None:
+        raise ValidationFailedError("Choose the application first.", code="application_required")
+    application = require_application(body.application_id)
+    profile = require_candidate_profile()
+    if feature == "practice_questions":
+        categories, interview_type = question_request_inputs(body.application_id, body.categories, body.round_id)
+        request = ai_request_for(feature, profile, application, interview_type=interview_type, categories=categories)
+    else:
+        request = ai_request_for(feature, profile, application)
+    return {"request": describe_ai_request(request)}
+
+
 @app.post("/profile/summary/suggest")
 def suggest_summary(body: SummarySuggestionRequest = Body(default=SummarySuggestionRequest())):
     """
@@ -1084,17 +1175,19 @@ def suggest_summary(body: SummarySuggestionRequest = Body(default=SummarySuggest
             code="profile_not_found",
         )
 
-    candidate_text = candidate_text_for_ai(saved)
-    draft = redact_personal_details(body.text or "", private_values_for_ai(saved))
+    request = ai_request_for("summary", saved, draft=body.text or "")
+    candidate_text, draft = request["inputs"]["candidate"], request["inputs"]["draft"]
 
     if not candidate_text.strip() and not draft.strip():
         raise BadRequestError(
             "Add some education, skills, experience or projects first, so the suggestion has facts to use.",
             code="not_enough_profile",
         )
+    require_ai_consent(body.consent, request)
 
     with one_interview_request(("summary", 0)):
-        result = suggest_profile_summary(candidate_text, draft, saved.get("headline") or "")
+        result = suggest_profile_summary(candidate_text, draft, request["inputs"]["headline"])
+    ai_result_still_current(request, lambda: ai_request_for("summary", load_candidate_profile(), draft=body.text or ""))
 
     if result.get("error"):
         raise ai_response_unusable()
@@ -1253,27 +1346,32 @@ def get_application_analysis(application_id: int):
 
 
 @app.post("/applications/{application_id}/generate-materials")
-def generate_application_materials_endpoint(application_id: int, confirm: bool = False):
+def generate_application_materials_endpoint(application_id: int, confirm: bool = False, consent: Optional[str] = None):
     """
     Uses AI credits: one request, only with confirm=true (Phase 3G; earlier
-    callers that sent no confirmation now get 400 and nothing is sent). The
-    result is returned only - nothing is stored.
+    callers that sent no confirmation now get 400 and nothing is sent) and
+    the consent key from the preview (Phase 3G.1). The result is returned
+    only - nothing is stored.
     """
     application = require_application(application_id)
     require_paid_confirmation(confirm, "Generating a cover letter and tips")
     saved_profile = require_candidate_profile()
+    request = ai_request_for("materials", saved_profile, application)
+    require_ai_consent(consent, request)
 
     with one_paid_request(("materials", application_id)):
         materials = require_usable_ai_result(
             generate_application_materials(
-                resume_text=resume_text_for_ai(saved_profile),
+                resume_text=request["inputs"]["candidate"],
                 job_title=application["title"],
                 company=application["company"],
                 job_description=application["description"],
             )
         )
+    ai_result_still_current(request, lambda: ai_request_for("materials", require_candidate_profile(),
+                                                            require_application(application_id)))
 
-    materials, claim_warnings = guarded_materials(materials, saved_profile, application)
+    materials, claim_warnings = guarded_materials(materials, saved_profile, application, request["inputs"]["candidate"])
     # e.g. sign the cover letter with the saved name - done here,
     # after the AI call, so the AI never saw it.
     materials = restore_personal_details(materials, saved_profile)
@@ -1289,47 +1387,35 @@ def generate_application_materials_endpoint(application_id: int, confirm: bool =
 
 
 
-@app.post("/applications/{application_id}/interview-prep", deprecated=True)
-def generate_interview_prep(application_id: int, response: Response, confirm: bool = False):
-    """
-    Deprecated (Phase 2G): the older one-shot AI interview preparation.
-    The app no longer calls it - the interview preparation workspace
-    (GET /applications/{id}/interview-prep and the interview-questions
-    endpoints) replaced it. Kept, unchanged, for any local script that
-    may still call it; marked deprecated in the API docs and with a
-    Deprecation header. Since Phase 3B its answer goes through the same
-    claim and privacy guard as the other AI features. Removal: see
-    docs/PHASE3B_RELIABILITY.md (legacy endpoints).
-    """
-    response.headers["Deprecation"] = "true"
-    response.headers["Link"] = '</applications/{id}/interview-prep>; rel="successor-version"'
-    application = require_application(application_id)
-    # Phase 3G: a paid request, so it needs confirm=true like every other one.
-    require_paid_confirmation(confirm, "The old one-shot interview preparation")
-    saved_profile = require_candidate_profile()
+# ---------------------------------------------------------------------------
+# Phase 3G.1: retired endpoints. Each was deprecated, no page has called it
+# since Phase 3F (or 2G), and each spent AI credits. They are kept as
+# guarded routes so an old local script gets a clear answer instead of a
+# bare 404: 410 Gone, the replacement named, nothing read, nothing sent to
+# the AI, nothing changed. Saved analyses from the old endpoints stay
+# readable (read-only) everywhere they were shown. docs/MIGRATIONS.md and
+# docs/PHASE3G1_PRIVACY.md describe the retirement.
+# ---------------------------------------------------------------------------
 
-    with one_paid_request(("interview-prep", application_id)):
-        preparation = require_usable_ai_result(
-            generate_interview_preparation(
-                resume_text=resume_text_for_ai(saved_profile),
-                job_title=application["title"],
-                company=application["company"],
-                job_description=application["description"],
-            )
-        )
+RETIRED_ENDPOINTS = {
+    "reanalyze": ("The one-step AI job analysis was retired in Phase 3G.1. Use the local match on the job's details "
+                  "(no AI) and, if you want it, the optional AI career insights there. Saved analyses are still shown."),
+    "ai-match": ("The one-step AI match of a pasted posting was retired in Phase 3G.1. Add the job to Discover to see "
+                 "its local match (no AI) and the optional AI career insights."),
+    "interview-prep": ("The one-shot AI interview preparation was retired in Phase 3G.1. Use the interview "
+                       "preparation workspace: practice questions (optional AI) and the checklist."),
+}
 
-    # Phase 3B: the same claim and privacy protections as every other AI
-    # feature (until then the AI's lists were returned as they came).
-    preparation, warnings = guarded_interview_preparation(preparation, saved_profile, application)
 
-    return {
-        "message": "Interview preparation generated successfully",
-        "warnings": warnings,
-        "application_id": application_id,
-        "title": application["title"],
-        "company": application["company"],
-        "preparation": preparation,
-    }
+def retired_endpoint(name, response):
+    raise GoneError(RETIRED_ENDPOINTS[name] + " Nothing was sent to the AI and nothing changed.",
+                    details=[{"retired": name, "since": "3G.1"}])
+
+
+@app.post("/applications/{application_id}/interview-prep", deprecated=True, status_code=410)
+def generate_interview_prep(application_id: int, response: Response):
+    """Retired in Phase 3G.1 (410 Gone, nothing sent). The interview preparation workspace replaces it."""
+    retired_endpoint("interview-prep", response)
 
 
 
@@ -1337,8 +1423,8 @@ FORM_ASSISTANCE_STATUSES = NOT_SUBMITTED_STATUSES  # Saved, Preparing
 
 
 @app.post("/applications/{application_id}/form-assistance")
-def generate_form_assistance(application_id: int, confirm: bool = False):
-    """Uses AI credits: one request, only with confirm=true (Phase 3G)."""
+def generate_form_assistance(application_id: int, confirm: bool = False, consent: Optional[str] = None):
+    """Uses AI credits: one request, only with confirm=true (Phase 3G) and the preview's consent key (Phase 3G.1)."""
     application = require_application(application_id)
 
     # Checked before anything else, so no AI request is ever made for
@@ -1353,18 +1439,22 @@ def generate_form_assistance(application_id: int, confirm: bool = False):
 
     require_paid_confirmation(confirm, "Drafting form answers")
     saved_profile = require_candidate_profile()
+    request = ai_request_for("form_answers", saved_profile, application)
+    require_ai_consent(consent, request)
 
     with one_paid_request(("form-assistance", application_id)):
         answers = require_usable_ai_result(
             generate_application_form_answers(
-                resume_text=resume_text_for_ai(saved_profile),
+                resume_text=request["inputs"]["candidate"],
                 job_title=application["title"],
                 company=application["company"],
                 job_description=application["description"],
             )
         )
+    ai_result_still_current(request, lambda: ai_request_for("form_answers", require_candidate_profile(),
+                                                            require_application(application_id)))
 
-    answers, claim_warnings = guarded_form_answers(answers, saved_profile, application)
+    answers, claim_warnings = guarded_form_answers(answers, saved_profile, application, request["inputs"]["candidate"])
     answers = restore_personal_details(answers, saved_profile)
     contact_fields, missing_contact_fields = contact_fields_for_forms(
         saved_profile
@@ -1777,7 +1867,7 @@ def delete_application_document(application_id: int, document_id: int, confirm: 
 
 @app.post("/applications/{application_id}/documents/generate-cover-letter")
 def generate_cover_letter_document(application_id: int, body: GenerateCoverLetter = Body(default=GenerateCoverLetter()),
-                                   confirm: bool = False):
+                                   confirm: bool = False, consent: Optional[str] = None):
     """
     Uses AI credits: one request, only when the user presses the button.
     The result is stored as a NEW version (cover letter and resume
@@ -1788,6 +1878,8 @@ def generate_cover_letter_document(application_id: int, body: GenerateCoverLette
     require_preparation_open(application, "generate a cover letter")
     require_paid_confirmation(confirm, "Generating a cover letter")
     saved_profile = require_candidate_profile()
+    request = ai_request_for("cover_letter", saved_profile, application)
+    require_ai_consent(consent, request)
 
     existing = {document["doc_type"]: document for document in materials_db.list_documents(application_id)}
     letter = existing.get("cover_letter")
@@ -1806,15 +1898,19 @@ def generate_cover_letter_document(application_id: int, body: GenerateCoverLette
     try:
         materials = require_usable_ai_result(
             generate_application_materials(
-                resume_text=resume_text_for_ai(saved_profile),
+                resume_text=request["inputs"]["candidate"],
                 job_title=application["title"],
                 company=application["company"],
                 job_description=application["description"],
             )
         )
+        # Phase 3G.1: not stored if the application, the profile or the
+        # privacy choices changed while the AI was answering.
+        ai_result_still_current(request, lambda: ai_request_for("cover_letter", require_candidate_profile(),
+                                                                require_application(application_id)))
         # Personal claims the profile does not support are removed before
         # anything is stored.
-        materials, claim_warnings = guarded_materials(materials, saved_profile, application)
+        materials, claim_warnings = guarded_materials(materials, saved_profile, application, request["inputs"]["candidate"])
         # Contact details and the signature are filled in here, locally -
         # the AI only ever saw placeholders.
         materials = restore_personal_details(materials, saved_profile)
@@ -1836,7 +1932,8 @@ def generate_cover_letter_document(application_id: int, body: GenerateCoverLette
                 clean_content("resume_suggestions", "\n".join(suggestions)),
             ))
 
-        fingerprints = {"profile": profile_fingerprint(saved_profile), "job": job_fingerprint(application)}
+        fingerprints = {"profile": profile_fingerprint(saved_profile), "job": job_fingerprint(application),
+                        "privacy": privacy_fingerprint(saved_profile)}
         saved = materials_db.save_generated(
             application_id, items, fingerprints,
             expected_revisions={"cover_letter": letter["revision"] if letter and body.expected_revision is not None else None},
@@ -2238,94 +2335,10 @@ def delete_all_career_insights(confirm: bool = False):
     return {"deleted": deleted}
 
 
-@app.post("/discovered-jobs/{job_id}/reanalyze", deprecated=True)
-def reanalyze_discovered_job(job_id: int, force: bool = False, confirm: bool = False):
-    """
-    Deprecated (Phase 3F, Decision 3): the old one-step AI analysis. No page
-    calls it any more - optional AI career insights replace it - but it
-    keeps working, unchanged, for compatibility until its consumers and
-    any migration are checked. Saved analyses stay readable everywhere.
-    """
-    job = require_discovered_job(job_id)
-    # Phase 3G: no page calls it; an unconfirmed legacy call sends nothing.
-    require_paid_confirmation(confirm, "The old one-step AI analysis")
-    profile = require_candidate_profile()
-
-    context = analysis_context(profile)
-
-    # Not enough information in the posting: no AI call, nothing changed.
-    quality = description_quality(job["title"], job["description"])
-
-    if not quality["sufficient"]:
-        raise insufficient_description(quality)
-
-    # The saved analysis already matches this resume, profile, job
-    # description and matching rules: return it instead of paying for
-    # the same AI call.
-    if not force and is_current_analysis(
-        job, **{k: v for k, v in context.items() if k != "preferences"}
-    ):
-        return {
-            "message": (
-                "This analysis is already up to date for your current "
-                "resume, profile and this job description."
-            ),
-            "reused_saved_analysis": True,
-            "job": {**describe_saved_job(job_id, context), "local_match": saved_job_match_detail(job_id)},
-        }
-
-    with one_job_analysis(job_id):
-        # What this request read; a newer analysis saved meanwhile (other
-        # tab) is never replaced by this one.
-        revision = job["analysis_revision"]
-        analysis, checks = run_match_analysis(
-            profile, job["title"], job["company"], job["description"],
-        )
-
-        # A failed or invalid AI answer raises 502 and does NOT touch the
-        # job at all: analysis, score, status and notes stay as they are.
-        if analysis.get("analysis_failed"):
-            raise ai_response_unusable()
-
-        # Claims the candidate's evidence does not support: never replace
-        # a complete analysis with it (nothing is written).
-        if not checks["reliable"] and analysis_status(job) == ANALYSIS_COMPLETE:
-            raise ExternalServiceError(
-                "Some claims in the new AI answer could not be verified "
-                "against your profile, so your previous analysis was kept. "
-                "You can try again later.",
-                code="ai_claims_unverified",
-            )
-
-        try:
-            update_discovered_job_analysis(
-                job_id=job_id,
-                expected_revision=revision,
-                # Recommendation recalculated (Discovered / Review / Low
-                # match / Needs review); a status the user chose is kept.
-                system_status=system_status_for(analysis, checks),
-                **analysis_columns(
-                    analysis,
-                    profile["resume_text"],
-                    job["description"],
-                    profile_hash=context["profile_hash"],
-                    checks=checks,
-                ),
-            )
-        except AnalysisConflict:
-            raise ConflictError(
-                "This job was analyzed again in another tab or window "
-                "while this request was running. The newer analysis was kept.",
-                code="analysis_conflict",
-            )
-
-    return {
-        "message": "Job reanalyzed successfully",
-        "reused_saved_analysis": False,
-        # The local match does not depend on the AI answer; it is sent
-        # back so the page keeps showing it.
-        "job": {**describe_saved_job(job_id, context), "local_match": saved_job_match_detail(job_id)},
-    }
+@app.post("/discovered-jobs/{job_id}/reanalyze", deprecated=True, status_code=410)
+def reanalyze_discovered_job(job_id: int, response: Response):
+    """Retired in Phase 3G.1 (410 Gone, nothing sent). Local matching and AI career insights replace it."""
+    retired_endpoint("reanalyze", response)
 
 
 # The largest resume upload accepted (checked on the server).
@@ -2436,52 +2449,10 @@ def upload_resume(
     }
 
 
-@app.post("/ai-match", deprecated=True)
-def ai_match(job: Job, confirm: bool = False):
-    """
-    Deprecated (Phase 3F, Decision 3): the old one-step AI match of a
-    pasted posting. No page calls it - matching is local and optional AI
-    career insights replace it - but it keeps working, unchanged, until
-    its consumers are checked.
-    """
-    # Phase 3G: no page calls it; an unconfirmed legacy call sends nothing.
-    require_paid_confirmation(confirm, "The old one-step AI match")
-    saved_profile = require_candidate_profile()
-
-    quality = description_quality(job.title, job.description)
-
-    if not quality["sufficient"]:
-        raise insufficient_description(quality)
-
-    with one_paid_request(("ai-match",)):
-        analysis, checks = run_match_analysis(
-            saved_profile, job.title, job.company, job.description,
-        )
-    ai_analysis = require_usable_ai_result(analysis)
-
-    # No label for an analysis whose claims could not be verified.
-    category = (
-        match_policy.match_category(ai_analysis["match_score"])
-        if checks["reliable"]
-        else None
-    )
-
-    return {
-        "message": (
-            "AI job analysis completed successfully"
-        ),
-        "candidate": saved_profile["name"],
-        "job_title": job.title,
-        "company": job.company,
-        "profile": public_profile(saved_profile),
-        "ai_analysis": ai_analysis,
-        "analysis_checks": checks,
-        "match_category": category,
-        "match_label": match_policy.category_label(category),
-        "eligibility_statements": eligibility_statements(job.description),
-        # Read-only (Phase 3C): what the posting asks for, with quotes.
-        "requirements": extract_requirements(job.title, job.description),
-    }
+@app.post("/ai-match", deprecated=True, status_code=410)
+def ai_match(response: Response):
+    """Retired in Phase 3G.1 (410 Gone, nothing read or sent). Local matching and AI career insights replace it."""
+    retired_endpoint("ai-match", response)
 
 
 @app.get("/applications/summary")
@@ -3373,27 +3344,6 @@ def set_application_interview(
 _interview_generating = set()
 _interview_generating_lock = threading.Lock()
 
-# Jobs whose analysis is being made right now (one request per job).
-_analysis_running = set()
-_analysis_running_lock = threading.Lock()
-
-
-@contextmanager
-def one_job_analysis(job_id):
-    with _analysis_running_lock:
-        if job_id in _analysis_running:
-            raise ConflictError(
-                "This job is already being analyzed. Wait for it to finish.",
-                code="analysis_in_progress",
-            )
-        _analysis_running.add(job_id)
-
-    try:
-        yield
-    finally:
-        with _analysis_running_lock:
-            _analysis_running.discard(job_id)
-
 INTERVIEW_TYPE_LABELS = {
     "phone_screen": "Phone screen",
     "video": "Video call",
@@ -3876,9 +3826,28 @@ def one_interview_request(key):
             _interview_generating.discard(key)
 
 
+def question_request_inputs(application_id, requested_categories, round_id):
+    """The categories and the interview type (a fixed label, never the round name) a question request uses."""
+    categories = list(dict.fromkeys(requested_categories or interview_rules.QUESTION_CATEGORIES))
+
+    if not set(categories) <= set(interview_rules.QUESTION_CATEGORIES):
+        raise ValidationFailedError("Unknown question category.", code="invalid_category")
+
+    interview_type = ""
+
+    if round_id is not None:
+        item, owner = require_round(round_id)
+        if owner["id"] != application_id:
+            raise NotFoundError("This interview does not belong to this application.", code="interview_not_found")
+        # Only the type (a fixed label) - never the free-text round name,
+        # notes, links or interviewer details.
+        interview_type = INTERVIEW_TYPE_LABELS.get(item["interview_type"], "")
+    return categories, interview_type
+
+
 @app.post("/applications/{application_id}/interview-questions/generate")
 def generate_interview_questions_endpoint(application_id: int, body: GenerateQuestions = Body(default=GenerateQuestions()),
-                                         confirm: bool = False):
+                                         confirm: bool = False, consent: Optional[str] = None):
     """
     Uses AI credits: one request, only when the user confirms. New
     questions are ADDED; existing questions and every saved answer stay
@@ -3887,23 +3856,13 @@ def generate_interview_questions_endpoint(application_id: int, body: GenerateQue
     application = require_application(application_id)
     require_interview_allowed(application, "prepare for an interview")
     require_paid_confirmation(confirm, "Suggesting practice questions")
-    categories = list(dict.fromkeys(body.categories or interview_rules.QUESTION_CATEGORIES))
-
-    if not set(categories) <= set(interview_rules.QUESTION_CATEGORIES):
-        raise ValidationFailedError("Unknown question category.", code="invalid_category")
-
-    interview_type = ""
-
-    if body.round_id is not None:
-        item, owner = require_round(body.round_id)
-        if owner["id"] != application_id:
-            raise NotFoundError("This interview does not belong to this application.", code="interview_not_found")
-        # Only the type (a fixed label) - never the free-text round name,
-        # notes, links or interviewer details.
-        interview_type = INTERVIEW_TYPE_LABELS.get(item["interview_type"], "")
+    categories, interview_type = question_request_inputs(application_id, body.categories, body.round_id)
 
     saved_profile = require_candidate_profile()
-    candidate_text = resume_text_for_ai(saved_profile)
+    request = ai_request_for("practice_questions", saved_profile, application, interview_type=interview_type,
+                             categories=categories)
+    require_ai_consent(consent, request)
+    candidate_text = request["inputs"]["candidate"]
 
     with one_interview_request(("questions", application_id)):
         result = generate_interview_questions(
@@ -3917,6 +3876,9 @@ def generate_interview_questions_endpoint(application_id: int, body: GenerateQue
 
         if result.get("error"):
             raise ai_response_unusable()
+        ai_result_still_current(request, lambda: ai_request_for(
+            "practice_questions", require_candidate_profile(), require_application(application_id),
+            interview_type=interview_type, categories=categories))
 
         questions, dropped = interview_rules.sanitize_generated_questions(
             result, candidate_text, categories, context_text=job_context_text(application),
@@ -3940,7 +3902,7 @@ def generate_interview_questions_endpoint(application_id: int, body: GenerateQue
 
 
 @app.post("/interviews/{round_id}/thank-you/generate")
-def generate_thank_you_endpoint(round_id: int, confirm: bool = False):
+def generate_thank_you_endpoint(round_id: int, confirm: bool = False, consent: Optional[str] = None):
     """
     Uses AI credits. Returns a draft only - it is not stored and never
     sent. Only the job title, company and interview type are used.
@@ -3948,13 +3910,18 @@ def generate_thank_you_endpoint(round_id: int, confirm: bool = False):
     item, application = require_round(round_id)
     require_interview_allowed(application, "draft a thank-you note")
     require_paid_confirmation(confirm, "Drafting a thank-you note")
+    interview_type = INTERVIEW_TYPE_LABELS.get(item["interview_type"], "")
+    request = ai_request_for("thank_you", None, application, interview_type=interview_type)
+    require_ai_consent(consent, request)
 
     with one_interview_request(("thank-you", round_id)):
         result = generate_thank_you_note(
             job_title=application["title"],
             company=application["company"],
-            interview_type=INTERVIEW_TYPE_LABELS.get(item["interview_type"], ""),
+            interview_type=interview_type,
         )
+    ai_result_still_current(request, lambda: ai_request_for("thank_you", None, require_round(round_id)[1],
+                                                            interview_type=interview_type))
 
     if result.get("error"):
         raise ai_response_unusable()

@@ -38,6 +38,8 @@ import Section from "../discover/DetailSection";
 import JobDescription from "../discover/JobDescription";
 import Button from "../ui/Button";
 import ConfirmDialog from "../ui/ConfirmDialog";
+import AiConfirmDialog from "../interviewPrep/AiConfirmDialog";
+import { AI_FEATURES } from "../../aiRequest";
 import StatusBadge from "../ui/StatusBadge";
 import ApplicationAnalysis from "./ApplicationAnalysis";
 import ApplicationNextAction from "./ApplicationNextAction";
@@ -225,10 +227,10 @@ function ApplicationDetailsDrawer({
 
   // Phase 3G: paid, so only after the confirmation dialog (it used to send
   // on the first click).
-  const generateMaterials = async () => {
+  const generateMaterials = async (consent) => {
     setMaterialsConfirm(false);
     setMaterialsState({ busy: true, error: "" });
-    const result = await onGenerateMaterials(application);
+    const result = await onGenerateMaterials(application, consent);
     setMaterialsState({ busy: false, error: result.ok ? "" : result.error || "Another change to this application is still running." });
   };
 
@@ -590,10 +592,11 @@ function ApplicationDetailsDrawer({
         </div>
       </div>
 
-      <ConfirmDialog
+      <AiConfirmDialog
         open={materialsConfirm}
         title={materials ? "Generate the cover letter and tips again?" : "Generate a cover letter and tips?"}
-        message="Uses AI credits: one request when you press Send. It is not retried automatically, and Cancel sends nothing. Your resume text (without your name, contact details or job preferences) and this job's title, company and description are sent. The result is shown here only and is not saved."
+        purpose="Drafts a cover letter and resume tips for this job."
+        preview={{ feature: AI_FEATURES.MATERIALS, application_id: application.id }}
         confirmLabel="Send one request"
         onConfirm={generateMaterials}
         onCancel={() => setMaterialsConfirm(false)}

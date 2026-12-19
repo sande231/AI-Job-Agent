@@ -237,8 +237,12 @@ def test_the_ai_never_sees_evidence_quotes_or_review_choices(client):
     before = candidate_text_for_ai(load_candidate_profile())
     review(client, "skill:kubernetes", "ignored")
     after = candidate_text_for_ai(load_candidate_profile())
-    assert after == before
+    # Phase 3G.1: ignored evidence is not sent (until 3G.1 the text was
+    # unchanged); everything else is, and the choice itself is never named.
+    assert "Kubernetes" in before and "Kubernetes" not in after
+    assert after == before.replace("Kubernetes Docker", "Docker").replace(", Kubernetes", "").replace("Kubernetes, ", "")
     assert "evidence_review" not in after and "Only in a keyword list" not in after
+    assert "ignored" not in after.lower() and "Ignore" not in after
 
 
 def test_upload_proposes_records_with_details_and_skips_interests(client):

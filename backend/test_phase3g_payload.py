@@ -11,10 +11,9 @@ httpx2 transport; nothing goes over the network, the base URL is .invalid).
   employers and schools and contact details are not sent; the same skill
   named by the PUBLIC posting is still in the posting text (a posting
   mention, not a claim about the candidate).
-- The other writing features follow their own contract (redacted resume
-  text and confirmed profile facts): matching exclusions and ignored
-  evidence are NOT applied to them. Tested as the documented limit, so
-  no page or document can imply otherwise.
+- The other writing features (Phase 3G.1): matching exclusions and
+  ignored evidence are applied to them too (until 3G.1 they were not -
+  the documented limit then).
 - Logs, error responses, stored output and deletion carry no sensitive
   value and no rejected AI text; a deleted insight is overwritten in the
   database file (SQLite secure_delete).
@@ -188,8 +187,13 @@ def sent_payload(body):
     return json.loads(message[message.index("{"):])
 
 
-def test_other_writing_features_do_not_apply_matching_exclusions(prepared, wire):
-    """The documented limit: exclusions and ignored evidence are matching and insights choices only."""
+def test_writing_features_apply_matching_exclusions_and_ignored_evidence(prepared, wire):
+    """
+    Phase 3G (the documented limit then): the writing features sent the
+    excluded skill and the ignored project line. Phase 3G.1: the same
+    privacy preparation applies to every AI feature, so neither is in the
+    candidate part of the request; the posting still names both.
+    """
     client, _ = prepared
     application = client.post("/applications", json={"company": "Example Labs Co", "title": "Research Tools Intern",
                                                       "status": "Preparing", "description": POSTING_3G})
@@ -198,10 +202,21 @@ def test_other_writing_features_do_not_apply_matching_exclusions(prepared, wire)
     w = wire({"cover_letter": "Dear team, [Name]", "resume_suggestions": [], "talking_points": []})
     client.post(f"/applications/{application_id}/documents/generate-cover-letter?confirm=true", json={})
     assert len(w.bodies) == 1
-    sent = w.bodies[0].decode("utf-8")
-    # The redacted resume text still carries the excluded skill and the ignored project's line...
-    assert "Scala" in sent and "Kestrel Tracker" in sent
-    # ...but never contact details or work authorization.
+    sent = json.dumps(json.loads(w.bodies[0]), ensure_ascii=False)
+    prompt = json.loads(w.bodies[0])["input"]
+    prompt = prompt if isinstance(prompt, str) else json.dumps(prompt, ensure_ascii=False)
+    assert POSTING_3G in prompt  # the posting is sent as it is: it may name the excluded skill
+    candidate_part = prompt.replace(POSTING_3G, "")
+    # The excluded skill is nowhere in the candidate part; the ignored
+    # project sentence no longer names Rust, while Rust's other evidence
+    # (the skills list) is still sent.
+    assert "Scala" not in candidate_part
+    assert "Built a Rust" not in candidate_part and "Kestrel Tracker" in candidate_part
+    assert "Rust" in candidate_part
+    # Nothing tells the AI what was taken out.
+    for word in ("left out", "exclud", "ignored", "Do not claim these skills"):
+        assert word not in candidate_part, word
+    # ...and never contact details or work authorization.
     for value in ("Marlow", "example.com", "010-3344", "Bellwether"):
         assert value not in sent, value
 

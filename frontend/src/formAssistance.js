@@ -1,3 +1,5 @@
+import { withConsent } from "./aiRequest.js";
+
 // Form answer drafts: field definitions and the AI reply handling used
 // by the preparation workspace (answers.js, AnswersSection,
 // PrivateQuestionsSection). The original Form Assistance panel that
@@ -218,8 +220,8 @@ export async function copyText(text, clipboard = globalThis.navigator?.clipboard
 
 // Only after an explicit click. No request body: the user's own
 // (sensitive) answers are never sent to the backend or the AI.
-export function requestAiDrafts(api, applicationId) {
-  return api(`/applications/${applicationId}/form-assistance?confirm=true`, {
+export function requestAiDrafts(api, applicationId, consent) {
+  return api(withConsent(`/applications/${applicationId}/form-assistance?confirm=true`, consent), {
     method: "POST",
   });
 }

@@ -1,7 +1,8 @@
 import { useId, useState } from "react";
 import { AlertTriangle, ChevronsDownUp, ChevronsUpDown, ListPlus, MessageSquarePlus, Play, Sparkles } from "lucide-react";
 
-import { AI_NOT_SENT, AI_SENT, CATEGORY_LABELS, LIMITS, askStats, draftChanged, questionStats, questionsFor, sortAskQuestions } from "../../interviewPrep";
+import { AI_FEATURES } from "../../aiRequest";
+import { CATEGORY_LABELS, LIMITS, askStats, draftChanged, questionStats, questionsFor, sortAskQuestions } from "../../interviewPrep";
 import Button from "../ui/Button";
 import EmptyState from "../ui/EmptyState";
 import PrepSection from "../preparation/PrepSection";
@@ -75,9 +76,9 @@ function QuestionsSection({ id, title, description, categories, prep, drafts, on
     }
   };
 
-  const generate = async () => {
+  const generate = async (consent) => {
     setAiError("");
-    const result = await prep.generate(categories, roundId);
+    const result = await prep.generate(categories, roundId, consent);
     if (result.ok) {
       setAiOpen(false);
       const { added, skipped, dropped } = result.data;
@@ -257,8 +258,7 @@ function QuestionsSection({ id, title, description, categories, prep, drafts, on
         open={aiOpen}
         title="Suggest practice questions with AI?"
         purpose={`Suggests up to 4 likely ${categories.map((category) => CATEGORY_LABELS[category].toLowerCase()).join(", ")} questions for this job, with hints and example answers to adapt.`}
-        sent={AI_SENT}
-        notSent={AI_NOT_SENT}
+        preview={{ feature: AI_FEATURES.PRACTICE_QUESTIONS, application_id: prep.data.application?.id, round_id: roundId || null, categories }}
         result="New questions are added to the list. Existing questions and every saved answer stay exactly as they are. If the AI fails, nothing is added."
         confirmLabel="Suggest questions"
         busy={prep.isPending("generate")}

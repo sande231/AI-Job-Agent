@@ -1130,6 +1130,37 @@
   color: var(--color-text-secondary);
 }
 
+/* Phase 3G.1: the shared AI request dialog - short lines first, the full
+   lists behind Details. */
+.ai-request-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.ai-request-line svg {
+  flex: none;
+  margin-top: 3px;
+}
+
+.ai-request-details summary {
+  min-height: 32px;
+  padding: 4px 0;
+  color: var(--color-primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ai-request-details[open] summary {
+  margin-bottom: var(--space-1);
+}
+
+.ai-request-details .iq-ai-lists {
+  margin-bottom: var(--space-1);
+}
+
 /* Practice mode */
 
 .iq-practice {

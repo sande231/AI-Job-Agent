@@ -345,19 +345,20 @@ def test_requirements_are_read_only_and_leave_score_and_lists_alone(client, monk
     assert {item["reason"] for item in requirements["ignored"]} == {"keyword_list", "negated"}
 
 
-def test_ai_match_returns_requirements_next_to_the_unchanged_analysis(client, monkeypatch):
+def test_a_pasted_posting_gets_its_requirements_without_the_ai(client, monkeypatch):
+    # Until Phase 3G.1 shown next to the /ai-match analysis; /ai-match is
+    # retired (410, no AI) and the same reading serves job details.
     upload(client, FULL_RESUME)
-    fake_ai(monkeypatch)
-    response = client.post("/ai-match?confirm=true", json={
-        "title": "Data Intern", "company": "Example Labs",
-        "description": "Required: Python, SQL. Experience with dashboards. Kubernetes is a plus.",
-    })
+    prompts = fake_ai(monkeypatch)
+    description = "Required: Python, SQL. Experience with dashboards. Kubernetes is a plus."
+    assert client.post("/ai-match?confirm=true", json={
+        "title": "Data Intern", "company": "Example Labs", "description": description}).status_code == 410
 
-    assert response.status_code == 200, response.text
-    body = response.json()
-    assert [item["skill"] for item in body["requirements"]["skills"]["required"]] == ["Python", "SQL"]
-    assert body["requirements"]["employment_type"]["value"] == "Internship"
-    assert "match_score" in body["ai_analysis"]
+    requirements = extract_requirements("Data Intern", description)
+
+    assert [item["skill"] for item in requirements["skills"]["required"]] == ["Python", "SQL"]
+    assert requirements["employment_type"]["value"] == "Internship"
+    assert prompts == []
 
 
 # ---------------------------------------------------------------- quotes

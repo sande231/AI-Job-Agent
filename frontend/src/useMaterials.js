@@ -1,3 +1,4 @@
+import { withConsent } from "./aiRequest.js";
 import { useCallback, useEffect, useState } from "react";
 
 import { apiRequest, getErrorMessage } from "./api";
@@ -67,9 +68,9 @@ export function useMaterials(applicationId, api = apiRequest) {
 
   const getDocument = (documentId) => api(`${base}/${documentId}`);
 
-  // Uses AI credits.
-  const generateCoverLetter = async (expectedRevision) => {
-    const data = await api(`${base}/generate-cover-letter?confirm=true`, {
+  // Uses AI credits: only with the confirmation dialog's consent key.
+  const generateCoverLetter = async (expectedRevision, consent) => {
+    const data = await api(withConsent(`${base}/generate-cover-letter?confirm=true`, consent), {
       method: "POST",
       body: expectedRevision ? { expected_revision: expectedRevision } : {},
     });
@@ -77,5 +78,5 @@ export function useMaterials(applicationId, api = apiRequest) {
     return data;
   };
 
-  return { ...state, reload, create, update, restore, remove, getDocument, generateCoverLetter };
+  return { ...state, applicationId, reload, create, update, restore, remove, getDocument, generateCoverLetter };
 }

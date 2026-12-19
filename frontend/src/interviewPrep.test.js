@@ -176,11 +176,23 @@ test("practice mode renders setup with an optional timer and no microphone", asy
 
 test("AI runs only from a confirmation that says what is sent", async () => {
   const Confirm = await compileComponent(here("components/interviewPrep/AiConfirmDialog.jsx"));
-  const html = renderToHtml(Confirm, { open: true, title: "Suggest?", purpose: "p", sent: ["Job title"], notSent: AI_NOT_SENT, result: "r", confirmLabel: "Go", busy: false, error: "", onConfirm: noop, onCancel: noop });
-  assert.match(html, /role="alertdialog"/);
-  assert.match(html, /Uses AI credits: one request, only now\./);
+  // Phase 3G.1: the lists come from the server's preview; until it has
+  // loaded the confirm button is disabled, so nothing can be sent unseen.
+  const loading = renderToHtml(Confirm, { open: true, title: "Suggest?", purpose: "p", preview: { feature: "practice_questions", application_id: 1 }, result: "r", confirmLabel: "Go", busy: false, error: "", onConfirm: noop, onCancel: noop });
+  assert.match(loading, /role="alertdialog"/);
+  assert.match(loading, /Uses AI credits: one request, only when you confirm\./);
+  assert.match(loading, /<button type="button" class="btn btn-primary btn-md" disabled="">/);
+  const request = { feature: "practice_questions", consent_key: "k1", sent: ["This job's title, company and description"], never_sent: AI_NOT_SENT,
+    privacy: { skills_left_out: 1, items_ignored: 0, text: "Taken out before sending: 1 skill you left out. The AI is not told what was taken out." },
+    storage: "Added to your practice questions." };
+  const html = renderToHtml(Confirm, { open: true, title: "Suggest?", purpose: "p", preview: { feature: "practice_questions", application_id: 1 }, errorRequest: request, result: "r", confirmLabel: "Go", busy: false, error: "", onConfirm: noop, onCancel: noop });
+  assert.match(html, /Not retried automatically\. Cancel sends nothing\./);
+  assert.match(html, /Taken out before sending: 1 skill you left out/);
+  assert.match(html, /Added to your practice questions\./);
+  assert.match(html, /<details class="ai-request-details"><summary>Details: what is sent and never sent<\/summary>/);
   assert.match(html, /Never sent/);
   assert.match(html, /Interview notes, round names, locations and meeting links/);
+  assert.doesNotMatch(html, /disabled=""/);
 
   const questions = code("components/interviewPrep/QuestionsSection.jsx");
   assert.equal((questions.match(/prep\.generate\(/g) || []).length, 1);

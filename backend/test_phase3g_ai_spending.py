@@ -7,8 +7,8 @@ the network. Nothing leaves the machine: the transport answers locally,
 and the base URL is an .invalid host.
 
 Checked here:
-- an unconfirmed call to any paid endpoint (including the deprecated
-  ones) sends nothing;
+- an unconfirmed call to any paid endpoint sends nothing; the retired
+  endpoints (Phase 3G.1) send nothing at all;
 - one confirmed action sends at most ONE request, even on a timeout, a
   429, a 5xx or a malformed reply (the SDK default would send three);
 - a timeout is 504 and says that billing may be unknown;
@@ -30,7 +30,7 @@ from database import career_insights as insights_db
 from database import database
 from services import ai_service
 from test_ai_privacy_matrix import (  # noqa: F401 (pytest fixture)
-    ANALYSIS_REPLY, FORM_REPLY, INSIGHTS_REPLY, JOB, MATERIALS_REPLY, PREP_REPLY, QUESTIONS_REPLY, SUMMARY_REPLY,
+    ANALYSIS_REPLY, FORM_REPLY, INSIGHTS_REPLY, JOB, MATERIALS_REPLY, QUESTIONS_REPLY, SUMMARY_REPLY,
     THANK_YOU_REPLY, candidate, saved_discover_job,
 )
 from test_candidate_profile import upload, version_of
@@ -130,15 +130,6 @@ FEATURES = {
     "thank-you note": (THANK_YOU_REPLY,
                        lambda c: c.client.post(f"/interviews/{c.round_id}/thank-you/generate?confirm=true"),
                        lambda c: c.client.post(f"/interviews/{c.round_id}/thank-you/generate")),
-    "deprecated interview prep": (PREP_REPLY,
-                                  lambda c: c.client.post(f"/applications/{c.interviewing}/interview-prep?confirm=true"),
-                                  lambda c: c.client.post(f"/applications/{c.interviewing}/interview-prep")),
-    "deprecated /ai-match": (ANALYSIS_REPLY,
-                             lambda c: c.client.post("/ai-match?confirm=true", json=JOB),
-                             lambda c: c.client.post("/ai-match", json=JOB)),
-    "deprecated reanalyze": (ANALYSIS_REPLY,
-                             lambda c: c.client.post(f"/discovered-jobs/{discover_job_id()}/reanalyze?confirm=true"),
-                             lambda c: c.client.post(f"/discovered-jobs/{discover_job_id()}/reanalyze")),
     "AI career insights": (INSIGHTS_REPLY,
                            lambda c: confirmed_insights(c.client, saved_discover_job()),
                            lambda c: c.client.post(f"/discovered-jobs/{saved_discover_job()}/career-insights")),
@@ -152,7 +143,8 @@ def test_every_client_is_built_without_retries_and_with_a_bounded_timeout():
     assert client.max_retries == 0
     assert client.timeout.read <= 120 and client.timeout.connect == ai_service.AI_CONNECT_TIMEOUT_SECONDS
     assert set(ai_service.AI_TIMEOUT_SECONDS) == {
-        "match_analysis", "application_materials", "interview_preparation", "form_answers", "interview_questions",
+        # Phase 3G.1: "interview_preparation" left with its retired endpoint.
+        "match_analysis", "application_materials", "form_answers", "interview_questions",
         "thank_you_note", "profile_summary", "career_insights"}
     assert max(ai_service.AI_TIMEOUT_SECONDS.values()) <= 120
 
@@ -275,7 +267,7 @@ def run_twice_while_the_first_waits(t, call):
 
 
 LOCKED = ["cover letter (document)", "cover letter and tips (drawer)", "form answers", "practice questions",
-          "thank-you note", "deprecated interview prep", "deprecated /ai-match", "profile summary"]
+          "thank-you note", "profile summary"]
 
 
 @pytest.mark.parametrize("feature", LOCKED)
@@ -300,14 +292,22 @@ def test_a_double_click_on_insights_sends_one_request(client, transport):
     assert len(t.sent) == 1
 
 
-def test_a_double_click_on_the_old_analysis_sends_one_request(client, transport):
-    assert upload(client, RESUME).status_code == 200
-    job_id = discover_job_id()
+# Phase 3G.1: the deprecated interview prep, /ai-match and reanalyze are
+# retired - every call is 410 and nothing reaches the transport.
+RETIRED = {
+    "deprecated interview prep": lambda c, q: c.client.post(f"/applications/{c.interviewing}/interview-prep{q}"),
+    "deprecated /ai-match": lambda c, q: c.client.post(f"/ai-match{q}", json=JOB),
+    "deprecated reanalyze": lambda c, q: c.client.post(f"/discovered-jobs/{discover_job_id()}/reanalyze{q}"),
+}
+
+
+@pytest.mark.parametrize("query", ["", "?confirm=true", "?confirm=true&force=true"])
+@pytest.mark.parametrize("feature", list(RETIRED))
+def test_a_retired_endpoint_sends_nothing(feature, query, candidate, transport):
     t = transport(ANALYSIS_REPLY)
-    call = lambda: client.post(f"/discovered-jobs/{job_id}/reanalyze?confirm=true&force=true")  # noqa: E731
-    first, second = run_twice_while_the_first_waits(t, call)
-    assert first.status_code == 200 and second.status_code == 409
-    assert len(t.sent) == 1
+    response = RETIRED[feature](candidate, query)
+    assert response.status_code == 410 and response.json()["error"]["code"] == "endpoint_retired"
+    assert t.sent == []
 
 
 # ---------------------------------------------------------------- changes between preview, confirmation and answer

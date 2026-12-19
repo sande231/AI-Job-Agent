@@ -356,7 +356,8 @@ test("loading the page only reads (no AI, no writes)", () => {
   const ai = profileFiles.match(/\/profile\/summary\/suggest/g) || [];
   assert.equal(ai.length, 1);
   assert.match(read("./components/profile/SummarySection.jsx"), /onConfirm=\{suggest\}/);
-  assert.match(read("./components/profile/SummarySection.jsx"), /body: \{ confirm: true, text: original \|\| null \}/);
+  // Phase 3G.1: with the confirmation dialog's consent key.
+  assert.match(read("./components/profile/SummarySection.jsx"), /body: \{ confirm: true, text: original \|\| null, consent \}/);
 });
 
 test("profile drafts are never put in browser storage or the address bar", () => {

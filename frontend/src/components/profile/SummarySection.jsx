@@ -6,6 +6,7 @@ import { isProfileConflict } from "../../profile";
 import { SUMMARY_MAX, summaryCounts } from "../../profileWorkspace";
 import { registerUnsaved } from "../../unsavedChanges";
 import AiConfirmDialog from "../interviewPrep/AiConfirmDialog";
+import { AI_FEATURES } from "../../aiRequest";
 import Button from "../ui/Button";
 import ConflictNotice from "./ConflictNotice";
 import CopyButton from "../ui/CopyButton";
@@ -74,11 +75,11 @@ function SummarySection({ profile, onSave, onReload, onDirty, api = apiRequest }
   // Uses AI credits - only after the dialog is confirmed. The current
   // (maybe unsaved) text is sent with the profile facts, without the
   // name, contact details, location or links (the server removes them).
-  const suggest = async () => {
+  const suggest = async (consent) => {
     const original = editing ? text : saved;
     setAi({ busy: true, error: "", suggestion: null, warnings: [], original });
     try {
-      const result = await api("/profile/summary/suggest", { method: "POST", body: { confirm: true, text: original || null } });
+      const result = await api("/profile/summary/suggest", { method: "POST", body: { confirm: true, text: original || null, consent } });
       setAi({ busy: false, error: "", suggestion: result.suggestion || "", warnings: result.warnings || [], original });
       setAsking(false);
       if (!editing) {
@@ -220,8 +221,7 @@ function SummarySection({ profile, onSave, onReload, onDirty, api = apiRequest }
         open={asking}
         title="Suggest a professional summary?"
         purpose="The AI writes a suggestion from your own profile. Your summary is not changed - you decide whether to use it."
-        sent={["Your current summary text (also if not saved yet)", "Headline, education, skills, experience, projects, certifications and languages", "Your resume text with contact details removed"]}
-        notSent={["Name, email, phone, location and links", "Job preferences", "Answers to private questions (visa, salary, demographics)"]}
+        preview={{ feature: AI_FEATURES.SUMMARY, text: (editing ? text : saved) || null }}
         result="The suggestion only uses facts from your profile. Claims it cannot support are replaced with placeholders."
         confirmLabel={ai.busy ? "Asking the AI..." : "Suggest summary"}
         busy={ai.busy}

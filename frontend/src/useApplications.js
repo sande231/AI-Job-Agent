@@ -13,6 +13,7 @@
 //   from its button. Loading, filtering and opening never call the AI.
 // - Nothing is stored in the browser.
 
+import { withConsent } from "./aiRequest.js";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { apiRequest, getErrorMessage, isHttpStatus } from "./api.js";
@@ -218,9 +219,9 @@ export function useApplications() {
 
   // One AI request, only from its button. The result stays in memory
   // for this visit; it is not saved anywhere.
-  const generateMaterials = async (application) => {
+  const generateMaterials = async (application, consent) => {
     const result = await run(application, {
-      request: () => apiRequest(`/applications/${application.id}/generate-materials?confirm=true`, { method: "POST" }),
+      request: () => apiRequest(withConsent(`/applications/${application.id}/generate-materials?confirm=true`, consent), { method: "POST" }),
       announceErrors: false,
     });
 

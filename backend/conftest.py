@@ -19,7 +19,9 @@ import os
 os.environ["JOB_AGENT_TESTING"] = "1"
 
 import pytest  # noqa: E402
-from fastapi.testclient import TestClient  # noqa: E402
+from fastapi.testclient import TestClient  # noqa: E402,F401
+
+from testing_consent import ConsentingClient  # noqa: E402
 
 from database import database  # noqa: E402
 from services import ai_service, email_service, job_discovery_service
@@ -118,4 +120,6 @@ def client(main_module, tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     create_all_tables()
 
-    return TestClient(main_module.app)
+    # Confirms AI writing requests the way the app's dialog does (preview
+    # first, then the request with its consent key): testing_consent.py.
+    return ConsentingClient(main_module.app)

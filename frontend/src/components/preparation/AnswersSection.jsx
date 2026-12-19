@@ -7,6 +7,8 @@ import { professionalSaveBlock } from "../../sensitiveTopics";
 import { UNREADABLE_ANSWERS_MESSAGE, requestAiDrafts } from "../../formAssistance";
 import Button from "../ui/Button";
 import ConfirmDialog from "../ui/ConfirmDialog";
+import AiConfirmDialog from "../interviewPrep/AiConfirmDialog";
+import { AI_FEATURES } from "../../aiRequest";
 import { SkeletonBlock } from "../ui/LoadingSkeleton";
 import AnswerCard from "./AnswerCard";
 import PrepSection from "./PrepSection";
@@ -53,13 +55,14 @@ function AnswersSection({ applicationId, materials, answers, onAnswersChange, dr
     onAnswersChange({ ...answers, ai, warnings: (answers.warnings || []).filter((warning) => warning.field !== key) });
   };
 
-  const generate = async () => {
+  const generate = async (consent) => {
     setDialog(null);
     setGenerating(true);
     setGenerateError("");
     try {
-      // POST with no body: nothing typed in this workspace is sent.
-      const response = await requestAiDrafts(api, applicationId);
+      // POST with no body: nothing typed in this workspace is sent. The
+      // consent key is the confirmation dialog's (Phase 3G.1).
+      const response = await requestAiDrafts(api, applicationId, consent);
       const result = draftsFromAnswers(response?.answers);
       if (!result) throw new Error(UNREADABLE_ANSWERS_MESSAGE);
       // claimWarnings: sentences the server removed because the profile
@@ -253,11 +256,14 @@ function AnswersSection({ applicationId, materials, answers, onAnswersChange, dr
         </div>
       )}
 
-      <ConfirmDialog
+      <AiConfirmDialog
         open={dialog === "generate"}
         title="Generate answer drafts?"
-        message={`This sends one request to the AI and may use AI credits. It drafts the ${ANSWER_FIELDS.length} professional questions from your saved profile and this job - never the private questions. Saved answers and anything you typed stay as they are; new drafts for those appear as suggestions.`}
+        purpose={`Drafts the ${ANSWER_FIELDS.length} professional questions from your saved profile and this job - never the private questions.`}
+        preview={{ feature: AI_FEATURES.FORM_ANSWERS, application_id: applicationId }}
+        result="Saved answers and anything you typed stay as they are; new drafts for those appear as suggestions."
         confirmLabel="Generate drafts"
+        busy={generating}
         onConfirm={generate}
         onCancel={() => setDialog(null)}
       />

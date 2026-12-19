@@ -10,6 +10,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { withConsent } from "./aiRequest.js";
 import { apiRequest, getErrorMessage, isHttpStatus } from "./api.js";
 
 const fail = (error) => ({ ok: false, error: getErrorMessage(error), code: error?.code || "" });
@@ -149,10 +150,11 @@ export function useInterviewPrep(applicationId, api = apiRequest) {
       return { ok: true };
     });
 
-  // Uses AI credits - call only after the user confirmed.
-  const generate = (categories, roundId) =>
+  // Uses AI credits - call only after the user confirmed, with the
+  // dialog's consent key (Phase 3G.1).
+  const generate = (categories, roundId, consent) =>
     once("generate", async () => {
-      const result = await api(`/applications/${applicationId}/interview-questions/generate?confirm=true`, { method: "POST", body: { categories, round_id: roundId || null } });
+      const result = await api(withConsent(`/applications/${applicationId}/interview-questions/generate?confirm=true`, consent), { method: "POST", body: { categories, round_id: roundId || null } });
       replaceQuestions(result.questions);
       return { ok: true, data: result };
     });
@@ -172,9 +174,9 @@ export function useInterviewPrep(applicationId, api = apiRequest) {
     });
 
   // Uses AI credits - call only after the user confirmed. Not stored.
-  const draftThankYou = (round) =>
+  const draftThankYou = (round, consent) =>
     once(`thanks-${round.id}`, async () => {
-      const result = await api(`/interviews/${round.id}/thank-you/generate?confirm=true`, { method: "POST" });
+      const result = await api(withConsent(`/interviews/${round.id}/thank-you/generate?confirm=true`, consent), { method: "POST" });
       return { ok: true, data: result };
     });
 

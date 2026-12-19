@@ -41,13 +41,15 @@ test("counts, sources, outdated reasons, dirty state", () => {
 test("only an explicit, confirmed button calls the AI; loading never does", () => {
   const hook = code("useMaterials.js");
   assert.equal((hook.match(/generate-cover-letter/g) || []).length, 1);
-  assert.match(hook, /const generateCoverLetter = async \(expectedRevision\) =>/);
+  // Phase 3G.1: with the confirmation dialog's consent key.
+  assert.match(hook, /const generateCoverLetter = async \(expectedRevision, consent\) =>/);
+  assert.match(hook, /withConsent\(`\$\{base\}\/generate-cover-letter\?confirm=true`, consent\)/);
   const effect = hook.slice(hook.indexOf("const load"), hook.indexOf("useEffect(() => load(), [load]);"));
   assert.doesNotMatch(effect, /generate|method:/);
   const section = code("components/preparation/CoverLetterSection.jsx");
   // The generate button only opens the confirmation; the dialog's confirm generates.
   assert.match(section, /onClick=\{\(\) => setDialog\(\{ type: "generate" \}\)\}/);
-  assert.match(section, /confirmLabel=\{letter \? "Regenerate" : "Generate draft"\}\s+onConfirm=\{generate\}/);
+  assert.match(section, /preview=\{\{ feature: AI_FEATURES\.COVER_LETTER, application_id: materials\.applicationId \}\}\s+confirmLabel=\{letter \? "Regenerate" : "Generate draft"\}\s+onConfirm=\{generate\}/);
   assert.equal((section.match(/materials\.generateCoverLetter\(/g) || []).length, 1);
   for (const file of ["useMaterials.js", "materials.js", "components/preparation/CoverLetterSection.jsx", "components/preparation/VersionHistory.jsx"]) {
     assert.doesNotMatch(code(file), /localStorage|sessionStorage|indexedDB|writePref/, file);

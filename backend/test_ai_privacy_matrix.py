@@ -258,8 +258,11 @@ def saved_discover_job():
         job_url="https://jobs.example.com/insights-privacy", source="Synthetic")
 
 
-# (feature, reply, how to trigger it) - the six AI text features, then the
-# two other AI calls (the deprecated one-shot preparation and job analysis).
+# (feature, reply, how to trigger it) - the six AI text features and the AI
+# career insights. Phase 3G.1: the deprecated one-shot preparation and the
+# one-step job analysis are retired (410, nothing sent:
+# test_retired_features_send_nothing below). The client fixture confirms
+# each writing request with the preview's consent key, like the page.
 FEATURES = {
     "profile summary suggestion": (SUMMARY_REPLY, lambda c: c.client.post(
         "/profile/summary/suggest", json={"confirm": True, "text": "Draft summary: I like data. " + SALARY})),
@@ -271,9 +274,6 @@ FEATURES = {
     "interview practice questions and suggested answers": (QUESTIONS_REPLY, lambda c: c.client.post(
         f"/applications/{c.interviewing}/interview-questions/generate?confirm=true", json={"round_id": c.round_id})),
     "thank-you note": (THANK_YOU_REPLY, lambda c: c.client.post(f"/interviews/{c.round_id}/thank-you/generate?confirm=true")),
-    "deprecated one-shot interview preparation": (PREP_REPLY, lambda c: c.client.post(
-        f"/applications/{c.interviewing}/interview-prep?confirm=true")),
-    "job match analysis": (ANALYSIS_REPLY, lambda c: c.client.post("/ai-match?confirm=true", json=JOB)),
     # Phase 3F: structured facts only (see services/career_insights.py).
     "AI career insights": (INSIGHTS_REPLY, lambda c: confirmed_insights(c.client, saved_discover_job())),
 }
@@ -309,8 +309,6 @@ EXPECTED_IN_PAYLOAD = {
     "form answers": CANDIDATE_FACTS + (JOB["title"], JOB["company"]),
     "interview practice questions and suggested answers": CANDIDATE_FACTS + (JOB["title"], "Contoso Example", "Technical"),
     "thank-you note": (JOB["title"], "Contoso Example", "Technical"),
-    "deprecated one-shot interview preparation": CANDIDATE_FACTS + (JOB["title"],),
-    "job match analysis": CANDIDATE_FACTS + ("weekly reports",),
     # Facts, not names: the project and school are never sent.
     "AI career insights": ("Python", "SQL", JOB["title"], JOB["company"], "weekly reports", '\\"P1\\"', '\\"E1\\"'),
 }
@@ -344,6 +342,28 @@ def test_ai_payload_contains_what_the_contract_allows(feature, candidate, monkey
     # Personal circumstances leave a visible placeholder, never a half sentence.
     if feature not in ("thank-you note", "AI career insights"):
         assert "[personal detail removed]" in payload
+
+
+RETIRED = {
+    "deprecated one-shot interview preparation": (PREP_REPLY, lambda c: c.client.post(
+        f"/applications/{c.interviewing}/interview-prep?confirm=true")),
+    "job match analysis": (ANALYSIS_REPLY, lambda c: c.client.post("/ai-match?confirm=true", json=JOB)),
+    "job reanalysis": (ANALYSIS_REPLY, lambda c: c.client.post(
+        f"/discovered-jobs/{saved_discover_job()}/reanalyze?force=true&confirm=true")),
+}
+
+
+@pytest.mark.parametrize("feature", list(RETIRED))
+def test_retired_features_send_nothing(feature, candidate, monkeypatch):
+    reply, trigger = RETIRED[feature]
+    ai = RecordingAI(reply)
+    monkeypatch.setattr(ai_service, "_get_client", lambda: ai)
+
+    response = trigger(candidate)
+
+    assert response.status_code == 410
+    assert ai.requests == []
+    assert leaks(response.text) == []
 
 
 def test_no_ai_request_without_an_explicit_action(candidate, monkeypatch):

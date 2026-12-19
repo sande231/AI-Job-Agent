@@ -34,7 +34,8 @@ from test_candidate_profile import (
     add_greenhouse_job,
     assert_no_personal_details,
 )
-from test_job_analysis import adzuna_job, fake_adzuna, fake_ai, raw_row
+from test_job_analysis import adzuna_job, ai_reply, fake_adzuna, fake_ai, raw_row
+from testing_analysis import save_old_analysis
 from test_profile_editing import PERSONAL, PROFESSIONAL, put, upload
 
 
@@ -86,7 +87,11 @@ def assert_profile_sent_safely(text):
     assert PROFILE_BLOCK_HEADER in text
     assert "Headline: Backend-focused CS student" in text
     assert "PostgreSQL" in text  # confirmed by the candidate
-    assert "Do not claim these skills (the candidate removed them): React" in text
+    # Phase 3G.1: React (removed by the candidate although the resume has
+    # it) is taken out of the text itself, and the AI is not told that
+    # anything was removed (until 3G.1 a line named it).
+    assert "React" not in text
+    assert "Do not claim these skills" not in text and "removed them" not in text
     assert "AWS Cloud Practitioner" in text
     assert_no_personal_details(text)
 
@@ -119,7 +124,8 @@ def test_candidate_text_contains_only_confirmed_facts():
     assert "Headline: Data engineer in training" in text
     assert "Skills: Python, dbt" in text
     assert "Work experience:\n- Analytics intern at Example Co" in text
-    assert "Do not claim these skills (the candidate removed them): Java" in text
+    # Phase 3G.1: a removed skill is not named to the AI at all.
+    assert "Java" not in text and "Do not claim these skills" not in text
     assert "Projects" not in text  # empty facts are left out
 
     for value in ["Jane Example", "jane@example.org", "Columbia", "Secret Title", "Secret Industry"]:
@@ -180,27 +186,22 @@ def test_fingerprint_follows_only_facts_the_ai_sees():
 # Every AI feature sends the same, current, safe text
 # ---------------------------------------------------------
 
+# Phase 3G.1: "ai-match" and "interview-prep" are retired (410, no AI call).
 @pytest.mark.parametrize("route", [
-    "ai-match",
     "generate-materials",
-    "interview-prep",
     "form-assistance",
+    "documents/generate-cover-letter",
 ])
 def test_ai_features_use_the_edited_profile(uploaded, monkeypatch, route):
     edit_profile(uploaded)
     prompts = fake_ai(monkeypatch)
 
-    if route == "ai-match":
-        uploaded.post("/ai-match?confirm=true", json={
-            "title": "Intern", "company": "Example", "description": REALISTIC_JOB_TEXT,
-        })
-    else:
-        uploaded.post(f"/applications/{add_application()}/{route}?confirm=true")
+    uploaded.post(f"/applications/{add_application()}/{route}?confirm=true")
 
     assert_profile_sent_safely(prompt_text(prompts))
 
 
-def test_live_discovery_sends_nothing_and_reanalysis_uses_the_edited_profile(uploaded, monkeypatch, main_module):
+def test_live_discovery_and_the_retired_reanalysis_send_nothing(uploaded, monkeypatch, main_module):
     edit_profile(uploaded)
     fake_adzuna(monkeypatch, main_module, [adzuna_job()])
     prompts = fake_ai(monkeypatch)
@@ -209,12 +210,11 @@ def test_live_discovery_sends_nothing_and_reanalysis_uses_the_edited_profile(upl
     assert prompts == []  # Phase 3E: discovery matches locally, no AI
 
     job_id = saved["saved_jobs"][0]["id"]
-    uploaded.post(f"/discovered-jobs/{job_id}/reanalyze?confirm=true")
-    assert_profile_sent_safely(prompt_text(prompts))
-
-    prompts.clear()
-    uploaded.post(f"/discovered-jobs/{job_id}/reanalyze?force=true&confirm=true")
-    assert_profile_sent_safely(prompt_text(prompts))
+    # Phase 3G.1: the reanalysis is retired (it sent the edited profile
+    # until then).
+    for path in (f"/discovered-jobs/{job_id}/reanalyze?confirm=true", f"/discovered-jobs/{job_id}/reanalyze?force=true&confirm=true"):
+        assert uploaded.post(path).status_code == 410
+    assert prompts == []
 
 
 def test_sample_discovery_never_sends_the_profile_to_the_ai(uploaded, monkeypatch, main_module):
@@ -243,14 +243,17 @@ def test_editing_the_profile_never_calls_the_ai(uploaded, monkeypatch):
 
 @pytest.fixture
 def analyzed(uploaded, monkeypatch, main_module):
-    """One job saved by live discovery, then analyzed on request (the only way since Phase 3E)."""
+    """
+    One job saved by live discovery with the analysis the retired one-step
+    analysis saved (Phase 3G.1: written directly, as older databases hold it).
+    """
     fake_adzuna(monkeypatch, main_module, [adzuna_job()])
     fake_ai(monkeypatch)
     saved = uploaded.post("/jobs/live-discover-and-save").json()
     job_id = saved["saved_jobs"][0]["id"]
-    analyzed = uploaded.post(f"/discovered-jobs/{job_id}/reanalyze?confirm=true").json()
+    save_old_analysis(main_module, job_id, ai_reply())
 
-    assert analyzed["job"]["outdated_reasons"] == []
+    assert job(uploaded, job_id)["outdated_reasons"] == []
     return job_id
 
 
@@ -305,18 +308,15 @@ def test_undoing_an_edit_makes_the_analysis_current_again(uploaded, analyzed):
     assert job(uploaded, analyzed)["outdated_reasons"] == []
 
 
-def test_reanalyze_after_profile_edit_calls_ai_once_then_reuses(uploaded, analyzed, monkeypatch):
+def test_after_a_profile_edit_the_saved_analysis_stays_outdated_and_nothing_is_sent(uploaded, analyzed, monkeypatch):
+    """Until Phase 3G.1 a reanalysis made it current again; it is retired, so it stays marked outdated."""
     put(uploaded, "skills", {"skills": current_skills() + ["Docker"]})
     prompts = fake_ai(monkeypatch)
 
-    first = uploaded.post(f"/discovered-jobs/{analyzed}/reanalyze?confirm=true").json()
-    assert first["reused_saved_analysis"] is False
-    assert first["job"]["outdated_reasons"] == []
-    assert "Docker" in prompt_text(prompts)
+    assert uploaded.post(f"/discovered-jobs/{analyzed}/reanalyze?confirm=true").status_code == 410
 
-    second = uploaded.post(f"/discovered-jobs/{analyzed}/reanalyze?confirm=true").json()
-    assert second["reused_saved_analysis"] is True
-    assert len(prompts) == 1
+    assert prompts == []
+    assert job(uploaded, analyzed)["outdated_reasons"] == ["profile_changed"]
 
 
 def test_application_analysis_shows_profile_change(uploaded, analyzed):

@@ -290,22 +290,6 @@ def analysis_state(job, status, reasons):
     return STATE_VALID
 
 
-def is_current_analysis(
-    job, current_resume_text, profile_hash=None, profile_updated_at=None,
-):
-    """
-    A complete analysis known to match the current resume, job and
-    confirmed profile facts.
-    """
-    return (
-        analysis_status(job) == ANALYSIS_COMPLETE
-        and (job.get("analysis_checks") or {}).get("reliable") is not False
-        and outdated_reasons(
-            job, current_resume_text, profile_hash, profile_updated_at,
-        ) == []
-    )
-
-
 def _normalized(value):
     return (value or "").strip().lower()
 

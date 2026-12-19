@@ -421,21 +421,19 @@ print(json.dumps({
     assert data["prepared"]["fields"]["github_url"] == GITHUB
 
 
-def test_ai_match_after_restart_no_longer_drops_contact_details(
+def test_discovery_after_restart_no_longer_drops_contact_details(
     client, monkeypatch
 ):
     """
     The old bug: /ai-match (and both discovery routes) rebuilt the
     profile from the database WITHOUT email/phone/LinkedIn, so
-    prepare-application then reported them missing.
+    prepare-application then reported them missing. (/ai-match is
+    retired since Phase 3G.1; discovery is still checked.)
     """
     assert upload(client, FULL_RESUME).status_code == 200
     job_id = add_greenhouse_job()
     recording_ai(monkeypatch)
 
-    assert client.post("/ai-match?confirm=true", json={
-        "title": "Intern", "company": "Example", "description": REALISTIC_JOB_TEXT,
-    }).status_code == 200
     assert client.post("/jobs/discover-and-save").status_code == 200
 
     prepared = client.post(
@@ -842,10 +840,6 @@ def test_every_endpoint_sees_the_same_profile(
 
     profile = client.get("/profile").json()
 
-    matched = client.post("/ai-match?confirm=true", json={
-        "title": "Intern", "company": "Example", "description": REALISTIC_JOB_TEXT,
-    }).json()
-
     discovered = client.post("/jobs/discover-and-save").json()
 
     monkeypatch.setattr(
@@ -869,8 +863,6 @@ def test_every_endpoint_sees_the_same_profile(
     ).json()
 
     assert uploaded == profile
-    assert matched["profile"] == profile
-    assert matched["candidate"] == NAME
     assert discovered["candidate"] == NAME
     assert live["candidate"] == NAME
 
@@ -907,15 +899,12 @@ def test_ai_requests_never_contain_personal_details(
         }],
     )
 
+    # Phase 3G.1: /ai-match, the one-shot interview preparation and the
+    # reanalysis are retired (410, no AI call: test_api_errors.py); every
+    # paid feature is in test_ai_privacy_matrix.py.
     calls = [
-        ("post", "/ai-match?confirm=true", {
-            "title": "Intern", "company": "Example",
-            "description": REALISTIC_JOB_TEXT,
-        }),
         ("post", f"/applications/{application_id}/generate-materials?confirm=true", None),
-        ("post", f"/applications/{application_id}/interview-prep?confirm=true", None),
         ("post", f"/applications/{application_id}/form-assistance?confirm=true", None),
-        ("post", f"/discovered-jobs/{job_id}/reanalyze?confirm=true", None),
     ]
 
     for method, path, body in calls:
@@ -924,9 +913,11 @@ def test_ai_requests_never_contain_personal_details(
 
         assert response.status_code == 200, (path, response.text)
         assert len(prompts) > before, f"{path} made no AI call"
-        if path.endswith("/interview-prep"):
-            # Deprecated in Phase 2G (the UI uses the workspace instead).
-            assert response.headers.get("Deprecation") == "true"
+    for path in ("/ai-match?confirm=true", f"/applications/{application_id}/interview-prep?confirm=true",
+                 f"/discovered-jobs/{job_id}/reanalyze?confirm=true"):
+        before = len(prompts)
+        assert client.post(path, json={}).status_code == 410, path
+        assert len(prompts) == before, f"{path} called the AI"
 
     # Phase 3E: discovery saves and matches jobs locally - no AI request.
     for path in ("/jobs/discover-and-save", "/jobs/live-discover-and-save"):
@@ -948,10 +939,11 @@ def test_ai_service_redacts_even_raw_resume_text(monkeypatch):
 
     ai_service.analyze_resume_and_job(resume, "Python")
     ai_service.generate_application_materials(resume, "Intern", "Co", "Py")
-    ai_service.generate_interview_preparation(resume, "Intern", "Co", "Py")
     ai_service.generate_application_form_answers(resume, "Intern", "Co", "Py")
 
-    assert len(prompts) == 4
+    # Phase 3G.1: the one-shot interview preparation generator was removed
+    # with its retired endpoint (4 -> 3 calls).
+    assert len(prompts) == 3
 
     for prompt in prompts:
         for value in (EMAIL, PHONE, "jane-doe-dev", "janedoe-dev", ADDRESS):

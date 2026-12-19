@@ -282,10 +282,12 @@ test("the AI is reachable only from the materials button", () => {
   const drawer = read("./components/applications/ApplicationDetailsDrawer.jsx");
   assert.equal((drawer.match(/onGenerateMaterials\(/g) || []).length, 1);
   // Phase 3G: the button opens a confirmation; only its Send button calls the AI.
-  assert.match(drawer, /const generateMaterials = async \(\) => \{\n    setMaterialsConfirm\(false\);\n    setMaterialsState/);
+  assert.match(drawer, /const generateMaterials = async \(consent\) => \{\n    setMaterialsConfirm\(false\);\n    setMaterialsState/);
   assert.match(drawer, /onClick=\{\(\) => setMaterialsConfirm\(true\)\}/);
   assert.doesNotMatch(drawer, /onClick=\{generateMaterials\}/);
-  assert.match(drawer, /open=\{materialsConfirm\}[\s\S]*?Uses AI credits: one request when you press Send[\s\S]*?onConfirm=\{generateMaterials\}/);
+  // Phase 3G.1: the shared dialog shows the server's preview (credits, one request, no retry) and passes its consent key.
+  assert.match(drawer, /<AiConfirmDialog\s+open=\{materialsConfirm\}[\s\S]*?preview=\{\{ feature: AI_FEATURES\.MATERIALS, application_id: application\.id \}\}[\s\S]*?onConfirm=\{generateMaterials\}/);
+  assert.match(drawer, /onGenerateMaterials\(application, consent\)/);
   for (const effectBody of drawer.split("useEffect(").slice(1)) {
     assert.doesNotMatch(effectBody.slice(0, effectBody.indexOf("}, [")), /onGenerate|onSave|onSchedule|onRequest|onMark|onCorrect/);
   }

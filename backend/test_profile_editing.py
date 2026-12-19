@@ -205,10 +205,12 @@ def test_a_profile_can_be_created_without_a_resume(client):
     assert saved["name"] == NAME
     assert saved["has_resume"] is False
     assert "An uploaded resume" in saved["completeness"]["missing"]
-    # AI features still need a resume.
-    assert client.post("/ai-match?confirm=true", json={
-        "title": "x", "company": "y", "description": "z",
-    }).status_code == 400
+    # AI features still need a resume (Phase 3G.1: checked on a live
+    # feature; /ai-match is retired).
+    assert client.post("/applications", json={"title": "x", "company": "y", "description": "z", "status": "Saved"}).status_code == 200
+    application_id = client.get("/applications").json()["applications"][0]["id"]
+    response = client.post(f"/applications/{application_id}/generate-materials?confirm=true")
+    assert response.status_code == 400 and response.json()["error"]["code"] == "resume_required"
 
 
 def test_completeness_counts_filled_sections(uploaded):

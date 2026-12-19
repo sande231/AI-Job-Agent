@@ -20,7 +20,7 @@ import uuid
 from datetime import date
 from typing import Literal, Optional
 
-from pydantic import BaseModel, ConfigDict, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from models.profile_edit import (
     EMPLOYMENT_TYPES,
@@ -621,6 +621,8 @@ class SummarySuggestionRequest(_Strict):
 
     confirm: bool = False
     text: Optional[str] = None
+    # Phase 3G.1: the key from the confirmation preview (POST /ai/requests/preview).
+    consent: Optional[str] = Field(default=None, max_length=40)
 
     @field_validator("text", mode="before")
     @classmethod

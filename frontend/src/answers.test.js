@@ -94,11 +94,13 @@ test("the private questions section makes no requests and stores nothing", () =>
 test("answer drafts are requested only by the confirmed button, with no body", () => {
   const section = code("components/preparation/AnswersSection.jsx");
   assert.equal((section.match(/requestAiDrafts\(/g) || []).length, 1);
-  assert.match(section, /const response = await requestAiDrafts\(api, applicationId\);/);
+  // Phase 3G.1: with the confirmation dialog's consent key.
+  assert.match(section, /const response = await requestAiDrafts\(api, applicationId, consent\);/);
   assert.match(section, /onClick=\{\(\) => setDialog\("generate"\)\}/);
-  assert.match(section, /confirmLabel="Generate drafts"\s+onConfirm=\{generate\}/);
+  assert.match(section, /confirmLabel="Generate drafts"\s+busy=\{generating\}\s+onConfirm=\{generate\}/);
+  assert.match(section, /preview=\{\{ feature: AI_FEATURES\.FORM_ANSWERS, application_id: applicationId \}\}/);
   // Phase 3G: the server refuses a paid request without confirm=true; the dialog is the only way to send it.
-  assert.match(code("formAssistance.js"), /return api\(`\/applications\/\$\{applicationId\}\/form-assistance\?confirm=true`, \{\n\s+method: "POST",\n\s+\}\);/);
+  assert.match(code("formAssistance.js"), /return api\(withConsent\(`\/applications\/\$\{applicationId\}\/form-assistance\?confirm=true`, consent\), \{\n\s+method: "POST",\n\s+\}\);/);
   // Saving sends the answer text and the original AI draft only.
   assert.match(section, /materials\.create\(\{ doc_type: "answer", slot: card\.key, content: card\.text, review_state: reviewState, ai_original: answers\.ai\?\.\[card\.key\] \|\| null \}\)/);
 });

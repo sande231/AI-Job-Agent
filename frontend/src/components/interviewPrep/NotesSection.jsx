@@ -8,6 +8,7 @@ import ConfirmDialog from "../ui/ConfirmDialog";
 import CopyButton from "../ui/CopyButton";
 import PrepSection from "../preparation/PrepSection";
 import AiConfirmDialog from "./AiConfirmDialog";
+import { AI_FEATURES } from "../../aiRequest";
 
 
 function Area({ id, label, hint, value, max, rows = 4, onChange, readOnly }) {
@@ -78,9 +79,9 @@ function NotesSection({ round, form, onFormChange, editable, prep, now }) {
     }
   };
 
-  const generate = async () => {
+  const generate = async (consent) => {
     setAiError("");
-    const result = await prep.draftThankYou(round);
+    const result = await prep.draftThankYou(round, consent);
     if (result.ok) {
       setAiOpen(false);
       setDraft(result.data);
@@ -206,9 +207,8 @@ function NotesSection({ round, form, onFormChange, editable, prep, now }) {
         open={aiOpen}
         title="Draft a thank-you note with AI?"
         purpose="Writes a short, generic thank-you email to adapt. It is shown to you only - not saved and never sent."
-        sent={["Job title and company", "The interview type (for example: Video call)"]}
-        notSent={["Your name, email and phone (your name is filled in on this computer afterwards)", "Your notes, the questions they asked and your answers", "Interviewer names, links and locations"]}
-        result="Placeholders such as [Interviewer name] stay for you to fill in."
+        preview={{ feature: AI_FEATURES.THANK_YOU, round_id: round.id }}
+        result="Your name is filled in on this computer afterwards. Placeholders such as [Interviewer name] stay for you to fill in."
         confirmLabel="Draft note"
         busy={prep.isPending(`thanks-${round.id}`)}
         error={aiError}
