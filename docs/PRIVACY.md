@@ -190,6 +190,11 @@ assessment, labelled as AI.
 
 ## Feature-specific limits (Phase 3G)
 
+> **Superseded in Phase 3G.1** for the "Not applied" row below: every AI
+> feature now applies matching exclusions and ignored evidence. See "One
+> privacy preparation for every AI feature (Phase 3G.1)" further down. The
+> table is kept as the Phase 3G record.
+
 The rules are not the same for every AI feature. Each feature keeps to
 its own contract, checked on the bytes the installed SDK would send
 (`backend/test_phase3g_payload.py`, a mock HTTP transport):
@@ -222,6 +227,47 @@ What these checks do not prove: they test this app's code with synthetic
 values. They cannot show what an AI provider does with a request once it
 receives it. The request asks the provider not to store it
 (`store=False`).
+
+## One privacy preparation for every AI feature (Phase 3G.1)
+
+Every AI feature that says anything about you - AI career insights, the
+cover letter, form answers, practice questions and the profile summary -
+goes through one preparation (`services/ai_candidate.py`,
+`prepare_candidate`) before anything is sent:
+
+| Choice you made | What the AI is told |
+|---|---|
+| A skill left out of matching (or removed from the profile) | Taken out of the resume text, the profile facts, the skill list and a draft summary. Found with the skill catalogue's own reader (aliases, capitals, punctuation, longest name first: leaving out Java never touches JavaScript); a skill the catalogue does not know is matched as a whole phrase |
+| An evidence item marked "Ignore" | That skill is taken out of that sentence only; other evidence for it, and other skills in the same sentence, stay |
+| Neither | The text is unchanged |
+
+- **Checked again before sending.** If anything you left out is still
+  there, nothing is sent: there is no fallback to the raw resume text.
+- **Counts, not names.** The confirmation dialog says, for example, "Taken
+  out before sending: 1 skill you left out and 1 evidence item you marked
+  Ignore. The AI is not told what was taken out." The AI is never told
+  which skills or items were taken out.
+- **The posting is separate.** A job description may still name a skill you
+  left out: that is the employer's text, not a claim about you.
+- **Consent matches the request.** The dialog's free preview returns a key
+  for exactly what would be sent. If your choices change between the
+  preview and the confirmation, nothing is sent and the dialog asks again.
+  An answer that arrives after such a change, or after the application was
+  deleted, is not used or saved.
+- **Saved material is flagged, never rewritten.** A saved cover letter,
+  answer or practice question written before a privacy change is marked
+  "Affected by privacy changes"; if it names a skill you left out since, it
+  says so. Nothing is changed or deleted automatically.
+- **Thank-you notes** still send only the job title, company and interview
+  type.
+- **Retired:** `POST /discovered-jobs/{id}/reanalyze`, `POST /ai-match` and
+  the one-step `POST /applications/{id}/interview-prep` answer 410 Gone and
+  read or send nothing.
+
+Tested on the serialized request body for every feature
+(`backend/test_ai_privacy_matrix.py`, `backend/test_phase3g1_privacy.py`).
+The same limit as before applies: these tests show what this app sends,
+not what a provider does with it.
 
 ## How Phase 2G checked this
 

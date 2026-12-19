@@ -171,6 +171,22 @@ the end of Phase 3E. For every schema the test checks that:
 - The populated upgrade tests (11 schemas) now expect `local_match` of
   rules `3g.1`.
 
+## Phase 3G.1: one added column
+
+- `application_document_versions.privacy_fingerprint TEXT` (ADD COLUMN,
+  only if missing; safe to run again). It records which privacy choices
+  (skills left out, evidence ignored) an AI-written version was made with,
+  so a later change can mark it "Affected by privacy changes". Existing rows
+  get NULL, meaning unknown: they are never flagged, and nothing is rewritten
+  or deleted. Versions you wrote yourself always store NULL.
+- Saved local matches move from rules `3g.1` to `3g.2`; they are recomputed
+  when read, and nothing is rewritten at start-up. The populated upgrade
+  tests now expect `3g.2`.
+- No table was added or removed. The three retired endpoints (410) leave
+  saved analyses as they are; they are still shown, read-only.
+- The consent key from the confirmation preview is not stored in the
+  database.
+
 ## Rules for new migrations
 
 - Add; don't change or remove. Never drop or rename a column that an

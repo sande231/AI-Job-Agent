@@ -1,0 +1,31 @@
+diff --git a/backend/services/job_requirements.py b/backend/services/job_requirements.py
+index 8b74fa9..26c72c9 100644
+--- a/backend/services/job_requirements.py
++++ b/backend/services/job_requirements.py
+@@ -217,6 +217,11 @@ def _lines_with_sections(text):
+         bullet = bool(_BULLET.match(line))
+         body = _BULLET.sub("", line)
+         heading = _HEADING.match(body)
++        # Phase 3G.1: a bullet that is only a skill ("- SEO") is an item,
++        # not a "SEO keywords" heading (it hid everything below it).
++        if heading and bullet and not body[heading.end():].strip() and ":" not in body \
++                and re.fullmatch(_KEYWORD_HEADING, heading.group("label"), re.IGNORECASE):
++            heading = None
+ 
+         if heading:
+             label = heading.group("label").lower()
+diff --git a/backend/services/job_understanding.py b/backend/services/job_understanding.py
+index e2e83ff..e7a2e89 100644
+--- a/backend/services/job_understanding.py
++++ b/backend/services/job_understanding.py
+@@ -163,6 +163,10 @@ def _lines(text):
+         body_start = start + (bullet.end() if bullet else 0)
+         body = text[body_start:end]
+         kind, label_end = _heading(body)
++        # Phase 3G.1: a bullet that is only a skill ("- SEO") is an item,
++        # not a "SEO keywords" heading (it hid every line below it).
++        if kind == "keywords" and bullet and not body[label_end:].strip() and not body.rstrip().endswith(":"):
++            kind, label_end = None, 0
+         rest = body[label_end:].strip() if kind else ""
+         short = len(body.split()) <= 8 and not body.rstrip().endswith((".", "!", "?"))
+ 

@@ -3874,3 +3874,65 @@ Open decisions and known limitations:
 - **Not tested** on real phones, with a screen reader, or in a second
   browser (Safari automation needs a setting).
 
+
+## Phase 3G.1 (2026-12-19): hardening, AI privacy, career coverage, UI refinement
+
+The user approved Phase 3G and asked for Phase 3G.1 only (no Phase 4).
+Details, figures and caveats are in:
+- `docs/PHASE3G1_EVALUATION.md` (dev attempts, decision, held-out, probes)
+- `docs/PRIVACY.md` ("One privacy preparation for every AI feature")
+- `docs/PHASE3G1_REAL_MODEL_PLAN.md` (a proposal; nothing paid was run)
+- `docs/PHASE3G1_ACCESSIBILITY_CHECKLIST.md`
+
+Steps (local commits `f0e8a98` … the docs commit; the start was `248a5f9`):
+
+- [x] 1. Backup bundle `…20261219-080128.before-phase3g1.bundle`.
+- [x] 2. Frozen before any change (`f0e8a98`, `96b6216`, `143be34`):
+  30 synthetic candidates x 100 postings in 13 career areas, split by
+  candidate; hand grades, requirement labels and skill labels; the written
+  decision rule; 48 new claim probes. FC09: 0.778 is correct (0.812 was
+  never measured).
+- [x] 3. Privacy (`7014831`, `371a62e`): one preparation for every AI
+  feature (left-out skills and ignored evidence taken out, checked again,
+  nothing sent if it cannot be guaranteed); previews with consent keys;
+  saved AI material flagged after a privacy change, never rewritten.
+- [x] 4. Retired (410 Gone, nothing read or sent):
+  `POST /discovered-jobs/{id}/reanalyze`, `POST /ai-match`, the one-step
+  `POST /applications/{id}/interview-prep`. `/match-job` names
+  `POST /discovered-jobs` as its successor. **Compatibility:** any outside
+  script still calling these gets 410; no outside users are known, but
+  that was not assumed - the response names the replacement.
+- [x] 5. Matching rules 3g.2 (`a7f80ac`, `29a8b7f`): the catalogue grew
+  from 140 to 254 skills (114 added), including office, customer service, marketing, HR, healthcare
+  administration, sales and IT support; credentials (CompTIA A+,
+  Security+, CISSP, ITIL) only when earned, never from a course - in a
+  job or project line too since `5a221f6`; tool ->
+  function relations as hints; career area inference with a stated
+  confidence; "transferable" alignment; years from an unrelated role only
+  with two common skills or work that carries over; "Experience needs
+  confirmation" in the list and details.
+- [x] 6. Decision on dev data (`1a51b72`): keep (nDCG@10 0.639 -> 0.889, all
+  six checks). Held-out once (`422acaa`): 0.669 -> 0.824, but false skill
+  matches 3 -> 16 and three candidates drop more than 0.100 - the rule
+  would have failed there. Nothing was tuned afterwards.
+- [x] 7. Insight checks 3g.2 and priority order (`49b5381`).
+- [x] 8. UI: trends table, shorter preference notes, mobile title and
+  overview, material state chips, row metadata wrapping, 24 px text
+  buttons, left-out skill row alignment.
+- [x] 9. Performance (`383df05`): posting cache 2,048 -> 6,144.
+- [x] 10. Browser review: `~/AI-Job-Agent-review/phase3g1-screenshots-2026-12-19-1118/`.
+
+Open decisions and known limitations:
+
+- **Held-out errors** (diagnosed, not fixed): "Scheduled interviews"
+  credited as Scheduling; IT support years credited to an information
+  security requirement; a thin profile drops.
+- **SEO heading bug (GC12)**: the fix failed the rule; kept as
+  `docs/proposed/phase3g1_bullet_seo_heading_fix.patch`.
+- **No output-token cap** is sent to the model; the real-model plan asks for
+  one before any paid run.
+- **Discover list at 5,000 jobs**: 16 MB payload and about 1 s warm; no
+  pagination.
+- **Same author** for rules, data, labels and probes; mocked AI only.
+- **Not tested** on real phones, with a screen reader, or in Safari or
+  Firefox.

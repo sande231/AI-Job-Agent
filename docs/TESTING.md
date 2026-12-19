@@ -127,6 +127,38 @@ Screenshots for Phase 3D:
 - Setup: temporary databases, a fake AI that only records, and outbound
   connections blocked.
 
+Phase 3G.1 added:
+
+- `backend/test_phase3g1_privacy.py` (56): one privacy preparation for
+  every AI feature on the serialized request (left-out skills with their
+  aliases, ignored evidence per sentence, whole-phrase unknown skills,
+  nothing sent when it cannot be verified), previews that cost nothing,
+  consent keys (400 without, 409 after a change), late answers not saved,
+  timeouts never called free, saved AI text flagged after a privacy change,
+  and the retired endpoints.
+- `backend/test_ai_privacy_matrix.py` (now 38): the retired features send
+  nothing; writing features apply exclusions.
+- `backend/test_phase3g1_matching.py` (88): catalogue skills without
+  ordinary-word matches, credentials never from coursework (4 credentials x
+  5 wordings), tool relations as hints, career areas and inference
+  confidence, transferable alignment, years from unrelated roles,
+  "Experience needs confirmation".
+- `backend/test_phase3g1_insights.py` (16): insight checks 3g.2 (hiring
+  promises, certifications, adoption, awards, presumed use) and the
+  required-first order.
+- `backend/test_phase3g1_evaluation.py` (9): the frozen data, probes and
+  decision rule hash-pinned; the dev comparison and the claim probes
+  reproduced exactly; results made with rules 3g.1 kept unchanged.
+- `frontend/src/phase3g1.test.js` (11): the consent key on the request,
+  the one preview-driven dialog for every AI writing feature (short, counts
+  what was taken out, never names it), saved AI content after privacy
+  changes, the scope text, "Experience needs confirmation", insight order,
+  shorter preference notes, the mobile changes and material state chips.
+- The removed and replaced tests of the retired endpoints are listed in
+  `docs/proposed/phase3g1_tests_removed_and_added.txt`.
+- Browser checks: `~/AI-Job-Agent-review/phase3g1-screenshots-2026-12-19-1118/`
+  (README there).
+
 Phase 3G added:
 
 - `backend/test_phase3g_ai_spending.py`: every AI feature with the
