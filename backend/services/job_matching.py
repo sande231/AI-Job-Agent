@@ -531,6 +531,11 @@ def _unit_text(unit):
     return _join_names(names, "and")
 
 
+def unit_outcome(candidate, unit):
+    """The outcome of one requirement unit (a skill or a group) for this candidate."""
+    return _evaluate_unit(candidate, unit, False)["outcome"]
+
+
 def _evaluate_unit(candidate, unit, detail):
     items = [skill_outcome(candidate, name) for name in unit["names"]]
     kind = unit["type"]
@@ -571,6 +576,12 @@ def _evaluate_unit(candidate, unit, detail):
               "label": OUTCOME_LABELS[outcome]}
     if satisfied_by:
         result["satisfied_by"] = satisfied_by
+    # Phase 3G: the candidate's own skills that meet this requirement (an
+    # "or" group lists only the option the candidate has - Python and Flask
+    # for "Python or Java" and "Django or Flask", never Java or Django).
+    result["matched"] = [r["skill"] for r in items if r["outcome"] in COVERED and
+                         (kind != "any" or r["skill"] in (satisfied_by or [])) and
+                         (kind != "at_least" or r["skill"] in (satisfied_by or []))]
     if detail:
         result["job_quote"] = unit.get("quote")
         result["note"] = note or next((r.get("note") for r in items if r.get("note")), None)
@@ -1235,6 +1246,10 @@ def match(candidate, job, detail=False, components=ALL_COMPONENTS):
         "insufficient": bool(insufficient_reason),
         # The skills the posting names (names only), for filtering lists.
         "job_skills": _job_skill_names(required, preferred, job),
+        # Phase 3G: the candidate's skills that meet a requirement, required
+        # first - what a job card shows as "Matched" (never a posting option
+        # the candidate does not have).
+        "matched_skills": _matched_names(req_results, pref_results),
     }
     if detail:
         result.update({
@@ -1299,6 +1314,17 @@ def _flat(candidate):
     return flat
 
 
+def _matched_names(req_results, pref_results, limit=6):
+    names, seen = [], set()
+    for result in req_results + pref_results:
+        for name in result.get("matched") or []:
+            key = skill_key(name)
+            if key not in seen:
+                seen.add(key)
+                names.append(canonical_skill(name))
+    return names[:limit]
+
+
 def _job_skill_names(required, preferred, job, limit=15):
     names, seen = [], set()
     for name in [n for u in required + preferred + job["mentioned"] for n in u["names"]]:
@@ -1347,9 +1373,11 @@ def _technical_label(req, career, gaps, insufficient, components, job, experienc
 def _coverage_text(req, basis):
     if basis == "none" or not req["total"]:
         return "The posting names no skills this app recognizes"
-    noun = "required skills" if basis == "required" else "skills the posting names"
+    # Phase 3G: "qualifications", like the explanation - an "or" group
+    # ("Python or Java") is one qualification, not two skills.
+    noun = "required qualifications" if basis == "required" else "skills the posting names"
     if req["total"] == 1:
-        noun = "required skill" if basis == "required" else "skill the posting names"
+        noun = "required qualification" if basis == "required" else "skill the posting names"
     return f"{req['covered']} of {req['total']} {noun} matched"
 
 

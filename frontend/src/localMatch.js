@@ -168,6 +168,8 @@ export function localMatchOf(raw) {
     locationNote: text(match.location_note),
     eligibilityTopics: list(match.eligibility_topics),
     skills: list(match.job_skills).map(text).filter(Boolean),
+    // Phase 3G: your skills that meet a requirement (never a posting option you do not have).
+    matchedSkills: list(match.matched_skills).map(text).filter(Boolean),
     rank: typeof match.rank === "number" ? match.rank : null,
     tied: match.tied_with_next === true,
     insufficient: match.insufficient === true,

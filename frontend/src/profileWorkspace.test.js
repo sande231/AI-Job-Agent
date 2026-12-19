@@ -228,9 +228,12 @@ test("preference notes say what Discover really does with each field", async () 
   assert.match(PREFERENCE_USE.employment_types.text, /Internship only adds "intern"/);
   assert.match(PREFERENCE_USE.employment_types.text, /Full-time only asks for full-time jobs and leaves internships out/);
   assert.match(PREFERENCE_USE.employment_types.text, /both or neither: no filter/);
-  // Requirement preferences mark a conflict and never hide a job; the others only change the order.
+  // Requirement preferences (by default flexible) mark a conflict, rank the job lower and never
+  // hide it; the others only change the order. Phase 3G: "Preference conflict" stopped being a
+  // label in Phase 3F, so the notes now say "marked as a conflict and ranked lower".
   for (const key of ["work_arrangements", "preferred_locations", "employment_types", "experience_level"]) {
-    assert.match(PREFERENCE_USE[key].text, /Preference conflict/, key);
+    assert.match(PREFERENCE_USE[key].text, /marked as a conflict and ranked lower in Best match order - still shown/, key);
+    assert.doesNotMatch(PREFERENCE_USE[key].text, /Preference conflict|Filtered out/, key);
   }
   for (const key of ["preferred_technologies", "preferred_industries"]) {
     assert.match(PREFERENCE_USE[key].text, /only changes the order/, key);

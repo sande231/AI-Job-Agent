@@ -16,7 +16,7 @@ import EmptyState from "../components/ui/EmptyState";
 import { SkeletonBlock } from "../components/ui/LoadingSkeleton";
 import { recall, remember } from "../pageMemory";
 import { fetchEmptyCompleteness, isProfileConflict, withVersion } from "../profile";
-import { PREFERENCE_USE, PROFILE_SECTIONS, sanitizeProfileSection } from "../profileWorkspace";
+import { PROFILE_SECTIONS, preferenceUse, sanitizeProfileSection } from "../profileWorkspace";
 import { installBeforeUnload } from "../unsavedChanges";
 
 // Resume understanding (Phase 3D) loads only when its section is first
@@ -215,7 +215,7 @@ function ProfilePage({ api = apiRequest }) {
           {panel("projects", <RecordsSection kind="projects" {...common} />)}
           {panel("skills", <SkillsSection {...common} api={api} />)}
           {panel("certifications", <RecordsSection kind="certifications" {...common} />)}
-          {panel("preferences", <ProfileSectionCard section="job_preferences" {...common} fieldNotes={PREFERENCE_USE} />)}
+          {panel("preferences", <ProfileSectionCard section="job_preferences" {...common} fieldNotes={preferenceUse} />)}
           {panel(
             "resume",
             <>

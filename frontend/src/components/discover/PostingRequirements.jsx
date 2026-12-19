@@ -23,6 +23,32 @@ function SkillGroup({ title, icon: Icon, items, tone }) {
   );
 }
 
+// Phase 3G: required and preferred qualifications as the local match
+// counts them - "Python or Java" is one chip, one qualification.
+function QualificationGroup({ title, icon: Icon, items, technologies, tone }) {
+  if (!items.length) return null;
+  const named = technologies > items.length ? `${technologies} technologies named; one of several options counts once.` : "";
+
+  return (
+    <div className={`skill-group tone-${tone}`}>
+      <h4 className="skill-group-title">
+        <Icon size={16} aria-hidden="true" />
+        {title}
+        <span className="skill-group-count">{items.length}</span>
+      </h4>
+      <ul className="skill-chips">
+        {items.map((item) => (
+          <li key={item.key} className={`skill-chip tone-${tone}`}>
+            {item.options > 1 && <span className="sr-only">One of: </span>}
+            {item.value}
+          </li>
+        ))}
+      </ul>
+      {named && <p className="detail-muted req-named">{named}</p>}
+    </div>
+  );
+}
+
 // The posting's exact words. The heading a line sat under is shown next to
 // the quote, never inside it, so the quote stays word for word.
 function Quote({ quote, heading }) {
@@ -158,8 +184,28 @@ function PostingRequirements({ requirements }) {
   return (
     <div className="posting-requirements">
       <Conflicts items={requirements.conflicts} />
-      <SkillGroup title="Required skills" icon={ListChecks} items={requirements.required} tone="primary" />
-      <SkillGroup title="Preferred skills" icon={Star} items={requirements.preferred} tone="neutral" />
+      {requirements.requiredQualifications ? (
+        <QualificationGroup
+          title="Required qualifications"
+          icon={ListChecks}
+          items={requirements.requiredQualifications}
+          technologies={requirements.required.length}
+          tone="primary"
+        />
+      ) : (
+        <SkillGroup title="Required skills" icon={ListChecks} items={requirements.required} tone="primary" />
+      )}
+      {requirements.preferredQualifications ? (
+        <QualificationGroup
+          title="Preferred qualifications"
+          icon={Star}
+          items={requirements.preferredQualifications}
+          technologies={requirements.preferred.length}
+          tone="neutral"
+        />
+      ) : (
+        <SkillGroup title="Preferred skills" icon={Star} items={requirements.preferred} tone="neutral" />
+      )}
       <SkillGroup title="Used in the work" icon={Wrench} items={requirements.responsibility} tone="muted" />
       <SkillGroup title="Also mentioned" icon={CircleDot} items={requirements.other} tone="muted" />
       <Choices items={requirements.choices} />

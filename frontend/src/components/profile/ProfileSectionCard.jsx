@@ -250,6 +250,9 @@ function ProfileSectionCard({ section, profile, onSave, onReload, onDirty, field
   const sources = profile?.sources || {};
   const hasModes = section === "job_preferences";
   const savedModes = hasModes ? preferenceModesOf(profile) : {};
+  // Phase 3G: a note may follow the chosen mode (flexible, strict, warn,
+  // exclude) - the saved one in view, the one being edited in the form.
+  const noteFor = (key, modes) => (typeof fieldNotes === "function" ? fieldNotes(key, modes || {}) : fieldNotes[key]);
   const updateMode = (key) => (event) =>
     setForm((current) => ({ ...current, preference_modes: { ...current.preference_modes, [key]: event.target.value } }));
 
@@ -280,7 +283,7 @@ function ProfileSectionCard({ section, profile, onSave, onReload, onDirty, field
         <dl className="profile-field-grid">
           {config.fields.map((field) => {
             const value = fieldValue(profile, field);
-            const note = fieldNotes[field.key];
+            const note = noteFor(field.key, savedModes);
             return (
               <div className={`profile-field${field.wide || field.kind === "list" ? " wide" : ""}`} key={field.key}>
                 <dt>
@@ -339,8 +342,10 @@ function ProfileSectionCard({ section, profile, onSave, onReload, onDirty, field
                   ) : field.help ? (
                     <p className="profile-field-help" id={`${id}-help`}>{field.help}</p>
                   ) : null}
-                  {fieldNotes[field.key] && (
-                    <p className={`profile-field-use tone-${fieldNotes[field.key].tone}`}>{fieldNotes[field.key].text}</p>
+                  {noteFor(field.key, form.preference_modes) && (
+                    <p className={`profile-field-use tone-${noteFor(field.key, form.preference_modes).tone}`} aria-live="polite">
+                      {noteFor(field.key, form.preference_modes).text}
+                    </p>
                   )}
                   {hasModes && PREFERENCE_MODES[field.key] && form.preference_modes && (
                     <div className="profile-field-mode-edit">

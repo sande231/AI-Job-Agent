@@ -83,7 +83,7 @@ export function analysisNotice(job) {
       kind: "outdated",
       text:
         `${[...new Set(why)].join(" ")} The earlier result is kept for reference and is not a current ` +
-        "recommendation. It is no longer updated (Phase 3F); the local match is current.",
+        "recommendation. It is no longer updated; the local match is current.",
     };
   }
 

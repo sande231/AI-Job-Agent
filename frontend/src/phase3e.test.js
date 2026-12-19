@@ -192,7 +192,8 @@ test("3E: a list row shows the label and the facts, never an AI percentage", asy
   const [strong] = toListJobs([byTitle("Software Engineering Intern", "Example Labs")], "recommended");
   const html = text(renderToHtml(JobListItem, { job: strong, selected: false, onSelect: noop }));
   assert.match(html, /Strong alignment/);
-  assert.match(html, /3 of 3 required skills matched/);
+  // Phase 3G: qualifications (an "or" group counts once), the explanation's word.
+  assert.match(html, /3 of 3 required qualifications matched/);
   assert.doesNotMatch(html, /\d+%/);
 
   const [excluded] = toListJobs([byTitle("Web Developer Intern (Commission Only)")], "other");
@@ -249,7 +250,8 @@ test("3E: the Dashboard's top jobs show the local label and what is matched", as
   const html = text(renderToHtml(TopJobs, { jobs: fixture.dashboard.top_discovered_jobs, onViewJob: noop, onDiscover: noop }));
   assert.match(html, /Strong alignment/);
   assert.match(html, /Good alignment/);
-  assert.match(html, /3 of 3 required skills matched/);
+  // Phase 3G: qualifications (an "or" group counts once), the explanation's word.
+  assert.match(html, /3 of 3 required qualifications matched/);
   assert.doesNotMatch(html, /\d+%/);
 });
 

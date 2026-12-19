@@ -152,9 +152,18 @@ def _qualification_sentence(match):
         return ("Gap: " if len(gaps) == 1 else "Gaps: ") + " ".join(gaps)
     experience = match.get("experience") or {}
     education = match.get("education") or []
-    compared = experience.get("status") in ("meets", "above_range") or any(e.get("status") == "meets" for e in education)
-    if compared:
-        return "Your experience and education meet what the posting states."
+    # Phase 3G: only what was compared. "Experience meets" needs a number
+    # of years the posting asked for (and was checked against your dated
+    # roles); with none asked, experience is not claimed as verified.
+    years = experience.get("status") in ("meets", "above_range") and bool(experience.get("min_years"))
+    degree = any(e.get("status") == "meets" for e in education)
+    if years and degree:
+        return "Your dated roles and your education meet what the posting states."
+    if years:
+        return "Your dated roles meet the years of experience the posting asks for."
+    if degree:
+        tail = " It asks for no number of years." if experience.get("status") == "not_stated" else ""
+        return "Your education meets what the posting states." + tail
     if experience.get("status") == "uncertain":
         return experience.get("text")
     return ""
@@ -224,6 +233,22 @@ def preference_summary(match):
             "not_configured": [PREFERENCE_NAMES[f] for f, v in detail.items() if v.get("status") == "not_set"]}
 
 
+# Phase 3G: what the default order (job_ranking "flexible_steps") does
+# with flexible conflicts - one label step per conflict, never below the
+# step just after Worth reviewing - said as a step, not a list position.
+_STEP_NAMES = {"strong": "Strong alignment", "good": "Good alignment", "review": "Worth reviewing"}
+_STEPS = ("strong", "good", "review")
+
+
+def _step_text(technical, conflicts):
+    if technical not in _STEPS:
+        return ": it is already sorted after the jobs you match better, so this only decides ties."
+    moved = min(_STEPS.index(technical) + conflicts, len(_STEPS))
+    to = (f"with {_STEP_NAMES[_STEPS[moved]]} jobs" if moved < len(_STEPS)
+          else "just after Worth reviewing jobs")
+    return f": in Best match order it is sorted {to} instead of with {_STEP_NAMES[technical]} jobs."
+
+
 def explain(match):
     """The free local explanation of one job (from a detail match)."""
     if match.get("insufficient_reason"):
@@ -250,8 +275,9 @@ def explain(match):
     if match.get("filtered") or match.get("excluded"):
         ranking_note = "Out of your main list (under Filtered out). It stays saved and can be opened."
     elif flexible:
-        ranking_note = (f"Ranked lower because of {_plural(len(flexible), 'preference conflict', 'preference conflicts')}; "
-                        "its qualifications are shown on their own above.")
+        ranking_note = (f"Ranked lower because of {_plural(len(flexible), 'preference conflict', 'preference conflicts')}"
+                        f"{_step_text(match.get('technical_label'), len(flexible))} Its exact place depends on your other "
+                        "jobs; its qualifications are shown on their own above.")
     else:
         ranking_note = ""
     return {
@@ -273,7 +299,7 @@ def explain(match):
 # ---------------------------------------------------------------------------
 
 GAP_KINDS = {
-    "supported": ("evidence", "Required skill with evidence"),
+    "supported": ("evidence", "Required qualification with evidence"),
     "self_reported": ("self_reported", "Listed skill (no project or role shows it)"),
     "related": ("related", "Related technology"),
     "partially": ("insufficient", "Partly supported"),
@@ -469,9 +495,15 @@ def guidance(candidate, match, job):
             kind, label = GAP_KINDS.get(unit["outcome"], GAP_KINDS["none"])
             if cls == "preferred" and unit["outcome"] == "none":
                 kind, label = "preferred_missing", "Preferred, no evidence found"
+            elif cls == "preferred" and unit["outcome"] == "supported":
+                # Phase 3G: was labelled "Required skill with evidence".
+                label = "Preferred qualification with evidence"
             if unit.get("type") == "ambiguous" and unit["outcome"] not in ("supported", "self_reported"):
                 kind, label = "unknown_requirement", "Unclear requirement"
+            # Phase 3G: "matched" - the candidate's own skills that meet it
+            # (Python for "Python or Java"), so no view repeats the options.
             skill_gaps.append({"text": unit["text"], "class": cls, "kind": kind, "label": label,
+                               "matched": list(unit.get("matched") or []),
                                "step": _gap_step(unit, cls, _records(unit))})
     projects = project_suggestions(candidate, match, job)
     emphasis = resume_emphasis(candidate, match, projects)

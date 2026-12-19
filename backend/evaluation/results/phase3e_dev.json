@@ -1514,11 +1514,11 @@
      "recall_at_10": 0.667
     },
     "top5": [
-     "JE02 (3 of 3 required skills matched, grade 3)",
-     "JE01 (2 of 2 required skills matched, grade 3)",
-     "JE16 (2 of 2 required skills matched, grade 1)",
-     "JE17 (2 of 2 required skills matched, grade 0)",
-     "JE22 (2 of 2 required skills matched, grade 0)"
+     "JE02 (3 of 3 required qualifications matched, grade 3)",
+     "JE01 (2 of 2 required qualifications matched, grade 3)",
+     "JE16 (2 of 2 required qualifications matched, grade 1)",
+     "JE17 (2 of 2 required qualifications matched, grade 0)",
+     "JE22 (2 of 2 required qualifications matched, grade 0)"
     ],
     "irrelevant_in_top5": 2,
     "unfilled_top5": 0,
@@ -1551,9 +1551,9 @@
     "top5": [
      "JE18 (3 of 3 skills the posting names matched, grade 3)",
      "JE51 (3 of 3 skills the posting names matched, grade 3)",
-     "JE16 (2 of 2 required skills matched, grade 2)",
-     "JE02 (2 of 3 required skills matched, grade 0)",
-     "JE17 (2 of 2 required skills matched, grade 0)"
+     "JE16 (2 of 2 required qualifications matched, grade 2)",
+     "JE02 (2 of 3 required qualifications matched, grade 0)",
+     "JE17 (2 of 2 required qualifications matched, grade 0)"
     ],
     "irrelevant_in_top5": 2,
     "unfilled_top5": 0,
@@ -1581,11 +1581,11 @@
      "recall_at_10": 1.0
     },
     "top5": [
-     "JE04 (4 of 4 required skills matched, grade 3)",
-     "JE03 (3 of 3 required skills matched, grade 0)",
-     "JE62 (3 of 3 required skills matched, grade 3)",
-     "JE55 (2 of 2 required skills matched, grade 1)",
-     "JE74 (2 of 2 required skills matched, grade 0)"
+     "JE04 (4 of 4 required qualifications matched, grade 3)",
+     "JE03 (3 of 3 required qualifications matched, grade 0)",
+     "JE62 (3 of 3 required qualifications matched, grade 3)",
+     "JE55 (2 of 2 required qualifications matched, grade 1)",
+     "JE74 (2 of 2 required qualifications matched, grade 0)"
     ],
     "irrelevant_in_top5": 2,
     "unfilled_top5": 0,
@@ -1613,11 +1613,11 @@
      "recall_at_10": 0.25
     },
     "top5": [
-     "JE06 (4 of 4 required skills matched, grade 3)",
-     "JE10 (2 of 2 required skills matched, grade 1)",
-     "JE09 (1 of 2 required skills matched, grade 1)",
-     "JE72 (1 of 1 required skill matched, grade 0)",
-     "JE12 (0 of 1 required skill matched, grade 0)"
+     "JE06 (4 of 4 required qualifications matched, grade 3)",
+     "JE10 (2 of 2 required qualifications matched, grade 1)",
+     "JE09 (1 of 2 required qualifications matched, grade 1)",
+     "JE72 (1 of 1 required qualification matched, grade 0)",
+     "JE12 (0 of 1 required qualification matched, grade 0)"
     ],
     "irrelevant_in_top5": 2,
     "unfilled_top5": 1,
@@ -1649,11 +1649,11 @@
      "recall_at_10": 0.667
     },
     "top5": [
-     "JE13 (3 of 3 required skills matched, grade 3)",
-     "JE15 (3 of 3 required skills matched, grade 1)",
-     "JE14 (3 of 3 required skills matched, grade 3)",
-     "JE53 (3 of 3 required skills matched, grade 1)",
-     "JE16 (2 of 2 required skills matched, grade 0)"
+     "JE13 (3 of 3 required qualifications matched, grade 3)",
+     "JE15 (3 of 3 required qualifications matched, grade 1)",
+     "JE14 (3 of 3 required qualifications matched, grade 3)",
+     "JE53 (3 of 3 required qualifications matched, grade 1)",
+     "JE16 (2 of 2 required qualifications matched, grade 0)"
     ],
     "irrelevant_in_top5": 1,
     "unfilled_top5": 0,
@@ -1683,11 +1683,11 @@
      "recall_at_10": 1.0
     },
     "top5": [
-     "JE62 (3 of 3 required skills matched, grade 3)",
-     "JE03 (3 of 3 required skills matched, grade 0)",
-     "JE04 (3 of 4 required skills matched, grade 2)",
-     "JE42 (1 of 1 required skill matched, grade 1)",
-     "JE43 (1 of 1 required skill matched, grade 1)"
+     "JE62 (3 of 3 required qualifications matched, grade 3)",
+     "JE03 (3 of 3 required qualifications matched, grade 0)",
+     "JE04 (3 of 4 required qualifications matched, grade 2)",
+     "JE42 (1 of 1 required qualification matched, grade 1)",
+     "JE43 (1 of 1 required qualification matched, grade 1)"
     ],
     "irrelevant_in_top5": 1,
     "unfilled_top5": 0,
@@ -1715,11 +1715,11 @@
      "recall_at_10": 0.0
     },
     "top5": [
-     "JE02 (2 of 3 required skills matched, grade 0)",
-     "JE06 (2 of 4 required skills matched, grade 0)",
+     "JE02 (2 of 3 required qualifications matched, grade 0)",
+     "JE06 (2 of 4 required qualifications matched, grade 0)",
      "JE19 (2 of 3 skills the posting names matched, grade 0)",
      "JE52 (2 of 2 skills the posting names matched, grade 0)",
-     "JE10 (2 of 2 required skills matched, grade 0)"
+     "JE10 (2 of 2 required qualifications matched, grade 0)"
     ],
     "irrelevant_in_top5": 5,
     "unfilled_top5": 0,
@@ -1750,11 +1750,11 @@
      "recall_at_10": 0.0
     },
     "top5": [
-     "JE32 (1 of 1 required skill matched, grade 0)",
-     "JE38 (1 of 1 required skill matched, grade 0)",
-     "JE12 (0 of 1 required skill matched, grade 0)",
-     "JE20 (0 of 1 required skill matched, grade 0)",
-     "JE39 (0 of 1 required skill matched, grade 0)"
+     "JE32 (1 of 1 required qualification matched, grade 0)",
+     "JE38 (1 of 1 required qualification matched, grade 0)",
+     "JE12 (0 of 1 required qualification matched, grade 0)",
+     "JE20 (0 of 1 required qualification matched, grade 0)",
+     "JE39 (0 of 1 required qualification matched, grade 0)"
     ],
     "irrelevant_in_top5": 5,
     "unfilled_top5": 3,
@@ -1784,11 +1784,11 @@
      "recall_at_10": 0.5
     },
     "top5": [
-     "JE02 (2 of 3 required skills matched, grade 0)",
-     "JE16 (2 of 2 required skills matched, grade 1)",
-     "JE17 (2 of 2 required skills matched, grade 0)",
-     "JE22 (2 of 2 required skills matched, grade 0)",
-     "JE25 (2 of 2 required skills matched, grade 1)"
+     "JE02 (2 of 3 required qualifications matched, grade 0)",
+     "JE16 (2 of 2 required qualifications matched, grade 1)",
+     "JE17 (2 of 2 required qualifications matched, grade 0)",
+     "JE22 (2 of 2 required qualifications matched, grade 0)",
+     "JE25 (2 of 2 required qualifications matched, grade 1)"
     ],
     "irrelevant_in_top5": 3,
     "unfilled_top5": 0,
@@ -1818,10 +1818,10 @@
      "recall_at_10": 1.0
     },
     "top5": [
-     "JE28 (2 of 2 required skills matched, grade 3)",
-     "JE27 (2 of 2 required skills matched, grade 3)",
-     "JE30 (2 of 2 required skills matched, grade 0)",
-     "JE60 (1 of 1 required skill matched, grade 1)",
+     "JE28 (2 of 2 required qualifications matched, grade 3)",
+     "JE27 (2 of 2 required qualifications matched, grade 3)",
+     "JE30 (2 of 2 required qualifications matched, grade 0)",
+     "JE60 (1 of 1 required qualification matched, grade 1)",
      "JE67 (1 of 1 skill the posting names matched, grade 0)"
     ],
     "irrelevant_in_top5": 2,
@@ -1850,10 +1850,10 @@
      "recall_at_10": 1.0
     },
     "top5": [
-     "JE80 (4 of 4 required skills matched, grade 1)",
+     "JE80 (4 of 4 required qualifications matched, grade 1)",
      "JE23 (3 of 3 skills the posting names matched, grade 2)",
-     "JE21 (2 of 2 required skills matched, grade 3)",
-     "JE01 (2 of 2 required skills matched, grade 1)",
+     "JE21 (2 of 2 required qualifications matched, grade 3)",
+     "JE01 (2 of 2 required qualifications matched, grade 1)",
      "JE19 (2 of 3 skills the posting names matched, grade 3)"
     ],
     "irrelevant_in_top5": 0,
@@ -1882,11 +1882,11 @@
      "recall_at_10": 1.0
     },
     "top5": [
-     "JE34 (2 of 2 required skills matched, grade 3)",
-     "JE32 (1 of 1 required skill matched, grade 0)",
-     "JE38 (1 of 1 required skill matched, grade 0)",
-     "JE72 (1 of 1 required skill matched, grade 0)",
-     "JE35 (1 of 2 required skills matched, grade 1)"
+     "JE34 (2 of 2 required qualifications matched, grade 3)",
+     "JE32 (1 of 1 required qualification matched, grade 0)",
+     "JE38 (1 of 1 required qualification matched, grade 0)",
+     "JE72 (1 of 1 required qualification matched, grade 0)",
+     "JE35 (1 of 2 required qualifications matched, grade 1)"
     ],
     "irrelevant_in_top5": 3,
     "unfilled_top5": 0,
@@ -1915,10 +1915,10 @@
     },
     "top5": [
      "JE24 (4 of 4 skills the posting names matched, grade 3)",
-     "JE02 (2 of 3 required skills matched, grade 0)",
-     "JE22 (2 of 2 required skills matched, grade 0)",
-     "JE25 (2 of 2 required skills matched, grade 0)",
-     "JE16 (2 of 2 required skills matched, grade 0)"
+     "JE02 (2 of 3 required qualifications matched, grade 0)",
+     "JE22 (2 of 2 required qualifications matched, grade 0)",
+     "JE25 (2 of 2 required qualifications matched, grade 0)",
+     "JE16 (2 of 2 required qualifications matched, grade 0)"
     ],
     "irrelevant_in_top5": 4,
     "unfilled_top5": 0,
@@ -1949,10 +1949,10 @@
     },
     "top5": [
      "JE08 (3 of 4 skills the posting names matched, grade 1)",
-     "JE01 (2 of 2 required skills matched, grade 2)",
-     "JE02 (2 of 3 required skills matched, grade 2)",
-     "JE16 (2 of 2 required skills matched, grade 1)",
-     "JE17 (2 of 2 required skills matched, grade 0)"
+     "JE01 (2 of 2 required qualifications matched, grade 2)",
+     "JE02 (2 of 3 required qualifications matched, grade 2)",
+     "JE16 (2 of 2 required qualifications matched, grade 1)",
+     "JE17 (2 of 2 required qualifications matched, grade 0)"
     ],
     "irrelevant_in_top5": 1,
     "unfilled_top5": 0,
@@ -1982,11 +1982,11 @@
      "recall_at_10": 0.667
     },
     "top5": [
-     "JE02 (3 of 3 required skills matched, grade 3)",
-     "JE16 (2 of 2 required skills matched, grade 1)",
-     "JE17 (2 of 2 required skills matched, grade 0)",
-     "JE22 (2 of 2 required skills matched, grade 0)",
-     "JE25 (2 of 2 required skills matched, grade 2)"
+     "JE02 (3 of 3 required qualifications matched, grade 3)",
+     "JE16 (2 of 2 required qualifications matched, grade 1)",
+     "JE17 (2 of 2 required qualifications matched, grade 0)",
+     "JE22 (2 of 2 required qualifications matched, grade 0)",
+     "JE25 (2 of 2 required qualifications matched, grade 2)"
     ],
     "irrelevant_in_top5": 2,
     "unfilled_top5": 0,
@@ -2019,9 +2019,9 @@
     "top5": [
      "JE18 (3 of 3 skills the posting names matched, grade 3)",
      "JE51 (3 of 3 skills the posting names matched, grade 3)",
-     "JE78 (2 of 2 required skills matched, grade 3)",
-     "JE16 (2 of 2 required skills matched, grade 2)",
-     "JE02 (2 of 3 required skills matched, grade 0)"
+     "JE78 (2 of 2 required qualifications matched, grade 3)",
+     "JE16 (2 of 2 required qualifications matched, grade 2)",
+     "JE02 (2 of 3 required qualifications matched, grade 0)"
     ],
     "irrelevant_in_top5": 1,
     "unfilled_top5": 0,
@@ -2049,11 +2049,11 @@
      "recall_at_10": 1.0
     },
     "top5": [
-     "JE04 (4 of 4 required skills matched, grade 3)",
-     "JE03 (3 of 3 required skills matched, grade 0)",
-     "JE62 (3 of 3 required skills matched, grade 3)",
-     "JE55 (2 of 2 required skills matched, grade 1)",
-     "JE74 (2 of 2 required skills matched, grade 0)"
+     "JE04 (4 of 4 required qualifications matched, grade 3)",
+     "JE03 (3 of 3 required qualifications matched, grade 0)",
+     "JE62 (3 of 3 required qualifications matched, grade 3)",
+     "JE55 (2 of 2 required qualifications matched, grade 1)",
+     "JE74 (2 of 2 required qualifications matched, grade 0)"
     ],
     "irrelevant_in_top5": 2,
     "unfilled_top5": 0,
@@ -2081,11 +2081,11 @@
      "recall_at_10": 0.25
     },
     "top5": [
-     "JE06 (4 of 4 required skills matched, grade 3)",
-     "JE10 (2 of 2 required skills matched, grade 1)",
-     "JE09 (1 of 2 required skills matched, grade 1)",
-     "JE72 (1 of 1 required skill matched, grade 0)",
-     "JE12 (0 of 1 required skill matched, grade 0)"
+     "JE06 (4 of 4 required qualifications matched, grade 3)",
+     "JE10 (2 of 2 required qualifications matched, grade 1)",
+     "JE09 (1 of 2 required qualifications matched, grade 1)",
+     "JE72 (1 of 1 required qualification matched, grade 0)",
+     "JE12 (0 of 1 required qualification matched, grade 0)"
     ],
     "irrelevant_in_top5": 2,
     "unfilled_top5": 1,
@@ -2117,11 +2117,11 @@
      "recall_at_10": 0.667
     },
     "top5": [
-     "JE13 (3 of 3 required skills matched, grade 3)",
-     "JE15 (3 of 3 required skills matched, grade 1)",
-     "JE14 (3 of 3 required skills matched, grade 3)",
-     "JE53 (3 of 3 required skills matched, grade 1)",
-     "JE16 (2 of 2 required skills matched, grade 0)"
+     "JE13 (3 of 3 required qualifications matched, grade 3)",
+     "JE15 (3 of 3 required qualifications matched, grade 1)",
+     "JE14 (3 of 3 required qualifications matched, grade 3)",
+     "JE53 (3 of 3 required qualifications matched, grade 1)",
+     "JE16 (2 of 2 required qualifications matched, grade 0)"
     ],
     "irrelevant_in_top5": 1,
     "unfilled_top5": 0,
@@ -2151,11 +2151,11 @@
      "recall_at_10": 1.0
     },
     "top5": [
-     "JE62 (3 of 3 required skills matched, grade 3)",
-     "JE03 (3 of 3 required skills matched, grade 0)",
-     "JE04 (3 of 4 required skills matched, grade 2)",
-     "JE42 (1 of 1 required skill matched, grade 1)",
-     "JE43 (1 of 1 required skill matched, grade 1)"
+     "JE62 (3 of 3 required qualifications matched, grade 3)",
+     "JE03 (3 of 3 required qualifications matched, grade 0)",
+     "JE04 (3 of 4 required qualifications matched, grade 2)",
+     "JE42 (1 of 1 required qualification matched, grade 1)",
+     "JE43 (1 of 1 required qualification matched, grade 1)"
     ],
     "irrelevant_in_top5": 1,
     "unfilled_top5": 0,
@@ -2183,11 +2183,11 @@
      "recall_at_10": 1.0
     },
     "top5": [
-     "JE39 (1 of 1 required skill matched, grade 3)",
-     "JE38 (0 of 1 required skill matched, grade 3)",
-     "JE12 (0 of 1 required skill matched, grade 0)",
-     "JE20 (0 of 1 required skill matched, grade 0)",
-     "JE32 (0 of 1 required skill matched, grade 0)"
+     "JE39 (1 of 1 required qualification matched, grade 3)",
+     "JE38 (0 of 1 required qualification matched, grade 3)",
+     "JE12 (0 of 1 required qualification matched, grade 0)",
+     "JE20 (0 of 1 required qualification matched, grade 0)",
+     "JE32 (0 of 1 required qualification matched, grade 0)"
     ],
     "irrelevant_in_top5": 3,
     "unfilled_top5": 4,
@@ -2215,11 +2215,11 @@
      "recall_at_10": 0.0
     },
     "top5": [
-     "JE32 (1 of 1 required skill matched, grade 0)",
-     "JE38 (1 of 1 required skill matched, grade 0)",
-     "JE12 (0 of 1 required skill matched, grade 0)",
-     "JE20 (0 of 1 required skill matched, grade 0)",
-     "JE39 (0 of 1 required skill matched, grade 0)"
+     "JE32 (1 of 1 required qualification matched, grade 0)",
+     "JE38 (1 of 1 required qualification matched, grade 0)",
+     "JE12 (0 of 1 required qualification matched, grade 0)",
+     "JE20 (0 of 1 required qualification matched, grade 0)",
+     "JE39 (0 of 1 required qualification matched, grade 0)"
     ],
     "irrelevant_in_top5": 5,
     "unfilled_top5": 3,
@@ -2249,11 +2249,11 @@
      "recall_at_10": 0.5
     },
     "top5": [
-     "JE02 (2 of 3 required skills matched, grade 0)",
-     "JE16 (2 of 2 required skills matched, grade 1)",
-     "JE17 (2 of 2 required skills matched, grade 0)",
-     "JE22 (2 of 2 required skills matched, grade 0)",
-     "JE25 (2 of 2 required skills matched, grade 1)"
+     "JE02 (2 of 3 required qualifications matched, grade 0)",
+     "JE16 (2 of 2 required qualifications matched, grade 1)",
+     "JE17 (2 of 2 required qualifications matched, grade 0)",
+     "JE22 (2 of 2 required qualifications matched, grade 0)",
+     "JE25 (2 of 2 required qualifications matched, grade 1)"
     ],
     "irrelevant_in_top5": 3,
     "unfilled_top5": 0,
@@ -2283,10 +2283,10 @@
      "recall_at_10": 1.0
     },
     "top5": [
-     "JE28 (2 of 2 required skills matched, grade 3)",
-     "JE27 (2 of 2 required skills matched, grade 3)",
-     "JE30 (2 of 2 required skills matched, grade 0)",
-     "JE60 (1 of 1 required skill matched, grade 1)",
+     "JE28 (2 of 2 required qualifications matched, grade 3)",
+     "JE27 (2 of 2 required qualifications matched, grade 3)",
+     "JE30 (2 of 2 required qualifications matched, grade 0)",
+     "JE60 (1 of 1 required qualification matched, grade 1)",
      "JE67 (1 of 1 skill the posting names matched, grade 0)"
     ],
     "irrelevant_in_top5": 2,
@@ -2315,11 +2315,11 @@
      "recall_at_10": 1.0
     },
     "top5": [
-     "JE80 (4 of 4 required skills matched, grade 1)",
+     "JE80 (4 of 4 required qualifications matched, grade 1)",
      "JE23 (3 of 3 skills the posting names matched, grade 2)",
      "JE19 (2 of 3 skills the posting names matched, grade 3)",
      "JE63 (2 of 3 skills the posting names matched, grade 1)",
-     "JE64 (2 of 2 required skills matched, grade 0)"
+     "JE64 (2 of 2 required qualifications matched, grade 0)"
     ],
     "irrelevant_in_top5": 1,
     "unfilled_top5": 0,
@@ -2347,11 +2347,11 @@
      "recall_at_10": 1.0
     },
     "top5": [
-     "JE34 (2 of 2 required skills matched, grade 3)",
-     "JE72 (1 of 1 required skill matched, grade 0)",
-     "JE32 (1 of 1 required skill matched, grade 0)",
-     "JE38 (1 of 1 required skill matched, grade 0)",
-     "JE35 (1 of 2 required skills matched, grade 1)"
+     "JE34 (2 of 2 required qualifications matched, grade 3)",
+     "JE72 (1 of 1 required qualification matched, grade 0)",
+     "JE32 (1 of 1 required qualification matched, grade 0)",
+     "JE38 (1 of 1 required qualification matched, grade 0)",
+     "JE35 (1 of 2 required qualifications matched, grade 1)"
     ],
     "irrelevant_in_top5": 3,
     "unfilled_top5": 0,
@@ -2380,10 +2380,10 @@
     },
     "top5": [
      "JE24 (4 of 4 skills the posting names matched, grade 3)",
-     "JE02 (2 of 3 required skills matched, grade 0)",
-     "JE22 (2 of 2 required skills matched, grade 0)",
-     "JE25 (2 of 2 required skills matched, grade 0)",
-     "JE16 (2 of 2 required skills matched, grade 0)"
+     "JE02 (2 of 3 required qualifications matched, grade 0)",
+     "JE22 (2 of 2 required qualifications matched, grade 0)",
+     "JE25 (2 of 2 required qualifications matched, grade 0)",
+     "JE16 (2 of 2 required qualifications matched, grade 0)"
     ],
     "irrelevant_in_top5": 4,
     "unfilled_top5": 0,
@@ -2414,10 +2414,10 @@
     },
     "top5": [
      "JE08 (3 of 4 skills the posting names matched, grade 1)",
-     "JE01 (2 of 2 required skills matched, grade 2)",
-     "JE02 (2 of 3 required skills matched, grade 2)",
-     "JE16 (2 of 2 required skills matched, grade 1)",
-     "JE17 (2 of 2 required skills matched, grade 0)"
+     "JE01 (2 of 2 required qualifications matched, grade 2)",
+     "JE02 (2 of 3 required qualifications matched, grade 2)",
+     "JE16 (2 of 2 required qualifications matched, grade 1)",
+     "JE17 (2 of 2 required qualifications matched, grade 0)"
     ],
     "irrelevant_in_top5": 1,
     "unfilled_top5": 0,
@@ -5140,7 +5140,7 @@
    "JE02": {
     "label": "strong",
     "career": "aligned",
-    "coverage": "3 of 3 required skills matched",
+    "coverage": "3 of 3 required qualifications matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 3
@@ -5148,7 +5148,7 @@
    "JE01": {
     "label": "strong",
     "career": "aligned",
-    "coverage": "2 of 2 required skills matched",
+    "coverage": "2 of 2 required qualifications matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 3
@@ -5167,7 +5167,7 @@
    "JE25": {
     "label": "preference_conflict",
     "career": "related",
-    "coverage": "2 of 2 required skills matched",
+    "coverage": "2 of 2 required qualifications matched",
     "gaps": 0,
     "conflicts": [
      "preferred_locations"
@@ -5177,7 +5177,7 @@
    "JE54": {
     "label": "preference_conflict",
     "career": "aligned",
-    "coverage": "1 of 1 required skill matched",
+    "coverage": "1 of 1 required qualification matched",
     "gaps": 0,
     "conflicts": [
      "preferred_locations"
@@ -5187,7 +5187,7 @@
    "JE49": {
     "label": "preference_conflict",
     "career": "aligned",
-    "coverage": "1 of 1 required skill matched",
+    "coverage": "1 of 1 required qualification matched",
     "gaps": 0,
     "conflicts": [
      "employment_types"
@@ -5197,7 +5197,7 @@
    "JE12": {
     "label": "preference_conflict",
     "career": "aligned",
-    "coverage": "0 of 1 required skill matched",
+    "coverage": "0 of 1 required qualification matched",
     "gaps": 0,
     "conflicts": [
      "work_arrangements",
@@ -5208,7 +5208,7 @@
    "JE62": {
     "label": "preference_conflict",
     "career": "aligned",
-    "coverage": "2 of 3 required skills matched",
+    "coverage": "2 of 3 required qualifications matched",
     "gaps": 0,
     "conflicts": [
      "employment_types"
@@ -5218,7 +5218,7 @@
    "JE11": {
     "label": "preference_conflict",
     "career": "aligned",
-    "coverage": "1 of 2 required skills matched",
+    "coverage": "1 of 2 required qualifications matched",
     "gaps": 0,
     "conflicts": [
      "work_arrangements",
@@ -5229,7 +5229,7 @@
    "JE04": {
     "label": "preference_conflict",
     "career": "aligned",
-    "coverage": "2 of 4 required skills matched",
+    "coverage": "2 of 4 required qualifications matched",
     "gaps": 0,
     "conflicts": [
      "employment_types"
@@ -5257,7 +5257,7 @@
    "JE21": {
     "label": "review",
     "career": "aligned",
-    "coverage": "0 of 2 required skills matched",
+    "coverage": "0 of 2 required qualifications matched",
     "gaps": 1,
     "conflicts": [],
     "grade": 0
@@ -5265,7 +5265,7 @@
    "JE78": {
     "label": "preference_conflict",
     "career": "aligned",
-    "coverage": "2 of 2 required skills matched",
+    "coverage": "2 of 2 required qualifications matched",
     "gaps": 0,
     "conflicts": [
      "work_arrangements"
@@ -5275,7 +5275,7 @@
    "JE16": {
     "label": "preference_conflict",
     "career": "related",
-    "coverage": "2 of 2 required skills matched",
+    "coverage": "2 of 2 required qualifications matched",
     "gaps": 0,
     "conflicts": [
      "work_arrangements"
@@ -5285,7 +5285,7 @@
    "JE25": {
     "label": "preference_conflict",
     "career": "related",
-    "coverage": "2 of 2 required skills matched",
+    "coverage": "2 of 2 required qualifications matched",
     "gaps": 0,
     "conflicts": [
      "preferred_locations"
@@ -5295,7 +5295,7 @@
    "JE64": {
     "label": "preference_conflict",
     "career": "aligned",
-    "coverage": "1 of 2 required skills matched",
+    "coverage": "1 of 2 required qualifications matched",
     "gaps": 0,
     "conflicts": [
      "preferred_locations",
@@ -5306,7 +5306,7 @@
    "JE76": {
     "label": "preference_conflict",
     "career": "related",
-    "coverage": "1 of 2 required skills matched",
+    "coverage": "1 of 2 required qualifications matched",
     "gaps": 0,
     "conflicts": [
      "preferred_locations",
@@ -5317,7 +5317,7 @@
    "JE56": {
     "label": "preference_conflict",
     "career": "related",
-    "coverage": "1 of 2 required skills matched",
+    "coverage": "1 of 2 required qualifications matched",
     "gaps": 0,
     "conflicts": [
      "work_arrangements",
@@ -5328,7 +5328,7 @@
    "JE14": {
     "label": "preference_conflict",
     "career": "related",
-    "coverage": "1 of 3 required skills matched",
+    "coverage": "1 of 3 required qualifications matched",
     "gaps": 0,
     "conflicts": [
      "work_arrangements",
@@ -5341,7 +5341,7 @@
    "JE04": {
     "label": "strong",
     "career": "aligned",
-    "coverage": "4 of 4 required skills matched",
+    "coverage": "4 of 4 required qualifications matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 3
@@ -5349,7 +5349,7 @@
    "JE62": {
     "label": "strong",
     "career": "aligned",
-    "coverage": "3 of 3 required skills matched",
+    "coverage": "3 of 3 required qualifications matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 3
@@ -5357,7 +5357,7 @@
    "JE48": {
     "label": "review",
     "career": "related",
-    "coverage": "1 of 2 required skills matched",
+    "coverage": "1 of 2 required qualifications matched",
     "gaps": 1,
     "conflicts": [],
     "grade": 1
@@ -5373,7 +5373,7 @@
    "JE05": {
     "label": "preference_conflict",
     "career": "aligned",
-    "coverage": "3 of 4 required skills matched",
+    "coverage": "3 of 4 required qualifications matched",
     "gaps": 0,
     "conflicts": [
      "work_arrangements"
@@ -5383,7 +5383,7 @@
    "JE03": {
     "label": "preference_conflict",
     "career": "aligned",
-    "coverage": "3 of 3 required skills matched",
+    "coverage": "3 of 3 required qualifications matched",
     "gaps": 1,
     "conflicts": [
      "work_arrangements",
@@ -5394,7 +5394,7 @@
    "JE55": {
     "label": "preference_conflict",
     "career": "aligned",
-    "coverage": "2 of 2 required skills matched",
+    "coverage": "2 of 2 required qualifications matched",
     "gaps": 1,
     "conflicts": [
      "work_arrangements"
@@ -5404,7 +5404,7 @@
    "JE74": {
     "label": "preference_conflict",
     "career": "aligned",
-    "coverage": "2 of 2 required skills matched",
+    "coverage": "2 of 2 required qualifications matched",
     "gaps": 1,
     "conflicts": [
      "experience_level"
@@ -5414,7 +5414,7 @@
    "JE01": {
     "label": "preference_conflict",
     "career": "related",
-    "coverage": "1 of 2 required skills matched",
+    "coverage": "1 of 2 required qualifications matched",
     "gaps": 1,
     "conflicts": [
      "employment_types"
@@ -5436,7 +5436,7 @@
    "JE06": {
     "label": "strong",
     "career": "aligned",
-    "coverage": "4 of 4 required skills matched",
+    "coverage": "4 of 4 required qualifications matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 3
@@ -5444,7 +5444,7 @@
    "JE26": {
     "label": "good",
     "career": "related",
-    "coverage": "2 of 3 required skills matched",
+    "coverage": "2 of 3 required qualifications matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 1
@@ -5468,7 +5468,7 @@
    "JE57": {
     "label": "review",
     "career": "related",
-    "coverage": "1 of 3 required skills matched",
+    "coverage": "1 of 3 required qualifications matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 1
@@ -5476,7 +5476,7 @@
    "JE48": {
     "label": "review",
     "career": "aligned",
-    "coverage": "0 of 2 required skills matched",
+    "coverage": "0 of 2 required qualifications matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 0
@@ -5484,7 +5484,7 @@
    "JE74": {
     "label": "review",
     "career": "aligned",
-    "coverage": "0 of 2 required skills matched",
+    "coverage": "0 of 2 required qualifications matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 0
@@ -5508,7 +5508,7 @@
    "JE09": {
     "label": "preference_conflict",
     "career": "aligned",
-    "coverage": "1 of 2 required skills matched",
+    "coverage": "1 of 2 required qualifications matched",
     "gaps": 0,
     "conflicts": [
      "work_arrangements",
@@ -5521,7 +5521,7 @@
    "JE13": {
     "label": "strong",
     "career": "aligned",
-    "coverage": "3 of 3 required skills matched",
+    "coverage": "3 of 3 required qualifications matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 3
@@ -5529,7 +5529,7 @@
    "JE14": {
     "label": "strong",
     "career": "aligned",
-    "coverage": "3 of 3 required skills matched",
+    "coverage": "3 of 3 required qualifications matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 3
@@ -5537,7 +5537,7 @@
    "JE76": {
     "label": "strong",
     "career": "aligned",
-    "coverage": "2 of 2 required skills matched",
+    "coverage": "2 of 2 required qualifications matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 1
@@ -5545,7 +5545,7 @@
    "JE53": {
     "label": "review",
     "career": "aligned",
-    "coverage": "3 of 3 required skills matched",
+    "coverage": "3 of 3 required qualifications matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 1
@@ -5553,7 +5553,7 @@
    "JE56": {
     "label": "review",
     "career": "aligned",
-    "coverage": "2 of 2 required skills matched",
+    "coverage": "2 of 2 required qualifications matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 1
@@ -5561,7 +5561,7 @@
    "JE72": {
     "label": "review",
     "career": "aligned",
-    "coverage": "1 of 1 required skill matched",
+    "coverage": "1 of 1 required qualification matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 0
@@ -5577,7 +5577,7 @@
    "JE15": {
     "label": "preference_conflict",
     "career": "aligned",
-    "coverage": "3 of 3 required skills matched",
+    "coverage": "3 of 3 required qualifications matched",
     "gaps": 0,
     "conflicts": [
      "work_arrangements",
@@ -5588,7 +5588,7 @@
    "JE65": {
     "label": "preference_conflict",
     "career": "aligned",
-    "coverage": "2 of 3 required skills matched",
+    "coverage": "2 of 3 required qualifications matched",
     "gaps": 0,
     "conflicts": [
      "preferred_locations"
@@ -5598,7 +5598,7 @@
    "JE22": {
     "label": "preference_conflict",
     "career": "related",
-    "coverage": "2 of 2 required skills matched",
+    "coverage": "2 of 2 required qualifications matched",
     "gaps": 0,
     "conflicts": [
      "preferred_locations"
@@ -5610,7 +5610,7 @@
    "JE62": {
     "label": "strong",
     "career": "aligned",
-    "coverage": "3 of 3 required skills matched",
+    "coverage": "3 of 3 required qualifications matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 3
@@ -5618,7 +5618,7 @@
    "JE04": {
     "label": "good",
     "career": "aligned",
-    "coverage": "3 of 4 required skills matched",
+    "coverage": "3 of 4 required qualifications matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 2
@@ -5626,7 +5626,7 @@
    "JE05": {
     "label": "good",
     "career": "related",
-    "coverage": "2 of 4 required skills matched",
+    "coverage": "2 of 4 required qualifications matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 0
@@ -5634,7 +5634,7 @@
    "JE55": {
     "label": "review",
     "career": "aligned",
-    "coverage": "1 of 2 required skills matched",
+    "coverage": "1 of 2 required qualifications matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 0
@@ -5642,7 +5642,7 @@
    "JE48": {
     "label": "review",
     "career": "related",
-    "coverage": "1 of 2 required skills matched",
+    "coverage": "1 of 2 required qualifications matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 0
@@ -5658,7 +5658,7 @@
    "JE43": {
     "label": "preference_conflict",
     "career": "background",
-    "coverage": "1 of 1 required skill matched",
+    "coverage": "1 of 1 required qualification matched",
     "gaps": 0,
     "conflicts": [
      "work_arrangements"
@@ -5668,7 +5668,7 @@
    "JE03": {
     "label": "preference_conflict",
     "career": "aligned",
-    "coverage": "3 of 3 required skills matched",
+    "coverage": "3 of 3 required qualifications matched",
     "gaps": 1,
     "conflicts": [
      "work_arrangements",
@@ -5679,7 +5679,7 @@
    "JE74": {
     "label": "preference_conflict",
     "career": "aligned",
-    "coverage": "1 of 2 required skills matched",
+    "coverage": "1 of 2 required qualifications matched",
     "gaps": 1,
     "conflicts": [
      "experience_level"
@@ -5689,7 +5689,7 @@
    "JE01": {
     "label": "preference_conflict",
     "career": "related",
-    "coverage": "1 of 2 required skills matched",
+    "coverage": "1 of 2 required qualifications matched",
     "gaps": 1,
     "conflicts": [
      "employment_types"
@@ -5701,7 +5701,7 @@
    "JE39": {
     "label": "good",
     "career": "aligned",
-    "coverage": "1 of 1 required skill matched",
+    "coverage": "1 of 1 required qualification matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 3
@@ -5717,7 +5717,7 @@
    "JE38": {
     "label": "review",
     "career": "aligned",
-    "coverage": "0 of 1 required skill matched",
+    "coverage": "0 of 1 required qualification matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 3
@@ -5809,7 +5809,7 @@
    "JE32": {
     "label": "limited",
     "career": "different",
-    "coverage": "1 of 1 required skill matched",
+    "coverage": "1 of 1 required qualification matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 0
@@ -5817,7 +5817,7 @@
    "JE38": {
     "label": "limited",
     "career": "different",
-    "coverage": "1 of 1 required skill matched",
+    "coverage": "1 of 1 required qualification matched",
     "gaps": 0,
     "conflicts": [
      "preferred_locations"
@@ -5886,7 +5886,7 @@
    "JE02": {
     "label": "review",
     "career": "unknown",
-    "coverage": "2 of 3 required skills matched",
+    "coverage": "2 of 3 required qualifications matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 0
@@ -5894,7 +5894,7 @@
    "JE16": {
     "label": "review",
     "career": "unknown",
-    "coverage": "2 of 2 required skills matched",
+    "coverage": "2 of 2 required qualifications matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 1
@@ -5902,7 +5902,7 @@
    "JE25": {
     "label": "review",
     "career": "unknown",
-    "coverage": "2 of 2 required skills matched",
+    "coverage": "2 of 2 required qualifications matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 1
@@ -5910,7 +5910,7 @@
    "JE22": {
     "label": "review",
     "career": "unknown",
-    "coverage": "2 of 2 required skills matched",
+    "coverage": "2 of 2 required qualifications matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 0
@@ -5918,7 +5918,7 @@
    "JE17": {
     "label": "review",
     "career": "unknown",
-    "coverage": "2 of 2 required skills matched",
+    "coverage": "2 of 2 required qualifications matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 0
@@ -5942,7 +5942,7 @@
    "JE72": {
     "label": "review",
     "career": "unknown",
-    "coverage": "1 of 1 required skill matched",
+    "coverage": "1 of 1 required qualification matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 0
@@ -5950,7 +5950,7 @@
    "JE49": {
     "label": "review",
     "career": "unknown",
-    "coverage": "1 of 1 required skill matched",
+    "coverage": "1 of 1 required qualification matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 2
@@ -5958,7 +5958,7 @@
    "JE73": {
     "label": "review",
     "career": "unknown",
-    "coverage": "1 of 1 required skill matched",
+    "coverage": "1 of 1 required qualification matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 0
@@ -5968,7 +5968,7 @@
    "JE28": {
     "label": "strong",
     "career": "aligned",
-    "coverage": "2 of 2 required skills matched",
+    "coverage": "2 of 2 required qualifications matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 3
@@ -5976,7 +5976,7 @@
    "JE27": {
     "label": "strong",
     "career": "aligned",
-    "coverage": "2 of 2 required skills matched",
+    "coverage": "2 of 2 required qualifications matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 3
@@ -5984,7 +5984,7 @@
    "JE60": {
     "label": "preference_conflict",
     "career": "related",
-    "coverage": "1 of 1 required skill matched",
+    "coverage": "1 of 1 required qualification matched",
     "gaps": 0,
     "conflicts": [
      "work_arrangements"
@@ -6014,7 +6014,7 @@
    "JE57": {
     "label": "preference_conflict",
     "career": "related",
-    "coverage": "1 of 3 required skills matched",
+    "coverage": "1 of 3 required qualifications matched",
     "gaps": 0,
     "conflicts": [
      "work_arrangements"
@@ -6024,7 +6024,7 @@
    "JE58": {
     "label": "preference_conflict",
     "career": "related",
-    "coverage": "1 of 4 required skills matched",
+    "coverage": "1 of 4 required qualifications matched",
     "gaps": 0,
     "conflicts": [
      "preferred_locations"
@@ -6034,7 +6034,7 @@
    "JE30": {
     "label": "preference_conflict",
     "career": "aligned",
-    "coverage": "2 of 2 required skills matched",
+    "coverage": "2 of 2 required qualifications matched",
     "gaps": 1,
     "conflicts": [
      "preferred_locations",
@@ -6057,7 +6057,7 @@
    "JE68": {
     "label": "preference_conflict",
     "career": "aligned",
-    "coverage": "0 of 1 required skill matched",
+    "coverage": "0 of 1 required qualification matched",
     "gaps": 1,
     "conflicts": [
      "work_arrangements",
@@ -6070,7 +6070,7 @@
    "JE21": {
     "label": "strong",
     "career": "aligned",
-    "coverage": "2 of 2 required skills matched",
+    "coverage": "2 of 2 required qualifications matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 3
@@ -6086,7 +6086,7 @@
    "JE44": {
     "label": "good",
     "career": "aligned",
-    "coverage": "1 of 1 required skill matched",
+    "coverage": "1 of 1 required qualification matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 1
@@ -6094,7 +6094,7 @@
    "JE78": {
     "label": "good",
     "career": "related",
-    "coverage": "1 of 2 required skills matched",
+    "coverage": "1 of 2 required qualifications matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 1
@@ -6126,7 +6126,7 @@
    "JE64": {
     "label": "preference_conflict",
     "career": "related",
-    "coverage": "2 of 2 required skills matched",
+    "coverage": "2 of 2 required qualifications matched",
     "gaps": 0,
     "conflicts": [
      "employment_types"
@@ -6136,7 +6136,7 @@
    "JE80": {
     "label": "preference_conflict",
     "career": "aligned",
-    "coverage": "4 of 4 required skills matched",
+    "coverage": "4 of 4 required qualifications matched",
     "gaps": 1,
     "conflicts": [
      "employment_types",
@@ -6160,7 +6160,7 @@
    "JE34": {
     "label": "strong",
     "career": "aligned",
-    "coverage": "2 of 2 required skills matched",
+    "coverage": "2 of 2 required qualifications matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 3
@@ -6176,7 +6176,7 @@
    "JE35": {
     "label": "preference_conflict",
     "career": "related",
-    "coverage": "1 of 2 required skills matched",
+    "coverage": "1 of 2 required qualifications matched",
     "gaps": 0,
     "conflicts": [
      "work_arrangements",
@@ -6187,7 +6187,7 @@
    "JE72": {
     "label": "limited",
     "career": "different",
-    "coverage": "1 of 1 required skill matched",
+    "coverage": "1 of 1 required qualification matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 0
@@ -6195,7 +6195,7 @@
    "JE38": {
     "label": "limited",
     "career": "different",
-    "coverage": "1 of 1 required skill matched",
+    "coverage": "1 of 1 required qualification matched",
     "gaps": 0,
     "conflicts": [
      "work_arrangements",
@@ -6206,7 +6206,7 @@
    "JE32": {
     "label": "limited",
     "career": "different",
-    "coverage": "1 of 1 required skill matched",
+    "coverage": "1 of 1 required qualification matched",
     "gaps": 0,
     "conflicts": [
      "work_arrangements",
@@ -6261,7 +6261,7 @@
    "JE26": {
     "label": "good",
     "career": "aligned",
-    "coverage": "2 of 3 required skills matched",
+    "coverage": "2 of 3 required qualifications matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 2
@@ -6277,7 +6277,7 @@
    "JE48": {
     "label": "good",
     "career": "related",
-    "coverage": "1 of 2 required skills matched",
+    "coverage": "1 of 2 required qualifications matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 0
@@ -6285,7 +6285,7 @@
    "JE72": {
     "label": "review",
     "career": "related",
-    "coverage": "1 of 1 required skill matched",
+    "coverage": "1 of 1 required qualification matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 0
@@ -6293,7 +6293,7 @@
    "JE73": {
     "label": "review",
     "career": "related",
-    "coverage": "1 of 1 required skill matched",
+    "coverage": "1 of 1 required qualification matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 0
@@ -6301,7 +6301,7 @@
    "JE49": {
     "label": "review",
     "career": "related",
-    "coverage": "1 of 1 required skill matched",
+    "coverage": "1 of 1 required qualification matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 0
@@ -6309,7 +6309,7 @@
    "JE56": {
     "label": "review",
     "career": "related",
-    "coverage": "1 of 2 required skills matched",
+    "coverage": "1 of 2 required qualifications matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 0
@@ -6325,7 +6325,7 @@
    "JE14": {
     "label": "review",
     "career": "related",
-    "coverage": "1 of 3 required skills matched",
+    "coverage": "1 of 3 required qualifications matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 0
@@ -6335,7 +6335,7 @@
    "JE01": {
     "label": "strong",
     "career": "aligned",
-    "coverage": "2 of 2 required skills matched",
+    "coverage": "2 of 2 required qualifications matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 2
@@ -6343,7 +6343,7 @@
    "JE02": {
     "label": "good",
     "career": "aligned",
-    "coverage": "2 of 3 required skills matched",
+    "coverage": "2 of 3 required qualifications matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 2
@@ -6351,7 +6351,7 @@
    "JE25": {
     "label": "good",
     "career": "related",
-    "coverage": "2 of 2 required skills matched",
+    "coverage": "2 of 2 required qualifications matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 2
@@ -6359,7 +6359,7 @@
    "JE54": {
     "label": "review",
     "career": "aligned",
-    "coverage": "0 of 1 required skill matched",
+    "coverage": "0 of 1 required qualification matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 1
@@ -6367,7 +6367,7 @@
    "JE12": {
     "label": "review",
     "career": "aligned",
-    "coverage": "0 of 1 required skill matched",
+    "coverage": "0 of 1 required qualification matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 0
@@ -6375,7 +6375,7 @@
    "JE11": {
     "label": "review",
     "career": "aligned",
-    "coverage": "0 of 2 required skills matched",
+    "coverage": "0 of 2 required qualifications matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 1
@@ -6383,7 +6383,7 @@
    "JE03": {
     "label": "review",
     "career": "aligned",
-    "coverage": "0 of 3 required skills matched",
+    "coverage": "0 of 3 required qualifications matched",
     "gaps": 0,
     "conflicts": [],
     "grade": 0
@@ -6399,7 +6399,7 @@
    "JE73": {
     "label": "preference_conflict",
     "career": "aligned",
-    "coverage": "1 of 1 required skill matched",
+    "coverage": "1 of 1 required qualification matched",
     "gaps": 0,
     "conflicts": [
      "employment_types"
@@ -6409,7 +6409,7 @@
    "JE49": {
     "label": "preference_conflict",
     "career": "aligned",
-    "coverage": "1 of 1 required skill matched",
+    "coverage": "1 of 1 required qualification matched",
     "gaps": 0,
     "conflicts": [
      "employment_types"

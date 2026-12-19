@@ -75,10 +75,14 @@ test("3F: a filtered row says why in words; a row has one label, no status badge
   assert.doesNotMatch(html, /status-badge|job-row-status/);
   const [backend] = toListJobs([byTitle("Backend Developer Intern")], "recommended");
   const row = text(renderToHtml(JobListItem, { job: backend, selected: false, onSelect: noop, now: new Date("2026-12-17") }));
-  const tech = row.match(/Technologies: ([^]*?)$/)?.[1] || "";
-  assert.ok(tech.split(" · ").length <= 3, tech);
+  // Phase 3G: the row names the candidate's matched skills, labelled -
+  // never the posting's options (Java, Django) as if they were matched.
+  const tech = row.match(/Matched: ([^]*?)\s*$/)?.[1] || "";
+  assert.ok(tech && tech.split(" · ").length <= 3, tech);
   assert.match(row, /Hybrid · Internship/);
-  assert.match(row, /2 of 3 required skills matched/);
+  assert.match(row, /2 of 3 required qualifications matched/);
+  assert.match(row, /Matched: Python · Flask\s*$/);
+  assert.doesNotMatch(row, /Java|Django/);
 });
 
 // ---------------------------------------------------------------- explanation (items 2, 3, 6, 7, 8)

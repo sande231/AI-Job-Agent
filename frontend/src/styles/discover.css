@@ -613,6 +613,11 @@
   white-space: nowrap;
 }
 
+.job-row-tech-label {
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
 .job-row-tag {
   max-width: 140px;
   padding: 0 8px;

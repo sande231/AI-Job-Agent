@@ -434,17 +434,59 @@ export const EXPERIENCE_LEVELS = [
 // preferences give a job the label "Preference conflict" when the
 // posting clearly conflicts; the others only change the order. No job
 // is ever hidden or deleted because of a preference.
+// What matching does with each preference. Phase 3G: the four fields
+// with a choice (flexible or strict, exclude or warn) describe the choice
+// currently selected, so the note changes as soon as the choice does.
+// "Preference conflict" is no longer a label (Phase 3F): a flexible
+// conflict is marked and ranked lower, a strict one is filtered out.
+const FLEXIBLE_NOTE =
+  "is marked as a conflict and ranked lower in Best match order - still shown. One step lower per conflict; its exact place depends on your other jobs.";
+const STRICT_NOTE =
+  "moves to Other saved > Filtered out - kept, never deleted. A posting that does not say stays in your results, shown as unknown.";
+
+const SEARCH_USE = {
+  employment_types:
+    "Searched by Discover: Internship only adds \"intern\" to each searched title; Full-time only asks for full-time jobs and leaves internships out; both or neither: no filter.",
+  preferred_locations: "Searched by Discover.",
+  work_arrangements: "Remote adds a remote search.",
+};
+const MATCH_SUBJECT = {
+  employment_types: "a posting that clearly says another type",
+  preferred_locations: "a job clearly elsewhere (remote jobs limited to a place are checked against it)",
+  work_arrangements: "a posting that names only an arrangement you did not choose",
+};
+
+export function preferenceUse(key, modes = {}) {
+  if (MATCH_SUBJECT[key]) {
+    const strict = modes[key] === "only";
+    return {
+      tone: "used",
+      text: `${SEARCH_USE[key]} In matching (${strict ? "strict" : "flexible"}): ${MATCH_SUBJECT[key]} ${strict ? STRICT_NOTE : FLEXIBLE_NOTE}`,
+    };
+  }
+  if (key === "excluded_keywords") {
+    return modes[key] === "warn"
+      ? { tone: "used", text: "In matching (warn): a job whose title or description contains one of these stays in your results, marked with a warning and ranked lower - never deleted." }
+      : { tone: "used", text: "In matching (exclude): a job whose title or description contains one of these moves to Other saved > Filtered out and is marked - never deleted, and you can still open it." };
+  }
+  return PREFERENCE_USE[key];
+}
+
 export const PREFERENCE_USE = {
   preferred_job_titles: { tone: "used", text: "Searched by Discover (up to the search limit; with none, default internship searches). In matching, a job whose title is one of these comes earlier in the list." },
-  employment_types: { tone: "used", text: "Searched by Discover: Internship only adds \"intern\" to each searched title; Full-time only asks for full-time jobs and leaves internships out; both or neither: no filter. In matching, a requirement: a posting that clearly says another type is marked \"Preference conflict\" (still shown)." },
-  preferred_locations: { tone: "used", text: "Searched by Discover. In matching, a requirement: a job clearly elsewhere is marked \"Preference conflict\" (still shown). Remote jobs limited to a place are checked against it." },
-  work_arrangements: { tone: "used", text: "Remote adds a remote search. In matching, a requirement: a posting that names only an arrangement you did not choose is marked \"Preference conflict\" - it is saved and shown, never skipped." },
+  employment_types: null,
+  preferred_locations: null,
+  work_arrangements: null,
   preferred_industries: { tone: "used", text: "In matching, only changes the order: a job in one of these industries comes earlier. Does not change the search." },
-  experience_level: { tone: "used", text: "In matching, a requirement: a job clearly above, or well below, the level you choose is marked \"Preference conflict\" (still shown). With no level chosen, internships stay open to experienced people." },
+  experience_level: { tone: "used", text: `In matching (always flexible): a job clearly above, or well below, the level you choose ${FLEXIBLE_NOTE} With no level chosen, internships stay open to experienced people.` },
   preferred_technologies: { tone: "used", text: "In matching, only changes the order: a job that asks for one of these comes earlier." },
-  excluded_keywords: { tone: "used", text: "In matching, a job whose title or description contains one of these is moved to \"Other saved\" and marked - never deleted, and you can still open it." },
+  excluded_keywords: null,
   career_areas: { tone: "used", text: "In matching, the career areas you are aiming for. They take priority over the areas your resume suggests, so a career change is respected." },
 };
+// The notes for the default choices (flexible; exclude keywords).
+for (const key of Object.keys(PREFERENCE_USE)) {
+  if (PREFERENCE_USE[key] === null) PREFERENCE_USE[key] = preferenceUse(key, {});
+}
 
 // ---------------------------------------------------------------- resume
 

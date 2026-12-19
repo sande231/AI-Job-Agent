@@ -7,9 +7,13 @@ Counting rules:
     another link) counts once;
   - a skill counts once per posting, after aliases are merged (JS and
     JavaScript are one), however often the posting repeats it;
-  - required and preferred are counted separately; a skill that is one
-    of several accepted options ("Python or Java") is counted as named,
-    and the option count is shown next to it;
+  - required and preferred are counted separately. Phase 3G: a posting
+    that requires a skill outright and one that accepts it as one of
+    several options ("Python or Java") are counted apart - "6 postings
+    require Python and 2 more accept it as an option";
+  - a skill is "not yet shown in your profile" only where it is needed:
+    an option is never listed when the profile already meets its group
+    another way (Java is no gap for a Python user in "Python or Java");
   - every figure says how many postings it is out of; fewer than
     SMALL_SAMPLE postings get a warning, and the scope is always named.
     It describes these postings, never "the job market".
@@ -21,7 +25,7 @@ import re
 from services import career_areas, job_matching
 from services.skill_catalog import canonical_skill, skill_key
 
-TRENDS_VERSION = "3f.1"
+TRENDS_VERSION = "3g.1"
 SMALL_SAMPLE = 10
 TOP = 12
 
@@ -67,11 +71,35 @@ def _skills_of(built):
             key = skill_key(canonical)
             target.setdefault(key, canonical)
             if unit["class"] == "required":
-                alone = unit["type"] in ("skill", "all")
+                alone = unit["type"] in ("skill", "all", "ambiguous")
                 option_only[key] = option_only.get(key, True) and not alone
     for key in required:
         preferred.pop(key, None)  # required wins when a posting names it in both places
     return required, preferred, option_only
+
+
+def _gaps_of(built, candidate):
+    """{required key: ("none" | "listed", True if only as an unmet option)} for one posting.
+
+    A group the profile already meets with evidence ("Python or Java" for a
+    Python user) gives no gap for its other options.
+    """
+    gaps = {}
+    for unit in built["units"]:
+        if unit["class"] != "required":
+            continue
+        option = unit["type"] in ("any", "at_least")
+        if option and job_matching.unit_outcome(candidate, unit) == "supported":
+            continue
+        for name in unit["names"]:
+            key = skill_key(canonical_skill(name))
+            outcome = job_matching.skill_outcome(candidate, name)["outcome"]
+            if outcome == "supported":
+                continue
+            kind = "listed" if outcome == "self_reported" else "none"
+            before = gaps.get(key)
+            gaps[key] = (kind, option and (before is None or before[1]))
+    return gaps
 
 
 def _bucket(min_years):
@@ -82,6 +110,14 @@ def _bucket(min_years):
         elif min_years is not None and low <= min_years < high:
             return label
     return YEARS_BUCKETS[0][0]
+
+
+def _accept(n):
+    return "accepts" if n == 1 else "accept"
+
+
+def _postings(n):
+    return f"{n} posting{'s' if n != 1 else ''}"
 
 
 def _rows(counter, names, total, limit=TOP):
@@ -95,13 +131,35 @@ def _tally(counter, key):
     counter[key] = counter.get(key, 0) + 1
 
 
-def trends(jobs, candidate=None, scope_label="these postings"):
-    """Counts over the given saved postings (dicts with title, company, description, location)."""
+PLACES = (("recommended", "in Recommended"), ("other", "in Other saved"),
+          ("filtered", "filtered out (kept under Other saved > Filtered out)"),
+          ("applications", "moved to Applications"))
+
+
+def scope_text(places, total, reposts):
+    """Which saved postings a count covers - why it can differ from the visible lists."""
+    counted = {key: places.get(key, 0) for key, _ in PLACES}
+    parts = [f"{counted[key]} {words}" for key, words in PLACES if counted[key]]
+    text = f"{_postings(total)} counted"
+    if parts:
+        text += ": " + ", ".join(parts)
+    if reposts:
+        text += f"; {reposts} repeated {'posting' if reposts == 1 else 'postings'} merged"
+    return text + ". Skipped search results are never saved, so they are not counted."
+
+
+def trends(jobs, candidate=None, scope_label="these postings", place_of=None):
+    """Counts over the given saved postings (dicts with title, company, description, location).
+
+    place_of(job) -> "recommended" | "other" | "filtered" | "applications"
+    says where each posting is shown, to explain the scope.
+    """
     postings, reposts = distinct_postings(jobs)
     total = len(postings)
     names = {}
     required, preferred, options = {}, {}, {}
-    missing = {}
+    missing, missing_option = {}, {}
+    places = {}
     years, education, employment, arrangement, areas = {}, {}, {}, {}, {}
     no_skills = 0
     for job in postings:
@@ -112,14 +170,16 @@ def trends(jobs, candidate=None, scope_label="these postings"):
             no_skills += 1
         for key, name in {**req, **pref}.items():
             names.setdefault(key, name)
+        if place_of is not None:
+            _tally(places, place_of(job))
         for key in req:
             _tally(required, key)
             if option_only.get(key):
                 _tally(options, key)
-            if candidate is not None:
-                outcome = job_matching.skill_outcome(candidate, names[key])["outcome"]
-                if outcome not in ("supported",):
-                    _tally(missing, (key, "listed" if outcome == "self_reported" else "none"))
+        if candidate is not None:
+            for key, (kind, as_option) in _gaps_of(built, candidate).items():
+                names.setdefault(key, req.get(key) or key)
+                _tally(missing_option if as_option else missing, (key, kind))
         for key in pref:
             _tally(preferred, key)
         _tally(years, _bucket((reading.get("experience") or {}).get("min_years")))
@@ -134,22 +194,37 @@ def trends(jobs, candidate=None, scope_label="these postings"):
         for key in (built.get("areas") or {}).get("areas") or []:
             _tally(areas, career_areas.label(key))
 
-    required_rows = _rows(required, names, total)
-    for row in required_rows:
-        key = skill_key(canonical_skill(row["name"]))
-        if options.get(key):
-            row["as_option"] = options[key]
-            row["note"] = f"{options[key]} of these accept it as one of several options"
+    # Phase 3G: required outright vs accepted as one of several options.
+    required_rows = []
+    for key, count in required.items():
+        as_option = options.get(key, 0)
+        mandatory = count - as_option
+        row = {"name": names[key], "count": count, "of": total, "text": f"{count} of {total}",
+               "mandatory": mandatory, "as_option": as_option}
+        if as_option:
+            row["note"] = (f"{mandatory} {'requires' if mandatory == 1 else 'require'} it outright; {as_option} more {_accept(as_option)} it as one of several options"
+                           if mandatory else (f"All {count} accept it as one of several options, none require it outright" if count > 1 else "It is accepted as one of several options, not required outright"))
+        required_rows.append(row)
+    required_rows.sort(key=lambda r: (-r["count"], -r["mandatory"], r["name"].lower()))
+    required_rows = required_rows[:TOP]
     gaps = []
     if candidate is not None:
-        for key, count in required.items():
-            unshown = missing.get((key, "none"), 0)
-            listed = missing.get((key, "listed"), 0)
-            if unshown or listed:
-                gaps.append({"name": names[key], "count": count, "of": total, "no_evidence": unshown,
-                             "listed_only": listed, "text": f"{count} of {total} postings require it; "
-                             + ("your profile shows no evidence of it" if unshown else "it is only in your skills list")})
-        gaps.sort(key=lambda r: (-r["count"], r["name"].lower()))
+        for key in sorted({k for k, _ in missing} | {k for k, _ in missing_option}):
+            kinds = [kind for kind in ("none", "listed") if missing.get((key, kind)) or missing_option.get((key, kind))]
+            need = sum(missing.get((key, kind), 0) for kind in kinds)
+            maybe = sum(missing_option.get((key, kind), 0) for kind in kinds)
+            if need and maybe:
+                asked = f"{need} of {total} postings {'requires' if need == 1 else 'require'} it and {maybe} more {_accept(maybe)} it as an option"
+            elif need:
+                asked = f"{need} of {total} postings {'requires' if need == 1 else 'require'} it"
+            else:
+                asked = f"{maybe} of {total} postings {_accept(maybe)} it as one of several options (you do not meet that choice another way)"
+            where = "your profile shows no evidence of it" if "none" in kinds else "it is only in your skills list"
+            gaps.append({"name": names[key], "count": need + maybe, "of": total, "required": need, "as_option": maybe,
+                         "no_evidence": need + maybe if "none" in kinds else 0,
+                         "listed_only": need + maybe if "none" not in kinds else 0,
+                         "text": f"{asked}; {where}"})
+        gaps.sort(key=lambda r: (-r["required"], -r["count"], r["name"].lower()))
 
     def plain(counter):
         rows = [{"name": k, "count": v, "of": total, "text": f"{v} of {total}"} for k, v in counter.items()]
@@ -163,6 +238,13 @@ def trends(jobs, candidate=None, scope_label="these postings"):
         warning = (f"Only {total} posting{'s' if total != 1 else ''} - too few to show a pattern. "
                    "Treat these counts as a summary of these postings only.")
     example = required_rows[0] if required_rows else None
+    if example and example["as_option"]:
+        headline = (f"In {scope_label}: {_postings(example['mandatory'])} {'requires' if example['mandatory'] == 1 else 'require'} "
+                    f"{example['name']} and {example['as_option']} more {_accept(example['as_option'])} it as an option ({total} postings counted).")
+    elif example:
+        headline = f"{example['count']} of {total} postings in {scope_label} require {example['name']}."
+    else:
+        headline = ""
     return {
         "version": TRENDS_VERSION,
         "scope": scope_label,
@@ -171,8 +253,9 @@ def trends(jobs, candidate=None, scope_label="these postings"):
         "postings_without_skills": no_skills,
         "small_sample": total < SMALL_SAMPLE,
         "warning": warning,
-        "headline": (f"{example['count']} of {total} postings in {scope_label} require {example['name']}."
-                     if example else ""),
+        "headline": headline,
+        "scope_detail": {"places": {key: places.get(key, 0) for key, _ in PLACES}} if place_of is not None else None,
+        "scope_text": scope_text(places, total, reposts) if place_of is not None else "",
         "note": f"Counts describe {scope_label} only, not the job market. Each posting counts once; reposts are merged.",
         "required_skills": required_rows,
         "preferred_skills": _rows(preferred, names, total),

@@ -79,3 +79,107 @@ test("3G: the credit note sits beside Generate and Regenerate; Remove says it is
   const available = text(renderToHtml(Insights, { jobId: 1, initialView: insights.available }));
   assert.match(available, /Regenerate Uses AI credits One request, only after you confirm\. Remove Free - no AI request\./);
 });
+
+// ---------------------------------------------------------------- match display (Northwind)
+// Real responses of this backend (backend/test_phase3g_display.py): the
+// Northwind Apps Backend Developer Intern posting from the 3F screenshots
+// 01 and 05 - "Python or Java", "Django or Flask", Docker (three required
+// qualifications, five technologies); AWS and Redis preferred.
+
+const display = JSON.parse(read("./testing/fixtures/display_3g.json"));
+const JobListItem = (await compileModule(here("./components/discover/JobListItem.jsx"))).default;
+const JobDetailsPanel = (await compileModule(here("./components/discover/JobDetailsPanel.jsx"))).default;
+const LocalMatch = (await compileModule(here("./components/discover/LocalMatch.jsx"))).default;
+const LocalGuidance = (await compileModule(here("./components/discover/LocalGuidance.jsx"))).default;
+const { TrendsContent } = await compileModule(here("./components/discover/JobTrendsDrawer.jsx"));
+const { toListJobs } = await import("./discovery.js");
+const { postingRequirements, requirementsSummary } = await import("./requirements.js");
+const { requirementCountText } = await import("./localMatch.js");
+const { preferenceUse } = await import("./profileWorkspace.js");
+const noop = () => {};
+const idle = { busy: false, message: "", error: "", run: noop };
+
+test("3G Northwind (view 01): the card says 2 of 3 and names only Python and Flask as matched", () => {
+  const [row] = toListJobs([display.list_job], "recommended");
+  const html = text(renderToHtml(JobListItem, { job: row, selected: false, onSelect: noop, now: new Date("2026-12-17") }));
+  assert.match(html, /2 of 3 required qualifications matched/);
+  assert.match(html, /Matched: Python · Flask/);
+  assert.doesNotMatch(html, /Java|Django|5 required/);
+});
+
+test("3G Northwind (view 05): the posting section counts 3 required qualifications naming 5 technologies", () => {
+  const found = postingRequirements(display.details.requirements);
+  assert.deepEqual(found.requiredQualifications.map((item) => item.value), ["Python or Java", "Django or Flask", "Docker"]);
+  assert.deepEqual(found.preferredQualifications.map((item) => item.value), ["AWS", "Redis"]);
+  assert.equal(requirementsSummary(found), "3 required (5 technologies) · 2 preferred");
+  // The two "or" groups are qualifications, not "Either / or" extras.
+  assert.deepEqual(found.choices.map((item) => item.value), []);
+
+  const html = renderToHtml(JobDetailsPanel, { job: display.details, tab: "recommended", reanalyze: idle });
+  const plain = text(html);
+  assert.match(plain, /What the posting asks for/);
+  assert.match(plain, /3 required \(5 technologies\) · 2 preferred/);
+  assert.doesNotMatch(plain, /5 required\b/);
+  assert.match(plain, /Required qualifications 3/);
+  assert.match(plain, /5 technologies named; one of several options counts once\./);
+  assert.match(plain, /Preferred qualifications 2/);
+});
+
+test("3G Northwind: the match details and the count line agree - 2 of 3 through Python and Flask", () => {
+  const raw = display.details;
+  assert.equal(requirementCountText(raw.local_match), "3 required qualifications · 5 individual technologies mentioned (one of several options counts once)");
+  const html = text(renderToHtml(LocalMatch, { job: raw, onOpenProfile: noop }));
+  assert.match(html, /2 of 3 required qualifications are matched: Python \(for Python or Java\) and Flask \(for Django or Flask\)/);
+  assert.doesNotMatch(html, /used Java|used Django/);
+});
+
+test("3G Northwind: guidance names Python and Flask and keeps required and preferred apart", () => {
+  const guidance = display.details.local_match.guidance;
+  const html = text(renderToHtml(LocalGuidance, { guidance, application: null }));
+  // Requirements already met are listed by the skill that meets them.
+  assert.match(html, /Already shown: Python \(for Python or Java\), Flask \(for Django or Flask\)\. Be ready to explain how you used them\./);
+  assert.match(html, /How you used Python in Course Planner \(project\)\. How you used Flask in Course Planner \(project\)\./);
+  assert.doesNotMatch(html, /Already shown: Python or Java|used Java|used Django|how you used Python or Java/);
+  const steps = Object.fromEntries(guidance.skill_gaps.map((gap) => [gap.text, gap.step]));
+  assert.equal(steps["Python or Java"], "Be ready to explain how you used Python from Course Planner (project).");
+  assert.equal(steps["Django or Flask"], "Be ready to explain how you used Flask from Course Planner (project).");
+  const preferred = guidance.skill_gaps.filter((gap) => gap.class === "preferred");
+  assert.deepEqual(preferred.map((gap) => gap.text), ["AWS", "Redis"]);
+  assert.ok(preferred.every((gap) => !/required/i.test(gap.label)));
+});
+
+test("3G trends: required outright vs accepted as an option; actual frequencies; the scope is explained", () => {
+  const options = display.trends_options;
+  assert.match(options.headline, /6 postings require Python and 2 more accept it as an option/);
+  const html = text(renderToHtml(TrendsContent, { trends: display.trends }));
+  assert.doesNotMatch(html, /Often required/);
+  assert.match(html, /Asked for in these postings, not yet shown in your profile/);
+  assert.match(html, /Docker\s*: 1 of 4 postings requires it; your profile shows no evidence of it\./);
+  assert.match(html, /4 postings counted: 4 in Recommended\. Skipped search results are never saved/);
+  assert.match(html, /3 require it outright; 1 more accepts it as one of several options/);
+  // Python is shown in the candidate's project: neither it nor Java (its alternative) is a gap.
+  assert.ok(!display.trends.skills_to_review.some((row) => ["Python", "Java"].includes(row.name)));
+});
+
+test("3G preferences: the note follows the chosen mode at once (flexible, strict, warn, exclude)", () => {
+  assert.match(preferenceUse("work_arrangements", { work_arrangements: "prefer" }).text, /In matching \(flexible\): .* ranked lower in Best match order - still shown/);
+  assert.match(preferenceUse("work_arrangements", { work_arrangements: "only" }).text, /In matching \(strict\): .* Other saved > Filtered out - kept, never deleted\. A posting that does not say stays in your results, shown as unknown\./);
+  assert.match(preferenceUse("excluded_keywords", { excluded_keywords: "warn" }).text, /stays in your results, marked with a warning and ranked lower/);
+  assert.match(preferenceUse("excluded_keywords", {}).text, /moves to Other saved > Filtered out/);
+  for (const key of ["employment_types", "preferred_locations", "work_arrangements", "excluded_keywords"]) {
+    assert.doesNotMatch(preferenceUse(key, {}).text, /exact position|#\d|top \d/i);
+  }
+  // The edit form reads the note from the mode being edited, not the saved one.
+  const card = read("./components/profile/ProfileSectionCard.jsx");
+  assert.match(card, /noteFor\(field\.key, form\.preference_modes\)/);
+  assert.match(read("./pages/ProfilePage.jsx"), /fieldNotes=\{preferenceUse\}/);
+});
+
+test("3G copy: no internal phase names in what users read; earlier AI analyses start folded", () => {
+  for (const file of sourceFiles(here("."))) {
+    const lines = readFileSync(file, "utf8").split("\n").filter((line) => !/^\s*(\/\/|\*|\/\*|\{\/\*)/.test(line));
+    for (const line of lines) assert.doesNotMatch(line, /\(Phase 3[A-Z]\)|"[^"]*Phase \d[^"]*"/, `${file}: ${line.trim()}`);
+  }
+  assert.match(read("./components/discover/JobDetailsPanel.jsx"), /title="Earlier AI analysis \(historical\)" icon=\{History\} collapsible defaultOpen=\{false\}/);
+  assert.match(read("./components/applications/ApplicationAnalysis.jsx"), /<Disclosure title="Earlier AI analysis \(historical\)"/);
+});

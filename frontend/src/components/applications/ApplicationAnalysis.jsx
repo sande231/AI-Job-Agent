@@ -59,25 +59,9 @@ function LinkedAnalysis({ jobId, onViewAnalysis }) {
   // and shown apart from it. Neither ever changes the application.
   const match = localMatchOf(job);
 
-  return (
-    <div className="app-analysis is-compact">
-      {match && (
-        <>
-          <div className="lm-head">
-            <span className={`match-label-pill is-large tone-${match.tone}`}>{match.labelText}</span>
-            <p className="lm-help">{[match.coverageText, match.conflicts.length ? `Conflicts with: ${match.conflicts.join(", ")}` : ""].filter(Boolean).join(" · ")}</p>
-          </div>
-          <Disclosure title="How this job matches your profile" summary="Requirements, evidence, preferences">
-            <LocalMatch job={job} />
-          </Disclosure>
-          {/* Phase 3F (Decision 3): an AI analysis made earlier is kept,
-              read-only; optional AI career insights are in the job details. */}
-          <h4 className="lm-subtitle">{item.analysis === "none" ? "Optional AI career insights" : "Earlier AI analysis (historical)"}</h4>
-        </>
-      )}
-      {match && item.analysis === "none" ? (
-        <p className="detail-muted">Optional, in the job details, and only when you ask. The match above does not need it.</p>
-      ) : (
+  // The saved AI analysis (score, breakdown, skills, insights), read-only.
+  const aiAnalysis = (
+    <>
       <div className="match-summary">
         <MatchScoreRing score={item.score} category={item.score === null ? category : null} size={56} stroke={6} />
         <div className="match-summary-text">
@@ -90,7 +74,6 @@ function LinkedAnalysis({ jobId, onViewAnalysis }) {
           )}
         </div>
       </div>
-      )}
 
       {notice && (
         <p className={`detail-notice tone-${NOTICE_TONE[notice.kind] || "neutral"}`}>
@@ -111,7 +94,6 @@ function LinkedAnalysis({ jobId, onViewAnalysis }) {
         </Disclosure>
       )}
 
-      {!(match && item.analysis === "none") && (
       <Disclosure
         title="Skills"
         summary={complete ? `${item.matchingSkills.length} matching · ${item.missingSkills.length} missing` : "Not available"}
@@ -124,12 +106,43 @@ function LinkedAnalysis({ jobId, onViewAnalysis }) {
           unverified={item.unverifiedClaims}
         />
       </Disclosure>
-      )}
 
       {complete && (
         <Disclosure title="AI insights" summary="Recommendation, strengths, gaps">
           <AIInsights job={job} />
         </Disclosure>
+      )}
+    </>
+  );
+
+  return (
+    <div className="app-analysis is-compact">
+      {match && (
+        <>
+          <div className="lm-head">
+            <span className={`match-label-pill is-large tone-${match.tone}`}>{match.labelText}</span>
+            <p className="lm-help">{[match.coverageText, match.conflicts.length ? `Conflicts with: ${match.conflicts.join(", ")}` : ""].filter(Boolean).join(" · ")}</p>
+          </div>
+          <Disclosure title="How this job matches your profile" summary="Requirements, evidence, preferences">
+            <LocalMatch job={job} />
+          </Disclosure>
+        </>
+      )}
+      {/* Phase 3F (Decision 3): an AI analysis made earlier is kept,
+          read-only; optional AI career insights are in the job details.
+          Phase 3G: beside a local match it starts folded, like the job
+          details' "Earlier AI analysis (historical)". */}
+      {match && item.analysis === "none" ? (
+        <>
+          <h4 className="lm-subtitle">Optional AI career insights</h4>
+          <p className="detail-muted">Optional, in the job details, and only when you ask. The match above does not need it.</p>
+        </>
+      ) : match ? (
+        <Disclosure title="Earlier AI analysis (historical)" summary="Kept read-only; the match above does not use it">
+          {aiAnalysis}
+        </Disclosure>
+      ) : (
+        aiAnalysis
       )}
 
       {onViewAnalysis && (

@@ -112,7 +112,7 @@
        "missing": 0,
        "excluded": 0
       },
-      "text": "0 of 3 required skills matched",
+      "text": "0 of 3 required qualifications matched",
       "preferred_text": "",
       "review_text": ""
      },
@@ -183,7 +183,7 @@
      "location_note": null,
      "reasons": [
       "Frontend development - one of your career areas.",
-      "0 of 3 required skills matched."
+      "0 of 3 required qualifications matched."
      ],
      "insufficient": false,
      "job_skills": [
@@ -191,6 +191,7 @@
       "JavaScript",
       "React"
      ],
+     "matched_skills": [],
      "rank": 6,
      "tied_with_next": false
     }
@@ -301,7 +302,7 @@
        "missing": 0,
        "excluded": 0
       },
-      "text": "3 of 3 required skills matched",
+      "text": "3 of 3 required qualifications matched",
       "preferred_text": "",
       "review_text": ""
      },
@@ -376,10 +377,15 @@
      "reasons": [
       "Ranked lower: it conflicts with your work arrangement, location preference.",
       "Software engineering - one of your career areas.",
-      "3 of 3 required skills matched (2 shown in your work, projects or studies)."
+      "3 of 3 required qualifications matched (2 shown in your work, projects or studies)."
      ],
      "insufficient": false,
      "job_skills": [
+      "Python",
+      "Git",
+      "PostgreSQL"
+     ],
+     "matched_skills": [
       "Python",
       "Git",
       "PostgreSQL"
@@ -561,6 +567,7 @@
      ],
      "insufficient": true,
      "job_skills": [],
+     "matched_skills": [],
      "rank": 5,
      "tied_with_next": false
     }
@@ -751,6 +758,7 @@
      ],
      "insufficient": false,
      "job_skills": [],
+     "matched_skills": [],
      "rank": 7,
      "tied_with_next": false
     }
@@ -864,7 +872,7 @@
        "missing": 0,
        "excluded": 0
       },
-      "text": "0 of 2 required skills matched",
+      "text": "0 of 2 required qualifications matched",
       "preferred_text": "",
       "review_text": ""
      },
@@ -941,13 +949,14 @@
      "reasons": [
       "Filtered out: it breaks your strict employment type preference.",
       "Software engineering - one of your career areas.",
-      "0 of 2 required skills matched."
+      "0 of 2 required qualifications matched."
      ],
      "insufficient": false,
      "job_skills": [
       "Go",
       "Kubernetes"
      ],
+     "matched_skills": [],
      "rank": 8,
      "tied_with_next": false
     }
@@ -1060,7 +1069,7 @@
        "missing": 0,
        "excluded": 0
       },
-      "text": "1 of 3 required skills matched",
+      "text": "1 of 3 required qualifications matched",
       "preferred_text": "1 of 1 preferred skills matched",
       "review_text": ""
      },
@@ -1133,7 +1142,7 @@
      "location_note": "Remote, limited to Maryland by the posting. Only you know whether that includes you.",
      "reasons": [
       "Data analysis is not one of your career areas.",
-      "1 of 3 required skills matched (1 shown in your work, projects or studies).",
+      "1 of 3 required qualifications matched (1 shown in your work, projects or studies).",
       "1 of 1 preferred skills matched."
      ],
      "insufficient": false,
@@ -1141,6 +1150,10 @@
       "SQL",
       "Excel",
       "Tableau",
+      "Python"
+     ],
+     "matched_skills": [
+      "SQL",
       "Python"
      ],
      "rank": 4,
@@ -1250,7 +1263,7 @@
        "missing": 1,
        "excluded": 0
       },
-      "text": "2 of 3 required skills matched",
+      "text": "2 of 3 required qualifications matched",
       "preferred_text": "0 of 1 preferred skills matched",
       "review_text": ""
      },
@@ -1319,7 +1332,7 @@
      "location_note": null,
      "reasons": [
       "Backend development - one of your career areas.",
-      "2 of 3 required skills matched (2 shown in your work, projects or studies).",
+      "2 of 3 required qualifications matched (2 shown in your work, projects or studies).",
       "0 of 1 preferred skills matched."
      ],
      "insufficient": false,
@@ -1330,6 +1343,10 @@
       "Django",
       "Docker",
       "AWS"
+     ],
+     "matched_skills": [
+      "Python",
+      "Flask"
      ],
      "rank": 2,
      "tied_with_next": false
@@ -1438,7 +1455,7 @@
        "missing": 0,
        "excluded": 0
       },
-      "text": "3 of 3 required skills matched",
+      "text": "3 of 3 required qualifications matched",
       "preferred_text": "",
       "review_text": ""
      },
@@ -1509,10 +1526,15 @@
      "location_note": null,
      "reasons": [
       "Software engineering - one of your career areas.",
-      "3 of 3 required skills matched (2 shown in your work, projects or studies)."
+      "3 of 3 required qualifications matched (2 shown in your work, projects or studies)."
      ],
      "insufficient": false,
      "job_skills": [
+      "Python",
+      "PostgreSQL",
+      "Git"
+     ],
+     "matched_skills": [
       "Python",
       "PostgreSQL",
       "Git"
@@ -1574,7 +1596,7 @@
      "missing": 0,
      "excluded": 0
     },
-    "text": "0 of 3 required skills matched",
+    "text": "0 of 3 required qualifications matched",
     "preferred_text": "",
     "review_text": ""
    },
@@ -1645,7 +1667,7 @@
    "location_note": null,
    "reasons": [
     "Frontend development - one of your career areas.",
-    "0 of 3 required skills matched."
+    "0 of 3 required qualifications matched."
    ],
    "insufficient": false,
    "job_skills": [
@@ -1653,6 +1675,7 @@
     "JavaScript",
     "React"
    ],
+   "matched_skills": [],
    "requirements": [
     {
      "text": "HTML",
@@ -1660,6 +1683,7 @@
      "class": "required",
      "outcome": "excluded",
      "label": "Excluded from matching",
+     "matched": [],
      "job_quote": "HTML",
      "note": null,
      "options": null,
@@ -1672,6 +1696,7 @@
      "class": "required",
      "outcome": "none",
      "label": "No evidence found",
+     "matched": [],
      "job_quote": "JavaScript",
      "note": null,
      "options": null,
@@ -1684,6 +1709,7 @@
      "class": "required",
      "outcome": "none",
      "label": "No evidence found",
+     "matched": [],
      "job_quote": "React",
      "note": null,
      "options": null,
@@ -1868,6 +1894,7 @@
       "class": "required",
       "kind": "excluded",
       "label": "You left this out of matching",
+      "matched": [],
       "step": "You left HTML out of matching. Bring it back in Resume understanding if it applies."
      },
      {
@@ -1875,6 +1902,7 @@
       "class": "required",
       "kind": "insufficient",
       "label": "No supporting evidence found",
+      "matched": [],
       "step": "If you have used JavaScript, add a real example to your profile. If not, review the basics or practise with a small project before applying - do not claim experience you do not have."
      },
      {
@@ -1882,6 +1910,7 @@
       "class": "required",
       "kind": "insufficient",
       "label": "No supporting evidence found",
+      "matched": [],
       "step": "If you have used React, add a real example to your profile. If not, review the basics or practise with a small project before applying - do not claim experience you do not have."
      }
     ],
@@ -1972,7 +2001,7 @@
      "missing": 0,
      "excluded": 0
     },
-    "text": "3 of 3 required skills matched",
+    "text": "3 of 3 required qualifications matched",
     "preferred_text": "",
     "review_text": ""
    },
@@ -2047,10 +2076,15 @@
    "reasons": [
     "Ranked lower: it conflicts with your work arrangement, location preference.",
     "Software engineering - one of your career areas.",
-    "3 of 3 required skills matched (2 shown in your work, projects or studies)."
+    "3 of 3 required qualifications matched (2 shown in your work, projects or studies)."
    ],
    "insufficient": false,
    "job_skills": [
+    "Python",
+    "Git",
+    "PostgreSQL"
+   ],
+   "matched_skills": [
     "Python",
     "Git",
     "PostgreSQL"
@@ -2062,6 +2096,9 @@
      "class": "required",
      "outcome": "supported",
      "label": "Verified match",
+     "matched": [
+      "Python"
+     ],
      "job_quote": "Python",
      "note": null,
      "options": null,
@@ -2089,6 +2126,9 @@
      "class": "required",
      "outcome": "self_reported",
      "label": "Listed skill",
+     "matched": [
+      "Git"
+     ],
      "job_quote": "Git",
      "note": null,
      "options": null,
@@ -2109,6 +2149,9 @@
      "class": "required",
      "outcome": "supported",
      "label": "Verified match",
+     "matched": [
+      "PostgreSQL"
+     ],
      "job_quote": "PostgreSQL",
      "note": null,
      "options": null,
@@ -2224,12 +2267,12 @@
     "version": "3f.1",
     "summary": [
      "All 3 required qualifications are matched: Python and PostgreSQL shown in your work, projects or studies; Git only listed in your skills.",
-     "Your experience and education meet what the posting states.",
+     "Your education meets what the posting states. It asks for no number of years.",
      "It is in one of your career areas (Software engineering).",
      "It conflicts with your work arrangement and location preferences (The posting says Onsite; you chose Remote, Hybrid; Austin, TX is not one of your locations), so it is ranked 2 steps lower than its qualifications alone would place it."
     ],
     "recommended": true,
-    "ranking_note": "Ranked lower because of 2 preference conflicts; its qualifications are shown on their own above.",
+    "ranking_note": "Ranked lower because of 2 preference conflicts: in Best match order it is sorted with Worth reviewing jobs instead of with Strong alignment jobs. Its exact place depends on your other jobs; its qualifications are shown on their own above.",
     "supported": [
      {
       "text": "Python",
@@ -2305,7 +2348,10 @@
       "text": "Python",
       "class": "required",
       "kind": "evidence",
-      "label": "Required skill with evidence",
+      "label": "Required qualification with evidence",
+      "matched": [
+       "Python"
+      ],
       "step": "Be ready to explain how you used Python from Course Planner (project)."
      },
      {
@@ -2313,13 +2359,19 @@
       "class": "required",
       "kind": "self_reported",
       "label": "Listed skill (no project or role shows it)",
+      "matched": [
+       "Git"
+      ],
       "step": "Git is only in your skills list. If a project or job used it, add that real example to your resume or profile."
      },
      {
       "text": "PostgreSQL",
       "class": "required",
       "kind": "evidence",
-      "label": "Required skill with evidence",
+      "label": "Required qualification with evidence",
+      "matched": [
+       "PostgreSQL"
+      ],
       "step": "Be ready to explain how you used PostgreSQL from Course Planner (project)."
      }
     ],
@@ -2495,6 +2547,7 @@
    ],
    "insufficient": true,
    "job_skills": [],
+   "matched_skills": [],
    "requirements": [],
    "preferred_requirements": [],
    "other_mentions": [],
@@ -2753,6 +2806,7 @@
    ],
    "insufficient": false,
    "job_skills": [],
+   "matched_skills": [],
    "requirements": [],
    "preferred_requirements": [],
    "other_mentions": [],
@@ -2955,7 +3009,7 @@
      "missing": 0,
      "excluded": 0
     },
-    "text": "0 of 2 required skills matched",
+    "text": "0 of 2 required qualifications matched",
     "preferred_text": "",
     "review_text": ""
    },
@@ -3032,7 +3086,7 @@
    "reasons": [
     "Filtered out: it breaks your strict employment type preference.",
     "Software engineering - one of your career areas.",
-    "0 of 2 required skills matched.",
+    "0 of 2 required qualifications matched.",
     "The posting asks for 7+ years; your profile shows no work history.",
     "The posting asks for a bachelor's degree; yours is expected May 2028 (an expected degree is not a completed one)."
    ],
@@ -3041,6 +3095,7 @@
     "Go",
     "Kubernetes"
    ],
+   "matched_skills": [],
    "requirements": [
     {
      "text": "Go",
@@ -3048,6 +3103,7 @@
      "class": "required",
      "outcome": "none",
      "label": "No evidence found",
+     "matched": [],
      "job_quote": "Go",
      "note": null,
      "options": null,
@@ -3060,6 +3116,7 @@
      "class": "required",
      "outcome": "none",
      "label": "No evidence found",
+     "matched": [],
      "job_quote": "Kubernetes",
      "note": null,
      "options": null,
@@ -3259,6 +3316,7 @@
       "class": "required",
       "kind": "insufficient",
       "label": "No supporting evidence found",
+      "matched": [],
       "step": "If you have used Go, add a real example to your profile. If not, review the basics or practise with a small project before applying - do not claim experience you do not have."
      },
      {
@@ -3266,6 +3324,7 @@
       "class": "required",
       "kind": "insufficient",
       "label": "No supporting evidence found",
+      "matched": [],
       "step": "If you have used Kubernetes, add a real example to your profile. If not, review the basics or practise with a small project before applying - do not claim experience you do not have."
      }
     ],
@@ -3345,7 +3404,7 @@
      "missing": 0,
      "excluded": 0
     },
-    "text": "1 of 3 required skills matched",
+    "text": "1 of 3 required qualifications matched",
     "preferred_text": "1 of 1 preferred skills matched",
     "review_text": ""
    },
@@ -3418,7 +3477,7 @@
    "location_note": "Remote, limited to Maryland by the posting. Only you know whether that includes you.",
    "reasons": [
     "Data analysis is not one of your career areas.",
-    "1 of 3 required skills matched (1 shown in your work, projects or studies).",
+    "1 of 3 required qualifications matched (1 shown in your work, projects or studies).",
     "1 of 1 preferred skills matched."
    ],
    "insufficient": false,
@@ -3428,6 +3487,10 @@
     "Tableau",
     "Python"
    ],
+   "matched_skills": [
+    "SQL",
+    "Python"
+   ],
    "requirements": [
     {
      "text": "SQL",
@@ -3435,6 +3498,9 @@
      "class": "required",
      "outcome": "supported",
      "label": "Verified match",
+     "matched": [
+      "SQL"
+     ],
      "job_quote": "Requirements: SQL, Excel and Tableau.",
      "note": null,
      "options": null,
@@ -3455,6 +3521,7 @@
      "class": "required",
      "outcome": "none",
      "label": "No evidence found",
+     "matched": [],
      "job_quote": "Requirements: SQL, Excel and Tableau.",
      "note": null,
      "options": null,
@@ -3467,6 +3534,7 @@
      "class": "required",
      "outcome": "none",
      "label": "No evidence found",
+     "matched": [],
      "job_quote": "Requirements: SQL, Excel and Tableau.",
      "note": null,
      "options": null,
@@ -3481,6 +3549,9 @@
      "class": "preferred",
      "outcome": "supported",
      "label": "Verified match",
+     "matched": [
+      "Python"
+     ],
      "job_quote": "Experience with Python is a plus.",
      "note": null,
      "options": null,
@@ -3680,7 +3751,10 @@
       "text": "SQL",
       "class": "required",
       "kind": "evidence",
-      "label": "Required skill with evidence",
+      "label": "Required qualification with evidence",
+      "matched": [
+       "SQL"
+      ],
       "step": "Be ready to explain how you used SQL from Course Planner (project)."
      },
      {
@@ -3688,6 +3762,7 @@
       "class": "required",
       "kind": "insufficient",
       "label": "No supporting evidence found",
+      "matched": [],
       "step": "If you have used Excel, add a real example to your profile. If not, review the basics or practise with a small project before applying - do not claim experience you do not have."
      },
      {
@@ -3695,13 +3770,17 @@
       "class": "required",
       "kind": "insufficient",
       "label": "No supporting evidence found",
+      "matched": [],
       "step": "If you have used Tableau, add a real example to your profile. If not, review the basics or practise with a small project before applying - do not claim experience you do not have."
      },
      {
       "text": "Python",
       "class": "preferred",
       "kind": "evidence",
-      "label": "Required skill with evidence",
+      "label": "Preferred qualification with evidence",
+      "matched": [
+       "Python"
+      ],
       "step": "Be ready to explain how you used Python from Course Planner (project)."
      }
     ],
@@ -3801,7 +3880,7 @@
      "missing": 1,
      "excluded": 0
     },
-    "text": "2 of 3 required skills matched",
+    "text": "2 of 3 required qualifications matched",
     "preferred_text": "0 of 1 preferred skills matched",
     "review_text": ""
    },
@@ -3870,7 +3949,7 @@
    "location_note": null,
    "reasons": [
     "Backend development - one of your career areas.",
-    "2 of 3 required skills matched (2 shown in your work, projects or studies).",
+    "2 of 3 required qualifications matched (2 shown in your work, projects or studies).",
     "0 of 1 preferred skills matched."
    ],
    "insufficient": false,
@@ -3882,6 +3961,10 @@
     "Docker",
     "AWS"
    ],
+   "matched_skills": [
+    "Python",
+    "Flask"
+   ],
    "requirements": [
     {
      "text": "Python or Java",
@@ -3890,6 +3973,9 @@
      "outcome": "supported",
      "label": "Verified match",
      "satisfied_by": [
+      "Python"
+     ],
+     "matched": [
       "Python"
      ],
      "job_quote": "Python or Java",
@@ -3935,6 +4021,9 @@
      "satisfied_by": [
       "Flask"
      ],
+     "matched": [
+      "Flask"
+     ],
      "job_quote": "Experience with Flask or Django",
      "note": null,
      "options": [
@@ -3968,6 +4057,7 @@
      "class": "required",
      "outcome": "none",
      "label": "No evidence found",
+     "matched": [],
      "job_quote": "Docker",
      "note": null,
      "options": null,
@@ -3982,6 +4072,7 @@
      "class": "preferred",
      "outcome": "none",
      "label": "No evidence found",
+     "matched": [],
      "job_quote": "Preferred: AWS.",
      "note": null,
      "options": null,
@@ -4145,14 +4236,20 @@
       "text": "Python or Java",
       "class": "required",
       "kind": "evidence",
-      "label": "Required skill with evidence",
+      "label": "Required qualification with evidence",
+      "matched": [
+       "Python"
+      ],
       "step": "Be ready to explain how you used Python from Course Planner (project)."
      },
      {
       "text": "Flask or Django",
       "class": "required",
       "kind": "evidence",
-      "label": "Required skill with evidence",
+      "label": "Required qualification with evidence",
+      "matched": [
+       "Flask"
+      ],
       "step": "Be ready to explain how you used Flask from Course Planner (project)."
      },
      {
@@ -4160,6 +4257,7 @@
       "class": "required",
       "kind": "insufficient",
       "label": "No supporting evidence found",
+      "matched": [],
       "step": "If you have used Docker, add a real example to your profile. If not, review the basics or practise with a small project before applying - do not claim experience you do not have."
      },
      {
@@ -4167,6 +4265,7 @@
       "class": "preferred",
       "kind": "preferred_missing",
       "label": "Preferred, no evidence found",
+      "matched": [],
       "step": "Optional: the posting prefers AWS. Reviewing the basics could help, but it is not required."
      }
     ],
@@ -4282,7 +4381,7 @@
      "missing": 0,
      "excluded": 0
     },
-    "text": "3 of 3 required skills matched",
+    "text": "3 of 3 required qualifications matched",
     "preferred_text": "",
     "review_text": ""
    },
@@ -4353,10 +4452,15 @@
    "location_note": null,
    "reasons": [
     "Software engineering - one of your career areas.",
-    "3 of 3 required skills matched (2 shown in your work, projects or studies)."
+    "3 of 3 required qualifications matched (2 shown in your work, projects or studies)."
    ],
    "insufficient": false,
    "job_skills": [
+    "Python",
+    "PostgreSQL",
+    "Git"
+   ],
+   "matched_skills": [
     "Python",
     "PostgreSQL",
     "Git"
@@ -4368,6 +4472,9 @@
      "class": "required",
      "outcome": "supported",
      "label": "Verified match",
+     "matched": [
+      "Python"
+     ],
      "job_quote": "Python",
      "note": null,
      "options": null,
@@ -4395,6 +4502,9 @@
      "class": "required",
      "outcome": "supported",
      "label": "Verified match",
+     "matched": [
+      "PostgreSQL"
+     ],
      "job_quote": "PostgreSQL",
      "note": null,
      "options": null,
@@ -4415,6 +4525,9 @@
      "class": "required",
      "outcome": "self_reported",
      "label": "Listed skill",
+     "matched": [
+      "Git"
+     ],
      "job_quote": "Git",
      "note": null,
      "options": null,
@@ -4530,7 +4643,7 @@
     "version": "3f.1",
     "summary": [
      "All 3 required qualifications are matched: Python and PostgreSQL shown in your work, projects or studies; Git only listed in your skills.",
-     "Your experience and education meet what the posting states.",
+     "Your education meets what the posting states. It asks for no number of years.",
      "It is in one of your career areas (Software engineering)."
     ],
     "recommended": true,
@@ -4603,14 +4716,20 @@
       "text": "Python",
       "class": "required",
       "kind": "evidence",
-      "label": "Required skill with evidence",
+      "label": "Required qualification with evidence",
+      "matched": [
+       "Python"
+      ],
       "step": "Be ready to explain how you used Python from Course Planner (project)."
      },
      {
       "text": "PostgreSQL",
       "class": "required",
       "kind": "evidence",
-      "label": "Required skill with evidence",
+      "label": "Required qualification with evidence",
+      "matched": [
+       "PostgreSQL"
+      ],
       "step": "Be ready to explain how you used PostgreSQL from Course Planner (project)."
      },
      {
@@ -4618,6 +4737,9 @@
       "class": "required",
       "kind": "self_reported",
       "label": "Listed skill (no project or role shows it)",
+      "matched": [
+       "Git"
+      ],
       "step": "Git is only in your skills list. If a project or job used it, add that real example to your resume or profile."
      }
     ],
@@ -4791,7 +4913,7 @@
        "missing": 0,
        "excluded": 0
       },
-      "text": "3 of 3 required skills matched",
+      "text": "3 of 3 required qualifications matched",
       "preferred_text": "",
       "review_text": ""
      },
@@ -4862,10 +4984,15 @@
      "location_note": null,
      "reasons": [
       "Software engineering - one of your career areas.",
-      "3 of 3 required skills matched (2 shown in your work, projects or studies)."
+      "3 of 3 required qualifications matched (2 shown in your work, projects or studies)."
      ],
      "insufficient": false,
      "job_skills": [
+      "Python",
+      "PostgreSQL",
+      "Git"
+     ],
+     "matched_skills": [
       "Python",
       "PostgreSQL",
       "Git"
@@ -4977,7 +5104,7 @@
        "missing": 1,
        "excluded": 0
       },
-      "text": "2 of 3 required skills matched",
+      "text": "2 of 3 required qualifications matched",
       "preferred_text": "0 of 1 preferred skills matched",
       "review_text": ""
      },
@@ -5046,7 +5173,7 @@
      "location_note": null,
      "reasons": [
       "Backend development - one of your career areas.",
-      "2 of 3 required skills matched (2 shown in your work, projects or studies).",
+      "2 of 3 required qualifications matched (2 shown in your work, projects or studies).",
       "0 of 1 preferred skills matched."
      ],
      "insufficient": false,
@@ -5057,6 +5184,10 @@
       "Django",
       "Docker",
       "AWS"
+     ],
+     "matched_skills": [
+      "Python",
+      "Flask"
      ],
      "rank": 2,
      "tied_with_next": false
@@ -5168,7 +5299,7 @@
        "missing": 0,
        "excluded": 0
       },
-      "text": "3 of 3 required skills matched",
+      "text": "3 of 3 required qualifications matched",
       "preferred_text": "",
       "review_text": ""
      },
@@ -5243,10 +5374,15 @@
      "reasons": [
       "Ranked lower: it conflicts with your work arrangement, location preference.",
       "Software engineering - one of your career areas.",
-      "3 of 3 required skills matched (2 shown in your work, projects or studies)."
+      "3 of 3 required qualifications matched (2 shown in your work, projects or studies)."
      ],
      "insufficient": false,
      "job_skills": [
+      "Python",
+      "Git",
+      "PostgreSQL"
+     ],
+     "matched_skills": [
       "Python",
       "Git",
       "PostgreSQL"

@@ -421,6 +421,37 @@ function understoodIgnored(raw) {
   return { ...ignored, negated: [...new Set([...ignored.negated, ...notNeeded])] };
 }
 
+// Phase 3G: the posting's qualifications, as the local match counts them -
+// an "or" group ("Python or Java") is ONE qualification, a skill outside
+// every group is one. "Python or Java, Django or Flask, Docker" is three
+// required qualifications naming five technologies, never "5 required".
+const SKILL_GROUPS = ["any", "at_least", "all", "ambiguous"];
+
+function groupNames(group) {
+  return (Array.isArray(group?.items) ? group.items : []).flatMap((item) =>
+    typeof item === "string" ? [item] : groupNames(item)
+  );
+}
+
+function groupLabel(group) {
+  const names = groupNames(group).map(text).filter(Boolean);
+  if (group.type === "any") return joinWords(names);
+  return choiceText(group);
+}
+
+export function qualifications(skills, groups, wanted) {
+  const inClass = list(groups).filter(
+    (group) => SKILL_GROUPS.includes(group.type) && (group.class === "preferred") === (wanted === "preferred") && groupLabel(group)
+  );
+  const grouped = new Set(inClass.flatMap(groupNames).map((name) => text(name).toLowerCase()));
+  return [
+    ...inClass.map((group, index) => ({ key: `group-${index}`, value: groupLabel(group), options: groupNames(group).length, ...source(group.evidence) })),
+    ...skills
+      .filter((item) => !grouped.has(item.skill.toLowerCase()))
+      .map((item) => ({ key: `skill-${item.skill}`, value: item.version ? `${item.skill} ${item.version}` : item.skill, options: 1, quote: item.quote, heading: item.heading })),
+  ];
+}
+
 function understoodPosting(raw) {
   const classes = raw.skill_classes;
   const required = classList(classes.required);
@@ -430,6 +461,7 @@ function understoodPosting(raw) {
   const choices = list(raw.groups)
     .map((group, index) => ({
       key: `${text(group.type)}-${index}`,
+      type: text(group.type),
       value: choiceText(group),
       preferred: group.class === "preferred",
       ...source(group.evidence),
@@ -443,9 +475,13 @@ function understoodPosting(raw) {
   return {
     required,
     preferred,
+    requiredQualifications: qualifications(required, raw.groups, "required"),
+    preferredQualifications: qualifications(preferred, raw.groups, "preferred"),
     responsibility,
     other,
-    choices,
+    // Skill groups are shown as qualifications above; "Either / or" keeps
+    // the other alternatives (a degree or equivalent experience).
+    choices: choices.filter((item) => !SKILL_GROUPS.includes(item.type)),
     facts: rows,
     eligibility,
     conflicts,
@@ -468,8 +504,15 @@ function understoodPosting(raw) {
 export function requirementsSummary(found) {
   if (!found) return "";
   const parts = [];
-  if (found.required.length) parts.push(`${found.required.length} required`);
-  if (found.preferred.length) parts.push(`${found.preferred.length} preferred`);
+  // Phase 3G: qualifications, not technologies ("3 required (5 technologies)").
+  const required = found.requiredQualifications || found.required.map((item) => ({ value: item.skill }));
+  const preferred = found.preferredQualifications || found.preferred.map((item) => ({ value: item.skill }));
+  if (required.length) {
+    parts.push(found.required.length > required.length ? `${required.length} required (${found.required.length} technologies)` : `${required.length} required`);
+  }
+  if (preferred.length) {
+    parts.push(found.preferred.length > preferred.length ? `${preferred.length} preferred (${found.preferred.length} technologies)` : `${preferred.length} preferred`);
+  }
   if (found.conflicts?.length) parts.push(found.conflicts.length === 1 ? "1 unclear point" : `${found.conflicts.length} unclear points`);
   return parts.join(" · ");
 }

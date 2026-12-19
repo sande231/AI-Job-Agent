@@ -14,6 +14,14 @@ function list(value) {
 // questions for the employer. Worked out on the server from the match
 // results - no AI, nothing sent, nothing changed. A suggested project is
 // practice, never completed work.
+// "Python (for Python or Java)": the skill of yours that meets a group,
+// never the group's options as if you had them all (Phase 3G).
+function shownText(gap) {
+  const matched = list(gap.matched).filter((name) => typeof name === "string" && name);
+  if (!matched.length || matched.join(" and ") === gap.text) return gap.text;
+  return `${matched.join(" and ")} (for ${gap.text})`;
+}
+
 function LocalGuidance({ guidance, application = null, onOpenInterviews }) {
   if (!guidance || typeof guidance !== "object") {
     return null;
@@ -66,7 +74,7 @@ function LocalGuidance({ guidance, application = null, onOpenInterviews }) {
         )}
         {shown.length > 0 && (
           <p className="detail-muted">
-            Already shown: {shown.map((gap) => gap.text).join(", ")}. Be ready to explain how you used them.
+            Already shown: {shown.map(shownText).join(", ")}. Be ready to explain how you used them.
           </p>
         )}
       </div>

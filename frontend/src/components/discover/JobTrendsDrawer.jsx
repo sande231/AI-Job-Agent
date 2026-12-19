@@ -10,7 +10,9 @@ import Button from "../ui/Button";
 // A drawer from the Discover summary, not a new page.
 //
 // The counts describe these postings only - never "the job market" - and
-// a small set says so before any number.
+// a small set says so before any number. Phase 3G: each skill says how
+// many postings require it outright and how many accept it as one of
+// several options - never "often required" for a skill one posting names.
 
 const ROW_GROUPS = [
   ["required_skills", "Required skills"],
@@ -56,11 +58,15 @@ export function TrendsContent({ trends }) {
           {trends.headline && <p className="trend-headline">{trends.headline}</p>}
           <p className="detail-muted">
             {trends.note}
-            {trends.reposts_merged > 0 && ` ${trends.reposts_merged} repeated ${trends.reposts_merged === 1 ? "posting was" : "postings were"} merged.`}
+            {!trends.scope_text &&
+              trends.reposts_merged > 0 &&
+              ` ${trends.reposts_merged} repeated ${trends.reposts_merged === 1 ? "posting was" : "postings were"} merged.`}
           </p>
+          {/* Phase 3G: why this count can differ from the visible lists. */}
+          {trends.scope_text && <p className="detail-muted trend-scope">{trends.scope_text}</p>}
           {toReview.length > 0 && (
             <section className="trend-group" aria-label="Skills to review">
-              <h3 className="lm-subtitle">Often required, not yet shown in your profile</h3>
+              <h3 className="lm-subtitle">Asked for in these postings, not yet shown in your profile</h3>
               <ul className="lm-lines">
                 {toReview.map((row) => (
                   <li key={row.name}>

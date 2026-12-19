@@ -171,7 +171,15 @@ def build_request(candidate, match, built_job, job):
     job_keys = {skill_key(n) for req in requirements.values() for n in req["names"]}
 
     def record_skills(title):
-        items = shown.get(title) or {}
+        # Phase 3G: evidence is keyed by the whole record line ("Teaching
+        # Assistant, Example State University"); a role's title is only its
+        # start, so roles were never sent before. Only the skills are used -
+        # the employer's name stays here.
+        items = dict(shown.get(title) or {})
+        if not items:
+            for record, found in shown.items():
+                if record.startswith(f"{title}, ") or record.startswith(f"{title} - "):
+                    items.update(found)
         names = [v["name"] for k, v in items.items() if k in allowed]
         names.sort(key=lambda n: (skill_key(n) not in job_keys, n.lower()))
         return names[:8]

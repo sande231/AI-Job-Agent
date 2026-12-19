@@ -2016,8 +2016,21 @@ def job_trends_for(body: TrendsRequest):
         label = f"saved postings in {area}"
     else:
         jobs, label = saved, "your saved Discover postings"
-    candidate, _ = local_candidate()
-    return {"trends": job_trends.trends(jobs, None if candidate.get("empty") else candidate, label),
+    local = local_candidate()
+    candidate = local[0]
+    # Phase 3G: where each counted posting is shown, so the count can be
+    # compared with the visible lists (filtered-out and moved jobs count too).
+    matches = local_matches(saved, local) if jobs else {}
+
+    def place_of(job):
+        match = matches.get(job["id"])
+        if job.get("status") in MOVED_DISCOVERED_STATUSES:
+            return "applications"
+        if match and (match["excluded"] or match.get("filtered")):
+            return "filtered"
+        return "recommended" if match and local_recommended(match) else "other"
+
+    return {"trends": job_trends.trends(jobs, None if candidate.get("empty") else candidate, label, place_of),
             "matching": matching_info()}
 
 

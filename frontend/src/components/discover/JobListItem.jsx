@@ -30,7 +30,12 @@ function JobListItem({ job, selected, onSelect, onKeyDown, now }) {
   const age = postingAge(job.postedAt, now);
   const facts = [job.location || "Location not provided", ...job.extraArrangements, job.employment, age].filter(Boolean);
   const match = job.match;
-  const tags = (match ? match.skills : job.matchingSkills).slice(0, 3);
+  // Phase 3G: a local match shows the skills of yours that matched
+  // ("Matched: Python · Flask"); with none, the posting's skills are
+  // labelled as the posting's, never shown as if they were yours.
+  const matched = match ? match.matchedSkills.slice(0, 3) : [];
+  const tags = (match ? (matched.length ? matched : match.skills) : job.matchingSkills).slice(0, 3);
+  const tagLabel = match ? (matched.length ? "Matched:" : "Posting asks for:") : "";
   const coverage = match ? [match.coverageText, match.reviewText].filter(Boolean).join(" · ") : "";
   // One conflict line: a strict filter or an excluded keyword first, then
   // flexible preference conflicts.
@@ -102,7 +107,7 @@ function JobListItem({ job, selected, onSelect, onKeyDown, now }) {
             {showStatus && <StatusBadge status={job.status} className="job-row-status" />}
             {tags.length > 0 && (
               <span className="job-row-tech">
-                <span className="sr-only">Technologies: </span>
+                {tagLabel ? <span className="job-row-tech-label">{tagLabel} </span> : <span className="sr-only">Technologies: </span>}
                 {tags.join(" · ")}
               </span>
             )}

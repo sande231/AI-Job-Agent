@@ -47,10 +47,11 @@ test("3C.1 requirements: classes, choices, facts, eligibility and conflicts are 
   assert.deepEqual(found.preferred.map((item) => item.skill), ["Kafka"]);
   assert.deepEqual(found.responsibility.map((item) => item.skill), ["Data Pipelines", "Airflow", "dbt", "Snowflake"]);
   assert.deepEqual(found.other.map((item) => item.skill), ["AWS"]);
-  assert.deepEqual(found.choices.map((item) => item.value), [
-    "One of Spark or Databricks",
-    "Bachelor's degree or equivalent experience",
-  ]);
+  // Phase 3G: a skill "or" group is one required qualification (shown with
+  // the others); "Either / or" keeps the degree-or-experience alternative.
+  assert.deepEqual(found.choices.map((item) => item.value), ["Bachelor's degree or equivalent experience"]);
+  assert.deepEqual(found.requiredQualifications.map((item) => item.value), ["Spark or Databricks", "Python", "SQL"]);
+  assert.equal(requirementsSummary(found), "3 required (4 technologies) · 1 preferred · 1 unclear point");
   const facts = Object.fromEntries(found.facts.map((fact) => [fact.key, fact.value]));
   assert.equal(facts.years, "At least 3 years (Python 3 years, SQL 3 years)");
   assert.equal(facts.degree, "Bachelor's degree in computer science — or equivalent experience");
@@ -69,7 +70,7 @@ test("3C.1 requirements: classes, choices, facts, eligibility and conflicts are 
   assert.equal(found.conflicts.length, 1);
   assert.deepEqual(found.ignored.negated, ["Angular"]);
   assert.equal(found.ignored.keywordLists, 1);
-  assert.equal(requirementsSummary(found), "4 required · 1 preferred · 1 unclear point");
+  // Phase 3G: counted as qualifications (was "4 required", the technologies).
 });
 
 test("3C.1 requirements: quotes are the posting's exact words and headings stay separate", () => {
@@ -189,7 +190,9 @@ test("3C.1 details: the section shows duties, choices, facts, eligibility and th
   assert.match(html, /What the posting asks for/);
   assert.match(html, /Used in the work/);
   assert.match(html, /Either \/ or/);
-  assert.match(html, /One of Spark or Databricks/);
+  assert.match(html, /Required qualifications/);
+  assert.match(html, /One of: <\/span>Spark or Databricks/);
+  assert.match(html, /4 technologies named; one of several options counts once\./);
   assert.match(html, /Under “Requirements”/);
   assert.match(html, /“Experience with Spark or Databricks”/);
   assert.match(html, /Must be in Maryland/);

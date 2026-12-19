@@ -48,7 +48,8 @@ def test_an_option_in_an_or_group_is_marked():
     result = job_trends.trends([posting("Software Intern", "Requirements:\n- Python or Java\n- Git")])
     rows = {row["name"]: row for row in result["required_skills"]}
     assert rows["Java"]["as_option"] == 1 and "one of several options" in rows["Java"]["note"]
-    assert "as_option" not in rows["Git"]
+    # Phase 3G: every row now carries both counts (Git: required outright, never an option).
+    assert rows["Git"]["as_option"] == 0 and rows["Git"]["mandatory"] == 1 and "note" not in rows["Git"]
 
 
 def test_skills_to_review_use_the_candidates_own_evidence():
