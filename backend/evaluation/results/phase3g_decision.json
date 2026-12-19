@@ -1,0 +1,97 @@
+{
+ "rule": "evaluation/ground_truth/phase3g_selection_rule.md (committed in 670a99e, before any comparison)",
+ "default": "D4_flexible_steps",
+ "checks": {
+  "D2_flexible_conflicts_first": {
+   "checks": {
+    "1_ndcg10_gain_at_least_0.010": {
+     "value": 0.006,
+     "pass": false
+    },
+    "2_no_candidate_drop_over_0.050": {
+     "value": 0.0,
+     "pass": true
+    },
+    "3_no_group_drop_over_0.020": {
+     "value": {
+      "student": 0.0,
+      "career_changer": 0.02,
+      "nontechnical": 0.001,
+      "experienced": 0.0,
+      "recent_graduate": 0.0
+     },
+     "pass": true
+    },
+    "4_no_strict_violations_and_empty_slots_not_more": {
+     "value": {
+      "strict": 0,
+      "empty_top5": 6,
+      "empty_top5_D4": 6
+     },
+     "pass": true
+    },
+    "5_p5_drop_at_most_0.020": {
+     "value": 0.0,
+     "pass": true
+    },
+    "6_regression_sets_and_c2_c9": {
+     "value": {
+      "phase3f_dev": 0.0,
+      "phase3e_dev": 0.0,
+      "set3a": -0.004,
+      "C2_C9_unchanged": false
+     },
+     "pass": false
+    }
+   },
+   "qualifies": false
+  },
+  "D5_flexible_steps_conflicts_first": {
+   "checks": {
+    "1_ndcg10_gain_at_least_0.010": {
+     "value": 0.005,
+     "pass": false
+    },
+    "2_no_candidate_drop_over_0.050": {
+     "value": -0.002,
+     "pass": true
+    },
+    "3_no_group_drop_over_0.020": {
+     "value": {
+      "student": 0.0,
+      "career_changer": 0.018,
+      "nontechnical": 0.001,
+      "experienced": 0.0,
+      "recent_graduate": 0.0
+     },
+     "pass": true
+    },
+    "4_no_strict_violations_and_empty_slots_not_more": {
+     "value": {
+      "strict": 0,
+      "empty_top5": 6,
+      "empty_top5_D4": 6
+     },
+     "pass": true
+    },
+    "5_p5_drop_at_most_0.020": {
+     "value": 0.0,
+     "pass": true
+    },
+    "6_regression_sets_and_c2_c9": {
+     "value": {
+      "phase3f_dev": 0.001,
+      "phase3e_dev": -0.005,
+      "set3a": -0.006,
+      "C2_C9_unchanged": false
+     },
+     "pass": false
+    }
+   },
+   "qualifies": false
+  }
+ },
+ "proposal": null,
+ "decision": "D4 stays the default; nothing is proposed",
+ "note": "Decided on development data only, before the held-out run."
+}
