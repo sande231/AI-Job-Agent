@@ -87,3 +87,14 @@ def test_the_endpoint_scopes_and_never_uses_the_ai(client, no_ai):
     assert client.post("/job-trends", json={"scope": "career_area"}).status_code == 400
     assert client.post("/job-trends", json={"scope": "market"}).status_code == 422
     assert no_ai == []
+
+
+def test_phase3g1_each_skill_row_says_what_your_profile_shows():
+    candidate = job_matching.build_candidate(student(), REF)
+    result = job_trends.trends([posting("Data Analyst", SQL_JOB), posting("Backend Intern", "Requirements:\n- Docker\n- Python",
+                                                                          company="B Co")], candidate)
+    evidence = {row["name"]: row["evidence"] for row in result["required_skills"] + result["preferred_skills"]}
+    assert evidence["Python"] == "verified" and evidence["Docker"] == "none"
+    assert set(evidence.values()) <= {"verified", "listed", "none"}
+    # Without a candidate (no profile) rows carry no evidence at all.
+    assert all("evidence" not in row for row in job_trends.trends([posting("Data Analyst", SQL_JOB)])["required_skills"])
