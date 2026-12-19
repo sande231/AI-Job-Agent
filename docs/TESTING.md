@@ -12,9 +12,9 @@ npm run lint      # oxlint
 npm run build     # also catches import and syntax errors
 ```
 
-Results at the end of Phase 3F (2026-12-18): backend 1564 passed and 0
-xfailed; frontend 475 passed; lint has no warnings; the build succeeds
-with no size warning. (End of Phase 3E: 1495 passed, 459 passed. End of Phase 3D: 1414 passed, 444 passed. End of Phase 3C.1: 1320 passed, 428 passed. End of Phase 3C: 1159 passed, 417 passed. End of Phase 3B: 1032 passed, 406 passed. End of Phase 3A: 875 passed and 8 xfailed, 390 passed.
+Results at the end of Phase 3G (2026-12-19): backend 1713 passed and 0
+xfailed; frontend 487 passed; lint has no warnings; the build succeeds
+with no size warning. (End of Phase 3F: 1564 passed, 475 passed. End of Phase 3E: 1495 passed, 459 passed. End of Phase 3D: 1414 passed, 444 passed. End of Phase 3C.1: 1320 passed, 428 passed. End of Phase 3C: 1159 passed, 417 passed. End of Phase 3B: 1032 passed, 406 passed. End of Phase 3A: 875 passed and 8 xfailed, 390 passed.
 End of Phase 2G.1: 866 passed, 390 passed.)
 
 Phase 3A added `backend/test_matching_baseline.py` and the offline
@@ -126,6 +126,50 @@ Screenshots for Phase 3D:
   and the harness.
 - Setup: temporary databases, a fake AI that only records, and outbound
   connections blocked.
+
+Phase 3G added:
+
+- `backend/test_phase3g_ai_spending.py`: every AI feature with the
+  installed SDK through a mock HTTP transport:
+  - no sends on cancel or cache reuse;
+  - one send per confirmed action on timeout, 429, quota, 5xx, a
+    malformed reply, a double click and concurrent duplicates;
+  - timeouts are 504 and say billing may be unknown;
+  - `confirm=true` is required, and the insights consent key is checked;
+  - late replies are not saved after a removal or change.
+- `backend/test_phase3g_payload.py`: the serialized HTTP body of each
+  feature, with synthetic markers in free text and structured fields. It
+  also checks logs, errors, stored output and deletion (file bytes, with
+  `secure_delete`). Documented limit: exclusions apply to insights only.
+- `backend/test_phase3g_display.py`: the Northwind example through the API
+  (2 of 3 through Python and Flask; 3 required, 5 technologies,
+  2 preferred). It also covers any-of, at-least-N, aliases and duplicates,
+  preferred labels, the experience sentence, the ranking note, trends, and
+  the Northwind insight. It regenerates `display_3g.json`.
+- `backend/test_phase3g_evaluation.py`: hash pins of the 3G ranking set,
+  the selection rule and both claim-probe sets.
+- `backend/test_phase3g_ranking.py`:
+  - transferable experience (FC09), with ignored, excluded, listed-only
+    and named-skill cases;
+  - the eight catalog skills in and out of a skill context;
+  - the 3G comparison reproduced;
+  - the decision and the first held-out run pinned and never rewritten;
+  - the rules 3f.1 results kept.
+- `frontend/src/phase3g.test.js`: matched skills on cards, qualification
+  counts, guidance names, mode-aware preference notes, trend wording,
+  credit notes, the consent dialog and evidence lines.
+- Intentional updates to earlier assertions, each for a behaviour change:
+  - rules version `3g.1` in `test_job_analysis.py`,
+    `test_populated_migrations.py` and `phase3f.test.js`;
+  - the 3C.1, 3E and 3F wording tests;
+  - `test_job_trends` (an option is not mandatory);
+  - `test_career_insights` and `test_phase3f_evaluation` (templates and
+    the 3f.1 file kept).
+- From `backend/`, run each with `venv/bin/python -m` (see
+  [PHASE3G_EVALUATION.md](PHASE3G_EVALUATION.md)):
+  - `evaluation.phase3g --check`
+  - `evaluation.phase3g_claims --check`
+  - `evaluation.benchmark_phase3g`
 
 Phase 3F added:
 
@@ -280,6 +324,26 @@ Phase 3E screenshots and browser checks:
   - outbound connections blocked, and a fresh headless Chrome profile
     per run;
   - widths of 1440, 1024, 390 and 320 px.
+
+Phase 3G screenshots and browser checks:
+
+- Folder: `~/AI-Job-Agent-review/phase3g-screenshots-2026-12-19-0055/`,
+  with the same layout and harness as 3F, updated for 3G.
+- Same six scenarios. The career changer has a posting met only through
+  transferable experience.
+- New checks:
+  - matched skills on the card;
+  - qualification counts and guidance names;
+  - evidence lines;
+  - no unstated posting detail;
+  - mode-aware preference notes;
+  - trend wording and scope;
+  - free removal;
+  - the cover-letter confirmation (Escape sends nothing);
+  - the historical analysis collapsed;
+  - 200% zoom, emulated as 720 x 450 CSS px at 2x.
+- Chrome only: Safari automation needs "Allow remote automation", which
+  was not changed.
 
 Phase 3F screenshots and browser checks:
 

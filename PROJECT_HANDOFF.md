@@ -1,21 +1,26 @@
 # AI Job Agent — Project Handoff
 
-> **Status (2026-12-18): Phase 3F is complete** on `phase2-ui-redesign`.
-> Phase 3F covered personalized AI career insights, job explanations and
-> evidence-based recommendations.
+> **Status (2026-12-19): Phase 3G is complete** on `phase2-ui-redesign`.
+> Phase 3G covered reliability, evidence accuracy and the final Phase 3
+> review.
 > - It is local only (not pushed, not merged) and waits for the user's
 >   review.
-> - Phase 3G has NOT started.
+> - Phase 4 has NOT started.
 > - `main` and `origin/main` are still `55ef9ab`.
 > - The real database fingerprint is unchanged (`ef8938cc34fe9533`).
-> - See the "Phase 3F" section at the end and `docs/PHASE3F_*.md`.
+> - See the "Phase 3G" section at the end, `docs/PHASE3G_RELIABILITY.md`
+>   and `docs/PHASE3G_EVALUATION.md`.
 >
 > Remaining, in order:
-> 1. **User review of Phase 3F:**
->    - `~/AI-Job-Agent-review/phase3f-screenshots-2026-12-18-0909/gallery.html`
->    - `~/AI-Job-Agent-review/PHASE3F_FINAL_REPORT.txt`
-> 2. **Phase 3G, only after approval.** See the open items at the end of
->    the Phase 3F section.
+> 1. **User review of Phase 3G:**
+>    - `~/AI-Job-Agent-review/phase3g-screenshots-2026-12-19-0055/gallery.html`
+>    - `~/AI-Job-Agent-review/PHASE3G_FINAL_REPORT.txt`
+> 2. **Phase 4, only after approval.** See the open decisions at the end
+>    of the Phase 3G section.
+
+> Earlier status (2026-12-18): Phase 3F (AI career insights, job
+> explanations, flexible and strict preferences) was completed and
+> approved.
 
 > Earlier status (2026-12-18): Phase 3E (personalized job matching) was
 > completed and approved.
@@ -3788,3 +3793,84 @@ Known limitations and open items for Phase 3G:
   on.
 - The phone layout is checked only in headless-browser screenshots. No
   real device or screen reader was used.
+
+Phase 3G followed after approval (next section).
+
+## Phase 3G (2026-12-19): reliability, evidence accuracy and final Phase 3 review
+
+The user approved Phase 3F and asked for Phase 3G (spec
+`~/Downloads/Phase3G-Claude-Code.txt`). Details, figures and caveats are
+in:
+- `docs/PHASE3G_RELIABILITY.md`
+- `docs/PHASE3G_EVALUATION.md`
+- `docs/PRIVACY.md` ("Feature-specific limits (Phase 3G)")
+
+Steps (local commits `670a99e` … the docs commit; the start was `c572683`):
+
+- [x] 1. Backup bundle `…20261218-234830.before-phase3g.bundle`, verified
+  and restored to identical tips and trees (fsck clean).
+  - **Correction:** the 3F report said a 3F bundle had been verified.
+    The last bundle before 3G was in fact the after-3E bundle (`6dde660`).
+- [x] 2. Frozen before any 3G rule or comparison (`670a99e`):
+  - a fresh ranking set of 12 × 46, split by candidate;
+  - the selection rule;
+  - 52 claim probes.
+  - 36 fresh probes were frozen later (`7c8469e`), before their first run.
+- [x] 3. Spending (`7edf80f`):
+  - one client with `max_retries=0` and bounded timeouts;
+  - 504 on timeout, and billing may be unknown;
+  - `confirm=true` on every paid endpoint (deprecated ones included);
+  - 409 on duplicates;
+  - the insights consent key, and late replies guarded.
+- [x] 4. Display (`d4b44ec`): one reading of requirement groups everywhere.
+  - Northwind: 2 of 3 matched through Python and Flask; 3 required with
+    5 technologies; 2 preferred.
+  - Mode-aware preference notes.
+  - The step-based ranking note.
+  - Trends: mandatory vs option, and the scope.
+- [x] 5. Evidence and privacy (`9a6f557`):
+  - claims checked word by word, with app-written evidence lines for
+    statements about the candidate;
+  - rejected words not stored;
+  - SDK debug logs silenced;
+  - `secure_delete`;
+  - serialized payload tests.
+- [x] 6. Ranking (`0b5338e`, `9e18c60`, `93d24ae`, `14df70e`):
+  - transferable experience (FC09 0.778 → 1.0) and eight catalog skills
+    (FC05 → 1.0, GC07 0.098 → 0.923);
+  - D4 stays (D2/D5 below the rule);
+  - held-out once: D4 0.847, D2 0.796, D5 0.795, A 0.753.
+- [x] 7. Timing (`bd2ac4d`): within a few percent of 3F, except the trends
+  API at 1,000 jobs (18 → 28 ms).
+- [x] 8. Browser review (`08194ff` fixed one contrast miss, 4.37:1):
+  - all scenarios, desktop and phone;
+  - 320 px and 200% zoom;
+  - `~/AI-Job-Agent-review/phase3g-screenshots-2026-12-19-0055/`.
+- [x] 9. Docs, final bundle and `~/AI-Job-Agent-review/PHASE3G_FINAL_REPORT.txt`.
+
+Open decisions and known limitations:
+
+- **Deprecated endpoints** (`/discovered-jobs/{id}/reanalyze`, `/ai-match`,
+  the old interview-prep POST) are still served, now behind
+  `confirm=true`. Removing them needs approval.
+- **Legacy callers** that do not send `confirm=true` now get 400 and spend
+  nothing (compatibility impact).
+- **Exclusions apply to insights only.** The cover letter and the other
+  writing features still send the resume text, which may contain an
+  excluded skill or an ignored line.
+- **The claim checks are mocked and from the same author.**
+  - On fresh wording, the free-text checks missed 11 of 24, which is why
+    templates are used.
+  - Templates also replace valid wording (3 of 12 fresh).
+  - No real model was evaluated.
+- **Weak ranking spots**, not fixed:
+  - GC06: the career area is inferred from a role title;
+  - GC10: no administrative career area, and "customer service" is not a
+    skill;
+  - GC12: content-marketing postings name no recognised skill.
+- **Older detection sets** now report correct mentions of the new skills
+  as "extra", because their labels predate the catalog entries. The
+  labels were not changed.
+- **Not tested** on real phones, with a screen reader, or in a second
+  browser (Safari automation needs a setting).
+

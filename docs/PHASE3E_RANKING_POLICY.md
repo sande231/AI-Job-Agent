@@ -259,6 +259,17 @@ Decision 2 in Phase 3F changed one part of the policy. Full numbers are in
 - On the held-out set, D4 scored 0.904 against A's 0.884. D2 and D5 scored
   0.919 but were not switched to.
 
+## 7. Phase 3G: D4 against D2 and D5 on a fresh set
+
+- The selection rule was committed before any comparison
+  (`ground_truth/phase3g_selection_rule.md`).
+- On 3G dev, D2 gained +0.006 nDCG@10 and D5 +0.005, below the +0.010
+  limit. Both also changed C2 on the 3A set. **D4 stays; nothing is
+  proposed** (`results/phase3g_decision.json`).
+- The held-out set was run once, after the decision: D4 0.847, D2 0.796,
+  D5 0.795, A 0.753.
+- See [PHASE3G_EVALUATION.md](PHASE3G_EVALUATION.md).
+
 **Known regression:**
 
 - Career changer FC09: nDCG@10 0.966 → 0.812.

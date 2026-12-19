@@ -340,7 +340,21 @@ and `run_baseline.py` re-run, and records the before and after numbers in
      - `max_retries=0` and timeout mapping for the other AI features;
      - experience reading for career changers (FC09);
      - a fresh dataset to compare D2/D5 against D4.
-10. **Optional, only with explicit approval:** a paid real-model evaluation
+10. *(Done in Phase 3G.)* **3G: reliability, evidence accuracy and the
+    final Phase 3 review.**
+    - No automatic paid retries: bounded timeouts, 504 on timeout, and
+      `confirm=true` on every paid endpoint, including the deprecated ones.
+    - One reading of requirements across every view.
+    - Claims checked word by word, plus app-written evidence lines.
+    - Payload, log and deletion tests.
+    - Transferable experience and eight catalog skills (rules 3g.1).
+    - D4, D2 and D5 compared on a fresh set. D4 stays.
+    - See [PHASE3G_RELIABILITY.md](PHASE3G_RELIABILITY.md) and
+      [PHASE3G_EVALUATION.md](PHASE3G_EVALUATION.md).
+    - Still open: removing the deprecated endpoints (needs approval);
+      career areas for administrative work; more nontechnical skills;
+      career-area inference from role titles (GC06).
+11. **Optional, only with explicit approval:** a paid real-model evaluation
     on the synthetic pairs (§8 of the baseline). It would measure how much
     optional AI extraction adds over the rules.
 
