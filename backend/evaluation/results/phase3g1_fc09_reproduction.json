@@ -1,0 +1,45 @@
+{
+ "_about": "Reproduction of the FC09 figures (Phase 3F dev, career changer) from their own commits, in temporary worktrees (removed afterwards), with evaluation.phase3f.run_phase3f('dev'): same dataset files (frozen in 2ca45f9), reference date 2026-12-01, tie-aware and fixed-order metrics. Synthetic data, no AI.",
+ "e4ca69e": {
+  "what": "the Phase 3F ranking results commit (rules 3f.1)",
+  "FC09_ndcg_at_10": {
+   "A_3e": 0.932,
+   "D4_flexible_steps": 0.778
+  },
+  "tie_aware_equals_fixed": true,
+  "career_changer_group_FC04_FC09_mean": {
+   "A_3e": 0.966,
+   "D4_flexible_steps": 0.889
+  },
+  "FC04_ndcg_at_10": {
+   "A_3e": 1.0,
+   "D4_flexible_steps": 1.0
+  }
+ },
+ "9a6f557": {
+  "what": "the last Phase 3G commit before the 3G engine change (rules 3f.1)",
+  "FC09_ndcg_at_10": {
+   "A_3e": 0.932,
+   "D4_flexible_steps": 0.778
+  },
+  "career_changer_group_FC04_FC09_mean": {
+   "A_3e": 0.966,
+   "D4_flexible_steps": 0.889
+  }
+ },
+ "committed_results": {
+  "results/phase3f_dev.json at e4ca69e and 81acc76": {
+   "FC09": {
+    "A_3e": 0.932,
+    "D4_flexible_steps": 0.778
+   }
+  },
+  "results/phase3f_dev_rules_3f1.json": {
+   "FC09": {
+    "A_3e": 0.932,
+    "D4_flexible_steps": 0.778
+   }
+  }
+ },
+ "explanation": "The Phase 3F report and docs/PHASE3F_EVALUATION.md (81acc76) wrote 'FC09: A 0.966 -> D4 0.812 (-0.154)'. 0.966 is the career_changer GROUP mean under A ((FC04 1.000 + FC09 0.932) / 2), not FC09's own score, and 0.812 = 0.966 - 0.154 was never measured: it is the group mean minus FC09's own change. FC09's measured values at both commits are A 0.932 and D4 0.778 (change -0.154, which the Phase 3F text reported correctly). The Phase 3G starting figure 0.778 is correct; the Phase 3F figure 0.812 was a reporting error. No result file was wrong."
+}
