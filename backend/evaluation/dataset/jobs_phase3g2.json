@@ -1,0 +1,768 @@
+{
+ "_about": "Phase 3G.2 synthetic job postings (fresh regression set): 40 postings. Every company is invented; links use jobs.example.com. RJ32 and RJ35 use plain-paragraph wording. Written before any Phase 3G.2 rule.",
+ "jobs": [
+  {
+   "id": "RJ01",
+   "title": "Administrative Assistant",
+   "company": "Example Harborview Partners",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/rj01",
+   "description_lines": [
+    "Support a busy office of 25 people.",
+    "Requirements:",
+    "- Scheduling and calendar management for three managers",
+    "- Microsoft Outlook",
+    "- Data entry",
+    "Full-time, onsite."
+   ],
+   "search_details": {
+    "created": "2026-11-02"
+   }
+  },
+  {
+   "id": "RJ02",
+   "title": "Recruiting Coordinator",
+   "company": "Example Northgate Health",
+   "location": "Towson, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/rj02",
+   "description_lines": [
+    "Keep our hiring moving.",
+    "Requirements:",
+    "- Interview scheduling for hiring teams",
+    "- Applicant tracking systems such as Greenhouse",
+    "- 1+ years of recruiting or HR experience",
+    "Hybrid, full-time."
+   ],
+   "search_details": {
+    "created": "2026-11-03"
+   }
+  },
+  {
+   "id": "RJ03",
+   "title": "Patient Access Representative",
+   "company": "Example Riverside Medical",
+   "location": "Columbia, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/rj03",
+   "description_lines": [
+    "Register and schedule patients.",
+    "Requirements:",
+    "- Patient scheduling",
+    "- EHR systems such as Epic",
+    "- Customer service",
+    "Full-time, onsite."
+   ],
+   "search_details": {
+    "created": "2026-11-04"
+   }
+  },
+  {
+   "id": "RJ04",
+   "title": "Warehouse Shift Supervisor",
+   "company": "Example Gateway Fulfillment",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/rj04",
+   "description_lines": [
+    "Lead the evening shift.",
+    "Requirements:",
+    "- Staff scheduling for 40 associates",
+    "- Microsoft Excel",
+    "- Team leadership",
+    "Full-time, onsite."
+   ],
+   "search_details": {
+    "created": "2026-11-05"
+   }
+  },
+  {
+   "id": "RJ05",
+   "title": "Project Coordinator",
+   "company": "Example Keystone Construction",
+   "location": "Annapolis, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/rj05",
+   "description_lines": [
+    "Keep job sites on schedule.",
+    "Requirements:",
+    "- Project coordination",
+    "- Smartsheet",
+    "- Budgeting",
+    "Full-time, onsite."
+   ],
+   "search_details": {
+    "created": "2026-11-06"
+   }
+  },
+  {
+   "id": "RJ06",
+   "title": "Batch Operations Analyst",
+   "company": "Example Ledgerline Systems",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/rj06",
+   "description_lines": [
+    "Run our overnight processing.",
+    "Requirements:",
+    "- Job scheduling tools such as Control-M",
+    "- SQL",
+    "- Linux",
+    "Full-time, remote."
+   ],
+   "search_details": {
+    "created": "2026-11-07"
+   }
+  },
+  {
+   "id": "RJ07",
+   "title": "Front Desk Receptionist (Part-time)",
+   "company": "Example Lakeside Fitness",
+   "location": "Towson, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/rj07",
+   "description_lines": [
+    "Be the first face members see.",
+    "Requirements:",
+    "- Scheduling appointments",
+    "- Customer service",
+    "- Phone etiquette",
+    "Part-time, onsite."
+   ],
+   "search_details": {
+    "created": "2026-11-08"
+   }
+  },
+  {
+   "id": "RJ08",
+   "title": "Executive Assistant",
+   "company": "Example Chesapeake Capital",
+   "location": "Washington, DC",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/rj08",
+   "description_lines": [
+    "Support our CEO.",
+    "Requirements:",
+    "- 3+ years of administrative experience",
+    "- Calendar management",
+    "- Travel coordination",
+    "- Microsoft 365",
+    "Full-time, hybrid."
+   ],
+   "search_details": {
+    "created": "2026-11-09"
+   }
+  },
+  {
+   "id": "RJ09",
+   "title": "Information Security Analyst",
+   "company": "Example Fairhaven Insurance",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/rj09",
+   "description_lines": [
+    "Protect our systems and data.",
+    "Requirements:",
+    "- 3+ years in information security",
+    "- Vulnerability management",
+    "- Splunk",
+    "- CISSP or CompTIA Security+",
+    "Hybrid, full-time."
+   ],
+   "search_details": {
+    "created": "2026-11-10"
+   }
+  },
+  {
+   "id": "RJ10",
+   "title": "SOC Analyst I",
+   "company": "Example Bluewall Security",
+   "location": "Columbia, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/rj10",
+   "description_lines": [
+    "Watch for threats around the clock.",
+    "Requirements:",
+    "- Incident response",
+    "- SIEM tools such as Splunk",
+    "Preferred: CompTIA Security+.",
+    "Full-time, onsite."
+   ],
+   "search_details": {
+    "created": "2026-11-11"
+   }
+  },
+  {
+   "id": "RJ11",
+   "title": "IT Support Specialist",
+   "company": "Example Pinecrest Schools",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/rj11",
+   "description_lines": [
+    "Keep 2,000 laptops running.",
+    "Requirements:",
+    "- 2+ years of help desk or IT support experience",
+    "- Active Directory",
+    "- Windows",
+    "- Troubleshooting",
+    "Full-time, onsite."
+   ],
+   "search_details": {
+    "created": "2026-11-12"
+   }
+  },
+  {
+   "id": "RJ12",
+   "title": "Data Analyst",
+   "company": "Example Brightpath Health",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/rj12",
+   "description_lines": [
+    "Turn claims data into decisions.",
+    "Requirements:",
+    "- 2+ years in data analysis",
+    "- SQL",
+    "- Excel",
+    "- Tableau",
+    "Hybrid, full-time."
+   ],
+   "search_details": {
+    "created": "2026-11-13"
+   }
+  },
+  {
+   "id": "RJ13",
+   "title": "Marketing Analyst",
+   "company": "Example Seabright Retail",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/rj13",
+   "description_lines": [
+    "Measure what our campaigns do.",
+    "Requirements:",
+    "- Excel",
+    "- Google Analytics",
+    "- 1+ year of marketing experience",
+    "Full-time, remote."
+   ],
+   "search_details": {
+    "created": "2026-11-14"
+   }
+  },
+  {
+   "id": "RJ14",
+   "title": "Junior Data Analyst",
+   "company": "Example Harbor Analytics",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/rj14",
+   "description_lines": [
+    "Start your analytics career.",
+    "Requirements:",
+    "- SQL",
+    "- Excel",
+    "Full-time, remote."
+   ],
+   "search_details": {
+    "created": "2026-11-15"
+   }
+  },
+  {
+   "id": "RJ15",
+   "title": "Software Engineer",
+   "company": "Example Tidewater Software",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/rj15",
+   "description_lines": [
+    "Build services our customers rely on.",
+    "Requirements:",
+    "- 3+ years of professional software development",
+    "- Python",
+    "- Java",
+    "- Git",
+    "Full-time, remote."
+   ],
+   "search_details": {
+    "created": "2026-11-16"
+   }
+  },
+  {
+   "id": "RJ16",
+   "title": "Computer Science Teacher",
+   "company": "Example Ridge High School",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/rj16",
+   "description_lines": [
+    "Teach programming to grades 9-12.",
+    "Requirements:",
+    "- 2+ years of teaching experience",
+    "- Python",
+    "- Lesson planning",
+    "Full-time, onsite."
+   ],
+   "search_details": {
+    "created": "2026-11-17"
+   }
+  },
+  {
+   "id": "RJ17",
+   "title": "Junior Software Developer",
+   "company": "Example Copperline Apps",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/rj17",
+   "description_lines": [
+    "Join a small product team.",
+    "Requirements:",
+    "- Python",
+    "- Git",
+    "- SQL",
+    "Full-time, hybrid."
+   ],
+   "search_details": {
+    "created": "2026-11-18"
+   }
+  },
+  {
+   "id": "RJ18",
+   "title": "Staff Accountant",
+   "company": "Example Marlow & Finch CPAs",
+   "location": "Towson, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/rj18",
+   "description_lines": [
+    "Close the books each month.",
+    "Requirements:",
+    "- 2+ years of accounting experience",
+    "- QuickBooks",
+    "- Account reconciliation",
+    "- General ledger",
+    "Full-time, hybrid."
+   ],
+   "search_details": {
+    "created": "2026-11-19"
+   }
+  },
+  {
+   "id": "RJ19",
+   "title": "Accounts Payable Clerk",
+   "company": "Example Patapsco Supply",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/rj19",
+   "description_lines": [
+    "Pay our vendors on time.",
+    "Requirements:",
+    "- Accounts payable",
+    "- QuickBooks",
+    "- Data entry",
+    "Full-time, onsite."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  },
+  {
+   "id": "RJ20",
+   "title": "Office Manager",
+   "company": "Example Greenway Law",
+   "location": "Columbia, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/rj20",
+   "description_lines": [
+    "Run the office for a 15-person firm.",
+    "Requirements:",
+    "- 3+ years of office or administrative experience",
+    "- Scheduling",
+    "- QuickBooks",
+    "- Microsoft 365",
+    "Full-time, onsite."
+   ],
+   "search_details": {
+    "created": "2026-11-21"
+   }
+  },
+  {
+   "id": "RJ21",
+   "title": "Help Desk Technician",
+   "company": "Example Summit Credit Union",
+   "location": "Annapolis, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/rj21",
+   "description_lines": [
+    "Help staff with their computers.",
+    "Requirements:",
+    "- CompTIA A+ certification",
+    "- Troubleshooting",
+    "- Customer service",
+    "Full-time, onsite."
+   ],
+   "search_details": {
+    "created": "2026-11-22"
+   }
+  },
+  {
+   "id": "RJ22",
+   "title": "Customer Service Representative (Part-time)",
+   "company": "Example Oriole Telecom",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/rj22",
+   "description_lines": [
+    "Help customers by phone and chat.",
+    "Requirements:",
+    "- 1+ year of customer service experience",
+    "- Communication",
+    "- CRM software",
+    "Part-time, hybrid."
+   ],
+   "search_details": {
+    "created": "2026-11-23"
+   }
+  },
+  {
+   "id": "RJ23",
+   "title": "Operations Coordinator",
+   "company": "Example Brightwater Markets",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/rj23",
+   "description_lines": [
+    "Coordinate deliveries, vendors and schedules for our stores.",
+    "Requirements:",
+    "- Scheduling",
+    "- Vendor management",
+    "- Microsoft Excel",
+    "- Project coordination",
+    "Full-time, onsite."
+   ],
+   "search_details": {
+    "created": "2026-11-24"
+   }
+  },
+  {
+   "id": "RJ24",
+   "title": "Business Operations Analyst",
+   "company": "Example Linden Group",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/rj24",
+   "description_lines": [
+    "Improve how our teams work.",
+    "Requirements:",
+    "- 2+ years of professional experience",
+    "- Excel",
+    "- Data analysis",
+    "- Reporting",
+    "Full-time, hybrid."
+   ],
+   "search_details": {
+    "created": "2026-11-25"
+   }
+  },
+  {
+   "id": "RJ25",
+   "title": "Operations Intern",
+   "company": "Example Fells Point Foods",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/rj25",
+   "description_lines": [
+    "A summer internship in our operations team.",
+    "Requirements:",
+    "- Excel",
+    "- Communication",
+    "Internship, onsite."
+   ],
+   "search_details": {
+    "created": "2026-11-26"
+   }
+  },
+  {
+   "id": "RJ26",
+   "title": "Inventory Control Specialist",
+   "company": "Example Gateway Fulfillment",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/rj26",
+   "description_lines": [
+    "Keep our counts accurate.",
+    "Requirements:",
+    "- Inventory management",
+    "- Excel",
+    "- Data entry",
+    "Full-time, onsite."
+   ],
+   "search_details": {
+    "created": "2026-11-27"
+   }
+  },
+  {
+   "id": "RJ27",
+   "title": "Logistics Coordinator",
+   "company": "Example Bayline Logistics",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/rj27",
+   "description_lines": [
+    "Plan routes and deliveries.",
+    "Requirements:",
+    "- 2+ years of logistics experience",
+    "- Scheduling",
+    "- Excel",
+    "Full-time, onsite."
+   ],
+   "search_details": {
+    "created": "2026-11-28"
+   }
+  },
+  {
+   "id": "RJ28",
+   "title": "HR Assistant",
+   "company": "Example Calvert Health",
+   "location": "Columbia, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/rj28",
+   "description_lines": [
+    "Support our people team.",
+    "Requirements:",
+    "- Onboarding",
+    "- Workday",
+    "- Data entry",
+    "Full-time, hybrid."
+   ],
+   "search_details": {
+    "created": "2026-11-01"
+   }
+  },
+  {
+   "id": "RJ29",
+   "title": "HR Generalist",
+   "company": "Example Severn Manufacturing",
+   "location": "Glen Burnie, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/rj29",
+   "description_lines": [
+    "Be the HR partner for 300 employees.",
+    "Requirements:",
+    "- 3+ years of human resources experience",
+    "- Employee relations",
+    "- Workday",
+    "- Payroll",
+    "Full-time, onsite."
+   ],
+   "search_details": {
+    "created": "2026-11-02"
+   }
+  },
+  {
+   "id": "RJ30",
+   "title": "Medical Receptionist",
+   "company": "Example Elm Street Pediatrics",
+   "location": "Towson, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/rj30",
+   "description_lines": [
+    "Welcome families and manage our schedule.",
+    "Requirements:",
+    "- Patient scheduling",
+    "- Customer service",
+    "- Microsoft Office",
+    "Full-time, onsite."
+   ],
+   "search_details": {
+    "created": "2026-11-03"
+   }
+  },
+  {
+   "id": "RJ31",
+   "title": "Social Media Coordinator",
+   "company": "Example Old Bay Brewing",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/rj31",
+   "description_lines": [
+    "Run our social channels.",
+    "Requirements:",
+    "- Social media",
+    "- Hootsuite",
+    "- Content writing",
+    "Full-time, hybrid."
+   ],
+   "search_details": {
+    "created": "2026-11-04"
+   }
+  },
+  {
+   "id": "RJ32",
+   "title": "Security Analyst",
+   "company": "Example Locust Point Bank",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/rj32",
+   "description_lines": [
+    "We are looking for someone who has spent at least three years working in information security.",
+    "You know your way around Splunk and have run vulnerability management programs.",
+    "Holding CISSP or CompTIA Security+ is expected.",
+    "Full-time, hybrid in Baltimore."
+   ],
+   "search_details": {
+    "created": "2026-11-05"
+   }
+  },
+  {
+   "id": "RJ33",
+   "title": "Network Administrator",
+   "company": "Example Sparrows Point Utilities",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/rj33",
+   "description_lines": [
+    "Run our network.",
+    "Requirements:",
+    "- 3+ years of network administration",
+    "- Networking",
+    "- Cisco",
+    "- Linux",
+    "Full-time, onsite."
+   ],
+   "search_details": {
+    "created": "2026-11-06"
+   }
+  },
+  {
+   "id": "RJ34",
+   "title": "Dispatcher",
+   "company": "Example Route 40 Services",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/rj34",
+   "description_lines": [
+    "Take calls, schedule service visits and keep technicians moving.",
+    "Requirements:",
+    "- 1+ year of dispatch experience",
+    "- Scheduling",
+    "- Customer service",
+    "Full-time, onsite."
+   ],
+   "search_details": {
+    "created": "2026-11-07"
+   }
+  },
+  {
+   "id": "RJ35",
+   "title": "Event Coordinator",
+   "company": "Example Inner Harbor Events",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/rj35",
+   "description_lines": [
+    "You will schedule vendors, book venues and keep everyone's calendars straight.",
+    "You are organized, calm under pressure and comfortable in Excel.",
+    "Full-time, onsite in Baltimore."
+   ],
+   "search_details": {
+    "created": "2026-11-08"
+   }
+  },
+  {
+   "id": "RJ36",
+   "title": "Programming Tutor (Part-time)",
+   "company": "Example Bright Minds Tutoring",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/rj36",
+   "description_lines": [
+    "Help high school students learn to code.",
+    "Requirements:",
+    "- Tutoring",
+    "- Python",
+    "Part-time, remote."
+   ],
+   "search_details": {
+    "created": "2026-11-09"
+   }
+  },
+  {
+   "id": "RJ37",
+   "title": "Content Marketing Specialist",
+   "company": "Example Westport Media",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/rj37",
+   "description_lines": [
+    "Write content people want to read.",
+    "Requirements:",
+    "- 2+ years of marketing experience",
+    "- Content writing",
+    "- SEO",
+    "Full-time, remote."
+   ],
+   "search_details": {
+    "created": "2026-11-10"
+   }
+  },
+  {
+   "id": "RJ38",
+   "title": "Senior Cybersecurity Engineer",
+   "company": "Example Ironwood Systems",
+   "location": "Columbia, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/rj38",
+   "description_lines": [
+    "Lead security engineering for our cloud platform.",
+    "Requirements:",
+    "- 6+ years of security engineering experience",
+    "- Cloud security",
+    "- Python",
+    "Full-time, hybrid."
+   ],
+   "search_details": {
+    "created": "2026-11-11"
+   }
+  },
+  {
+   "id": "RJ39",
+   "title": "Bookkeeper (Part-time)",
+   "company": "Example Federal Hill Bakery",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/rj39",
+   "description_lines": [
+    "Keep our books in order.",
+    "Requirements:",
+    "- 1+ year of bookkeeping experience",
+    "- Bookkeeping",
+    "- QuickBooks",
+    "Part-time, onsite."
+   ],
+   "search_details": {
+    "created": "2026-11-12"
+   }
+  },
+  {
+   "id": "RJ40",
+   "title": "Clinic Coordinator",
+   "company": "Example Mount Vernon Clinic",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/rj40",
+   "description_lines": [
+    "Keep our clinic running smoothly.",
+    "Requirements:",
+    "- 2+ years in healthcare administration",
+    "- Patient scheduling",
+    "- Staff scheduling",
+    "Full-time, onsite."
+   ],
+   "search_details": {
+    "created": "2026-11-13"
+   }
+  }
+ ]
+}

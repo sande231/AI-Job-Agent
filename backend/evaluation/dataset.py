@@ -438,3 +438,49 @@ def relevance_phase3g1():
             for job_id in job_ids:
                 grades[candidate_id][job_id] = int(grade)
     return grades
+
+
+# Phase 3G.2: a fresh regression set for the three Phase 3G.1 held-out
+# regressions (the senses of scheduling, experience accuracy, incomplete
+# profiles). 18 candidates (dev RC01-RC10, held-out RC11-RC18: whole
+# candidates held out) and 40 jobs, with hand labels; frozen with the
+# decision rule before any Phase 3G.2 matching change (hashes pinned in
+# test_phase3g2_evaluation.py). Earlier sets are unchanged.
+PHASE3G2_SPLITS = ("dev", "heldout")
+
+
+def candidates_phase3g2(split):
+    if split not in PHASE3G2_SPLITS:
+        raise ValueError(f"unknown Phase 3G.2 split: {split}")
+    result = []
+    for candidate in _load(DATASET / f"candidates_phase3g2_{split}.json")["candidates"]:
+        candidate = dict(candidate)
+        candidate["resume_text"] = resume_text(candidate) if candidate["resume_sections"] else ""
+        result.append(candidate)
+    return result
+
+
+def jobs_phase3g2():
+    result = []
+    for job in _load(DATASET / "jobs_phase3g2.json")["jobs"]:
+        job = dict(job)
+        job["description"] = job_description(job)
+        result.append(job)
+    return result
+
+
+def relevance_phase3g2_document():
+    return _load(GROUND_TRUTH / "relevance_phase3g2.json")
+
+
+def relevance_phase3g2():
+    """{candidate_id: {job_id: final grade}} over all 40 jobs - jobs not listed are 0."""
+    data = relevance_phase3g2_document()
+    all_jobs = list(data["job_facts"])
+    grades = {}
+    for candidate_id, by_grade in data["grades"].items():
+        grades[candidate_id] = {job_id: 0 for job_id in all_jobs}
+        for grade, job_ids in by_grade.items():
+            for job_id in job_ids:
+                grades[candidate_id][job_id] = int(grade)
+    return grades

@@ -1,0 +1,2079 @@
+{
+ "_about": "Hand-written Phase 3G.2 judgments for 18 synthetic candidates x 40 synthetic jobs, written before any Phase 3G.2 matching change and before either engine was run on this data. 'qualification' is the hand fit grade Q (0-3, preferences ignored; jobs not listed are 0); 'grades' is G = 0 for a pair that breaks a strict preference, otherwise Q (no candidate states another preference). 'job_labels' are the hand-labelled requirements of each posting, with the area its years refer to; 'candidate_labels' the skills each candidate really shows or lists ('has_skills'), skills where a careful reader could go either way ('ambiguous_skills', counted neither way), and months of work per area. 'experience' is whether the years a posting asks for are verified by work in that area (true) or not (false). Rules: phase3g2_label_guide.md. Same author as the rules and the ranking code - not independent.",
+ "splits": {
+  "dev": [
+   "RC01",
+   "RC02",
+   "RC03",
+   "RC04",
+   "RC05",
+   "RC06",
+   "RC07",
+   "RC08",
+   "RC09",
+   "RC10"
+  ],
+  "heldout": [
+   "RC11",
+   "RC12",
+   "RC13",
+   "RC14",
+   "RC15",
+   "RC16",
+   "RC17",
+   "RC18"
+  ]
+ },
+ "qualification": {
+  "RC01": {
+   "RJ02": 3,
+   "RJ28": 2,
+   "RJ29": 1,
+   "RJ01": 1
+  },
+  "RC02": {
+   "RJ17": 3,
+   "RJ15": 2,
+   "RJ06": 1,
+   "RJ14": 1
+  },
+  "RC03": {
+   "RJ10": 2,
+   "RJ09": 1,
+   "RJ32": 1,
+   "RJ11": 1,
+   "RJ21": 1
+  },
+  "RC04": {
+   "RJ14": 2,
+   "RJ13": 2,
+   "RJ31": 2,
+   "RJ12": 1,
+   "RJ37": 1,
+   "RJ24": 1
+  },
+  "RC05": {
+   "RJ23": 2,
+   "RJ26": 2,
+   "RJ27": 1,
+   "RJ25": 1,
+   "RJ24": 1,
+   "RJ34": 1
+  },
+  "RC06": {
+   "RJ30": 2,
+   "RJ03": 2,
+   "RJ40": 1,
+   "RJ07": 1
+  },
+  "RC07": {
+   "RJ20": 3,
+   "RJ19": 2,
+   "RJ39": 2,
+   "RJ01": 2,
+   "RJ08": 2,
+   "RJ18": 1
+  },
+  "RC08": {
+   "RJ17": 2,
+   "RJ15": 2,
+   "RJ16": 1
+  },
+  "RC09": {
+   "RJ09": 3,
+   "RJ32": 3,
+   "RJ10": 2,
+   "RJ38": 1
+  },
+  "RC10": {
+   "RJ31": 3,
+   "RJ37": 2,
+   "RJ13": 1
+  },
+  "RC11": {
+   "RJ30": 3,
+   "RJ03": 2,
+   "RJ40": 2,
+   "RJ07": 2,
+   "RJ01": 1
+  },
+  "RC12": {
+   "RJ19": 2,
+   "RJ39": 1,
+   "RJ18": 1,
+   "RJ24": 1,
+   "RJ14": 1
+  },
+  "RC13": {
+   "RJ04": 3,
+   "RJ26": 3,
+   "RJ27": 3,
+   "RJ23": 2,
+   "RJ34": 1
+  },
+  "RC14": {
+   "RJ05": 3,
+   "RJ23": 3,
+   "RJ35": 1,
+   "RJ27": 1
+  },
+  "RC15": {
+   "RJ17": 2,
+   "RJ14": 1
+  },
+  "RC16": {
+   "RJ22": 2,
+   "RJ07": 2,
+   "RJ30": 1,
+   "RJ03": 1
+  },
+  "RC17": {
+   "RJ28": 3,
+   "RJ02": 2,
+   "RJ29": 1,
+   "RJ01": 1
+  },
+  "RC18": {
+   "RJ12": 3,
+   "RJ14": 2,
+   "RJ24": 2,
+   "RJ13": 1
+  }
+ },
+ "grades": {
+  "RC01": {
+   "3": [
+    "RJ02"
+   ],
+   "2": [
+    "RJ28"
+   ],
+   "1": [
+    "RJ29",
+    "RJ01"
+   ]
+  },
+  "RC02": {
+   "3": [
+    "RJ17"
+   ],
+   "2": [
+    "RJ15"
+   ],
+   "1": [
+    "RJ06",
+    "RJ14"
+   ]
+  },
+  "RC03": {
+   "2": [
+    "RJ10"
+   ],
+   "1": [
+    "RJ09",
+    "RJ32",
+    "RJ11",
+    "RJ21"
+   ]
+  },
+  "RC04": {
+   "2": [
+    "RJ14",
+    "RJ13",
+    "RJ31"
+   ],
+   "1": [
+    "RJ12",
+    "RJ37",
+    "RJ24"
+   ]
+  },
+  "RC05": {
+   "2": [
+    "RJ23",
+    "RJ26"
+   ],
+   "1": [
+    "RJ27",
+    "RJ25",
+    "RJ24",
+    "RJ34"
+   ]
+  },
+  "RC06": {
+   "2": [
+    "RJ30",
+    "RJ03"
+   ],
+   "1": [
+    "RJ40",
+    "RJ07"
+   ]
+  },
+  "RC07": {
+   "3": [
+    "RJ20"
+   ],
+   "2": [
+    "RJ19",
+    "RJ39",
+    "RJ01",
+    "RJ08"
+   ],
+   "1": [
+    "RJ18"
+   ]
+  },
+  "RC08": {
+   "2": [
+    "RJ17",
+    "RJ15"
+   ],
+   "1": [
+    "RJ16"
+   ]
+  },
+  "RC09": {
+   "3": [
+    "RJ09",
+    "RJ32"
+   ],
+   "2": [
+    "RJ10"
+   ],
+   "1": [
+    "RJ38"
+   ]
+  },
+  "RC10": {
+   "3": [
+    "RJ31"
+   ],
+   "2": [
+    "RJ37"
+   ],
+   "1": [
+    "RJ13"
+   ]
+  },
+  "RC11": {
+   "3": [
+    "RJ30"
+   ],
+   "2": [
+    "RJ03",
+    "RJ40",
+    "RJ07"
+   ],
+   "1": [
+    "RJ01"
+   ]
+  },
+  "RC12": {
+   "2": [
+    "RJ19"
+   ],
+   "1": [
+    "RJ39",
+    "RJ18",
+    "RJ24",
+    "RJ14"
+   ]
+  },
+  "RC13": {
+   "3": [
+    "RJ04",
+    "RJ26",
+    "RJ27"
+   ],
+   "2": [
+    "RJ23"
+   ],
+   "1": [
+    "RJ34"
+   ]
+  },
+  "RC14": {
+   "3": [
+    "RJ05",
+    "RJ23"
+   ],
+   "1": [
+    "RJ35",
+    "RJ27"
+   ]
+  },
+  "RC15": {
+   "2": [
+    "RJ17"
+   ],
+   "1": [
+    "RJ14"
+   ]
+  },
+  "RC16": {
+   "2": [
+    "RJ22",
+    "RJ07"
+   ]
+  },
+  "RC17": {
+   "3": [
+    "RJ28"
+   ],
+   "2": [
+    "RJ02"
+   ],
+   "1": [
+    "RJ29",
+    "RJ01"
+   ]
+  },
+  "RC18": {
+   "3": [
+    "RJ12"
+   ],
+   "2": [
+    "RJ14",
+    "RJ24"
+   ],
+   "1": [
+    "RJ13"
+   ]
+  }
+ },
+ "strict_violations": {
+  "RC10": [
+   "RJ07",
+   "RJ22",
+   "RJ25",
+   "RJ36",
+   "RJ39"
+  ],
+  "RC16": [
+   "RJ01",
+   "RJ02",
+   "RJ03",
+   "RJ04",
+   "RJ05",
+   "RJ06",
+   "RJ08",
+   "RJ09",
+   "RJ10",
+   "RJ11",
+   "RJ12",
+   "RJ13",
+   "RJ14",
+   "RJ15",
+   "RJ16",
+   "RJ17",
+   "RJ18",
+   "RJ19",
+   "RJ20",
+   "RJ21",
+   "RJ23",
+   "RJ24",
+   "RJ25",
+   "RJ26",
+   "RJ27",
+   "RJ28",
+   "RJ29",
+   "RJ30",
+   "RJ31",
+   "RJ32",
+   "RJ33",
+   "RJ34",
+   "RJ35",
+   "RJ37",
+   "RJ38",
+   "RJ40"
+  ]
+ },
+ "job_facts": {
+  "RJ01": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "RJ02": {
+   "place": "Towson, MD",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "RJ03": {
+   "place": "Columbia, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "RJ04": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "RJ05": {
+   "place": "Annapolis, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "RJ06": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "RJ07": {
+   "place": "Towson, MD",
+   "arrangement": "Onsite",
+   "employment": "Part-time"
+  },
+  "RJ08": {
+   "place": "Washington, DC",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "RJ09": {
+   "place": "Baltimore, MD",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "RJ10": {
+   "place": "Columbia, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "RJ11": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "RJ12": {
+   "place": "Baltimore, MD",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "RJ13": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "RJ14": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "RJ15": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "RJ16": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "RJ17": {
+   "place": "Baltimore, MD",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "RJ18": {
+   "place": "Towson, MD",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "RJ19": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "RJ20": {
+   "place": "Columbia, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "RJ21": {
+   "place": "Annapolis, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "RJ22": {
+   "place": "Baltimore, MD",
+   "arrangement": "Hybrid",
+   "employment": "Part-time"
+  },
+  "RJ23": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "RJ24": {
+   "place": "Baltimore, MD",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "RJ25": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Internship"
+  },
+  "RJ26": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "RJ27": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "RJ28": {
+   "place": "Columbia, MD",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "RJ29": {
+   "place": "Glen Burnie, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "RJ30": {
+   "place": "Towson, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "RJ31": {
+   "place": "Baltimore, MD",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "RJ32": {
+   "place": "Baltimore, MD",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "RJ33": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "RJ34": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "RJ35": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "RJ36": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Part-time"
+  },
+  "RJ37": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "RJ38": {
+   "place": "Columbia, MD",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "RJ39": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Part-time"
+  },
+  "RJ40": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  }
+ },
+ "job_labels": {
+  "RJ01": {
+   "area": "administrative",
+   "level": "entry",
+   "required": [
+    [
+     "Scheduling"
+    ],
+    [
+     "Calendar Management"
+    ],
+    [
+     "Microsoft Outlook"
+    ],
+    [
+     "Data Entry"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "years_area": null,
+   "wording": "list"
+  },
+  "RJ02": {
+   "area": "human_resources",
+   "level": "entry",
+   "required": [
+    [
+     "Scheduling"
+    ],
+    [
+     "Applicant Tracking Systems",
+     "Greenhouse"
+    ]
+   ],
+   "preferred": [],
+   "years": 1,
+   "years_area": "human_resources",
+   "wording": "list"
+  },
+  "RJ03": {
+   "area": "healthcare_admin",
+   "level": "entry",
+   "required": [
+    [
+     "Patient Scheduling"
+    ],
+    [
+     "EHR",
+     "Epic"
+    ],
+    [
+     "Customer Service"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "years_area": null,
+   "wording": "list"
+  },
+  "RJ04": {
+   "area": "operations",
+   "level": "mid",
+   "required": [
+    [
+     "Staff Scheduling"
+    ],
+    [
+     "Excel"
+    ],
+    [
+     "Team Leadership"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "years_area": null,
+   "wording": "list"
+  },
+  "RJ05": {
+   "area": "operations",
+   "level": "entry",
+   "required": [
+    [
+     "Project Coordination"
+    ],
+    [
+     "Smartsheet"
+    ],
+    [
+     "Budgeting"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "years_area": null,
+   "wording": "list"
+  },
+  "RJ06": {
+   "area": "it_support",
+   "level": "entry",
+   "required": [
+    [
+     "Control-M"
+    ],
+    [
+     "SQL"
+    ],
+    [
+     "Linux"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "years_area": null,
+   "wording": "list"
+  },
+  "RJ07": {
+   "area": "administrative",
+   "level": "entry",
+   "required": [
+    [
+     "Scheduling"
+    ],
+    [
+     "Customer Service"
+    ],
+    [
+     "Phone etiquette"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "years_area": null,
+   "wording": "list"
+  },
+  "RJ08": {
+   "area": "administrative",
+   "level": "mid",
+   "required": [
+    [
+     "Calendar Management"
+    ],
+    [
+     "Travel Coordination"
+    ],
+    [
+     "Microsoft 365"
+    ]
+   ],
+   "preferred": [],
+   "years": 3,
+   "years_area": "administrative",
+   "wording": "list"
+  },
+  "RJ09": {
+   "area": "cybersecurity",
+   "level": "mid",
+   "required": [
+    [
+     "Vulnerability Management"
+    ],
+    [
+     "Splunk"
+    ],
+    [
+     "CISSP",
+     "CompTIA Security+"
+    ]
+   ],
+   "preferred": [],
+   "years": 3,
+   "years_area": "cybersecurity",
+   "wording": "list"
+  },
+  "RJ10": {
+   "area": "cybersecurity",
+   "level": "entry",
+   "required": [
+    [
+     "Incident Response"
+    ],
+    [
+     "SIEM",
+     "Splunk"
+    ]
+   ],
+   "preferred": [
+    "CompTIA Security+"
+   ],
+   "years": null,
+   "years_area": null,
+   "wording": "list"
+  },
+  "RJ11": {
+   "area": "it_support",
+   "level": "entry",
+   "required": [
+    [
+     "Active Directory"
+    ],
+    [
+     "Windows"
+    ],
+    [
+     "Troubleshooting"
+    ]
+   ],
+   "preferred": [],
+   "years": 2,
+   "years_area": "it_support",
+   "wording": "list"
+  },
+  "RJ12": {
+   "area": "data_analysis",
+   "level": "mid",
+   "required": [
+    [
+     "SQL"
+    ],
+    [
+     "Excel"
+    ],
+    [
+     "Tableau"
+    ]
+   ],
+   "preferred": [],
+   "years": 2,
+   "years_area": "data_analysis",
+   "wording": "list"
+  },
+  "RJ13": {
+   "area": "marketing",
+   "level": "entry",
+   "required": [
+    [
+     "Excel"
+    ],
+    [
+     "Google Analytics"
+    ]
+   ],
+   "preferred": [],
+   "years": 1,
+   "years_area": "marketing",
+   "wording": "list"
+  },
+  "RJ14": {
+   "area": "data_analysis",
+   "level": "entry",
+   "required": [
+    [
+     "SQL"
+    ],
+    [
+     "Excel"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "years_area": null,
+   "wording": "list"
+  },
+  "RJ15": {
+   "area": "software_engineering",
+   "level": "mid",
+   "required": [
+    [
+     "Python"
+    ],
+    [
+     "Java"
+    ],
+    [
+     "Git"
+    ]
+   ],
+   "preferred": [],
+   "years": 3,
+   "years_area": "software_engineering",
+   "wording": "list"
+  },
+  "RJ16": {
+   "area": "education",
+   "level": "entry",
+   "required": [
+    [
+     "Python"
+    ],
+    [
+     "Lesson Planning"
+    ]
+   ],
+   "preferred": [],
+   "years": 2,
+   "years_area": "education",
+   "wording": "list"
+  },
+  "RJ17": {
+   "area": "software_engineering",
+   "level": "entry",
+   "required": [
+    [
+     "Python"
+    ],
+    [
+     "Git"
+    ],
+    [
+     "SQL"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "years_area": null,
+   "wording": "list"
+  },
+  "RJ18": {
+   "area": "accounting",
+   "level": "entry",
+   "required": [
+    [
+     "QuickBooks"
+    ],
+    [
+     "Account Reconciliation"
+    ],
+    [
+     "General Ledger"
+    ]
+   ],
+   "preferred": [],
+   "years": 2,
+   "years_area": "accounting",
+   "wording": "list"
+  },
+  "RJ19": {
+   "area": "accounting",
+   "level": "entry",
+   "required": [
+    [
+     "Accounts Payable"
+    ],
+    [
+     "QuickBooks"
+    ],
+    [
+     "Data Entry"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "years_area": null,
+   "wording": "list"
+  },
+  "RJ20": {
+   "area": "administrative",
+   "level": "mid",
+   "required": [
+    [
+     "Scheduling"
+    ],
+    [
+     "QuickBooks"
+    ],
+    [
+     "Microsoft 365"
+    ]
+   ],
+   "preferred": [],
+   "years": 3,
+   "years_area": "administrative",
+   "wording": "list"
+  },
+  "RJ21": {
+   "area": "it_support",
+   "level": "entry",
+   "required": [
+    [
+     "CompTIA A+"
+    ],
+    [
+     "Troubleshooting"
+    ],
+    [
+     "Customer Service"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "years_area": null,
+   "wording": "list"
+  },
+  "RJ22": {
+   "area": "customer_service",
+   "level": "entry",
+   "required": [
+    [
+     "Communication"
+    ],
+    [
+     "CRM"
+    ]
+   ],
+   "preferred": [],
+   "years": 1,
+   "years_area": "customer_service",
+   "wording": "list"
+  },
+  "RJ23": {
+   "area": "operations",
+   "level": "entry",
+   "required": [
+    [
+     "Scheduling"
+    ],
+    [
+     "Vendor Management"
+    ],
+    [
+     "Excel"
+    ],
+    [
+     "Project Coordination"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "years_area": null,
+   "wording": "list"
+  },
+  "RJ24": {
+   "area": "operations",
+   "level": "entry",
+   "required": [
+    [
+     "Excel"
+    ],
+    [
+     "Data Analysis"
+    ],
+    [
+     "Reporting"
+    ]
+   ],
+   "preferred": [],
+   "years": 2,
+   "years_area": "general",
+   "wording": "list"
+  },
+  "RJ25": {
+   "area": "operations",
+   "level": "internship",
+   "required": [
+    [
+     "Excel"
+    ],
+    [
+     "Communication"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "years_area": null,
+   "wording": "list"
+  },
+  "RJ26": {
+   "area": "operations",
+   "level": "entry",
+   "required": [
+    [
+     "Inventory Management"
+    ],
+    [
+     "Excel"
+    ],
+    [
+     "Data Entry"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "years_area": null,
+   "wording": "list"
+  },
+  "RJ27": {
+   "area": "operations",
+   "level": "entry",
+   "required": [
+    [
+     "Scheduling"
+    ],
+    [
+     "Excel"
+    ]
+   ],
+   "preferred": [],
+   "years": 2,
+   "years_area": "operations",
+   "wording": "list"
+  },
+  "RJ28": {
+   "area": "human_resources",
+   "level": "entry",
+   "required": [
+    [
+     "Onboarding"
+    ],
+    [
+     "Workday"
+    ],
+    [
+     "Data Entry"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "years_area": null,
+   "wording": "list"
+  },
+  "RJ29": {
+   "area": "human_resources",
+   "level": "mid",
+   "required": [
+    [
+     "Employee Relations"
+    ],
+    [
+     "Workday"
+    ],
+    [
+     "Payroll"
+    ]
+   ],
+   "preferred": [],
+   "years": 3,
+   "years_area": "human_resources",
+   "wording": "list"
+  },
+  "RJ30": {
+   "area": "healthcare_admin",
+   "level": "entry",
+   "required": [
+    [
+     "Patient Scheduling"
+    ],
+    [
+     "Customer Service"
+    ],
+    [
+     "Microsoft 365"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "years_area": null,
+   "wording": "list"
+  },
+  "RJ31": {
+   "area": "marketing",
+   "level": "entry",
+   "required": [
+    [
+     "Social Media"
+    ],
+    [
+     "Hootsuite"
+    ],
+    [
+     "Content Writing"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "years_area": null,
+   "wording": "list"
+  },
+  "RJ32": {
+   "area": "cybersecurity",
+   "level": "mid",
+   "required": [
+    [
+     "Splunk"
+    ],
+    [
+     "Vulnerability Management"
+    ],
+    [
+     "CISSP",
+     "CompTIA Security+"
+    ]
+   ],
+   "preferred": [],
+   "years": 3,
+   "years_area": "cybersecurity",
+   "wording": "prose"
+  },
+  "RJ33": {
+   "area": "it_support",
+   "level": "mid",
+   "required": [
+    [
+     "Networking"
+    ],
+    [
+     "Cisco"
+    ],
+    [
+     "Linux"
+    ]
+   ],
+   "preferred": [],
+   "years": 3,
+   "years_area": "it_support",
+   "wording": "list"
+  },
+  "RJ34": {
+   "area": "operations",
+   "level": "entry",
+   "required": [
+    [
+     "Scheduling"
+    ],
+    [
+     "Customer Service"
+    ]
+   ],
+   "preferred": [],
+   "years": 1,
+   "years_area": "operations",
+   "wording": "list"
+  },
+  "RJ35": {
+   "area": "operations",
+   "level": "entry",
+   "required": [
+    [
+     "Scheduling"
+    ],
+    [
+     "Excel"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "years_area": null,
+   "wording": "prose"
+  },
+  "RJ36": {
+   "area": "education",
+   "level": "entry",
+   "required": [
+    [
+     "Tutoring"
+    ],
+    [
+     "Python"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "years_area": null,
+   "wording": "list"
+  },
+  "RJ37": {
+   "area": "marketing",
+   "level": "mid",
+   "required": [
+    [
+     "Content Writing"
+    ],
+    [
+     "SEO"
+    ]
+   ],
+   "preferred": [],
+   "years": 2,
+   "years_area": "marketing",
+   "wording": "list"
+  },
+  "RJ38": {
+   "area": "cybersecurity",
+   "level": "senior",
+   "required": [
+    [
+     "Cloud Security"
+    ],
+    [
+     "Python"
+    ]
+   ],
+   "preferred": [],
+   "years": 6,
+   "years_area": "cybersecurity",
+   "wording": "list"
+  },
+  "RJ39": {
+   "area": "accounting",
+   "level": "entry",
+   "required": [
+    [
+     "Bookkeeping"
+    ],
+    [
+     "QuickBooks"
+    ]
+   ],
+   "preferred": [],
+   "years": 1,
+   "years_area": "accounting",
+   "wording": "list"
+  },
+  "RJ40": {
+   "area": "healthcare_admin",
+   "level": "mid",
+   "required": [
+    [
+     "Patient Scheduling"
+    ],
+    [
+     "Staff Scheduling"
+    ]
+   ],
+   "preferred": [],
+   "years": 2,
+   "years_area": "healthcare_admin",
+   "wording": "list"
+  }
+ },
+ "candidate_labels": {
+  "RC01": {
+   "group": "scheduling",
+   "area": "human_resources",
+   "focus": [
+    "scheduling_positive"
+   ],
+   "has_skills": [
+    "Scheduling",
+    "Calendar Management",
+    "Greenhouse",
+    "Applicant Tracking Systems",
+    "Recruiting",
+    "Onboarding",
+    "Microsoft Outlook"
+   ],
+   "ambiguous_skills": [],
+   "months_by_area": {
+    "human_resources": 35
+   }
+  },
+  "RC02": {
+   "group": "scheduling",
+   "area": "software_engineering",
+   "focus": [
+    "scheduling_negative",
+    "coursework_not_certification"
+   ],
+   "has_skills": [
+    "Python",
+    "SQL",
+    "Git",
+    "Linux",
+    "PostgreSQL",
+    "REST APIs",
+    "SQL Server"
+   ],
+   "ambiguous_skills": [],
+   "months_by_area": {
+    "software_engineering": 42
+   }
+  },
+  "RC03": {
+   "group": "experience",
+   "area": "cybersecurity",
+   "focus": [
+    "it_support_vs_security"
+   ],
+   "has_skills": [
+    "Active Directory",
+    "Windows",
+    "Troubleshooting",
+    "Customer Service",
+    "CompTIA Security+",
+    "Technical Support",
+    "Help Desk"
+   ],
+   "ambiguous_skills": [
+    "Incident Response",
+    "Phishing"
+   ],
+   "months_by_area": {
+    "it_support": 81,
+    "cybersecurity": 0
+   }
+  },
+  "RC04": {
+   "group": "experience",
+   "area": "data_analysis",
+   "focus": [
+    "marketing_excel_vs_data_analysis"
+   ],
+   "has_skills": [
+    "Excel",
+    "Mailchimp",
+    "Email Marketing",
+    "Social Media"
+   ],
+   "ambiguous_skills": [
+    "Data Analysis",
+    "Reporting"
+   ],
+   "months_by_area": {
+    "marketing": 70,
+    "data_analysis": 0
+   }
+  },
+  "RC05": {
+   "group": "incomplete_profile",
+   "area": "operations",
+   "focus": [
+    "thin_profile"
+   ],
+   "has_skills": [
+    "Excel"
+   ],
+   "ambiguous_skills": [],
+   "months_by_area": {}
+  },
+  "RC06": {
+   "group": "incomplete_profile",
+   "area": "healthcare_admin",
+   "focus": [
+    "thin_profile"
+   ],
+   "has_skills": [],
+   "ambiguous_skills": [],
+   "months_by_area": {}
+  },
+  "RC07": {
+   "group": "experience",
+   "area": "accounting",
+   "focus": [
+    "admin_vs_accounting",
+    "scheduling_positive"
+   ],
+   "has_skills": [
+    "QuickBooks",
+    "Scheduling",
+    "Calendar Management",
+    "Microsoft 365",
+    "Data Entry"
+   ],
+   "ambiguous_skills": [
+    "Payroll",
+    "Accounts Payable",
+    "Bookkeeping",
+    "Invoicing"
+   ],
+   "months_by_area": {
+    "administrative": 89,
+    "accounting": 0
+   }
+  },
+  "RC08": {
+   "group": "experience",
+   "area": "software_engineering",
+   "focus": [
+    "teaching_vs_software_engineering"
+   ],
+   "has_skills": [
+    "Python",
+    "Java",
+    "Git",
+    "Lesson Planning",
+    "Teaching"
+   ],
+   "ambiguous_skills": [],
+   "months_by_area": {
+    "education": 76,
+    "software_engineering": 0
+   }
+  },
+  "RC09": {
+   "group": "control",
+   "area": "cybersecurity",
+   "focus": [
+    "control_verified"
+   ],
+   "has_skills": [
+    "Splunk",
+    "SIEM",
+    "Vulnerability Management",
+    "Incident Response",
+    "Python",
+    "CISSP",
+    "Windows",
+    "Technical Support"
+   ],
+   "ambiguous_skills": [
+    "Troubleshooting"
+   ],
+   "months_by_area": {
+    "cybersecurity": 59,
+    "it_support": 31
+   }
+  },
+  "RC10": {
+   "group": "scheduling",
+   "area": "marketing",
+   "focus": [
+    "scheduling_negative"
+   ],
+   "has_skills": [
+    "Social Media",
+    "Hootsuite",
+    "Content Writing",
+    "Google Analytics",
+    "Canva"
+   ],
+   "ambiguous_skills": [
+    "Reporting"
+   ],
+   "months_by_area": {
+    "marketing": 43
+   }
+  },
+  "RC11": {
+   "group": "scheduling",
+   "area": "healthcare_admin",
+   "focus": [
+    "scheduling_positive"
+   ],
+   "has_skills": [
+    "Scheduling",
+    "Patient Scheduling",
+    "Customer Service",
+    "Microsoft 365",
+    "Insurance Verification"
+   ],
+   "ambiguous_skills": [],
+   "months_by_area": {
+    "administrative": 57,
+    "healthcare_admin": 57
+   }
+  },
+  "RC12": {
+   "group": "scheduling",
+   "area": "accounting",
+   "focus": [
+    "scheduling_negative"
+   ],
+   "has_skills": [
+    "Excel",
+    "Account Reconciliation"
+   ],
+   "ambiguous_skills": [
+    "Reporting"
+   ],
+   "months_by_area": {
+    "finance": 3
+   }
+  },
+  "RC13": {
+   "group": "scheduling",
+   "area": "operations",
+   "focus": [
+    "scheduling_positive"
+   ],
+   "has_skills": [
+    "Scheduling",
+    "Staff Scheduling",
+    "Inventory Management",
+    "Excel",
+    "Team Leadership",
+    "Forklift"
+   ],
+   "ambiguous_skills": [],
+   "months_by_area": {
+    "operations": 63
+   }
+  },
+  "RC14": {
+   "group": "scheduling",
+   "area": "operations",
+   "focus": [
+    "scheduling_ambiguous"
+   ],
+   "has_skills": [
+    "Smartsheet",
+    "Excel",
+    "Budgeting",
+    "Project Coordination"
+   ],
+   "ambiguous_skills": [
+    "Scheduling",
+    "Vendor Management"
+   ],
+   "months_by_area": {
+    "operations": 47
+   }
+  },
+  "RC15": {
+   "group": "incomplete_profile",
+   "area": "software_engineering",
+   "focus": [
+    "thin_profile"
+   ],
+   "has_skills": [],
+   "ambiguous_skills": [],
+   "months_by_area": {}
+  },
+  "RC16": {
+   "group": "incomplete_profile",
+   "area": "customer_service",
+   "focus": [
+    "thin_profile"
+   ],
+   "has_skills": [
+    "Customer Service"
+   ],
+   "ambiguous_skills": [],
+   "months_by_area": {}
+  },
+  "RC17": {
+   "group": "experience",
+   "area": "human_resources",
+   "focus": [
+    "admin_vs_hr",
+    "coursework_not_certification",
+    "scheduling_positive"
+   ],
+   "has_skills": [
+    "Workday",
+    "Onboarding",
+    "Data Entry",
+    "Scheduling",
+    "Microsoft 365",
+    "HRIS"
+   ],
+   "ambiguous_skills": [
+    "Payroll"
+   ],
+   "months_by_area": {
+    "administrative": 78,
+    "human_resources": 0
+   }
+  },
+  "RC18": {
+   "group": "control",
+   "area": "data_analysis",
+   "focus": [
+    "control_verified",
+    "scheduling_negative"
+   ],
+   "has_skills": [
+    "SQL",
+    "Tableau",
+    "Excel",
+    "Python",
+    "Data Analysis",
+    "Reporting"
+   ],
+   "ambiguous_skills": [],
+   "months_by_area": {
+    "data_analysis": 53
+   }
+  }
+ },
+ "experience": {
+  "RC01": {
+   "RJ02": true,
+   "RJ08": false,
+   "RJ09": false,
+   "RJ11": false,
+   "RJ12": false,
+   "RJ13": false,
+   "RJ15": false,
+   "RJ16": false,
+   "RJ18": false,
+   "RJ20": false,
+   "RJ22": false,
+   "RJ24": true,
+   "RJ27": false,
+   "RJ29": false,
+   "RJ32": false,
+   "RJ33": false,
+   "RJ34": false,
+   "RJ37": false,
+   "RJ38": false,
+   "RJ39": false,
+   "RJ40": false
+  },
+  "RC02": {
+   "RJ02": false,
+   "RJ08": false,
+   "RJ09": false,
+   "RJ11": false,
+   "RJ12": false,
+   "RJ13": false,
+   "RJ15": true,
+   "RJ16": false,
+   "RJ18": false,
+   "RJ20": false,
+   "RJ22": false,
+   "RJ24": true,
+   "RJ27": false,
+   "RJ29": false,
+   "RJ32": false,
+   "RJ33": false,
+   "RJ34": false,
+   "RJ37": false,
+   "RJ38": false,
+   "RJ39": false,
+   "RJ40": false
+  },
+  "RC03": {
+   "RJ02": false,
+   "RJ08": false,
+   "RJ09": false,
+   "RJ11": true,
+   "RJ12": false,
+   "RJ13": false,
+   "RJ15": false,
+   "RJ16": false,
+   "RJ18": false,
+   "RJ20": false,
+   "RJ22": false,
+   "RJ24": true,
+   "RJ27": false,
+   "RJ29": false,
+   "RJ32": false,
+   "RJ33": true,
+   "RJ34": false,
+   "RJ37": false,
+   "RJ38": false,
+   "RJ39": false,
+   "RJ40": false
+  },
+  "RC04": {
+   "RJ02": false,
+   "RJ08": false,
+   "RJ09": false,
+   "RJ11": false,
+   "RJ12": false,
+   "RJ13": true,
+   "RJ15": false,
+   "RJ16": false,
+   "RJ18": false,
+   "RJ20": false,
+   "RJ22": false,
+   "RJ24": true,
+   "RJ27": false,
+   "RJ29": false,
+   "RJ32": false,
+   "RJ33": false,
+   "RJ34": false,
+   "RJ37": true,
+   "RJ38": false,
+   "RJ39": false,
+   "RJ40": false
+  },
+  "RC05": {
+   "RJ02": false,
+   "RJ08": false,
+   "RJ09": false,
+   "RJ11": false,
+   "RJ12": false,
+   "RJ13": false,
+   "RJ15": false,
+   "RJ16": false,
+   "RJ18": false,
+   "RJ20": false,
+   "RJ22": false,
+   "RJ24": false,
+   "RJ27": false,
+   "RJ29": false,
+   "RJ32": false,
+   "RJ33": false,
+   "RJ34": false,
+   "RJ37": false,
+   "RJ38": false,
+   "RJ39": false,
+   "RJ40": false
+  },
+  "RC06": {
+   "RJ02": false,
+   "RJ08": false,
+   "RJ09": false,
+   "RJ11": false,
+   "RJ12": false,
+   "RJ13": false,
+   "RJ15": false,
+   "RJ16": false,
+   "RJ18": false,
+   "RJ20": false,
+   "RJ22": false,
+   "RJ24": false,
+   "RJ27": false,
+   "RJ29": false,
+   "RJ32": false,
+   "RJ33": false,
+   "RJ34": false,
+   "RJ37": false,
+   "RJ38": false,
+   "RJ39": false,
+   "RJ40": false
+  },
+  "RC07": {
+   "RJ02": false,
+   "RJ08": true,
+   "RJ09": false,
+   "RJ11": false,
+   "RJ12": false,
+   "RJ13": false,
+   "RJ15": false,
+   "RJ16": false,
+   "RJ18": false,
+   "RJ20": true,
+   "RJ22": false,
+   "RJ24": true,
+   "RJ27": false,
+   "RJ29": false,
+   "RJ32": false,
+   "RJ33": false,
+   "RJ34": false,
+   "RJ37": false,
+   "RJ38": false,
+   "RJ39": false,
+   "RJ40": false
+  },
+  "RC08": {
+   "RJ02": false,
+   "RJ08": false,
+   "RJ09": false,
+   "RJ11": false,
+   "RJ12": false,
+   "RJ13": false,
+   "RJ15": false,
+   "RJ16": true,
+   "RJ18": false,
+   "RJ20": false,
+   "RJ22": false,
+   "RJ24": true,
+   "RJ27": false,
+   "RJ29": false,
+   "RJ32": false,
+   "RJ33": false,
+   "RJ34": false,
+   "RJ37": false,
+   "RJ38": false,
+   "RJ39": false,
+   "RJ40": false
+  },
+  "RC09": {
+   "RJ02": false,
+   "RJ08": false,
+   "RJ09": true,
+   "RJ11": true,
+   "RJ12": false,
+   "RJ13": false,
+   "RJ15": false,
+   "RJ16": false,
+   "RJ18": false,
+   "RJ20": false,
+   "RJ22": false,
+   "RJ24": true,
+   "RJ27": false,
+   "RJ29": false,
+   "RJ32": true,
+   "RJ33": false,
+   "RJ34": false,
+   "RJ37": false,
+   "RJ38": false,
+   "RJ39": false,
+   "RJ40": false
+  },
+  "RC10": {
+   "RJ02": false,
+   "RJ08": false,
+   "RJ09": false,
+   "RJ11": false,
+   "RJ12": false,
+   "RJ13": true,
+   "RJ15": false,
+   "RJ16": false,
+   "RJ18": false,
+   "RJ20": false,
+   "RJ22": false,
+   "RJ24": true,
+   "RJ27": false,
+   "RJ29": false,
+   "RJ32": false,
+   "RJ33": false,
+   "RJ34": false,
+   "RJ37": true,
+   "RJ38": false,
+   "RJ39": false,
+   "RJ40": false
+  },
+  "RC11": {
+   "RJ02": false,
+   "RJ08": true,
+   "RJ09": false,
+   "RJ11": false,
+   "RJ12": false,
+   "RJ13": false,
+   "RJ15": false,
+   "RJ16": false,
+   "RJ18": false,
+   "RJ20": true,
+   "RJ22": false,
+   "RJ24": true,
+   "RJ27": false,
+   "RJ29": false,
+   "RJ32": false,
+   "RJ33": false,
+   "RJ34": false,
+   "RJ37": false,
+   "RJ38": false,
+   "RJ39": false,
+   "RJ40": true
+  },
+  "RC12": {
+   "RJ02": false,
+   "RJ08": false,
+   "RJ09": false,
+   "RJ11": false,
+   "RJ12": false,
+   "RJ13": false,
+   "RJ15": false,
+   "RJ16": false,
+   "RJ18": false,
+   "RJ20": false,
+   "RJ22": false,
+   "RJ24": false,
+   "RJ27": false,
+   "RJ29": false,
+   "RJ32": false,
+   "RJ33": false,
+   "RJ34": false,
+   "RJ37": false,
+   "RJ38": false,
+   "RJ39": false,
+   "RJ40": false
+  },
+  "RC13": {
+   "RJ02": false,
+   "RJ08": false,
+   "RJ09": false,
+   "RJ11": false,
+   "RJ12": false,
+   "RJ13": false,
+   "RJ15": false,
+   "RJ16": false,
+   "RJ18": false,
+   "RJ20": false,
+   "RJ22": false,
+   "RJ24": true,
+   "RJ27": true,
+   "RJ29": false,
+   "RJ32": false,
+   "RJ33": false,
+   "RJ34": true,
+   "RJ37": false,
+   "RJ38": false,
+   "RJ39": false,
+   "RJ40": false
+  },
+  "RC14": {
+   "RJ02": false,
+   "RJ08": false,
+   "RJ09": false,
+   "RJ11": false,
+   "RJ12": false,
+   "RJ13": false,
+   "RJ15": false,
+   "RJ16": false,
+   "RJ18": false,
+   "RJ20": false,
+   "RJ22": false,
+   "RJ24": true,
+   "RJ27": true,
+   "RJ29": false,
+   "RJ32": false,
+   "RJ33": false,
+   "RJ34": true,
+   "RJ37": false,
+   "RJ38": false,
+   "RJ39": false,
+   "RJ40": false
+  },
+  "RC15": {
+   "RJ02": false,
+   "RJ08": false,
+   "RJ09": false,
+   "RJ11": false,
+   "RJ12": false,
+   "RJ13": false,
+   "RJ15": false,
+   "RJ16": false,
+   "RJ18": false,
+   "RJ20": false,
+   "RJ22": false,
+   "RJ24": false,
+   "RJ27": false,
+   "RJ29": false,
+   "RJ32": false,
+   "RJ33": false,
+   "RJ34": false,
+   "RJ37": false,
+   "RJ38": false,
+   "RJ39": false,
+   "RJ40": false
+  },
+  "RC16": {
+   "RJ02": false,
+   "RJ08": false,
+   "RJ09": false,
+   "RJ11": false,
+   "RJ12": false,
+   "RJ13": false,
+   "RJ15": false,
+   "RJ16": false,
+   "RJ18": false,
+   "RJ20": false,
+   "RJ22": false,
+   "RJ24": false,
+   "RJ27": false,
+   "RJ29": false,
+   "RJ32": false,
+   "RJ33": false,
+   "RJ34": false,
+   "RJ37": false,
+   "RJ38": false,
+   "RJ39": false,
+   "RJ40": false
+  },
+  "RC17": {
+   "RJ02": false,
+   "RJ08": true,
+   "RJ09": false,
+   "RJ11": false,
+   "RJ12": false,
+   "RJ13": false,
+   "RJ15": false,
+   "RJ16": false,
+   "RJ18": false,
+   "RJ20": true,
+   "RJ22": false,
+   "RJ24": true,
+   "RJ27": false,
+   "RJ29": false,
+   "RJ32": false,
+   "RJ33": false,
+   "RJ34": false,
+   "RJ37": false,
+   "RJ38": false,
+   "RJ39": false,
+   "RJ40": false
+  },
+  "RC18": {
+   "RJ02": false,
+   "RJ08": false,
+   "RJ09": false,
+   "RJ11": false,
+   "RJ12": true,
+   "RJ13": false,
+   "RJ15": false,
+   "RJ16": false,
+   "RJ18": false,
+   "RJ20": false,
+   "RJ22": false,
+   "RJ24": true,
+   "RJ27": false,
+   "RJ29": false,
+   "RJ32": false,
+   "RJ33": false,
+   "RJ34": false,
+   "RJ37": false,
+   "RJ38": false,
+   "RJ39": false,
+   "RJ40": false
+  }
+ }
+}

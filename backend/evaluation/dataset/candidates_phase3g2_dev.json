@@ -1,0 +1,603 @@
+{
+ "_about": "Phase 3G.2 synthetic candidates (fresh regression set for the three Phase 3G.1 held-out regressions: the senses of scheduling, experience accuracy, incomplete profiles). Every name, school and employer is invented. Written by hand before any Phase 3G.2 matching change.",
+ "split": "dev",
+ "candidates": [
+  {
+   "id": "RC01",
+   "group": "scheduling",
+   "area": "human_resources",
+   "persona": "Recruiting coordinator for about three years who schedules interviews across hiring managers' calendars (interview scheduling as a recruitment duty: a positive Scheduling example).",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate RC01",
+     "lines": [
+      "Recruiting coordinator"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Recruiting Coordinator, Example Northshore Health, Jan 2024 - Present",
+      "- Scheduled candidate interviews across five hiring managers' calendars",
+      "- Posted openings and tracked applicants in Greenhouse",
+      "- Prepared onboarding packets for new hires"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Greenhouse, Recruiting, Onboarding, Microsoft Outlook"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Recruiting coordinator",
+    "career_goal": "A recruiting or HR coordinator role.",
+    "education": "",
+    "expected_graduation": "",
+    "skills": [
+     "Greenhouse",
+     "Recruiting",
+     "Onboarding",
+     "Microsoft Outlook"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "entry",
+    "preferred_locations": [],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Human resources"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "RC02",
+   "group": "scheduling",
+   "area": "software_engineering",
+   "persona": "Junior developer for three and a half years whose 'scheduled' work is automated (cron backups, SQL Server Agent reports: negative Scheduling examples); a Security+ prep course, not the certification.",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate RC02",
+     "lines": [
+      "Junior developer"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Junior Developer, Example Fieldstone Apps, Jun 2023 - Present",
+      "- Built REST APIs in Python and PostgreSQL",
+      "- Scheduled nightly database backups with cron",
+      "- Scheduled automated reports with SQL Server Agent"
+     ]
+    },
+    {
+     "heading": "Training",
+     "lines": [
+      "CompTIA Security+ prep course (in progress)"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Python, SQL, Git, Linux, PostgreSQL"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Junior developer",
+    "career_goal": "A software engineer role.",
+    "education": "",
+    "expected_graduation": "",
+    "skills": [
+     "Python",
+     "SQL",
+     "Git",
+     "Linux",
+     "PostgreSQL"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [],
+    "experience_level": "entry",
+    "preferred_locations": [],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Software engineering"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "RC03",
+   "group": "experience",
+   "area": "cybersecurity",
+   "persona": "Help desk technician for almost seven years (password resets, Active Directory, triaging reported phishing) moving into security; Security+ earned. IT support years are not information security years.",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate RC03",
+     "lines": [
+      "Help desk technician moving into security"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Help Desk Technician, Example County Schools, Mar 2020 - Present",
+      "- Reset passwords and manage Active Directory accounts for 4,000 staff",
+      "- Triage phishing emails reported by staff and escalate them",
+      "- Patch and troubleshoot Windows laptops"
+     ]
+    },
+    {
+     "heading": "Certifications",
+     "lines": [
+      "CompTIA Security+ (earned 2025)"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Active Directory, Windows, Troubleshooting, Customer service"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Help desk technician moving into security",
+    "career_goal": "A security analyst role.",
+    "education": "",
+    "expected_graduation": "",
+    "skills": [
+     "Active Directory",
+     "Windows",
+     "Troubleshooting",
+     "Customer service",
+     "CompTIA Security+"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [],
+    "experience_level": "mid",
+    "preferred_locations": [],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Cybersecurity"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "RC04",
+   "group": "experience",
+   "area": "data_analysis",
+   "persona": "Marketing coordinator for six years who tracks campaign results in Excel and wants data analysis (or marketing analytics). Marketing years with Excel are not data analysis years.",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate RC04",
+     "lines": [
+      "Marketing coordinator moving into analytics"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Marketing Coordinator, Example Outfitters, Feb 2021 - Present",
+      "- Tracked campaign results in Excel and shared weekly summaries",
+      "- Wrote email newsletters in Mailchimp",
+      "- Posted to the brand's social media accounts"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Excel, Mailchimp, Email marketing, Social media"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Marketing coordinator moving into analytics",
+    "career_goal": "A data analyst or marketing analyst role.",
+    "education": "",
+    "expected_graduation": "",
+    "skills": [
+     "Excel",
+     "Mailchimp",
+     "Email marketing",
+     "Social media"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [],
+    "experience_level": "mid",
+    "preferred_locations": [],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Data analysis",
+     "Marketing"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "RC05",
+   "group": "incomplete_profile",
+   "area": "operations",
+   "persona": "Supply chain graduate with only a degree and one saved skill (saved as 'Microsoft Excel'); career area Operations; no roles or projects.",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate RC05",
+     "lines": [
+      "Supply chain graduate"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.S. Supply Chain Management, Example Valley College, May 2026"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Supply chain graduate",
+    "career_goal": "",
+    "education": "B.S. Supply Chain Management, Example Valley College",
+    "expected_graduation": "",
+    "skills": [
+     "Microsoft Excel"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [],
+    "experience_level": "",
+    "preferred_locations": [],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Operations"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "RC06",
+   "group": "incomplete_profile",
+   "area": "healthcare_admin",
+   "persona": "Medical office certificate holder with a headline, a career goal and a career area only (no skills, roles or projects).",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate RC06",
+     "lines": [
+      "Medical office administration graduate"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "Certificate, Medical Office Administration, Example Community College, 2026"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Medical office administration graduate",
+    "career_goal": "Front desk work at a clinic.",
+    "education": "Certificate, Medical Office Administration, Example Community College",
+    "expected_graduation": "",
+    "skills": [],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [],
+    "experience_level": "",
+    "preferred_locations": [],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Healthcare administration"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "RC07",
+   "group": "experience",
+   "area": "accounting",
+   "persona": "Office administrator for seven years who enters invoices in QuickBooks and manages the partners' calendars; aims at accounting. Office years are not accounting years.",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate RC07",
+     "lines": [
+      "Office administrator moving into accounting"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Office Administrator, Example Law Group, Aug 2019 - Present",
+      "- Entered invoices and ran payroll reports in QuickBooks",
+      "- Scheduled client meetings and managed the partners' calendars",
+      "- Ordered supplies and kept the office running"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "QuickBooks, Scheduling, Calendar management, Microsoft 365, Data entry"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Office administrator moving into accounting",
+    "career_goal": "A staff accountant or bookkeeping role.",
+    "education": "",
+    "expected_graduation": "",
+    "skills": [
+     "QuickBooks",
+     "Scheduling",
+     "Calendar management",
+     "Microsoft 365",
+     "Data entry"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [],
+    "experience_level": "mid",
+    "preferred_locations": [],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Accounting",
+     "Administrative and office support"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "RC08",
+   "group": "experience",
+   "area": "software_engineering",
+   "persona": "High school computer science teacher for six years who teaches Python and Java; aims at software engineering. Teaching programming is not professional software development.",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate RC08",
+     "lines": [
+      "Computer science teacher moving into software engineering"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Computer Science Teacher, Example High School, Aug 2020 - Present",
+      "- Taught Python and Java to 120 students a year",
+      "- Built a grading tool in Python used by four teachers",
+      "- Wrote lesson plans for an AP course"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Python, Java, Git, Lesson planning"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Computer science teacher moving into software engineering",
+    "career_goal": "A software developer role.",
+    "education": "",
+    "expected_graduation": "",
+    "skills": [
+     "Python",
+     "Java",
+     "Git",
+     "Lesson planning"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [],
+    "experience_level": "mid",
+    "preferred_locations": [],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Software engineering"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "RC09",
+   "group": "control",
+   "area": "cybersecurity",
+   "persona": "Security analyst for five years (SIEM alerts in Splunk, vulnerability scans) after two and a half years of IT support; CISSP earned. A positive control: security years are verified.",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate RC09",
+     "lines": [
+      "Security analyst"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Security Analyst, Example Bayview Bank, Jan 2022 - Present",
+      "- Investigate SIEM alerts in Splunk and lead incident response",
+      "- Run quarterly vulnerability scans and track fixes",
+      "IT Support Technician, Example Clinic Network, Jun 2019 - Dec 2021",
+      "- Supported 300 staff with Windows and printer issues"
+     ]
+    },
+    {
+     "heading": "Certifications",
+     "lines": [
+      "CISSP (earned 2025)"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Splunk, SIEM, Vulnerability management, Incident response, Python"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Security analyst",
+    "career_goal": "A senior security analyst role.",
+    "education": "",
+    "expected_graduation": "",
+    "skills": [
+     "Splunk",
+     "SIEM",
+     "Vulnerability management",
+     "Incident response",
+     "Python",
+     "CISSP"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [],
+    "experience_level": "mid",
+    "preferred_locations": [],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Cybersecurity"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "RC10",
+   "group": "scheduling",
+   "area": "marketing",
+   "persona": "Social media coordinator for three and a half years who schedules posts in Hootsuite (automated content scheduling: a negative Scheduling example); full-time only (strict).",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate RC10",
+     "lines": [
+      "Social media coordinator"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Social Media Coordinator, Example Cafe Group, May 2023 - Present",
+      "- Scheduled posts in Hootsuite for four brand accounts",
+      "- Wrote captions and blog posts",
+      "- Reported engagement from Google Analytics each month"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Social media, Hootsuite, Content writing, Google Analytics, Canva"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Social media coordinator",
+    "career_goal": "A social media or content marketing role.",
+    "education": "",
+    "expected_graduation": "",
+    "skills": [
+     "Social media",
+     "Hootsuite",
+     "Content writing",
+     "Google Analytics",
+     "Canva"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "entry",
+    "preferred_locations": [],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Marketing"
+    ],
+    "preference_modes": {
+     "employment_types": "only"
+    }
+   }
+  }
+ ]
+}

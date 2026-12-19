@@ -1,0 +1,467 @@
+{
+ "_about": "Phase 3G.2 synthetic candidates (fresh regression set for the three Phase 3G.1 held-out regressions: the senses of scheduling, experience accuracy, incomplete profiles). Every name, school and employer is invented. Written by hand before any Phase 3G.2 matching change.",
+ "split": "heldout",
+ "candidates": [
+  {
+   "id": "RC11",
+   "group": "scheduling",
+   "area": "healthcare_admin",
+   "persona": "Front desk receptionist at a dental practice for almost five years who schedules patient appointments (managing appointments professionally: a positive Scheduling example).",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate RC11",
+     "lines": [
+      "Dental office receptionist"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Front Desk Receptionist, Example Family Dental, Apr 2022 - Present",
+      "- Scheduled patient appointments for three dentists",
+      "- Verified insurance and checked in patients",
+      "- Answered phones and handled billing questions"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Customer service, Microsoft Office, Insurance verification"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Dental office receptionist",
+    "career_goal": "A patient services role at a clinic.",
+    "education": "",
+    "expected_graduation": "",
+    "skills": [
+     "Customer service",
+     "Microsoft Office",
+     "Insurance verification"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [],
+    "experience_level": "entry",
+    "preferred_locations": [],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Healthcare administration"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "RC12",
+   "group": "scheduling",
+   "area": "accounting",
+   "persona": "Finance graduate with a summer internship whose only 'scheduled' lines are about their own job search (personally scheduling and attending interviews: negative Scheduling examples).",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate RC12",
+     "lines": [
+      "Finance graduate"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.S. Finance, Example Harbor University, May 2026"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Finance Intern, Example Credit Union, Jun 2025 - Aug 2025",
+      "- Built loan reports in Excel",
+      "- Reconciled branch cash reports"
+     ]
+    },
+    {
+     "heading": "Activities",
+     "lines": [
+      "- Scheduled informational interviews with alumni for my own job search",
+      "- Attended scheduled mock interviews at the career center"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Excel, Account reconciliation"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Finance graduate",
+    "career_goal": "An accounting or finance role.",
+    "education": "B.S. Finance, Example Harbor University",
+    "expected_graduation": "",
+    "skills": [
+     "Excel",
+     "Account reconciliation"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [],
+    "experience_level": "entry",
+    "preferred_locations": [],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Accounting"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "RC13",
+   "group": "scheduling",
+   "area": "operations",
+   "persona": "Warehouse shift lead for five years who schedules shifts for a team (workforce scheduling: a positive Scheduling example).",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate RC13",
+     "lines": [
+      "Warehouse shift lead"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Warehouse Shift Lead, Example Distribution Center, Sep 2021 - Present",
+      "- Scheduled shifts for a team of 18 associates",
+      "- Tracked inventory counts in Excel",
+      "- Trained new associates on forklift safety"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Inventory management, Excel, Team leadership, Forklift"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Warehouse shift lead",
+    "career_goal": "A logistics or operations supervisor role.",
+    "education": "",
+    "expected_graduation": "",
+    "skills": [
+     "Inventory management",
+     "Excel",
+     "Team leadership",
+     "Forklift"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [],
+    "experience_level": "mid",
+    "preferred_locations": [],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Operations"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "RC14",
+   "group": "scheduling",
+   "area": "operations",
+   "persona": "Construction project coordinator for four years who schedules project milestones and subcontractor work in Smartsheet (project scheduling: an ambiguous Scheduling example).",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate RC14",
+     "lines": [
+      "Project coordinator"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Project Coordinator, Example Builders, Jan 2023 - Present",
+      "- Scheduled project milestones and subcontractor work in Smartsheet",
+      "- Tracked job budgets in Excel",
+      "- Coordinated inspections with the city"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Smartsheet, Excel, Budgeting, Project coordination"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Project coordinator",
+    "career_goal": "An operations or project coordinator role.",
+    "education": "",
+    "expected_graduation": "",
+    "skills": [
+     "Smartsheet",
+     "Excel",
+     "Budgeting",
+     "Project coordination"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [],
+    "experience_level": "mid",
+    "preferred_locations": [],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Operations"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "RC15",
+   "group": "incomplete_profile",
+   "area": "software_engineering",
+   "persona": "Computer science graduate with a headline, a career goal and a degree only (no skills, roles or projects).",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate RC15",
+     "lines": [
+      "Computer science graduate"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.S. Computer Science, Example Tech University, May 2026"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Computer science graduate",
+    "career_goal": "A junior developer job.",
+    "education": "B.S. Computer Science, Example Tech University",
+    "expected_graduation": "",
+    "skills": [],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [],
+    "experience_level": "",
+    "preferred_locations": [],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Software engineering"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "RC16",
+   "group": "incomplete_profile",
+   "area": "customer_service",
+   "persona": "Customer service worker with a headline and one skill saved, no roles; part-time only (strict).",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate RC16",
+     "lines": [
+      "Customer service professional"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Customer service professional",
+    "career_goal": "",
+    "education": "",
+    "expected_graduation": "",
+    "skills": [
+     "Customer service"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Part-time"
+    ],
+    "experience_level": "",
+    "preferred_locations": [],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Customer service"
+    ],
+    "preference_modes": {
+     "employment_types": "only"
+    }
+   }
+  },
+  {
+   "id": "RC17",
+   "group": "experience",
+   "area": "human_resources",
+   "persona": "Administrative assistant at a staffing agency for six and a half years who handles onboarding paperwork in Workday and schedules orientation sessions; aims at HR. Office years are not HR years; a CompTIA A+ study course is not the certification.",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate RC17",
+     "lines": [
+      "Administrative assistant moving into HR"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Administrative Assistant, Example Staffing Agency, Jun 2020 - Present",
+      "- Processed onboarding paperwork for new hires in Workday",
+      "- Answered employee questions about payroll dates",
+      "- Scheduled orientation sessions for new hires"
+     ]
+    },
+    {
+     "heading": "Training",
+     "lines": [
+      "CompTIA A+ study course (2026)"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Workday, Onboarding, Data entry, Scheduling, Microsoft 365"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Administrative assistant moving into HR",
+    "career_goal": "An HR generalist role.",
+    "education": "",
+    "expected_graduation": "",
+    "skills": [
+     "Workday",
+     "Onboarding",
+     "Data entry",
+     "Scheduling",
+     "Microsoft 365"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [],
+    "experience_level": "mid",
+    "preferred_locations": [],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Human resources"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "RC18",
+   "group": "control",
+   "area": "data_analysis",
+   "persona": "Data analyst for four and a half years (SQL, Tableau, Excel) who schedules automated dashboard refreshes (a negative Scheduling example); a positive control for verified years.",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate RC18",
+     "lines": [
+      "Data analyst"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Data Analyst, Example Health Plan, Jul 2022 - Present",
+      "- Wrote SQL queries for monthly claims reports",
+      "- Scheduled automated dashboard refreshes in Tableau Server",
+      "- Built forecasting models in Excel and Python"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "SQL, Tableau, Excel, Python, Data analysis"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Data analyst",
+    "career_goal": "A senior data analyst role.",
+    "education": "",
+    "expected_graduation": "",
+    "skills": [
+     "SQL",
+     "Tableau",
+     "Excel",
+     "Python",
+     "Data analysis"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [],
+    "experience_level": "mid",
+    "preferred_locations": [],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Data analysis"
+    ],
+    "preference_modes": {}
+   }
+  }
+ ]
+}
