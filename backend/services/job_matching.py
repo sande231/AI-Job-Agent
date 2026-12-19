@@ -1492,9 +1492,14 @@ def _reasons(label, technical, req, pref, career, gaps, flexible, filtered_by, p
 
 _LOCK = threading.Lock()
 _JOB_CACHE = OrderedDict()
-_JOB_CACHE_SIZE = 2048
+# Phase 3G.1: 2048 thrashed at 5,000 saved jobs - a list request reads the
+# postings in order, so a least-recently-used cache smaller than the list
+# misses every time (warm Discover list 3.3 s, Dashboard 2.5 s). 6144 keeps
+# 5,000 jobs cached; measured about 9-10 MB per 1,000 synthetic postings
+# (more for long real ones).
+_JOB_CACHE_SIZE = 6144
 _CANDIDATE = {"key": None, "value": None, "results": OrderedDict()}
-_RESULT_CACHE_SIZE = 4096
+_RESULT_CACHE_SIZE = 8192
 
 
 def clear_caches(candidate_only=False):

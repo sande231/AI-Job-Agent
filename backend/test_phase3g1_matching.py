@@ -244,3 +244,10 @@ def test_verified_years_need_no_confirmation():
                    "Data Analyst", ["Requirements:", "- Excel", "- 3+ years of experience"])
     assert match["experience"]["status"] == "meets" and match["experience"]["needs_confirmation"] is False
     assert match["experience"]["durations"]["verified_months"] > 36
+
+
+def test_the_posting_cache_holds_5000_saved_jobs():
+    # Phase 3G.1: a list request reads postings in order, so a cache smaller
+    # than the list misses every time (measured: warm Discover list 3.3 s and
+    # Dashboard 2.5 s at 5,000 jobs with 2,048; 0.9 s and 0.07 s with 6,144).
+    assert job_matching._JOB_CACHE_SIZE >= 5000 and job_matching._RESULT_CACHE_SIZE >= 5000

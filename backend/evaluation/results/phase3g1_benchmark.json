@@ -1,0 +1,148 @@
+{
+ "note": "Synthetic data; wall-clock milliseconds on one machine; order of magnitude only. No AI.",
+ "engine": {
+  "100": {
+   "candidate_ms": 1.0,
+   "read_postings_cold_ms": 40.8,
+   "match_detail_ms": 12.4,
+   "explain_all_ms": 1.2,
+   "guidance_all_ms": 6.3,
+   "trends_ms": 1.7,
+   "trends_without_profile_ms": 1.1
+  },
+  "500": {
+   "candidate_ms": 1.0,
+   "read_postings_cold_ms": 197.4,
+   "match_detail_ms": 53.1,
+   "explain_all_ms": 6.6,
+   "guidance_all_ms": 31.8,
+   "trends_ms": 8.0,
+   "trends_without_profile_ms": 5.5
+  },
+  "1000": {
+   "candidate_ms": 1.1,
+   "read_postings_cold_ms": 401.1,
+   "match_detail_ms": 98.7,
+   "explain_all_ms": 14.9,
+   "guidance_all_ms": 61.9,
+   "trends_ms": 15.6,
+   "trends_without_profile_ms": 10.8
+  },
+  "5000": {
+   "candidate_ms": 1.1,
+   "read_postings_cold_ms": 2034.0,
+   "match_detail_ms": 527.7,
+   "explain_all_ms": 66.9,
+   "guidance_all_ms": 338.7,
+   "trends_ms": 84.1,
+   "trends_without_profile_ms": 57.1
+  }
+ },
+ "trends_breakdown_1000": {
+  "option groups met": 1.2,
+  "repost keys": 6.3,
+  "merge reposts": 6.7,
+  "cached posting lookups": 5.4,
+  "skills per posting": 11.4,
+  "your gaps per posting": 14.1,
+  "total": 46.1,
+  "skill outcomes (gaps and evidence)": 7.0
+ },
+ "trends_split_1000_api": {
+  "whole_endpoint": 27.2,
+  "load_saved_rows": 2.8,
+  "local_candidate": 0.3,
+  "scope_places_local_matches_added_in_3g": 6.8,
+  "trends_counting": 15.1
+ },
+ "evidence": {
+  "candidate_evidence_ms": 0.9
+ },
+ "api": {
+  "100": {
+   "list_cold_ms": 72.4,
+   "list_cold_peak_python_mb": 3.3,
+   "list_kb": 327.9,
+   "cached_postings": 100,
+   "list_warm_ms": 19.5,
+   "dashboard_warm_ms": 4.4,
+   "job_details_ms": 4.6,
+   "trends_api_discovered_ms": 4.6,
+   "trends_api_current_ms": 4.5
+  },
+  "500": {
+   "list_cold_ms": 326.9,
+   "list_cold_peak_python_mb": 16.1,
+   "list_kb": 1632.6,
+   "cached_postings": 500,
+   "list_warm_ms": 91.9,
+   "dashboard_warm_ms": 8.3,
+   "job_details_ms": 8.8,
+   "trends_api_discovered_ms": 15.9,
+   "trends_api_current_ms": 16.3
+  },
+  "1000": {
+   "list_cold_ms": 647.1,
+   "list_cold_peak_python_mb": 32.1,
+   "list_kb": 3263.9,
+   "cached_postings": 1000,
+   "list_warm_ms": 181.1,
+   "dashboard_warm_ms": 14.1,
+   "job_details_ms": 14.8,
+   "trends_api_discovered_ms": 29.2,
+   "trends_api_current_ms": 29.7
+  },
+  "5000": {
+   "list_cold_ms": 3294.8,
+   "list_cold_peak_python_mb": 160.3,
+   "list_kb": 16322.8,
+   "cached_postings": 5000,
+   "list_warm_ms": 941.5,
+   "dashboard_warm_ms": 67.7,
+   "job_details_ms": 63.7,
+   "trends_api_discovered_ms": 144.9,
+   "trends_api_current_ms": 146.0
+  }
+ },
+ "before_cache_change_5000": {
+  "list_warm_ms": 3319.8,
+  "dashboard_warm_ms": 2479.1,
+  "job_details_ms": 2464.4,
+  "trends_api_discovered_ms": 4624.4,
+  "engine_trends_ms": 2150.5
+ },
+ "frontend_node_ms": {
+  "note": "Node, not a browser (no rendering): median of 7, fixture jobs repeated",
+  "100": {
+   "to_list_ms": 0.26,
+   "filter_options_ms": 0.1,
+   "filter_query_ms": 0.02,
+   "sort_best_ms": 0.02
+  },
+  "500": {
+   "to_list_ms": 0.75,
+   "filter_options_ms": 0.19,
+   "filter_query_ms": 0.06,
+   "sort_best_ms": 0.04
+  },
+  "1000": {
+   "to_list_ms": 1.44,
+   "filter_options_ms": 0.38,
+   "filter_query_ms": 0.08,
+   "sort_best_ms": 0.06
+  },
+  "5000": {
+   "to_list_ms": 7.91,
+   "filter_options_ms": 1.67,
+   "filter_query_ms": 0.57,
+   "sort_best_ms": 0.27
+  }
+ },
+ "bundle_kb": {
+  "index_js": 401.88,
+  "index_js_gzip": 122.32,
+  "index_css": 193.14,
+  "chartTheme_js_lazy": 408.92,
+  "phase3g_index_js": 400.21
+ }
+}
