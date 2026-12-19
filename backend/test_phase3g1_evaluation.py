@@ -113,3 +113,32 @@ def test_phase3g1_claim_probes_cover_every_review_category():
                           "subtle_exaggeration", "valid_detailed", "useful_advice"}
     assert sum(p["expected"] == "accept" for p in data["probes"]) >= 12
     assert {a["expected_result"] for a in data["answers"]} == {"usable", "unusable"}
+
+
+# Results made with matching rules 3g.1 (Phase 3G), kept when Phase 3G.1
+# changed the rules to 3g.2; the files without the suffix hold the current
+# rules (the precedent of the _rules_3e1 and _rules_3f1 files).
+RULES_3G1 = {
+    "results/phase3e_dev_rules_3g1.json": "7b822876c8c6e77202a517b8d0bfaaf69be20cc4090dfefe9552b7e41bc28904",
+    "results/phase3e_set3a_rules_3g1.json": "f8919cd879f815ef29b9783ae40fa0bd00e306ab99612cf10d50a19129aabbb7",
+    "results/phase3f_dev_rules_3g1.json": "0dcd1a12f7746612ead75402e8903a8eb8f4c374e621ac1652657ed722a572f3",
+    "results/phase3g_dev_rules_3g1.json": "28d3ee0c6946e5a29befda189b7d83debe638600c5a8267c56831da08be2d60f",
+    # The Phase 3G engine on the Phase 3G.1 dev set, recorded before any change.
+    "results/phase3g1_dev_engine_3g.json": "55f111bd831120cedca9ff509c4f6c4142e537df1c64b6413aeb734555c15da4",
+}
+
+
+def test_results_made_with_rules_3g1_are_kept_unchanged():
+    for name, digest in RULES_3G1.items():
+        assert hashlib.sha256((EVALUATION / name).read_bytes()).hexdigest() == digest, name
+
+
+def test_phase3g1_dev_comparison_is_reproduced_exactly():
+    import json
+
+    from evaluation import phase3g1
+
+    assert json.loads(json.dumps(phase3g1.dev_results())) == json.loads(phase3g1.RESULTS_PATH.read_text(encoding="utf-8")), (
+        "Phase 3G.1 dev results changed: rerun `venv/bin/python -m evaluation.phase3g1` and explain it in "
+        "docs/PHASE3G1_EVALUATION.md (never after the held-out run to tune a rule)."
+    )

@@ -191,6 +191,138 @@ SKILLS = {
     "Google Analytics": ((), False),
     "SEO": (("Search Engine Optimization",), True),
     "Canva": ((), True),
+    # Phase 3G.1: the skills of office, customer service, marketing,
+    # finance, HR, healthcare administration, operations, education and
+    # sales work (nontechnical postings and career changers found almost
+    # nothing). Multi-word names are phrases; single ordinary words
+    # ("Scheduling", "Reporting", "Sales") count only in a skill context
+    # (see CONTEXT_ONLY and ACTIVITY_WORDS).
+    # Office and administration
+    "Scheduling": (("Appointment scheduling", "Scheduled"), False),
+    "Calendar Management": (("Calendar coordination",), False),
+    "Data Entry": ((), False),
+    "Records Management": (("Record keeping", "Recordkeeping", "Records maintenance"), False),
+    "Document Preparation": (("Document formatting",), False),
+    "Office Administration": (("Office admin", "Office administrative support"), False),
+    "Microsoft Word": (("MS Word",), False),
+    "Microsoft Outlook": (("MS Outlook", "Outlook"), False),
+    "Travel Coordination": (("Travel arrangements", "Travel booking"), False),
+    "Vendor Management": ((), False),
+    "Project Coordination": ((), False),
+    "Smartsheet": ((), False),
+    # Customer service
+    # One kind of work under two names (aliases, not two skills).
+    "Customer Service": (("Customer support", "Customer care", "Client support"), False),
+    "Conflict Resolution": ((), False),
+    "CRM": (("Customer Relationship Management", "CRM software", "CRM systems"), True),
+    "Ticket Management": (("Ticketing systems", "Ticketing system", "Ticketing tools"), False),
+    "Zendesk": ((), False),
+    "Freshdesk": ((), False),
+    "Point of Sale": (("Point-of-sale", "POS systems", "POS"), False),
+    "Cash Handling": ((), False),
+    # Marketing and content
+    "Content Marketing": ((), False),
+    "Copywriting": (("Copy writing",), False),
+    "Content Writing": ((), False),
+    "Social Media Management": (("Social media marketing", "Social media"), False),
+    "Email Marketing": ((), False),
+    "Campaign Management": ((), False),
+    "Content Strategy": ((), False),
+    "Digital Advertising": (("Paid advertising", "Paid social", "Online advertising"), False),
+    "Brand Management": ((), False),
+    "Google Ads": (("Google AdWords",), False),
+    "Mailchimp": ((), False),
+    "Klaviyo": ((), False),
+    "WordPress": ((), False),
+    "Shopify": ((), False),
+    "Hootsuite": ((), False),
+    "Photography": ((), False),
+    "Video Editing": (("Video production",), False),
+    "Adobe Photoshop": (("Photoshop",), False),
+    "Adobe Illustrator": (("Illustrator",), False),
+    # Accounting and finance
+    "Bookkeeping": ((), False),
+    "Accounts Payable": (("A/P",), False),
+    "Accounts Receivable": (("A/R",), False),
+    "Financial Reporting": ((), False),
+    "Budgeting": (("Budgeted",), False),
+    "QuickBooks": (("QuickBooks Online", "QBO"), False),
+    "NetSuite": ((), False),
+    "General Ledger": ((), False),
+    "Account Reconciliation": (("Account reconciliations", "Bank reconciliation", "Bank reconciliations",
+                                "Reconciliations"), False),
+    "Financial Modeling": (("Financial modelling",), False),
+    # Business operations and analysis
+    "Business Analysis": ((), False),
+    "Requirements Gathering": ((), False),
+    "Process Improvement": ((), False),
+    "Lean Six Sigma": (("Six Sigma",), False),
+    "Inventory Management": (("Inventory control",), False),
+    "Supply Chain Management": (("Supply chain",), False),
+    "Shipping and Receiving": (("Shipping & Receiving",), False),
+    "Forklift Operation": (("Forklift certification", "Forklift certified", "Forklift"), False),
+    "Staff Scheduling": (("Shift scheduling",), False),
+    "Team Leadership": ((), False),
+    "Reporting": ((), False),
+    # Human resources
+    "Recruiting": (("Recruitment", "Talent acquisition", "Recruited"), False),
+    "Onboarding": (("Onboarded",), False),
+    "Employee Relations": ((), False),
+    "HR Administration": (("Human resources administration", "HR admin"), False),
+    "Applicant Tracking Systems": (("Applicant tracking system", "ATS"), False),
+    "Benefits Administration": ((), False),
+    "Payroll": ((), False),
+    "HRIS": ((), True),
+    "Workday": ((), True),
+    "Greenhouse": ((), True),
+    "ADP": ((), True),
+    "LinkedIn Recruiter": ((), False),
+    # Healthcare administration
+    "Patient Scheduling": ((), False),
+    "HIPAA": ((), True),
+    "Medical Billing": ((), False),
+    "Medical Coding": ((), False),
+    "ICD-10": (("ICD10",), False),
+    "CPT Coding": (("CPT codes",), False),
+    "Insurance Verification": ((), False),
+    "Insurance Claims": ((), False),
+    "Medical Records": ((), False),
+    "Electronic Health Records": (("Electronic medical records", "EHR", "EMR"), False),
+    "Epic": (("Epic Systems",), True),
+    "Dentrix": ((), False),
+    # Education and training
+    "Lesson Planning": ((), False),
+    "Classroom Management": ((), False),
+    "Curriculum Development": ((), False),
+    "Instructional Design": ((), False),
+    "Tutoring": (("Tutored",), False),
+    "Teaching": (("Taught",), False),
+    "Articulate Storyline": ((), False),
+    "Canvas LMS": (("Canvas",), False),
+    "Google Classroom": ((), False),
+    # Sales
+    "Sales": ((), True),
+    "B2B Sales": ((), False),
+    "Account Management": ((), False),
+    "Lead Generation": ((), False),
+    "Prospecting": (("Prospected",), False),
+    "Negotiation": (("Negotiated",), False),
+    "Cold Calling": ((), False),
+    # IT support and security
+    "Technical Support": (("Tech support",), False),
+    "Help Desk": (("Helpdesk", "Service desk"), False),
+    "Computer Networking": (("Networking",), False),
+    "macOS": (("Mac OS", "OS X"), False),
+    "Windows Server": ((), False),
+    "PowerShell": ((), False),
+    "Okta": ((), True),
+    "ITIL": ((), True),
+    "CompTIA Security+": (("Security+",), False),
+    "Penetration Testing": (("Pen testing", "Pentesting"), False),
+    "Burp Suite": ((), False),
+    "Microsoft Sentinel": (("Azure Sentinel",), False),
+    "Risk Management": ((), False),
+    "CISSP": ((), True),
 }
 
 
@@ -228,6 +360,11 @@ ALIAS_CASE_SENSITIVE = {
     # Phase 3C.1 (after the first held-out run): "shell scripting" is
     # written in lower case as often as not.
     "Shell scripting": False,
+    # Phase 3G.1: abbreviations and names that are also ordinary words
+    # only as written ("pos" is not a point of sale, "ehr" in a word, the
+    # "outlook" for next year, "canvas bags").
+    "POS": True, "A/P": True, "A/R": True, "QBO": True, "ATS": True, "EHR": True, "EMR": True,
+    "Outlook": True, "Canvas": True, "Forklift": False, "Illustrator": True,
 }
 
 # Names that are also short or ordinary words: only counted in a skill
@@ -241,12 +378,54 @@ CONTEXT_ONLY = {
     "Bootstrap", "Jenkins", "Snowflake", "Cassandra", "Communication", "Pandas", "Express", "Oracle",
     # Phase 3G: "windows and doors", "troubleshooting a late bus".
     "Windows", "Troubleshooting",
+    # Phase 3G.1: ordinary words in postings ("flexible scheduling",
+    # "reporting to the manager", "we are recruiting", "paid onboarding",
+    # "our sales team", "teaching assistant", "networking events", "an
+    # epic launch", "the outlook for 2027", "a canvas tote", "join our
+    # payroll", "follow us on social media", "sales and purchase records
+    # reconciliations"...).
+    "Scheduling", "Reporting", "Recruiting", "Recruitment", "Onboarding", "Payroll", "Budgeting", "Sales",
+    "Teaching", "Networking", "Epic", "Outlook", "Canvas", "Social media", "Reconciliations", "Forklift",
+    "Workday", "Greenhouse", "Negotiation", "Prospecting", "Tutoring", "Illustrator",
+    # Past-tense verbs: only at the start of a bullet (ACTIVITY_WORDS),
+    # where a resume says what the person did ("- Scheduled appointments").
+    "Scheduled", "Budgeted", "Recruited", "Onboarded", "Tutored", "Taught", "Prospected", "Negotiated",
 }
+# Spellings that count only at the start of a bullet or line, never in
+# another skill context ("exam scheduled", "we budgeted for 2027").
+BULLET_ONLY = {"Scheduled", "Budgeted", "Recruited", "Onboarded", "Tutored", "Taught", "Prospected", "Negotiated"}
+# Phase 3G.1: words right before a context-only name that make it the
+# skill ("Windows troubleshooting", "hardware and software
+# troubleshooting"; never "troubleshooting a late bus").
+CONTEXT_BEFORE = {
+    "Troubleshooting": re.compile(
+        r"(?i:\b(?:hardware|software|technical|network|computer|windows|pc|printer|desktop|systems?|it|mac|macos|"
+        r"device|laptop|hardware\s+and\s+software|software\s+and\s+hardware)\s+)$"),
+}
+
+# Phase 3G.1: skills that are credentials. Only an earned certification
+# (or the person listing it) counts; a course or exam preparation does not.
+CREDENTIAL_SKILLS = {"CompTIA A+", "CompTIA Security+", "CISSP", "ITIL"}
+
+# Phase 3G.1: activity names that also count at the start of a bullet
+# ("- Scheduling client meetings", "- Budgeting for two departments").
+# Only these: "- Excel at teamwork" and "- Go to the office" still do not.
+ACTIVITY_WORDS = {
+    "Scheduling", "Reporting", "Recruiting", "Recruitment", "Onboarding", "Payroll", "Budgeting", "Teaching",
+    "Tutoring", "Prospecting", "Negotiation",
+} | BULLET_ONLY
 
 # A name that is the start of a different, longer skill: "React" inside
 # "React Native" is not React (Phase 3B).
 NOT_FOLLOWED_BY = {
     "React": r"\s+Native\b",
+    # Phase 3G.1: a reporting line, social networking, a teaching or sales
+    # job title, "Sales tax".
+    "Reporting": r"\s+(?:to|directly|into|lines?|manager|structure)\b",
+    "Networking": r"\s+(?:events?|opportunit\w*|skills\s+with\s+people|with\s+(?:peers|people|professionals))\b",
+    "Teaching": r"\s+(?:assistant|assistants|fellow|associate)\b",
+    "Sales": r"\s+(?:tax|team|staff|floor|associates?|representatives?|reps?|department|figures|records)\b",
+    "Payroll": r"\s+(?:taxes|deductions?)\b",
 }
 
 
@@ -311,17 +490,27 @@ def _is_known(words, other_than, from_end):
     return False
 
 
-def _in_context(text, start, end, name):
+def _in_context(text, start, end, name, spelling=None):
     """A skill context around text[start:end] (one line)."""
     line_start = text.rfind("\n", 0, start) + 1
     line_end = text.find("\n", end)
     line_end = len(text) if line_end == -1 else line_end
     before, after = text[line_start:start], text[end:line_end]
+    if spelling in BULLET_ONLY:
+        # The start of a bullet or a line (the resume reader passes a
+        # bullet's text without its marker): what the person did.
+        return bool(re.match(r"^\s*(?:" + _BULLET + r")?\s*$", before))
 
     # A list or bullet item: the name is the whole item.
     if re.search(r"(?:^\s*" + _BULLET + r"?|" + _SEPARATOR + r")\s*$", before) and re.match(
         r"\s*(?:" + _SEPARATOR + r"|[.;]?\s*$)", after
     ):
+        return True
+    if name in CONTEXT_BEFORE and CONTEXT_BEFORE[name].search(before):
+        return True
+    # Phase 3G.1: an activity at the start of a bullet ("- Scheduling
+    # client meetings").
+    if name in ACTIVITY_WORDS and re.match(r"^\s*" + _BULLET + r"\s*$", before):
         return True
     # A labelled line: "Skills: ...", "Required: ...", "Must-haves: ...".
     if re.match(r"^\s*" + _BULLET + r"?\s*" + _LABEL + r"[^:\n]{0,25}:", before):
@@ -391,7 +580,7 @@ def _mentions(text, name, lower=None):
         if spelling.lower() not in lower:
             continue
         for match in pattern.finditer(text):
-            if not needs_context or _in_context(text, match.start(), match.end(), name):
+            if not needs_context or _in_context(text, match.start(), match.end(), name, spelling):
                 return True
     return False
 
@@ -469,11 +658,37 @@ CATEGORIES = {
     "cloud_devops": ["AWS", "Google Cloud", "Azure", "Docker", "Kubernetes", "Terraform", "CI/CD", "GitHub Actions",
                      "Linux", "Jenkins", "Git", "GitHub"],
     "security": ["Network Security", "Vulnerability Management", "SIEM", "Splunk", "Wireshark",
-                 "Identity and Access Management", "Incident Response"],
+                 "Identity and Access Management", "Incident Response", "CompTIA Security+", "Penetration Testing",
+                 "Burp Suite", "Microsoft Sentinel", "Risk Management", "CISSP"],
     "business_tools": ["Jira", "Confluence", "Figma", "Salesforce", "SAP", "ServiceNow", "Microsoft 365",
                        "Google Workspace", "Postman"],
-    "it_support": ["Windows", "Active Directory", "CompTIA A+", "Troubleshooting"],
-    "marketing": ["HubSpot", "Google Analytics", "SEO", "Canva"],
+    "it_support": ["Windows", "Active Directory", "CompTIA A+", "Troubleshooting", "Technical Support", "Help Desk",
+                   "Computer Networking", "macOS", "Windows Server", "PowerShell", "Okta", "ITIL"],
+    "marketing": ["HubSpot", "Google Analytics", "SEO", "Canva", "Content Marketing", "Copywriting", "Content Writing",
+                  "Social Media Management", "Email Marketing", "Campaign Management", "Content Strategy",
+                  "Digital Advertising", "Brand Management", "Google Ads", "Mailchimp", "Klaviyo", "WordPress",
+                  "Shopify", "Hootsuite", "Photography", "Video Editing", "Adobe Photoshop", "Adobe Illustrator"],
+    # Phase 3G.1
+    "office_admin": ["Scheduling", "Calendar Management", "Data Entry", "Records Management", "Document Preparation",
+                     "Office Administration", "Microsoft Word", "Microsoft Outlook", "Travel Coordination",
+                     "Vendor Management", "Project Coordination", "Smartsheet"],
+    "customer_service": ["Customer Service", "Conflict Resolution", "CRM", "Ticket Management",
+                         "Zendesk", "Freshdesk", "Point of Sale", "Cash Handling"],
+    "finance": ["Bookkeeping", "Accounts Payable", "Accounts Receivable", "Financial Reporting", "Budgeting",
+                "QuickBooks", "NetSuite", "General Ledger", "Account Reconciliation", "Financial Modeling"],
+    "operations": ["Business Analysis", "Requirements Gathering", "Process Improvement", "Lean Six Sigma",
+                   "Inventory Management", "Supply Chain Management", "Shipping and Receiving", "Forklift Operation",
+                   "Staff Scheduling", "Team Leadership", "Reporting"],
+    "human_resources": ["Recruiting", "Onboarding", "Employee Relations", "HR Administration",
+                        "Applicant Tracking Systems", "Benefits Administration", "Payroll", "HRIS", "Workday",
+                        "Greenhouse", "ADP", "LinkedIn Recruiter"],
+    "healthcare_admin": ["Patient Scheduling", "HIPAA", "Medical Billing", "Medical Coding", "ICD-10", "CPT Coding",
+                         "Insurance Verification", "Insurance Claims", "Medical Records", "Electronic Health Records",
+                         "Epic", "Dentrix"],
+    "education": ["Lesson Planning", "Classroom Management", "Curriculum Development", "Instructional Design",
+                  "Tutoring", "Teaching", "Articulate Storyline", "Canvas LMS", "Google Classroom"],
+    "sales": ["Sales", "B2B Sales", "Account Management", "Lead Generation", "Prospecting", "Negotiation",
+              "Cold Calling"],
     "practice": ["Unit Testing", "Pytest", "Jest", "Agile", "Data Structures", "Algorithms",
                  "Object-Oriented Programming", "Communication", "Project Management"],
 }
@@ -532,6 +747,15 @@ SUPPORTS = {
     "Wireshark": ("Network Security",),
     "Tableau": ("Data Analysis",),
     "Power BI": ("Data Analysis",),
+    # Phase 3G.1: only where one name is a kind of the other. A tool is
+    # not proof of the general skill (Salesforce is not "CRM" experience,
+    # Epic is not "EHR" experience, Microsoft 365 is not Outlook): those
+    # are related below - a hint, never credit.
+    "B2B Sales": ("Sales",),
+    "Help Desk": ("Technical Support",),
+    # Sending campaigns with an email marketing tool is email marketing.
+    "Mailchimp": ("Email Marketing",),
+    "Klaviyo": ("Email Marketing",),
 }
 
 # Symmetric: similar tools. Related is a hint, never credit for the other.
@@ -554,6 +778,31 @@ RELATED = [
     {"Salesforce", "ServiceNow"},
     {"LLMs", "NLP"},
     {"Embeddings", "Vector Databases", "RAG"},
+    # Phase 3G.1 (a hint, never credit)
+    {"Customer Service", "Technical Support"},
+    {"QuickBooks", "NetSuite"},
+    {"Accounts Payable", "Accounts Receivable", "Bookkeeping", "Account Reconciliation", "General Ledger"},
+    {"Copywriting", "Content Writing"},
+    {"Content Marketing", "Content Strategy"},
+    {"Medical Billing", "Medical Coding", "Insurance Claims"},
+    {"Lesson Planning", "Curriculum Development", "Instructional Design"},
+    {"Teaching", "Tutoring"},
+    {"Calendar Management", "Travel Coordination"},
+    {"Windows Server", "Active Directory"},
+    {"Patient Scheduling", "Staff Scheduling", "Scheduling", "Calendar Management"},
+    {"Salesforce", "HubSpot", "Zendesk", "CRM"},
+    {"Zendesk", "Freshdesk", "ServiceNow", "Ticket Management"},
+    {"Microsoft 365", "Microsoft Word", "Microsoft Outlook"},
+    {"QuickBooks", "Bookkeeping"},
+    {"Mailchimp", "Klaviyo"},
+    {"Google Ads", "Digital Advertising"},
+    {"Workday", "Greenhouse", "Applicant Tracking Systems", "HRIS"},
+    {"ADP", "Payroll"},
+    {"LinkedIn Recruiter", "Recruiting"},
+    {"Medical Records", "Records Management", "Electronic Health Records", "Epic", "Dentrix"},
+    {"ICD-10", "CPT Coding", "Medical Coding"},
+    {"Lean Six Sigma", "Process Improvement"},
+    {"Cold Calling", "Prospecting"},
 ]
 
 
@@ -627,7 +876,9 @@ def skill_mentions(text):
             for match in pattern.finditer(text):
                 start, end = match.start(), match.end()
                 ambiguous = False
-                if needs_context and not _in_context(text, start, end, name):
+                if needs_context and not _in_context(text, start, end, name, spelling):
+                    if spelling in BULLET_ONLY:
+                        continue  # a past-tense verb elsewhere is just a word
                     # Only a name written exactly like the technology is
                     # worth reporting; "go" or "spark" in lower case is a
                     # word.

@@ -133,7 +133,8 @@ test("3D view: skill evidence shows exact quotes and what was not counted", () =
   assert.match(words, /Used by a team or colleagues; your own use is not stated/);
   assert.match(words, /This is how long those roles lasted, not proof of continuous use/);
   assert.match(html, /aria-expanded="false"/);
-  assert.match(words, /Listed but not in the skill list this app knows: Customer service/);
+  // Phase 3G.1: "Customer service" became a catalogue skill; the fixture now lists "Origami folding".
+  assert.match(words, /Listed but not in the skill list this app knows: Origami folding/);
   for (const tab of EVIDENCE_TABS) assert.match(html, new RegExp(`id="evidence-tab-${tab.id}"`));
 });
 
@@ -180,7 +181,7 @@ test("3D view: needs a look, with ignored items kept apart and undoable", () => 
   assert.match(words, /Looks right/);
   assert.match(words, /Dates are only approximate: Summer 2023/);
   assert.match(words, /Ignored \(1\)/);
-  assert.match(words, /Customer service/);
+  assert.match(words, /Origami folding/); // Phase 3G.1: was "Customer service" (now a catalogue skill)
   assert.match(words, /Undo/);
 });
 

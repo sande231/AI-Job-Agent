@@ -425,20 +425,20 @@
  "jobs": {
   "catalog_probe_note": "The app does NOT extract skills from job descriptions; only the AI reads them. This applies the existing resume skill catalog to job text to measure how far it would get.",
   "skills_all": {
-   "true_positives": 154,
-   "false_positives": 15,
-   "false_negatives": 15,
-   "precision": 0.911,
-   "recall": 0.911,
-   "f1": 0.911
+   "true_positives": 156,
+   "false_positives": 18,
+   "false_negatives": 13,
+   "precision": 0.897,
+   "recall": 0.923,
+   "f1": 0.91
   },
   "skills_catalog_reachable": {
-   "true_positives": 154,
-   "false_positives": 15,
+   "true_positives": 156,
+   "false_positives": 18,
    "false_negatives": 0,
-   "precision": 0.911,
+   "precision": 0.897,
    "recall": 1.0,
-   "f1": 0.954
+   "f1": 0.945
   },
   "required_vs_preferred": {
    "supported": false,
@@ -793,14 +793,16 @@
    },
    "J12": {
     "catalog_skills_found": [
+     "CompTIA Security+",
+     "Computer Networking",
      "Linux",
      "Python",
      "SIEM"
     ],
-    "missed": [
-     "Networking"
+    "missed": [],
+    "wrong": [
+     "CompTIA Security+"
     ],
-    "wrong": [],
     "employment_type": {
      "found": "Internship",
      "expected": "Internship"
@@ -817,11 +819,14 @@
    },
    "J13": {
     "catalog_skills_found": [
+     "CISSP",
      "Incident Response",
      "Network Security"
     ],
     "missed": [],
-    "wrong": [],
+    "wrong": [
+     "CISSP"
+    ],
     "employment_type": {
      "found": null,
      "expected": "Full-time"
@@ -1274,14 +1279,13 @@
    },
    "J33": {
     "catalog_skills_found": [
+     "Accounts Payable",
      "Excel",
      "Kubernetes",
      "Machine Learning",
      "Python"
     ],
-    "missed": [
-     "Accounts payable"
-    ],
+    "missed": [],
     "wrong": [
      "Kubernetes",
      "Machine Learning",
@@ -1459,12 +1463,15 @@
    },
    "J41": {
     "catalog_skills_found": [
-     "Python"
+     "Python",
+     "Teaching"
     ],
     "missed": [
      "Teaching experience"
     ],
-    "wrong": [],
+    "wrong": [
+     "Teaching"
+    ],
     "employment_type": {
      "found": null,
      "expected": "Part-time"
@@ -1843,62 +1850,62 @@
   },
   "catalog_overlap_probe": {
    "label": "catalog overlap probe",
-   "mean_precision_at_5": 0.489,
-   "mean_ndcg_at_10": 0.835,
-   "mean_mrr": 0.861,
+   "mean_precision_at_5": 0.467,
+   "mean_ndcg_at_10": 0.867,
+   "mean_mrr": 0.926,
    "means_without_C9": {
-    "precision_at_5": 0.525,
-    "ndcg_at_10": 0.814,
-    "mrr": 0.844
+    "precision_at_5": 0.5,
+    "ndcg_at_10": 0.85,
+    "mrr": 0.917
    },
    "irrelevant_in_top5_total": 10,
    "tie_aware_means": {
-    "precision_at_5": 0.488,
-    "ndcg_at_10": 0.736,
-    "mrr": 0.707
+    "precision_at_5": 0.504,
+    "ndcg_at_10": 0.805,
+    "mrr": 0.818
    },
    "tie_aware_means_without_C9": {
-    "precision_at_5": 0.528,
-    "ndcg_at_10": 0.76,
-    "mrr": 0.744
+    "precision_at_5": 0.542,
+    "ndcg_at_10": 0.832,
+    "mrr": 0.863
    },
    "per_candidate": {
     "C1": {
      "top5": [
       "J29 (100, grade 1)",
       "J37 (100, grade 1)",
-      "J41 (100, grade 1)",
       "J01 (80, grade 3)",
-      "J27 (80, grade 3)"
+      "J27 (80, grade 3)",
+      "J36 (66.7, grade 0)"
      ],
      "precision_at_5": 0.4,
-     "ndcg_at_10": 0.514,
-     "mrr": 0.25,
-     "irrelevant_in_top5": 0,
+     "ndcg_at_10": 0.555,
+     "mrr": 0.333,
+     "irrelevant_in_top5": 1,
      "top5_with_tied_scores": 5,
      "tie_aware": {
-      "precision_at_5": 0.4,
-      "ndcg_at_10": 0.529,
-      "mrr": 0.25
+      "precision_at_5": 0.5,
+      "ndcg_at_10": 0.584,
+      "mrr": 0.333
      }
     },
     "C2": {
      "top5": [
       "J11 (100, grade 2)",
       "J36 (100, grade 1)",
-      "J41 (100, grade 0)",
       "J09 (66.7, grade 3)",
-      "J08 (60, grade 3)"
+      "J08 (60, grade 3)",
+      "J10 (57.1, grade 1)"
      ],
      "precision_at_5": 0.6,
-     "ndcg_at_10": 0.618,
+     "ndcg_at_10": 0.669,
      "mrr": 1.0,
-     "irrelevant_in_top5": 1,
-     "top5_with_tied_scores": 3,
+     "irrelevant_in_top5": 0,
+     "top5_with_tied_scores": 2,
      "tie_aware": {
       "precision_at_5": 0.6,
-      "ndcg_at_10": 0.595,
-      "mrr": 0.611
+      "ndcg_at_10": 0.684,
+      "mrr": 0.75
      }
     },
     "C3": {
@@ -1948,70 +1955,70 @@
       "J37 (100, grade 1)"
      ],
      "precision_at_5": 0.6,
-     "ndcg_at_10": 0.877,
+     "ndcg_at_10": 0.89,
      "mrr": 1.0,
      "irrelevant_in_top5": 0,
      "top5_with_tied_scores": 5,
      "tie_aware": {
-      "precision_at_5": 0.571,
-      "ndcg_at_10": 0.76,
-      "mrr": 0.76
+      "precision_at_5": 0.667,
+      "ndcg_at_10": 0.804,
+      "mrr": 0.822
      }
     },
     "C6": {
      "top5": [
       "J06 (100, grade 3)",
       "J07 (100, grade 2)",
-      "J41 (100, grade 0)",
       "J36 (66.7, grade 1)",
-      "J43 (66.7, grade 1)"
+      "J43 (66.7, grade 1)",
+      "J39 (60, grade 1)"
      ],
      "precision_at_5": 0.4,
-     "ndcg_at_10": 0.981,
+     "ndcg_at_10": 0.996,
      "mrr": 1.0,
-     "irrelevant_in_top5": 1,
-     "top5_with_tied_scores": 5,
+     "irrelevant_in_top5": 0,
+     "top5_with_tied_scores": 4,
      "tie_aware": {
       "precision_at_5": 0.4,
-      "ndcg_at_10": 0.807,
-      "mrr": 0.833
+      "ndcg_at_10": 0.927,
+      "mrr": 1.0
      }
     },
     "C7": {
      "top5": [
-      "J41 (100, grade 0)",
       "J09 (83.3, grade 3)",
       "J08 (80, grade 3)",
       "J36 (66.7, grade 1)",
-      "J29 (50, grade 0)"
+      "J29 (50, grade 0)",
+      "J30 (50, grade 0)"
      ],
      "precision_at_5": 0.4,
-     "ndcg_at_10": 0.701,
-     "mrr": 0.5,
+     "ndcg_at_10": 0.959,
+     "mrr": 1.0,
      "irrelevant_in_top5": 2,
-     "top5_with_tied_scores": 1,
+     "top5_with_tied_scores": 2,
      "tie_aware": {
-      "precision_at_5": 0.45,
-      "ndcg_at_10": 0.695,
-      "mrr": 0.5
+      "precision_at_5": 0.5,
+      "ndcg_at_10": 0.958,
+      "mrr": 1.0
      }
     },
     "C8": {
      "top5": [
       "J07 (100, grade 3)",
-      "J41 (100, grade 2)",
       "J06 (80, grade 1)",
       "J36 (66.7, grade 0)",
-      "J29 (50, grade 0)"
+      "J29 (50, grade 0)",
+      "J30 (50, grade 0)"
      ],
-     "precision_at_5": 0.4,
-     "ndcg_at_10": 1.0,
+     "precision_at_5": 0.2,
+     "ndcg_at_10": 0.913,
      "mrr": 1.0,
-     "irrelevant_in_top5": 2,
-     "top5_with_tied_scores": 3,
+     "irrelevant_in_top5": 3,
+     "top5_with_tied_scores": 2,
      "tie_aware": {
-      "precision_at_5": 0.4,
-      "ndcg_at_10": 0.921,
+      "precision_at_5": 0.267,
+      "ndcg_at_10": 0.925,
       "mrr": 1.0
      }
     },
@@ -2029,9 +2036,9 @@
      "irrelevant_in_top5": 4,
      "top5_with_tied_scores": 5,
      "tie_aware": {
-      "precision_at_5": 0.167,
-      "ndcg_at_10": 0.551,
-      "mrr": 0.408
+      "precision_at_5": 0.2,
+      "ndcg_at_10": 0.59,
+      "mrr": 0.457
      }
     }
    }
@@ -2842,24 +2849,24 @@
   "requirements_development_set": {
    "jobs": 44,
    "required_skills": {
-    "true_positives": 109,
-    "false_positives": 0,
+    "true_positives": 111,
+    "false_positives": 1,
     "false_negatives": 2,
-    "precision": 1.0,
+    "precision": 0.991,
     "recall": 0.982,
-    "f1": 0.991
+    "f1": 0.987
    },
    "preferred_skills": {
     "true_positives": 41,
-    "false_positives": 0,
+    "false_positives": 2,
     "false_negatives": 0,
-    "precision": 1.0,
+    "precision": 0.953,
     "recall": 1.0,
-    "f1": 1.0
+    "f1": 0.976
    },
    "named_in_any_list_recall": {
-    "found": 152,
-    "expected": 152,
+    "found": 154,
+    "expected": 154,
     "recall": 1.0
    },
    "must_not_count_counted_as_requirements": 0,
@@ -2887,6 +2894,22 @@
       "REST API"
      ]
     },
+    "J12": {
+     "preferred": {
+      "wrong": [
+       "CompTIA Security+"
+      ],
+      "missed": []
+     }
+    },
+    "J13": {
+     "preferred": {
+      "wrong": [
+       "CISSP"
+      ],
+      "missed": []
+     }
+    },
     "J28": {
      "required": {
       "wrong": [],
@@ -2897,6 +2920,14 @@
      "other_not_classified": [
       "REST API"
      ]
+    },
+    "J41": {
+     "required": {
+      "wrong": [
+       "Teaching"
+      ],
+      "missed": []
+     }
     }
    }
   },

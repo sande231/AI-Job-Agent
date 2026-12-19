@@ -34,7 +34,7 @@ import hashlib
 import re
 
 from services import resume_dates
-from services.skill_catalog import CATEGORY, skill_mentions
+from services.skill_catalog import CATEGORY, CREDENTIAL_SKILLS, skill_mentions
 
 RULES_VERSION = "3d.4"
 
@@ -57,7 +57,10 @@ SECTION_LABELS = {
 # Checked in order: the first word found decides the kind.
 _HEADING_WORDS = [
     ("keywords", r"keywords?|key terms"),
-    ("coursework", r"coursework|courses|relevant courses"),
+    # Phase 3G.1: "Training" and "Professional development" were not
+    # headings, so a training line was read as part of the job above it.
+    ("coursework", r"coursework|courses|relevant courses|(?<!education and )training(?! and education)|"
+                   r"professional development|continuing education"),
     ("certifications", r"certifications?|certificates?|licen[cs]es?"),
     ("volunteer", r"volunteer(?:ing)?|community service|community involvement"),
     ("hackathons", r"hackathons?"),
@@ -366,6 +369,7 @@ REASON_LABELS = {
     "planned": "Mentioned as a plan",
     "ambiguous": "Your own use is not clear",
     "expired": "Only in an expired certification",
+    "credential_course": "A course toward the certification, not the certification itself",
 }
 
 
@@ -417,6 +421,11 @@ class _Reader:
     # -- evidence -----------------------------------------------------------
 
     def _add(self, mention, kind, section, record, quote, start, reason=None, credited=True):
+        # Phase 3G.1: a course toward a certification is not the
+        # certification (an earned certification, or the skill listed by
+        # the person, still counts).
+        if credited and kind == "coursework" and mention["skill"] in CREDENTIAL_SKILLS:
+            credited, reason = False, "credential_course"
         self.evidence.append({
             "skill": mention["skill"], "kind": kind, "credited": credited, "reason": reason,
             "section": section, "record": record, "quote": quote, "start": start, "end": start + len(quote),

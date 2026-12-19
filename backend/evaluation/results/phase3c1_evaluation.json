@@ -32,11 +32,28 @@
    "skills": {
     "required": {
      "tp": 35,
-     "fp": 0,
+     "fp": 3,
      "fn": 0,
-     "precision": 1.0,
+     "precision": 0.921,
      "recall": 1.0,
-     "f1": 1.0
+     "f1": 0.959,
+     "errors": [
+      {
+       "case": "D06",
+       "missing": [],
+       "extra": [
+        "Computer Networking",
+        "Help Desk"
+       ]
+      },
+      {
+       "case": "D20",
+       "missing": [],
+       "extra": [
+        "Accounts Payable"
+       ]
+      }
+     ]
     },
     "preferred": {
      "tp": 17,
@@ -97,19 +114,28 @@
     },
     "informational": {
      "tp": 5,
-     "fp": 0,
+     "fp": 1,
      "fn": 0,
-     "precision": 1.0,
+     "precision": 0.833,
      "recall": 1.0,
-     "f1": 1.0
+     "f1": 0.909,
+     "errors": [
+      {
+       "case": "D15",
+       "missing": [],
+       "extra": [
+        "Computer Networking"
+       ]
+      }
+     ]
     },
     "any_class": {
      "tp": 86,
-     "fp": 3,
+     "fp": 7,
      "fn": 0,
-     "precision": 0.966,
+     "precision": 0.925,
      "recall": 1.0,
-     "f1": 0.983
+     "f1": 0.961
     }
    },
    "fields": {
@@ -261,7 +287,23 @@
      "positive": "3/3",
      "wrong": 0,
      "missed": 0,
-     "absent": "17/17"
+     "absent": "15/17",
+     "errors": [
+      {
+       "case": "D06",
+       "expected": {},
+       "got": {
+        "Help Desk": 1
+       }
+      },
+      {
+       "case": "D20",
+       "expected": {},
+       "got": {
+        "Accounts Payable": 1
+       }
+      }
+     ]
     },
     "graduation_window": {
      "positive": "1/1",
@@ -334,7 +376,7 @@
      "absent": "1/1"
     }
    },
-   "evidence_exact": "228/228"
+   "evidence_exact": "232/232"
   },
   "snippets": {
    "alternatives": {
@@ -523,7 +565,7 @@
       "absent": "0/0"
      }
     },
-    "evidence_exact": "19/19"
+    "evidence_exact": "20/20"
    },
    "negation": {
     "cases_fully_correct": "10/10",
@@ -616,14 +658,21 @@
   "skill_cases": {
    "normalization": {
     "cases": 50,
-    "cases_correct": 50,
+    "cases_correct": 49,
     "canonical": "74/74",
     "alias": "13/13",
     "must_not_detect": "1/1",
-    "extra_detections": 0,
+    "extra_detections": 1,
     "versions": "7/7",
     "ambiguous_flagged": "0/0",
-    "errors": []
+    "errors": [
+     {
+      "case": "N063",
+      "problems": [
+       "extra Okta"
+      ]
+     }
+    ]
    },
    "ambiguous": {
     "cases": 25,
@@ -642,11 +691,20 @@
    "skills": {
     "required": {
      "tp": 22,
-     "fp": 0,
+     "fp": 1,
      "fn": 0,
-     "precision": 1.0,
+     "precision": 0.957,
      "recall": 1.0,
-     "f1": 1.0
+     "f1": 0.978,
+     "errors": [
+      {
+       "case": "K16",
+       "missing": [],
+       "extra": [
+        "Business Analysis"
+       ]
+      }
+     ]
     },
     "preferred": {
      "tp": 13,
@@ -658,11 +716,20 @@
     },
     "responsibility": {
      "tp": 23,
-     "fp": 0,
+     "fp": 1,
      "fn": 0,
-     "precision": 1.0,
+     "precision": 0.958,
      "recall": 1.0,
-     "f1": 1.0
+     "f1": 0.979,
+     "errors": [
+      {
+       "case": "K13",
+       "missing": [],
+       "extra": [
+        "Zendesk"
+       ]
+      }
+     ]
     },
     "company": {
      "tp": 1,
@@ -682,19 +749,28 @@
     },
     "informational": {
      "tp": 2,
-     "fp": 0,
+     "fp": 1,
      "fn": 0,
-     "precision": 1.0,
+     "precision": 0.667,
      "recall": 1.0,
-     "f1": 1.0
+     "f1": 0.8,
+     "errors": [
+      {
+       "case": "K13",
+       "missing": [],
+       "extra": [
+        "Customer Service"
+       ]
+      }
+     ]
     },
     "any_class": {
      "tp": 62,
-     "fp": 0,
+     "fp": 3,
      "fn": 0,
-     "precision": 1.0,
+     "precision": 0.954,
      "recall": 1.0,
-     "f1": 1.0
+     "f1": 0.976
     }
    },
    "fields": {
@@ -846,7 +922,16 @@
      "positive": "4/4",
      "wrong": 0,
      "missed": 0,
-     "absent": "16/16"
+     "absent": "15/16",
+     "errors": [
+      {
+       "case": "K16",
+       "expected": {},
+       "got": {
+        "Business Analysis": 2
+       }
+      }
+     ]
     },
     "graduation_window": {
      "positive": "1/1",
@@ -903,7 +988,7 @@
      "absent": "1/1"
     }
    },
-   "evidence_exact": "192/192"
+   "evidence_exact": "195/195"
   },
   "snippets": {
    "alternatives": {

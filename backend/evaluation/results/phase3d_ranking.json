@@ -1149,55 +1149,57 @@
   "catalog_overlap_probe": {
    "A_profile_skills": {
     "label": "catalog_overlap_probe / A_profile_skills",
-    "mean_precision_at_5": 0.489,
-    "mean_ndcg_at_10": 0.835,
-    "mean_mrr": 0.861,
+    "mean_precision_at_5": 0.467,
+    "mean_ndcg_at_10": 0.867,
+    "mean_mrr": 0.926,
     "means_without_C9": {
-     "precision_at_5": 0.525,
-     "ndcg_at_10": 0.814,
-     "mrr": 0.844
+     "precision_at_5": 0.5,
+     "ndcg_at_10": 0.85,
+     "mrr": 0.917
     },
     "irrelevant_in_top5_total": 10,
     "tie_aware_means": {
-     "precision_at_5": 0.488,
-     "ndcg_at_10": 0.736,
-     "mrr": 0.707
+     "precision_at_5": 0.504,
+     "ndcg_at_10": 0.805,
+     "mrr": 0.818
     },
     "tie_aware_means_without_C9": {
-     "precision_at_5": 0.528,
-     "ndcg_at_10": 0.76,
-     "mrr": 0.744
+     "precision_at_5": 0.542,
+     "ndcg_at_10": 0.832,
+     "mrr": 0.863
     },
     "per_candidate": {
      "C1": {
       "top5": [
        "J29 (100, grade 1)",
        "J37 (100, grade 1)",
-       "J41 (100, grade 1)",
        "J01 (80, grade 3)",
-       "J27 (80, grade 3)"
+       "J27 (80, grade 3)",
+       "J36 (66.7, grade 0)"
       ],
       "precision_at_5": 0.4,
-      "ndcg_at_10": 0.514,
-      "mrr": 0.25,
-      "irrelevant_in_top5": 0,
+      "ndcg_at_10": 0.555,
+      "mrr": 0.333,
+      "irrelevant_in_top5": 1,
       "top5_with_tied_scores": 5,
       "tie_aware": {
-       "precision_at_5": 0.4,
-       "ndcg_at_10": 0.529,
-       "mrr": 0.25
+       "precision_at_5": 0.5,
+       "ndcg_at_10": 0.584,
+       "mrr": 0.333
       },
       "top5_explained": {
        "relevant_jobs_in_dataset": 6,
        "best_possible_precision_at_5": 1.0,
        "top5_relevant_grade_2_3": 2,
-       "top5_weak_grade_1": 3,
-       "top5_irrelevant_grade_0": 0,
+       "top5_weak_grade_1": 2,
+       "top5_irrelevant_grade_0": 1,
        "top5_unfilled_score_0": 0,
-       "top5_irrelevant_scored_above_0": 0
+       "top5_irrelevant_scored_above_0": 1
       },
       "errors": {
-       "irrelevant_in_top5": [],
+       "irrelevant_in_top5": [
+        "J36"
+       ],
        "relevant_outside_top10": [
         "J31",
         "J02",
@@ -1209,33 +1211,31 @@
       "top5": [
        "J11 (100, grade 2)",
        "J36 (100, grade 1)",
-       "J41 (100, grade 0)",
        "J09 (66.7, grade 3)",
-       "J08 (60, grade 3)"
+       "J08 (60, grade 3)",
+       "J10 (57.1, grade 1)"
       ],
       "precision_at_5": 0.6,
-      "ndcg_at_10": 0.618,
+      "ndcg_at_10": 0.669,
       "mrr": 1.0,
-      "irrelevant_in_top5": 1,
-      "top5_with_tied_scores": 3,
+      "irrelevant_in_top5": 0,
+      "top5_with_tied_scores": 2,
       "tie_aware": {
        "precision_at_5": 0.6,
-       "ndcg_at_10": 0.595,
-       "mrr": 0.611
+       "ndcg_at_10": 0.684,
+       "mrr": 0.75
       },
       "top5_explained": {
        "relevant_jobs_in_dataset": 4,
        "best_possible_precision_at_5": 0.8,
        "top5_relevant_grade_2_3": 3,
-       "top5_weak_grade_1": 1,
-       "top5_irrelevant_grade_0": 1,
+       "top5_weak_grade_1": 2,
+       "top5_irrelevant_grade_0": 0,
        "top5_unfilled_score_0": 0,
-       "top5_irrelevant_scored_above_0": 1
+       "top5_irrelevant_scored_above_0": 0
       },
       "errors": {
-       "irrelevant_in_top5": [
-        "J41"
-       ],
+       "irrelevant_in_top5": [],
        "relevant_outside_top10": [
         "J43"
        ]
@@ -1314,14 +1314,14 @@
        "J37 (100, grade 1)"
       ],
       "precision_at_5": 0.6,
-      "ndcg_at_10": 0.877,
+      "ndcg_at_10": 0.89,
       "mrr": 1.0,
       "irrelevant_in_top5": 0,
       "top5_with_tied_scores": 5,
       "tie_aware": {
-       "precision_at_5": 0.571,
-       "ndcg_at_10": 0.76,
-       "mrr": 0.76
+       "precision_at_5": 0.667,
+       "ndcg_at_10": 0.804,
+       "mrr": 0.822
       },
       "top5_explained": {
        "relevant_jobs_in_dataset": 5,
@@ -1341,53 +1341,51 @@
       "top5": [
        "J06 (100, grade 3)",
        "J07 (100, grade 2)",
-       "J41 (100, grade 0)",
        "J36 (66.7, grade 1)",
-       "J43 (66.7, grade 1)"
+       "J43 (66.7, grade 1)",
+       "J39 (60, grade 1)"
       ],
       "precision_at_5": 0.4,
-      "ndcg_at_10": 0.981,
+      "ndcg_at_10": 0.996,
       "mrr": 1.0,
-      "irrelevant_in_top5": 1,
-      "top5_with_tied_scores": 5,
+      "irrelevant_in_top5": 0,
+      "top5_with_tied_scores": 4,
       "tie_aware": {
        "precision_at_5": 0.4,
-       "ndcg_at_10": 0.807,
-       "mrr": 0.833
+       "ndcg_at_10": 0.927,
+       "mrr": 1.0
       },
       "top5_explained": {
        "relevant_jobs_in_dataset": 2,
        "best_possible_precision_at_5": 0.4,
        "top5_relevant_grade_2_3": 2,
-       "top5_weak_grade_1": 2,
-       "top5_irrelevant_grade_0": 1,
+       "top5_weak_grade_1": 3,
+       "top5_irrelevant_grade_0": 0,
        "top5_unfilled_score_0": 0,
-       "top5_irrelevant_scored_above_0": 1
+       "top5_irrelevant_scored_above_0": 0
       },
       "errors": {
-       "irrelevant_in_top5": [
-        "J41"
-       ],
+       "irrelevant_in_top5": [],
        "relevant_outside_top10": []
       }
      },
      "C7": {
       "top5": [
-       "J41 (100, grade 0)",
        "J09 (83.3, grade 3)",
        "J08 (80, grade 3)",
        "J36 (66.7, grade 1)",
-       "J29 (50, grade 0)"
+       "J29 (50, grade 0)",
+       "J30 (50, grade 0)"
       ],
       "precision_at_5": 0.4,
-      "ndcg_at_10": 0.701,
-      "mrr": 0.5,
+      "ndcg_at_10": 0.959,
+      "mrr": 1.0,
       "irrelevant_in_top5": 2,
-      "top5_with_tied_scores": 1,
+      "top5_with_tied_scores": 2,
       "tie_aware": {
-       "precision_at_5": 0.45,
-       "ndcg_at_10": 0.695,
-       "mrr": 0.5
+       "precision_at_5": 0.5,
+       "ndcg_at_10": 0.958,
+       "mrr": 1.0
       },
       "top5_explained": {
        "relevant_jobs_in_dataset": 3,
@@ -1400,8 +1398,8 @@
       },
       "errors": {
        "irrelevant_in_top5": [
-        "J41",
-        "J29"
+        "J29",
+        "J30"
        ],
        "relevant_outside_top10": []
       }
@@ -1409,34 +1407,35 @@
      "C8": {
       "top5": [
        "J07 (100, grade 3)",
-       "J41 (100, grade 2)",
        "J06 (80, grade 1)",
        "J36 (66.7, grade 0)",
-       "J29 (50, grade 0)"
+       "J29 (50, grade 0)",
+       "J30 (50, grade 0)"
       ],
-      "precision_at_5": 0.4,
-      "ndcg_at_10": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_10": 0.913,
       "mrr": 1.0,
-      "irrelevant_in_top5": 2,
-      "top5_with_tied_scores": 3,
+      "irrelevant_in_top5": 3,
+      "top5_with_tied_scores": 2,
       "tie_aware": {
-       "precision_at_5": 0.4,
-       "ndcg_at_10": 0.921,
+       "precision_at_5": 0.267,
+       "ndcg_at_10": 0.925,
        "mrr": 1.0
       },
       "top5_explained": {
        "relevant_jobs_in_dataset": 2,
        "best_possible_precision_at_5": 0.4,
-       "top5_relevant_grade_2_3": 2,
+       "top5_relevant_grade_2_3": 1,
        "top5_weak_grade_1": 1,
-       "top5_irrelevant_grade_0": 2,
+       "top5_irrelevant_grade_0": 3,
        "top5_unfilled_score_0": 0,
-       "top5_irrelevant_scored_above_0": 2
+       "top5_irrelevant_scored_above_0": 3
       },
       "errors": {
        "irrelevant_in_top5": [
         "J36",
-        "J29"
+        "J29",
+        "J30"
        ],
        "relevant_outside_top10": []
       }
@@ -1455,9 +1454,9 @@
       "irrelevant_in_top5": 4,
       "top5_with_tied_scores": 5,
       "tie_aware": {
-       "precision_at_5": 0.167,
-       "ndcg_at_10": 0.551,
-       "mrr": 0.408
+       "precision_at_5": 0.2,
+       "ndcg_at_10": 0.59,
+       "mrr": 0.457
       },
       "top5_explained": {
        "relevant_jobs_in_dataset": 1,
@@ -1479,62 +1478,64 @@
       }
      }
     },
-    "weak_grade_1_in_top5_total": 13,
+    "weak_grade_1_in_top5_total": 14,
     "unfilled_top5_total": 0,
     "irrelevant_scored_above_0_in_top5_total": 10,
     "relevant_outside_top10_total": 4
    },
    "B_without_unsupported": {
     "label": "catalog_overlap_probe / B_without_unsupported",
-    "mean_precision_at_5": 0.467,
-    "mean_ndcg_at_10": 0.724,
-    "mean_mrr": 0.756,
+    "mean_precision_at_5": 0.444,
+    "mean_ndcg_at_10": 0.756,
+    "mean_mrr": 0.82,
     "means_without_C9": {
-     "precision_at_5": 0.525,
-     "ndcg_at_10": 0.814,
-     "mrr": 0.844
+     "precision_at_5": 0.5,
+     "ndcg_at_10": 0.85,
+     "mrr": 0.917
     },
     "irrelevant_in_top5_total": 11,
     "tie_aware_means": {
-     "precision_at_5": 0.472,
-     "ndcg_at_10": 0.688,
-     "mrr": 0.674
+     "precision_at_5": 0.484,
+     "ndcg_at_10": 0.752,
+     "mrr": 0.779
     },
     "tie_aware_means_without_C9": {
-     "precision_at_5": 0.528,
-     "ndcg_at_10": 0.76,
-     "mrr": 0.744
+     "precision_at_5": 0.542,
+     "ndcg_at_10": 0.832,
+     "mrr": 0.863
     },
     "per_candidate": {
      "C1": {
       "top5": [
        "J29 (100, grade 1)",
        "J37 (100, grade 1)",
-       "J41 (100, grade 1)",
        "J01 (80, grade 3)",
-       "J27 (80, grade 3)"
+       "J27 (80, grade 3)",
+       "J36 (66.7, grade 0)"
       ],
       "precision_at_5": 0.4,
-      "ndcg_at_10": 0.514,
-      "mrr": 0.25,
-      "irrelevant_in_top5": 0,
+      "ndcg_at_10": 0.555,
+      "mrr": 0.333,
+      "irrelevant_in_top5": 1,
       "top5_with_tied_scores": 5,
       "tie_aware": {
-       "precision_at_5": 0.4,
-       "ndcg_at_10": 0.529,
-       "mrr": 0.25
+       "precision_at_5": 0.5,
+       "ndcg_at_10": 0.584,
+       "mrr": 0.333
       },
       "top5_explained": {
        "relevant_jobs_in_dataset": 6,
        "best_possible_precision_at_5": 1.0,
        "top5_relevant_grade_2_3": 2,
-       "top5_weak_grade_1": 3,
-       "top5_irrelevant_grade_0": 0,
+       "top5_weak_grade_1": 2,
+       "top5_irrelevant_grade_0": 1,
        "top5_unfilled_score_0": 0,
-       "top5_irrelevant_scored_above_0": 0
+       "top5_irrelevant_scored_above_0": 1
       },
       "errors": {
-       "irrelevant_in_top5": [],
+       "irrelevant_in_top5": [
+        "J36"
+       ],
        "relevant_outside_top10": [
         "J31",
         "J02",
@@ -1546,33 +1547,31 @@
       "top5": [
        "J11 (100, grade 2)",
        "J36 (100, grade 1)",
-       "J41 (100, grade 0)",
        "J09 (66.7, grade 3)",
-       "J08 (60, grade 3)"
+       "J08 (60, grade 3)",
+       "J10 (57.1, grade 1)"
       ],
       "precision_at_5": 0.6,
-      "ndcg_at_10": 0.618,
+      "ndcg_at_10": 0.669,
       "mrr": 1.0,
-      "irrelevant_in_top5": 1,
-      "top5_with_tied_scores": 3,
+      "irrelevant_in_top5": 0,
+      "top5_with_tied_scores": 2,
       "tie_aware": {
        "precision_at_5": 0.6,
-       "ndcg_at_10": 0.595,
-       "mrr": 0.611
+       "ndcg_at_10": 0.684,
+       "mrr": 0.75
       },
       "top5_explained": {
        "relevant_jobs_in_dataset": 4,
        "best_possible_precision_at_5": 0.8,
        "top5_relevant_grade_2_3": 3,
-       "top5_weak_grade_1": 1,
-       "top5_irrelevant_grade_0": 1,
+       "top5_weak_grade_1": 2,
+       "top5_irrelevant_grade_0": 0,
        "top5_unfilled_score_0": 0,
-       "top5_irrelevant_scored_above_0": 1
+       "top5_irrelevant_scored_above_0": 0
       },
       "errors": {
-       "irrelevant_in_top5": [
-        "J41"
-       ],
+       "irrelevant_in_top5": [],
        "relevant_outside_top10": [
         "J43"
        ]
@@ -1651,14 +1650,14 @@
        "J37 (100, grade 1)"
       ],
       "precision_at_5": 0.6,
-      "ndcg_at_10": 0.877,
+      "ndcg_at_10": 0.89,
       "mrr": 1.0,
       "irrelevant_in_top5": 0,
       "top5_with_tied_scores": 5,
       "tie_aware": {
-       "precision_at_5": 0.571,
-       "ndcg_at_10": 0.76,
-       "mrr": 0.76
+       "precision_at_5": 0.667,
+       "ndcg_at_10": 0.804,
+       "mrr": 0.822
       },
       "top5_explained": {
        "relevant_jobs_in_dataset": 5,
@@ -1678,53 +1677,51 @@
       "top5": [
        "J06 (100, grade 3)",
        "J07 (100, grade 2)",
-       "J41 (100, grade 0)",
        "J36 (66.7, grade 1)",
-       "J43 (66.7, grade 1)"
+       "J43 (66.7, grade 1)",
+       "J39 (60, grade 1)"
       ],
       "precision_at_5": 0.4,
-      "ndcg_at_10": 0.981,
+      "ndcg_at_10": 0.996,
       "mrr": 1.0,
-      "irrelevant_in_top5": 1,
-      "top5_with_tied_scores": 5,
+      "irrelevant_in_top5": 0,
+      "top5_with_tied_scores": 4,
       "tie_aware": {
        "precision_at_5": 0.4,
-       "ndcg_at_10": 0.807,
-       "mrr": 0.833
+       "ndcg_at_10": 0.927,
+       "mrr": 1.0
       },
       "top5_explained": {
        "relevant_jobs_in_dataset": 2,
        "best_possible_precision_at_5": 0.4,
        "top5_relevant_grade_2_3": 2,
-       "top5_weak_grade_1": 2,
-       "top5_irrelevant_grade_0": 1,
+       "top5_weak_grade_1": 3,
+       "top5_irrelevant_grade_0": 0,
        "top5_unfilled_score_0": 0,
-       "top5_irrelevant_scored_above_0": 1
+       "top5_irrelevant_scored_above_0": 0
       },
       "errors": {
-       "irrelevant_in_top5": [
-        "J41"
-       ],
+       "irrelevant_in_top5": [],
        "relevant_outside_top10": []
       }
      },
      "C7": {
       "top5": [
-       "J41 (100, grade 0)",
        "J09 (83.3, grade 3)",
        "J08 (80, grade 3)",
        "J36 (66.7, grade 1)",
-       "J29 (50, grade 0)"
+       "J29 (50, grade 0)",
+       "J30 (50, grade 0)"
       ],
       "precision_at_5": 0.4,
-      "ndcg_at_10": 0.701,
-      "mrr": 0.5,
+      "ndcg_at_10": 0.959,
+      "mrr": 1.0,
       "irrelevant_in_top5": 2,
-      "top5_with_tied_scores": 1,
+      "top5_with_tied_scores": 2,
       "tie_aware": {
-       "precision_at_5": 0.45,
-       "ndcg_at_10": 0.695,
-       "mrr": 0.5
+       "precision_at_5": 0.5,
+       "ndcg_at_10": 0.958,
+       "mrr": 1.0
       },
       "top5_explained": {
        "relevant_jobs_in_dataset": 3,
@@ -1737,8 +1734,8 @@
       },
       "errors": {
        "irrelevant_in_top5": [
-        "J41",
-        "J29"
+        "J29",
+        "J30"
        ],
        "relevant_outside_top10": []
       }
@@ -1746,34 +1743,35 @@
      "C8": {
       "top5": [
        "J07 (100, grade 3)",
-       "J41 (100, grade 2)",
        "J06 (80, grade 1)",
        "J36 (66.7, grade 0)",
-       "J29 (50, grade 0)"
+       "J29 (50, grade 0)",
+       "J30 (50, grade 0)"
       ],
-      "precision_at_5": 0.4,
-      "ndcg_at_10": 1.0,
+      "precision_at_5": 0.2,
+      "ndcg_at_10": 0.913,
       "mrr": 1.0,
-      "irrelevant_in_top5": 2,
-      "top5_with_tied_scores": 3,
+      "irrelevant_in_top5": 3,
+      "top5_with_tied_scores": 2,
       "tie_aware": {
-       "precision_at_5": 0.4,
-       "ndcg_at_10": 0.921,
+       "precision_at_5": 0.267,
+       "ndcg_at_10": 0.925,
        "mrr": 1.0
       },
       "top5_explained": {
        "relevant_jobs_in_dataset": 2,
        "best_possible_precision_at_5": 0.4,
-       "top5_relevant_grade_2_3": 2,
+       "top5_relevant_grade_2_3": 1,
        "top5_weak_grade_1": 1,
-       "top5_irrelevant_grade_0": 2,
+       "top5_irrelevant_grade_0": 3,
        "top5_unfilled_score_0": 0,
-       "top5_irrelevant_scored_above_0": 2
+       "top5_irrelevant_scored_above_0": 3
       },
       "errors": {
        "irrelevant_in_top5": [
         "J36",
-        "J29"
+        "J29",
+        "J30"
        ],
        "relevant_outside_top10": []
       }
@@ -1819,7 +1817,7 @@
       }
      }
     },
-    "weak_grade_1_in_top5_total": 13,
+    "weak_grade_1_in_top5_total": 14,
     "unfilled_top5_total": 5,
     "irrelevant_scored_above_0_in_top5_total": 6,
     "relevant_outside_top10_total": 5
@@ -1827,42 +1825,42 @@
    "C_demonstrated_only": {
     "label": "catalog_overlap_probe / C_demonstrated_only",
     "mean_precision_at_5": 0.467,
-    "mean_ndcg_at_10": 0.725,
-    "mean_mrr": 0.765,
+    "mean_ndcg_at_10": 0.74,
+    "mean_mrr": 0.783,
     "means_without_C9": {
      "precision_at_5": 0.525,
-     "ndcg_at_10": 0.816,
-     "mrr": 0.854
+     "ndcg_at_10": 0.832,
+     "mrr": 0.875
     },
-    "irrelevant_in_top5_total": 11,
+    "irrelevant_in_top5_total": 10,
     "tie_aware_means": {
      "precision_at_5": 0.47,
-     "ndcg_at_10": 0.702,
-     "mrr": 0.725
+     "ndcg_at_10": 0.727,
+     "mrr": 0.762
     },
     "tie_aware_means_without_C9": {
      "precision_at_5": 0.525,
-     "ndcg_at_10": 0.775,
-     "mrr": 0.802
+     "ndcg_at_10": 0.803,
+     "mrr": 0.844
     },
     "per_candidate": {
      "C1": {
       "top5": [
        "J29 (100, grade 1)",
-       "J41 (100, grade 1)",
        "J01 (60, grade 3)",
        "J27 (60, grade 3)",
-       "J30 (50, grade 0)"
+       "J30 (50, grade 0)",
+       "J37 (50, grade 1)"
       ],
       "precision_at_5": 0.4,
-      "ndcg_at_10": 0.53,
-      "mrr": 0.333,
+      "ndcg_at_10": 0.647,
+      "mrr": 0.5,
       "irrelevant_in_top5": 1,
-      "top5_with_tied_scores": 5,
+      "top5_with_tied_scores": 4,
       "tie_aware": {
        "precision_at_5": 0.4,
-       "ndcg_at_10": 0.534,
-       "mrr": 0.333
+       "ndcg_at_10": 0.632,
+       "mrr": 0.5
       },
       "top5_explained": {
        "relevant_jobs_in_dataset": 6,
@@ -1878,7 +1876,6 @@
         "J30"
        ],
        "relevant_outside_top10": [
-        "J02",
         "J28",
         "J31"
        ]
@@ -2018,33 +2015,31 @@
       "top5": [
        "J06 (100, grade 3)",
        "J07 (100, grade 2)",
-       "J41 (100, grade 0)",
        "J36 (66.7, grade 1)",
-       "J43 (66.7, grade 1)"
+       "J43 (66.7, grade 1)",
+       "J39 (60, grade 1)"
       ],
       "precision_at_5": 0.4,
-      "ndcg_at_10": 0.981,
+      "ndcg_at_10": 0.996,
       "mrr": 1.0,
-      "irrelevant_in_top5": 1,
-      "top5_with_tied_scores": 5,
+      "irrelevant_in_top5": 0,
+      "top5_with_tied_scores": 4,
       "tie_aware": {
        "precision_at_5": 0.4,
-       "ndcg_at_10": 0.807,
-       "mrr": 0.833
+       "ndcg_at_10": 0.927,
+       "mrr": 1.0
       },
       "top5_explained": {
        "relevant_jobs_in_dataset": 2,
        "best_possible_precision_at_5": 0.4,
        "top5_relevant_grade_2_3": 2,
-       "top5_weak_grade_1": 2,
-       "top5_irrelevant_grade_0": 1,
+       "top5_weak_grade_1": 3,
+       "top5_irrelevant_grade_0": 0,
        "top5_unfilled_score_0": 0,
-       "top5_irrelevant_scored_above_0": 1
+       "top5_irrelevant_scored_above_0": 0
       },
       "errors": {
-       "irrelevant_in_top5": [
-        "J41"
-       ],
+       "irrelevant_in_top5": [],
        "relevant_outside_top10": []
       }
      },
@@ -2161,10 +2156,10 @@
       }
      }
     },
-    "weak_grade_1_in_top5_total": 13,
+    "weak_grade_1_in_top5_total": 14,
     "unfilled_top5_total": 6,
-    "irrelevant_scored_above_0_in_top5_total": 5,
-    "relevant_outside_top10_total": 6
+    "irrelevant_scored_above_0_in_top5_total": 4,
+    "relevant_outside_top10_total": 5
    }
   }
  }

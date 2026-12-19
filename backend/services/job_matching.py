@@ -42,7 +42,7 @@ from services.job_requirements import extract_requirements
 from services.resume_understanding import DEMONSTRATED, RULES_VERSION as RESUME_RULES_VERSION, education_level
 from services.skill_catalog import RELATED, SKILLS, SUPPORTS, canonical_skill, skill_key, skill_relation
 
-MATCHING_RULES_VERSION = "3g.1"
+MATCHING_RULES_VERSION = "3g.2"
 
 # The skill catalog's own content decides its version: any change to a
 # skill, alias, support arrow or family gives a new value.
@@ -290,8 +290,6 @@ def build_candidate(profile, reference_date=None):
 
     reference = resume_dates.reference_month(reference_date)
     timeline = [r for r in evidence["timeline"] if r["kind"] not in ("training",)]
-    role_titles = [r.get("title") or "" for r in timeline]
-    areas = career_areas.candidate_areas(profile, role_titles)
     education = _education_records(profile, evidence)
     expected = _month_value(profile.get("expected_graduation"))
     in_progress = [e for e in education if e["status"] == "in_progress"]
@@ -301,6 +299,14 @@ def build_candidate(profile, reference_date=None):
             if value:
                 expected = value
                 break
+    # (Before Phase 3G.1 this compared with reference[0] although the
+    # reference is a month index: a saved expected graduation without an
+    # in-progress education record raised TypeError.)
+    enrolled = bool(in_progress) or (expected is not None and expected[0] * 12 + (expected[1] or 12) - 1 >= reference)
+    # Phase 3G.1: dates, kinds and fields of study, so an old role or a
+    # student's campus job does not decide the direction.
+    fields = [str(e.get("major") or "") for e in education if e.get("major")] + [str(e.get("text") or "") for e in education]
+    areas = career_areas.candidate_areas(profile, timeline, reference=reference, fields=fields, enrolled=enrolled)
 
     totals = evidence["totals"]
     work_months = totals["total_work"]["months"] or 0
@@ -330,7 +336,7 @@ def build_candidate(profile, reference_date=None):
         "internships": sum(1 for r in timeline if r["kind"] == "internship"),
         "education": education,
         "expected_graduation": expected,
-        "enrolled": bool(in_progress) or (expected is not None and expected[0] * 12 + (expected[1] or 12) >= reference[0] * 12 + reference[1]),
+        "enrolled": enrolled,
         "level": level,
         "level_source": level_source,
         "certifications": evidence["certifications"],
@@ -627,8 +633,21 @@ def _months_words(months):
     return resume_dates.months_words(months) if months else "no time"
 
 
+def _carries_over(row, job):
+    """Phase 3G.1: is the role's area one whose work carries over to the job's area?"""
+    row_areas = career_areas.areas_in_title(row.get("title") or "")
+    job_areas = set(job["areas"]["areas"])
+    return any(career_areas.experience_carries_over(a, b) for a in row_areas for b in job_areas)
+
+
 def _transferable(candidate, job, rows):
-    """[(role row, [required skills the role itself shows])] for roles outside the job's area."""
+    """
+    [(role row, [required skills the role itself shows])] for roles outside
+    the job's area. Phase 3G.1: one common skill does not make a whole
+    unrelated role count - the role needs two of the required skills, or
+    one when its area carries over to the job's area (accounting work with
+    Excel for a data job; not a barista's customer service).
+    """
     required = {skill_key(canonical_skill(n)) for u in job["units"] if u["class"] == "required" for n in u["names"]}
     out = []
     for row in rows:
@@ -645,7 +664,7 @@ def _transferable(candidate, job, rows):
                                                                               "course", "certification")
                    for item in entry.get("items") or []):
                 shown.append(entry["name"])
-        if shown:
+        if len(shown) >= 2 or (shown and _carries_over(row, job)):
             out.append((row, sorted(shown)))
     return out
 
@@ -747,6 +766,21 @@ def _experience(candidate, job):
     if status == "meets" and high and relevant > (high + 2) * 12:
         status = "above_range"
         text = f"The posting asks for {range_text}; you have more ({_months_words(relevant)}). Never a reason to hide it."
+    # Phase 3G.1: the three kinds of duration, shown apart: verified (roles
+    # in this area with exact dates), transferable (other roles counted as
+    # related experience) and roles whose dates are unclear.
+    # A role whose title names no area still counts (as before), but its
+    # years are not verified as this kind of work.
+    in_area_rows = [row for row in relevant_rows if job_areas and career_areas.areas_in_title(row.get("title") or "")]
+    verified = _role_months(in_area_rows, candidate["reference"])
+    result["durations"] = {
+        "verified_months": verified,
+        "unclear_area_months": max(relevant - verified, 0),
+        "transferable_months": sum(t["months"] for t in result.get("transferable") or []),
+        "unclear_records": candidate["uncertain_records"],
+    }
+    result["needs_confirmation"] = status in ("transferable", "uncertain") or (
+        status in ("meets", "above_range") and verified < need)
     if exp.get("internship_experience") and candidate["internships"] == 0:
         result["items"].append({"skill": None, "years": None, "status": "unknown",
                                 "text": "The posting mentions prior internships; your profile shows none."})
@@ -962,7 +996,8 @@ def _areas_pref(prefs, career):
     if not _clean(prefs.get("career_areas")):
         return _pref("not_set", "")
     status = career["status"]
-    mapping = {"aligned": "aligned", "related": "partial", "background": "partial", "different": "conflict",
+    mapping = {"aligned": "aligned", "related": "partial", "transferable": "partial", "background": "partial",
+               "different": "conflict",
                "unknown": "unknown"}
     return _pref(mapping[status], career["text"])
 
@@ -1273,6 +1308,10 @@ def match(candidate, job, detail=False, components=ALL_COMPONENTS):
         "career": {"status": career["status"], "label": career["label"], "job_areas": career["job_areas"]},
         "level": {"status": level["status"], "job": level.get("job")},
         "experience_status": experience.get("status"),
+        # Phase 3G.1: the years asked for are met only with related work or
+        # roles whose kind or dates are unclear - shown as "Experience needs
+        # confirmation", never as a gap.
+        "experience_needs_confirmation": bool(experience.get("needs_confirmation")),
         "gaps": len(gaps),
         "review": req["review"],
         "preferences": {f: {"status": v["status"], "label": v["label"]} for f, v in preferences.items()},
@@ -1404,7 +1443,10 @@ def _technical_label(req, career, gaps, insufficient, components, job, experienc
         (n == 0 and aligned and other_checks)
     if near and not gaps and good_skills and (aligned or level_fits) and settled and not contradictory:
         return "good"
-    if (covered >= 1 or (n == 0 and career != "unknown") or (aligned and n <= 3)) and len(gaps) <= 1:
+    # Phase 3G.1: a job in an area your target work only carries over to
+    # needs something to compare ("transferable" with no skills named is
+    # not worth reviewing ahead of your own area).
+    if (covered >= 1 or (n == 0 and career not in ("unknown", "transferable")) or (aligned and n <= 3)) and len(gaps) <= 1:
         return "review"
     return "limited"
 

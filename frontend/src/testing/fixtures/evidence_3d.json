@@ -866,8 +866,8 @@
       "label": "Mentioned as an interest",
       "section": "INTERESTS",
       "quote": "Chess, hiking, Rust",
-      "start": 1676,
-      "end": 1695
+      "start": 1675,
+      "end": 1694
      }
     ],
     "repeated": null,
@@ -1318,7 +1318,7 @@
    "Spanish"
   ],
   "unrecognized_listed": [
-   "Customer service"
+   "Origami folding"
   ],
   "unknown_sections": [],
   "unlabelled": [
@@ -1349,9 +1349,9 @@
   ],
   "ignored": [
    {
-    "id": "unrecognized:customer service",
+    "id": "unrecognized:origami folding",
     "kind": "unrecognized",
-    "text": "Customer service",
+    "text": "Origami folding",
     "detail": "Listed in your resume but not in the skill list this app knows",
     "decision": "ignored"
    }

@@ -70,8 +70,8 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "3g.1",
-     "catalog_version": "b363c7f8d86c",
+     "rules_version": "3g.2",
+     "catalog_version": "021a10acbd0a",
      "label": "review",
      "label_text": "Worth reviewing",
      "technical_label": "review",
@@ -128,6 +128,7 @@
       "job": "Internship or student"
      },
      "experience_status": "not_stated",
+     "experience_needs_confirmation": false,
      "gaps": 0,
      "review": 0,
      "preferences": {
@@ -262,8 +263,8 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "3g.1",
-     "catalog_version": "b363c7f8d86c",
+     "rules_version": "3g.2",
+     "catalog_version": "021a10acbd0a",
      "label": "strong",
      "label_text": "Strong alignment",
      "technical_label": "strong",
@@ -318,6 +319,7 @@
       "job": "Internship or student"
      },
      "experience_status": "not_stated",
+     "experience_needs_confirmation": false,
      "gaps": 0,
      "review": 0,
      "preferences": {
@@ -460,8 +462,8 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "3g.1",
-     "catalog_version": "b363c7f8d86c",
+     "rules_version": "3g.2",
+     "catalog_version": "021a10acbd0a",
      "label": "insufficient",
      "label_text": "Not enough information",
      "technical_label": "insufficient",
@@ -511,6 +513,7 @@
       "job": "Internship or student"
      },
      "experience_status": "not_stated",
+     "experience_needs_confirmation": false,
      "gaps": 0,
      "review": 0,
      "preferences": {
@@ -640,8 +643,8 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "3g.1",
-     "catalog_version": "b363c7f8d86c",
+     "rules_version": "3g.2",
+     "catalog_version": "021a10acbd0a",
      "label": "limited",
      "label_text": "Limited alignment",
      "technical_label": "limited",
@@ -659,16 +662,16 @@
       "experience_level"
      ],
      "coverage": {
-      "basis": "none",
+      "basis": "required",
       "required": {
-       "total": 0,
+       "total": 1,
        "covered": 0,
        "verified": 0,
        "listed": 0,
        "related": 0,
        "partial": 0,
        "review": 0,
-       "missing": 0,
+       "missing": 1,
        "excluded": 0
       },
       "preferred": {
@@ -682,20 +685,24 @@
        "missing": 0,
        "excluded": 0
       },
-      "text": "The posting names no skills this app recognizes",
+      "text": "0 of 1 required qualification matched",
       "preferred_text": "",
       "review_text": ""
      },
      "career": {
-      "status": "unknown",
-      "label": "Career area unclear",
-      "job_areas": []
+      "status": "different",
+      "label": "A different career area",
+      "job_areas": [
+       "Accounting",
+       "Human resources"
+      ]
      },
      "level": {
       "status": "above",
       "job": "Mid level"
      },
-     "experience_status": "below",
+     "experience_status": "unknown",
+     "experience_needs_confirmation": false,
      "gaps": 1,
      "review": 0,
      "preferences": {
@@ -704,16 +711,16 @@
        "label": "Not configured"
       },
       "career_areas": {
-       "status": "unknown",
-       "label": "Unknown"
+       "status": "conflict",
+       "label": "Conflict"
       },
       "experience_level": {
        "status": "conflict",
        "label": "Conflict"
       },
       "preferred_technologies": {
-       "status": "unknown",
-       "label": "Unknown"
+       "status": "conflict",
+       "label": "Conflict"
       },
       "employment_types": {
        "status": "conflict",
@@ -739,8 +746,8 @@
      "preference_summary": {
       "aligned": 1,
       "partial": 1,
-      "conflict": 3,
-      "unknown": 2,
+      "conflict": 5,
+      "unknown": 0,
       "not_set": 2
      },
      "preference_conflicts": [
@@ -748,16 +755,21 @@
       "employment_types",
       "experience_level"
      ],
-     "soft_preference_mismatches": [],
+     "soft_preference_mismatches": [
+      "career_areas",
+      "preferred_technologies"
+     ],
      "eligibility_topics": [],
      "location_note": null,
      "reasons": [
       "Filtered out: it breaks your strict employment type preference.",
-      "The posting does not make its area of work clear.",
-      "The posting asks for 3+ years; your profile shows no work history."
+      "Accounting, Human resources is not one of your career areas.",
+      "0 of 1 required qualification matched."
      ],
      "insufficient": false,
-     "job_skills": [],
+     "job_skills": [
+      "Payroll"
+     ],
      "matched_skills": [],
      "rank": 7,
      "tied_with_next": false
@@ -829,8 +841,8 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "3g.1",
-     "catalog_version": "b363c7f8d86c",
+     "rules_version": "3g.2",
+     "catalog_version": "021a10acbd0a",
      "label": "limited",
      "label_text": "Limited alignment",
      "technical_label": "limited",
@@ -888,6 +900,7 @@
       "job": "Senior"
      },
      "experience_status": "below",
+     "experience_needs_confirmation": false,
      "gaps": 2,
      "review": 0,
      "preferences": {
@@ -1032,8 +1045,8 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "3g.1",
-     "catalog_version": "b363c7f8d86c",
+     "rules_version": "3g.2",
+     "catalog_version": "021a10acbd0a",
      "label": "limited",
      "label_text": "Limited alignment",
      "technical_label": "limited",
@@ -1085,6 +1098,7 @@
       "job": "Internship or student"
      },
      "experience_status": "not_stated",
+     "experience_needs_confirmation": false,
      "gaps": 0,
      "review": 0,
      "preferences": {
@@ -1226,8 +1240,8 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "3g.1",
-     "catalog_version": "b363c7f8d86c",
+     "rules_version": "3g.2",
+     "catalog_version": "021a10acbd0a",
      "label": "good",
      "label_text": "Good alignment",
      "technical_label": "good",
@@ -1279,6 +1293,7 @@
       "job": "Internship or student"
      },
      "experience_status": "not_stated",
+     "experience_needs_confirmation": false,
      "gaps": 0,
      "review": 0,
      "preferences": {
@@ -1418,8 +1433,8 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "3g.1",
-     "catalog_version": "b363c7f8d86c",
+     "rules_version": "3g.2",
+     "catalog_version": "021a10acbd0a",
      "label": "strong",
      "label_text": "Strong alignment",
      "technical_label": "strong",
@@ -1471,6 +1486,7 @@
       "job": "Internship or student"
      },
      "experience_status": "not_stated",
+     "experience_needs_confirmation": false,
      "gaps": 0,
      "review": 0,
      "preferences": {
@@ -1545,17 +1561,17 @@
    }
   ],
   "matching": {
-   "rules_version": "3g.1",
+   "rules_version": "3g.2",
    "policy_version": "3f.1",
-   "catalog_version": "b363c7f8d86c",
+   "catalog_version": "021a10acbd0a",
    "local_only": true,
    "uses_ai": false
   }
  },
  "details": {
   "8": {
-   "rules_version": "3g.1",
-   "catalog_version": "b363c7f8d86c",
+   "rules_version": "3g.2",
+   "catalog_version": "021a10acbd0a",
    "label": "review",
    "label_text": "Worth reviewing",
    "technical_label": "review",
@@ -1612,6 +1628,7 @@
     "job": "Internship or student"
    },
    "experience_status": "not_stated",
+   "experience_needs_confirmation": false,
    "gaps": 0,
    "review": 0,
    "preferences": {
@@ -1961,8 +1978,8 @@
    }
   },
   "7": {
-   "rules_version": "3g.1",
-   "catalog_version": "b363c7f8d86c",
+   "rules_version": "3g.2",
+   "catalog_version": "021a10acbd0a",
    "label": "strong",
    "label_text": "Strong alignment",
    "technical_label": "strong",
@@ -2017,6 +2034,7 @@
     "job": "Internship or student"
    },
    "experience_status": "not_stated",
+   "experience_needs_confirmation": false,
    "gaps": 0,
    "review": 0,
    "preferences": {
@@ -2440,8 +2458,8 @@
    }
   },
   "6": {
-   "rules_version": "3g.1",
-   "catalog_version": "b363c7f8d86c",
+   "rules_version": "3g.2",
+   "catalog_version": "021a10acbd0a",
    "label": "insufficient",
    "label_text": "Not enough information",
    "technical_label": "insufficient",
@@ -2491,6 +2509,7 @@
     "job": "Internship or student"
    },
    "experience_status": "not_stated",
+   "experience_needs_confirmation": false,
    "gaps": 0,
    "review": 0,
    "preferences": {
@@ -2688,8 +2707,8 @@
    }
   },
   "5": {
-   "rules_version": "3g.1",
-   "catalog_version": "b363c7f8d86c",
+   "rules_version": "3g.2",
+   "catalog_version": "021a10acbd0a",
    "label": "limited",
    "label_text": "Limited alignment",
    "technical_label": "limited",
@@ -2707,16 +2726,16 @@
     "experience_level"
    ],
    "coverage": {
-    "basis": "none",
+    "basis": "required",
     "required": {
-     "total": 0,
+     "total": 1,
      "covered": 0,
      "verified": 0,
      "listed": 0,
      "related": 0,
      "partial": 0,
      "review": 0,
-     "missing": 0,
+     "missing": 1,
      "excluded": 0
     },
     "preferred": {
@@ -2730,20 +2749,24 @@
      "missing": 0,
      "excluded": 0
     },
-    "text": "The posting names no skills this app recognizes",
+    "text": "0 of 1 required qualification matched",
     "preferred_text": "",
     "review_text": ""
    },
    "career": {
-    "status": "unknown",
-    "label": "Career area unclear",
-    "job_areas": []
+    "status": "different",
+    "label": "A different career area",
+    "job_areas": [
+     "Accounting",
+     "Human resources"
+    ]
    },
    "level": {
     "status": "above",
     "job": "Mid level"
    },
-   "experience_status": "below",
+   "experience_status": "unknown",
+   "experience_needs_confirmation": false,
    "gaps": 1,
    "review": 0,
    "preferences": {
@@ -2752,16 +2775,16 @@
      "label": "Not configured"
     },
     "career_areas": {
-     "status": "unknown",
-     "label": "Unknown"
+     "status": "conflict",
+     "label": "Conflict"
     },
     "experience_level": {
      "status": "conflict",
      "label": "Conflict"
     },
     "preferred_technologies": {
-     "status": "unknown",
-     "label": "Unknown"
+     "status": "conflict",
+     "label": "Conflict"
     },
     "employment_types": {
      "status": "conflict",
@@ -2787,8 +2810,8 @@
    "preference_summary": {
     "aligned": 1,
     "partial": 1,
-    "conflict": 3,
-    "unknown": 2,
+    "conflict": 5,
+    "unknown": 0,
     "not_set": 2
    },
    "preference_conflicts": [
@@ -2796,27 +2819,53 @@
     "employment_types",
     "experience_level"
    ],
-   "soft_preference_mismatches": [],
+   "soft_preference_mismatches": [
+    "career_areas",
+    "preferred_technologies"
+   ],
    "eligibility_topics": [],
    "location_note": null,
    "reasons": [
     "Filtered out: it breaks your strict employment type preference.",
-    "The posting does not make its area of work clear.",
-    "The posting asks for 3+ years; your profile shows no work history."
+    "Accounting, Human resources is not one of your career areas.",
+    "0 of 1 required qualification matched.",
+    "This is a mid level role; your level is lower."
    ],
    "insufficient": false,
-   "job_skills": [],
+   "job_skills": [
+    "Payroll"
+   ],
    "matched_skills": [],
-   "requirements": [],
+   "requirements": [
+    {
+     "text": "Payroll",
+     "type": "skill",
+     "class": "required",
+     "outcome": "none",
+     "label": "No evidence found",
+     "matched": [],
+     "job_quote": "Requirements: 3+ years of payroll experience.",
+     "note": null,
+     "options": null,
+     "via": null,
+     "your_evidence": []
+    }
+   ],
    "preferred_requirements": [],
    "other_mentions": [],
    "experience": {
     "min_years": 3,
     "max_years": null,
-    "items": [],
-    "status": "below",
-    "text": "The posting asks for 3+ years; your profile shows no work history.",
-    "months": 0
+    "items": [
+     {
+      "skill": "Payroll",
+      "years": 3,
+      "status": "unknown",
+      "text": "Payroll: the posting asks for 3+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted."
+     }
+    ],
+    "status": "unknown",
+    "text": "Payroll: the posting asks for 3+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted."
    },
    "level_detail": {
     "status": "above",
@@ -2827,11 +2876,14 @@
    },
    "education": [],
    "career_detail": {
-    "status": "unknown",
-    "label": "Career area unclear",
-    "job_areas": [],
+    "status": "different",
+    "label": "A different career area",
+    "job_areas": [
+     "Accounting",
+     "Human resources"
+    ],
     "matched": [],
-    "text": "The posting does not make its area of work clear."
+    "text": "Accounting, Human resources is not one of your career areas."
    },
    "preference_detail": {
     "preferred_job_titles": {
@@ -2840,9 +2892,9 @@
      "text": ""
     },
     "career_areas": {
-     "status": "unknown",
-     "label": "Unknown",
-     "text": "The posting does not make its area of work clear."
+     "status": "conflict",
+     "label": "Conflict",
+     "text": "Accounting, Human resources is not one of your career areas."
     },
     "experience_level": {
      "status": "conflict",
@@ -2850,9 +2902,9 @@
      "text": "Mid level - well above your level."
     },
     "preferred_technologies": {
-     "status": "unknown",
-     "label": "Unknown",
-     "text": "The posting names no technologies this app recognizes."
+     "status": "conflict",
+     "label": "Conflict",
+     "text": "The posting does not mention your preferred technologies."
     },
     "employment_types": {
      "status": "conflict",
@@ -2882,9 +2934,11 @@
    },
    "eligibility": [],
    "gap_list": [
-    "The posting asks for 3+ years; your profile shows no work history."
+    "This is a mid level role; your level is lower."
    ],
-   "unknowns": [],
+   "unknowns": [
+    "Experience could not be compared exactly"
+   ],
    "insufficient_reason": null,
    "evidence_note": "Skills only in a keyword list need your review before they count. Ignored evidence and skills you excluded are not used.",
    "rank": 7,
@@ -2892,31 +2946,52 @@
    "explanation": {
     "version": "3f.1",
     "summary": [
-     "The posting names no skills this app can compare, so the match rests on the other checks.",
-     "Gap: The posting asks for 3+ years; your profile shows no work history.",
-     "The posting does not make its area of work clear.",
+     "None of the 1 required qualifications are matched yet.",
+     "Payroll has no evidence in your profile - that does not mean you lack it.",
+     "Gap: This is a mid level role; your level is lower.",
+     "It is in a different career area (Accounting and Human resources) from the ones you chose.",
      "It is filtered out of your main list because it breaks your strict employment type preference (kept, not deleted).",
      "It conflicts with your work arrangement and experience level preferences (The posting says Onsite; you chose Remote, Hybrid; Mid level - well above your level), so it is ranked 2 steps lower than its qualifications alone would place it."
     ],
     "recommended": false,
     "ranking_note": "Out of your main list (under Filtered out). It stays saved and can be opened.",
     "supported": [],
-    "to_review": [],
+    "to_review": [
+     {
+      "text": "Payroll",
+      "class": "required",
+      "outcome": "none",
+      "label": "No evidence found",
+      "note": ""
+     }
+    ],
     "preferences": {
      "counts": {
       "aligned": 1,
       "partial": 1,
-      "conflict": 3,
-      "unknown": 2,
+      "conflict": 5,
+      "unknown": 0,
       "not_set": 2
      },
-     "text": "1 aligned, 1 partly aligned, 3 conflicts, 2 unknown",
+     "text": "1 aligned, 1 partly aligned, 5 conflicts",
      "configured": 7,
      "conflicts": [
+      {
+       "field": "career_areas",
+       "name": "career areas",
+       "text": "Accounting, Human resources is not one of your career areas.",
+       "strict": false
+      },
       {
        "field": "experience_level",
        "name": "experience level",
        "text": "Mid level - well above your level.",
+       "strict": false
+      },
+      {
+       "field": "preferred_technologies",
+       "name": "technologies",
+       "text": "The posting does not mention your preferred technologies.",
        "strict": false
       },
       {
@@ -2938,36 +3013,64 @@
       "industries"
      ]
     },
-    "unknown_details": [],
+    "unknown_details": [
+     "Experience could not be compared exactly"
+    ],
     "counts": {
-     "required_groups": 0,
-     "required_technologies": 0,
+     "required_groups": 1,
+     "required_technologies": 1,
      "preferred_groups": 0,
      "preferred_technologies": 0,
-     "basis": "none"
+     "basis": "required"
     },
     "has_eligibility_statements": false
    },
    "guidance": {
     "version": "3f.1",
-    "skill_gaps": [],
+    "skill_gaps": [
+     {
+      "text": "Payroll",
+      "class": "required",
+      "kind": "insufficient",
+      "label": "No supporting evidence found",
+      "matched": [],
+      "step": "If you have used Payroll, add a real example to your profile. If not, review the basics or practise with a small project before applying - do not claim experience you do not have."
+     }
+    ],
     "projects": {
      "highlight": [],
      "expand": [],
-     "new_project": [],
+     "new_project": [
+      {
+       "kind": "new_project",
+       "skills": [
+        "Payroll"
+       ],
+       "text": "Suggested practice (not completed work): a small project using Payroll would give you something real to show."
+      }
+     ],
      "learning": []
     },
     "resume_emphasis": [],
     "interview": {
-     "topics": [],
+     "topics": [
+      {
+       "kind": "technical",
+       "topic": "Payroll",
+       "text": "The basics of Payroll - the posting asks for it and your profile does not show it yet.",
+       "covered": false
+      }
+     ],
      "questions": []
     },
-    "next_steps": []
+    "next_steps": [
+     "Check the 1 requirement without enough evidence below."
+    ]
    }
   },
   "4": {
-   "rules_version": "3g.1",
-   "catalog_version": "b363c7f8d86c",
+   "rules_version": "3g.2",
+   "catalog_version": "021a10acbd0a",
    "label": "limited",
    "label_text": "Limited alignment",
    "technical_label": "limited",
@@ -3025,6 +3128,7 @@
     "job": "Senior"
    },
    "experience_status": "below",
+   "experience_needs_confirmation": false,
    "gaps": 2,
    "review": 0,
    "preferences": {
@@ -3130,6 +3234,13 @@
     "min_years": 7,
     "max_years": null,
     "items": [],
+    "durations": {
+     "verified_months": 0,
+     "unclear_area_months": 0,
+     "transferable_months": 0,
+     "unclear_records": 0
+    },
+    "needs_confirmation": false,
     "status": "below",
     "text": "The posting asks for 7+ years; your profile shows no work history.",
     "months": 0
@@ -3367,8 +3478,8 @@
    }
   },
   "3": {
-   "rules_version": "3g.1",
-   "catalog_version": "b363c7f8d86c",
+   "rules_version": "3g.2",
+   "catalog_version": "021a10acbd0a",
    "label": "limited",
    "label_text": "Limited alignment",
    "technical_label": "limited",
@@ -3420,6 +3531,7 @@
     "job": "Internship or student"
    },
    "experience_status": "not_stated",
+   "experience_needs_confirmation": false,
    "gaps": 0,
    "review": 0,
    "preferences": {
@@ -3843,8 +3955,8 @@
    }
   },
   "2": {
-   "rules_version": "3g.1",
-   "catalog_version": "b363c7f8d86c",
+   "rules_version": "3g.2",
+   "catalog_version": "021a10acbd0a",
    "label": "good",
    "label_text": "Good alignment",
    "technical_label": "good",
@@ -3896,6 +4008,7 @@
     "job": "Internship or student"
    },
    "experience_status": "not_stated",
+   "experience_needs_confirmation": false,
    "gaps": 0,
    "review": 0,
    "preferences": {
@@ -4344,8 +4457,8 @@
    }
   },
   "1": {
-   "rules_version": "3g.1",
-   "catalog_version": "b363c7f8d86c",
+   "rules_version": "3g.2",
+   "catalog_version": "021a10acbd0a",
    "label": "strong",
    "label_text": "Strong alignment",
    "technical_label": "strong",
@@ -4397,6 +4510,7 @@
     "job": "Internship or student"
    },
    "experience_status": "not_stated",
+   "experience_needs_confirmation": false,
    "gaps": 0,
    "review": 0,
    "preferences": {
@@ -4876,8 +4990,8 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "3g.1",
-     "catalog_version": "b363c7f8d86c",
+     "rules_version": "3g.2",
+     "catalog_version": "021a10acbd0a",
      "label": "strong",
      "label_text": "Strong alignment",
      "technical_label": "strong",
@@ -4929,6 +5043,7 @@
       "job": "Internship or student"
      },
      "experience_status": "not_stated",
+     "experience_needs_confirmation": false,
      "gaps": 0,
      "review": 0,
      "preferences": {
@@ -5067,8 +5182,8 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "3g.1",
-     "catalog_version": "b363c7f8d86c",
+     "rules_version": "3g.2",
+     "catalog_version": "021a10acbd0a",
      "label": "good",
      "label_text": "Good alignment",
      "technical_label": "good",
@@ -5120,6 +5235,7 @@
       "job": "Internship or student"
      },
      "experience_status": "not_stated",
+     "experience_needs_confirmation": false,
      "gaps": 0,
      "review": 0,
      "preferences": {
@@ -5259,8 +5375,8 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "3g.1",
-     "catalog_version": "b363c7f8d86c",
+     "rules_version": "3g.2",
+     "catalog_version": "021a10acbd0a",
      "label": "strong",
      "label_text": "Strong alignment",
      "technical_label": "strong",
@@ -5315,6 +5431,7 @@
       "job": "Internship or student"
      },
      "experience_status": "not_stated",
+     "experience_needs_confirmation": false,
      "gaps": 0,
      "review": 0,
      "preferences": {
@@ -5404,9 +5521,9 @@
    "filtered": 2
   },
   "matching": {
-   "rules_version": "3g.1",
+   "rules_version": "3g.2",
    "policy_version": "3f.1",
-   "catalog_version": "b363c7f8d86c",
+   "catalog_version": "021a10acbd0a",
    "local_only": true,
    "uses_ai": false
   }

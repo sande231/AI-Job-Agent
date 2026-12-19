@@ -58,7 +58,7 @@ def test_results_made_with_rules_3f1_are_kept_unchanged():
 def test_fc09_accounting_work_that_used_excel_counts_as_related_years_not_skill_years():
     from services import job_matching
 
-    assert job_matching.MATCHING_RULES_VERSION == "3g.1"
+    assert job_matching.MATCHING_RULES_VERSION == "3g.2"  # Phase 3G.1 (catalogue, areas, inference)
     match, _ = _match(_fc09(), _job("FJ22"))
     experience = match["experience"]
     assert experience["status"] == "transferable"

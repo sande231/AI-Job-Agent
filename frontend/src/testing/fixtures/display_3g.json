@@ -66,13 +66,13 @@
    "description_is_partial": false
   },
   "local_match": {
-   "rules_version": "3g.1",
-   "catalog_version": "b363c7f8d86c",
-   "label": "review",
-   "label_text": "Worth reviewing",
-   "technical_label": "review",
-   "technical_label_text": "Worth reviewing",
-   "label_3e": "review",
+   "rules_version": "3g.2",
+   "catalog_version": "021a10acbd0a",
+   "label": "good",
+   "label_text": "Good alignment",
+   "technical_label": "good",
+   "technical_label_text": "Good alignment",
+   "label_3e": "good",
    "excluded": false,
    "excluded_by": [],
    "filtered": false,
@@ -108,8 +108,8 @@
     "review_text": ""
    },
    "career": {
-    "status": "unknown",
-    "label": "Career area unclear",
+    "status": "aligned",
+    "label": "Matches your career areas",
     "job_areas": [
      "Backend development"
     ]
@@ -119,6 +119,7 @@
     "job": "Internship or student"
    },
    "experience_status": "not_stated",
+   "experience_needs_confirmation": false,
    "gaps": 0,
    "review": 0,
    "preferences": {
@@ -171,7 +172,7 @@
    "eligibility_topics": [],
    "location_note": null,
    "reasons": [
-    "Add career areas or preferred job titles to compare areas of work.",
+    "Backend development - one of your career areas.",
     "2 of 3 required qualifications matched (2 shown in your work, projects or studies).",
     "0 of 2 preferred skills matched."
    ],
@@ -189,7 +190,7 @@
     "Python",
     "Flask"
    ],
-   "rank": 4,
+   "rank": 1,
    "tied_with_next": false
   }
  },
@@ -521,13 +522,13 @@
    "conflicts": []
   },
   "local_match": {
-   "rules_version": "3g.1",
-   "catalog_version": "b363c7f8d86c",
-   "label": "review",
-   "label_text": "Worth reviewing",
-   "technical_label": "review",
-   "technical_label_text": "Worth reviewing",
-   "label_3e": "review",
+   "rules_version": "3g.2",
+   "catalog_version": "021a10acbd0a",
+   "label": "good",
+   "label_text": "Good alignment",
+   "technical_label": "good",
+   "technical_label_text": "Good alignment",
+   "label_3e": "good",
    "excluded": false,
    "excluded_by": [],
    "filtered": false,
@@ -563,8 +564,8 @@
     "review_text": ""
    },
    "career": {
-    "status": "unknown",
-    "label": "Career area unclear",
+    "status": "aligned",
+    "label": "Matches your career areas",
     "job_areas": [
      "Backend development"
     ]
@@ -574,6 +575,7 @@
     "job": "Internship or student"
    },
    "experience_status": "not_stated",
+   "experience_needs_confirmation": false,
    "gaps": 0,
    "review": 0,
    "preferences": {
@@ -626,7 +628,7 @@
    "eligibility_topics": [],
    "location_note": null,
    "reasons": [
-    "Add career areas or preferred job titles to compare areas of work.",
+    "Backend development - one of your career areas.",
     "2 of 3 required qualifications matched (2 shown in your work, projects or studies).",
     "0 of 2 preferred skills matched."
    ],
@@ -789,13 +791,15 @@
    },
    "education": [],
    "career_detail": {
-    "status": "unknown",
-    "label": "Career area unclear",
+    "status": "aligned",
+    "label": "Matches your career areas",
     "job_areas": [
      "Backend development"
     ],
-    "matched": [],
-    "text": "Add career areas or preferred job titles to compare areas of work."
+    "matched": [
+     "Backend development"
+    ],
+    "text": "Backend development - one of your career areas."
    },
    "preference_detail": {
     "preferred_job_titles": {
@@ -849,14 +853,14 @@
    "unknowns": [],
    "insufficient_reason": null,
    "evidence_note": "Skills only in a keyword list need your review before they count. Ignored evidence and skills you excluded are not used.",
-   "rank": 4,
+   "rank": 1,
    "tied_with_next": false,
    "explanation": {
     "version": "3f.1",
     "summary": [
      "2 of 3 required qualifications are matched: Python (for Python or Java) and Flask (for Django or Flask) shown in your work, projects or studies.",
      "Docker has no evidence in your profile - that does not mean you lack it.",
-     "Add career areas or preferred job titles to compare areas of work."
+     "It is in one of your career areas (Backend development)."
     ],
     "recommended": true,
     "ranking_note": "",

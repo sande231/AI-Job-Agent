@@ -47,19 +47,19 @@
    },
    "skills": {
     "tp": 157,
-    "fp": 2,
+    "fp": 8,
     "fn": 0,
-    "precision": 0.987,
+    "precision": 0.952,
     "recall": 1.0,
-    "f1": 0.994
+    "f1": 0.975
    },
    "evidence_kinds": {
     "tp": 250,
-    "fp": 2,
+    "fp": 9,
     "fn": 0,
-    "precision": 0.992,
+    "precision": 0.965,
     "recall": 1.0,
-    "f1": 0.996
+    "f1": 0.982
    },
    "project_technologies": {
     "tp": 26,
@@ -80,11 +80,11 @@
    "kinds": {
     "certification": {
      "tp": 2,
-     "fp": 0,
+     "fp": 1,
      "fn": 0,
-     "precision": 1.0,
+     "precision": 0.667,
      "recall": 1.0,
-     "f1": 1.0
+     "f1": 0.8
     },
     "coursework": {
      "tp": 7,
@@ -96,11 +96,11 @@
     },
     "employment": {
      "tp": 54,
-     "fp": 2,
+     "fp": 5,
      "fn": 0,
-     "precision": 0.964,
+     "precision": 0.915,
      "recall": 1.0,
-     "f1": 0.982
+     "f1": 0.956
     },
     "internship": {
      "tp": 8,
@@ -120,11 +120,11 @@
     },
     "listed": {
      "tp": 120,
-     "fp": 0,
+     "fp": 3,
      "fn": 0,
-     "precision": 1.0,
+     "precision": 0.976,
      "recall": 1.0,
-     "f1": 1.0
+     "f1": 0.988
     },
     "project": {
      "tp": 26,
@@ -160,8 +160,8 @@
     }
    },
    "quotes": {
-    "checked": 288,
-    "exact": 288
+    "checked": 296,
+    "exact": 296
    },
    "fields": {
     "certifications.status": {
@@ -285,9 +285,9 @@
      "rate": 1.0
     },
     "unrecognized_listed.kept": {
-     "correct": 8,
+     "correct": 5,
      "total": 8,
-     "rate": 1.0
+     "rate": 0.625
     }
    }
   },
@@ -302,12 +302,12 @@
    "R08": 0,
    "R09": 0,
    "R10": 1,
-   "R11": 0,
+   "R11": 1,
    "R12": 0,
-   "R13": 0,
+   "R13": 4,
    "R14": 0,
    "R15": 0,
-   "R16": 0,
+   "R16": 1,
    "R17": 1,
    "R18": 0,
    "R19": 0,
@@ -442,7 +442,7 @@
     },
     "missing_headings": {
      "outcome_ok": true,
-     "errors": 5
+     "errors": 6
     },
     "empty": {
      "outcome_ok": true,
@@ -500,19 +500,19 @@
     },
     "skills": {
      "tp": 55,
-     "fp": 1,
+     "fp": 3,
      "fn": 0,
-     "precision": 0.982,
+     "precision": 0.948,
      "recall": 1.0,
-     "f1": 0.991
+     "f1": 0.973
     },
     "evidence_kinds": {
      "tp": 88,
-     "fp": 1,
+     "fp": 3,
      "fn": 0,
-     "precision": 0.989,
+     "precision": 0.967,
      "recall": 1.0,
-     "f1": 0.994
+     "f1": 0.983
     },
     "project_technologies": {
      "tp": 10,
@@ -533,11 +533,11 @@
     "kinds": {
      "certification": {
       "tp": 1,
-      "fp": 0,
+      "fp": 1,
       "fn": 0,
-      "precision": 1.0,
+      "precision": 0.5,
       "recall": 1.0,
-      "f1": 1.0
+      "f1": 0.667
      },
      "coursework": {
       "tp": 3,
@@ -549,11 +549,11 @@
      },
      "employment": {
       "tp": 25,
-      "fp": 1,
+      "fp": 2,
       "fn": 0,
-      "precision": 0.962,
+      "precision": 0.926,
       "recall": 1.0,
-      "f1": 0.98
+      "f1": 0.962
      },
      "listed": {
       "tp": 44,
@@ -589,8 +589,8 @@
      }
     },
     "quotes": {
-     "checked": 92,
-     "exact": 92
+     "checked": 95,
+     "exact": 95
     },
     "fields": {
      "certifications.status": {
@@ -722,7 +722,46 @@
     "resume": "R10",
     "area": "skills",
     "unexpected": [
-     "Active Directory"
+     "Active Directory",
+     "CISSP"
+    ]
+   },
+   {
+    "resume": "R11",
+    "area": "skills",
+    "unexpected": [
+     "Teaching"
+    ]
+   },
+   {
+    "resume": "R13",
+    "area": "skills",
+    "unexpected": [
+     "Customer Service",
+     "Scheduling",
+     "Team Leadership"
+    ]
+   },
+   {
+    "resume": "R13",
+    "area": "unrecognized_listed",
+    "missed": "Customer service"
+   },
+   {
+    "resume": "R13",
+    "area": "unrecognized_listed",
+    "missed": "Scheduling"
+   },
+   {
+    "resume": "R13",
+    "area": "unrecognized_listed",
+    "missed": "Team leadership"
+   },
+   {
+    "resume": "R16",
+    "area": "skills",
+    "unexpected": [
+     "WordPress"
     ]
    },
    {
@@ -739,7 +778,8 @@
     "resume": "R10",
     "area": "skills",
     "unexpected": [
-     "Active Directory"
+     "Active Directory",
+     "CISSP"
     ]
    },
    {
@@ -786,6 +826,13 @@
      "skills"
     ],
     "got": []
+   },
+   {
+    "resume": "R11",
+    "area": "skills",
+    "unexpected": [
+     "Teaching"
+    ]
    }
   ]
  },
@@ -837,19 +884,19 @@
    },
    "skills": {
     "tp": 63,
-    "fp": 0,
+    "fp": 4,
     "fn": 0,
-    "precision": 1.0,
+    "precision": 0.94,
     "recall": 1.0,
-    "f1": 1.0
+    "f1": 0.969
    },
    "evidence_kinds": {
     "tp": 103,
-    "fp": 0,
+    "fp": 4,
     "fn": 0,
-    "precision": 1.0,
+    "precision": 0.963,
     "recall": 1.0,
-    "f1": 1.0
+    "f1": 0.981
    },
    "project_technologies": {
     "tp": 5,
@@ -870,11 +917,11 @@
    "kinds": {
     "certification": {
      "tp": 1,
-     "fp": 0,
+     "fp": 1,
      "fn": 0,
-     "precision": 1.0,
+     "precision": 0.5,
      "recall": 1.0,
-     "f1": 1.0
+     "f1": 0.667
     },
     "coursework": {
      "tp": 4,
@@ -910,11 +957,11 @@
     },
     "listed": {
      "tp": 50,
-     "fp": 0,
+     "fp": 2,
      "fn": 0,
-     "precision": 1.0,
+     "precision": 0.962,
      "recall": 1.0,
-     "f1": 1.0
+     "f1": 0.98
     },
     "project": {
      "tp": 5,
@@ -942,11 +989,11 @@
     },
     "teaching": {
      "tp": 3,
-     "fp": 0,
+     "fp": 1,
      "fn": 0,
-     "precision": 1.0,
+     "precision": 0.75,
      "recall": 1.0,
-     "f1": 1.0
+     "f1": 0.857
     },
     "volunteer": {
      "tp": 2,
@@ -958,8 +1005,8 @@
     }
    },
    "quotes": {
-    "checked": 117,
-    "exact": 117
+    "checked": 122,
+    "exact": 122
    },
    "fields": {
     "certifications.status": {
@@ -1078,21 +1125,21 @@
      "rate": 1.0
     },
     "unrecognized_listed.kept": {
-     "correct": 8,
+     "correct": 6,
      "total": 8,
-     "rate": 1.0
+     "rate": 0.75
     }
    }
   },
   "errors_per_resume": {
-   "T01": 0,
+   "T01": 1,
    "T02": 0,
    "T03": 0,
-   "T04": 0,
+   "T04": 2,
    "T05": 0,
-   "T06": 0,
+   "T06": 1,
    "T07": 0,
-   "T08": 0,
+   "T08": 2,
    "T09": 0,
    "T10": 0,
    "T11": 0,
@@ -1211,7 +1258,7 @@
     },
     "two_column": {
      "outcome_ok": true,
-     "errors": 0
+     "errors": 1
     },
     "multi_page": {
      "outcome_ok": true,
@@ -1285,19 +1332,19 @@
     },
     "skills": {
      "tp": 37,
-     "fp": 0,
+     "fp": 1,
      "fn": 0,
-     "precision": 1.0,
+     "precision": 0.974,
      "recall": 1.0,
-     "f1": 1.0
+     "f1": 0.987
     },
     "evidence_kinds": {
      "tp": 64,
-     "fp": 0,
+     "fp": 1,
      "fn": 0,
-     "precision": 1.0,
+     "precision": 0.985,
      "recall": 1.0,
-     "f1": 1.0
+     "f1": 0.992
     },
     "project_technologies": {
      "tp": 3,
@@ -1366,16 +1413,16 @@
      },
      "teaching": {
       "tp": 3,
-      "fp": 0,
+      "fp": 1,
       "fn": 0,
-      "precision": 1.0,
+      "precision": 0.75,
       "recall": 1.0,
-      "f1": 1.0
+      "f1": 0.857
      }
     },
     "quotes": {
-     "checked": 66,
-     "exact": 66
+     "checked": 67,
+     "exact": 67
     },
     "fields": {
      "certifications.status": {
@@ -1507,9 +1554,55 @@
     }
    ]
   },
-  "errors": [],
+  "errors": [
+   {
+    "resume": "T01",
+    "area": "skills",
+    "unexpected": [
+     "Tutoring"
+    ]
+   },
+   {
+    "resume": "T04",
+    "area": "skills",
+    "unexpected": [
+     "Electronic Health Records"
+    ]
+   },
+   {
+    "resume": "T04",
+    "area": "unrecognized_listed",
+    "missed": "Electronic health records"
+   },
+   {
+    "resume": "T06",
+    "area": "skills",
+    "unexpected": [
+     "CompTIA Security+"
+    ]
+   },
+   {
+    "resume": "T08",
+    "area": "skills",
+    "unexpected": [
+     "Scheduling"
+    ]
+   },
+   {
+    "resume": "T08",
+    "area": "unrecognized_listed",
+    "missed": "Scheduling"
+   }
+  ],
   "case_errors": [],
   "pdf_errors": [
+   {
+    "resume": "T01",
+    "area": "skills",
+    "unexpected": [
+     "Tutoring"
+    ]
+   },
    {
     "resume": "T03",
     "area": "section",
