@@ -532,6 +532,15 @@
   color: var(--color-text-secondary);
 }
 
+/* Phase 3G.1: with the "Excluded from matching" pill the row has one more
+   item than the grid has columns; the summary used to fall into the chevron
+   column, widen it and push the skill name to the middle of the row. */
+@media (min-width: 768px) {
+  .evidence-skill-toggle:has(.support-excluded) {
+    grid-template-columns: auto minmax(0, max-content) auto auto minmax(0, 1fr);
+  }
+}
+
 .evidence-item-actions {
   display: flex;
   flex-wrap: wrap;
