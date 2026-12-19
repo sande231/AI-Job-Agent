@@ -12,7 +12,9 @@ npm run lint      # oxlint
 npm run build     # also catches import and syntax errors
 ```
 
-Results at the end of Phase 3G (2026-12-19): backend 1713 passed and 0
+Results at the end of Phase 3G.2 (2026-12-19): backend 1963 passed and 0
+xfailed; frontend 505 passed; lint has no warnings; the build succeeds
+with no size warning. (End of Phase 3G.1: 1854 passed, 498 passed. End of Phase 3G: 1713 passed and 0
 xfailed; frontend 487 passed; lint has no warnings; the build succeeds
 with no size warning. (End of Phase 3F: 1564 passed, 475 passed. End of Phase 3E: 1495 passed, 459 passed. End of Phase 3D: 1414 passed, 444 passed. End of Phase 3C.1: 1320 passed, 428 passed. End of Phase 3C: 1159 passed, 417 passed. End of Phase 3B: 1032 passed, 406 passed. End of Phase 3A: 875 passed and 8 xfailed, 390 passed.
 End of Phase 2G.1: 866 passed, 390 passed.)
@@ -126,6 +128,39 @@ Screenshots for Phase 3D:
   and the harness.
 - Setup: temporary databases, a fake AI that only records, and outbound
   connections blocked.
+
+Phase 3G.2 added:
+
+- `backend/test_phase3g2_matching.py` (53): the senses of scheduling
+  (positive, negative and ambiguous lines; other skills on a negative line
+  still count), vendor aliases ("Microsoft Excel"), what stated years are of
+  (general / area / named skill), related-area work transferable and never
+  verified (IT support vs security, marketing with Excel vs data analysis,
+  teaching vs software engineering, office administration vs accounting
+  and healthcare administration), coursework never a certification, thin
+  profiles (review label, unshown skills not missing, years unknown not
+  below, hints), unknowns in kinds, the guidance sentence, and an AI next
+  step that repeats a requirement's learning advice.
+- `backend/test_phase3g2_ai_limits.py` (48): the installed SDK on a mock
+  transport - `max_output_tokens` in every feature's serialized request,
+  server-only configuration within a range, and truncated
+  (`max_output_tokens`), filtered, failed and half-JSON answers: never
+  used, nothing saved, never retried; an earlier insight kept.
+- `backend/test_phase3g2_evaluation.py` (now 8): the frozen data, the
+  decision, the attempts and the held-out run hash-pinned; the dev results
+  reproduced; results made with rules 3g.2 kept as `*_rules_3g2.json`.
+- `frontend/src/phase3g2.test.js` (6) and one test in `phase3g1.test.js`:
+  the guidance sentence, unknown groups (with the fallback for an older
+  backend), the one combined material warning, required/optional AI items,
+  profile hints, and the output-limit error text.
+- Changed assertions (each marked "Phase 3G.2 (changed assertion)" in the
+  code; nothing was removed):
+  - FC09's technical label `strong` -> `good`;
+  - the insight's accepted count 7 -> 6 (the repeated Docker step);
+  - the rules version `3g.2` -> `3g.3`, in three files;
+  - three frontend source checks now look for `materialWarningText` and
+    `item.kind.text`.
+- Browser checks: `~/AI-Job-Agent-review/phase3g2-screenshots-2026-12-19-1504/`.
 
 Phase 3G.1 added:
 

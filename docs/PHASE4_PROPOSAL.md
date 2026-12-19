@@ -1,0 +1,92 @@
+# Phase 4 proposal: advanced job discovery (not started)
+
+**Status: a proposal for review. Nothing here is implemented.** Phase 4
+starts only after the user approves it. The scope, the sources and every
+outside connection need that approval first.
+
+## 1. Where discovery stands after Phase 3
+
+- **One live source.** The Adzuna search API (`services/job_discovery_service.py`) is
+  called only when the person starts a search, with their own keys. Up to
+  `MAX_SEARCHES` keyword searches run per discovery, plus a built-in set of
+  sample internships for trying the app without keys.
+- **Duplicates within one discovery run** are removed by a normalized URL
+  (query and fragment dropped, lower case) and a title/company/location
+  identity (`job_identity`). Before a job is saved, the app checks whether
+  the same title, company and location are already saved
+  (`discovered_job_exists`); the database has no unique constraint on the
+  URL.
+- **Freshness** is whatever the source reports (`search_details.created`).
+  Nothing checks later whether a saved posting is still open.
+- **Matching and ranking** (Phase 3) are local and need no AI: requirement
+  extraction, evidence-based matching, D4 ranking and flexible or strict
+  preferences.
+- **Scale.** The Discover list at 5,000 jobs is a 16 MB payload and takes
+  about 1 s warm, with no pagination (Phase 3G.1 measurement).
+
+## 2. Goals
+
+1. **Multiple authorized sources.** Only official APIs or feeds whose
+   terms allow this use, each turned on by the person with their own
+   credentials. No scraping of sites that forbid it. No logging in as the
+   person anywhere.
+2. **Duplicate detection across sources.** The same posting from two
+   sources, or reposted with a new URL, is shown once, with every source
+   listed.
+3. **Freshness.** How old a posting is, when it was last seen, and a
+   cautious "may be closed" state. Never a claim that a job is open.
+4. **Source reliability.** A per-source record of what was observed:
+   missing descriptions, broken links, reposting, and the warning signs
+   already checked locally (Phase 3B posting checks). Shown as facts, not
+   as a trust score.
+5. **Search improvements.** Searches built from the person's career areas
+   and evidence (not only keywords), saved searches, and a paged Discover
+   list.
+
+## 3. Proposed steps (each with its own tests and review)
+
+| Step | What | Notes |
+|---|---|---|
+| 4A | **Source adapter interface** and a fake source for tests; Adzuna moved behind it unchanged | No new outside connection. Frozen fixtures of source responses |
+| 4B | **Duplicate detection**: normalized URL, canonical company names, title normalization, description similarity (local shingles / MinHash), and a frozen hand-labelled duplicate set with a written decision rule | Measured precision and recall of "same posting"; merging never deletes a saved job or a person's notes or status |
+| 4C | **Freshness**: first seen, last seen, the source's own date, "may be closed" after N days unseen or a link check the person starts | No background crawling without consent; a link check is one request per posting, on request |
+| 4D | **Source reliability facts**: per-source counts of incomplete postings, broken links, reposts and posting-check warnings | Facts with counts, no opaque score; the person can hide a source |
+| 4E | **Additional sources**, one at a time, each with its terms reviewed and approved by the user first: for example official job-board APIs or employers' public applicant-tracking feeds that permit it | Each source is off until the person adds its credentials or turns it on |
+| 4F | **Search and scale**: searches from career areas and evidence, saved searches, a paged Discover list (server-side order and filters), and a 5,000-job budget | The ranking order (D4) is unchanged unless a frozen evaluation shows otherwise |
+
+## 4. Rules carried over from Phase 3
+
+- Synthetic data and fake sources in every test; outbound network blocked
+  in tests.
+- No automatic outside requests on page load. Every search or link check
+  is started by the person.
+- No AI call is needed for discovery, duplicates, freshness or
+  reliability.
+- The user's statuses, notes and documents are never changed by a merge or
+  a source change.
+- The evaluation is frozen before rules are written, judged on development
+  data, and given one held-out run. The same-author caveat is stated.
+- Never present a freshness or reliability fact as a guarantee. Never
+  infer eligibility or personal circumstances.
+
+## 5. Decisions needed before Phase 4
+
+1. Which sources, if any beyond Adzuna, and who reviews their terms.
+2. Whether a person-started link check (one request per posting) is
+   acceptable.
+3. Whether duplicate merging may hide a posting by default, or only group
+   it.
+4. The scale target (for example 5,000 or 20,000 saved jobs) and the
+   acceptable response time.
+5. Whether the Phase 3G.2 open items (the RC15 thin-profile behaviour,
+   career areas from titles only, removing the 410 stubs after checking
+   logs) come first.
+
+## 6. Out of scope for Phase 4 (unless asked)
+
+- Submitting applications, contacting employers or recruiters, or sending
+  email.
+- Scraping sites whose terms forbid it, or using the person's accounts on
+  job sites.
+- Paid AI evaluation (a separate, approved plan:
+  `docs/PHASE3G1_REAL_MODEL_PLAN.md`).

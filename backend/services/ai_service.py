@@ -229,7 +229,7 @@ AI_TIMEOUT_SECONDS = {
 # request (the Responses API's max_output_tokens). For a reasoning model
 # such as gpt-5 the cap counts reasoning tokens as well as the visible
 # answer, so each limit leaves room above the visible answer's expected
-# size (docs/PHASE3G2_TOKEN_LIMITS.md explains each number). An answer cut
+# size (docs/PHASE3G2_CORRECTIONS.md section 6 explains each number). An answer cut
 # off at the limit is reported and never used or retried. Each limit can
 # be changed on the server only, with AI_MAX_OUTPUT_TOKENS_<FEATURE>
 # (for example AI_MAX_OUTPUT_TOKENS_CAREER_INSIGHTS=6000), within

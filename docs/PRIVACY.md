@@ -269,6 +269,18 @@ Tested on the serialized request body for every feature
 The same limit as before applies: these tests show what this app sends,
 not what a provider does with it.
 
+## Output limits (Phase 3G.2)
+
+- Every AI request carries a server-side output-token cap
+  (`max_output_tokens`). The caps are set on the server only and are
+  listed in `docs/PHASE3G2_CORRECTIONS.md`, section 6.
+- An answer cut off at the cap, or stopped early for another reason, is
+  not used, saves nothing and is not retried. The message says the
+  provider may still count it as a used request.
+- What is sent and never sent is unchanged. Confirmation, consent keys,
+  duplicate-request protection and time limits are unchanged and are
+  tested next to the caps (`backend/test_phase3g2_ai_limits.py`).
+
 ## How Phase 2G checked this
 
 Checked with synthetic data, a fake AI and outbound network blocked:

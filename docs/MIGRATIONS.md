@@ -187,6 +187,21 @@ the end of Phase 3E. For every schema the test checks that:
 - The consent key from the confirmation preview is not stored in the
   database.
 
+## Phase 3G.2: no schema change
+
+- No table or column was added, changed or removed.
+- Saved local matches move from rules `3g.2` to `3g.3`. They are
+  recomputed when read, and nothing is rewritten at start-up. The
+  populated upgrade tests now expect `3g.3`.
+- Saved AI career insights record the matching rules they were written
+  with. After the upgrade, an insight written under `3g.2` is shown as
+  outdated (the existing Phase 3F behaviour). It is kept, and nothing is
+  regenerated automatically.
+- The insight check rules stay `3g.2`. The one change there (a next step
+  that only repeats a requirement's learning advice is not shown twice)
+  applies to new answers only. A version bump would have marked every
+  saved insight outdated for a display-only change.
+
 ## Rules for new migrations
 
 - Add; don't change or remove. Never drop or rename a column that an

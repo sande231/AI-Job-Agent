@@ -56,11 +56,14 @@ they must be read from the provider's pricing page on the day of the run.
   characters per token that is about 600-700 input tokens per request
   before the instructions. Stage 0 replaces this with exact counts.
 - Output is the unknown part. The server rejects an insight answer longer
-  than 24,000 characters, but **no output-token limit is sent to the model
-  today**, and a reasoning model can bill reasoning tokens that never
-  appear in the answer. Before any run, a per-feature output cap
-  (`max_output_tokens`) should be added and approved as its own change;
-  then the worst case per request is known: input tokens + the cap.
+  than 24,000 characters, and a reasoning model can bill reasoning tokens
+  that never appear in the answer.
+- **Phase 3G.2 update:** a per-feature output cap (`max_output_tokens`) is
+  now sent with every request. It was added as its own change (`0023a23`;
+  the reasons for each number are in `docs/PHASE3G2_CORRECTIONS.md`,
+  section 6): career insights 6,000, a cover letter 8,000. So the worst
+  case per request is known: input tokens + the cap. An answer cut off at
+  the cap is reported and never used or retried.
 - Budget formula, filled in on the day:
   `worst case = requests x (measured input tokens + output cap)`.
 
@@ -137,7 +140,8 @@ Stop the whole run, send nothing more, and report:
 1. Running a paid evaluation at all.
 2. The model (`gpt-5` as configured, or another).
 3. The request count (stage 1: 24; stage 2: 12 more) and the token budget.
-4. The output-token cap change (section 5), as a separate code change.
+4. The output-token caps (section 5): implemented in Phase 3G.2; approve
+   the numbers, or change them through server configuration, before a run.
 5. The dollar cap, chosen by you from the current price page, and the
    provider-side limit, set by you.
 6. Who runs it: the key is yours, so you would start the run yourself.

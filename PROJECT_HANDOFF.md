@@ -1,22 +1,32 @@
 # AI Job Agent — Project Handoff
 
-> **Status (2026-12-19): Phase 3G is complete** on `phase2-ui-redesign`.
-> Phase 3G covered reliability, evidence accuracy and the final Phase 3
-> review.
+> **Status (2026-12-19): Phase 3 is closed (Phase 3G.2 complete)** on
+> `phase2-ui-redesign`. Phase 3G.2 made the final matching corrections:
+> - the senses of scheduling;
+> - experience accuracy;
+> - incomplete profiles;
+> - the screenshot fixes;
+> - output-token limits.
+>
 > - It is local only (not pushed, not merged) and waits for the user's
 >   review.
-> - Phase 4 has NOT started.
+> - **Phase 4 has NOT started** (a proposal only:
+>   `docs/PHASE4_PROPOSAL.md`).
 > - `main` and `origin/main` are still `55ef9ab`.
 > - The real database fingerprint is unchanged (`ef8938cc34fe9533`).
-> - See the "Phase 3G" section at the end, `docs/PHASE3G_RELIABILITY.md`
->   and `docs/PHASE3G_EVALUATION.md`.
+> - See the "Phase 3G.2" section at the end,
+>   `docs/PHASE3G2_CORRECTIONS.md` and `docs/PHASE3G2_EVALUATION.md`.
 >
 > Remaining, in order:
-> 1. **User review of Phase 3G:**
->    - `~/AI-Job-Agent-review/phase3g-screenshots-2026-12-19-0055/gallery.html`
->    - `~/AI-Job-Agent-review/PHASE3G_FINAL_REPORT.txt`
-> 2. **Phase 4, only after approval.** See the open decisions at the end
->    of the Phase 3G section.
+> 1. **User review of Phase 3G.2 and the Phase 3 closure:**
+>    - `~/AI-Job-Agent-review/PHASE3_FINAL_REPORT.txt`
+>    - `~/AI-Job-Agent-review/phase3g2-screenshots-2026-12-19-1504/gallery.html`
+> 2. **Decide on the RC15 held-out drop** (thin profile, years unknown
+>    rather than below). See `docs/PHASE3G2_EVALUATION.md` section 4.
+> 3. **Phase 4, only after approval.**
+
+> Earlier status (2026-12-19): Phase 3G and Phase 3G.1 were completed and
+> approved, subject to the Phase 3G.2 corrections.
 
 > Earlier status (2026-12-18): Phase 3F (AI career insights, job
 > explanations, flexible and strict preferences) was completed and
@@ -3936,3 +3946,76 @@ Open decisions and known limitations:
 - **Same author** for rules, data, labels and probes; mocked AI only.
 - **Not tested** on real phones, with a screen reader, or in Safari or
   Firefox.
+
+
+## Phase 3G.2 (2026-12-19): final matching corrections and Phase 3 closure
+
+The user approved Phase 3G.1, subject to focused corrections, and asked for
+Phase 3G.2 only (no Phase 4). Details are in:
+- `docs/PHASE3G2_CORRECTIONS.md`: what changed, the output caps and their
+  reasons, the compatibility risk, and the changed assertions;
+- `docs/PHASE3G2_EVALUATION.md`: attempts, decision, held-out, and label
+  disagreements;
+- `~/AI-Job-Agent-review/PHASE3_FINAL_REPORT.txt`: Phase 3A-3G.2 in one
+  place;
+- `docs/PHASE4_PROPOSAL.md`: a proposal, not started.
+
+Steps (local commits; the start was `d7905e5`):
+
+- [x] 1. Backup `…20261219-142729.before-phase3g2.bundle` (verified).
+- [x] 2. Frozen before any change (`3554aa1`): 18 synthetic candidates x
+  40 postings for the three Phase 3G.1 held-out failures, hand labels
+  (ambiguous skills, months by area), the decision rule (8 checks), and the
+  Phase 3G.1 engine's dev results recorded first.
+- [x] 3. Output-token caps (`0023a23`): `max_output_tokens` per feature,
+  configured on the server only; an answer cut off or stopped early is not
+  used, saved or retried.
+- [x] 4. Matching rules 3g.3 and the screenshot fixes (`071adba`):
+  - the senses of scheduling;
+  - vendor aliases;
+  - what stated years are of;
+  - related-area work transferable, never verified;
+  - Strong needs confirmed experience;
+  - thin profiles (unknown, not missing; hints);
+  - unknowns in kinds;
+  - the guidance sentence;
+  - one material warning;
+  - required and optional AI items;
+  - repeated next steps hidden.
+- [x] 5. Decision on dev (`bdca215`), with all 8 checks passing: keep.
+  - false skill matches 26 -> 0;
+  - incorrect experience claims 7 -> 1;
+  - skill precision 0.883 -> 1.000, recall 0.850 -> 0.963;
+  - nDCG@10 0.855 -> 0.899.
+- [x] 6. Held-out, run once:
+  - false matches 13 -> 0;
+  - incorrect experience 2 -> 0;
+  - nDCG@10 0.875 -> 0.873, P@5 0.40 -> 0.45, MRR 0.854 -> 0.885;
+  - **RC15 -0.232**, over the dev limit: reported, not tuned.
+- [x] 7. Two wording fixes found in the before/after screenshots
+  (`3429e51`, `e070666`):
+  - time in a role of unclear kind is no longer called time "in this
+    area";
+  - a single unshown skill is named in the singular.
+  Every evaluation reproduces exactly.
+- [x] 8. Docs, screenshots
+  (`~/AI-Job-Agent-review/phase3g2-screenshots-2026-12-19-1504/`), the
+  Phase 3 final report, the Phase 4 proposal, and the final bundle.
+
+Open decisions and known limitations:
+
+- **RC15 / HC08** (thin profiles): with no work history, postings asking
+  for years are no longer pushed down. Keep this, or go back to "below"
+  for that case?
+- **Career areas from job titles only** (RC11/RJ40: a clinic front desk
+  is shown as related, not verified).
+- **Label disagreements, labels unchanged**: HC20 interview scheduling is
+  legitimate; RC01/RJ29 is 35 vs 36 months.
+- **Retired endpoints (410)**: external callers have not been ruled out;
+  check access logs before removing the routes for good.
+- **Output caps** are reasoned estimates; reasoning-token use is
+  unmeasured (it needs an approved paid run).
+- **SEO heading patch** still a proposal (failed the Phase 3G.1 rule).
+- **Same author** for rules, data and labels; mocked AI only; no real
+  phones, screen reader, Safari or Firefox.
+
