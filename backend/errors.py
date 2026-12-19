@@ -128,6 +128,29 @@ def ai_service_timeout():
     return ServiceTimeoutError(AI_TIMEOUT_MESSAGE, code="ai_service_timeout")
 
 
+# Phase 3G.2: an answer cut off at the server's output-token limit (or
+# stopped early by the provider) is never used and never retried.
+AI_OUTPUT_LIMIT_MESSAGE = (
+    "The AI's answer reached this feature's output limit and was cut off, so "
+    "it was not used and nothing was saved. It was not retried automatically. "
+    "The provider may still count it as a used request - check your AI "
+    "account's usage page. Trying again is a new request."
+)
+AI_INCOMPLETE_MESSAGE = (
+    "The AI service stopped its answer before it was complete, so it was not "
+    "used and nothing was saved. It was not retried automatically. The "
+    "provider may still count it as a used request."
+)
+
+
+class AIOutputLimitError(ExternalServiceError):
+    code = "ai_output_limit"
+
+
+class AIResponseIncompleteError(ExternalServiceError):
+    code = "ai_response_incomplete"
+
+
 class ServiceNotConfiguredError(ApiError):
     status_code = 503
     code = "service_not_configured"

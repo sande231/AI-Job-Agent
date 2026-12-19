@@ -8,7 +8,8 @@ from dotenv import load_dotenv
 import openai
 from openai import OpenAI
 
-from errors import ServiceNotConfiguredError
+from errors import (AI_INCOMPLETE_MESSAGE, AI_OUTPUT_LIMIT_MESSAGE, AIOutputLimitError, AIResponseIncompleteError,
+                    ServiceNotConfiguredError)
 from services.privacy import redact_personal_details
 
 
@@ -222,6 +223,63 @@ AI_TIMEOUT_SECONDS = {
     "profile_summary": 60,
     "career_insights": 90,
 }
+
+
+# Phase 3G.2: a server-side cap on output tokens for each feature's one
+# request (the Responses API's max_output_tokens). For a reasoning model
+# such as gpt-5 the cap counts reasoning tokens as well as the visible
+# answer, so each limit leaves room above the visible answer's expected
+# size (docs/PHASE3G2_TOKEN_LIMITS.md explains each number). An answer cut
+# off at the limit is reported and never used or retried. Each limit can
+# be changed on the server only, with AI_MAX_OUTPUT_TOKENS_<FEATURE>
+# (for example AI_MAX_OUTPUT_TOKENS_CAREER_INSIGHTS=6000), within
+# AI_MAX_OUTPUT_TOKENS_RANGE; anything else keeps the default.
+AI_MAX_OUTPUT_TOKENS = {
+    "match_analysis": 6000,          # retired endpoint; the frozen Phase 3A baseline only
+    "application_materials": 8000,   # a one-page cover letter + resume tips as JSON
+    "form_answers": 8000,            # several short application answers as JSON
+    "interview_questions": 6000,     # a list of practice questions as JSON
+    "thank_you_note": 3000,          # one short note
+    "profile_summary": 3000,         # two to four sentences
+    "career_insights": 6000,         # the structured insight sections (schema-bound)
+}
+AI_MAX_OUTPUT_TOKENS_RANGE = (512, 32000)
+
+
+def max_output_tokens(feature):
+    """The output-token cap for one feature's request (server configuration only)."""
+    default = AI_MAX_OUTPUT_TOKENS[feature]
+    raw = os.environ.get(f"AI_MAX_OUTPUT_TOKENS_{feature.upper()}")
+    if raw is None:
+        return default
+    try:
+        value = int(str(raw).strip())
+    except ValueError:
+        logger.warning("Ignoring AI_MAX_OUTPUT_TOKENS_%s: not a whole number", feature.upper())
+        return default
+    low, high = AI_MAX_OUTPUT_TOKENS_RANGE
+    if not low <= value <= high:
+        logger.warning("Ignoring AI_MAX_OUTPUT_TOKENS_%s: outside %s-%s", feature.upper(), low, high)
+        return default
+    return value
+
+
+def finished_text(response):
+    """
+    The answer's text, or an error when the answer is not complete: cut off
+    at the output limit (AIOutputLimitError) or stopped early for another
+    reason (AIResponseIncompleteError). Never retried.
+    """
+    status = getattr(response, "status", None)
+    if status == "incomplete":
+        details = getattr(response, "incomplete_details", None)
+        reason = details.get("reason") if isinstance(details, dict) else getattr(details, "reason", None)
+        if reason == "max_output_tokens":
+            raise AIOutputLimitError(AI_OUTPUT_LIMIT_MESSAGE)
+        raise AIResponseIncompleteError(AI_INCOMPLETE_MESSAGE)
+    if status in ("failed", "cancelled"):
+        raise AIResponseIncompleteError(AI_INCOMPLETE_MESSAGE)
+    return getattr(response, "output_text", None)
 
 
 def build_client(api_key, **options):
@@ -554,6 +612,7 @@ def analyze_resume_and_job(
 
     response = client_for("match_analysis").responses.create(
         model=AI_MODEL,
+        max_output_tokens=max_output_tokens("match_analysis"),
         instructions=ANALYSIS_INSTRUCTIONS,
         input=message,
         text={"format": {
@@ -565,7 +624,7 @@ def analyze_resume_and_job(
         store=False,
     )
 
-    result = clean_analysis(_parse_json_object(response.output_text))
+    result = clean_analysis(_parse_json_object(finished_text(response)))
 
     if result["analysis_failed"]:
         return result
@@ -636,11 +695,12 @@ Return ONLY valid JSON using exactly this structure:
 
     response = client_for("application_materials").responses.create(
         model=AI_MODEL,
+        max_output_tokens=max_output_tokens("application_materials"),
         input=prompt,
         store=False,
     )
 
-    ai_text = response.output_text
+    ai_text = finished_text(response)
 
     result = _parse_json_object(ai_text)
 
@@ -734,11 +794,12 @@ Return ONLY valid JSON using exactly this structure:
 
     response = client_for("form_answers").responses.create(
         model=AI_MODEL,
+        max_output_tokens=max_output_tokens("form_answers"),
         input=prompt,
         store=False,
     )
 
-    ai_text = response.output_text
+    ai_text = finished_text(response)
 
     # The prompt asks the AI to follow the rules, but the server
     # enforces them: every answer goes through the safety filter.
@@ -858,11 +919,12 @@ Return ONLY valid JSON using exactly this structure:
 
     response = client_for("interview_questions").responses.create(
         model=AI_MODEL,
+        max_output_tokens=max_output_tokens("interview_questions"),
         input=prompt,
         store=False,
     )
 
-    result = _parse_json_object(response.output_text)
+    result = _parse_json_object(finished_text(response))
 
     if result is None or not isinstance(result.get("questions"), list):
         return {"questions": [], "error": "AI returned an invalid JSON response."}
@@ -906,11 +968,12 @@ Return ONLY valid JSON using exactly this structure:
 
     response = client_for("thank_you_note").responses.create(
         model=AI_MODEL,
+        max_output_tokens=max_output_tokens("thank_you_note"),
         input=prompt,
         store=False,
     )
 
-    result = _parse_json_object(response.output_text)
+    result = _parse_json_object(finished_text(response))
 
     if result is None or not isinstance(result.get("body"), str) or not result["body"].strip():
         return {"subject": "", "body": "", "error": "AI returned an invalid JSON response."}
@@ -969,11 +1032,12 @@ Return ONLY valid JSON using exactly this structure:
 
     response = client_for("profile_summary").responses.create(
         model=AI_MODEL,
+        max_output_tokens=max_output_tokens("profile_summary"),
         input=prompt,
         store=False,
     )
 
-    result = _parse_json_object(response.output_text)
+    result = _parse_json_object(finished_text(response))
 
     if result is None or not isinstance(result.get("summary"), str) or not result["summary"].strip():
         return {"summary": "", "error": "AI returned an invalid JSON response."}
@@ -1069,6 +1133,7 @@ def generate_career_insights(payload):
     message = untrusted_data_message("Write career insights for this candidate and this one job posting.", payload)
     response = client.responses.create(
         model=AI_MODEL,
+        max_output_tokens=max_output_tokens("career_insights"),
         instructions=CAREER_INSIGHTS_INSTRUCTIONS,
         input=message,
         text={"format": {"type": "json_schema", "name": "career_insights", "schema": CAREER_INSIGHTS_SCHEMA,
@@ -1076,5 +1141,5 @@ def generate_career_insights(payload):
         store=False,
     )
     model = getattr(response, "model", None)
-    return _parse_json_object(getattr(response, "output_text", None)), (
+    return _parse_json_object(finished_text(response)), (
         model if isinstance(model, str) and model.strip() else AI_MODEL)
