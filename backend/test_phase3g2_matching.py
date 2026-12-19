@@ -283,6 +283,12 @@ def test_a_thin_profile_lists_what_would_improve_the_comparison():
     assert not any("lack" in h.lower() for h in hints)
 
 
+def test_one_unshown_skill_is_named_in_the_singular():
+    posting = job("Logistics Coordinator", "Requirements:\n- Scheduling\n- Excel", location="Baltimore, MD")
+    hints = run(profile(**THIN), posting)["profile_hints"]
+    assert "If you have Scheduling, add it to your skills or resume. It is not assumed missing" in hints[0]
+
+
 def test_a_thin_profile_without_work_history_shows_no_experience_gap():
     posting = job("Logistics Coordinator", "Requirements:\n- 2+ years of logistics experience\n- Scheduling\n- Excel",
                   location="Baltimore, MD")

@@ -1553,7 +1553,10 @@ def _profile_hints(candidate, experience, req_results, thin):
     if not thin:
         return hints
     unknown = [r["text"] for r in req_results if r["outcome"] == "none"]
-    if unknown:
+    if len(unknown) == 1:
+        hints.append(f"If you have {unknown[0]}, add it to your skills or resume. It is not assumed missing - your "
+                     "profile does not show it yet.")
+    elif unknown:
         hints.append(f"Add the ones you have to your skills or resume: {_join_names(unknown[:3], 'and')}"
                      f"{' (and others the posting names)' if len(unknown) > 3 else ''}. None is assumed missing - "
                      "your profile does not show them yet.")
