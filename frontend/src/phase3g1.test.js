@@ -128,3 +128,20 @@ test("3G.1: the scope is stated where the choices are made and on Privacy & Data
   assert.match(evidence, /and\s+every AI feature, use this evidence without the items you ignored/);
   assert.match(evidence, /also taken out of everything sent to the AI/);
 });
+
+test("3G.1: years met only with related work or unclear roles show 'Experience needs confirmation'", async () => {
+  const { experienceDurations, checkRows, EXPERIENCE_CONFIRM_TEXT } = await import("./localMatch.js");
+  assert.equal(EXPERIENCE_CONFIRM_TEXT, "Experience needs confirmation");
+  assert.deepEqual(experienceDurations({ verified_months: 14, transferable_months: 62, unclear_area_months: 0, unclear_records: 1 }), [
+    "Verified in this kind of work: 1 year 2 months",
+    "Related work (the employer decides if it counts): 5 years 2 months",
+    "1 role has unclear dates",
+  ]);
+  assert.deepEqual(experienceDurations(null), []);
+  const rows = checkRows({ experience: { status: "transferable", text: "The posting asks for 3+ years.", needs_confirmation: true, durations: { verified_months: 0, transferable_months: 40 } } });
+  assert.equal(rows[0].needsConfirmation, true);
+  assert.match(rows[0].durations[0], /^Related work/);
+  const source = read("./components/discover/JobListItem.jsx");
+  assert.match(source, /match\?\.experienceNeedsConfirmation && !filtered && !match\.excluded/);
+  assert.match(read("./components/discover/LocalMatch.jsx"), /row\.needsConfirmation/);
+});

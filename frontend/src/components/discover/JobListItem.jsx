@@ -1,7 +1,7 @@
-import { AlertTriangle, EyeOff, Filter, History } from "lucide-react";
+import { AlertTriangle, EyeOff, Filter, History, Info } from "lucide-react";
 
 import { isSavedTab, postingAge, stateCategory } from "../../discovery";
-import { excludedText, filteredText, matchSummaryText } from "../../localMatch";
+import { EXPERIENCE_CONFIRM_TEXT, excludedText, filteredText, matchSummaryText } from "../../localMatch";
 import StatusBadge from "../ui/StatusBadge";
 import CompanyMark from "./CompanyMark";
 
@@ -68,6 +68,11 @@ function JobListItem({ job, selected, onSelect, onKeyDown, now }) {
             </span>
           )}
           {coverage && <span className="job-row-coverage">{coverage}</span>}
+          {match?.experienceNeedsConfirmation && !filtered && !match.excluded && (
+            <span className="job-row-confirm">
+              <Info size={13} aria-hidden="true" /> {EXPERIENCE_CONFIRM_TEXT}
+            </span>
+          )}
           {filtered ? (
             <span className="job-row-conflict is-excluded">
               <Filter size={13} aria-hidden="true" />

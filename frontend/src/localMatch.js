@@ -164,6 +164,8 @@ export function localMatchOf(raw) {
     guidance: match.guidance && typeof match.guidance === "object" ? match.guidance : null,
     softMismatches: list(match.soft_preference_mismatches).map((key) => PREFERENCE_NAME[key] || key),
     needsReview: count(match.review) > 0,
+    // Phase 3G.1: the years are met only with related work or roles whose kind or dates are unclear.
+    experienceNeedsConfirmation: match.experience_needs_confirmation === true,
     reasons: list(match.reasons).map(text).filter(Boolean),
     locationNote: text(match.location_note),
     eligibilityTopics: list(match.eligibility_topics),
@@ -276,6 +278,28 @@ export function requirementGroups(raw) {
 
 const EDUCATION_TOPICS = { degree: "Degree", field: "Field of study", graduation: "Graduation", gpa: "GPA", returning: "Returning to school" };
 
+function monthsText(months) {
+  const years = Math.floor(months / 12);
+  const rest = months % 12;
+  const parts = [];
+  if (years) parts.push(`${years} year${years === 1 ? "" : "s"}`);
+  if (rest) parts.push(`${rest} month${rest === 1 ? "" : "s"}`);
+  return parts.join(" ") || "none";
+}
+
+// Phase 3G.1: verified, related and unclear durations, kept apart.
+export function experienceDurations(durations) {
+  if (!durations || typeof durations !== "object") return [];
+  const lines = [];
+  if (count(durations.verified_months)) lines.push(`Verified in this kind of work: ${monthsText(count(durations.verified_months))}`);
+  if (count(durations.transferable_months)) lines.push(`Related work (the employer decides if it counts): ${monthsText(count(durations.transferable_months))}`);
+  if (count(durations.unclear_area_months)) lines.push(`Roles whose kind of work is unclear: ${monthsText(count(durations.unclear_area_months))}`);
+  if (count(durations.unclear_records)) lines.push(`${count(durations.unclear_records)} role${count(durations.unclear_records) === 1 ? " has" : "s have"} unclear dates`);
+  return lines;
+}
+
+export const EXPERIENCE_CONFIRM_TEXT = "Experience needs confirmation";
+
 // The other checks of a details response, as plain rows.
 export function checkRows(raw) {
   const rows = [];
@@ -285,7 +309,16 @@ export function checkRows(raw) {
 
   if (career) rows.push({ key: "career", name: "Career area", status: career.status, text: text(career.text) || CAREER_TEXT[career.status] || "" });
   if (level) rows.push({ key: "level", name: "Job level", status: level.status, text: text(level.text) });
-  if (experience) rows.push({ key: "experience", name: "Experience", status: experience.status, text: text(experience.text) });
+  if (experience) {
+    rows.push({
+      key: "experience",
+      name: "Experience",
+      status: experience.status,
+      text: text(experience.text),
+      needsConfirmation: experience.needs_confirmation === true,
+      durations: experienceDurations(experience.durations),
+    });
+  }
   for (const [index, item] of list(raw?.education).entries()) {
     rows.push({ key: `education-${index}`, name: EDUCATION_TOPICS[item?.topic] || "Education", status: item?.status, text: text(item?.text) });
   }

@@ -3,6 +3,7 @@ import { AlertTriangle, EyeOff, Filter, Info, MapPin, Quote } from "lucide-react
 
 import { eligibilityTopic } from "../../analysis";
 import {
+  EXPERIENCE_CONFIRM_TEXT,
   MATCH_LABELS,
   checkRows,
   excludedText,
@@ -224,7 +225,21 @@ function LocalMatch({ job, onOpenProfile }) {
             {checks.map((row) => (
               <div key={row.key}>
                 <dt>{row.name}</dt>
-                <dd>{row.text}</dd>
+                <dd>
+                  {row.needsConfirmation && (
+                    <span className="outcome-pill tone-info lm-confirm">
+                      <Info size={12} aria-hidden="true" /> {EXPERIENCE_CONFIRM_TEXT}
+                    </span>
+                  )}
+                  {row.text}
+                  {row.durations?.length > 0 && (
+                    <ul className="lm-durations">
+                      {row.durations.map((line) => (
+                        <li key={line}>{line}</li>
+                      ))}
+                    </ul>
+                  )}
+                </dd>
               </div>
             ))}
           </dl>
