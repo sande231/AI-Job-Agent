@@ -36,7 +36,13 @@ export function InsightContent({ content }) {
                       </span>
                     </p>
                   )}
-                  {item.advice && <p className="ci-advice">{item.advice}</p>}
+                  {item.advice && (
+                    <p className="ci-advice">
+                      {/* Phase 3G.1: verified facts, posting requirements, AI suggestions and learning opportunities kept apart. */}
+                      <span className="ci-kind">{section.key === "preferred_to_review" || section.key === "next_steps" ? "AI suggestion · learning opportunity" : "AI suggestion"}</span>{" "}
+                      {item.advice}
+                    </p>
+                  )}
                   {item.evidence.length === 0 && item.facts.length > 0 && (
                     <p className="ci-facts">
                       <ShieldCheck size={13} aria-hidden="true" />
@@ -47,7 +53,8 @@ export function InsightContent({ content }) {
                   )}
                   {item.requirements.length > 0 && (
                     <p className="ci-reqs">
-                      <span className="ci-facts-label">Posting:</span> {item.requirements.join(", ")}
+                      <span className="ci-facts-label">{section.key === "preferred_to_review" ? "Posting (preferred, optional):" : "Posting requirement:"}</span>{" "}
+                      {item.requirements.join(", ")}
                     </p>
                   )}
                 </li>

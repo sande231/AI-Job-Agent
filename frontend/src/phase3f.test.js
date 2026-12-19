@@ -172,7 +172,8 @@ test("3F: insights show advice apart from the facts this app assembled, and list
   assert.deepEqual(fit.facts, ["Course Planner (Academic project): PostgreSQL, Python, Flask"]);
   const html = text(renderToHtml(InsightsModule.InsightContent, { content }));
   assert.match(html, /From your profile: Course Planner/);
-  assert.match(html, /Posting: Python, PostgreSQL/);
+  // Phase 3G.1: "Posting:" became "Posting requirement:" (facts, posting requirements and AI suggestions labelled apart).
+  assert.match(html, /Posting requirement: Python, PostgreSQL/);
   const summary = rejectedSummary(content);
   assert.equal(summary.count, 1);
   assert.match(summary.text, /1 suggestion was left out/);

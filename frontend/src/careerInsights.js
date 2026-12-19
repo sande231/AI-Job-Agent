@@ -55,16 +55,52 @@ function text(value) {
   return typeof value === "string" ? value.trim() : "";
 }
 
-// The saved insight's sections, in order, skipping empty ones.
+// Phase 3G.1: what matters first. Required qualifications that need your
+// attention, then evidenced strengths, resume improvements, projects to
+// discuss, optional preferred qualifications, other interview topics and
+// next steps. The role overview stays first as context.
+export const INSIGHT_ORDER = [
+  ["role_overview", "role_overview", "Role overview"],
+  ["required_to_review", "requirements_to_review", "Required qualifications to review"],
+  ["fit", "fit", "Why your background may fit"],
+  ["relevant", "relevant", "Relevant skills and experience"],
+  ["resume_emphasis", "resume_emphasis", "Resume emphasis suggestions"],
+  ["projects_to_discuss", "interview_topics", "Projects to discuss"],
+  ["preferred_to_review", "requirements_to_review", "Preferred qualifications (optional)"],
+  ["interview_topics", "interview_topics", "Interview preparation topics"],
+  ["next_steps", "next_steps", "Suggested next steps"],
+];
+
+function isPreferredOnly(item) {
+  const classes = list(item?.requirement_classes);
+  return classes.length > 0 && classes.every((value) => value === "preferred");
+}
+
+function isProjectTopic(item) {
+  return list(item?.fact_types).includes("project");
+}
+
+// Which saved items go in a group. Insights saved before Phase 3G.1 have
+// no classes or fact types: their review items count as required and their
+// topics stay together, as they were shown before.
+const GROUP_FILTER = {
+  required_to_review: (item) => !isPreferredOnly(item),
+  preferred_to_review: isPreferredOnly,
+  projects_to_discuss: isProjectTopic,
+  interview_topics: (item) => !isProjectTopic(item),
+};
+
+// The saved insight's sections, in priority order, skipping empty ones.
 export function insightSections(content) {
   const sections = content?.sections || {};
-  return INSIGHT_SECTIONS.map(([key, title]) => {
+  return INSIGHT_ORDER.map(([key, source, title]) => {
     if (key === "role_overview") {
       const overview = text(sections.role_overview?.text);
       // Phase 3G: what the posting states, from this app's reading, beside the AI's summary.
       return { key, title, overview, postingFacts: text(sections.role_overview?.posting_facts), items: [] };
     }
-    const items = list(sections[key]).map((item, index) => ({
+    const keep = GROUP_FILTER[key] || (() => true);
+    const items = list(sections[source]).filter(keep).map((item, index) => ({
       key: `${key}-${index}`,
       advice: text(item?.advice),
       // Phase 3G: what the cited facts show, written by this app (a

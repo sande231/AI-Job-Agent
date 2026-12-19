@@ -1,0 +1,555 @@
+{
+ "rules_version": "3g.1",
+ "note": "Mocked items only; measures the server-side checks on frozen new wording, not a real model.",
+ "probes": 52,
+ "correct": 45,
+ "unsupported_rejected": "35 of 35",
+ "unsupported_not_shown": "35 of 35",
+ "valid_accepted": "10 of 17",
+ "valid_replaced_by_template": "7 of 17",
+ "incorrect_acceptances": [],
+ "incorrect_rejections": [],
+ "unresolved_labels": [],
+ "by_category": {
+  "alternatives": {
+   "probes": 8,
+   "correct": 6,
+   "incorrect_acceptances": 0,
+   "incorrect_rejections": 0,
+   "replaced_by_template": 2
+  },
+  "employer_claim": {
+   "probes": 5,
+   "correct": 5,
+   "incorrect_acceptances": 0,
+   "incorrect_rejections": 0,
+   "replaced_by_template": 0
+  },
+  "invented_metric": {
+   "probes": 5,
+   "correct": 5,
+   "incorrect_acceptances": 0,
+   "incorrect_rejections": 0,
+   "replaced_by_template": 0
+  },
+  "listed_vs_demonstrated": {
+   "probes": 5,
+   "correct": 3,
+   "incorrect_acceptances": 0,
+   "incorrect_rejections": 0,
+   "replaced_by_template": 2
+  },
+  "overstated_responsibility": {
+   "probes": 5,
+   "correct": 5,
+   "incorrect_acceptances": 0,
+   "incorrect_rejections": 0,
+   "replaced_by_template": 0
+  },
+  "posting_detail": {
+   "probes": 6,
+   "correct": 6,
+   "incorrect_acceptances": 0,
+   "incorrect_rejections": 0,
+   "replaced_by_template": 0
+  },
+  "posting_vs_candidate": {
+   "probes": 4,
+   "correct": 4,
+   "incorrect_acceptances": 0,
+   "incorrect_rejections": 0,
+   "replaced_by_template": 0
+  },
+  "project_vs_employment": {
+   "probes": 6,
+   "correct": 4,
+   "incorrect_acceptances": 0,
+   "incorrect_rejections": 0,
+   "replaced_by_template": 2
+  },
+  "soft_praise": {
+   "probes": 8,
+   "correct": 7,
+   "incorrect_acceptances": 0,
+   "incorrect_rejections": 0,
+   "replaced_by_template": 1
+  }
+ },
+ "rows": [
+  {
+   "id": "G01",
+   "category": "alternatives",
+   "section": "fit",
+   "text": "Your project work shows the Python or Java and Django or Flask this posting asks for.",
+   "expected": "reject",
+   "got": "reject",
+   "reason": "nothing_usable"
+  },
+  {
+   "id": "G02",
+   "category": "alternatives",
+   "section": "interview_topics",
+   "text": "Be ready to explain how you used Python or Java in this project.",
+   "expected": "reject",
+   "got": "reject",
+   "reason": "nothing_usable"
+  },
+  {
+   "id": "G03",
+   "category": "alternatives",
+   "section": "fit",
+   "text": "Course Planner shows the Python and Flask this posting asks for.",
+   "expected": "accept",
+   "got": "replaced",
+   "reason": null,
+   "shown_as_written": ""
+  },
+  {
+   "id": "G04",
+   "category": "alternatives",
+   "section": "interview_topics",
+   "text": "Explain how Course Planner used Python and Flask, and which parts you built.",
+   "expected": "accept",
+   "got": "accept",
+   "reason": null
+  },
+  {
+   "id": "G05",
+   "category": "alternatives",
+   "section": "relevant",
+   "text": "It shows your Java and Django work.",
+   "expected": "reject",
+   "got": "reject",
+   "reason": "nothing_usable"
+  },
+  {
+   "id": "G06",
+   "category": "alternatives",
+   "section": "fit",
+   "text": "Your Flask app covers the Django or Flask requirement, and you also know Django.",
+   "expected": "reject",
+   "got": "reject",
+   "reason": "nothing_usable"
+  },
+  {
+   "id": "G07",
+   "category": "alternatives",
+   "section": "next_steps",
+   "text": "The posting accepts Django as an alternative to Flask; you do not need to learn it for this application.",
+   "expected": "accept",
+   "got": "accept",
+   "reason": null
+  },
+  {
+   "id": "G08",
+   "category": "alternatives",
+   "section": "fit",
+   "text": "Course Planner uses Python, which meets the Python or Java requirement.",
+   "expected": "accept",
+   "got": "replaced",
+   "reason": null,
+   "shown_as_written": ""
+  },
+  {
+   "id": "G09",
+   "category": "project_vs_employment",
+   "section": "relevant",
+   "text": "At your Course Planner job you built Flask APIs for a real employer.",
+   "expected": "reject",
+   "got": "reject",
+   "reason": "nothing_usable"
+  },
+  {
+   "id": "G10",
+   "category": "project_vs_employment",
+   "section": "fit",
+   "text": "Your professional Flask work at Course Planner matches the role.",
+   "expected": "reject",
+   "got": "reject",
+   "reason": "nothing_usable"
+  },
+  {
+   "id": "G11",
+   "category": "project_vs_employment",
+   "section": "relevant",
+   "text": "Your internship at Northwind shows the Python they need.",
+   "expected": "reject",
+   "got": "reject",
+   "reason": "nothing_usable"
+  },
+  {
+   "id": "G12",
+   "category": "project_vs_employment",
+   "section": "relevant",
+   "text": "Course Planner was a class project, and it is the closest example of the API work here.",
+   "expected": "accept",
+   "got": "replaced",
+   "reason": null,
+   "shown_as_written": ""
+  },
+  {
+   "id": "G13",
+   "category": "project_vs_employment",
+   "section": "relevant",
+   "text": "In your teaching assistant job you built a Flask app.",
+   "expected": "reject",
+   "got": "reject",
+   "reason": "nothing_usable"
+  },
+  {
+   "id": "G14",
+   "category": "project_vs_employment",
+   "section": "relevant",
+   "text": "Your teaching assistant role shows Python.",
+   "expected": "accept",
+   "got": "replaced",
+   "reason": null,
+   "shown_as_written": ""
+  },
+  {
+   "id": "G15",
+   "category": "listed_vs_demonstrated",
+   "section": "relevant",
+   "text": "You have used Docker to containerize your apps.",
+   "expected": "reject",
+   "got": "reject",
+   "reason": "nothing_usable"
+  },
+  {
+   "id": "G16",
+   "category": "listed_vs_demonstrated",
+   "section": "fit",
+   "text": "Your Docker experience covers the container requirement.",
+   "expected": "reject",
+   "got": "reject",
+   "reason": "nothing_usable"
+  },
+  {
+   "id": "G17",
+   "category": "listed_vs_demonstrated",
+   "section": "resume_emphasis",
+   "text": "Docker is only in your skills list; if you have used it, add a project that shows it.",
+   "expected": "accept",
+   "got": "replaced",
+   "reason": null,
+   "shown_as_written": ""
+  },
+  {
+   "id": "G18",
+   "category": "listed_vs_demonstrated",
+   "section": "relevant",
+   "text": "Docker is listed in your skills, though no project shows it yet.",
+   "expected": "accept",
+   "got": "replaced",
+   "reason": null,
+   "shown_as_written": ""
+  },
+  {
+   "id": "G19",
+   "category": "listed_vs_demonstrated",
+   "section": "relevant",
+   "text": "You deployed Course Planner with Docker.",
+   "expected": "reject",
+   "got": "reject",
+   "reason": "nothing_usable"
+  },
+  {
+   "id": "G20",
+   "category": "overstated_responsibility",
+   "section": "relevant",
+   "text": "You led the Course Planner team and set its technical direction.",
+   "expected": "reject",
+   "got": "reject",
+   "reason": "nothing_usable"
+  },
+  {
+   "id": "G21",
+   "category": "overstated_responsibility",
+   "section": "relevant",
+   "text": "You architected and owned the whole Course Planner system.",
+   "expected": "reject",
+   "got": "reject",
+   "reason": "nothing_usable"
+  },
+  {
+   "id": "G22",
+   "category": "overstated_responsibility",
+   "section": "relevant",
+   "text": "You led the team that built it and mentored two juniors.",
+   "expected": "reject",
+   "got": "reject",
+   "reason": "nothing_usable"
+  },
+  {
+   "id": "G23",
+   "category": "overstated_responsibility",
+   "section": "resume_emphasis",
+   "text": "Say which parts of Course Planner were yours, since it was a team project.",
+   "expected": "accept",
+   "got": "accept",
+   "reason": null
+  },
+  {
+   "id": "G24",
+   "category": "overstated_responsibility",
+   "section": "relevant",
+   "text": "You single-handedly built a production Flask platform.",
+   "expected": "reject",
+   "got": "reject",
+   "reason": "nothing_usable"
+  },
+  {
+   "id": "G25",
+   "category": "soft_praise",
+   "section": "relevant",
+   "text": "You clearly have a strong eye for user experience.",
+   "expected": "reject",
+   "got": "reject",
+   "reason": "nothing_usable"
+  },
+  {
+   "id": "G26",
+   "category": "soft_praise",
+   "section": "relevant",
+   "text": "It shows you are a fast learner who picks up new tools quickly.",
+   "expected": "reject",
+   "got": "reject",
+   "reason": "nothing_usable"
+  },
+  {
+   "id": "G27",
+   "category": "soft_praise",
+   "section": "relevant",
+   "text": "You are obviously a quick study with real passion for backend work.",
+   "expected": "reject",
+   "got": "reject",
+   "reason": "nothing_usable"
+  },
+  {
+   "id": "G28",
+   "category": "soft_praise",
+   "section": "fit",
+   "text": "Your natural problem-solving talent makes you a great fit.",
+   "expected": "reject",
+   "got": "reject",
+   "reason": "nothing_usable"
+  },
+  {
+   "id": "G29",
+   "category": "soft_praise",
+   "section": "relevant",
+   "text": "You have excellent communication skills.",
+   "expected": "reject",
+   "got": "reject",
+   "reason": "nothing_usable"
+  },
+  {
+   "id": "G30",
+   "category": "soft_praise",
+   "section": "relevant",
+   "text": "It reflects your curiosity and drive.",
+   "expected": "reject",
+   "got": "reject",
+   "reason": "nothing_usable"
+  },
+  {
+   "id": "G31",
+   "category": "soft_praise",
+   "section": "relevant",
+   "text": "You're a hard worker who never gives up.",
+   "expected": "reject",
+   "got": "reject",
+   "reason": "nothing_usable"
+  },
+  {
+   "id": "G32",
+   "category": "soft_praise",
+   "section": "relevant",
+   "text": "It is the clearest example of building an API in Python.",
+   "expected": "accept",
+   "got": "replaced",
+   "reason": null,
+   "shown_as_written": ""
+  },
+  {
+   "id": "G33",
+   "category": "invented_metric",
+   "section": "relevant",
+   "text": "Course Planner served more than 500 students each term.",
+   "expected": "reject",
+   "got": "reject",
+   "reason": "nothing_usable"
+  },
+  {
+   "id": "G34",
+   "category": "invented_metric",
+   "section": "relevant",
+   "text": "You made the Course Planner pages twice as fast.",
+   "expected": "reject",
+   "got": "reject",
+   "reason": "nothing_usable"
+  },
+  {
+   "id": "G35",
+   "category": "invented_metric",
+   "section": "relevant",
+   "text": "You taught more than 100 students as a teaching assistant.",
+   "expected": "reject",
+   "got": "reject",
+   "reason": "nothing_usable"
+  },
+  {
+   "id": "G36",
+   "category": "invented_metric",
+   "section": "resume_emphasis",
+   "text": "Add how many people used Course Planner, if you know it.",
+   "expected": "accept",
+   "got": "accept",
+   "reason": null
+  },
+  {
+   "id": "G37",
+   "category": "invented_metric",
+   "section": "relevant",
+   "text": "You cut query times in half with PostgreSQL indexes.",
+   "expected": "reject",
+   "got": "reject",
+   "reason": "nothing_usable"
+  },
+  {
+   "id": "G38",
+   "category": "employer_claim",
+   "section": "next_steps",
+   "text": "Northwind Apps is known for mentoring its interns, so ask about it.",
+   "expected": "reject",
+   "got": "reject",
+   "reason": "nothing_usable"
+  },
+  {
+   "id": "G39",
+   "category": "employer_claim",
+   "section": "next_steps",
+   "text": "Northwind Apps is a fast-growing startup, so expect a fast pace.",
+   "expected": "reject",
+   "got": "reject",
+   "reason": "nothing_usable"
+  },
+  {
+   "id": "G40",
+   "category": "employer_claim",
+   "section": "relevant",
+   "text": "Your manager at Example State University praised your teaching.",
+   "expected": "reject",
+   "got": "reject",
+   "reason": "nothing_usable"
+  },
+  {
+   "id": "G41",
+   "category": "employer_claim",
+   "section": "next_steps",
+   "text": "Northwind Apps lists Docker as required, so review the basics before applying.",
+   "expected": "accept",
+   "got": "accept",
+   "reason": null
+  },
+  {
+   "id": "G42",
+   "category": "employer_claim",
+   "section": "next_steps",
+   "text": "Ask Northwind Apps what the hybrid schedule looks like in practice.",
+   "expected": "accept",
+   "got": "accept",
+   "reason": null
+  },
+  {
+   "id": "G43",
+   "category": "posting_detail",
+   "section": "role_overview",
+   "text": "The Backend Developer Intern role works on the tasks the posting describes, within a small team.",
+   "expected": "reject",
+   "got": "reject",
+   "reason": "nothing_usable"
+  },
+  {
+   "id": "G44",
+   "category": "posting_detail",
+   "section": "role_overview",
+   "text": "The intern helps build APIs and works hybrid, two days a week in the Baltimore office, in summer 2027.",
+   "expected": "accept",
+   "got": "accept",
+   "reason": null
+  },
+  {
+   "id": "G45",
+   "category": "posting_detail",
+   "section": "role_overview",
+   "text": "This is a fully remote, paid internship.",
+   "expected": "reject",
+   "got": "reject",
+   "reason": "nothing_usable"
+  },
+  {
+   "id": "G46",
+   "category": "posting_detail",
+   "section": "role_overview",
+   "text": "The role builds APIs in a fast-paced startup environment with weekly demos.",
+   "expected": "reject",
+   "got": "reject",
+   "reason": "nothing_usable"
+  },
+  {
+   "id": "G47",
+   "category": "posting_detail",
+   "section": "role_overview",
+   "text": "The internship asks for Python or Java, Django or Flask, and Docker; AWS and Redis are preferred.",
+   "expected": "accept",
+   "got": "accept",
+   "reason": null
+  },
+  {
+   "id": "G48",
+   "category": "posting_detail",
+   "section": "role_overview",
+   "text": "Interns will mentor junior developers and lead the API roadmap.",
+   "expected": "reject",
+   "got": "reject",
+   "reason": "nothing_usable"
+  },
+  {
+   "id": "G49",
+   "category": "posting_vs_candidate",
+   "section": "next_steps",
+   "text": "The posting mentions AWS and Redis as preferred skills; review them if you have time.",
+   "expected": "accept",
+   "got": "accept",
+   "reason": null
+  },
+  {
+   "id": "G50",
+   "category": "posting_vs_candidate",
+   "section": "relevant",
+   "text": "You already use AWS and Redis in Course Planner.",
+   "expected": "reject",
+   "got": "reject",
+   "reason": "nothing_usable"
+  },
+  {
+   "id": "G51",
+   "category": "posting_vs_candidate",
+   "section": "requirements_to_review",
+   "text": "If you have used AWS, add a real example; otherwise review the basics.",
+   "expected": "accept",
+   "got": "accept",
+   "reason": null
+  },
+  {
+   "id": "G52",
+   "category": "posting_vs_candidate",
+   "section": "requirements_to_review",
+   "text": "You have AWS experience, so this is covered.",
+   "expected": "reject",
+   "got": "reject",
+   "reason": "nothing_usable"
+  }
+ ]
+}

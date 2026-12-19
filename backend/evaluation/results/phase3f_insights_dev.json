@@ -1,6 +1,6 @@
 {
  "split": "dev",
- "rules_version": "3g.1",
+ "rules_version": "3g.2",
  "note": "Mocked answers only; measures the server-side checks, not a real model.",
  "metrics": {
   "cases": 46,

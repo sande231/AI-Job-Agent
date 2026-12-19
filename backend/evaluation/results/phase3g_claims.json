@@ -1,22 +1,22 @@
 {
- "rules_version": "3g.1",
+ "rules_version": "3g.2",
  "note": "Mocked items only; measures the server-side checks on frozen new wording, not a real model.",
  "probes": 52,
- "correct": 45,
+ "correct": 49,
  "unsupported_rejected": "35 of 35",
  "unsupported_not_shown": "35 of 35",
- "valid_accepted": "10 of 17",
- "valid_replaced_by_template": "7 of 17",
+ "valid_accepted": "14 of 17",
+ "valid_replaced_by_template": "3 of 17",
  "incorrect_acceptances": [],
  "incorrect_rejections": [],
  "unresolved_labels": [],
  "by_category": {
   "alternatives": {
    "probes": 8,
-   "correct": 6,
+   "correct": 8,
    "incorrect_acceptances": 0,
    "incorrect_rejections": 0,
-   "replaced_by_template": 2
+   "replaced_by_template": 0
   },
   "employer_claim": {
    "probes": 5,
@@ -34,10 +34,10 @@
   },
   "listed_vs_demonstrated": {
    "probes": 5,
-   "correct": 3,
+   "correct": 4,
    "incorrect_acceptances": 0,
    "incorrect_rejections": 0,
-   "replaced_by_template": 2
+   "replaced_by_template": 1
   },
   "overstated_responsibility": {
    "probes": 5,
@@ -62,10 +62,10 @@
   },
   "project_vs_employment": {
    "probes": 6,
-   "correct": 4,
+   "correct": 5,
    "incorrect_acceptances": 0,
    "incorrect_rejections": 0,
-   "replaced_by_template": 2
+   "replaced_by_template": 1
   },
   "soft_praise": {
    "probes": 8,
@@ -100,9 +100,8 @@
    "section": "fit",
    "text": "Course Planner shows the Python and Flask this posting asks for.",
    "expected": "accept",
-   "got": "replaced",
-   "reason": null,
-   "shown_as_written": ""
+   "got": "accept",
+   "reason": null
   },
   {
    "id": "G04",
@@ -146,9 +145,8 @@
    "section": "fit",
    "text": "Course Planner uses Python, which meets the Python or Java requirement.",
    "expected": "accept",
-   "got": "replaced",
-   "reason": null,
-   "shown_as_written": ""
+   "got": "accept",
+   "reason": null
   },
   {
    "id": "G09",
@@ -202,9 +200,8 @@
    "section": "relevant",
    "text": "Your teaching assistant role shows Python.",
    "expected": "accept",
-   "got": "replaced",
-   "reason": null,
-   "shown_as_written": ""
+   "got": "accept",
+   "reason": null
   },
   {
    "id": "G15",
@@ -240,9 +237,8 @@
    "section": "relevant",
    "text": "Docker is listed in your skills, though no project shows it yet.",
    "expected": "accept",
-   "got": "replaced",
-   "reason": null,
-   "shown_as_written": ""
+   "got": "accept",
+   "reason": null
   },
   {
    "id": "G19",

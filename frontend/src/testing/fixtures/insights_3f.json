@@ -22,13 +22,13 @@
    "requests": 1,
    "consent_key": "9382aa75363375c4c7a0"
   },
-  "rules_version": "3g.1"
+  "rules_version": "3g.2"
  },
  "available": {
   "state": "available",
   "insight": {
    "content": {
-    "rules_version": "3g.1",
+    "rules_version": "3g.2",
     "sections": {
      "role_overview": {
       "text": "The role builds internal tools with a small team and presents the work to students and staff.",
@@ -53,7 +53,14 @@
         "Python: met through Python - Course Planner (Academic project)",
         "PostgreSQL: met through PostgreSQL - Course Planner (Academic project)"
        ],
-       "statements_replaced": 1
+       "statements_replaced": 1,
+       "requirement_classes": [
+        "required",
+        "required"
+       ],
+       "fact_types": [
+        "project"
+       ]
       }
      ],
      "relevant": [
@@ -72,7 +79,13 @@
        "evidence": [
         "Python: met through Python - Course Planner (Academic project)"
        ],
-       "statements_replaced": 1
+       "statements_replaced": 1,
+       "requirement_classes": [
+        "required"
+       ],
+       "fact_types": [
+        "project"
+       ]
       }
      ],
      "requirements_to_review": [
@@ -85,7 +98,11 @@
        ],
        "requirement_results": [
         "none"
-       ]
+       ],
+       "requirement_classes": [
+        "required"
+       ],
+       "fact_types": []
       }
      ],
      "resume_emphasis": [
@@ -100,7 +117,11 @@
        "evidence": [
         "Course Planner (Academic project) shows PostgreSQL, Python, Flask"
        ],
-       "statements_replaced": 0
+       "statements_replaced": 0,
+       "requirement_classes": [],
+       "fact_types": [
+        "project"
+       ]
       }
      ],
      "interview_topics": [
@@ -115,6 +136,12 @@
        ],
        "requirement_results": [
         "supported"
+       ],
+       "requirement_classes": [
+        "required"
+       ],
+       "fact_types": [
+        "project"
        ]
       }
      ],
@@ -124,7 +151,9 @@
        "advice": "Review the basics of Docker before applying.",
        "facts": [],
        "requirements": [],
-       "requirement_results": []
+       "requirement_results": [],
+       "requirement_classes": [],
+       "fact_types": []
       }
      ]
     },
@@ -174,7 +203,7 @@
    "requests": 1,
    "consent_key": "9382aa75363375c4c7a0"
   },
-  "rules_version": "3g.1",
+  "rules_version": "3g.2",
   "reused": false,
   "requests_made": 1
  },
@@ -182,7 +211,7 @@
   "state": "outdated",
   "insight": {
    "content": {
-    "rules_version": "3g.1",
+    "rules_version": "3g.2",
     "sections": {
      "role_overview": {
       "text": "The role builds internal tools with a small team and presents the work to students and staff.",
@@ -207,7 +236,14 @@
         "Python: met through Python - Course Planner (Academic project)",
         "PostgreSQL: met through PostgreSQL - Course Planner (Academic project)"
        ],
-       "statements_replaced": 1
+       "statements_replaced": 1,
+       "requirement_classes": [
+        "required",
+        "required"
+       ],
+       "fact_types": [
+        "project"
+       ]
       }
      ],
      "relevant": [
@@ -226,7 +262,13 @@
        "evidence": [
         "Python: met through Python - Course Planner (Academic project)"
        ],
-       "statements_replaced": 1
+       "statements_replaced": 1,
+       "requirement_classes": [
+        "required"
+       ],
+       "fact_types": [
+        "project"
+       ]
       }
      ],
      "requirements_to_review": [
@@ -239,7 +281,11 @@
        ],
        "requirement_results": [
         "none"
-       ]
+       ],
+       "requirement_classes": [
+        "required"
+       ],
+       "fact_types": []
       }
      ],
      "resume_emphasis": [
@@ -254,7 +300,11 @@
        "evidence": [
         "Course Planner (Academic project) shows PostgreSQL, Python, Flask"
        ],
-       "statements_replaced": 0
+       "statements_replaced": 0,
+       "requirement_classes": [],
+       "fact_types": [
+        "project"
+       ]
       }
      ],
      "interview_topics": [
@@ -269,6 +319,12 @@
        ],
        "requirement_results": [
         "supported"
+       ],
+       "requirement_classes": [
+        "required"
+       ],
+       "fact_types": [
+        "project"
        ]
       }
      ],
@@ -278,7 +334,9 @@
        "advice": "Review the basics of Docker before applying.",
        "facts": [],
        "requirements": [],
-       "requirement_results": []
+       "requirement_results": [],
+       "requirement_classes": [],
+       "fact_types": []
       }
      ]
     },
@@ -330,7 +388,7 @@
    "requests": 1,
    "consent_key": "328e3dae6cdbe4885057"
   },
-  "rules_version": "3g.1"
+  "rules_version": "3g.2"
  },
  "unavailable": {
   "state": "unavailable",
@@ -355,6 +413,6 @@
    "requests": 1,
    "consent_key": "35b07e2cd8d9472fe6fb"
   },
-  "rules_version": "3g.1"
+  "rules_version": "3g.2"
  }
 }

@@ -145,3 +145,31 @@ test("3G.1: years met only with related work or unclear roles show 'Experience n
   assert.match(source, /match\?\.experienceNeedsConfirmation && !filtered && !match\.excluded/);
   assert.match(read("./components/discover/LocalMatch.jsx"), /row\.needsConfirmation/);
 });
+
+test("3G.1: insights in priority order - required to review first, preferred later as optional, projects to discuss apart", async () => {
+  const { insightSections } = await import("./careerInsights.js");
+  const content = {
+    sections: {
+      role_overview: { text: "Builds tools.", posting_facts: "" },
+      fit: [{ advice: "Explain Course Planner.", evidence: ["Python or Java: met through Python - Course Planner"], requirement_classes: ["required"], fact_types: ["project"] }],
+      requirements_to_review: [
+        { advice: "AWS is optional.", requirements: ["AWS"], requirement_classes: ["preferred"], fact_types: [] },
+        { advice: "Docker is required.", requirements: ["Docker"], requirement_classes: ["required"], fact_types: [] },
+      ],
+      interview_topics: [
+        { advice: "Walk through Course Planner.", requirement_classes: [], fact_types: ["project"] },
+        { advice: "Review REST basics.", requirement_classes: [], fact_types: [] },
+      ],
+      next_steps: [{ advice: "Build a small Docker image.", requirement_classes: [], fact_types: [] }],
+    },
+  };
+  const keys = insightSections(content).map((section) => section.key);
+  assert.deepEqual(keys, ["role_overview", "required_to_review", "fit", "projects_to_discuss", "preferred_to_review", "interview_topics", "next_steps"]);
+  const sections = Object.fromEntries(insightSections(content).map((section) => [section.key, section]));
+  assert.equal(sections.required_to_review.items[0].advice, "Docker is required.");
+  assert.equal(sections.preferred_to_review.title, "Preferred qualifications (optional)");
+  // Saved before Phase 3G.1 (no classes): every review item counts as required, topics stay together.
+  const old = insightSections({ sections: { requirements_to_review: [{ advice: "AWS." }], interview_topics: [{ advice: "A." }] } });
+  assert.deepEqual(old.map((section) => section.key), ["required_to_review", "interview_topics"]);
+  assert.match(read("./components/discover/CareerInsights.jsx"), /AI suggestion · learning opportunity/);
+});

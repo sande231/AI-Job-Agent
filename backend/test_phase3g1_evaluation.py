@@ -142,3 +142,17 @@ def test_phase3g1_dev_comparison_is_reproduced_exactly():
         "Phase 3G.1 dev results changed: rerun `venv/bin/python -m evaluation.phase3g1` and explain it in "
         "docs/PHASE3G1_EVALUATION.md (never after the held-out run to tune a rule)."
     )
+
+
+# The insight results made with the Phase 3G checks (insight rules 3g.1).
+RULES_3G1["results/phase3f_insights_dev_rules_3g1.json"] = "95ee924c97e4f4793b296c714a3bd66ce0c3fca2cb4426492593c4b94f993d4b"
+RULES_3G1["results/phase3g_claims_rules_3g1.json"] = "7fbcba2565c5ea20ea6e808c816e5fb29f715b724d50f2fd17665e193aedb55c"
+RULES_3G1["results/phase3g1_claims_before_changes.json"] = "b7e448b3772b604b0895ab0a25de50c1c47162c2ec1545795887d23063f84b8c"
+
+
+def test_phase3g1_claim_probe_results_are_reproduced_exactly():
+    import json
+
+    from evaluation import phase3g1_claims
+
+    assert json.loads(json.dumps(phase3g1_claims.run())) == json.loads(phase3g1_claims.RESULTS_PATH.read_text(encoding="utf-8"))

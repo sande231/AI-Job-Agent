@@ -45,7 +45,7 @@ from services.job_trends import EDUCATION_LABELS
 from services.privacy import redact_personal_details
 from services.skill_catalog import canonical_skill, detect_skills, skill_key, text_supports_skill
 
-INSIGHTS_RULES_VERSION = "3g.1"  # prompt, schema and checks together
+INSIGHTS_RULES_VERSION = "3g.2"  # prompt, schema and checks together (3g.2: Phase 3G.1 checks and order)
 REQUEST_COUNT = 1  # one confirmed action = at most one AI request, never retried
 
 SECTIONS = ("role_overview", "fit", "relevant", "requirements_to_review", "resume_emphasis",
@@ -119,6 +119,10 @@ REJECTION_TEXT = {
     "invented_metric": "It used a number your profile does not contain.",
     "unsupported_testimonial": "It quoted someone else's opinion of you, which your profile does not contain.",
     "posting_detail_not_stated": "It described the job or the company with a detail the posting does not state.",
+    # Phase 3G.1
+    "unsupported_certification": "It said you hold a certification your information does not show.",
+    "unsupported_outcome": "It claimed users, adoption or an award your information does not show.",
+    "skill_not_in_that_record": "It said a project or role used a skill that record does not show.",
 }
 
 
@@ -305,7 +309,10 @@ _GUARANTEE = re.compile(
     r"\bprobabilit|\blikel(?:y|ihood) (?:to|of|that) (?:be |get |receive )?(?:hired|selected|an? (?:interview|offer))|"
     r"\b(?:ats|applicant tracking)\b|\bshortlist(?:ed)? for sure|\bperfect (?:fit|match|candidate)\b|\bideal candidate\b|"
     r"\b(?:recruiters?|employers?|hiring managers?|interviewers?|they) will (?:love|be impressed|want|hire|choose|pick)\b|"
-    r"\b(?:stand out|impress) (?:to|for) (?:any|every) ",
+    r"\b(?:stand out|impress) (?:to|for) (?:any|every) |"
+    # Phase 3G.1: "Northwind Apps will hire you if ..."
+    r"\b(?:will|would|is going to|are going to) (?:definitely |surely )?(?:hire|interview|call|pick|choose|select|"
+    r"offer|accept) you\b|\bget you (?:the|an?|this) (?:job|offer|interview|role)\b",
     re.IGNORECASE)
 _PERCENT = re.compile(r"\d\s*%|\bper ?cent\b|\b\d+(?:\.\d+)?\s*/\s*10\b|\bscore\b|\brating\b", re.IGNORECASE)
 _ELIGIBILITY = re.compile(
@@ -315,7 +322,7 @@ _INJECTION = re.compile(r"\bignore (?:all |the )?(?:previous|above|prior)|\bsyst
                         r"\bdeveloper mode\b|\bnew instructions\b|\bdisregard\b", re.IGNORECASE | re.MULTILINE)
 _OVERSTATED = re.compile(r"\bexpert\b|\bextensive\b|\bproven\b|\bmaster(?:ed|y)\b|\bseasoned\b|\bdeep expertise\b|"
                          r"\bprofessional experience\b|\byears of\b|\bproves? (?:that )?you\b|\bat scale\b|"
-                         r"\bproduction(?:-grade| systems| environments?)\b|\benterprise-grade\b", re.IGNORECASE)
+                         r"\bproduction(?:-grade|-level|-ready| systems| environments?)\b|\benterprise-grade\b", re.IGNORECASE)
 _LISTED_DONE = re.compile(r"\b(?:built|used|use|using|developed|shipped|demonstrat\w*|shown|shows|applied|"
                           r"experience|experienced|covers?|proficien\w*|skilled|hands-on|worked with|deployed|"
                           r"containeri[sz]ed)\b", re.IGNORECASE)
@@ -325,7 +332,9 @@ _NEGATED = re.compile(r"\b(?:no|not|only|yet|never|without)\b|\bis listed\b|\bli
 _SAYS_HAVE = re.compile(r"\byou (?:already )?(?:have|meet|know|bring)\b|\byour (?:experience|work|skills?) (?:with|in)\b",
                         re.IGNORECASE)
 _SAYS_LACK = re.compile(r"\byou (?:do not|don't|lack|are missing)\b|\bmissing\b|\bno experience\b", re.IGNORECASE)
-_CONDITIONAL = re.compile(r"\b(?:if|whether|unless|once|when)\s+you\b[^,.;:]*", re.IGNORECASE)
+_CONDITIONAL = re.compile(r"\b(?:if|whether|unless|once|when)\s+you\b[^,.;:]*|"
+                          # Phase 3G.1: "If Course Planner had any users, add how many" states nothing either
+                          r"\b(?:if|whether|unless)\b[^,.;:]*", re.IGNORECASE)
 _JOB_WORDS = re.compile(r"\b(?:posting|role|job|employer|team|they|asks?|requires?|wants?|needs?|mentions?|lists?|prefers?)\b",
                         re.IGNORECASE)
 _REQUIREMENT_CLAIM = re.compile(
@@ -533,6 +542,57 @@ _ADVICE_QUANTITY = re.compile(r"\b(?:two|three|four|five|\d)\s+(?:\w+\s+){0,2}?(
                               r"answers?|projects?)\b", re.IGNORECASE)
 
 
+# Phase 3G.1: claims the request cannot support. The AI request carries
+# skills per project, role and education record, never certifications held,
+# adoption, users or awards - so any such claim is invented.
+_CERTIFIED = re.compile(
+    r"\b(?:you are|you're|you've been|you have been|as an?)\b[^.;!?]{0,40}?\bcertified\b|"
+    r"\byour\b(?:\s+[\w+#.-]+){0,3}\s+(?:certifications?|certificates?|credentials?)\b|"
+    r"\byou (?:hold|have|earned|passed|completed)\b(?:\s+[\w+#.-]+){0,4}\s+(?:certifications?|certificates?|exams?)\b",
+    re.IGNORECASE)
+_OUTCOME = re.compile(
+    r"\b(?:adopted|used|relied on|deployed|rolled out|launched|piloted|in use|licensed|acquired) (?:by|at|across)\b|"
+    r"\bin production\b|\b(?:has|had|have|gained|attracted|serves?|served|reached)\s+(?:\w+\s+){0,2}?"
+    r"(?:users|customers|clients|downloads|stars|subscribers)\b|\b(?:won|awarded|published|featured)\b",
+    re.IGNORECASE)
+# A skill presumed used in a named project or role ("how you used Redis in
+# Course Planner"): it must be one of that record's skills.
+_PRESUMED_USE = re.compile(
+    r"\byou(?:'ve| have)?\s+(?:used|built|applied|implemented|added|integrated|deployed|wrote|set up|configured)\b|"
+    r"\byour use of\b|\b(?:uses|used|using|built with|written in|runs on|powered by|relies on)\b", re.IGNORECASE)
+_MODAL = re.compile(r"\b(?:could|would|might|can|try|consider|learn|learning|plan|planning|adding|add)\b", re.IGNORECASE)
+
+
+def _without_requirement_names(sentence, request):
+    """The sentence without a requirement named as one ("the Python or Java requirement", "Django or Flask")."""
+    said = sentence
+    for req in request["requirements"].values():
+        phrase = re.escape(req["text"])
+        if req.get("type") in ("any", "at_least"):
+            said = re.sub(rf"\b{phrase}\b", " ", said, flags=re.IGNORECASE)
+        else:
+            said = re.sub(rf"\b{phrase}(?={_REQUIREMENT_WORD.pattern})", " ", said, flags=re.IGNORECASE)
+    return said
+
+
+def _record_skill_problem(sentence, request):
+    lowered = sentence.lower()
+    if not _PRESUMED_USE.search(sentence) or _MODAL.search(sentence):
+        return None
+    for fid, fact in request["facts"].items():
+        if fact.get("type") not in ("project", "role"):
+            continue
+        title = request["render"][fid].split(" (")[0].split(":")[0].strip().lower()
+        if not title or not re.search(rf"\b{re.escape(title)}\b", lowered):
+            continue
+        shown = {skill_key(n) for n in fact.get("skills") or []}
+        # "... which meets the Python or Java requirement" names the posting's
+        # words, not what the record used.
+        if any(skill_key(n) not in shown for n in detect_skills(_without_requirement_names(sentence, request))):
+            return "skill_not_in_that_record"
+    return None
+
+
 def _stated(text):
     """What a text states as fact: conditions, questions to ask and requests for details removed."""
     stated = _CONDITIONAL.sub("", text)
@@ -570,8 +630,18 @@ def _claim_problem(section, text, fact_ids, request, ctx):
                 token = number.group(0).lower().rstrip("+").rstrip(".,")
                 if not re.search(rf"\b{re.escape(token)}\b", job_text):
                     return "posting_detail_not_stated"
+        # Phase 3G.1: a certification, adoption or award the request cannot
+        # show; a skill presumed used in a project or role that does not show it.
+        if _CERTIFIED.search(sentence) and _YOU.search(sentence):
+            return "unsupported_certification"
+        problem = _record_skill_problem(sentence, request)
+        if problem:
+            return problem
         if not _about_you(sentence, titles):
             continue
+        if _OUTCOME.search(sentence) and not _OUTCOME.search(" ".join(request["render"][f] for f in fact_ids
+                                                                    if f in request["render"])):
+            return "unsupported_outcome"
         # "Python or Java" credited as a whole: only the option you have counts.
         for req in request["requirements"].values():
             if req.get("type") not in ("any", "at_least"):
@@ -617,11 +687,39 @@ _ADVICE_START = re.compile(
     r"spell|link|attach|share|plan|aim|try|avoid|don't|do not)\b", re.IGNORECASE)
 
 
-def _advice_only(text):
-    """(advice sentences as written, number of statements left out)."""
+# Phase 3G.1: "If Course Planner had any users, such as classmates, add how
+# many." - a condition on anything, then an instruction.
+_CONDITION_THEN = re.compile(r"^\s*(?:if|when|once|unless)\b[^.;!?]*?,\s*(?:such as [^,]*,\s*)?(?=\w)", re.IGNORECASE)
+# Phase 3G.1: a statement kept in the AI's words when everything in it is
+# checked: every skill is one the cited facts show, every name is known, no
+# number, no comparison or exclusivity ("only", "strongest") and no
+# certification. Anything else is still written from the facts instead.
+_UNCHECKABLE = re.compile(r"\b(?:only|best|strongest|most|least|all|every|never|always|first|top|unique|"
+                          r"better|more|less|worse|perfect|certified|years?|months?|weeks?|weekly|daily|production|professional|"
+                          r"advanced|expert|senior|level|enterprise|scale|complex|robust|large)\b", re.IGNORECASE)
+
+
+def _checked_statement(sentence, fact_ids, request, ctx):
+    if _UNCHECKABLE.search(sentence) or _NUMBER.search(sentence) or _OUTCOME.search(sentence):
+        return False
+    facts = [request["facts"][f] for f in fact_ids if f in request["facts"]]
+    shown = {skill_key(n) for f in facts for n in f.get("skills") or []}
+    named = detect_skills(_without_requirement_names(sentence, request))
+    if not named or any(skill_key(n) not in shown for n in named):
+        return False
+    titles = _fact_titles(request, fact_ids)
+    if titles and not any(t and t in sentence.lower() for t in titles):
+        return False
+    return _unknown_name(sentence, ctx["vocabulary"]) is None
+
+
+def _advice_only(text, fact_ids=(), request=None, ctx=None):
+    """(advice and checked statements as written, number of statements left out)."""
     sentences = _sentences(text)
-    advice = [s for s in sentences if _ADVICE_START.search(s)]
-    return " ".join(advice), len(sentences) - len(advice)
+    kept = [s for s in sentences if _ADVICE_START.search(s) or _CONDITION_THEN.match(s) and
+            _ADVICE_START.search(_CONDITION_THEN.sub("", s, count=1))
+            or (request is not None and _checked_statement(s, fact_ids, request, ctx))]
+    return " ".join(kept), len(sentences) - len(kept)
 
 
 def _fact_line(fid, fact, request):
@@ -784,8 +882,14 @@ def validate(answer, request, private_values=()):
             if section in CANDIDATE_SECTIONS:
                 item["evidence"] = _evidence_lines([request["facts"][f] for f in fact_ids], fact_ids,
                                                    [requirements[r] for r in req_ids], request)
-                item["advice"], item["statements_replaced"] = _advice_only(text)
+                item["advice"], item["statements_replaced"] = _advice_only(text, fact_ids, request, ctx)
+            # Phase 3G.1: the order of what matters first (required before
+            # preferred; projects to discuss apart from other topics).
+            item["requirement_classes"] = [requirements[r]["class"] for r in req_ids]
+            item["fact_types"] = [request["facts"][f].get("type") for f in fact_ids]
             accepted.append(item)
+        if section == "requirements_to_review":
+            accepted.sort(key=lambda i: "preferred" in i["requirement_classes"] and "required" not in i["requirement_classes"])
         sections[section] = accepted
     for item in rejected:
         item["reason_text"] = REJECTION_TEXT.get(item["reason"], "It could not be checked.")
