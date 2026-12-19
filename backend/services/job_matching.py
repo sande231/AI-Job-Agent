@@ -791,9 +791,22 @@ def _experience(candidate, job):
         return result
     # Phase 3F: plain wording ("No relevant employment duration was
     # verified" instead of "your roles cover no time").
+    # Phase 3G.2: time in roles whose kind of work is unclear is named as
+    # such, never called time "in this area".
+    unclear = max(relevant - verified, 0)
+
     def in_area():
-        if relevant:
-            return f"your roles in this area add up to {_months_words(relevant)}"
+        if not job_areas:
+            return f"your roles add up to {_months_words(relevant)}" if relevant else \
+                "no relevant employment duration was verified"
+        if verified and unclear:
+            return (f"your roles in this area add up to {_months_words(verified)}, plus {_months_words(unclear)} "
+                    "in roles whose kind of work is unclear")
+        if verified:
+            return f"your roles in this area add up to {_months_words(verified)}"
+        if unclear:
+            return (f"no role in this area was verified; roles whose kind of work is unclear add up to "
+                    f"{_months_words(unclear)}")
         return "no relevant employment duration was verified"
     area_words = _join_names([career_areas.label(a) for a in sorted(job_areas)], "or")
     # Phase 3G: transferable experience. A role in another area counts
@@ -809,8 +822,7 @@ def _experience(candidate, job):
         if general:
             text = f"The posting asks for {range_text} of work experience; your roles add up to {_months_words(relevant)}."
         else:
-            text = (f"The posting asks for {range_text}; your roles in this area add up to {_months_words(relevant)}."
-                    if relevant else f"The posting asks for {range_text}.")
+            text = f"The posting asks for {range_text}; {in_area()}." if relevant else f"The posting asks for {range_text}."
     elif related_rows and with_related >= need:
         status = "transferable"
         roles = _join_names([f"{row['title']} role ({row.get('duration_text') or 'dates given'})" for row in related_rows], "and")

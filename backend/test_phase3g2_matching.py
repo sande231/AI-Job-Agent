@@ -136,6 +136,18 @@ def test_it_support_years_are_related_never_verified_security_years():
     assert result["technical_label"] != "strong"
 
 
+def test_time_in_a_role_of_unclear_kind_is_never_called_time_in_this_area():
+    # Found in the Phase 3G.2 screenshots: the lab assistant months were
+    # called "your roles in this area".
+    helpdesk = profile(resume="Synthetic Candidate\nExperience\nHelp Desk Technician, Example Medical Center, Mar 2022 - Present\n"
+                              "- Reset passwords in Active Directory\nComputer Lab Assistant, Example Community College, "
+                              "Sep 2020 - Feb 2022\n- Helped students with printers\nSkills\nSplunk, Active Directory",
+                       skills=["Splunk", "Active Directory"], career_areas=["Cybersecurity"])
+    text = run(helpdesk, SECURITY)["experience"]["text"]
+    assert "your roles in this area" not in text
+    assert "no role in this area was verified; roles whose kind of work is unclear add up to 1 year 6 months" in text
+
+
 def test_security_analyst_years_are_verified():
     analyst = _role("Security Analyst", "Jan 2022 - Present", "- Investigate SIEM alerts in Splunk",
                     "- Run vulnerability scans", skills=["Splunk", "Vulnerability management"], areas=["Cybersecurity"])
