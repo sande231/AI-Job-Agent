@@ -24,6 +24,44 @@ const ROW_GROUPS = [
   ["career_areas", "Career areas"],
 ];
 
+// Phase 3G.1: skills as one compact table - how many postings ask, whether
+// outright or as an option, and what your profile shows.
+const EVIDENCE_TEXT = { verified: "Verified", listed: "Listed only", none: "No evidence" };
+
+function SkillTable({ rows, preferred = false }) {
+  return (
+    <div className="trend-table-wrap">
+      <table className="trend-table">
+        <thead>
+          <tr>
+            <th scope="col">Skill</th>
+            <th scope="col">Postings</th>
+            <th scope="col">Your evidence</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.name}>
+              <th scope="row">{row.name}</th>
+              <td>
+                {row.text}
+                {!preferred && row.as_option > 0 && (
+                  <span className="trend-option">
+                    {row.mandatory > 0 ? ` (${row.as_option} as an option)` : " (only as an option)"}
+                  </span>
+                )}
+              </td>
+              <td>
+                <span className={`trend-evidence is-${row.evidence}`}>{EVIDENCE_TEXT[row.evidence]}</span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 function Rows({ rows }) {
   return (
     <ul className="trend-rows">
@@ -44,6 +82,10 @@ function Rows({ rows }) {
 export function TrendsContent({ trends }) {
   if (!trends) return null;
   const toReview = Array.isArray(trends.skills_to_review) ? trends.skills_to_review : [];
+  // Rows with your evidence (Phase 3G.1 server) are shown as the table; the
+  // separate "not yet shown" list is then redundant.
+  const tabled = (key) => Array.isArray(trends[key]) && trends[key].length > 0 && trends[key].every((row) => EVIDENCE_TEXT[row.evidence]);
+  const asTable = tabled("required_skills");
 
   return (
     <div className="trends-content">
@@ -64,7 +106,7 @@ export function TrendsContent({ trends }) {
           </p>
           {/* Phase 3G: why this count can differ from the visible lists. */}
           {trends.scope_text && <p className="detail-muted trend-scope">{trends.scope_text}</p>}
-          {toReview.length > 0 && (
+          {toReview.length > 0 && !asTable && (
             <section className="trend-group" aria-label="Skills to review">
               <h3 className="lm-subtitle">Asked for in these postings, not yet shown in your profile</h3>
               <ul className="lm-lines">
@@ -81,7 +123,13 @@ export function TrendsContent({ trends }) {
             Array.isArray(trends[key]) && trends[key].length > 0 ? (
               <section key={key} className="trend-group" aria-label={title}>
                 <h3 className="lm-subtitle">{title}</h3>
-                <Rows rows={trends[key]} />
+                {tabled(key) ? <SkillTable rows={trends[key]} preferred={key === "preferred_skills"} /> : <Rows rows={trends[key]} />}
+                {key === "required_skills" && asTable && (
+                  <p className="lm-footnote">
+                    Verified: a project, role or course shows it. Listed only: it is in your skills list without an example. No evidence in
+                    your profile does not mean you lack a skill.
+                  </p>
+                )}
               </section>
             ) : null,
           )}

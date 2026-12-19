@@ -1057,7 +1057,7 @@
   "application": null
  },
  "trends": {
-  "version": "3g.1",
+  "version": "3g.2",
   "scope": "your saved Discover postings",
   "postings": 4,
   "reposts_merged": 0,
@@ -1083,7 +1083,8 @@
     "text": "4 of 4",
     "mandatory": 3,
     "as_option": 1,
-    "note": "3 require it outright; 1 more accepts it as one of several options"
+    "note": "3 require it outright; 1 more accepts it as one of several options",
+    "evidence": "verified"
    },
    {
     "name": "SQL",
@@ -1091,7 +1092,8 @@
     "of": 4,
     "text": "3 of 4",
     "mandatory": 3,
-    "as_option": 0
+    "as_option": 0,
+    "evidence": "verified"
    },
    {
     "name": "Docker",
@@ -1099,7 +1101,8 @@
     "of": 4,
     "text": "1 of 4",
     "mandatory": 1,
-    "as_option": 0
+    "as_option": 0,
+    "evidence": "none"
    },
    {
     "name": "Django",
@@ -1108,7 +1111,8 @@
     "text": "1 of 4",
     "mandatory": 0,
     "as_option": 1,
-    "note": "It is accepted as one of several options, not required outright"
+    "note": "It is accepted as one of several options, not required outright",
+    "evidence": "none"
    },
    {
     "name": "Flask",
@@ -1117,7 +1121,8 @@
     "text": "1 of 4",
     "mandatory": 0,
     "as_option": 1,
-    "note": "It is accepted as one of several options, not required outright"
+    "note": "It is accepted as one of several options, not required outright",
+    "evidence": "verified"
    },
    {
     "name": "Java",
@@ -1126,7 +1131,8 @@
     "text": "1 of 4",
     "mandatory": 0,
     "as_option": 1,
-    "note": "It is accepted as one of several options, not required outright"
+    "note": "It is accepted as one of several options, not required outright",
+    "evidence": "none"
    }
   ],
   "preferred_skills": [
@@ -1134,13 +1140,15 @@
     "name": "AWS",
     "count": 1,
     "of": 4,
-    "text": "1 of 4"
+    "text": "1 of 4",
+    "evidence": "none"
    },
    {
     "name": "Redis",
     "count": 1,
     "of": 4,
-    "text": "1 of 4"
+    "text": "1 of 4",
+    "evidence": "none"
    }
   ],
   "skills_to_review": [
@@ -1204,7 +1212,7 @@
   "uses_ai": false
  },
  "trends_options": {
-  "version": "3g.1",
+  "version": "3g.2",
   "scope": "the selected jobs",
   "postings": 8,
   "reposts_merged": 0,

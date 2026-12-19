@@ -25,7 +25,7 @@ import re
 from services import career_areas, job_matching
 from services.skill_catalog import canonical_skill, skill_key
 
-TRENDS_VERSION = "3g.1"
+TRENDS_VERSION = "3g.2"  # 3g.2 (Phase 3G.1): your evidence on each skill row
 SMALL_SAMPLE = 10
 TOP = 12
 
@@ -100,6 +100,9 @@ def _gaps_of(built, candidate):
             before = gaps.get(key)
             gaps[key] = (kind, option and (before is None or before[1]))
     return gaps
+
+
+EVIDENCE_OF = {"supported": "verified", "self_reported": "listed"}
 
 
 def _bucket(min_years):
@@ -226,6 +229,15 @@ def trends(jobs, candidate=None, scope_label="these postings", place_of=None):
                          "text": f"{asked}; {where}"})
         gaps.sort(key=lambda r: (-r["required"], -r["count"], r["name"].lower()))
 
+    # Phase 3G.1: your evidence on each skill row, for the compact table -
+    # verified (a project, role or study shows it), listed only, or none.
+    # A related skill or one left out of matching counts as none.
+    preferred_rows = _rows(preferred, names, total)
+    if candidate is not None:
+        for row in required_rows + preferred_rows:
+            outcome = job_matching.skill_outcome(candidate, row["name"])["outcome"]
+            row["evidence"] = EVIDENCE_OF.get(outcome, "none")
+
     def plain(counter):
         rows = [{"name": k, "count": v, "of": total, "text": f"{v} of {total}"} for k, v in counter.items()]
         rows.sort(key=lambda r: (-r["count"], r["name"]))
@@ -258,7 +270,7 @@ def trends(jobs, candidate=None, scope_label="these postings", place_of=None):
         "scope_text": scope_text(places, total, reposts) if place_of is not None else "",
         "note": f"Counts describe {scope_label} only, not the job market. Each posting counts once; reposts are merged.",
         "required_skills": required_rows,
-        "preferred_skills": _rows(preferred, names, total),
+        "preferred_skills": preferred_rows,
         "skills_to_review": gaps[:TOP],
         "experience": plain(years),
         "education": plain(education),

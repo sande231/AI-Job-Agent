@@ -153,17 +153,22 @@ test("3G trends: required outright vs accepted as an option; actual frequencies;
   assert.match(options.headline, /6 postings require Python and 2 more accept it as an option/);
   const html = text(renderToHtml(TrendsContent, { trends: display.trends }));
   assert.doesNotMatch(html, /Often required/);
-  assert.match(html, /Asked for in these postings, not yet shown in your profile/);
-  assert.match(html, /Docker\s*: 1 of 4 postings requires it; your profile shows no evidence of it\./);
+  // Phase 3G.1: skills are one compact table (postings, outright or as an
+  // option, and your evidence), so the separate "not yet shown" list and
+  // the long per-row note became columns. Same facts, fewer words.
+  assert.match(html, /Skill Postings Your evidence/);
+  assert.match(html, /Docker 1 of 4 No evidence/);
   assert.match(html, /4 postings counted: 4 in Recommended\. Skipped search results are never saved/);
-  assert.match(html, /3 require it outright; 1 more accepts it as one of several options/);
+  assert.match(html, /Python 4 of 4 \(1 as an option\) Verified/);
+  assert.match(html, /No evidence in your profile does not mean you lack a skill/);
   // Python is shown in the candidate's project: neither it nor Java (its alternative) is a gap.
   assert.ok(!display.trends.skills_to_review.some((row) => ["Python", "Java"].includes(row.name)));
 });
 
 test("3G preferences: the note follows the chosen mode at once (flexible, strict, warn, exclude)", () => {
   assert.match(preferenceUse("work_arrangements", { work_arrangements: "prefer" }).text, /In matching \(flexible\): .* ranked lower in Best match order - still shown/);
-  assert.match(preferenceUse("work_arrangements", { work_arrangements: "only" }).text, /In matching \(strict\): .* Other saved > Filtered out - kept, never deleted\. A posting that does not say stays in your results, shown as unknown\./);
+  // Phase 3G.1: shorter wording ("stays in your results" -> "stays"); the same meaning.
+  assert.match(preferenceUse("work_arrangements", { work_arrangements: "only" }).text, /In matching \(strict\): .* Other saved > Filtered out - kept, never deleted\. A posting that does not say stays, shown as unknown\./);
   assert.match(preferenceUse("excluded_keywords", { excluded_keywords: "warn" }).text, /stays in your results, marked with a warning and ranked lower/);
   assert.match(preferenceUse("excluded_keywords", {}).text, /moves to Other saved > Filtered out/);
   for (const key of ["employment_types", "preferred_locations", "work_arrangements", "excluded_keywords"]) {

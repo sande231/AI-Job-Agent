@@ -173,3 +173,13 @@ test("3G.1: insights in priority order - required to review first, preferred lat
   assert.deepEqual(old.map((section) => section.key), ["required_to_review", "interview_topics"]);
   assert.match(read("./components/discover/CareerInsights.jsx"), /AI suggestion · learning opportunity/);
 });
+
+test("3G.1: preference notes are shorter (about 30% fewer characters) and keep what each choice does", async () => {
+  const { PREFERENCE_USE, preferenceUse } = await import("./profileWorkspace.js");
+  const total = Object.values(PREFERENCE_USE).reduce((sum, use) => sum + use.text.length, 0);
+  assert.ok(total < 1400, `preference notes are ${total} characters (were 1887 in Phase 3G)`);
+  for (const key of ["work_arrangements", "preferred_locations", "employment_types"]) {
+    assert.match(preferenceUse(key, { [key]: "only" }).text, /never deleted/);
+    assert.match(preferenceUse(key, {}).text, /still shown/);
+  }
+});

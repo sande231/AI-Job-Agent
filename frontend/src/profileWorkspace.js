@@ -439,20 +439,19 @@ export const EXPERIENCE_LEVELS = [
 // currently selected, so the note changes as soon as the choice does.
 // "Preference conflict" is no longer a label (Phase 3F): a flexible
 // conflict is marked and ranked lower, a strict one is filtered out.
-const FLEXIBLE_NOTE =
-  "is marked as a conflict and ranked lower in Best match order - still shown. One step lower per conflict; its exact place depends on your other jobs.";
-const STRICT_NOTE =
-  "moves to Other saved > Filtered out - kept, never deleted. A posting that does not say stays in your results, shown as unknown.";
+// Phase 3G.1: shorter notes - what happens, in one sentence where possible.
+const FLEXIBLE_NOTE = "is marked as a conflict and ranked lower in Best match order - still shown.";
+const STRICT_NOTE = "moves to Other saved > Filtered out - kept, never deleted. A posting that does not say stays, shown as unknown.";
 
 const SEARCH_USE = {
   employment_types:
-    "Searched by Discover: Internship only adds \"intern\" to each searched title; Full-time only asks for full-time jobs and leaves internships out; both or neither: no filter.",
+    "Search: Internship only adds \"intern\" to searched titles; Full-time only asks for full-time jobs and leaves internships out; both or neither: no filter.",
   preferred_locations: "Searched by Discover.",
   work_arrangements: "Remote adds a remote search.",
 };
 const MATCH_SUBJECT = {
   employment_types: "a posting that clearly says another type",
-  preferred_locations: "a job clearly elsewhere (remote jobs limited to a place are checked against it)",
+  preferred_locations: "a job clearly elsewhere (including remote jobs limited to another place)",
   work_arrangements: "a posting that names only an arrangement you did not choose",
 };
 
@@ -466,22 +465,22 @@ export function preferenceUse(key, modes = {}) {
   }
   if (key === "excluded_keywords") {
     return modes[key] === "warn"
-      ? { tone: "used", text: "In matching (warn): a job whose title or description contains one of these stays in your results, marked with a warning and ranked lower - never deleted." }
-      : { tone: "used", text: "In matching (exclude): a job whose title or description contains one of these moves to Other saved > Filtered out and is marked - never deleted, and you can still open it." };
+      ? { tone: "used", text: "In matching (warn): a job mentioning one of these stays in your results, marked with a warning and ranked lower - never deleted." }
+      : { tone: "used", text: "In matching (exclude): a job mentioning one of these moves to Other saved > Filtered out - never deleted, still opens." };
   }
   return PREFERENCE_USE[key];
 }
 
 export const PREFERENCE_USE = {
-  preferred_job_titles: { tone: "used", text: "Searched by Discover (up to the search limit; with none, default internship searches). In matching, a job whose title is one of these comes earlier in the list." },
+  preferred_job_titles: { tone: "used", text: "Searched by Discover (with none, internship searches). In matching, a job with one of these titles comes earlier." },
   employment_types: null,
   preferred_locations: null,
   work_arrangements: null,
-  preferred_industries: { tone: "used", text: "In matching, only changes the order: a job in one of these industries comes earlier. Does not change the search." },
-  experience_level: { tone: "used", text: `In matching (always flexible): a job clearly above, or well below, the level you choose ${FLEXIBLE_NOTE} With no level chosen, internships stay open to experienced people.` },
+  preferred_industries: { tone: "used", text: "In matching, only changes the order: a job in one of these industries comes earlier." },
+  experience_level: { tone: "used", text: `In matching (always flexible): a job clearly above, or well below, your level ${FLEXIBLE_NOTE}` },
   preferred_technologies: { tone: "used", text: "In matching, only changes the order: a job that asks for one of these comes earlier." },
   excluded_keywords: null,
-  career_areas: { tone: "used", text: "In matching, the career areas you are aiming for. They take priority over the areas your resume suggests, so a career change is respected." },
+  career_areas: { tone: "used", text: "In matching, the areas you are aiming for. They come before what your resume suggests, so a career change is respected." },
 };
 // The notes for the default choices (flexible; exclude keywords).
 for (const key of Object.keys(PREFERENCE_USE)) {

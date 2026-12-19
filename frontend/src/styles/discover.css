@@ -2725,3 +2725,55 @@
   font-weight: 600;
   white-space: nowrap;
 }
+
+/* Phase 3G.1: trends skills as a compact table. */
+.trend-table-wrap {
+  overflow-x: auto;
+}
+
+.trend-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.trend-table th,
+.trend-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.trend-table thead th {
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.trend-table tbody th {
+  font-weight: 600;
+}
+
+.trend-option {
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+}
+
+.trend-evidence {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.trend-evidence.is-verified {
+  color: var(--color-success-strong);
+}
+
+.trend-evidence.is-listed {
+  color: var(--color-warning-strong);
+}
+
+.trend-evidence.is-none {
+  color: var(--color-text-secondary);
+}
