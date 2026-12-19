@@ -300,6 +300,16 @@ export function experienceDurations(durations) {
 
 export const EXPERIENCE_CONFIRM_TEXT = "Experience needs confirmation";
 
+// Phase 3G.1: two lines that state the same "N of M required" count (the
+// phone overview showed it twice).
+const COUNT = /(\d+) of (\d+) required/i;
+
+export function sameCount(line, other) {
+  const a = COUNT.exec(String(line || ""));
+  const b = COUNT.exec(String(other || ""));
+  return Boolean(a && b && a[1] === b[1] && a[2] === b[2]);
+}
+
 // The other checks of a details response, as plain rows.
 export function checkRows(raw) {
   const rows = [];

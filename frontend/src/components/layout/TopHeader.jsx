@@ -3,6 +3,7 @@ import { Menu, RefreshCw } from "lucide-react";
 import Avatar from "../ui/Avatar";
 import Button from "../ui/Button";
 import BrandMark from "./BrandMark";
+import { shortPageTitle } from "./navigation";
 import { useConnectionState } from "./useConnectionState";
 
 // The bar above every page: page title, optional page actions, Refresh
@@ -38,7 +39,15 @@ function TopHeader({
 
         <BrandMark size={28} className="topbar-brand" />
 
-        <p className="topbar-title">{title}</p>
+        {shortPageTitle(title) === title ? (
+          <p className="topbar-title">{title}</p>
+        ) : (
+          <p className="topbar-title">
+            <span className="topbar-title-full">{title}</span>
+            {/* Phase 3G.1: narrow phones show the short form (one of the two is hidden by CSS, so it is read once). */}
+            <span className="topbar-title-short">{shortPageTitle(title)}</span>
+          </p>
+        )}
 
         {/* Phones and tablets: shown only when there is a problem (the
             desktop sidebar always shows the full status). */}

@@ -3,13 +3,14 @@ import { AlertCircle, AlertTriangle, CheckCircle2, Download, FilePlus2, FileText
 
 import { getErrorMessage } from "../../api";
 import { documentFileName, downloadText } from "../../documentExport";
-import { DOC_TYPE_LABELS, countsText, formatTimestamp, leftOutSkillsText, outdatedText, versionSourceLabel } from "../../materials";
+import { DOC_TYPE_LABELS, countsText, formatTimestamp, leftOutSkillsText, materialStates, outdatedText, versionSourceLabel } from "../../materials";
 import { unresolvedPlaceholders } from "../../text";
 import { registerUnsaved } from "../../unsavedChanges";
 import Button from "../ui/Button";
 import ConfirmDialog from "../ui/ConfirmDialog";
 import CopyButton from "../ui/CopyButton";
 import { SkeletonBlock } from "../ui/LoadingSkeleton";
+import MaterialStates from "./MaterialStates";
 import PrepSection from "./PrepSection";
 import VersionHistory from "./VersionHistory";
 
@@ -99,6 +100,15 @@ function DocumentRow({ doc, application, materials, editable, open, onToggle, on
 
       {open && (
         <div className="prep-doc-body">
+          <MaterialStates
+            states={materialStates({
+              saved: true,
+              dirty,
+              version: doc.current_version,
+              outdatedReasons: doc.current?.outdated_reasons,
+              leftOutSkills: doc.current?.mentions_left_out_skills,
+            })}
+          />
           {outdated && (
             <p className="detail-notice tone-warning">
               <AlertTriangle size={16} aria-hidden="true" />

@@ -58,6 +58,21 @@ export function leftOutSkillsText(skills) {
   return `This text names ${names} - ${list.length === 1 ? "a skill" : "skills"} you have since left out of matching. Review or remove it before using it; nothing was changed automatically.`;
 }
 
+// Phase 3G.1: the state of a piece of written material, as short chips -
+// temporary (in the editor, not saved), saved, outdated, affected by
+// privacy changes. Each has its explanation beside it on the page.
+export function materialStates({ saved = false, dirty = false, version = null, outdatedReasons = [], leftOutSkills = [] } = {}) {
+  const reasons = (outdatedReasons || []).filter((reason) => OUTDATED_PARTS[reason]);
+  const states = [];
+  if (!saved || dirty) states.push({ key: "temporary", tone: "neutral", text: saved ? "Unsaved edits - temporary" : "Temporary - not saved" });
+  if (saved) states.push({ key: "saved", tone: "success", text: version ? `Saved · version ${version}` : "Saved" });
+  if (reasons.some((reason) => reason !== "privacy")) states.push({ key: "outdated", tone: "warning", text: "Outdated" });
+  if (reasons.includes("privacy") || (leftOutSkills || []).some(Boolean)) {
+    states.push({ key: "privacy", tone: "warning", text: "Affected by privacy changes" });
+  }
+  return states;
+}
+
 export function formatTimestamp(value) {
   if (!value) return "";
   const date = new Date(value);

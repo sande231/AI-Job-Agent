@@ -31,6 +31,15 @@ export function pageTitle(page) {
   return TITLES[page] || "Dashboard";
 }
 
+// Phase 3G.1: the short form for narrow phones ("Discover Jobs" was cut
+// to "Discover J..." at 320-390 px).
+const SHORT_TITLES = { discover: "Discover", profile: "Profile", preparation: "Prepare", "interview-prep": "Interview prep" };
+
+export function shortPageTitle(title) {
+  const page = Object.keys(TITLES).find((key) => TITLES[key] === title);
+  return SHORT_TITLES[page] || title;
+}
+
 // The menu item to highlight. Job details belongs to the page it was
 // opened from.
 export function activeNavItem(page, detailsOrigin) {

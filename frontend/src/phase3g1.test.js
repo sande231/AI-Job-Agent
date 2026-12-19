@@ -183,3 +183,35 @@ test("3G.1: preference notes are shorter (about 30% fewer characters) and keep w
     assert.match(preferenceUse(key, {}).text, /still shown/);
   }
 });
+
+test("3G.1 mobile: short page title on narrow phones, the count once, the date without the age, named sticky actions", async () => {
+  const { shortPageTitle, pageTitle } = await import("./components/layout/navigation.js");
+  assert.equal(shortPageTitle(pageTitle("discover")), "Discover");
+  assert.equal(shortPageTitle(pageTitle("interviews")), "Interviews");
+  const { sameCount } = await import("./localMatch.js");
+  assert.equal(sameCount("2 of 3 required qualifications are matched: Python", "2 of 3 required qualifications matched"), true);
+  assert.equal(sameCount("Docker has no evidence", "2 of 3 required qualifications matched"), false);
+  const panel = read("./components/discover/JobDetailsPanel.jsx");
+  assert.match(panel, /!summaryLines\.some\(\(line\) => sameCount\(line, match\.coverageText\)\)/);
+  assert.match(panel, /age && !phone \?/);
+  assert.match(panel, /className="jd-sticky-actions" role="region" aria-label="Job actions"/);
+  const css = read("./styles/layout.css");
+  assert.match(css, /@media \(max-width: 430px\) \{\s*\.topbar-title-full \{\s*display: none;/);
+});
+
+test("3G.1 material states: temporary, saved, outdated and affected by privacy are named apart", async () => {
+  const { materialStates } = await import("./materials.js");
+  const keys = (options) => materialStates(options).map((state) => state.key);
+  assert.deepEqual(keys({ saved: false }), ["temporary"]);
+  assert.deepEqual(keys({ saved: true, version: 3 }), ["saved"]);
+  assert.equal(materialStates({ saved: true, version: 3 })[0].text, "Saved · version 3");
+  assert.deepEqual(keys({ saved: true, dirty: true }), ["temporary", "saved"]);
+  assert.deepEqual(keys({ saved: true, outdatedReasons: ["job"] }), ["saved", "outdated"]);
+  // A privacy change alone is "affected by privacy changes", not "outdated".
+  assert.deepEqual(keys({ saved: true, outdatedReasons: ["privacy"] }), ["saved", "privacy"]);
+  assert.deepEqual(keys({ saved: true, leftOutSkills: ["Terraform"] }), ["saved", "privacy"]);
+  assert.deepEqual(keys({ saved: true, outdatedReasons: ["unknown_reason"] }), ["saved"]);
+  for (const file of ["./components/preparation/CoverLetterSection.jsx", "./components/preparation/DocumentsSection.jsx"]) {
+    assert.match(read(file), /<MaterialStates/);
+  }
+});

@@ -20,7 +20,7 @@ import {
 
 import { analysisCaption, analysisNotice, checkNotes, eligibilityTopic } from "../../analysis";
 import { formatDate, formatSalary, isSavedTab, matchCategory, postingAge, stateCategory, toListJob } from "../../discovery";
-import { MATCH_LABELS, localMatchOf, preferenceSummary } from "../../localMatch";
+import { MATCH_LABELS, localMatchOf, preferenceSummary, sameCount } from "../../localMatch";
 import Button from "../ui/Button";
 import { SkeletonBlock } from "../ui/LoadingSkeleton";
 import StatusBadge from "../ui/StatusBadge";
@@ -188,7 +188,8 @@ function JobDetailsPanel({
             {item.postedAt && (
               <Meta icon={CalendarDays}>
                 Posted {formatDate(item.postedAt)}
-                {age ? ` · ${age}` : ""}
+                {/* Phase 3G.1: phones show the date only (the age made this line wrap twice). */}
+                {age && !phone ? ` · ${age}` : ""}
               </Meta>
             )}
             {job?.source && <Meta icon={Info}>Source: {job.source}</Meta>}
@@ -273,7 +274,10 @@ function JobDetailsPanel({
             </span>
             {prefs?.configured > 0 && <span className="detail-muted">Preferences: {prefs.text}</span>}
           </p>
-          {match.coverageText && <p className="jd-overview-fact">{match.coverageText}</p>}
+          {/* Phase 3G.1: the count once - the first summary line already starts with it ("2 of 3 required qualifications are matched: ..."). */}
+          {match.coverageText && !summaryLines.some((line) => sameCount(line, match.coverageText)) && (
+            <p className="jd-overview-fact">{match.coverageText}</p>
+          )}
           {summaryLines.map((line) => (
             <p key={line} className="jd-overview-fact">
               {line}
@@ -484,7 +488,8 @@ function JobDetailsPanel({
         </Section>
       )}
 
-      <div className="jd-sticky-actions">
+      {/* Phase 3G.1: a named region, so screen-reader users can find the sticky actions. */}
+      <div className="jd-sticky-actions" role="region" aria-label="Job actions">
         <JobActions compact jobUrl={job?.job_url} save={save} canSave={canSave} onViewApplication={onViewApplication} />
       </div>
     </article>

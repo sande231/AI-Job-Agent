@@ -2552,7 +2552,7 @@
 
 .jd-part {
   min-width: 0;
-  min-height: 40px;
+  min-height: 44px; /* Phase 3G.1: 44 px touch target (was 40) */
   padding: 0 8px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-full);
@@ -2776,4 +2776,14 @@
 
 .trend-evidence.is-none {
   color: var(--color-text-secondary);
+}
+
+/* Phase 3G.1: the state of written material, as a row of chips. */
+.material-states {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 var(--space-1);
+  padding: 0;
+  list-style: none;
 }

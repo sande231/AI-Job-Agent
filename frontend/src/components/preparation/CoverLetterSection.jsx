@@ -2,13 +2,14 @@ import { useId, useState } from "react";
 import { AlertCircle, AlertTriangle, CheckCircle2, FilePlus2, PenLine, Save, Sparkles } from "lucide-react";
 
 import { getErrorMessage } from "../../api";
-import { countsText, findDocument, formatTimestamp, isDirty, leftOutSkillsText, outdatedText, versionSourceLabel } from "../../materials";
+import { countsText, findDocument, formatTimestamp, isDirty, leftOutSkillsText, materialStates, outdatedText, versionSourceLabel } from "../../materials";
 import Button from "../ui/Button";
 import ConfirmDialog from "../ui/ConfirmDialog";
 import AiConfirmDialog from "../interviewPrep/AiConfirmDialog";
 import { AI_FEATURES } from "../../aiRequest";
 import CopyButton from "../ui/CopyButton";
 import { SkeletonBlock } from "../ui/LoadingSkeleton";
+import MaterialStates from "./MaterialStates";
 import PrepSection from "./PrepSection";
 import VersionHistory from "./VersionHistory";
 
@@ -230,6 +231,16 @@ function CoverLetterSection({ materials, draft, onDraftChange, editable, hasResu
               </span>
             )}
           </div>
+
+          <MaterialStates
+            states={materialStates({
+              saved: Boolean(letter),
+              dirty,
+              version: letter?.current_version,
+              outdatedReasons: letter?.current?.outdated_reasons,
+              leftOutSkills: letter?.current?.mentions_left_out_skills,
+            })}
+          />
 
           {letter?.review_state === "reviewed" && dirty && (
             <p className="detail-notice tone-info" role="note">
