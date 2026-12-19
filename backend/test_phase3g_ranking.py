@@ -21,6 +21,8 @@ RULES_3F1 = {
     "results/phase3f_dev_rules_3f1.json": "d41b198abe9e8f6143c09ada83182b83c1310d2b793eee6e0b9a3bc4a827a960",
     "results/phase3e_dev_rules_3f1.json": "abbc56c9f89e49e889898537e98a87c95a1722dfae89b40d2a4a4dd29e9014c1",
     "results/phase3e_set3a_rules_3f1.json": "f8919cd879f815ef29b9783ae40fa0bd00e306ab99612cf10d50a19129aabbb7",
+    # Phase 3G dev with rules 3f.1, reproduced from 9a6f557 after the fact (see its _note).
+    "results/phase3g_dev_rules_3f1.json": "468e4035ca67ffc61ad75aa59c918db6c45ec4384554c82f768ebac0b41d4255",
 }
 
 
