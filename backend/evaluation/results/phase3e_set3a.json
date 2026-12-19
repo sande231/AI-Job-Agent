@@ -267,28 +267,28 @@
   },
   "E_alt_preferences_last": {
    "fixed": {
-    "precision_at_5": 0.578,
-    "ndcg_at_5": 0.911,
-    "ndcg_at_10": 0.935,
+    "precision_at_5": 0.6,
+    "ndcg_at_5": 0.918,
+    "ndcg_at_10": 0.936,
     "mrr": 1.0,
     "recall_at_10": 0.978
    },
    "tie_aware": {
-    "precision_at_5": 0.578,
-    "ndcg_at_5": 0.912,
-    "ndcg_at_10": 0.935,
+    "precision_at_5": 0.6,
+    "ndcg_at_5": 0.918,
+    "ndcg_at_10": 0.936,
     "mrr": 1.0,
     "recall_at_10": 0.978
    },
    "irrelevant_in_top5": 7,
-   "unfilled_top5": 22,
+   "unfilled_top5": 21,
    "irrelevant_recommendations": 7,
-   "preference_conflicts_in_top5": 21,
+   "preference_conflicts_in_top5": 20,
    "recommendation_coverage": 0.742,
    "without_C9": {
-    "precision_at_5": 0.625,
-    "ndcg_at_5": 0.901,
-    "ndcg_at_10": 0.927,
+    "precision_at_5": 0.65,
+    "ndcg_at_5": 0.908,
+    "ndcg_at_10": 0.928,
     "mrr": 1.0,
     "recall_at_10": 0.975
    },
@@ -353,9 +353,9 @@
     "recall_at_10": 1.0
    },
    "E_alt_preferences_last": {
-    "precision_at_5": 0.578,
-    "ndcg_at_5": 0.912,
-    "ndcg_at_10": 0.935,
+    "precision_at_5": 0.6,
+    "ndcg_at_5": 0.918,
+    "ndcg_at_10": 0.936,
     "mrr": 1.0,
     "recall_at_10": 0.978
    }
@@ -2151,16 +2151,16 @@
   "E_alt_preferences_last": {
    "C1": {
     "fixed": {
-     "precision_at_5": 0.8,
-     "ndcg_at_5": 0.814,
-     "ndcg_at_10": 0.839,
+     "precision_at_5": 1.0,
+     "ndcg_at_5": 0.87,
+     "ndcg_at_10": 0.847,
      "mrr": 1.0,
      "recall_at_10": 1.0
     },
     "tie_aware": {
-     "precision_at_5": 0.8,
-     "ndcg_at_5": 0.814,
-     "ndcg_at_10": 0.839,
+     "precision_at_5": 1.0,
+     "ndcg_at_5": 0.87,
+     "ndcg_at_10": 0.847,
      "mrr": 1.0,
      "recall_at_10": 1.0
     },
@@ -2168,18 +2168,18 @@
      "J38 (Preference conflict, grade 2)",
      "J01 (Strong alignment, grade 3)",
      "J27 (Strong alignment, grade 3)",
-     "J37 (Preference conflict, grade 1)",
-     "J02 (Good alignment, grade 2)"
+     "J02 (Good alignment, grade 2)",
+     "J28 (Good alignment, grade 2)"
     ],
     "irrelevant_in_top5": 0,
-    "unfilled_top5": 2,
+    "unfilled_top5": 1,
     "irrelevant_recommendations": 0,
     "recommended": 5,
     "relevant_recommended": 5,
     "relevant_total": 6,
     "missed_relevant": [],
     "largest_tie_in_top5": 2,
-    "preference_conflicts_in_top5": 2
+    "preference_conflicts_in_top5": 1
    },
    "C2": {
     "fixed": {

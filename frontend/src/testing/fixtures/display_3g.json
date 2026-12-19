@@ -66,8 +66,8 @@
    "description_is_partial": false
   },
   "local_match": {
-   "rules_version": "3g.2",
-   "catalog_version": "021a10acbd0a",
+   "rules_version": "3g.3",
+   "catalog_version": "7c667806791d",
    "label": "good",
    "label_text": "Good alignment",
    "technical_label": "good",
@@ -120,6 +120,7 @@
    },
    "experience_status": "not_stated",
    "experience_needs_confirmation": false,
+   "profile_hints": [],
    "gaps": 0,
    "review": 0,
    "preferences": {
@@ -522,8 +523,8 @@
    "conflicts": []
   },
   "local_match": {
-   "rules_version": "3g.2",
-   "catalog_version": "021a10acbd0a",
+   "rules_version": "3g.3",
+   "catalog_version": "7c667806791d",
    "label": "good",
    "label_text": "Good alignment",
    "technical_label": "good",
@@ -576,6 +577,7 @@
    },
    "experience_status": "not_stated",
    "experience_needs_confirmation": false,
+   "profile_hints": [],
    "gaps": 0,
    "review": 0,
    "preferences": {
@@ -851,6 +853,7 @@
    "eligibility": [],
    "gap_list": [],
    "unknowns": [],
+   "unknown_groups": [],
    "insufficient_reason": null,
    "evidence_note": "Skills only in a keyword list need your review before they count. Ignored evidence and skills you excluded are not used.",
    "rank": 1,
@@ -1051,7 +1054,11 @@
     "next_steps": [
      "Check the 1 requirement without enough evidence below.",
      "Make sure Course Planner is easy to find in your resume."
-    ]
+    ],
+    "requirements_status": {
+     "key": "skills_to_work_on",
+     "text": ""
+    }
    }
   },
   "application": null

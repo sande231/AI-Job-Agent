@@ -63,19 +63,19 @@
   "C_requirements": {
    "fixed": {
     "precision_at_5": 0.3,
-    "ndcg_at_5": 0.61,
-    "ndcg_at_10": 0.644,
-    "mrr": 0.725,
-    "recall_at_10": 0.72
+    "ndcg_at_5": 0.604,
+    "ndcg_at_10": 0.641,
+    "mrr": 0.721,
+    "recall_at_10": 0.649
    },
    "tie_aware": {
     "precision_at_5": 0.32,
-    "ndcg_at_5": 0.618,
-    "ndcg_at_10": 0.643,
-    "mrr": 0.707,
-    "recall_at_10": 0.705
+    "ndcg_at_5": 0.615,
+    "ndcg_at_10": 0.64,
+    "mrr": 0.703,
+    "recall_at_10": 0.658
    },
-   "irrelevant_in_top5": 34,
+   "irrelevant_in_top5": 35,
    "unfilled_top5": 4,
    "irrelevant_recommendations": 301,
    "preference_conflicts_in_top5": 38,
@@ -84,19 +84,19 @@
   "D_evidence": {
    "fixed": {
     "precision_at_5": 0.329,
-    "ndcg_at_5": 0.669,
-    "ndcg_at_10": 0.712,
-    "mrr": 0.794,
-    "recall_at_10": 0.792
+    "ndcg_at_5": 0.664,
+    "ndcg_at_10": 0.709,
+    "mrr": 0.79,
+    "recall_at_10": 0.72
    },
    "tie_aware": {
     "precision_at_5": 0.341,
-    "ndcg_at_5": 0.674,
-    "ndcg_at_10": 0.709,
-    "mrr": 0.776,
-    "recall_at_10": 0.777
+    "ndcg_at_5": 0.671,
+    "ndcg_at_10": 0.705,
+    "mrr": 0.772,
+    "recall_at_10": 0.729
    },
-   "irrelevant_in_top5": 31,
+   "irrelevant_in_top5": 32,
    "unfilled_top5": 8,
    "irrelevant_recommendations": 251,
    "preference_conflicts_in_top5": 37,
@@ -105,17 +105,17 @@
   "E_full": {
    "fixed": {
     "precision_at_5": 0.457,
-    "ndcg_at_5": 0.868,
-    "ndcg_at_10": 0.875,
-    "mrr": 0.936,
-    "recall_at_10": 0.958
+    "ndcg_at_5": 0.865,
+    "ndcg_at_10": 0.87,
+    "mrr": 0.932,
+    "recall_at_10": 0.887
    },
    "tie_aware": {
     "precision_at_5": 0.457,
-    "ndcg_at_5": 0.869,
-    "ndcg_at_10": 0.872,
-    "mrr": 0.936,
-    "recall_at_10": 0.935
+    "ndcg_at_5": 0.866,
+    "ndcg_at_10": 0.869,
+    "mrr": 0.932,
+    "recall_at_10": 0.887
    },
    "irrelevant_in_top5": 20,
    "unfilled_top5": 19,
@@ -126,17 +126,17 @@
   "E_alt_career_first": {
    "fixed": {
     "precision_at_5": 0.429,
-    "ndcg_at_5": 0.857,
-    "ndcg_at_10": 0.867,
-    "mrr": 0.936,
-    "recall_at_10": 0.905
+    "ndcg_at_5": 0.854,
+    "ndcg_at_10": 0.861,
+    "mrr": 0.932,
+    "recall_at_10": 0.833
    },
    "tie_aware": {
     "precision_at_5": 0.429,
-    "ndcg_at_5": 0.858,
-    "ndcg_at_10": 0.865,
-    "mrr": 0.936,
-    "recall_at_10": 0.881
+    "ndcg_at_5": 0.855,
+    "ndcg_at_10": 0.862,
+    "mrr": 0.932,
+    "recall_at_10": 0.833
    },
    "irrelevant_in_top5": 24,
    "unfilled_top5": 19,
@@ -147,17 +147,17 @@
   "E_alt_preferences_last": {
    "fixed": {
     "precision_at_5": 0.457,
-    "ndcg_at_5": 0.875,
-    "ndcg_at_10": 0.876,
-    "mrr": 0.936,
-    "recall_at_10": 0.935
+    "ndcg_at_5": 0.872,
+    "ndcg_at_10": 0.871,
+    "mrr": 0.932,
+    "recall_at_10": 0.863
    },
    "tie_aware": {
     "precision_at_5": 0.457,
-    "ndcg_at_5": 0.876,
-    "ndcg_at_10": 0.875,
-    "mrr": 0.936,
-    "recall_at_10": 0.911
+    "ndcg_at_5": 0.873,
+    "ndcg_at_10": 0.871,
+    "mrr": 0.932,
+    "recall_at_10": 0.863
    },
    "irrelevant_in_top5": 23,
    "unfilled_top5": 30,
@@ -490,38 +490,38 @@
    },
    "C_requirements": {
     "precision_at_5": 0.0,
-    "ndcg_at_5": 0.238,
-    "ndcg_at_10": 0.314,
-    "mrr": 0.101,
-    "recall_at_10": 0.667
+    "ndcg_at_5": 0.199,
+    "ndcg_at_10": 0.269,
+    "mrr": 0.047,
+    "recall_at_10": 0.0
    },
    "D_evidence": {
     "precision_at_5": 0.0,
-    "ndcg_at_5": 0.238,
-    "ndcg_at_10": 0.314,
-    "mrr": 0.101,
-    "recall_at_10": 0.667
+    "ndcg_at_5": 0.199,
+    "ndcg_at_10": 0.269,
+    "mrr": 0.047,
+    "recall_at_10": 0.0
    },
    "E_full": {
     "precision_at_5": 0.0,
-    "ndcg_at_5": 0.238,
-    "ndcg_at_10": 0.314,
-    "mrr": 0.101,
-    "recall_at_10": 0.667
+    "ndcg_at_5": 0.199,
+    "ndcg_at_10": 0.269,
+    "mrr": 0.047,
+    "recall_at_10": 0.0
    },
    "E_alt_career_first": {
     "precision_at_5": 0.0,
-    "ndcg_at_5": 0.238,
-    "ndcg_at_10": 0.314,
-    "mrr": 0.101,
-    "recall_at_10": 0.667
+    "ndcg_at_5": 0.199,
+    "ndcg_at_10": 0.269,
+    "mrr": 0.047,
+    "recall_at_10": 0.0
    },
    "E_alt_preferences_last": {
     "precision_at_5": 0.0,
-    "ndcg_at_5": 0.238,
-    "ndcg_at_10": 0.314,
-    "mrr": 0.101,
-    "recall_at_10": 0.667
+    "ndcg_at_5": 0.199,
+    "ndcg_at_10": 0.269,
+    "mrr": 0.047,
+    "recall_at_10": 0.0
    }
   }
  },
@@ -1770,33 +1770,35 @@
    "CE09": {
     "fixed": {
      "precision_at_5": 0.0,
-     "ndcg_at_5": 0.206,
-     "ndcg_at_10": 0.334,
-     "mrr": 0.1,
-     "recall_at_10": 1.0
+     "ndcg_at_5": 0.128,
+     "ndcg_at_10": 0.29,
+     "mrr": 0.045,
+     "recall_at_10": 0.0
     },
     "tie_aware": {
      "precision_at_5": 0.0,
-     "ndcg_at_5": 0.238,
-     "ndcg_at_10": 0.314,
-     "mrr": 0.101,
-     "recall_at_10": 0.667
+     "ndcg_at_5": 0.199,
+     "ndcg_at_10": 0.269,
+     "mrr": 0.047,
+     "recall_at_10": 0.0
     },
     "top5": [
      "JE02 (2 of 3 required qualifications matched, grade 0)",
      "JE16 (2 of 2 required qualifications matched, grade 1)",
      "JE17 (2 of 2 required qualifications matched, grade 0)",
      "JE22 (2 of 2 required qualifications matched, grade 0)",
-     "JE25 (2 of 2 required qualifications matched, grade 1)"
+     "JE24 (2 of 4 skills the posting names matched, grade 0)"
     ],
-    "irrelevant_in_top5": 3,
+    "irrelevant_in_top5": 4,
     "unfilled_top5": 0,
     "irrelevant_recommendations": 26,
     "recommended": 33,
     "relevant_recommended": 1,
     "relevant_total": 1,
-    "missed_relevant": [],
-    "largest_tie_in_top5": 5,
+    "missed_relevant": [
+     "JE49"
+    ],
+    "largest_tie_in_top5": 6,
     "preference_conflicts_in_top5": 0
    },
    "CE10": {
@@ -2233,33 +2235,35 @@
    "CE09": {
     "fixed": {
      "precision_at_5": 0.0,
-     "ndcg_at_5": 0.206,
-     "ndcg_at_10": 0.334,
-     "mrr": 0.1,
-     "recall_at_10": 1.0
+     "ndcg_at_5": 0.128,
+     "ndcg_at_10": 0.29,
+     "mrr": 0.045,
+     "recall_at_10": 0.0
     },
     "tie_aware": {
      "precision_at_5": 0.0,
-     "ndcg_at_5": 0.238,
-     "ndcg_at_10": 0.314,
-     "mrr": 0.101,
-     "recall_at_10": 0.667
+     "ndcg_at_5": 0.199,
+     "ndcg_at_10": 0.269,
+     "mrr": 0.047,
+     "recall_at_10": 0.0
     },
     "top5": [
      "JE02 (2 of 3 required qualifications matched, grade 0)",
      "JE16 (2 of 2 required qualifications matched, grade 1)",
      "JE17 (2 of 2 required qualifications matched, grade 0)",
      "JE22 (2 of 2 required qualifications matched, grade 0)",
-     "JE25 (2 of 2 required qualifications matched, grade 1)"
+     "JE24 (2 of 4 skills the posting names matched, grade 0)"
     ],
-    "irrelevant_in_top5": 3,
+    "irrelevant_in_top5": 4,
     "unfilled_top5": 0,
     "irrelevant_recommendations": 26,
     "recommended": 33,
     "relevant_recommended": 1,
     "relevant_total": 1,
-    "missed_relevant": [],
-    "largest_tie_in_top5": 5,
+    "missed_relevant": [
+     "JE49"
+    ],
+    "largest_tie_in_top5": 6,
     "preference_conflicts_in_top5": 0
    },
    "CE10": {
@@ -2689,24 +2693,24 @@
    "CE09": {
     "fixed": {
      "precision_at_5": 0.0,
-     "ndcg_at_5": 0.229,
-     "ndcg_at_10": 0.361,
-     "mrr": 0.111,
-     "recall_at_10": 1.0
+     "ndcg_at_5": 0.188,
+     "ndcg_at_10": 0.28,
+     "mrr": 0.053,
+     "recall_at_10": 0.0
     },
     "tie_aware": {
      "precision_at_5": 0.0,
-     "ndcg_at_5": 0.238,
-     "ndcg_at_10": 0.314,
-     "mrr": 0.101,
-     "recall_at_10": 0.667
+     "ndcg_at_5": 0.199,
+     "ndcg_at_10": 0.269,
+     "mrr": 0.047,
+     "recall_at_10": 0.0
     },
     "top5": [
+     "JE24 (Worth reviewing, grade 0)",
      "JE02 (Worth reviewing, grade 0)",
      "JE16 (Worth reviewing, grade 1)",
      "JE25 (Worth reviewing, grade 1)",
-     "JE22 (Worth reviewing, grade 0)",
-     "JE17 (Worth reviewing, grade 0)"
+     "JE22 (Worth reviewing, grade 0)"
     ],
     "irrelevant_in_top5": 3,
     "unfilled_top5": 0,
@@ -2714,8 +2718,10 @@
     "recommended": 33,
     "relevant_recommended": 1,
     "relevant_total": 1,
-    "missed_relevant": [],
-    "largest_tie_in_top5": 5,
+    "missed_relevant": [
+     "JE49"
+    ],
+    "largest_tie_in_top5": 6,
     "preference_conflicts_in_top5": 0
    },
    "CE10": {
@@ -2735,7 +2741,7 @@
     },
     "top5": [
      "JE28 (Strong alignment, grade 3)",
-     "JE27 (Strong alignment, grade 3)",
+     "JE27 (Good alignment, grade 3)",
      "JE79 (Preference conflict, grade 1)",
      "JE69 (Preference conflict, grade 1)",
      "JE31 (Preference conflict, grade 1)"
@@ -3147,24 +3153,24 @@
    "CE09": {
     "fixed": {
      "precision_at_5": 0.0,
-     "ndcg_at_5": 0.229,
-     "ndcg_at_10": 0.361,
-     "mrr": 0.111,
-     "recall_at_10": 1.0
+     "ndcg_at_5": 0.188,
+     "ndcg_at_10": 0.28,
+     "mrr": 0.053,
+     "recall_at_10": 0.0
     },
     "tie_aware": {
      "precision_at_5": 0.0,
-     "ndcg_at_5": 0.238,
-     "ndcg_at_10": 0.314,
-     "mrr": 0.101,
-     "recall_at_10": 0.667
+     "ndcg_at_5": 0.199,
+     "ndcg_at_10": 0.269,
+     "mrr": 0.047,
+     "recall_at_10": 0.0
     },
     "top5": [
+     "JE24 (Worth reviewing, grade 0)",
      "JE02 (Worth reviewing, grade 0)",
      "JE16 (Worth reviewing, grade 1)",
      "JE25 (Worth reviewing, grade 1)",
-     "JE22 (Worth reviewing, grade 0)",
-     "JE17 (Worth reviewing, grade 0)"
+     "JE22 (Worth reviewing, grade 0)"
     ],
     "irrelevant_in_top5": 3,
     "unfilled_top5": 0,
@@ -3172,8 +3178,10 @@
     "recommended": 33,
     "relevant_recommended": 1,
     "relevant_total": 1,
-    "missed_relevant": [],
-    "largest_tie_in_top5": 5,
+    "missed_relevant": [
+     "JE49"
+    ],
+    "largest_tie_in_top5": 6,
     "preference_conflicts_in_top5": 0
    },
    "CE10": {
@@ -3193,7 +3201,7 @@
     },
     "top5": [
      "JE28 (Strong alignment, grade 3)",
-     "JE27 (Strong alignment, grade 3)",
+     "JE27 (Good alignment, grade 3)",
      "JE69 (Preference conflict, grade 1)",
      "JE30 (Preference conflict, grade 0)",
      "JE67 (Preference conflict, grade 0)"
@@ -3603,24 +3611,24 @@
    "CE09": {
     "fixed": {
      "precision_at_5": 0.0,
-     "ndcg_at_5": 0.229,
-     "ndcg_at_10": 0.361,
-     "mrr": 0.111,
-     "recall_at_10": 1.0
+     "ndcg_at_5": 0.188,
+     "ndcg_at_10": 0.28,
+     "mrr": 0.053,
+     "recall_at_10": 0.0
     },
     "tie_aware": {
      "precision_at_5": 0.0,
-     "ndcg_at_5": 0.238,
-     "ndcg_at_10": 0.314,
-     "mrr": 0.101,
-     "recall_at_10": 0.667
+     "ndcg_at_5": 0.199,
+     "ndcg_at_10": 0.269,
+     "mrr": 0.047,
+     "recall_at_10": 0.0
     },
     "top5": [
+     "JE24 (Worth reviewing, grade 0)",
      "JE02 (Worth reviewing, grade 0)",
      "JE16 (Worth reviewing, grade 1)",
      "JE25 (Worth reviewing, grade 1)",
-     "JE22 (Worth reviewing, grade 0)",
-     "JE17 (Worth reviewing, grade 0)"
+     "JE22 (Worth reviewing, grade 0)"
     ],
     "irrelevant_in_top5": 3,
     "unfilled_top5": 0,
@@ -3628,8 +3636,10 @@
     "recommended": 33,
     "relevant_recommended": 1,
     "relevant_total": 1,
-    "missed_relevant": [],
-    "largest_tie_in_top5": 5,
+    "missed_relevant": [
+     "JE49"
+    ],
+    "largest_tie_in_top5": 6,
     "preference_conflicts_in_top5": 0
    },
    "CE10": {
@@ -3649,7 +3659,7 @@
     },
     "top5": [
      "JE28 (Strong alignment, grade 3)",
-     "JE27 (Strong alignment, grade 3)",
+     "JE27 (Good alignment, grade 3)",
      "JE69 (Preference conflict, grade 1)",
      "JE30 (Preference conflict, grade 0)",
      "JE67 (Preference conflict, grade 0)"
@@ -4658,10 +4668,11 @@
   },
   "CE10": {
    "strong": [
-    "JE27",
     "JE28"
    ],
-   "good": [],
+   "good": [
+    "JE27"
+   ],
    "review": [],
    "preference_conflict": [
     "JE29",
@@ -5874,6 +5885,14 @@
    }
   },
   "CE09": {
+   "JE24": {
+    "label": "review",
+    "career": "unknown",
+    "coverage": "2 of 4 skills the posting names matched",
+    "gaps": 0,
+    "conflicts": [],
+    "grade": 0
+   },
    "JE02": {
     "label": "review",
     "career": "unknown",
@@ -5914,6 +5933,22 @@
     "conflicts": [],
     "grade": 0
    },
+   "JE13": {
+    "label": "review",
+    "career": "unknown",
+    "coverage": "1 of 3 required qualifications matched",
+    "gaps": 0,
+    "conflicts": [],
+    "grade": 1
+   },
+   "JE01": {
+    "label": "review",
+    "career": "unknown",
+    "coverage": "1 of 2 required qualifications matched",
+    "gaps": 0,
+    "conflicts": [],
+    "grade": 1
+   },
    "JE18": {
     "label": "review",
     "career": "unknown",
@@ -5929,30 +5964,6 @@
     "gaps": 0,
     "conflicts": [],
     "grade": 0
-   },
-   "JE72": {
-    "label": "review",
-    "career": "unknown",
-    "coverage": "1 of 1 required qualification matched",
-    "gaps": 0,
-    "conflicts": [],
-    "grade": 0
-   },
-   "JE49": {
-    "label": "review",
-    "career": "unknown",
-    "coverage": "1 of 1 required qualification matched",
-    "gaps": 0,
-    "conflicts": [],
-    "grade": 2
-   },
-   "JE73": {
-    "label": "review",
-    "career": "unknown",
-    "coverage": "1 of 1 required qualification matched",
-    "gaps": 0,
-    "conflicts": [],
-    "grade": 0
    }
   },
   "CE10": {
@@ -5965,7 +5976,7 @@
     "grade": 3
    },
    "JE27": {
-    "label": "strong",
+    "label": "good",
     "career": "aligned",
     "coverage": "2 of 2 required qualifications matched",
     "gaps": 0,

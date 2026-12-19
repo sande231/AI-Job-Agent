@@ -115,7 +115,8 @@ test("3G.1: saved AI content shows when privacy choices changed, and text naming
   const html = renderToHtml(Card, { question, draft: null, onDraft: noop, expanded: true, onToggle: noop, editable: true, onSave: noop, onPracticed: noop, onDelete: noop, busy: false });
   assert.match(html, /This text names Flask - a skill you have since left out of matching/);
   for (const file of ["components/preparation/CoverLetterSection.jsx", "components/preparation/DocumentsSection.jsx"]) {
-    assert.match(read(`./${file}`), /leftOutSkillsText\([a-z?.]+current\?\.mentions_left_out_skills\)/, file);
+    // Phase 3G.2 (changed assertion): one combined warning instead of the two separate ones.
+    assert.match(read(`./${file}`), /materialWarningText\([a-z?.]+current\?\.outdated_reasons, [a-z?.]+current\?\.mentions_left_out_skills\)/, file);
   }
 });
 
@@ -171,7 +172,9 @@ test("3G.1: insights in priority order - required to review first, preferred lat
   // Saved before Phase 3G.1 (no classes): every review item counts as required, topics stay together.
   const old = insightSections({ sections: { requirements_to_review: [{ advice: "AWS." }], interview_topics: [{ advice: "A." }] } });
   assert.deepEqual(old.map((section) => section.key), ["required_to_review", "interview_topics"]);
-  assert.match(read("./components/discover/CareerInsights.jsx"), /AI suggestion · learning opportunity/);
+  // Phase 3G.2 (changed assertion): the kind is worked out per item in careerInsights.js.
+  assert.match(read("./careerInsights.js"), /AI suggestion · learning opportunity/);
+  assert.match(read("./components/discover/CareerInsights.jsx"), /item\.kind\.text/);
 });
 
 test("3G.1: preference notes are shorter (about 30% fewer characters) and keep what each choice does", async () => {
@@ -214,4 +217,11 @@ test("3G.1 material states: temporary, saved, outdated and affected by privacy a
   for (const file of ["./components/preparation/CoverLetterSection.jsx", "./components/preparation/DocumentsSection.jsx"]) {
     assert.match(read(file), /<MaterialStates/);
   }
+});
+
+test("3G.2: an answer cut off at the output limit is explained, not shown as a generic failure", async () => {
+  const { INSIGHT_ERRORS, insightErrorText } = await import("./careerInsights.js");
+  assert.match(INSIGHT_ERRORS.ai_output_limit, /output limit .* not retried\. The provider may still count it/);
+  assert.match(insightErrorText({ code: "ai_output_limit", message: "server text" }), /output limit/);
+  assert.match(INSIGHT_ERRORS.ai_response_incomplete, /before it was complete/);
 });

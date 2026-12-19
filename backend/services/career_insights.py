@@ -560,6 +560,10 @@ _OUTCOME = re.compile(
 _PRESUMED_USE = re.compile(
     r"\byou(?:'ve| have)?\s+(?:used|built|applied|implemented|added|integrated|deployed|wrote|set up|configured)\b|"
     r"\byour use of\b|\b(?:uses|used|using|built with|written in|runs on|powered by|relies on)\b", re.IGNORECASE)
+# Phase 3G.2: generic learning advice ("review the basics of", "learn",
+# "practice", "take a course").
+_LEARNING_STEP = re.compile(r"\b(?:review|learn|learning|study|studying|practi[cs]e|brush up|read up|basics|"
+                            r"course|tutorial|refresh)\b", re.IGNORECASE)
 _MODAL = re.compile(r"\b(?:could|would|might|can|try|consider|learn|learning|plan|planning|adding|add)\b", re.IGNORECASE)
 
 
@@ -842,6 +846,7 @@ def validate(answer, request, private_values=()):
     ctx = _context(request, private_values)
     render, requirements = request["render"], request["requirements"]
     sections, rejected, seen = {}, [], set()
+    reviewed, repeated = set(), 0
 
     overview = answer["role_overview"].strip()
     reason = (_check_text(overview, ctx, "role_overview")
@@ -863,6 +868,15 @@ def validate(answer, request, private_values=()):
                 continue
             text, fact_ids, req_ids = fields
             key = " ".join(text.lower().split())
+            # Phase 3G.2: a next step that only repeats learning advice
+            # already given for a requirement ("Review the basics of Docker"
+            # after "If you have used Docker, add a real example; otherwise
+            # review the basics") is not shown twice. It is not a rejection.
+            if section == "next_steps" and _LEARNING_STEP.search(text):
+                named = {skill_key(n) for n in detect_skills(text)}
+                if named and named <= reviewed:
+                    repeated += 1
+                    continue
             reason = "duplicate" if key in seen else _check_item(section, text, fact_ids, req_ids, request, ctx)
             if reason:
                 # Phase 3G: the rejected words are never stored or returned
@@ -872,6 +886,8 @@ def validate(answer, request, private_values=()):
             if len(accepted) >= MAX_ITEMS:
                 continue
             seen.add(key)
+            if section == "requirements_to_review":
+                reviewed |= {skill_key(n) for r in req_ids for n in requirements[r]["names"]}
             item = {
                 "index": index,
                 "advice": text,
@@ -903,4 +919,5 @@ def validate(answer, request, private_values=()):
         "accepted_count": accepted_count,
         "rejected": rejected,
         "rejected_count": len(rejected),
+        "repeated_count": repeated,
     }, None

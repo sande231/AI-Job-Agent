@@ -9,9 +9,11 @@ import {
   excludedText,
   localMatchOf,
   preferenceRows,
+  profileHints,
   preferenceSummary,
   requirementCountText,
   requirementGroups,
+  unknownGroups,
 } from "../../localMatch";
 
 function Pill({ tone, children }) {
@@ -110,7 +112,8 @@ function LocalMatch({ job, onOpenProfile }) {
   const prefs = preferenceSummary(raw);
   const detailed = Array.isArray(raw.requirements);
   const gaps = Array.isArray(raw.gap_list) ? raw.gap_list : [];
-  const unknowns = (Array.isArray(raw.unknowns) ? raw.unknowns : []).filter((line) => line !== match.locationNote);
+  const unknownBlocks = unknownGroups(raw, { experienceShown: checks.some((row) => row.key === "experience"), hide: [match.locationNote] });
+  const hints = profileHints(raw);
   const eligibility = Array.isArray(raw.eligibility) ? raw.eligibility.filter((entry) => entry?.quote) : [];
   const explanation = match.explanation;
   const summary = Array.isArray(explanation?.summary) ? explanation.summary.filter(Boolean) : [];
@@ -256,11 +259,21 @@ function LocalMatch({ job, onOpenProfile }) {
           </ul>
         </div>
       )}
-      {unknowns.length > 0 && (
-        <div className="lm-group">
-          <h4 className="lm-subtitle">Not stated in the posting</h4>
+      {unknownBlocks.map((group) => (
+        <div key={group.key} className="lm-group">
+          <h4 className="lm-subtitle">{group.title}</h4>
           <ul className="lm-lines">
-            {unknowns.map((line) => (
+            {group.items.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      {hints.length > 0 && (
+        <div className="lm-group lm-hints">
+          <h4 className="lm-subtitle">What would make this comparison more reliable</h4>
+          <ul className="lm-lines">
+            {hints.map((line) => (
               <li key={line}>{line}</li>
             ))}
           </ul>

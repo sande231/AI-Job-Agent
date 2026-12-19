@@ -325,7 +325,8 @@ export function checkRows(raw) {
       name: "Experience",
       status: experience.status,
       text: text(experience.text),
-      needsConfirmation: experience.needs_confirmation === true,
+      // Phase 3G.2: also stated years that could not be compared at all.
+      needsConfirmation: experience.needs_confirmation === true || (experience.status === "unknown" && experience.min_years != null),
       durations: experienceDurations(experience.durations),
     });
   }
@@ -334,6 +335,29 @@ export function checkRows(raw) {
   }
 
   return rows.filter((row) => row.text);
+}
+
+// Phase 3G.2: what is unknown, in kinds kept apart - "Not stated in the
+// posting", "Unable to verify" and "Experience needs confirmation". The
+// experience kind is shown once: on the Experience row when there is one
+// (with its "Experience needs confirmation" tag), never repeated below it
+// and never as something the posting did not state.
+export function unknownGroups(raw, { experienceShown = false, hide = [] } = {}) {
+  const skip = new Set(list(hide).filter(Boolean));
+  const groups = Array.isArray(raw?.unknown_groups)
+    ? raw.unknown_groups
+        .filter((group) => group && typeof group === "object")
+        .map((group) => ({ key: text(group.key), title: text(group.title), shownWith: text(group.shown_with), items: list(group.items).map(text).filter((line) => line && !skip.has(line)) }))
+    : // An older backend: one list, none of it "not stated in the posting".
+      [{ key: "unable_to_verify", title: "Unable to verify", shownWith: "", items: list(raw?.unknowns).map(text).filter((line) => line && !skip.has(line) && line !== "Experience could not be compared exactly") }];
+  return groups.filter((group) => group.items.length && group.title && !(experienceShown && group.shownWith === "experience"));
+}
+
+// Phase 3G.2: what would make the comparison more reliable (a thin profile,
+// or years asked for with no work history saved). Never a statement that
+// the person lacks something.
+export function profileHints(raw) {
+  return list(raw?.profile_hints).map(text).filter(Boolean);
 }
 
 export function labelCounts(jobs) {

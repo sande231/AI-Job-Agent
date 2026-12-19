@@ -1,7 +1,8 @@
-import { CheckCircle2, ExternalLink } from "lucide-react";
+import { CheckCircle2, ExternalLink, Info } from "lucide-react";
 
 import Button from "../ui/Button";
 
+const ALL_SHOWN_TEXT = "Every required skill the posting names is shown in your work, projects or studies.";
 const GAP_ORDER = ["insufficient", "unknown_requirement", "related", "self_reported", "excluded", "preferred_missing", "evidence"];
 
 function list(value) {
@@ -41,6 +42,12 @@ function LocalGuidance({ guidance, application = null, onOpenInterviews }) {
   const questions = list(guidance.interview?.questions);
   const steps = list(guidance.next_steps);
   const hasInterview = application && application.interview_rounds > 0;
+  // Phase 3G.2: supported skills and unresolved years of experience kept
+  // apart - never "every requirement is shown" while the employer may still
+  // need to confirm the experience the posting asks for.
+  const status = guidance.requirements_status || null;
+  const statusText = typeof status?.text === "string" ? status.text : "";
+  const experienceOpen = Boolean(statusText) && (status.key === "experience_to_confirm" || status.key === "experience_gap");
 
   return (
     <div className="local-guidance">
@@ -55,7 +62,7 @@ function LocalGuidance({ guidance, application = null, onOpenInterviews }) {
       <div className="lg-group">
         <h4 className="lm-subtitle">Requirements to work on</h4>
         {gaps.length === 0 ? (
-          <p className="detail-muted">Every requirement the posting names is shown in your work, projects or studies.</p>
+          <p className="detail-muted">{statusText || ALL_SHOWN_TEXT}</p>
         ) : (
           <ul className="lg-list">
             {gaps.map((gap) => (
@@ -75,6 +82,12 @@ function LocalGuidance({ guidance, application = null, onOpenInterviews }) {
         {shown.length > 0 && (
           <p className="detail-muted">
             Already shown: {shown.map(shownText).join(", ")}. Be ready to explain how you used them.
+          </p>
+        )}
+        {gaps.length > 0 && experienceOpen && (
+          <p className="detail-notice tone-info lg-experience-note">
+            <Info size={16} aria-hidden="true" />
+            <span>{statusText}</span>
           </p>
         )}
       </div>

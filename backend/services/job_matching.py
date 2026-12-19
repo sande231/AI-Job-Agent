@@ -42,7 +42,7 @@ from services.job_requirements import extract_requirements
 from services.resume_understanding import DEMONSTRATED, RULES_VERSION as RESUME_RULES_VERSION, education_level
 from services.skill_catalog import RELATED, SKILLS, SUPPORTS, canonical_skill, skill_key, skill_relation
 
-MATCHING_RULES_VERSION = "3g.2"
+MATCHING_RULES_VERSION = "3g.3"
 
 # The skill catalog's own content decides its version: any change to a
 # skill, alias, support arrow or family gives a new value.
@@ -238,6 +238,9 @@ def _through(have, blocked):
     return (strength, kept) if strength in ("demonstrated", "studied", "listed") else (None, [])
 
 
+THIN_MAX_SKILLS = 2
+
+
 def build_candidate(profile, reference_date=None):
     """Everything matching needs about the candidate, worked out once for many jobs."""
     profile = profile or {}
@@ -355,6 +358,12 @@ def build_candidate(profile, reference_date=None):
     }
     candidate["_have"] = [(k, v) for k, v in skills.items() if v["strength"] in ("demonstrated", "studied", "listed")
                           and not v["excluded"]]
+    # Phase 3G.2: a profile with too little to compare - no roles, no
+    # projects and at most two usable skills. A skill it does not show is
+    # unknown, not missing: it never lowers the label or the order, and a
+    # Strong label needs more than this to go on.
+    candidate["thin"] = not timeline and not candidate["projects"] and len(candidate["_have"]) <= THIN_MAX_SKILLS \
+        and not candidate["empty"]
     return candidate
 
 
@@ -462,6 +471,41 @@ _WORDS = re.compile(r"[A-Za-z][A-Za-z+#.'-]*")
 MIN_DESCRIPTION_WORDS = 12
 
 
+_YEARS_TOKEN = re.compile(r"\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s*\+?\s*(?:(?:-|to|–)\s*\d+\s*)?"
+                          r"(?:years?|yrs?)\b\+?", re.IGNORECASE)
+_GENERAL_YEARS = re.compile(
+    r"^\s*(?:of\s+)?(?:(?:prior|previous)\s+)?(?:(?:professional|paid|full[- ]time|overall|total|work|working)\s+)+"
+    r"(?:work\s+)?experience\b\s*(?:required|is required|needed|minimum)?\s*[.;,)]?\s*$", re.IGNORECASE)
+
+
+def _years_scope(reading):
+    """
+    Phase 3G.2: what the years the posting asks for are years OF, from the
+    posting's own words after the number: "general" ("2+ years of
+    professional experience": any work counts), "area" ("3+ years in
+    information security": work in that career area), or None (no clear
+    scope: the job's own areas decide, as before).
+    """
+    low = (reading.get("experience") or {}).get("min_years")
+    if low is None:
+        return None
+    for item in (reading.get("experience") or {}).get("evidence") or []:
+        if item.get("rule") != "years_of_experience":
+            continue
+        quote = item.get("quote") or ""
+        match = _YEARS_TOKEN.search(quote)
+        if not match:
+            continue
+        tail = re.split(r"[,;]|\.(?!\w)|\band\b(?=\s+(?:a|an|the|strong|excellent|proven)\b)", quote[match.end():])[0]
+        if _GENERAL_YEARS.match(tail):
+            return {"kind": "general", "areas": [], "text": tail.strip()}
+        areas = sorted(career_areas.areas_in_title(tail))
+        if areas:
+            return {"kind": "area", "areas": areas, "text": tail.strip()}
+        return None
+    return None
+
+
 def build_job(job):
     """What matching needs about one posting, read once per distinct text."""
     title = job.get("title") or ""
@@ -497,6 +541,7 @@ def build_job(job):
                               "quote": item["evidence"]["quote"]})
     words = len(_WORDS.findall(description))
     areas = career_areas.job_areas(title, description)
+    years_scope = _years_scope(reading)
     level, level_source = _job_level(title, reading)
     place = locations.parse_place(job.get("location"))
     return {
@@ -509,6 +554,7 @@ def build_job(job):
         "areas": areas,
         "level": level,
         "level_source": level_source,
+        "years_scope": years_scope,
         "place": place,
         "location_text": job.get("location") or "",
         "company": job.get("company") or "",
@@ -697,24 +743,49 @@ def _experience(candidate, job):
             result.update(status="below" if "below" in statuses else "unknown" if "unknown" in statuses else "meets",
                           text=result["items"][0]["text"])
         return result
-    # Overall years: roles in the job's area of work (or with no clear
-    # area) count; roles clearly in another area are shown separately.
-    job_areas = set(job["areas"]["areas"])
-    relevant_rows, other_rows = [], []
+    # Overall years. Phase 3G.2: four kinds of role, kept apart.
+    # - Same area as the years asked for (the posting's own words, "3+
+    #   years in information security", or else the job's areas): verified.
+    # - No clear area in the title: counted, but not verified (as before).
+    # - A neighbouring area (IT support for a security job): related
+    #   experience - never verified years of the other area, so the result
+    #   needs the employer's confirmation.
+    # - Another area: counted only as transferable experience when the
+    #   role itself shows the skills the posting asks for (Phase 3G).
+    # "2+ years of professional experience" is general: every role counts.
+    scope = job.get("years_scope") or {}
+    general = scope.get("kind") == "general"
+    job_areas = set(scope.get("areas") or ()) or set(job["areas"]["areas"])
+    same_rows, unclear_rows, related_rows, other_rows = [], [], [], []
     for row in candidate["timeline"]:
         if row["kind"] == "volunteer":
             continue
         row_areas = career_areas.areas_in_title(row.get("title") or "")
-        if not job_areas or not row_areas or row_areas & job_areas or any(
-                a in career_areas.RELATED.get(b, set()) or career_areas._covers(a, b) or career_areas._covers(b, a)
-                for a in row_areas for b in job_areas):
-            relevant_rows.append(row)
+        if general:
+            same_rows.append(row)
+        elif not job_areas or not row_areas:
+            unclear_rows.append(row)
+        elif row_areas & job_areas or any(career_areas._covers(a, b) or career_areas._covers(b, a)
+                                          for a in row_areas for b in job_areas):
+            same_rows.append(row)
+        elif any(a in career_areas.RELATED.get(b, set()) for a in row_areas for b in job_areas):
+            related_rows.append(row)
         else:
             other_rows.append(row)
+    relevant_rows = same_rows + unclear_rows
+    verified = _role_months(same_rows, candidate["reference"])
     relevant = _role_months(relevant_rows, candidate["reference"])
+    with_related = _role_months(relevant_rows + related_rows, candidate["reference"]) if related_rows else relevant
     total = candidate["work_months"]
     need = int(low * 12)
     range_text = f"{low}-{high} years" if high else f"{low}+ years"
+    # Phase 3G.2: years of a kind of work that is also a skill name ("2+
+    # years of teaching experience", "of help desk or IT support
+    # experience") are met by roles in that area when they add up; years
+    # of a skill are never worked out from how long a job lasted, so
+    # otherwise the named skill's own years decide, as before.
+    if specific and scope.get("kind") == "area" and verified >= need:
+        specific, result["items"] = {}, []
     if specific and set(specific) and all(i["status"] == "unknown" for i in result["items"]) and len(specific) == 1:
         result.update(status="unknown", text=result["items"][0]["text"])
         return result
@@ -724,17 +795,31 @@ def _experience(candidate, job):
         if relevant:
             return f"your roles in this area add up to {_months_words(relevant)}"
         return "no relevant employment duration was verified"
+    area_words = _join_names([career_areas.label(a) for a in sorted(job_areas)], "or")
     # Phase 3G: transferable experience. A role in another area counts
     # toward a GENERAL number of years (not years of a named skill) when
     # the role itself shows a skill the posting requires - an accountant's
     # Excel work for a data job. It is never turned into years of that
     # skill, and the text says whether it counts is the employer's call.
     transfer = _transferable(candidate, job, other_rows) if not specific else []
-    with_transfer = _role_months(relevant_rows + [row for row, _ in transfer], candidate["reference"]) if transfer else 0
+    with_transfer = _role_months(relevant_rows + related_rows + [row for row, _ in transfer],
+                                 candidate["reference"]) if transfer else 0
     if relevant >= need:
         status = "meets"
-        text = (f"The posting asks for {range_text}; your roles in this area add up to {_months_words(relevant)}."
-                if relevant else f"The posting asks for {range_text}.")
+        if general:
+            text = f"The posting asks for {range_text} of work experience; your roles add up to {_months_words(relevant)}."
+        else:
+            text = (f"The posting asks for {range_text}; your roles in this area add up to {_months_words(relevant)}."
+                    if relevant else f"The posting asks for {range_text}.")
+    elif related_rows and with_related >= need:
+        status = "transferable"
+        roles = _join_names([f"{row['title']} role ({row.get('duration_text') or 'dates given'})" for row in related_rows], "and")
+        one = len(related_rows) == 1
+        text = (f"The posting asks for {range_text} of {area_words} work; {in_area()}. Your {roles} "
+                f"{'is' if one else 'are'} in a related area. This app does not count {'it' if one else 'them'} "
+                f"as verified {area_words} experience - whether {'it counts' if one else 'they count'} is the employer's call.")
+        result["transferable"] = [{"title": row["title"], "months": _role_months([row], candidate["reference"]),
+                                   "skills": [], "related_area": True} for row in related_rows]
     elif transfer and with_transfer >= need:
         status = "transferable"
         roles = _join_names([f"{row['title']} role ({row.get('duration_text') or 'dates given'})" for row, _ in transfer], "and")
@@ -742,9 +827,11 @@ def _experience(candidate, job):
         text = (f"The posting asks for {range_text}; {in_area()}. Your {roles} {'is' if len(transfer) == 1 else 'are'} "
                 f"in another area but used {skills}, which the posting asks for. This app counts that as related "
                 f"experience - not as years of {skills} - and whether it counts is the employer's call.")
-        result["transferable"] = [{"title": row["title"], "months": _role_months([row], candidate["reference"]),
-                                   "skills": names} for row, names in transfer]
-    elif total >= need and other_rows:
+        result["transferable"] = ([{"title": row["title"], "months": _role_months([row], candidate["reference"]),
+                                    "skills": [], "related_area": True} for row in related_rows] +
+                                  [{"title": row["title"], "months": _role_months([row], candidate["reference"]),
+                                    "skills": names} for row, names in transfer])
+    elif total >= need and (other_rows or related_rows):
         status = "uncertain"
         text = (f"The posting asks for {range_text}; {in_area()}. Your other work adds up to more "
                 f"({_months_words(total)}); whether that counts is the employer's call.")
@@ -753,12 +840,13 @@ def _experience(candidate, job):
         text = (f"The posting asks for {range_text}; roles with exact dates add up to {_months_words(relevant)}, and "
                 f"{_plural(candidate['uncertain_records'], 'role has', 'roles have')} unclear dates.")
     elif not candidate["timeline"]:
-        status = "unknown" if not candidate["education"] else "below"
+        # Phase 3G.2: a thin profile has not said enough to show a gap.
+        status = "unknown" if not candidate["education"] or candidate.get("thin") else "below"
         text = (f"The posting asks for {range_text}; your profile shows no work history." if status == "below"
                 else f"The posting asks for {range_text}; add your work history to compare.")
     else:
         status = "below"
-        if other_rows:
+        if other_rows or related_rows:
             text = (f"The posting asks for {range_text}; {in_area()} (other work: {_months_words(total)}, "
                     "not in this area).")
         else:
@@ -768,11 +856,10 @@ def _experience(candidate, job):
         text = f"The posting asks for {range_text}; you have more ({_months_words(relevant)}). Never a reason to hide it."
     # Phase 3G.1: the three kinds of duration, shown apart: verified (roles
     # in this area with exact dates), transferable (other roles counted as
-    # related experience) and roles whose dates are unclear.
-    # A role whose title names no area still counts (as before), but its
-    # years are not verified as this kind of work.
-    in_area_rows = [row for row in relevant_rows if job_areas and career_areas.areas_in_title(row.get("title") or "")]
-    verified = _role_months(in_area_rows, candidate["reference"])
+    # related experience) and roles whose dates are unclear. Phase 3G.2: a
+    # role in a neighbouring area is related experience, never verified.
+    if not general and not job_areas:
+        verified = 0
     result["durations"] = {
         "verified_months": verified,
         "unclear_area_months": max(relevant - verified, 0),
@@ -1221,20 +1308,38 @@ def match(candidate, job, detail=False, components=ALL_COMPONENTS):
                 gaps.append(item["text"])
         if level["status"] == "above" and experience.get("status") != "below":
             gaps.append(f"This is a {level['job'].lower()} role; your level is lower.")
+    # Phase 3G.2: what is unknown, in three kinds kept apart - what the
+    # posting does not state, what this app could not verify, and stated
+    # years of experience that need the employer's confirmation (shown
+    # once, on the experience row, never as "not stated in the posting").
     unknowns = []
+    unable, not_stated = [], []
     if req["review"]:
-        unknowns.append(_plural(req["review"], "requirement needs review", "requirements need review"))
+        unable.append(_plural(req["review"], "requirement needs review", "requirements need review"))
     if experience.get("status") in ("uncertain", "unknown") and experience.get("min_years") is not None:
         unknowns.append("Experience could not be compared exactly")
     for item in education:
         if item["status"] in ("unknown", "uncertain"):
             unknowns.append(item["text"])
+            unable.append(item["text"])
     if reading.get("conflicts"):
         unknowns.append("The posting contradicts itself (for example its level and the years it asks for)")
+        unable.append("The posting contradicts itself (for example its level and the years it asks for)")
+    if req["review"]:
+        unknowns.insert(0, unable[0])
 
     location_note = _location_note(job)
     if location_note:
         unknowns.append(location_note)
+        not_stated.append(location_note)
+    experience_confirm = bool(experience.get("min_years") is not None and (
+        experience.get("needs_confirmation") or experience.get("status") == "unknown"))
+    unknown_groups = [group for group in (
+        {"key": "not_stated", "title": "Not stated in the posting", "items": not_stated},
+        {"key": "unable_to_verify", "title": "Unable to verify", "items": unable},
+        {"key": "experience", "title": "Experience needs confirmation",
+         "items": [experience["text"]] if experience_confirm else [], "shown_with": "experience"},
+    ) if group["items"]]
     hard_conflicts = [f for f in HARD_PREFERENCES if preferences[f]["status"] == "conflict"]
     soft_conflicts = [f for f in PREFERENCE_FIELDS if f not in HARD_PREFERENCES and f != "excluded_keywords"
                       and preferences[f]["status"] == "conflict"]
@@ -1260,8 +1365,9 @@ def match(candidate, job, detail=False, components=ALL_COMPONENTS):
     elif candidate["empty"]:
         insufficient_reason = "Your profile has no skills, resume or career areas yet."
 
+    thin = bool(candidate.get("thin"))
     technical = _technical_label(req, career["status"] if "career" in components else "unknown",
-                                 gaps, insufficient_reason, components, job, experience, education, level)
+                                 gaps, insufficient_reason, components, job, experience, education, level, thin)
     # Phase 3F: the label is the match on qualifications (skills,
     # experience, education, career area and level). Preference conflicts
     # are a separate dimension (ranked lower, or filtered when strict).
@@ -1288,6 +1394,8 @@ def match(candidate, job, detail=False, components=ALL_COMPONENTS):
     for value in preferences.values():
         summary[value["status"]] += 1
 
+    profile_hints = _profile_hints(candidate, experience, req_results, thin) if "qualifications" in components else []
+
     result = {
         "rules_version": MATCHING_RULES_VERSION,
         "catalog_version": CATALOG_VERSION,
@@ -1312,6 +1420,9 @@ def match(candidate, job, detail=False, components=ALL_COMPONENTS):
         # roles whose kind or dates are unclear - shown as "Experience needs
         # confirmation", never as a gap.
         "experience_needs_confirmation": bool(experience.get("needs_confirmation")),
+        # Phase 3G.2: what would make this comparison more reliable (a
+        # thin profile, or years asked for with no work history to compare).
+        "profile_hints": profile_hints,
         "gaps": len(gaps),
         "review": req["review"],
         "preferences": {f: {"status": v["status"], "label": v["label"]} for f, v in preferences.items()},
@@ -1342,6 +1453,7 @@ def match(candidate, job, detail=False, components=ALL_COMPONENTS):
             "eligibility": eligibility,
             "gap_list": gaps,
             "unknowns": unknowns,
+            "unknown_groups": unknown_groups,
             "reasons": reasons,
             "insufficient_reason": insufficient_reason,
             "evidence_note": ("Skills only in a keyword list need your review before they count. Ignored evidence and "
@@ -1368,7 +1480,8 @@ def match(candidate, job, detail=False, components=ALL_COMPONENTS):
         "level_fit": _LEVEL_FIT.get(level["status"], 2),
         "career": career_areas.ALIGNMENT_ORDER[career["status"]] if "career" in components else 0,
         "gaps": len(gaps),
-        "missing": req["missing"] + req["excluded"] + req["review"],
+        # Phase 3G.2: a skill a thin profile does not show is unknown, not missing.
+        "missing": (0 if thin else req["missing"]) + req["excluded"] + req["review"],
         "covered": req["covered"],
         "verified": req["verified"],
         "preferred_covered": pref["covered"],
@@ -1413,7 +1526,34 @@ def _job_skill_names(required, preferred, job, limit=15):
     return names[:limit]
 
 
-def _technical_label(req, career, gaps, insufficient, components, job, experience, education, level):
+def _profile_hints(candidate, experience, req_results, thin):
+    """
+    Phase 3G.2: what information would improve the comparison - never a
+    statement that the person lacks something. Only for a thin profile,
+    or a posting that asks for years when no work history is saved.
+    """
+    hints = []
+    low, high = experience.get("min_years"), experience.get("max_years")
+    if low is not None and not candidate["timeline"]:
+        years = f"{low}-{high} years" if high else f"{low}+ years"
+        hints.append(f"If you have work history, add it (job titles and dates): the posting asks for {years}, and no "
+                     "saved role can be compared yet.")
+    if not thin:
+        return hints
+    unknown = [r["text"] for r in req_results if r["outcome"] == "none"]
+    if unknown:
+        hints.append(f"Add the ones you have to your skills or resume: {_join_names(unknown[:3], 'and')}"
+                     f"{' (and others the posting names)' if len(unknown) > 3 else ''}. None is assumed missing - "
+                     "your profile does not show them yet.")
+    if not candidate["projects"]:
+        hints.append("Add a project, course or role that shows this kind of work, so your skills can be checked "
+                     "against something you did.")
+    if not candidate["areas"]["targets"]:
+        hints.append("Choose the career areas you want, so jobs in your direction come first.")
+    return hints
+
+
+def _technical_label(req, career, gaps, insufficient, components, job, experience, education, level, thin=False):
     """The label before preferences (exact conditions in docs/PHASE3E_RANKING_POLICY.md)."""
     if insufficient:
         return "insufficient"
@@ -1431,7 +1571,12 @@ def _technical_label(req, career, gaps, insufficient, components, job, experienc
     # never more than Worth reviewing until someone checks it.
     contradictory = bool(job["reading"].get("conflicts"))
     settled = experience.get("status") != "uncertain"
-    if aligned and n >= 2 and all_covered and verified * 2 >= n and not gaps and settled and not contradictory:
+    # Phase 3G.2: Strong also needs the years the posting asks for to be
+    # verified (not met only with related work or roles of unclear kind),
+    # and a profile with enough to compare.
+    confirmed = not experience.get("needs_confirmation")
+    if aligned and n >= 2 and all_covered and verified * 2 >= n and not gaps and settled and confirmed \
+            and not contradictory and not thin:
         return "strong"
     other_checks = any(item["status"] == "meets" for item in education) or experience.get("status") == "meets" \
         or level["status"] == "aligned"
@@ -1446,7 +1591,10 @@ def _technical_label(req, career, gaps, insufficient, components, job, experienc
     # Phase 3G.1: a job in an area your target work only carries over to
     # needs something to compare ("transferable" with no skills named is
     # not worth reviewing ahead of your own area).
-    if (covered >= 1 or (n == 0 and career not in ("unknown", "transferable")) or (aligned and n <= 3)) and len(gaps) <= 1:
+    # Phase 3G.2: with a thin profile, skills it does not show are unknown,
+    # so a job in your own area stays worth reviewing however many it names.
+    if (covered >= 1 or (n == 0 and career not in ("unknown", "transferable")) or (aligned and (n <= 3 or thin))) \
+            and len(gaps) <= 1:
         return "review"
     return "limited"
 

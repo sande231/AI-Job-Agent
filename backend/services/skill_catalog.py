@@ -114,8 +114,10 @@ SKILLS = {
     "Model Evaluation": (("Model Evaluations",), False),
     "Data Analysis": ((), False),
     "Tableau": ((), False),
-    "Power BI": ((), False),
-    "Excel": ((), True),
+    # Phase 3G.2: the vendor name in front (a saved profile skill "Microsoft
+    # Excel" never met a posting's "Excel").
+    "Power BI": (("Microsoft Power BI",), False),
+    "Excel": (("Microsoft Excel", "MS Excel"), True),
     "Spark": (("Apache Spark", "PySpark"), True),
     # Data engineering
     "Kafka": (("Apache Kafka",), True),
@@ -143,7 +145,7 @@ SKILLS = {
     # Cloud / DevOps
     "AWS": (("Amazon Web Services",), False),
     "Google Cloud": (("GCP", "Google Cloud Platform"), False),
-    "Azure": ((), True),
+    "Azure": (("Microsoft Azure",), True),
     "Docker": ((), False),
     "Kubernetes": (("K8s",), False),
     "Terraform": ((), False),
@@ -198,7 +200,9 @@ SKILLS = {
     # ("Scheduling", "Reporting", "Sales") count only in a skill context
     # (see CONTEXT_ONLY and ACTIVITY_WORDS).
     # Office and administration
-    "Scheduling": (("Appointment scheduling", "Scheduled"), False),
+    # Phase 3G.2: also "Interview scheduling" (a recruiting coordinator's
+    # duty: arranging candidates' and interviewers' time).
+    "Scheduling": (("Appointment scheduling", "Scheduled", "Interview scheduling"), False),
     "Calendar Management": (("Calendar coordination",), False),
     "Data Entry": ((), False),
     "Records Management": (("Record keeping", "Recordkeeping", "Records maintenance"), False),
@@ -261,7 +265,7 @@ SKILLS = {
     "Supply Chain Management": (("Supply chain",), False),
     "Shipping and Receiving": (("Shipping & Receiving",), False),
     "Forklift Operation": (("Forklift certification", "Forklift certified", "Forklift"), False),
-    "Staff Scheduling": (("Shift scheduling",), False),
+    "Staff Scheduling": (("Shift scheduling", "Workforce scheduling"), False),
     "Team Leadership": ((), False),
     "Reporting": ((), False),
     # Human resources
@@ -403,6 +407,33 @@ CONTEXT_BEFORE = {
         r"device|laptop|hardware\s+and\s+software|software\s+and\s+hardware)\s+)$"),
 }
 
+# Phase 3G.2: "Scheduled ..." / "Scheduling ..." at the start of a bullet is
+# the office skill of arranging other people's time (appointments,
+# meetings, interviews, shifts, sessions) - not automated software
+# scheduling ("Scheduled nightly backups with cron", "Scheduled posts in
+# Hootsuite", "Scheduled automated reports"), not project scheduling
+# ("Scheduled project milestones") and not one's own appointments
+# ("Scheduled informational interviews for my own job search"). Taking
+# part in an interview someone else scheduled ("Attended scheduled mock
+# interviews") never starts with the verb, so it never counted.
+SCHEDULING_SPELLINGS = {"Scheduled", "Scheduling"}
+_SCHEDULED_AUTOMATED = re.compile(
+    r"^\W*(?:[\w'-]+\W+){0,4}?(?:automated|automatic(?:ally)?|cron|batch|backups?|scripts?|builds?|deployments?|"
+    r"pipelines?|etl|refresh(?:es)?|posts?|tweets?|newsletters?|dashboards?|queries|workflows?|"
+    r"(?:cron|batch|etl|backup|nightly|data|database|server|system) jobs?|"
+    r"(?:email|e-mail|marketing) (?:campaigns?|blasts?|sends?))\b",
+    re.IGNORECASE)
+_SCHEDULED_PROJECT = re.compile(
+    r"^\W*(?:[\w'-]+\W+){0,2}?(?:milestones?|timelines?|deliverables?|project (?:tasks?|phases?|plans?|work))\b",
+    re.IGNORECASE)
+_SCHEDULED_OWN = re.compile(r"\b(?:for (?:my|his|her|their) own|for myself|my own)\b", re.IGNORECASE)
+
+
+def _people_scheduling(after):
+    """The words after "Scheduled"/"Scheduling" at a bullet start: arranging other people's time?"""
+    return not (_SCHEDULED_AUTOMATED.match(after) or _SCHEDULED_PROJECT.match(after) or _SCHEDULED_OWN.search(after))
+
+
 # Phase 3G.1: skills that are credentials. Only an earned certification
 # (or the person listing it) counts; a course or exam preparation does not.
 CREDENTIAL_SKILLS = {"CompTIA A+", "CompTIA Security+", "CISSP", "ITIL"}
@@ -499,7 +530,9 @@ def _in_context(text, start, end, name, spelling=None):
     if spelling in BULLET_ONLY:
         # The start of a bullet or a line (the resume reader passes a
         # bullet's text without its marker): what the person did.
-        return bool(re.match(r"^\s*(?:" + _BULLET + r")?\s*$", before))
+        if not re.match(r"^\s*(?:" + _BULLET + r")?\s*$", before):
+            return False
+        return spelling not in SCHEDULING_SPELLINGS or _people_scheduling(after)
 
     # A list or bullet item: the name is the whole item.
     if re.search(r"(?:^\s*" + _BULLET + r"?|" + _SEPARATOR + r")\s*$", before) and re.match(
@@ -511,7 +544,7 @@ def _in_context(text, start, end, name, spelling=None):
     # Phase 3G.1: an activity at the start of a bullet ("- Scheduling
     # client meetings").
     if name in ACTIVITY_WORDS and re.match(r"^\s*" + _BULLET + r"\s*$", before):
-        return True
+        return spelling not in SCHEDULING_SPELLINGS or _people_scheduling(after)
     # A labelled line: "Skills: ...", "Required: ...", "Must-haves: ...".
     if re.match(r"^\s*" + _BULLET + r"?\s*" + _LABEL + r"[^:\n]{0,25}:", before):
         return True

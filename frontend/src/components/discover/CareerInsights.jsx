@@ -39,7 +39,9 @@ export function InsightContent({ content }) {
                   {item.advice && (
                     <p className="ci-advice">
                       {/* Phase 3G.1: verified facts, posting requirements, AI suggestions and learning opportunities kept apart. */}
-                      <span className="ci-kind">{section.key === "preferred_to_review" || section.key === "next_steps" ? "AI suggestion · learning opportunity" : "AI suggestion"}</span>{" "}
+                      {/* Phase 3G.2: required and optional lines look different; no "learning" tag on generic steps. */}
+                      {item.kind.tag && <span className={`ci-need is-${item.kind.tone}`}>{item.kind.tag}</span>}
+                      <span className="ci-kind">{item.kind.text}</span>{" "}
                       {item.advice}
                     </p>
                   )}

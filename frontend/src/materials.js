@@ -58,6 +58,29 @@ export function leftOutSkillsText(skills) {
   return `This text names ${names} - ${list.length === 1 ? "a skill" : "skills"} you have since left out of matching. Review or remove it before using it; nothing was changed automatically.`;
 }
 
+// Phase 3G.2: one actionable warning instead of two (the change since the
+// version was written, then the specific skill it names). The user's edits
+// and earlier versions are kept; nothing is changed automatically.
+export function materialWarningText(reasons, skills) {
+  const known = (reasons || []).filter((reason) => OUTDATED_PARTS[reason]);
+  const list = (skills || []).filter(Boolean);
+  if (known.length === 0 && list.length === 0) return "";
+  const sentences = [];
+  if (known.length) {
+    const parts = known.map((reason) => OUTDATED_PARTS[reason]);
+    const what = parts.length === 1 ? parts[0] : `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`;
+    const verb = known.length === 1 && known[0] === "profile" ? "has" : "have";
+    sentences.push(`Since this version was written, ${what} ${verb} changed.`);
+  }
+  if (list.length) {
+    const names = list.length === 1 ? list[0] : `${list.slice(0, -1).join(", ")} and ${list[list.length - 1]}`;
+    sentences.push(`It names ${names} - ${list.length === 1 ? "a skill" : "skills"} you have since left out of matching.`);
+  }
+  sentences.push(list.length ? "Review or remove it before using it." : "Review it before using it.");
+  sentences.push("Your edits and earlier versions are kept; nothing was changed automatically.");
+  return sentences.join(" ");
+}
+
 // Phase 3G.1: the state of a piece of written material, as short chips -
 // temporary (in the editor, not saved), saved, outdated, affected by
 // privacy changes. Each has its explanation beside it on the page.

@@ -38,6 +38,8 @@ export const INSIGHT_ERRORS = {
   ai_service_timeout: "The AI service did not answer in time. Nothing was saved and it was not retried. The provider may still count the request, so whether it was billed is unknown.",
   ai_service_unavailable: "The AI service could not be reached. Nothing was saved.",
   ai_response_unusable: "The AI answer could not be used, so nothing was saved. It was not retried.",
+  ai_output_limit: "The AI answer reached this feature's output limit and was cut off, so it was not used and nothing was saved. It was not retried. The provider may still count it as a used request.",
+  ai_response_incomplete: "The AI service stopped its answer before it was complete, so nothing was saved. It was not retried. The provider may still count it as a used request.",
   ai_claims_unverified: "Nothing in the AI answer could be checked against your information, so nothing was saved.",
   insight_in_progress: "AI career insights for this job are already being prepared.",
   profile_needed: "Add your resume or profile first: the insights are about your information.",
@@ -90,6 +92,20 @@ const GROUP_FILTER = {
   interview_topics: (item) => !isProjectTopic(item),
 };
 
+// Phase 3G.2: the kind of each AI line. Required and optional (preferred)
+// lines look different; "learning opportunity" only for a requirement your
+// profile does not show yet - never for a generic next step.
+const NOT_SHOWN = new Set(["none", "unknown", "related", "partially"]);
+
+export function itemKind(sectionKey, item) {
+  const optional = sectionKey === "preferred_to_review";
+  const required = sectionKey === "required_to_review";
+  const learning = (optional || required) && list(item?.requirement_results).some((value) => NOT_SHOWN.has(value));
+  if (optional) return { tag: "Optional", tone: "optional", text: learning ? "AI suggestion · learning opportunity" : "AI suggestion" };
+  if (required) return { tag: "Required", tone: "required", text: learning ? "AI suggestion · learning opportunity" : "AI suggestion" };
+  return { tag: "", tone: "", text: "AI suggestion" };
+}
+
 // The saved insight's sections, in priority order, skipping empty ones.
 export function insightSections(content) {
   const sections = content?.sections || {};
@@ -109,6 +125,7 @@ export function insightSections(content) {
       replaced: Number(item?.statements_replaced) > 0,
       facts: list(item?.facts).map(text).filter(Boolean),
       requirements: list(item?.requirements).map(text).filter(Boolean),
+      kind: itemKind(key, item),
     }));
     return { key, title, overview: "", postingFacts: "", items: items.filter((item) => item.advice || item.evidence.length) };
   }).filter((section) => section.overview || section.items.length);

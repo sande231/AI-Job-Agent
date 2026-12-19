@@ -58,7 +58,7 @@ def test_results_made_with_rules_3f1_are_kept_unchanged():
 def test_fc09_accounting_work_that_used_excel_counts_as_related_years_not_skill_years():
     from services import job_matching
 
-    assert job_matching.MATCHING_RULES_VERSION == "3g.2"  # Phase 3G.1 (catalogue, areas, inference)
+    assert job_matching.MATCHING_RULES_VERSION == "3g.3"  # Phase 3G.2 (scheduling senses, experience, thin profiles)
     match, _ = _match(_fc09(), _job("FJ22"))
     experience = match["experience"]
     assert experience["status"] == "transferable"
@@ -67,7 +67,12 @@ def test_fc09_accounting_work_that_used_excel_counts_as_related_years_not_skill_
     assert "used Excel, which the posting asks for" in experience["text"]
     assert "not as years of Excel" in experience["text"]
     assert "employer's call" in experience["text"]
-    assert match["technical_label"] == "strong"
+    # Phase 3G.2 (changed assertion): was "strong". Years met only with
+    # transferable work need the employer's confirmation, so the label is
+    # at most "good" (the Phase 3G.1 review: "Strong alignment" next to
+    # "Experience needs confirmation").
+    assert match["technical_label"] == "good"
+    assert match["experience_needs_confirmation"] is True
     assert "Experience could not be compared exactly" not in match["unknowns"]
 
 

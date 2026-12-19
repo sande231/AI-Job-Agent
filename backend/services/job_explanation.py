@@ -514,7 +514,43 @@ def guidance(candidate, match, job):
         next_steps.append(f"Check the {_plural(len(review), 'requirement', 'requirements')} without enough evidence below.")
     if projects["highlight"]:
         next_steps.append(f"Make sure {projects['highlight'][0]['project']} is easy to find in your resume.")
+    experience = requirements_status(match, skill_gaps)
+    if experience["key"] == "experience_to_confirm":
+        next_steps.insert(0, "Be ready to explain how your earlier work meets the years of experience the posting asks for.")
     if interview["questions"]:
         next_steps.append("Note the questions to ask the employer.")
     return {"version": EXPLANATION_VERSION, "skill_gaps": skill_gaps, "projects": projects,
-            "resume_emphasis": emphasis, "interview": interview, "next_steps": next_steps[:3]}
+            "resume_emphasis": emphasis, "interview": interview, "next_steps": next_steps[:3],
+            "requirements_status": experience}
+
+
+# Phase 3G.2: one sentence about what the requirements show, that never
+# says "every requirement is shown" while the years asked for are still
+# unresolved. Supported skills and unresolved experience are kept apart.
+REQUIREMENT_STATUS_TEXT = {
+    "all_shown": "Every required skill the posting names is shown in your work, projects or studies.",
+    "experience_to_confirm": ("Your required technical skills are supported. The employer may still need to confirm "
+                              "whether your previous experience meets the requirement."),
+    "experience_gap": ("Your required technical skills are supported. The years of experience the posting asks for "
+                       "are not shown in your profile - see the gaps above."),
+    "skills_to_work_on": "",
+}
+
+
+def requirements_status(match, skill_gaps=None):
+    """{"key", "text"}: the required skills next to the experience the posting asks for."""
+    if skill_gaps is None:
+        skill_gaps = [{"class": cls, "kind": GAP_KINDS.get(u["outcome"], GAP_KINDS["none"])[0]}
+                      for cls in ("required",) for u in _units(match, cls)]
+    open_required = [g for g in skill_gaps if g.get("kind") != "evidence" and g.get("class") == "required"]
+    experience = match.get("experience") or {}
+    stated = experience.get("min_years") is not None
+    if open_required:
+        key = "skills_to_work_on"
+    elif stated and (experience.get("needs_confirmation") or experience.get("status") == "unknown"):
+        key = "experience_to_confirm"
+    elif stated and experience.get("status") == "below":
+        key = "experience_gap"
+    else:
+        key = "all_shown"
+    return {"key": key, "text": REQUIREMENT_STATUS_TEXT[key]}

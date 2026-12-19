@@ -216,7 +216,11 @@ def test_facts_are_assembled_locally_and_advice_is_kept_apart(student, ai):
                                "PostgreSQL: met through PostgreSQL - Course Planner (Academic project)"]
     assert content["sections"]["role_overview"]["text"] == GOOD["role_overview"]
     assert content["sections"]["role_overview"]["posting_facts"].startswith("Software Engineering Intern at Example Co")
-    assert content["rejected"] == [] and content["accepted_count"] == 7
+    # Phase 3G.2 (changed assertion): was 7. The next step "Review the basics
+    # of Docker before applying." only repeats the Docker requirement's
+    # learning advice, so it is not shown twice (and is not a rejection).
+    assert content["rejected"] == [] and content["accepted_count"] == 6
+    assert content["repeated_count"] == 1 and content["sections"]["next_steps"] == []
 
 
 def test_unsupported_items_are_left_out_and_listed(student, ai):
