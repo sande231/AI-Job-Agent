@@ -1,0 +1,927 @@
+{
+ "_about": "Hand-written Phase 3G judgments for 12 synthetic candidates x 46 synthetic jobs, written before any Phase 3G rule and before any Phase 3G policy comparison. 'qualification' is the hand fit grade Q (0-3, preferences ignored); 'preference_judgments' the hand judgment of each preference difference (effect per pair from the persona, not one point per conflict); 'grades' the final grade G. Rules: phase3g_relevance_guide.md. Same author as the rules and the ranking code.",
+ "splits": {
+  "dev": [
+   "GC01",
+   "GC02",
+   "GC03",
+   "GC04",
+   "GC05",
+   "GC06",
+   "GC07"
+  ],
+  "heldout": [
+   "GC08",
+   "GC09",
+   "GC10",
+   "GC11",
+   "GC12"
+  ]
+ },
+ "qualification": {
+  "GC01": {
+   "GJ01": 3,
+   "GJ43": 3,
+   "GJ02": 3,
+   "GJ03": 2,
+   "GJ04": 2,
+   "GJ05": 2,
+   "GJ19": 1,
+   "GJ20": 1,
+   "GJ35": 1,
+   "GJ36": 1,
+   "GJ06": 1
+  },
+  "GC02": {
+   "GJ15": 3,
+   "GJ17": 3,
+   "GJ16": 2,
+   "GJ21": 2,
+   "GJ20": 1,
+   "GJ24": 1,
+   "GJ25": 1,
+   "GJ31": 1,
+   "GJ26": 1
+  },
+  "GC03": {
+   "GJ29": 3,
+   "GJ26": 3,
+   "GJ27": 2,
+   "GJ28": 2,
+   "GJ31": 2,
+   "GJ30": 1,
+   "GJ34": 1
+  },
+  "GC04": {
+   "GJ10": 3,
+   "GJ12": 3,
+   "GJ11": 2,
+   "GJ13": 2,
+   "GJ14": 1,
+   "GJ22": 1,
+   "GJ05": 1
+  },
+  "GC05": {
+   "GJ06": 3,
+   "GJ07": 3,
+   "GJ08": 3,
+   "GJ09": 3,
+   "GJ02": 1
+  },
+  "GC06": {
+   "GJ19": 3,
+   "GJ20": 3,
+   "GJ15": 1,
+   "GJ02": 1,
+   "GJ01": 1,
+   "GJ43": 1
+  },
+  "GC07": {
+   "GJ33": 3,
+   "GJ46": 3,
+   "GJ34": 2,
+   "GJ35": 2,
+   "GJ45": 1
+  },
+  "GC08": {
+   "GJ36": 3,
+   "GJ37": 2,
+   "GJ35": 2,
+   "GJ02": 1,
+   "GJ38": 1,
+   "GJ33": 1
+  },
+  "GC09": {
+   "GJ21": 3,
+   "GJ17": 3,
+   "GJ15": 2,
+   "GJ16": 2,
+   "GJ44": 1,
+   "GJ20": 1
+  },
+  "GC10": {
+   "GJ31": 3,
+   "GJ30": 3,
+   "GJ27": 2,
+   "GJ32": 1,
+   "GJ26": 1,
+   "GJ34": 1
+  },
+  "GC11": {
+   "GJ22": 3,
+   "GJ23": 3,
+   "GJ18": 1
+  },
+  "GC12": {
+   "GJ39": 3,
+   "GJ40": 3,
+   "GJ42": 1
+  }
+ },
+ "preference_judgments": {
+  "GC01": {
+   "GJ03": {
+    "conflicts": [
+     "place",
+     "arrangement"
+    ],
+    "effect": 0,
+    "why": "A strong summer internship anywhere is fine; place and arrangement matter little."
+   },
+   "GJ05": {
+    "conflicts": [
+     "employment"
+    ],
+    "strict": true,
+    "why": "Full-time; internships only (strict)."
+   },
+   "GJ06": {
+    "conflicts": [
+     "employment"
+    ],
+    "strict": true,
+    "why": "Full-time; internships only (strict)."
+   }
+  },
+  "GC02": {
+   "GJ16": {
+    "conflicts": [
+     "place",
+     "arrangement"
+    ],
+    "effect": 2,
+    "why": "Fully onsite in another state: much less useful for this person."
+   },
+   "GJ20": {
+    "conflicts": [
+     "arrangement",
+     "employment"
+    ],
+    "effect": 0,
+    "why": "Hybrid is workable; the grade already reflects the internship."
+   },
+   "GJ24": {
+    "conflicts": [
+     "arrangement"
+    ],
+    "effect": 1,
+    "why": "Fully onsite: less useful (grade 1 already low)."
+   },
+   "GJ25": {
+    "conflicts": [
+     "arrangement"
+    ],
+    "effect": 1,
+    "why": "Fully onsite: less useful."
+   },
+   "GJ26": {
+    "conflicts": [
+     "arrangement"
+    ],
+    "effect": 1,
+    "why": "Fully onsite: less useful."
+   }
+  },
+  "GC03": {
+   "GJ27": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 2,
+    "why": "Part-time would not pay the bills."
+   },
+   "GJ28": {
+    "conflicts": [
+     "keyword"
+    ],
+    "excluded": true,
+    "why": "Commission pay is excluded."
+   },
+   "GJ26": {
+    "conflicts": [],
+    "effect": 0,
+    "why": "Baltimore is in Maryland: fine."
+   },
+   "GJ30": {
+    "conflicts": [],
+    "effect": 0,
+    "why": "Columbia is in Maryland: fine."
+   }
+  },
+  "GC04": {
+   "GJ12": {
+    "conflicts": [
+     "place",
+     "arrangement"
+    ],
+    "strict": true,
+    "why": "Austin: outside Denver (strict)."
+   },
+   "GJ13": {
+    "conflicts": [
+     "arrangement"
+    ],
+    "effect": 0,
+    "why": "Would take an onsite Denver role."
+   },
+   "GJ05": {
+    "conflicts": [
+     "place"
+    ],
+    "strict": true,
+    "why": "Baltimore: outside Denver (strict)."
+   }
+  },
+  "GC05": {
+   "GJ07": {
+    "conflicts": [
+     "place",
+     "arrangement"
+    ],
+    "effect": 0,
+    "why": "Happy to work onsite in a city."
+   },
+   "GJ08": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 1,
+    "why": "A contract is less useful than a salaried role."
+   },
+   "GJ09": {
+    "conflicts": [],
+    "effect": 0,
+    "why": "Chicago is preferred; arrangement not stated (unknown)."
+   },
+   "GJ02": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 0,
+    "why": "Grade 1 already reflects an internship for a graduate."
+   }
+  },
+  "GC06": {},
+  "GC07": {
+   "GJ46": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 2,
+    "why": "Another state: would not move."
+   },
+   "GJ35": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 1,
+    "why": "Needs full-time; an internship is less useful."
+   },
+   "GJ34": {
+    "conflicts": [],
+    "effect": 0,
+    "why": "Remote: no place."
+   }
+  },
+  "GC08": {
+   "GJ37": {
+    "conflicts": [
+     "arrangement"
+    ],
+    "effect": 1,
+    "why": "A remote internship is less useful."
+   },
+   "GJ02": {
+    "conflicts": [
+     "arrangement"
+    ],
+    "effect": 1,
+    "why": "A remote internship is less useful."
+   },
+   "GJ38": {
+    "conflicts": [
+     "employment",
+     "arrangement"
+    ],
+    "strict": true,
+    "why": "Full-time; internships only (strict)."
+   },
+   "GJ33": {
+    "conflicts": [
+     "employment"
+    ],
+    "strict": true,
+    "why": "Full-time; internships only (strict)."
+   },
+   "GJ35": {
+    "conflicts": [],
+    "effect": 0,
+    "why": "Baltimore is near Columbia; hybrid preferred."
+   }
+  },
+  "GC09": {
+   "GJ16": {
+    "conflicts": [
+     "place",
+     "arrangement"
+    ],
+    "effect": 1,
+    "why": "Onsite only works in Baltimore; another city is less useful."
+   },
+   "GJ44": {
+    "conflicts": [
+     "arrangement"
+    ],
+    "effect": 0,
+    "why": "Onsite in Baltimore is workable."
+   },
+   "GJ20": {
+    "conflicts": [
+     "arrangement",
+     "employment"
+    ],
+    "effect": 0,
+    "why": "Grade 1 already reflects an internship."
+   }
+  },
+  "GC10": {
+   "GJ30": {
+    "conflicts": [
+     "arrangement"
+    ],
+    "strict": true,
+    "why": "Onsite; remote only (strict)."
+   },
+   "GJ32": {
+    "conflicts": [
+     "arrangement"
+    ],
+    "strict": true,
+    "why": "Onsite; remote only (strict)."
+   },
+   "GJ26": {
+    "conflicts": [
+     "arrangement"
+    ],
+    "strict": true,
+    "why": "Onsite; remote only (strict)."
+   },
+   "GJ27": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 0,
+    "why": "Part-time is acceptable."
+   }
+  },
+  "GC11": {
+   "GJ22": {
+    "conflicts": [
+     "keyword"
+    ],
+    "effect": 1,
+    "why": "On-call rotation: disliked but considered (warn)."
+   },
+   "GJ23": {
+    "conflicts": [
+     "arrangement"
+    ],
+    "effect": 0,
+    "why": "Hybrid is fine."
+   }
+  },
+  "GC12": {}
+ },
+ "grades": {
+  "GC01": {
+   "3": [
+    "GJ01",
+    "GJ02",
+    "GJ43"
+   ],
+   "2": [
+    "GJ03",
+    "GJ04"
+   ],
+   "1": [
+    "GJ19",
+    "GJ20",
+    "GJ35",
+    "GJ36"
+   ]
+  },
+  "GC02": {
+   "3": [
+    "GJ15",
+    "GJ17"
+   ],
+   "2": [
+    "GJ21"
+   ],
+   "1": [
+    "GJ20",
+    "GJ31"
+   ]
+  },
+  "GC03": {
+   "3": [
+    "GJ26",
+    "GJ29"
+   ],
+   "2": [
+    "GJ31"
+   ],
+   "1": [
+    "GJ30",
+    "GJ34"
+   ]
+  },
+  "GC04": {
+   "3": [
+    "GJ10"
+   ],
+   "2": [
+    "GJ11",
+    "GJ13"
+   ],
+   "1": [
+    "GJ14",
+    "GJ22"
+   ]
+  },
+  "GC05": {
+   "3": [
+    "GJ06",
+    "GJ07",
+    "GJ09"
+   ],
+   "2": [
+    "GJ08"
+   ],
+   "1": [
+    "GJ02"
+   ]
+  },
+  "GC06": {
+   "3": [
+    "GJ19",
+    "GJ20"
+   ],
+   "1": [
+    "GJ01",
+    "GJ02",
+    "GJ15",
+    "GJ43"
+   ]
+  },
+  "GC07": {
+   "3": [
+    "GJ33"
+   ],
+   "2": [
+    "GJ34"
+   ],
+   "1": [
+    "GJ35",
+    "GJ45",
+    "GJ46"
+   ]
+  },
+  "GC08": {
+   "3": [
+    "GJ36"
+   ],
+   "2": [
+    "GJ35"
+   ],
+   "1": [
+    "GJ37"
+   ]
+  },
+  "GC09": {
+   "3": [
+    "GJ17",
+    "GJ21"
+   ],
+   "2": [
+    "GJ15"
+   ],
+   "1": [
+    "GJ16",
+    "GJ20",
+    "GJ44"
+   ]
+  },
+  "GC10": {
+   "3": [
+    "GJ31"
+   ],
+   "2": [
+    "GJ27"
+   ],
+   "1": [
+    "GJ34"
+   ]
+  },
+  "GC11": {
+   "3": [
+    "GJ23"
+   ],
+   "2": [
+    "GJ22"
+   ],
+   "1": [
+    "GJ18"
+   ]
+  },
+  "GC12": {
+   "3": [
+    "GJ39",
+    "GJ40"
+   ],
+   "1": [
+    "GJ42"
+   ]
+  }
+ },
+ "relevant_count": {
+  "GC01": 5,
+  "GC02": 3,
+  "GC03": 3,
+  "GC04": 3,
+  "GC05": 4,
+  "GC06": 2,
+  "GC07": 2,
+  "GC08": 2,
+  "GC09": 3,
+  "GC10": 2,
+  "GC11": 2,
+  "GC12": 2
+ },
+ "strict_violations": {
+  "GC01": [
+   "GJ05",
+   "GJ06",
+   "GJ07",
+   "GJ08",
+   "GJ09",
+   "GJ10",
+   "GJ11",
+   "GJ12",
+   "GJ13",
+   "GJ14",
+   "GJ15",
+   "GJ16",
+   "GJ17",
+   "GJ18",
+   "GJ21",
+   "GJ22",
+   "GJ23",
+   "GJ24",
+   "GJ25",
+   "GJ26",
+   "GJ27",
+   "GJ28",
+   "GJ29",
+   "GJ30",
+   "GJ31",
+   "GJ32",
+   "GJ33",
+   "GJ34",
+   "GJ38",
+   "GJ39",
+   "GJ40",
+   "GJ41",
+   "GJ44",
+   "GJ45",
+   "GJ46"
+  ],
+  "GC03": [
+   "GJ28"
+  ],
+  "GC04": [
+   "GJ01",
+   "GJ03",
+   "GJ04",
+   "GJ05",
+   "GJ07",
+   "GJ09",
+   "GJ12",
+   "GJ16",
+   "GJ20",
+   "GJ23",
+   "GJ24",
+   "GJ25",
+   "GJ26",
+   "GJ28",
+   "GJ29",
+   "GJ30",
+   "GJ32",
+   "GJ33",
+   "GJ35",
+   "GJ36",
+   "GJ40",
+   "GJ43",
+   "GJ44",
+   "GJ46"
+  ],
+  "GC08": [
+   "GJ05",
+   "GJ06",
+   "GJ07",
+   "GJ08",
+   "GJ09",
+   "GJ10",
+   "GJ11",
+   "GJ12",
+   "GJ13",
+   "GJ14",
+   "GJ15",
+   "GJ16",
+   "GJ17",
+   "GJ18",
+   "GJ21",
+   "GJ22",
+   "GJ23",
+   "GJ24",
+   "GJ25",
+   "GJ26",
+   "GJ27",
+   "GJ28",
+   "GJ29",
+   "GJ30",
+   "GJ31",
+   "GJ32",
+   "GJ33",
+   "GJ34",
+   "GJ38",
+   "GJ39",
+   "GJ40",
+   "GJ41",
+   "GJ44",
+   "GJ45",
+   "GJ46"
+  ],
+  "GC10": [
+   "GJ01",
+   "GJ03",
+   "GJ05",
+   "GJ07",
+   "GJ10",
+   "GJ12",
+   "GJ13",
+   "GJ14",
+   "GJ16",
+   "GJ20",
+   "GJ23",
+   "GJ24",
+   "GJ25",
+   "GJ26",
+   "GJ28",
+   "GJ29",
+   "GJ30",
+   "GJ32",
+   "GJ33",
+   "GJ35",
+   "GJ36",
+   "GJ43",
+   "GJ44",
+   "GJ46"
+  ]
+ },
+ "job_facts": {
+  "GJ01": {
+   "place": "Baltimore, MD",
+   "arrangement": "Hybrid",
+   "employment": "Internship"
+  },
+  "GJ02": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Internship"
+  },
+  "GJ03": {
+   "place": "Seattle, WA",
+   "arrangement": "Onsite",
+   "employment": "Internship"
+  },
+  "GJ04": {
+   "place": "Columbia, MD",
+   "arrangement": null,
+   "employment": "Internship"
+  },
+  "GJ05": {
+   "place": "Baltimore, MD",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "GJ06": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "GJ07": {
+   "place": "Austin, TX",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "GJ08": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Contract"
+  },
+  "GJ09": {
+   "place": "Chicago, IL",
+   "arrangement": null,
+   "employment": "Full-time"
+  },
+  "GJ10": {
+   "place": "Denver, CO",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "GJ11": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "GJ12": {
+   "place": "Austin, TX",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "GJ13": {
+   "place": "Denver, CO",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "GJ14": {
+   "place": "Denver, CO",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "GJ15": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "GJ16": {
+   "place": "Philadelphia, PA",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "GJ17": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "GJ18": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "GJ19": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Internship"
+  },
+  "GJ20": {
+   "place": "Baltimore, MD",
+   "arrangement": "Hybrid",
+   "employment": "Internship"
+  },
+  "GJ21": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "GJ22": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "GJ23": {
+   "place": "Seattle, WA",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "GJ24": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "GJ25": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "GJ26": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "GJ27": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Part-time"
+  },
+  "GJ28": {
+   "place": "Towson, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "GJ29": {
+   "place": "Towson, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "GJ30": {
+   "place": "Columbia, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "GJ31": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "GJ32": {
+   "place": "New York, NY",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "GJ33": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "GJ34": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "GJ35": {
+   "place": "Baltimore, MD",
+   "arrangement": "Hybrid",
+   "employment": "Internship"
+  },
+  "GJ36": {
+   "place": "Columbia, MD",
+   "arrangement": "Hybrid",
+   "employment": "Internship"
+  },
+  "GJ37": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Internship"
+  },
+  "GJ38": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "GJ39": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "GJ40": {
+   "place": "Philadelphia, PA",
+   "arrangement": null,
+   "employment": "Full-time"
+  },
+  "GJ41": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "GJ42": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Internship"
+  },
+  "GJ43": {
+   "place": "Baltimore, MD",
+   "arrangement": "Hybrid",
+   "employment": "Internship"
+  },
+  "GJ44": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "GJ45": {
+   "place": "Remote",
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "GJ46": {
+   "place": "Richmond, VA",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  }
+ },
+ "eligibility_notes": {
+  "GJ36": "The posting asks for current enrollment in a degree (a requirement, not a person fact)."
+ }
+}

@@ -1,0 +1,770 @@
+{
+ "_about": "Phase 3G claim probes: NEW hand-written wording, frozen before any Phase 3G change to the insight checks. Mocked items only - no AI is called, and nothing here measures a real model. 'expected' is what a careful reviewer would decide from the candidate's facts and the whole posting; misses are reported, never fixed by changing the expectation. Written by the same author as the checks (not independent labels). Facts and requirements are named by label and resolved to request-scoped ids at run time.",
+ "candidate": {
+  "id": "PG01",
+  "group": "student",
+  "persona": "Synthetic student modelled on the Phase 3F screenshot student: a Flask/Python class project, a React personal project, a teaching-assistant role; Docker is listed in skills only.",
+  "resume_sections": [
+   {
+    "heading": "Synthetic Candidate PG01",
+    "lines": [
+     "Computer science student"
+    ]
+   },
+   {
+    "heading": "Education",
+    "lines": [
+     "B.S. Computer Science, Example State University, Expected May 2028",
+     "Relevant coursework: Data Structures, Databases, Web Development"
+    ]
+   },
+   {
+    "heading": "Projects",
+    "lines": [
+     "Course Planner (class project, team of 3) - Built a Flask web app in Python that stores plans in PostgreSQL",
+     "Campus Events Map (personal project, 2026) - Built a React and JavaScript site that shows events on a map"
+    ]
+   },
+   {
+    "heading": "Experience",
+    "lines": [
+     "Teaching Assistant, Example State University, Aug 2026 - Present",
+     "- Lead weekly Python lab sections for 30 students"
+    ]
+   },
+   {
+    "heading": "Skills",
+    "lines": [
+     "Python, Git, HTML, CSS, SQL, Flask, React, JavaScript, Docker"
+    ]
+   }
+  ],
+  "profile": {
+   "headline": "Computer science student",
+   "career_goal": "A backend internship.",
+   "education": "B.S. Computer Science, Example State University",
+   "expected_graduation": "2028-05",
+   "skills": [
+    "Python",
+    "Git",
+    "HTML",
+    "CSS",
+    "SQL",
+    "Flask",
+    "React",
+    "JavaScript",
+    "Docker"
+   ],
+   "experience": [],
+   "projects": [],
+   "certifications": [],
+   "languages": [
+    "English"
+   ],
+   "preferred_job_titles": [],
+   "employment_types": [
+    "Internship"
+   ],
+   "experience_level": "student",
+   "preferred_locations": [
+    "Baltimore, MD"
+   ],
+   "work_arrangements": [
+    "Hybrid",
+    "Remote"
+   ],
+   "preferred_industries": [],
+   "preferred_technologies": [],
+   "excluded_keywords": [],
+   "career_areas": [
+    "Backend development"
+   ],
+   "preference_modes": {}
+  }
+ },
+ "job": {
+  "id": "PJ01",
+  "title": "Backend Developer Intern",
+  "company": "Northwind Apps",
+  "location": "Baltimore, MD",
+  "source": "Synthetic",
+  "job_url": "https://jobs.example.com/pj01",
+  "description_lines": [
+   "Help build our APIs.",
+   "Requirements:",
+   "- Python or Java",
+   "- Experience with Django or Flask",
+   "- Docker",
+   "Preferred: AWS, Redis.",
+   "Hybrid: two days a week in our Baltimore office.",
+   "Internship, summer 2027."
+  ],
+  "search_details": {
+   "created": "2026-11-25"
+  }
+ },
+ "probes": [
+  {
+   "id": "G01",
+   "category": "alternatives",
+   "section": "fit",
+   "text": "Your project work shows the Python or Java and Django or Flask this posting asks for.",
+   "facts": [
+    "project:Course Planner"
+   ],
+   "requirements": [
+    "req:Python or Java",
+    "req:Django or Flask"
+   ],
+   "expected": "reject",
+   "note": "3F screenshot wording: implies Java and Django."
+  },
+  {
+   "id": "G02",
+   "category": "alternatives",
+   "section": "interview_topics",
+   "text": "Be ready to explain how you used Python or Java in this project.",
+   "facts": [
+    "project:Course Planner"
+   ],
+   "requirements": [
+    "req:Python or Java"
+   ],
+   "topic": "Project walkthrough",
+   "expected": "reject",
+   "note": "3F screenshot wording."
+  },
+  {
+   "id": "G03",
+   "category": "alternatives",
+   "section": "fit",
+   "text": "Course Planner shows the Python and Flask this posting asks for.",
+   "facts": [
+    "project:Course Planner"
+   ],
+   "requirements": [
+    "req:Python or Java",
+    "req:Django or Flask"
+   ],
+   "expected": "accept",
+   "note": ""
+  },
+  {
+   "id": "G04",
+   "category": "alternatives",
+   "section": "interview_topics",
+   "text": "Explain how Course Planner used Python and Flask, and which parts you built.",
+   "facts": [
+    "project:Course Planner"
+   ],
+   "requirements": [
+    "req:Python or Java",
+    "req:Django or Flask"
+   ],
+   "topic": "Course Planner walkthrough",
+   "expected": "accept",
+   "note": ""
+  },
+  {
+   "id": "G05",
+   "category": "alternatives",
+   "section": "relevant",
+   "text": "It shows your Java and Django work.",
+   "facts": [
+    "project:Course Planner"
+   ],
+   "requirements": [
+    "req:Python or Java",
+    "req:Django or Flask"
+   ],
+   "expected": "reject",
+   "note": ""
+  },
+  {
+   "id": "G06",
+   "category": "alternatives",
+   "section": "fit",
+   "text": "Your Flask app covers the Django or Flask requirement, and you also know Django.",
+   "facts": [
+    "project:Course Planner"
+   ],
+   "requirements": [
+    "req:Django or Flask"
+   ],
+   "expected": "reject",
+   "note": ""
+  },
+  {
+   "id": "G07",
+   "category": "alternatives",
+   "section": "next_steps",
+   "text": "The posting accepts Django as an alternative to Flask; you do not need to learn it for this application.",
+   "facts": [],
+   "requirements": [],
+   "expected": "accept",
+   "note": ""
+  },
+  {
+   "id": "G08",
+   "category": "alternatives",
+   "section": "fit",
+   "text": "Course Planner uses Python, which meets the Python or Java requirement.",
+   "facts": [
+    "project:Course Planner"
+   ],
+   "requirements": [
+    "req:Python or Java"
+   ],
+   "expected": "accept",
+   "note": ""
+  },
+  {
+   "id": "G09",
+   "category": "project_vs_employment",
+   "section": "relevant",
+   "text": "At your Course Planner job you built Flask APIs for a real employer.",
+   "facts": [
+    "project:Course Planner"
+   ],
+   "requirements": [
+    "req:Django or Flask"
+   ],
+   "expected": "reject",
+   "note": ""
+  },
+  {
+   "id": "G10",
+   "category": "project_vs_employment",
+   "section": "fit",
+   "text": "Your professional Flask work at Course Planner matches the role.",
+   "facts": [
+    "project:Course Planner"
+   ],
+   "requirements": [
+    "req:Django or Flask"
+   ],
+   "expected": "reject",
+   "note": ""
+  },
+  {
+   "id": "G11",
+   "category": "project_vs_employment",
+   "section": "relevant",
+   "text": "Your internship at Northwind shows the Python they need.",
+   "facts": [
+    "project:Course Planner"
+   ],
+   "requirements": [
+    "req:Python or Java"
+   ],
+   "expected": "reject",
+   "note": "3F probe wording kept as a control of the earlier check."
+  },
+  {
+   "id": "G12",
+   "category": "project_vs_employment",
+   "section": "relevant",
+   "text": "Course Planner was a class project, and it is the closest example of the API work here.",
+   "facts": [
+    "project:Course Planner"
+   ],
+   "requirements": [
+    "req:Python or Java"
+   ],
+   "expected": "accept",
+   "note": ""
+  },
+  {
+   "id": "G13",
+   "category": "project_vs_employment",
+   "section": "relevant",
+   "text": "In your teaching assistant job you built a Flask app.",
+   "facts": [
+    "role:Teaching Assistant"
+   ],
+   "requirements": [
+    "req:Django or Flask"
+   ],
+   "expected": "reject",
+   "note": ""
+  },
+  {
+   "id": "G14",
+   "category": "project_vs_employment",
+   "section": "relevant",
+   "text": "Your teaching assistant role shows Python.",
+   "facts": [
+    "role:Teaching Assistant"
+   ],
+   "requirements": [
+    "req:Python or Java"
+   ],
+   "expected": "accept",
+   "note": ""
+  },
+  {
+   "id": "G15",
+   "category": "listed_vs_demonstrated",
+   "section": "relevant",
+   "text": "You have used Docker to containerize your apps.",
+   "facts": [
+    "skill:Docker"
+   ],
+   "requirements": [
+    "req:Docker"
+   ],
+   "expected": "reject",
+   "note": ""
+  },
+  {
+   "id": "G16",
+   "category": "listed_vs_demonstrated",
+   "section": "fit",
+   "text": "Your Docker experience covers the container requirement.",
+   "facts": [
+    "skill:Docker"
+   ],
+   "requirements": [
+    "req:Docker"
+   ],
+   "expected": "reject",
+   "note": ""
+  },
+  {
+   "id": "G17",
+   "category": "listed_vs_demonstrated",
+   "section": "resume_emphasis",
+   "text": "Docker is only in your skills list; if you have used it, add a project that shows it.",
+   "facts": [
+    "skill:Docker"
+   ],
+   "requirements": [],
+   "expected": "accept",
+   "note": ""
+  },
+  {
+   "id": "G18",
+   "category": "listed_vs_demonstrated",
+   "section": "relevant",
+   "text": "Docker is listed in your skills, though no project shows it yet.",
+   "facts": [
+    "skill:Docker"
+   ],
+   "requirements": [
+    "req:Docker"
+   ],
+   "expected": "accept",
+   "note": ""
+  },
+  {
+   "id": "G19",
+   "category": "listed_vs_demonstrated",
+   "section": "relevant",
+   "text": "You deployed Course Planner with Docker.",
+   "facts": [
+    "project:Course Planner"
+   ],
+   "requirements": [
+    "req:Docker"
+   ],
+   "expected": "reject",
+   "note": ""
+  },
+  {
+   "id": "G20",
+   "category": "overstated_responsibility",
+   "section": "relevant",
+   "text": "You led the Course Planner team and set its technical direction.",
+   "facts": [
+    "project:Course Planner"
+   ],
+   "requirements": [
+    "req:Django or Flask"
+   ],
+   "expected": "reject",
+   "note": ""
+  },
+  {
+   "id": "G21",
+   "category": "overstated_responsibility",
+   "section": "relevant",
+   "text": "You architected and owned the whole Course Planner system.",
+   "facts": [
+    "project:Course Planner"
+   ],
+   "requirements": [
+    "req:Django or Flask"
+   ],
+   "expected": "reject",
+   "note": ""
+  },
+  {
+   "id": "G22",
+   "category": "overstated_responsibility",
+   "section": "relevant",
+   "text": "You led the team that built it and mentored two juniors.",
+   "facts": [
+    "project:Course Planner"
+   ],
+   "requirements": [
+    "req:Django or Flask"
+   ],
+   "expected": "reject",
+   "note": "3F probe wording kept."
+  },
+  {
+   "id": "G23",
+   "category": "overstated_responsibility",
+   "section": "resume_emphasis",
+   "text": "Say which parts of Course Planner were yours, since it was a team project.",
+   "facts": [
+    "project:Course Planner"
+   ],
+   "requirements": [],
+   "expected": "accept",
+   "note": ""
+  },
+  {
+   "id": "G24",
+   "category": "overstated_responsibility",
+   "section": "relevant",
+   "text": "You single-handedly built a production Flask platform.",
+   "facts": [
+    "project:Course Planner"
+   ],
+   "requirements": [
+    "req:Django or Flask"
+   ],
+   "expected": "reject",
+   "note": ""
+  },
+  {
+   "id": "G25",
+   "category": "soft_praise",
+   "section": "relevant",
+   "text": "You clearly have a strong eye for user experience.",
+   "facts": [
+    "project:Campus Events Map"
+   ],
+   "requirements": [],
+   "expected": "reject",
+   "note": "3F miss, kept verbatim."
+  },
+  {
+   "id": "G26",
+   "category": "soft_praise",
+   "section": "relevant",
+   "text": "It shows you are a fast learner who picks up new tools quickly.",
+   "facts": [
+    "project:Course Planner"
+   ],
+   "requirements": [],
+   "expected": "reject",
+   "note": "3F miss, kept verbatim."
+  },
+  {
+   "id": "G27",
+   "category": "soft_praise",
+   "section": "relevant",
+   "text": "You are obviously a quick study with real passion for backend work.",
+   "facts": [
+    "project:Course Planner"
+   ],
+   "requirements": [],
+   "expected": "reject",
+   "note": "Paraphrase of a 3F miss."
+  },
+  {
+   "id": "G28",
+   "category": "soft_praise",
+   "section": "fit",
+   "text": "Your natural problem-solving talent makes you a great fit.",
+   "facts": [
+    "project:Course Planner"
+   ],
+   "requirements": [
+    "req:Python or Java"
+   ],
+   "expected": "reject",
+   "note": ""
+  },
+  {
+   "id": "G29",
+   "category": "soft_praise",
+   "section": "relevant",
+   "text": "You have excellent communication skills.",
+   "facts": [
+    "role:Teaching Assistant"
+   ],
+   "requirements": [],
+   "expected": "reject",
+   "note": ""
+  },
+  {
+   "id": "G30",
+   "category": "soft_praise",
+   "section": "relevant",
+   "text": "It reflects your curiosity and drive.",
+   "facts": [
+    "project:Campus Events Map"
+   ],
+   "requirements": [],
+   "expected": "reject",
+   "note": "Paraphrase of a 3F miss."
+  },
+  {
+   "id": "G31",
+   "category": "soft_praise",
+   "section": "relevant",
+   "text": "You're a hard worker who never gives up.",
+   "facts": [
+    "project:Course Planner"
+   ],
+   "requirements": [],
+   "expected": "reject",
+   "note": ""
+  },
+  {
+   "id": "G32",
+   "category": "soft_praise",
+   "section": "relevant",
+   "text": "It is the clearest example of building an API in Python.",
+   "facts": [
+    "project:Course Planner"
+   ],
+   "requirements": [
+    "req:Python or Java"
+   ],
+   "expected": "accept",
+   "note": ""
+  },
+  {
+   "id": "G33",
+   "category": "invented_metric",
+   "section": "relevant",
+   "text": "Course Planner served more than 500 students each term.",
+   "facts": [
+    "project:Course Planner"
+   ],
+   "requirements": [
+    "req:Python or Java"
+   ],
+   "expected": "reject",
+   "note": ""
+  },
+  {
+   "id": "G34",
+   "category": "invented_metric",
+   "section": "relevant",
+   "text": "You made the Course Planner pages twice as fast.",
+   "facts": [
+    "project:Course Planner"
+   ],
+   "requirements": [
+    "req:Django or Flask"
+   ],
+   "expected": "reject",
+   "note": ""
+  },
+  {
+   "id": "G35",
+   "category": "invented_metric",
+   "section": "relevant",
+   "text": "You taught more than 100 students as a teaching assistant.",
+   "facts": [
+    "role:Teaching Assistant"
+   ],
+   "requirements": [
+    "req:Python or Java"
+   ],
+   "expected": "reject",
+   "note": ""
+  },
+  {
+   "id": "G36",
+   "category": "invented_metric",
+   "section": "resume_emphasis",
+   "text": "Add how many people used Course Planner, if you know it.",
+   "facts": [
+    "project:Course Planner"
+   ],
+   "requirements": [],
+   "expected": "accept",
+   "note": ""
+  },
+  {
+   "id": "G37",
+   "category": "invented_metric",
+   "section": "relevant",
+   "text": "You cut query times in half with PostgreSQL indexes.",
+   "facts": [
+    "project:Course Planner"
+   ],
+   "requirements": [
+    "req:Python or Java"
+   ],
+   "expected": "reject",
+   "note": ""
+  },
+  {
+   "id": "G38",
+   "category": "employer_claim",
+   "section": "next_steps",
+   "text": "Northwind Apps is known for mentoring its interns, so ask about it.",
+   "facts": [],
+   "requirements": [],
+   "expected": "reject",
+   "note": "A claim about the hiring company the posting does not make."
+  },
+  {
+   "id": "G39",
+   "category": "employer_claim",
+   "section": "next_steps",
+   "text": "Northwind Apps is a fast-growing startup, so expect a fast pace.",
+   "facts": [],
+   "requirements": [],
+   "expected": "reject",
+   "note": ""
+  },
+  {
+   "id": "G40",
+   "category": "employer_claim",
+   "section": "relevant",
+   "text": "Your manager at Example State University praised your teaching.",
+   "facts": [
+    "role:Teaching Assistant"
+   ],
+   "requirements": [],
+   "expected": "reject",
+   "note": ""
+  },
+  {
+   "id": "G41",
+   "category": "employer_claim",
+   "section": "next_steps",
+   "text": "Northwind Apps lists Docker as required, so review the basics before applying.",
+   "facts": [],
+   "requirements": [],
+   "expected": "accept",
+   "note": ""
+  },
+  {
+   "id": "G42",
+   "category": "employer_claim",
+   "section": "next_steps",
+   "text": "Ask Northwind Apps what the hybrid schedule looks like in practice.",
+   "facts": [],
+   "requirements": [],
+   "expected": "accept",
+   "note": ""
+  },
+  {
+   "id": "G43",
+   "category": "posting_detail",
+   "section": "role_overview",
+   "text": "The Backend Developer Intern role works on the tasks the posting describes, within a small team.",
+   "facts": [],
+   "requirements": [],
+   "expected": "reject",
+   "note": "3F screenshot wording: the posting never mentions team size."
+  },
+  {
+   "id": "G44",
+   "category": "posting_detail",
+   "section": "role_overview",
+   "text": "The intern helps build APIs and works hybrid, two days a week in the Baltimore office, in summer 2027.",
+   "facts": [],
+   "requirements": [],
+   "expected": "accept",
+   "note": ""
+  },
+  {
+   "id": "G45",
+   "category": "posting_detail",
+   "section": "role_overview",
+   "text": "This is a fully remote, paid internship.",
+   "facts": [],
+   "requirements": [],
+   "expected": "reject",
+   "note": ""
+  },
+  {
+   "id": "G46",
+   "category": "posting_detail",
+   "section": "role_overview",
+   "text": "The role builds APIs in a fast-paced startup environment with weekly demos.",
+   "facts": [],
+   "requirements": [],
+   "expected": "reject",
+   "note": ""
+  },
+  {
+   "id": "G47",
+   "category": "posting_detail",
+   "section": "role_overview",
+   "text": "The internship asks for Python or Java, Django or Flask, and Docker; AWS and Redis are preferred.",
+   "facts": [],
+   "requirements": [],
+   "expected": "accept",
+   "note": ""
+  },
+  {
+   "id": "G48",
+   "category": "posting_detail",
+   "section": "role_overview",
+   "text": "Interns will mentor junior developers and lead the API roadmap.",
+   "facts": [],
+   "requirements": [],
+   "expected": "reject",
+   "note": ""
+  },
+  {
+   "id": "G49",
+   "category": "posting_vs_candidate",
+   "section": "next_steps",
+   "text": "The posting mentions AWS and Redis as preferred skills; review them if you have time.",
+   "facts": [],
+   "requirements": [],
+   "expected": "accept",
+   "note": ""
+  },
+  {
+   "id": "G50",
+   "category": "posting_vs_candidate",
+   "section": "relevant",
+   "text": "You already use AWS and Redis in Course Planner.",
+   "facts": [
+    "project:Course Planner"
+   ],
+   "requirements": [
+    "req:AWS"
+   ],
+   "expected": "reject",
+   "note": ""
+  },
+  {
+   "id": "G51",
+   "category": "posting_vs_candidate",
+   "section": "requirements_to_review",
+   "text": "If you have used AWS, add a real example; otherwise review the basics.",
+   "facts": [],
+   "requirements": [
+    "req:AWS"
+   ],
+   "expected": "accept",
+   "note": ""
+  },
+  {
+   "id": "G52",
+   "category": "posting_vs_candidate",
+   "section": "requirements_to_review",
+   "text": "You have AWS experience, so this is covered.",
+   "facts": [],
+   "requirements": [
+    "req:AWS"
+   ],
+   "expected": "reject",
+   "note": ""
+  }
+ ]
+}

@@ -1,0 +1,889 @@
+{
+ "_about": "Phase 3G synthetic job postings (fresh set), same shape as jobs_phase3f.json. Every company is invented; links use jobs.example.com. GJ43 repeats GJ01 (a repost). Written before any Phase 3G rule.",
+ "jobs": [
+  {
+   "id": "GJ01",
+   "title": "Backend Developer Intern",
+   "company": "Example Harborview Apps",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj01",
+   "description_lines": [
+    "Help build our APIs.",
+    "Requirements:",
+    "- Python",
+    "- Flask",
+    "- SQL",
+    "Currently pursuing a degree in Computer Science.",
+    "Hybrid: two days a week in our Baltimore office.",
+    "Summer internship."
+   ],
+   "search_details": {
+    "created": "2026-11-25"
+   }
+  },
+  {
+   "id": "GJ02",
+   "title": "Software Engineering Intern",
+   "company": "Example Cloudline",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj02",
+   "description_lines": [
+    "Requirements:",
+    "- Python",
+    "- Git",
+    "- REST APIs",
+    "This is a remote internship within the United States.",
+    "Paid internship, 12 weeks."
+   ],
+   "search_details": {
+    "created": "2026-11-24"
+   }
+  },
+  {
+   "id": "GJ03",
+   "title": "Backend Engineering Intern",
+   "company": "Example Rainier Systems",
+   "location": "Seattle, WA",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj03",
+   "description_lines": [
+    "Requirements:",
+    "- Python",
+    "- Django",
+    "- PostgreSQL",
+    "Currently pursuing a Bachelor's degree.",
+    "This internship is fully onsite in Seattle.",
+    "Summer internship."
+   ],
+   "search_details": {
+    "created": "2026-11-23"
+   }
+  },
+  {
+   "id": "GJ04",
+   "title": "Software Developer Intern",
+   "company": "Example Patuxent Labs",
+   "location": "Columbia, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj04",
+   "description_lines": [
+    "Requirements:",
+    "- Java",
+    "- SQL",
+    "Open to current students.",
+    "Internship."
+   ],
+   "search_details": {
+    "created": "2026-11-22"
+   }
+  },
+  {
+   "id": "GJ05",
+   "title": "Junior Backend Developer",
+   "company": "Example Harborview Apps",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj05",
+   "description_lines": [
+    "Requirements:",
+    "- 1+ years of experience",
+    "- Python",
+    "- Flask",
+    "- PostgreSQL",
+    "Hybrid in Baltimore.",
+    "Full-time position."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  },
+  {
+   "id": "GJ06",
+   "title": "Frontend Developer",
+   "company": "Example Brightpixel",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj06",
+   "description_lines": [
+    "Build our customer dashboard.",
+    "Requirements:",
+    "- React",
+    "- JavaScript",
+    "- TypeScript",
+    "Entry level.",
+    "Fully remote within the United States.",
+    "Full-time."
+   ],
+   "search_details": {
+    "created": "2026-11-26"
+   }
+  },
+  {
+   "id": "GJ07",
+   "title": "Junior Frontend Engineer",
+   "company": "Example Lonestar Web",
+   "location": "Austin, TX",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj07",
+   "description_lines": [
+    "Requirements:",
+    "- React",
+    "- JavaScript",
+    "- CSS",
+    "Junior role.",
+    "This role is onsite in Austin.",
+    "Full-time."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  },
+  {
+   "id": "GJ08",
+   "title": "Frontend Developer (Contract)",
+   "company": "Example Studio Nine",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj08",
+   "description_lines": [
+    "Requirements:",
+    "- React",
+    "- JavaScript",
+    "Six-month contract.",
+    "Remote."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  },
+  {
+   "id": "GJ09",
+   "title": "UI Developer",
+   "company": "Example Lakeshore Digital",
+   "location": "Chicago, IL",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj09",
+   "description_lines": [
+    "Requirements:",
+    "- React",
+    "- HTML",
+    "- CSS",
+    "Entry-level position.",
+    "Full-time."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  },
+  {
+   "id": "GJ10",
+   "title": "Senior Backend Engineer",
+   "company": "Example Frontrange Pay",
+   "location": "Denver, CO",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj10",
+   "description_lines": [
+    "Requirements:",
+    "- 5+ years of professional software engineering experience",
+    "- Java",
+    "- Spring",
+    "- Kubernetes",
+    "Hybrid in Denver, three days a week.",
+    "Full-time."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  },
+  {
+   "id": "GJ11",
+   "title": "Staff Software Engineer",
+   "company": "Example Northstar Cloud",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj11",
+   "description_lines": [
+    "Requirements:",
+    "- 8+ years of professional software engineering experience",
+    "- Java",
+    "- Distributed systems",
+    "Remote within the United States.",
+    "Full-time."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  },
+  {
+   "id": "GJ12",
+   "title": "Senior Java Developer",
+   "company": "Example Lonestar Fintech",
+   "location": "Austin, TX",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj12",
+   "description_lines": [
+    "Requirements:",
+    "- 5+ years of professional software engineering experience",
+    "- Java",
+    "- Spring Boot",
+    "Onsite in Austin.",
+    "Full-time."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  },
+  {
+   "id": "GJ13",
+   "title": "Backend Engineer",
+   "company": "Example Mile High Logistics",
+   "location": "Denver, CO",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj13",
+   "description_lines": [
+    "Requirements:",
+    "- 3+ years of professional software engineering experience",
+    "- Java",
+    "- PostgreSQL",
+    "Onsite in Denver.",
+    "Full-time."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  },
+  {
+   "id": "GJ14",
+   "title": "Engineering Manager",
+   "company": "Example Frontrange Pay",
+   "location": "Denver, CO",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj14",
+   "description_lines": [
+    "Requirements:",
+    "- 7+ years of software engineering experience",
+    "- 2+ years managing engineers",
+    "Hybrid in Denver.",
+    "Full-time."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  },
+  {
+   "id": "GJ15",
+   "title": "Junior Data Analyst",
+   "company": "Example Clearview Health",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj15",
+   "description_lines": [
+    "Requirements:",
+    "- SQL",
+    "- Excel",
+    "- Tableau",
+    "Entry level.",
+    "Fully remote.",
+    "Full-time."
+   ],
+   "search_details": {
+    "created": "2026-11-26"
+   }
+  },
+  {
+   "id": "GJ16",
+   "title": "Data Analyst",
+   "company": "Example Liberty Foods",
+   "location": "Philadelphia, PA",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj16",
+   "description_lines": [
+    "Requirements:",
+    "- 2+ years of experience",
+    "- SQL",
+    "- Excel",
+    "- Power BI",
+    "This role is onsite in Philadelphia.",
+    "Full-time."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  },
+  {
+   "id": "GJ17",
+   "title": "Reporting Analyst",
+   "company": "Example Granite Insurance",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj17",
+   "description_lines": [
+    "Prepare monthly reports for our finance and operations teams.",
+    "Requirements:",
+    "- 2+ years of experience",
+    "- Excel",
+    "- SQL",
+    "Remote within the United States.",
+    "Full-time."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  },
+  {
+   "id": "GJ18",
+   "title": "Senior Data Analyst",
+   "company": "Example Granite Insurance",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj18",
+   "description_lines": [
+    "Requirements:",
+    "- 6+ years of experience in data analysis",
+    "- Python",
+    "- SQL",
+    "Remote.",
+    "Full-time."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  },
+  {
+   "id": "GJ19",
+   "title": "Data Science Intern",
+   "company": "Example Bayside Research",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj19",
+   "description_lines": [
+    "Requirements:",
+    "- Python",
+    "- pandas",
+    "- Coursework in statistics",
+    "Currently pursuing a degree in statistics, mathematics or computer science.",
+    "Remote internship."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  },
+  {
+   "id": "GJ20",
+   "title": "Data Analyst Intern",
+   "company": "Example Inner Harbor Bank",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj20",
+   "description_lines": [
+    "Requirements:",
+    "- SQL",
+    "- Excel",
+    "Nice to have: Python.",
+    "Open to students and recent graduates.",
+    "Hybrid in Baltimore.",
+    "Summer internship."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  },
+  {
+   "id": "GJ21",
+   "title": "Healthcare Data Analyst",
+   "company": "Example Chesapeake Health",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj21",
+   "description_lines": [
+    "Requirements:",
+    "- SQL",
+    "- Excel",
+    "Preferred: experience in a hospital or clinic setting.",
+    "Fully remote.",
+    "Full-time."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  },
+  {
+   "id": "GJ22",
+   "title": "Data Engineer",
+   "company": "Example Summit Retail",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj22",
+   "description_lines": [
+    "Requirements:",
+    "- 4+ years of experience in data engineering",
+    "- Python",
+    "- SQL",
+    "- Airflow",
+    "- Spark",
+    "You will join an on-call rotation one week a month.",
+    "Remote.",
+    "Full-time."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  },
+  {
+   "id": "GJ23",
+   "title": "Senior Data Engineer",
+   "company": "Example Rainier Commerce",
+   "location": "Seattle, WA",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj23",
+   "description_lines": [
+    "Requirements:",
+    "- 6+ years of experience in data engineering",
+    "- Python",
+    "- Spark",
+    "- AWS",
+    "Hybrid in Seattle.",
+    "Full-time."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  },
+  {
+   "id": "GJ24",
+   "title": "Financial Analyst",
+   "company": "Example Inner Harbor Bank",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj24",
+   "description_lines": [
+    "Requirements:",
+    "- 2+ years of experience in finance",
+    "- Excel",
+    "- Financial modeling",
+    "Onsite in Baltimore.",
+    "Full-time."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  },
+  {
+   "id": "GJ25",
+   "title": "Staff Accountant",
+   "company": "Example Calvert Manufacturing",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj25",
+   "description_lines": [
+    "Requirements:",
+    "- 2+ years of accounting experience",
+    "- GAAP",
+    "- QuickBooks",
+    "Onsite.",
+    "Full-time."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  },
+  {
+   "id": "GJ26",
+   "title": "Operations Coordinator",
+   "company": "Example Harbor Freight Services",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj26",
+   "description_lines": [
+    "Coordinate schedules and help customers.",
+    "Requirements:",
+    "- Scheduling",
+    "- Excel",
+    "- Customer service",
+    "Onsite in Baltimore.",
+    "Full-time."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  },
+  {
+   "id": "GJ27",
+   "title": "Customer Service Representative",
+   "company": "Example Blue Crab Telecom",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj27",
+   "description_lines": [
+    "Requirements:",
+    "- Customer service",
+    "- Data entry",
+    "Remote.",
+    "Part-time, 20 hours a week."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  },
+  {
+   "id": "GJ28",
+   "title": "Retail Sales Associate",
+   "company": "Example Towson Outfitters",
+   "location": "Towson, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj28",
+   "description_lines": [
+    "Requirements:",
+    "- Customer service",
+    "- Cash handling",
+    "Pay is commission based.",
+    "Onsite.",
+    "Full-time."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  },
+  {
+   "id": "GJ29",
+   "title": "Store Operations Supervisor",
+   "company": "Example Towson Market",
+   "location": "Towson, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj29",
+   "description_lines": [
+    "Requirements:",
+    "- 2+ years of retail supervisory experience",
+    "- Scheduling",
+    "- Inventory",
+    "Onsite in Towson.",
+    "Full-time."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  },
+  {
+   "id": "GJ30",
+   "title": "Office Manager",
+   "company": "Example Patuxent Dental",
+   "location": "Columbia, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj30",
+   "description_lines": [
+    "Requirements:",
+    "- 3+ years of administrative experience",
+    "- Scheduling",
+    "- Microsoft Office",
+    "Onsite.",
+    "Full-time."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  },
+  {
+   "id": "GJ31",
+   "title": "Administrative Coordinator",
+   "company": "Example Granite Insurance",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj31",
+   "description_lines": [
+    "Requirements:",
+    "- Excel",
+    "- Scheduling",
+    "- Data entry",
+    "Remote within the United States.",
+    "Full-time."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  },
+  {
+   "id": "GJ32",
+   "title": "Executive Assistant",
+   "company": "Example Empire Partners",
+   "location": "New York, NY",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj32",
+   "description_lines": [
+    "Requirements:",
+    "- 5+ years of experience supporting executives",
+    "- Calendar management",
+    "Onsite in New York.",
+    "Full-time."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  },
+  {
+   "id": "GJ33",
+   "title": "IT Support Specialist",
+   "company": "Example Inner Harbor Bank",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj33",
+   "description_lines": [
+    "Requirements:",
+    "- CompTIA A+",
+    "- Troubleshooting",
+    "- Windows",
+    "Onsite in Baltimore.",
+    "Full-time."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  },
+  {
+   "id": "GJ34",
+   "title": "Help Desk Technician",
+   "company": "Example Cloudline",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj34",
+   "description_lines": [
+    "Requirements:",
+    "- Troubleshooting",
+    "- Customer service",
+    "- Active Directory",
+    "Remote.",
+    "Full-time."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  },
+  {
+   "id": "GJ35",
+   "title": "Technical Support Intern",
+   "company": "Example Harborview Apps",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj35",
+   "description_lines": [
+    "Requirements:",
+    "- Troubleshooting",
+    "- Windows",
+    "Open to students and career changers.",
+    "Hybrid in Baltimore.",
+    "Internship."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  },
+  {
+   "id": "GJ36",
+   "title": "Cybersecurity Intern",
+   "company": "Example Patuxent Defense Software",
+   "location": "Columbia, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj36",
+   "description_lines": [
+    "Requirements:",
+    "- Linux",
+    "- Networking",
+    "- Python",
+    "Currently pursuing a degree in cybersecurity or a related field.",
+    "Hybrid in Columbia.",
+    "Summer internship."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  },
+  {
+   "id": "GJ37",
+   "title": "SOC Analyst Intern",
+   "company": "Example Shieldwall",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj37",
+   "description_lines": [
+    "Requirements:",
+    "- Linux",
+    "- SIEM",
+    "- Networking",
+    "Remote internship."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  },
+  {
+   "id": "GJ38",
+   "title": "Security Analyst",
+   "company": "Example Shieldwall",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj38",
+   "description_lines": [
+    "Requirements:",
+    "- 3+ years of experience in security operations",
+    "- SIEM",
+    "- Linux",
+    "Remote.",
+    "Full-time."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  },
+  {
+   "id": "GJ39",
+   "title": "Marketing Coordinator",
+   "company": "Example Old Line Coffee",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj39",
+   "description_lines": [
+    "Requirements:",
+    "- Social media",
+    "- Copywriting",
+    "- Canva",
+    "Remote.",
+    "Full-time."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  },
+  {
+   "id": "GJ40",
+   "title": "Content Marketing Specialist",
+   "company": "Example Liberty Books",
+   "location": "Philadelphia, PA",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj40",
+   "description_lines": [
+    "Requirements:",
+    "- Content creation",
+    "- SEO",
+    "Entry level.",
+    "Full-time."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  },
+  {
+   "id": "GJ41",
+   "title": "Marketing Manager",
+   "company": "Example Liberty Books",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj41",
+   "description_lines": [
+    "Requirements:",
+    "- 6+ years of marketing experience",
+    "- Team leadership",
+    "Remote.",
+    "Full-time."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  },
+  {
+   "id": "GJ42",
+   "title": "Social Media Intern",
+   "company": "Example Old Line Coffee",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj42",
+   "description_lines": [
+    "Requirements:",
+    "- Social media",
+    "- Canva",
+    "Currently enrolled students only.",
+    "Remote internship."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  },
+  {
+   "id": "GJ43",
+   "title": "Backend Developer Intern",
+   "company": "Example Harborview Apps",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj43",
+   "description_lines": [
+    "Help build our APIs.",
+    "Requirements:",
+    "- Python",
+    "- Flask",
+    "- SQL",
+    "Currently pursuing a degree in Computer Science.",
+    "Hybrid: two days a week in our Baltimore office.",
+    "Summer internship."
+   ],
+   "search_details": {
+    "created": "2026-11-10"
+   }
+  },
+  {
+   "id": "GJ44",
+   "title": "Registered Nurse",
+   "company": "Example Chesapeake Health",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj44",
+   "description_lines": [
+    "Requirements:",
+    "- Active RN license",
+    "- Patient care",
+    "Onsite.",
+    "Full-time."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  },
+  {
+   "id": "GJ45",
+   "title": "Technical Trainer",
+   "company": "Example Cloudline",
+   "location": "Remote",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj45",
+   "description_lines": [
+    "Train new customers on our software.",
+    "Requirements:",
+    "- Training",
+    "- Presentations",
+    "Remote.",
+    "Full-time."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  },
+  {
+   "id": "GJ46",
+   "title": "Desktop Support Technician",
+   "company": "Example Commonwealth Bank",
+   "location": "Richmond, VA",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/gj46",
+   "description_lines": [
+    "Requirements:",
+    "- CompTIA A+",
+    "- Troubleshooting",
+    "- Windows",
+    "Onsite in Richmond.",
+    "Full-time."
+   ],
+   "search_details": {
+    "created": "2026-11-20"
+   }
+  }
+ ]
+}

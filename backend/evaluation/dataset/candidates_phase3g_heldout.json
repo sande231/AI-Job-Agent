@@ -1,0 +1,376 @@
+{
+ "_about": "Phase 3G synthetic candidates (fresh set), same shape as the Phase 3F candidates. Invented people with no contact details. Written by the same author as the matching rules, before any Phase 3G rule.",
+ "split": "heldout",
+ "candidates": [
+  {
+   "id": "GC08",
+   "group": "student",
+   "persona": "Cybersecurity sophomore with a home lab and CTF work; internships only (strict); prefers in-person or hybrid near Columbia to learn from a team - a remote internship is less useful",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate GC08",
+     "lines": [
+      "Cybersecurity student"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.S. Cybersecurity, Example Tech University, Expected May 2028"
+     ]
+    },
+    {
+     "heading": "Projects",
+     "lines": [
+      "Home Lab - Set up a Linux firewall and monitored traffic with Wireshark",
+      "CTF Team - Solved web and forensics challenges with Python scripts"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "IT Help Desk Assistant, Example Tech University, Sep 2025 - Present (part-time)",
+      "- Reset passwords and fixed campus network issues"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Linux, Python, Networking, Wireshark, Troubleshooting, Windows"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Cybersecurity student",
+    "career_goal": "A security internship.",
+    "education": "B.S. Cybersecurity, Example Tech University",
+    "expected_graduation": "2028-05",
+    "skills": [
+     "Linux",
+     "Python",
+     "Networking",
+     "Wireshark",
+     "Troubleshooting",
+     "Windows"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Internship"
+    ],
+    "experience_level": "student",
+    "preferred_locations": [
+     "Columbia, MD"
+    ],
+    "work_arrangements": [
+     "Hybrid",
+     "Onsite"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Cybersecurity"
+    ],
+    "preference_modes": {
+     "employment_types": "only"
+    }
+   }
+  },
+  {
+   "id": "GC09",
+   "group": "career_changer",
+   "persona": "Registered nurse of nine years moving into healthcare data analysis with a certificate; prefers remote but can work onsite in Baltimore; another city is less useful; full-time preferred",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate GC09",
+     "lines": [
+      "Healthcare data analyst"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Registered Nurse, Example Hospital, Jun 2017 - Present",
+      "- Charted patient care in Epic and tracked unit quality measures in Excel"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "Data Analytics Certificate, Example Online Academy, 2026",
+      "B.S. Nursing, Example University, 2017"
+     ]
+    },
+    {
+     "heading": "Projects",
+     "lines": [
+      "Readmissions Study - Analysed sample hospital readmission data with SQL and Excel pivot tables"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Excel, SQL, Epic, Patient care, Data analysis"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Healthcare data analyst",
+    "career_goal": "A data analyst role in healthcare.",
+    "education": "Data Analytics Certificate, Example Online Academy",
+    "expected_graduation": "",
+    "skills": [
+     "Excel",
+     "SQL",
+     "Epic",
+     "Patient care",
+     "Data analysis"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "entry",
+    "preferred_locations": [
+     "Baltimore, MD"
+    ],
+    "work_arrangements": [
+     "Remote"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Data analysis"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "GC10",
+   "group": "nontechnical",
+   "persona": "Administrative assistant of five years; remote only (strict, moved to a rural area); prefers full-time but part-time is acceptable (matters little)",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate GC10",
+     "lines": [
+      "Administrative assistant"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Administrative Assistant, Example Law Office, Feb 2021 - Present",
+      "- Managed calendars for five attorneys and tracked invoices in Excel",
+      "Receptionist, Example Dental, Jan 2019 - Jan 2021",
+      "- Answered calls and entered patient data"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "A.A. Business Administration, Example Community College, 2018"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Scheduling, Microsoft Word, Excel, Data entry, Customer service, Calendar management"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Administrative assistant",
+    "career_goal": "A remote administrative role.",
+    "education": "",
+    "expected_graduation": "",
+    "skills": [
+     "Scheduling",
+     "Microsoft Word",
+     "Excel",
+     "Data entry",
+     "Customer service",
+     "Calendar management"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "entry",
+    "preferred_locations": [],
+    "work_arrangements": [
+     "Remote"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Operations"
+    ],
+    "preference_modes": {
+     "work_arrangements": "only"
+    }
+   }
+  },
+  {
+   "id": "GC11",
+   "group": "experienced",
+   "persona": "Data engineer of six years (Python, Spark, Airflow, AWS); prefers remote, hybrid is fine, onsite less useful; dislikes on-call rotations but would consider them (warn)",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate GC11",
+     "lines": [
+      "Data engineer"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Data Engineer, Example Retail Co, Mar 2020 - Present",
+      "- Built Airflow pipelines in Python and Spark on AWS",
+      "Data Analyst, Example Bank, Jun 2018 - Feb 2020",
+      "- Wrote SQL reports for the lending team"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.S. Information Systems, Example University, 2018"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Python, SQL, Spark, Airflow, AWS, dbt, Snowflake"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Data engineer",
+    "career_goal": "A senior data engineering role.",
+    "education": "B.S. Information Systems, Example University",
+    "expected_graduation": "",
+    "skills": [
+     "Python",
+     "SQL",
+     "Spark",
+     "Airflow",
+     "AWS",
+     "dbt",
+     "Snowflake"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "senior",
+    "preferred_locations": [],
+    "work_arrangements": [
+     "Remote"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [
+     "on-call"
+    ],
+    "career_areas": [
+     "Data engineering"
+    ],
+    "preference_modes": {
+     "excluded_keywords": "warn"
+    }
+   }
+  },
+  {
+   "id": "GC12",
+   "group": "recent_graduate",
+   "persona": "Marketing graduate with a social media internship; no preferences and no career area set (unknown facts)",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate GC12",
+     "lines": [
+      "Marketing graduate"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.A. Marketing, Example University, May 2026"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Marketing Intern, Example Coffee Co, Jun 2025 - Aug 2025",
+      "- Wrote Instagram posts and designed graphics in Canva"
+     ]
+    },
+    {
+     "heading": "Projects",
+     "lines": [
+      "Campus Club Campaign - Planned a social media campaign and wrote the copy"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Social media, Copywriting, Canva, Content creation, SEO"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Marketing graduate",
+    "career_goal": "",
+    "education": "B.A. Marketing, Example University",
+    "expected_graduation": "",
+    "skills": [
+     "Social media",
+     "Copywriting",
+     "Canva",
+     "Content creation",
+     "SEO"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [],
+    "experience_level": "",
+    "preferred_locations": [],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [],
+    "preference_modes": {}
+   }
+  }
+ ]
+}

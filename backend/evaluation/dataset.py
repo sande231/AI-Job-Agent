@@ -331,3 +331,59 @@ def relevance_phase3f():
             for job_id in job_ids:
                 grades[candidate_id][job_id] = int(grade)
     return grades
+
+
+# Phase 3G: a fresh ranking set for comparing D4, D2 and D5 with grades
+# that do not use D4's one-step penalty (qualification fit and user
+# preference judgments are stored separately). 12 candidates (dev
+# GC01-GC07, held-out GC08-GC12: whole candidates held out) and 46 jobs,
+# frozen with the selection rule before any comparison (hashes pinned in
+# test_phase3g_evaluation.py). Earlier sets are unchanged.
+PHASE3G_SPLITS = ("dev", "heldout")
+
+
+def candidates_phase3g(split):
+    if split not in PHASE3G_SPLITS:
+        raise ValueError(f"unknown Phase 3G split: {split}")
+    result = []
+    for candidate in _load(DATASET / f"candidates_phase3g_{split}.json")["candidates"]:
+        candidate = dict(candidate)
+        candidate["resume_text"] = resume_text(candidate) if candidate["resume_sections"] else ""
+        result.append(candidate)
+    return result
+
+
+def jobs_phase3g():
+    result = []
+    for job in _load(DATASET / "jobs_phase3g.json")["jobs"]:
+        job = dict(job)
+        job["description"] = job_description(job)
+        result.append(job)
+    return result
+
+
+def relevance_phase3g_document():
+    return _load(GROUND_TRUTH / "relevance_phase3g.json")
+
+
+def relevance_phase3g():
+    """{candidate_id: {job_id: final grade}} over all 46 jobs - jobs not listed are 0."""
+    data = relevance_phase3g_document()
+    all_jobs = list(data["job_facts"])
+    grades = {}
+    for candidate_id, by_grade in data["grades"].items():
+        grades[candidate_id] = {job_id: 0 for job_id in all_jobs}
+        for grade, job_ids in by_grade.items():
+            for job_id in job_ids:
+                grades[candidate_id][job_id] = int(grade)
+    return grades
+
+
+def claim_probes_phase3g():
+    """The frozen Phase 3G claim probes: candidate, job and probes (mocked items)."""
+    data = _load(DATASET / "claim_probes_phase3g.json")
+    candidate = dict(data["candidate"])
+    candidate["resume_text"] = resume_text(candidate)
+    job = dict(data["job"])
+    job["description"] = job_description(job)
+    return candidate, job, data["probes"]

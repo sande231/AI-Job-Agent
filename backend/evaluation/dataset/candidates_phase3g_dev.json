@@ -1,0 +1,551 @@
+{
+ "_about": "Phase 3G synthetic candidates (fresh set), same shape as the Phase 3F candidates. Invented people with no contact details. Written by the same author as the matching rules, before any Phase 3G rule.",
+ "split": "dev",
+ "candidates": [
+  {
+   "id": "GC01",
+   "group": "student",
+   "persona": "CS sophomore with Flask and pandas projects; internships only (strict); prefers Baltimore and hybrid or remote, but says a strong summer internship anywhere is fine (place and arrangement matter little)",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate GC01",
+     "lines": [
+      "Computer science student"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.S. Computer Science, Example Tech University, Expected May 2028",
+      "Relevant coursework: Data Structures, Databases"
+     ]
+    },
+    {
+     "heading": "Projects",
+     "lines": [
+      "Course Scheduler - Built a REST API in Flask (Python) with a PostgreSQL database",
+      "Expense Reader - Python script that reads bank CSV files with pandas"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Lab Assistant, Example Tech University, Sep 2026 - Present (part-time)",
+      "- Help students fix Python and Git problems"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Python, Flask, PostgreSQL, SQL, Git, Java, HTML, CSS, pandas"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Computer science student",
+    "career_goal": "A backend software internship.",
+    "education": "B.S. Computer Science, Example Tech University",
+    "expected_graduation": "2028-05",
+    "skills": [
+     "Python",
+     "Flask",
+     "PostgreSQL",
+     "SQL",
+     "Git",
+     "Java",
+     "HTML",
+     "CSS",
+     "pandas",
+     "REST APIs"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Internship"
+    ],
+    "experience_level": "student",
+    "preferred_locations": [
+     "Baltimore, MD"
+    ],
+    "work_arrangements": [
+     "Hybrid",
+     "Remote"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Backend development",
+     "Software engineering"
+    ],
+    "preference_modes": {
+     "employment_types": "only"
+    }
+   }
+  },
+  {
+   "id": "GC02",
+   "group": "career_changer",
+   "persona": "Bookkeeper of four years moving into data analysis with a certificate and a SQL/Tableau project; strongly prefers remote (caring for a parent): hybrid is workable, fully onsite much less useful; prefers Baltimore; full-time preferred",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate GC02",
+     "lines": [
+      "Data analyst"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "Data Analytics Certificate, Example Online Academy, 2026",
+      "B.A. Economics, Example College, 2019"
+     ]
+    },
+    {
+     "heading": "Projects",
+     "lines": [
+      "Inventory Report - Wrote SQL queries and built a Tableau dashboard on sample inventory data"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Bookkeeper, Example Auto Group, Mar 2021 - Jun 2025",
+      "- Reconciled accounts and built monthly reports in Excel and QuickBooks",
+      "Office Assistant, Example Family Clinic, Jun 2019 - Feb 2021",
+      "- Scheduled appointments and kept patient records in Excel"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Excel, SQL, Tableau, QuickBooks, Bookkeeping, Data entry"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Data analyst",
+    "career_goal": "An entry-level data analyst role.",
+    "education": "Data Analytics Certificate, Example Online Academy",
+    "expected_graduation": "",
+    "skills": [
+     "Excel",
+     "SQL",
+     "Tableau",
+     "QuickBooks",
+     "Bookkeeping",
+     "Data entry"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "entry",
+    "preferred_locations": [
+     "Baltimore, MD"
+    ],
+    "work_arrangements": [
+     "Remote"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Data analysis"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "GC03",
+   "group": "nontechnical",
+   "persona": "Retail shift supervisor; wants full-time (part-time would not pay the bills); prefers Towson but anywhere in Maryland is fine; never commission pay (excluded)",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate GC03",
+     "lines": [
+      "Retail shift supervisor"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Shift Supervisor, Example Market, May 2022 - Present",
+      "- Scheduled a team of eight cashiers and handled customer complaints",
+      "- Counted inventory and placed weekly orders",
+      "Cashier, Example Market, Aug 2020 - Apr 2022",
+      "- Handled cash and card payments"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "High School Diploma, Example High School, 2020"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Customer service, Scheduling, Cash handling, Inventory, Excel, Team leadership"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Retail shift supervisor",
+    "career_goal": "A full-time operations or supervisor role.",
+    "education": "",
+    "expected_graduation": "",
+    "skills": [
+     "Customer service",
+     "Scheduling",
+     "Cash handling",
+     "Inventory",
+     "Excel",
+     "Team leadership"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "entry",
+    "preferred_locations": [
+     "Towson, MD"
+    ],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [
+     "commission"
+    ],
+    "career_areas": [
+     "Operations"
+    ],
+    "preference_modes": {
+     "excluded_keywords": "exclude"
+    }
+   }
+  },
+  {
+   "id": "GC04",
+   "group": "experienced",
+   "persona": "Backend engineer of six years (Java, Spring Boot, Kubernetes); lives in Denver and will not relocate (strict location; remote jobs have no place and are fine); prefers hybrid or remote but would take an onsite Denver role (arrangement matters little)",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate GC04",
+     "lines": [
+      "Backend engineer"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Software Engineer II, Example Payments, Jan 2022 - Present",
+      "- Built Java and Spring Boot services on PostgreSQL and ran them on Kubernetes",
+      "Software Engineer, Example Logistics, Jul 2019 - Dec 2021",
+      "- Built Java microservices that publish events to Kafka"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.S. Computer Science, Example University, 2019"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Java, Spring Boot, Spring, PostgreSQL, Kubernetes, Kafka, Docker, AWS, SQL"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Backend engineer",
+    "career_goal": "A senior backend role.",
+    "education": "B.S. Computer Science, Example University",
+    "expected_graduation": "",
+    "skills": [
+     "Java",
+     "Spring Boot",
+     "Spring",
+     "PostgreSQL",
+     "Kubernetes",
+     "Kafka",
+     "Docker",
+     "AWS",
+     "SQL"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "senior",
+    "preferred_locations": [
+     "Denver, CO"
+    ],
+    "work_arrangements": [
+     "Hybrid",
+     "Remote"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Backend development"
+    ],
+    "preference_modes": {
+     "preferred_locations": "only"
+    }
+   }
+  },
+  {
+   "id": "GC05",
+   "group": "recent_graduate",
+   "persona": "Information science graduate with a React internship; prefers remote but happy to work onsite in a city (arrangement and place matter little); needs a salaried role, so a contract is less useful",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate GC05",
+     "lines": [
+      "Frontend developer"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.S. Information Science, Example University, May 2026"
+     ]
+    },
+    {
+     "heading": "Projects",
+     "lines": [
+      "Recipe Finder - React and TypeScript app that searches a public recipe API",
+      "Portfolio site - HTML, CSS and JavaScript"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Web Development Intern, Example Agency, Jun 2025 - Aug 2025",
+      "- Built React components and fixed CSS layout bugs"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "React, JavaScript, TypeScript, HTML, CSS, Git, Figma"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Frontend developer",
+    "career_goal": "A frontend developer role.",
+    "education": "B.S. Information Science, Example University",
+    "expected_graduation": "",
+    "skills": [
+     "React",
+     "JavaScript",
+     "TypeScript",
+     "HTML",
+     "CSS",
+     "Git",
+     "Figma"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "entry",
+    "preferred_locations": [
+     "Chicago, IL"
+    ],
+    "work_arrangements": [
+     "Remote"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Frontend development"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "GC06",
+   "group": "student",
+   "persona": "Statistics student with a modelling project and research work; no preferences and no career area set (unknown facts)",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate GC06",
+     "lines": [
+      "Statistics student"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.S. Statistics, Example State University, Expected Dec 2027",
+      "Relevant coursework: Regression, Machine Learning"
+     ]
+    },
+    {
+     "heading": "Projects",
+     "lines": [
+      "Housing Prices - Built regression models in Python with pandas and scikit-learn"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Research Assistant, Example State University, Jan 2026 - Present",
+      "- Cleaned survey data in R and Python"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Python, pandas, scikit-learn, R, SQL, Statistics, Excel"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Statistics student",
+    "career_goal": "",
+    "education": "B.S. Statistics, Example State University",
+    "expected_graduation": "2027-12",
+    "skills": [
+     "Python",
+     "pandas",
+     "scikit-learn",
+     "R",
+     "SQL",
+     "Statistics",
+     "Excel"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [],
+    "experience_level": "",
+    "preferred_locations": [],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "GC07",
+   "group": "career_changer",
+   "persona": "Middle-school teacher of seven years moving into IT support with CompTIA A+; needs full-time (an internship is less useful); prefers Baltimore and can commute within Maryland, but another state matters a lot (would not move) - not set as strict",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate GC07",
+     "lines": [
+      "IT support technician"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Middle School Teacher, Example County Schools, Aug 2018 - Jun 2025",
+      "- Taught science and set up classroom laptops and smartboards",
+      "Technology Lead (volunteer), Example County Schools, Aug 2021 - Jun 2025",
+      "- Fixed teachers' laptop and printer problems on Windows"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.A. Education, Example University, 2018"
+     ]
+    },
+    {
+     "heading": "Certifications",
+     "lines": [
+      "CompTIA A+, 2026"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Troubleshooting, Windows, Customer service, Google Workspace, Training, Presentations"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "IT support technician",
+    "career_goal": "An IT support role.",
+    "education": "B.A. Education, Example University",
+    "expected_graduation": "",
+    "skills": [
+     "Troubleshooting",
+     "Windows",
+     "Customer service",
+     "Google Workspace",
+     "Training",
+     "Presentations",
+     "CompTIA A+"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [
+     "CompTIA A+"
+    ],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "entry",
+    "preferred_locations": [
+     "Baltimore, MD"
+    ],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "IT support"
+    ],
+    "preference_modes": {}
+   }
+  }
+ ]
+}
