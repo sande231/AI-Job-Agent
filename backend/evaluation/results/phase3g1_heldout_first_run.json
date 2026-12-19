@@ -1,0 +1,4183 @@
+{
+ "decision_before_heldout": "Keep the Phase 3G.1 engine",
+ "engine_3g": {
+  "label": "Phase 3G.1 held-out HC19-HC30 x 100 jobs",
+  "engine": {
+   "matching_rules": "3g.1",
+   "catalog": null
+  },
+  "reference_date": "2026-12-01",
+  "candidates": [
+   "HC19",
+   "HC20",
+   "HC21",
+   "HC22",
+   "HC23",
+   "HC24",
+   "HC25",
+   "HC26",
+   "HC27",
+   "HC28",
+   "HC29",
+   "HC30"
+  ],
+  "jobs": 100,
+  "means": {
+   "D4_flexible_steps": {
+    "precision_at_5": 0.283,
+    "ndcg_at_5": 0.621,
+    "ndcg_at_10": 0.669,
+    "mrr": 0.754,
+    "recall_at_10": 0.809,
+    "precision_ceiling": 0.45,
+    "unfilled_top5": 14,
+    "strict_violations_in_main": 0,
+    "irrelevant_in_top5": 33,
+    "relevant_in_main": 19,
+    "relevant_total": 30,
+    "false_skill_matches": 3
+   },
+   "A_3e": {
+    "precision_at_5": 0.3,
+    "ndcg_at_5": 0.625,
+    "ndcg_at_10": 0.665,
+    "mrr": 0.754,
+    "recall_at_10": 0.809,
+    "precision_ceiling": 0.45,
+    "unfilled_top5": 22,
+    "strict_violations_in_main": 0,
+    "irrelevant_in_top5": 37,
+    "relevant_in_main": 18,
+    "relevant_total": 30,
+    "false_skill_matches": 3
+   }
+  },
+  "by_group": {
+   "student": {
+    "D4_flexible_steps": {
+     "precision_at_5": 0.3,
+     "ndcg_at_5": 0.875,
+     "ndcg_at_10": 0.904,
+     "mrr": 1.0,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.3,
+     "unfilled_top5": 7,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 4,
+     "relevant_in_main": 3,
+     "relevant_total": 3
+    },
+    "A_3e": {
+     "precision_at_5": 0.3,
+     "ndcg_at_5": 0.866,
+     "ndcg_at_10": 0.866,
+     "mrr": 1.0,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.3,
+     "unfilled_top5": 8,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 7,
+     "relevant_in_main": 2,
+     "relevant_total": 3
+    }
+   },
+   "new_graduate": {
+    "D4_flexible_steps": {
+     "precision_at_5": 0.0,
+     "ndcg_at_5": 0.0,
+     "ndcg_at_10": 0.06,
+     "mrr": 0.095,
+     "recall_at_10": 0.167,
+     "precision_ceiling": 0.6,
+     "unfilled_top5": 0,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 5,
+     "relevant_in_main": 0,
+     "relevant_total": 3
+    },
+    "A_3e": {
+     "precision_at_5": 0.0,
+     "ndcg_at_5": 0.0,
+     "ndcg_at_10": 0.06,
+     "mrr": 0.095,
+     "recall_at_10": 0.167,
+     "precision_ceiling": 0.6,
+     "unfilled_top5": 2,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 5,
+     "relevant_in_main": 0,
+     "relevant_total": 3
+    }
+   },
+   "career_changer": {
+    "D4_flexible_steps": {
+     "precision_at_5": 0.3,
+     "ndcg_at_5": 0.338,
+     "ndcg_at_10": 0.473,
+     "mrr": 0.559,
+     "recall_at_10": 0.75,
+     "precision_ceiling": 0.6,
+     "unfilled_top5": 5,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 7,
+     "relevant_in_main": 4,
+     "relevant_total": 6
+    },
+    "A_3e": {
+     "precision_at_5": 0.3,
+     "ndcg_at_5": 0.338,
+     "ndcg_at_10": 0.473,
+     "mrr": 0.559,
+     "recall_at_10": 0.75,
+     "precision_ceiling": 0.6,
+     "unfilled_top5": 5,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 7,
+     "relevant_in_main": 4,
+     "relevant_total": 6
+    }
+   },
+   "experienced": {
+    "D4_flexible_steps": {
+     "precision_at_5": 0.3,
+     "ndcg_at_5": 0.798,
+     "ndcg_at_10": 0.818,
+     "mrr": 0.75,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.3,
+     "unfilled_top5": 1,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 4,
+     "relevant_in_main": 3,
+     "relevant_total": 3
+    },
+    "A_3e": {
+     "precision_at_5": 0.3,
+     "ndcg_at_5": 0.79,
+     "ndcg_at_10": 0.83,
+     "mrr": 0.75,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.3,
+     "unfilled_top5": 4,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 5,
+     "relevant_in_main": 3,
+     "relevant_total": 3
+    }
+   },
+   "incomplete_profile": {
+    "D4_flexible_steps": {
+     "precision_at_5": 0.2,
+     "ndcg_at_5": 0.303,
+     "ndcg_at_10": 0.408,
+     "mrr": 0.333,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 0,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 4,
+     "relevant_in_main": 1,
+     "relevant_total": 1
+    },
+    "A_3e": {
+     "precision_at_5": 0.2,
+     "ndcg_at_5": 0.303,
+     "ndcg_at_10": 0.408,
+     "mrr": 0.333,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 0,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 4,
+     "relevant_in_main": 1,
+     "relevant_total": 1
+    }
+   },
+   "keyword_heavy": {
+    "D4_flexible_steps": {
+     "precision_at_5": 0.2,
+     "ndcg_at_5": 0.913,
+     "ndcg_at_10": 0.977,
+     "mrr": 1.0,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 0,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 1,
+     "relevant_in_main": 1,
+     "relevant_total": 1
+    },
+    "A_3e": {
+     "precision_at_5": 0.2,
+     "ndcg_at_5": 0.922,
+     "ndcg_at_10": 0.986,
+     "mrr": 1.0,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 0,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 1,
+     "relevant_in_main": 1,
+     "relevant_total": 1
+    }
+   },
+   "overlapping_roles": {
+    "D4_flexible_steps": {
+     "precision_at_5": 0.4,
+     "ndcg_at_5": 0.831,
+     "ndcg_at_10": 0.831,
+     "mrr": 1.0,
+     "recall_at_10": 0.667,
+     "precision_ceiling": 0.6,
+     "unfilled_top5": 1,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 3,
+     "relevant_in_main": 2,
+     "relevant_total": 3
+    },
+    "A_3e": {
+     "precision_at_5": 0.4,
+     "ndcg_at_5": 0.831,
+     "ndcg_at_10": 0.831,
+     "mrr": 1.0,
+     "recall_at_10": 0.667,
+     "precision_ceiling": 0.6,
+     "unfilled_top5": 2,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 3,
+     "relevant_in_main": 2,
+     "relevant_total": 3
+    }
+   },
+   "ambiguous_goals": {
+    "D4_flexible_steps": {
+     "precision_at_5": 0.6,
+     "ndcg_at_5": 0.655,
+     "ndcg_at_10": 0.557,
+     "mrr": 1.0,
+     "recall_at_10": 0.375,
+     "precision_ceiling": 1.0,
+     "unfilled_top5": 0,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 2,
+     "relevant_in_main": 3,
+     "relevant_total": 8
+    },
+    "A_3e": {
+     "precision_at_5": 0.6,
+     "ndcg_at_5": 0.655,
+     "ndcg_at_10": 0.557,
+     "mrr": 1.0,
+     "recall_at_10": 0.375,
+     "precision_ceiling": 1.0,
+     "unfilled_top5": 1,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 2,
+     "relevant_in_main": 3,
+     "relevant_total": 8
+    }
+   },
+   "returning": {
+    "D4_flexible_steps": {
+     "precision_at_5": 0.2,
+     "ndcg_at_5": 0.723,
+     "ndcg_at_10": 0.8,
+     "mrr": 1.0,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 0,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 3,
+     "relevant_in_main": 2,
+     "relevant_total": 2
+    },
+    "A_3e": {
+     "precision_at_5": 0.4,
+     "ndcg_at_5": 0.799,
+     "ndcg_at_10": 0.8,
+     "mrr": 1.0,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 0,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 3,
+     "relevant_in_main": 2,
+     "relevant_total": 2
+    }
+   }
+  },
+  "by_area": {
+   "accounting": {
+    "D4_flexible_steps": {
+     "precision_at_5": 0.5,
+     "ndcg_at_5": 0.724,
+     "ndcg_at_10": 0.802,
+     "mrr": 1.0,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.6,
+     "unfilled_top5": 3,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 4,
+     "relevant_in_main": 6,
+     "relevant_total": 6
+    },
+    "A_3e": {
+     "precision_at_5": 0.5,
+     "ndcg_at_5": 0.774,
+     "ndcg_at_10": 0.823,
+     "mrr": 1.0,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.6,
+     "unfilled_top5": 4,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 5,
+     "relevant_in_main": 5,
+     "relevant_total": 6
+    }
+   },
+   "human_resources": {
+    "D4_flexible_steps": {
+     "precision_at_5": 0.0,
+     "ndcg_at_5": 0.0,
+     "ndcg_at_10": 0.06,
+     "mrr": 0.095,
+     "recall_at_10": 0.167,
+     "precision_ceiling": 0.6,
+     "unfilled_top5": 0,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 5,
+     "relevant_in_main": 0,
+     "relevant_total": 3
+    },
+    "A_3e": {
+     "precision_at_5": 0.0,
+     "ndcg_at_5": 0.0,
+     "ndcg_at_10": 0.06,
+     "mrr": 0.095,
+     "recall_at_10": 0.167,
+     "precision_ceiling": 0.6,
+     "unfilled_top5": 2,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 5,
+     "relevant_in_main": 0,
+     "relevant_total": 3
+    }
+   },
+   "marketing": {
+    "D4_flexible_steps": {
+     "precision_at_5": 0.4,
+     "ndcg_at_5": 0.676,
+     "ndcg_at_10": 0.676,
+     "mrr": 0.5,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 1,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 2,
+     "relevant_in_main": 2,
+     "relevant_total": 2
+    },
+    "A_3e": {
+     "precision_at_5": 0.4,
+     "ndcg_at_5": 0.63,
+     "ndcg_at_10": 0.668,
+     "mrr": 0.5,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 2,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 3,
+     "relevant_in_main": 2,
+     "relevant_total": 2
+    }
+   },
+   "business_operations": {
+    "D4_flexible_steps": {
+     "precision_at_5": 0.2,
+     "ndcg_at_5": 0.303,
+     "ndcg_at_10": 0.408,
+     "mrr": 0.333,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 0,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 4,
+     "relevant_in_main": 1,
+     "relevant_total": 1
+    },
+    "A_3e": {
+     "precision_at_5": 0.2,
+     "ndcg_at_5": 0.303,
+     "ndcg_at_10": 0.408,
+     "mrr": 0.333,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 0,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 4,
+     "relevant_in_main": 1,
+     "relevant_total": 1
+    }
+   },
+   "cybersecurity": {
+    "D4_flexible_steps": {
+     "precision_at_5": 0.2,
+     "ndcg_at_5": 0.917,
+     "ndcg_at_10": 0.968,
+     "mrr": 1.0,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 0,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 3,
+     "relevant_in_main": 2,
+     "relevant_total": 2
+    },
+    "A_3e": {
+     "precision_at_5": 0.2,
+     "ndcg_at_5": 0.936,
+     "ndcg_at_10": 0.988,
+     "mrr": 1.0,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 2,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 3,
+     "relevant_in_main": 2,
+     "relevant_total": 2
+    }
+   },
+   "education": {
+    "D4_flexible_steps": {
+     "precision_at_5": 0.4,
+     "ndcg_at_5": 0.831,
+     "ndcg_at_10": 0.831,
+     "mrr": 1.0,
+     "recall_at_10": 0.667,
+     "precision_ceiling": 0.6,
+     "unfilled_top5": 1,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 3,
+     "relevant_in_main": 2,
+     "relevant_total": 3
+    },
+    "A_3e": {
+     "precision_at_5": 0.4,
+     "ndcg_at_5": 0.831,
+     "ndcg_at_10": 0.831,
+     "mrr": 1.0,
+     "recall_at_10": 0.667,
+     "precision_ceiling": 0.6,
+     "unfilled_top5": 2,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 3,
+     "relevant_in_main": 2,
+     "relevant_total": 3
+    }
+   },
+   "administrative": {
+    "D4_flexible_steps": {
+     "precision_at_5": 0.6,
+     "ndcg_at_5": 0.655,
+     "ndcg_at_10": 0.557,
+     "mrr": 1.0,
+     "recall_at_10": 0.375,
+     "precision_ceiling": 1.0,
+     "unfilled_top5": 0,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 2,
+     "relevant_in_main": 3,
+     "relevant_total": 8
+    },
+    "A_3e": {
+     "precision_at_5": 0.6,
+     "ndcg_at_5": 0.655,
+     "ndcg_at_10": 0.557,
+     "mrr": 1.0,
+     "recall_at_10": 0.375,
+     "precision_ceiling": 1.0,
+     "unfilled_top5": 1,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 2,
+     "relevant_in_main": 3,
+     "relevant_total": 8
+    }
+   },
+   "healthcare_admin": {
+    "D4_flexible_steps": {
+     "precision_at_5": 0.0,
+     "ndcg_at_5": 0.0,
+     "ndcg_at_10": 0.171,
+     "mrr": 0.118,
+     "recall_at_10": 0.5,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 5,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 5,
+     "relevant_in_main": 0,
+     "relevant_total": 2
+    },
+    "A_3e": {
+     "precision_at_5": 0.0,
+     "ndcg_at_5": 0.0,
+     "ndcg_at_10": 0.171,
+     "mrr": 0.118,
+     "recall_at_10": 0.5,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 5,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 5,
+     "relevant_in_main": 0,
+     "relevant_total": 2
+    }
+   },
+   "data": {
+    "D4_flexible_steps": {
+     "precision_at_5": 0.2,
+     "ndcg_at_5": 0.978,
+     "ndcg_at_10": 0.978,
+     "mrr": 1.0,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 4,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 2,
+     "relevant_in_main": 1,
+     "relevant_total": 1
+    },
+    "A_3e": {
+     "precision_at_5": 0.2,
+     "ndcg_at_5": 0.861,
+     "ndcg_at_10": 0.861,
+     "mrr": 1.0,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 4,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 4,
+     "relevant_in_main": 1,
+     "relevant_total": 1
+    }
+   },
+   "sales": {
+    "D4_flexible_steps": {
+     "precision_at_5": 0.2,
+     "ndcg_at_5": 0.723,
+     "ndcg_at_10": 0.8,
+     "mrr": 1.0,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 0,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 3,
+     "relevant_in_main": 2,
+     "relevant_total": 2
+    },
+    "A_3e": {
+     "precision_at_5": 0.4,
+     "ndcg_at_5": 0.799,
+     "ndcg_at_10": 0.8,
+     "mrr": 1.0,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 0,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 3,
+     "relevant_in_main": 2,
+     "relevant_total": 2
+    }
+   }
+  },
+  "groups": {
+   "student": [
+    "HC19",
+    "HC29"
+   ],
+   "new_graduate": [
+    "HC20"
+   ],
+   "career_changer": [
+    "HC21",
+    "HC27"
+   ],
+   "experienced": [
+    "HC22",
+    "HC28"
+   ],
+   "incomplete_profile": [
+    "HC23"
+   ],
+   "keyword_heavy": [
+    "HC24"
+   ],
+   "overlapping_roles": [
+    "HC25"
+   ],
+   "ambiguous_goals": [
+    "HC26"
+   ],
+   "returning": [
+    "HC30"
+   ]
+  },
+  "areas": {
+   "accounting": [
+    "HC19",
+    "HC21"
+   ],
+   "human_resources": [
+    "HC20"
+   ],
+   "marketing": [
+    "HC22"
+   ],
+   "business_operations": [
+    "HC23"
+   ],
+   "cybersecurity": [
+    "HC24",
+    "HC28"
+   ],
+   "education": [
+    "HC25"
+   ],
+   "administrative": [
+    "HC26"
+   ],
+   "healthcare_admin": [
+    "HC27"
+   ],
+   "data": [
+    "HC29"
+   ],
+   "sales": [
+    "HC30"
+   ]
+  },
+  "missed_requirements": {
+   "required_groups": 289,
+   "missed": 208,
+   "found_only_as_preferred": 0,
+   "missed_share": 0.72,
+   "prose_required_groups": 53,
+   "prose_missed": 45,
+   "years_stated": 44,
+   "years_not_read": 6,
+   "per_job": {
+    "HJ001": {
+     "missed": [
+      "Calendar management",
+      "Data entry"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ002": {
+     "missed": [
+      "Office administration",
+      "Scheduling",
+      "Document preparation",
+      "Customer service"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ003": {
+     "missed": [
+      "Customer service",
+      "Scheduling",
+      "Microsoft Outlook"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ004": {
+     "missed": [
+      "Calendar management",
+      "Travel coordination"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ005": {
+     "missed": [
+      "Data entry"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ006": {
+     "missed": [
+      "Document preparation",
+      "Scheduling"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ007": {
+     "missed": [
+      "Office administration",
+      "Budgeting",
+      "Vendor management",
+      "QuickBooks"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ008": {
+     "missed": [
+      "Records management",
+      "Data entry"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ009": {
+     "missed": [
+      "Calendar management",
+      "Document preparation",
+      "Records management"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": true
+    },
+    "HJ010": {
+     "missed": [
+      "Customer service",
+      "Conflict resolution"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ011": {
+     "missed": [
+      "Customer support",
+      "Zendesk"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ012": {
+     "missed": [
+      "Customer service",
+      "Data entry"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ013": {
+     "missed": [
+      "Customer relationship management",
+      "Customer onboarding"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ014": {
+     "missed": [
+      "Customer service",
+      "Team leadership",
+      "Conflict resolution",
+      "Zendesk"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ015": {
+     "missed": [
+      "Customer support",
+      "Conflict resolution",
+      "Freshdesk or Ticket management"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": true
+    },
+    "HJ016": {
+     "missed": [
+      "Customer service",
+      "Cash handling",
+      "Point of sale"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ017": {
+     "missed": [
+      "Customer communication"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ018": {
+     "missed": [
+      "Process improvement",
+      "Business analysis"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ019": {
+     "missed": [
+      "Scheduling",
+      "Vendor management",
+      "Project coordination"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ020": {
+     "missed": [
+      "Business analysis",
+      "Requirements gathering"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ021": {
+     "missed": [
+      "Data entry"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ022": {
+     "missed": [
+      "Project coordination",
+      "Smartsheet",
+      "Scheduling",
+      "Reporting"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ023": {
+     "missed": [
+      "Budgeting",
+      "Lean Six Sigma",
+      "Team leadership"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ024": {
+     "missed": [
+      "Social media management",
+      "Email marketing"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ025": {
+     "missed": [
+      "Content marketing",
+      "Copywriting",
+      "SEO"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": true
+    },
+    "HJ026": {
+     "missed": [
+      "Social media management",
+      "Photography"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ027": {
+     "missed": [
+      "Digital advertising",
+      "Campaign management"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ028": {
+     "missed": [
+      "Copywriting",
+      "Editing",
+      "Content strategy"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ029": {
+     "missed": [
+      "Reporting"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ030": {
+     "missed": [
+      "Email marketing",
+      "Copywriting",
+      "Klaviyo"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": true
+    },
+    "HJ031": {
+     "missed": [
+      "Brand management",
+      "Campaign management",
+      "Budgeting"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ032": {
+     "missed": [
+      "Content writing",
+      "SEO",
+      "WordPress"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ033": {
+     "missed": [
+      "General ledger",
+      "Account reconciliation",
+      "QuickBooks or NetSuite"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ034": {
+     "missed": [
+      "Bookkeeping",
+      "QuickBooks",
+      "Accounts payable",
+      "Accounts receivable"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ035": {
+     "missed": [
+      "Accounts payable",
+      "Data entry"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ036": {
+     "missed": [
+      "Accounts receivable",
+      "Billing"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ037": {
+     "missed": [
+      "Financial reporting",
+      "Financial modeling"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ039": {
+     "missed": [
+      "Budgeting",
+      "Financial reporting"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ040": {
+     "missed": [
+      "Payroll",
+      "ADP"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ041": {
+     "missed": [
+      "CPA",
+      "Financial reporting",
+      "NetSuite"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ042": {
+     "missed": [
+      "Onboarding",
+      "HR administration",
+      "Workday or Greenhouse"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ043": {
+     "missed": [
+      "Recruiting",
+      "Applicant tracking systems",
+      "LinkedIn Recruiter"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ045": {
+     "missed": [
+      "Employee relations"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ046": {
+     "missed": [
+      "Employee training",
+      "Onboarding",
+      "Scheduling"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ047": {
+     "missed": [
+      "HR administration",
+      "Data entry",
+      "Records management"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ048": {
+     "missed": [
+      "Employee relations",
+      "Workforce planning"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ049": {
+     "missed": [
+      "Prospecting"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ050": {
+     "missed": [
+      "B2B sales",
+      "Negotiation",
+      "Pipeline management"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ051": {
+     "missed": [
+      "Customer service",
+      "Point of sale",
+      "Cash handling"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ052": {
+     "missed": [
+      "Sales",
+      "Customer relationship management"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ054": {
+     "missed": [
+      "Account management"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ055": {
+     "missed": [
+      "Teaching certification",
+      "Lesson planning",
+      "Classroom management"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ056": {
+     "missed": [
+      "Tutoring",
+      "Algebra"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ057": {
+     "missed": [
+      "Instructional design",
+      "Articulate Storyline",
+      "Canvas"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ058": {
+     "missed": [
+      "Classroom support"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ059": {
+     "missed": [
+      "Teaching"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ060": {
+     "missed": [
+      "Scheduling",
+      "Records management",
+      "Reporting",
+      "Volunteer coordination"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": true
+    },
+    "HJ061": {
+     "missed": [
+      "Patient scheduling",
+      "Epic",
+      "Customer service",
+      "HIPAA"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ062": {
+     "missed": [
+      "Medical billing",
+      "ICD-10",
+      "CPT coding",
+      "Insurance claims"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ063": {
+     "missed": [
+      "Patient scheduling",
+      "Insurance verification",
+      "Customer service"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ064": {
+     "missed": [
+      "Medical records",
+      "Data entry",
+      "HIPAA"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ065": {
+     "missed": [
+      "Budgeting",
+      "Staff scheduling",
+      "HIPAA"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ066": {
+     "missed": [
+      "Patient scheduling",
+      "Insurance verification",
+      "Customer service"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ067": {
+     "missed": [
+      "Shipment scheduling",
+      "Inventory management"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ068": {
+     "missed": [
+      "Forklift certification",
+      "Inventory management"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ069": {
+     "missed": [
+      "Supply chain"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ070": {
+     "missed": [
+      "Inventory management",
+      "Data entry"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ071": {
+     "missed": [
+      "Scheduling",
+      "Customer service"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ073": {
+     "missed": [
+      "Troubleshooting",
+      "Ticket management"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ074": {
+     "missed": [
+      "Troubleshooting",
+      "macOS",
+      "Customer service"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ076": {
+     "missed": [
+      "Windows Server",
+      "PowerShell"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ077": {
+     "missed": [
+      "Networking"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ078": {
+     "missed": [
+      "Technical support",
+      "Ticket management",
+      "Customer communication"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ079": {
+     "missed": [
+      "Troubleshooting",
+      "Okta"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ080": {
+     "missed": [
+      "Team leadership",
+      "Budgeting",
+      "ITIL"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ081": {
+     "missed": [
+      "Networking"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ082": {
+     "missed": [
+      "Networking"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ083": {
+     "missed": [
+      "CISSP or CompTIA Security+"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ084": {
+     "missed": [
+      "Penetration testing",
+      "Burp Suite"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ085": {
+     "missed": [
+      "Microsoft Sentinel",
+      "Incident response",
+      "CompTIA Security+"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": true
+    },
+    "HJ086": {
+     "missed": [
+      "Team leadership",
+      "Risk management"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ089": {
+     "missed": [
+      "Reporting"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ094": {
+     "missed": [
+      "Shopify"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ095": {
+     "missed": [
+      "Calendar management",
+      "Data entry"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ097": {
+     "missed": [
+      "Customer support",
+      "Gorgias or Ticket management"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ098": {
+     "missed": [
+      "Accounts payable",
+      "QuickBooks",
+      "Microsoft Excel"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ099": {
+     "missed": [
+      "Onboarding",
+      "Benefits administration",
+      "Employee relations",
+      "Records management"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ100": {
+     "missed": [
+      "Social media management",
+      "Email marketing"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    }
+   }
+  },
+  "per_candidate": {
+   "HC19": {
+    "D4": {
+     "fixed": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.775,
+      "ndcg_at_10": 0.836,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.772,
+      "ndcg_at_10": 0.831,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "HJ038 (grade 2)",
+      "HJ034 (grade 3)",
+      "HJ021 (grade 1)",
+      "HJ072 (grade 0)",
+      "HJ051 (grade 0)"
+     ],
+     "relevant_total": 2,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 3,
+     "irrelevant_in_top5": 2,
+     "conflicts_in_top5": 1,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 2
+    },
+    "A": {
+     "fixed": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.871,
+      "ndcg_at_10": 0.871,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.871,
+      "ndcg_at_10": 0.871,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "HJ034 (grade 3)",
+      "HJ038 (grade 2)",
+      "HJ036 (grade 0)",
+      "HJ005 (grade 0)",
+      "HJ098 (grade 0)"
+     ],
+     "relevant_total": 2,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 4,
+     "irrelevant_in_top5": 3,
+     "conflicts_in_top5": 4,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 1
+    },
+    "false_skill_matches": [],
+    "labels_of_relevant_jobs": {
+     "HJ034": "review",
+     "HJ038": "good"
+    },
+    "experience_of_relevant_jobs": {
+     "HJ034": "not_stated",
+     "HJ038": "not_stated"
+    },
+    "career_of_relevant_jobs": {
+     "HJ034": "aligned",
+     "HJ038": "aligned"
+    }
+   },
+   "HC20": {
+    "D4": {
+     "fixed": {
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "ndcg_at_10": 0.0,
+      "mrr": 0.091,
+      "recall_at_10": 0.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "ndcg_at_10": 0.06,
+      "mrr": 0.095,
+      "recall_at_10": 0.167
+     },
+     "top5": [
+      "HJ004 (grade 0)",
+      "HJ095 (grade 0)",
+      "HJ001 (grade 0)",
+      "HJ077 (grade 0)",
+      "HJ006 (grade 0)"
+     ],
+     "relevant_total": 3,
+     "precision_ceiling": 0.6,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 5,
+     "conflicts_in_top5": 2,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 0
+    },
+    "A": {
+     "fixed": {
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "ndcg_at_10": 0.0,
+      "mrr": 0.091,
+      "recall_at_10": 0.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "ndcg_at_10": 0.06,
+      "mrr": 0.095,
+      "recall_at_10": 0.167
+     },
+     "top5": [
+      "HJ004 (grade 0)",
+      "HJ095 (grade 0)",
+      "HJ001 (grade 0)",
+      "HJ077 (grade 0)",
+      "HJ006 (grade 0)"
+     ],
+     "relevant_total": 3,
+     "precision_ceiling": 0.6,
+     "unfilled_top5": 2,
+     "irrelevant_in_top5": 5,
+     "conflicts_in_top5": 2,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 0
+    },
+    "false_skill_matches": [],
+    "labels_of_relevant_jobs": {
+     "HJ042": "limited",
+     "HJ046": "limited",
+     "HJ047": "insufficient"
+    },
+    "experience_of_relevant_jobs": {
+     "HJ042": "below",
+     "HJ046": "not_stated",
+     "HJ047": "not_stated"
+    },
+    "career_of_relevant_jobs": {
+     "HJ042": "unknown",
+     "HJ046": "unknown",
+     "HJ047": "unknown"
+    }
+   },
+   "HC21": {
+    "D4": {
+     "fixed": {
+      "precision_at_5": 0.6,
+      "ndcg_at_5": 0.676,
+      "ndcg_at_10": 0.774,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.6,
+      "ndcg_at_5": 0.676,
+      "ndcg_at_10": 0.774,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "HJ035 (grade 2)",
+      "HJ033 (grade 0)",
+      "HJ039 (grade 0)",
+      "HJ036 (grade 2)",
+      "HJ034 (grade 2)"
+     ],
+     "relevant_total": 4,
+     "precision_ceiling": 0.8,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 2,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 4
+    },
+    "A": {
+     "fixed": {
+      "precision_at_5": 0.6,
+      "ndcg_at_5": 0.676,
+      "ndcg_at_10": 0.774,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.6,
+      "ndcg_at_5": 0.676,
+      "ndcg_at_10": 0.774,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "HJ035 (grade 2)",
+      "HJ033 (grade 0)",
+      "HJ039 (grade 0)",
+      "HJ036 (grade 2)",
+      "HJ034 (grade 2)"
+     ],
+     "relevant_total": 4,
+     "precision_ceiling": 0.8,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 2,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 4
+    },
+    "false_skill_matches": [],
+    "labels_of_relevant_jobs": {
+     "HJ034": "review",
+     "HJ035": "good",
+     "HJ036": "review",
+     "HJ098": "review"
+    },
+    "experience_of_relevant_jobs": {
+     "HJ034": "not_stated",
+     "HJ035": "meets",
+     "HJ036": "not_stated",
+     "HJ098": "not_stated"
+    },
+    "career_of_relevant_jobs": {
+     "HJ034": "aligned",
+     "HJ035": "aligned",
+     "HJ036": "unknown",
+     "HJ098": "aligned"
+    }
+   },
+   "HC22": {
+    "D4": {
+     "fixed": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.676,
+      "ndcg_at_10": 0.676,
+      "mrr": 0.5,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.676,
+      "ndcg_at_10": 0.676,
+      "mrr": 0.5,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "HJ054 (grade 0)",
+      "HJ025 (grade 3)",
+      "HJ030 (grade 2)",
+      "HJ032 (grade 1)",
+      "HJ043 (grade 0)"
+     ],
+     "relevant_total": 2,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 1,
+     "irrelevant_in_top5": 2,
+     "conflicts_in_top5": 1,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 2
+    },
+    "A": {
+     "fixed": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.63,
+      "ndcg_at_10": 0.668,
+      "mrr": 0.5,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.63,
+      "ndcg_at_10": 0.668,
+      "mrr": 0.5,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "HJ054 (grade 0)",
+      "HJ025 (grade 3)",
+      "HJ030 (grade 2)",
+      "HJ013 (grade 0)",
+      "HJ027 (grade 0)"
+     ],
+     "relevant_total": 2,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 2,
+     "irrelevant_in_top5": 3,
+     "conflicts_in_top5": 2,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 2
+    },
+    "false_skill_matches": [],
+    "labels_of_relevant_jobs": {
+     "HJ025": "review",
+     "HJ030": "review"
+    },
+    "experience_of_relevant_jobs": {
+     "HJ025": "not_stated",
+     "HJ030": "not_stated"
+    },
+    "career_of_relevant_jobs": {
+     "HJ025": "aligned",
+     "HJ030": "aligned"
+    }
+   },
+   "HC23": {
+    "D4": {
+     "fixed": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.303,
+      "ndcg_at_10": 0.411,
+      "mrr": 0.333,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.303,
+      "ndcg_at_10": 0.408,
+      "mrr": 0.333,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "HJ068 (grade 0)",
+      "HJ085 (grade 0)",
+      "HJ019 (grade 2)",
+      "HJ069 (grade 0)",
+      "HJ023 (grade 0)"
+     ],
+     "relevant_total": 1,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 4,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 1
+    },
+    "A": {
+     "fixed": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.303,
+      "ndcg_at_10": 0.411,
+      "mrr": 0.333,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.303,
+      "ndcg_at_10": 0.408,
+      "mrr": 0.333,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "HJ068 (grade 0)",
+      "HJ085 (grade 0)",
+      "HJ019 (grade 2)",
+      "HJ069 (grade 0)",
+      "HJ023 (grade 0)"
+     ],
+     "relevant_total": 1,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 4,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 1
+    },
+    "false_skill_matches": [],
+    "labels_of_relevant_jobs": {
+     "HJ019": "review"
+    },
+    "experience_of_relevant_jobs": {
+     "HJ019": "not_stated"
+    },
+    "career_of_relevant_jobs": {
+     "HJ019": "aligned"
+    }
+   },
+   "HC24": {
+    "D4": {
+     "fixed": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.913,
+      "ndcg_at_10": 0.977,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.913,
+      "ndcg_at_10": 0.977,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "HJ081 (grade 2)",
+      "HJ073 (grade 1)",
+      "HJ084 (grade 1)",
+      "HJ082 (grade 0)",
+      "HJ074 (grade 1)"
+     ],
+     "relevant_total": 1,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 1,
+     "conflicts_in_top5": 1,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 1
+    },
+    "A": {
+     "fixed": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.922,
+      "ndcg_at_10": 0.986,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.922,
+      "ndcg_at_10": 0.986,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "HJ081 (grade 2)",
+      "HJ073 (grade 1)",
+      "HJ084 (grade 1)",
+      "HJ074 (grade 1)",
+      "HJ078 (grade 0)"
+     ],
+     "relevant_total": 1,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 1,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 1
+    },
+    "false_skill_matches": [],
+    "labels_of_relevant_jobs": {
+     "HJ081": "good"
+    },
+    "experience_of_relevant_jobs": {
+     "HJ081": "not_stated"
+    },
+    "career_of_relevant_jobs": {
+     "HJ081": "aligned"
+    }
+   },
+   "HC25": {
+    "D4": {
+     "fixed": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.831,
+      "ndcg_at_10": 0.831,
+      "mrr": 1.0,
+      "recall_at_10": 0.667
+     },
+     "tie_aware": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.831,
+      "ndcg_at_10": 0.831,
+      "mrr": 1.0,
+      "recall_at_10": 0.667
+     },
+     "top5": [
+      "HJ055 (grade 3)",
+      "HJ056 (grade 3)",
+      "HJ059 (grade 0)",
+      "HJ046 (grade 0)",
+      "HJ099 (grade 0)"
+     ],
+     "relevant_total": 3,
+     "precision_ceiling": 0.6,
+     "unfilled_top5": 1,
+     "irrelevant_in_top5": 3,
+     "conflicts_in_top5": 1,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 2
+    },
+    "A": {
+     "fixed": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.831,
+      "ndcg_at_10": 0.831,
+      "mrr": 1.0,
+      "recall_at_10": 0.667
+     },
+     "tie_aware": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.831,
+      "ndcg_at_10": 0.831,
+      "mrr": 1.0,
+      "recall_at_10": 0.667
+     },
+     "top5": [
+      "HJ055 (grade 3)",
+      "HJ056 (grade 3)",
+      "HJ059 (grade 0)",
+      "HJ046 (grade 0)",
+      "HJ099 (grade 0)"
+     ],
+     "relevant_total": 3,
+     "precision_ceiling": 0.6,
+     "unfilled_top5": 2,
+     "irrelevant_in_top5": 3,
+     "conflicts_in_top5": 1,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 2
+    },
+    "false_skill_matches": [],
+    "labels_of_relevant_jobs": {
+     "HJ055": "good",
+     "HJ056": "review",
+     "HJ060": "insufficient"
+    },
+    "experience_of_relevant_jobs": {
+     "HJ055": "not_stated",
+     "HJ056": "not_stated",
+     "HJ060": "not_stated"
+    },
+    "career_of_relevant_jobs": {
+     "HJ055": "aligned",
+     "HJ056": "aligned",
+     "HJ060": "unknown"
+    }
+   },
+   "HC26": {
+    "D4": {
+     "fixed": {
+      "precision_at_5": 0.6,
+      "ndcg_at_5": 0.655,
+      "ndcg_at_10": 0.557,
+      "mrr": 1.0,
+      "recall_at_10": 0.375
+     },
+     "tie_aware": {
+      "precision_at_5": 0.6,
+      "ndcg_at_5": 0.655,
+      "ndcg_at_10": 0.557,
+      "mrr": 1.0,
+      "recall_at_10": 0.375
+     },
+     "top5": [
+      "HJ010 (grade 3)",
+      "HJ050 (grade 0)",
+      "HJ095 (grade 3)",
+      "HJ001 (grade 3)",
+      "HJ006 (grade 0)"
+     ],
+     "relevant_total": 8,
+     "precision_ceiling": 1.0,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 2,
+     "conflicts_in_top5": 1,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 3
+    },
+    "A": {
+     "fixed": {
+      "precision_at_5": 0.6,
+      "ndcg_at_5": 0.655,
+      "ndcg_at_10": 0.557,
+      "mrr": 1.0,
+      "recall_at_10": 0.375
+     },
+     "tie_aware": {
+      "precision_at_5": 0.6,
+      "ndcg_at_5": 0.655,
+      "ndcg_at_10": 0.557,
+      "mrr": 1.0,
+      "recall_at_10": 0.375
+     },
+     "top5": [
+      "HJ010 (grade 3)",
+      "HJ050 (grade 0)",
+      "HJ095 (grade 3)",
+      "HJ001 (grade 3)",
+      "HJ006 (grade 0)"
+     ],
+     "relevant_total": 8,
+     "precision_ceiling": 1.0,
+     "unfilled_top5": 1,
+     "irrelevant_in_top5": 2,
+     "conflicts_in_top5": 1,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 3
+    },
+    "false_skill_matches": [],
+    "labels_of_relevant_jobs": {
+     "HJ001": "review",
+     "HJ002": "insufficient",
+     "HJ008": "limited",
+     "HJ010": "review",
+     "HJ011": "limited",
+     "HJ015": "limited",
+     "HJ095": "review",
+     "HJ097": "insufficient"
+    },
+    "experience_of_relevant_jobs": {
+     "HJ001": "meets",
+     "HJ002": "not_stated",
+     "HJ008": "not_stated",
+     "HJ010": "meets",
+     "HJ011": "not_stated",
+     "HJ015": "not_stated",
+     "HJ095": "meets",
+     "HJ097": "not_stated"
+    },
+    "career_of_relevant_jobs": {
+     "HJ001": "unknown",
+     "HJ002": "unknown",
+     "HJ008": "unknown",
+     "HJ010": "unknown",
+     "HJ011": "unknown",
+     "HJ015": "unknown",
+     "HJ095": "unknown",
+     "HJ097": "unknown"
+    }
+   },
+   "HC27": {
+    "D4": {
+     "fixed": {
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "ndcg_at_10": 0.175,
+      "mrr": 0.125,
+      "recall_at_10": 0.5
+     },
+     "tie_aware": {
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "ndcg_at_10": 0.171,
+      "mrr": 0.118,
+      "recall_at_10": 0.5
+     },
+     "top5": [
+      "HJ099 (grade 0)",
+      "HJ042 (grade 0)",
+      "HJ040 (grade 0)",
+      "HJ007 (grade 0)",
+      "HJ045 (grade 0)"
+     ],
+     "relevant_total": 2,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 5,
+     "irrelevant_in_top5": 5,
+     "conflicts_in_top5": 1,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 0
+    },
+    "A": {
+     "fixed": {
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "ndcg_at_10": 0.175,
+      "mrr": 0.125,
+      "recall_at_10": 0.5
+     },
+     "tie_aware": {
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "ndcg_at_10": 0.171,
+      "mrr": 0.118,
+      "recall_at_10": 0.5
+     },
+     "top5": [
+      "HJ099 (grade 0)",
+      "HJ042 (grade 0)",
+      "HJ040 (grade 0)",
+      "HJ007 (grade 0)",
+      "HJ045 (grade 0)"
+     ],
+     "relevant_total": 2,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 5,
+     "irrelevant_in_top5": 5,
+     "conflicts_in_top5": 1,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 0
+    },
+    "false_skill_matches": [],
+    "labels_of_relevant_jobs": {
+     "HJ061": "insufficient",
+     "HJ065": "limited"
+    },
+    "experience_of_relevant_jobs": {
+     "HJ061": "not_stated",
+     "HJ065": "uncertain"
+    },
+    "career_of_relevant_jobs": {
+     "HJ061": "unknown",
+     "HJ065": "different"
+    }
+   },
+   "HC28": {
+    "D4": {
+     "fixed": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.921,
+      "ndcg_at_10": 0.96,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.921,
+      "ndcg_at_10": 0.96,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "HJ081 (grade 3)",
+      "HJ083 (grade 0)",
+      "HJ073 (grade 1)",
+      "HJ076 (grade 0)",
+      "HJ074 (grade 1)"
+     ],
+     "relevant_total": 1,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 2,
+     "conflicts_in_top5": 2,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 1
+    },
+    "A": {
+     "fixed": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.95,
+      "ndcg_at_10": 0.991,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.95,
+      "ndcg_at_10": 0.991,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "HJ081 (grade 3)",
+      "HJ073 (grade 1)",
+      "HJ074 (grade 1)",
+      "HJ083 (grade 0)",
+      "HJ076 (grade 0)"
+     ],
+     "relevant_total": 1,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 2,
+     "irrelevant_in_top5": 2,
+     "conflicts_in_top5": 2,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 1
+    },
+    "false_skill_matches": [
+     "HJ081: SIEM"
+    ],
+    "labels_of_relevant_jobs": {
+     "HJ081": "strong"
+    },
+    "experience_of_relevant_jobs": {
+     "HJ081": "not_stated"
+    },
+    "career_of_relevant_jobs": {
+     "HJ081": "aligned"
+    }
+   },
+   "HC29": {
+    "D4": {
+     "fixed": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.986,
+      "ndcg_at_10": 0.986,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.978,
+      "ndcg_at_10": 0.978,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "HJ092 (grade 3)",
+      "HJ021 (grade 1)",
+      "HJ072 (grade 0)",
+      "HJ038 (grade 0)",
+      "HJ091 (grade 1)"
+     ],
+     "relevant_total": 1,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 4,
+     "irrelevant_in_top5": 2,
+     "conflicts_in_top5": 1,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 1
+    },
+    "A": {
+     "fixed": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.861,
+      "ndcg_at_10": 0.861,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.861,
+      "ndcg_at_10": 0.861,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "HJ092 (grade 3)",
+      "HJ020 (grade 0)",
+      "HJ036 (grade 0)",
+      "HJ005 (grade 0)",
+      "HJ029 (grade 0)"
+     ],
+     "relevant_total": 1,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 4,
+     "irrelevant_in_top5": 4,
+     "conflicts_in_top5": 4,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 1
+    },
+    "false_skill_matches": [
+     "HJ069: Data Analysis",
+     "HJ088: Data Analysis"
+    ],
+    "labels_of_relevant_jobs": {
+     "HJ092": "strong"
+    },
+    "experience_of_relevant_jobs": {
+     "HJ092": "not_stated"
+    },
+    "career_of_relevant_jobs": {
+     "HJ092": "aligned"
+    }
+   },
+   "HC30": {
+    "D4": {
+     "fixed": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.723,
+      "ndcg_at_10": 0.8,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.723,
+      "ndcg_at_10": 0.8,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "HJ050 (grade 3)",
+      "HJ025 (grade 0)",
+      "HJ032 (grade 0)",
+      "HJ030 (grade 0)",
+      "HJ049 (grade 1)"
+     ],
+     "relevant_total": 2,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 3,
+     "conflicts_in_top5": 1,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 2
+    },
+    "A": {
+     "fixed": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.799,
+      "ndcg_at_10": 0.8,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.799,
+      "ndcg_at_10": 0.8,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "HJ050 (grade 3)",
+      "HJ025 (grade 0)",
+      "HJ032 (grade 0)",
+      "HJ030 (grade 0)",
+      "HJ054 (grade 2)"
+     ],
+     "relevant_total": 2,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 3,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 2
+    },
+    "false_skill_matches": [],
+    "labels_of_relevant_jobs": {
+     "HJ050": "good",
+     "HJ054": "review"
+    },
+    "experience_of_relevant_jobs": {
+     "HJ050": "meets",
+     "HJ054": "meets"
+    },
+    "career_of_relevant_jobs": {
+     "HJ050": "aligned",
+     "HJ054": "aligned"
+    }
+   }
+  }
+ },
+ "engine_3g1": {
+  "label": "Phase 3G.1 held-out HC19-HC30 x 100 jobs",
+  "engine": {
+   "matching_rules": "3g.2",
+   "catalog": null
+  },
+  "reference_date": "2026-12-01",
+  "candidates": [
+   "HC19",
+   "HC20",
+   "HC21",
+   "HC22",
+   "HC23",
+   "HC24",
+   "HC25",
+   "HC26",
+   "HC27",
+   "HC28",
+   "HC29",
+   "HC30"
+  ],
+  "jobs": 100,
+  "means": {
+   "D4_flexible_steps": {
+    "precision_at_5": 0.383,
+    "ndcg_at_5": 0.768,
+    "ndcg_at_10": 0.824,
+    "mrr": 0.835,
+    "recall_at_10": 0.889,
+    "precision_ceiling": 0.45,
+    "unfilled_top5": 7,
+    "strict_violations_in_main": 0,
+    "irrelevant_in_top5": 23,
+    "relevant_in_main": 29,
+    "relevant_total": 30,
+    "false_skill_matches": 16
+   },
+   "A_3e": {
+    "precision_at_5": 0.4,
+    "ndcg_at_5": 0.791,
+    "ndcg_at_10": 0.838,
+    "mrr": 0.877,
+    "recall_at_10": 0.889,
+    "precision_ceiling": 0.45,
+    "unfilled_top5": 15,
+    "strict_violations_in_main": 0,
+    "irrelevant_in_top5": 25,
+    "relevant_in_main": 27,
+    "relevant_total": 30,
+    "false_skill_matches": 16
+   }
+  },
+  "by_group": {
+   "student": {
+    "D4_flexible_steps": {
+     "precision_at_5": 0.3,
+     "ndcg_at_5": 0.966,
+     "ndcg_at_10": 0.984,
+     "mrr": 1.0,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.3,
+     "unfilled_top5": 5,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 3,
+     "relevant_in_main": 3,
+     "relevant_total": 3
+    },
+    "A_3e": {
+     "precision_at_5": 0.3,
+     "ndcg_at_5": 0.881,
+     "ndcg_at_10": 0.881,
+     "mrr": 1.0,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.3,
+     "unfilled_top5": 6,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 6,
+     "relevant_in_main": 2,
+     "relevant_total": 3
+    }
+   },
+   "new_graduate": {
+    "D4_flexible_steps": {
+     "precision_at_5": 0.2,
+     "ndcg_at_5": 0.416,
+     "ndcg_at_10": 0.637,
+     "mrr": 1.0,
+     "recall_at_10": 0.667,
+     "precision_ceiling": 0.6,
+     "unfilled_top5": 0,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 4,
+     "relevant_in_main": 3,
+     "relevant_total": 3
+    },
+    "A_3e": {
+     "precision_at_5": 0.2,
+     "ndcg_at_5": 0.416,
+     "ndcg_at_10": 0.637,
+     "mrr": 1.0,
+     "recall_at_10": 0.667,
+     "precision_ceiling": 0.6,
+     "unfilled_top5": 0,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 4,
+     "relevant_in_main": 2,
+     "relevant_total": 3
+    }
+   },
+   "career_changer": {
+    "D4_flexible_steps": {
+     "precision_at_5": 0.6,
+     "ndcg_at_5": 0.966,
+     "ndcg_at_10": 0.946,
+     "mrr": 1.0,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.6,
+     "unfilled_top5": 1,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 3,
+     "relevant_in_main": 6,
+     "relevant_total": 6
+    },
+    "A_3e": {
+     "precision_at_5": 0.6,
+     "ndcg_at_5": 0.966,
+     "ndcg_at_10": 0.946,
+     "mrr": 1.0,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.6,
+     "unfilled_top5": 3,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 3,
+     "relevant_in_main": 6,
+     "relevant_total": 6
+    }
+   },
+   "experienced": {
+    "D4_flexible_steps": {
+     "precision_at_5": 0.3,
+     "ndcg_at_5": 0.81,
+     "ndcg_at_10": 0.81,
+     "mrr": 0.75,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.3,
+     "unfilled_top5": 1,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 3,
+     "relevant_in_main": 3,
+     "relevant_total": 3
+    },
+    "A_3e": {
+     "precision_at_5": 0.3,
+     "ndcg_at_5": 0.97,
+     "ndcg_at_10": 0.97,
+     "mrr": 1.0,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.3,
+     "unfilled_top5": 4,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 3,
+     "relevant_in_main": 3,
+     "relevant_total": 3
+    }
+   },
+   "incomplete_profile": {
+    "D4_flexible_steps": {
+     "precision_at_5": 0.0,
+     "ndcg_at_5": 0.0,
+     "ndcg_at_10": 0.162,
+     "mrr": 0.018,
+     "recall_at_10": 0.0,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 0,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 5,
+     "relevant_in_main": 0,
+     "relevant_total": 1
+    },
+    "A_3e": {
+     "precision_at_5": 0.0,
+     "ndcg_at_5": 0.0,
+     "ndcg_at_10": 0.162,
+     "mrr": 0.018,
+     "recall_at_10": 0.0,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 0,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 5,
+     "relevant_in_main": 0,
+     "relevant_total": 1
+    }
+   },
+   "keyword_heavy": {
+    "D4_flexible_steps": {
+     "precision_at_5": 0.2,
+     "ndcg_at_5": 0.764,
+     "ndcg_at_10": 0.831,
+     "mrr": 0.5,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 0,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 1,
+     "relevant_in_main": 1,
+     "relevant_total": 1
+    },
+    "A_3e": {
+     "precision_at_5": 0.2,
+     "ndcg_at_5": 0.773,
+     "ndcg_at_10": 0.84,
+     "mrr": 0.5,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 1,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 1,
+     "relevant_in_main": 1,
+     "relevant_total": 1
+    }
+   },
+   "overlapping_roles": {
+    "D4_flexible_steps": {
+     "precision_at_5": 0.6,
+     "ndcg_at_5": 0.962,
+     "ndcg_at_10": 0.988,
+     "mrr": 1.0,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.6,
+     "unfilled_top5": 0,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 1,
+     "relevant_in_main": 3,
+     "relevant_total": 3
+    },
+    "A_3e": {
+     "precision_at_5": 0.6,
+     "ndcg_at_5": 0.962,
+     "ndcg_at_10": 0.988,
+     "mrr": 1.0,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.6,
+     "unfilled_top5": 0,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 1,
+     "relevant_in_main": 3,
+     "relevant_total": 3
+    }
+   },
+   "ambiguous_goals": {
+    "D4_flexible_steps": {
+     "precision_at_5": 0.8,
+     "ndcg_at_5": 0.72,
+     "ndcg_at_10": 0.881,
+     "mrr": 1.0,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 1.0,
+     "unfilled_top5": 0,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 0,
+     "relevant_in_main": 8,
+     "relevant_total": 8
+    },
+    "A_3e": {
+     "precision_at_5": 1.0,
+     "ndcg_at_5": 0.803,
+     "ndcg_at_10": 0.922,
+     "mrr": 1.0,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 1.0,
+     "unfilled_top5": 0,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 0,
+     "relevant_in_main": 8,
+     "relevant_total": 8
+    }
+   },
+   "returning": {
+    "D4_flexible_steps": {
+     "precision_at_5": 0.4,
+     "ndcg_at_5": 0.871,
+     "ndcg_at_10": 0.905,
+     "mrr": 1.0,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 0,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 3,
+     "relevant_in_main": 2,
+     "relevant_total": 2
+    },
+    "A_3e": {
+     "precision_at_5": 0.4,
+     "ndcg_at_5": 0.909,
+     "ndcg_at_10": 0.908,
+     "mrr": 1.0,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 1,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 2,
+     "relevant_in_main": 2,
+     "relevant_total": 2
+    }
+   }
+  },
+  "by_area": {
+   "accounting": {
+    "D4_flexible_steps": {
+     "precision_at_5": 0.6,
+     "ndcg_at_5": 0.953,
+     "ndcg_at_10": 0.951,
+     "mrr": 1.0,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.6,
+     "unfilled_top5": 3,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 2,
+     "relevant_in_main": 6,
+     "relevant_total": 6
+    },
+    "A_3e": {
+     "precision_at_5": 0.6,
+     "ndcg_at_5": 0.892,
+     "ndcg_at_10": 0.872,
+     "mrr": 1.0,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.6,
+     "unfilled_top5": 4,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 4,
+     "relevant_in_main": 5,
+     "relevant_total": 6
+    }
+   },
+   "human_resources": {
+    "D4_flexible_steps": {
+     "precision_at_5": 0.2,
+     "ndcg_at_5": 0.416,
+     "ndcg_at_10": 0.637,
+     "mrr": 1.0,
+     "recall_at_10": 0.667,
+     "precision_ceiling": 0.6,
+     "unfilled_top5": 0,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 4,
+     "relevant_in_main": 3,
+     "relevant_total": 3
+    },
+    "A_3e": {
+     "precision_at_5": 0.2,
+     "ndcg_at_5": 0.416,
+     "ndcg_at_10": 0.637,
+     "mrr": 1.0,
+     "recall_at_10": 0.667,
+     "precision_ceiling": 0.6,
+     "unfilled_top5": 0,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 4,
+     "relevant_in_main": 2,
+     "relevant_total": 3
+    }
+   },
+   "marketing": {
+    "D4_flexible_steps": {
+     "precision_at_5": 0.4,
+     "ndcg_at_5": 0.951,
+     "ndcg_at_10": 0.951,
+     "mrr": 1.0,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 1,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 2,
+     "relevant_in_main": 2,
+     "relevant_total": 2
+    },
+    "A_3e": {
+     "precision_at_5": 0.4,
+     "ndcg_at_5": 0.946,
+     "ndcg_at_10": 0.946,
+     "mrr": 1.0,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 2,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 2,
+     "relevant_in_main": 2,
+     "relevant_total": 2
+    }
+   },
+   "business_operations": {
+    "D4_flexible_steps": {
+     "precision_at_5": 0.0,
+     "ndcg_at_5": 0.0,
+     "ndcg_at_10": 0.162,
+     "mrr": 0.018,
+     "recall_at_10": 0.0,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 0,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 5,
+     "relevant_in_main": 0,
+     "relevant_total": 1
+    },
+    "A_3e": {
+     "precision_at_5": 0.0,
+     "ndcg_at_5": 0.0,
+     "ndcg_at_10": 0.162,
+     "mrr": 0.018,
+     "recall_at_10": 0.0,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 0,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 5,
+     "relevant_in_main": 0,
+     "relevant_total": 1
+    }
+   },
+   "cybersecurity": {
+    "D4_flexible_steps": {
+     "precision_at_5": 0.2,
+     "ndcg_at_5": 0.717,
+     "ndcg_at_10": 0.75,
+     "mrr": 0.5,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 0,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 2,
+     "relevant_in_main": 2,
+     "relevant_total": 2
+    },
+    "A_3e": {
+     "precision_at_5": 0.2,
+     "ndcg_at_5": 0.884,
+     "ndcg_at_10": 0.917,
+     "mrr": 0.75,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 3,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 2,
+     "relevant_in_main": 2,
+     "relevant_total": 2
+    }
+   },
+   "education": {
+    "D4_flexible_steps": {
+     "precision_at_5": 0.6,
+     "ndcg_at_5": 0.962,
+     "ndcg_at_10": 0.988,
+     "mrr": 1.0,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.6,
+     "unfilled_top5": 0,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 1,
+     "relevant_in_main": 3,
+     "relevant_total": 3
+    },
+    "A_3e": {
+     "precision_at_5": 0.6,
+     "ndcg_at_5": 0.962,
+     "ndcg_at_10": 0.988,
+     "mrr": 1.0,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.6,
+     "unfilled_top5": 0,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 1,
+     "relevant_in_main": 3,
+     "relevant_total": 3
+    }
+   },
+   "administrative": {
+    "D4_flexible_steps": {
+     "precision_at_5": 0.8,
+     "ndcg_at_5": 0.72,
+     "ndcg_at_10": 0.881,
+     "mrr": 1.0,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 1.0,
+     "unfilled_top5": 0,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 0,
+     "relevant_in_main": 8,
+     "relevant_total": 8
+    },
+    "A_3e": {
+     "precision_at_5": 1.0,
+     "ndcg_at_5": 0.803,
+     "ndcg_at_10": 0.922,
+     "mrr": 1.0,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 1.0,
+     "unfilled_top5": 0,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 0,
+     "relevant_in_main": 8,
+     "relevant_total": 8
+    }
+   },
+   "healthcare_admin": {
+    "D4_flexible_steps": {
+     "precision_at_5": 0.4,
+     "ndcg_at_5": 0.979,
+     "ndcg_at_10": 0.979,
+     "mrr": 1.0,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 1,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 2,
+     "relevant_in_main": 2,
+     "relevant_total": 2
+    },
+    "A_3e": {
+     "precision_at_5": 0.4,
+     "ndcg_at_5": 0.979,
+     "ndcg_at_10": 0.979,
+     "mrr": 1.0,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 3,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 2,
+     "relevant_in_main": 2,
+     "relevant_total": 2
+    }
+   },
+   "data": {
+    "D4_flexible_steps": {
+     "precision_at_5": 0.2,
+     "ndcg_at_5": 0.978,
+     "ndcg_at_10": 0.978,
+     "mrr": 1.0,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 2,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 2,
+     "relevant_in_main": 1,
+     "relevant_total": 1
+    },
+    "A_3e": {
+     "precision_at_5": 0.2,
+     "ndcg_at_5": 0.93,
+     "ndcg_at_10": 0.93,
+     "mrr": 1.0,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 2,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 3,
+     "relevant_in_main": 1,
+     "relevant_total": 1
+    }
+   },
+   "sales": {
+    "D4_flexible_steps": {
+     "precision_at_5": 0.4,
+     "ndcg_at_5": 0.871,
+     "ndcg_at_10": 0.905,
+     "mrr": 1.0,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 0,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 3,
+     "relevant_in_main": 2,
+     "relevant_total": 2
+    },
+    "A_3e": {
+     "precision_at_5": 0.4,
+     "ndcg_at_5": 0.909,
+     "ndcg_at_10": 0.908,
+     "mrr": 1.0,
+     "recall_at_10": 1.0,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 1,
+     "strict_violations_in_main": 0,
+     "irrelevant_in_top5": 2,
+     "relevant_in_main": 2,
+     "relevant_total": 2
+    }
+   }
+  },
+  "groups": {
+   "student": [
+    "HC19",
+    "HC29"
+   ],
+   "new_graduate": [
+    "HC20"
+   ],
+   "career_changer": [
+    "HC21",
+    "HC27"
+   ],
+   "experienced": [
+    "HC22",
+    "HC28"
+   ],
+   "incomplete_profile": [
+    "HC23"
+   ],
+   "keyword_heavy": [
+    "HC24"
+   ],
+   "overlapping_roles": [
+    "HC25"
+   ],
+   "ambiguous_goals": [
+    "HC26"
+   ],
+   "returning": [
+    "HC30"
+   ]
+  },
+  "areas": {
+   "accounting": [
+    "HC19",
+    "HC21"
+   ],
+   "human_resources": [
+    "HC20"
+   ],
+   "marketing": [
+    "HC22"
+   ],
+   "business_operations": [
+    "HC23"
+   ],
+   "cybersecurity": [
+    "HC24",
+    "HC28"
+   ],
+   "education": [
+    "HC25"
+   ],
+   "administrative": [
+    "HC26"
+   ],
+   "healthcare_admin": [
+    "HC27"
+   ],
+   "data": [
+    "HC29"
+   ],
+   "sales": [
+    "HC30"
+   ]
+  },
+  "missed_requirements": {
+   "required_groups": 289,
+   "missed": 49,
+   "found_only_as_preferred": 1,
+   "missed_share": 0.17,
+   "prose_required_groups": 53,
+   "prose_missed": 30,
+   "years_stated": 44,
+   "years_not_read": 6,
+   "per_job": {
+    "HJ009": {
+     "missed": [
+      "Calendar management",
+      "Document preparation",
+      "Records management"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": true
+    },
+    "HJ013": {
+     "missed": [
+      "Customer relationship management",
+      "Customer onboarding"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ015": {
+     "missed": [
+      "Customer support",
+      "Conflict resolution",
+      "Freshdesk or Ticket management"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": true
+    },
+    "HJ017": {
+     "missed": [
+      "Customer communication"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ022": {
+     "missed": [
+      "Project coordination",
+      "Scheduling",
+      "Reporting"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ025": {
+     "missed": [
+      "SEO"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": true
+    },
+    "HJ028": {
+     "missed": [
+      "Editing"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ029": {
+     "missed": [
+      "Reporting"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ030": {
+     "missed": [
+      "Email marketing",
+      "Copywriting"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": true
+    },
+    "HJ032": {
+     "missed": [
+      "SEO",
+      "WordPress"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ036": {
+     "missed": [
+      "Billing"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ039": {
+     "missed": [
+      "Financial reporting"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ041": {
+     "missed": [
+      "CPA"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ046": {
+     "missed": [
+      "Employee training",
+      "Onboarding",
+      "Scheduling"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ048": {
+     "missed": [
+      "Workforce planning"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ050": {
+     "missed": [
+      "Pipeline management"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ052": {
+     "missed": [
+      "Customer relationship management"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ056": {
+     "missed": [
+      "Algebra"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ058": {
+     "missed": [
+      "Classroom support"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ060": {
+     "missed": [
+      "Scheduling",
+      "Records management",
+      "Reporting",
+      "Volunteer coordination"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": true
+    },
+    "HJ066": {
+     "missed": [
+      "Patient scheduling",
+      "Insurance verification",
+      "Customer service"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ067": {
+     "missed": [
+      "Shipment scheduling"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ068": {
+     "missed": [
+      "Inventory management"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ073": {
+     "missed": [
+      "Ticket management"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ078": {
+     "missed": [
+      "Customer communication"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ079": {
+     "missed": [
+      "Troubleshooting"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ085": {
+     "missed": [
+      "Incident response"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": true
+    },
+    "HJ097": {
+     "missed": [
+      "Gorgias or Ticket management"
+     ],
+     "found_only_as_preferred": [
+      "Customer support"
+     ],
+     "years_not_read": false
+    },
+    "HJ099": {
+     "missed": [
+      "Onboarding",
+      "Benefits administration",
+      "Records management"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    },
+    "HJ100": {
+     "missed": [
+      "Social media management",
+      "Email marketing"
+     ],
+     "found_only_as_preferred": [],
+     "years_not_read": false
+    }
+   }
+  },
+  "per_candidate": {
+   "HC19": {
+    "D4": {
+     "fixed": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.958,
+      "ndcg_at_10": 0.993,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.954,
+      "ndcg_at_10": 0.989,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "HJ034 (grade 3)",
+      "HJ038 (grade 2)",
+      "HJ021 (grade 1)",
+      "HJ072 (grade 0)",
+      "HJ017 (grade 1)"
+     ],
+     "relevant_total": 2,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 3,
+     "irrelevant_in_top5": 1,
+     "conflicts_in_top5": 1,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 2
+    },
+    "A": {
+     "fixed": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.832,
+      "ndcg_at_10": 0.832,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.832,
+      "ndcg_at_10": 0.832,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "HJ034 (grade 3)",
+      "HJ098 (grade 0)",
+      "HJ038 (grade 2)",
+      "HJ036 (grade 0)",
+      "HJ005 (grade 0)"
+     ],
+     "relevant_total": 2,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 4,
+     "irrelevant_in_top5": 3,
+     "conflicts_in_top5": 4,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 1
+    },
+    "false_skill_matches": [],
+    "labels_of_relevant_jobs": {
+     "HJ034": "good",
+     "HJ038": "good"
+    },
+    "experience_of_relevant_jobs": {
+     "HJ034": "not_stated",
+     "HJ038": "not_stated"
+    },
+    "career_of_relevant_jobs": {
+     "HJ034": "aligned",
+     "HJ038": "aligned"
+    }
+   },
+   "HC20": {
+    "D4": {
+     "fixed": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.416,
+      "ndcg_at_10": 0.637,
+      "mrr": 1.0,
+      "recall_at_10": 0.667
+     },
+     "tie_aware": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.416,
+      "ndcg_at_10": 0.637,
+      "mrr": 1.0,
+      "recall_at_10": 0.667
+     },
+     "top5": [
+      "HJ046 (grade 2)",
+      "HJ008 (grade 0)",
+      "HJ040 (grade 0)",
+      "HJ002 (grade 0)",
+      "HJ095 (grade 0)"
+     ],
+     "relevant_total": 3,
+     "precision_ceiling": 0.6,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 4,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 3
+    },
+    "A": {
+     "fixed": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.416,
+      "ndcg_at_10": 0.637,
+      "mrr": 1.0,
+      "recall_at_10": 0.667
+     },
+     "tie_aware": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.416,
+      "ndcg_at_10": 0.637,
+      "mrr": 1.0,
+      "recall_at_10": 0.667
+     },
+     "top5": [
+      "HJ046 (grade 2)",
+      "HJ008 (grade 0)",
+      "HJ040 (grade 0)",
+      "HJ002 (grade 0)",
+      "HJ095 (grade 0)"
+     ],
+     "relevant_total": 3,
+     "precision_ceiling": 0.6,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 4,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 2
+    },
+    "false_skill_matches": [
+     "HJ001: Scheduling",
+     "HJ001: Scheduling",
+     "HJ002: Scheduling",
+     "HJ003: Scheduling",
+     "HJ004: Scheduling",
+     "HJ006: Scheduling",
+     "HJ019: Scheduling",
+     "HJ061: Scheduling",
+     "HJ063: Scheduling",
+     "HJ065: Scheduling",
+     "HJ071: Scheduling",
+     "HJ095: Scheduling",
+     "HJ095: Scheduling"
+    ],
+    "labels_of_relevant_jobs": {
+     "HJ042": "review",
+     "HJ046": "review",
+     "HJ047": "review"
+    },
+    "experience_of_relevant_jobs": {
+     "HJ042": "below",
+     "HJ046": "not_stated",
+     "HJ047": "not_stated"
+    },
+    "career_of_relevant_jobs": {
+     "HJ042": "aligned",
+     "HJ046": "aligned",
+     "HJ047": "aligned"
+    }
+   },
+   "HC21": {
+    "D4": {
+     "fixed": {
+      "precision_at_5": 0.8,
+      "ndcg_at_5": 0.952,
+      "ndcg_at_10": 0.912,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.8,
+      "ndcg_at_5": 0.952,
+      "ndcg_at_10": 0.912,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "HJ098 (grade 2)",
+      "HJ034 (grade 2)",
+      "HJ036 (grade 2)",
+      "HJ035 (grade 2)",
+      "HJ012 (grade 0)"
+     ],
+     "relevant_total": 4,
+     "precision_ceiling": 0.8,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 1,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 4
+    },
+    "A": {
+     "fixed": {
+      "precision_at_5": 0.8,
+      "ndcg_at_5": 0.952,
+      "ndcg_at_10": 0.912,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.8,
+      "ndcg_at_5": 0.952,
+      "ndcg_at_10": 0.912,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "HJ098 (grade 2)",
+      "HJ034 (grade 2)",
+      "HJ036 (grade 2)",
+      "HJ035 (grade 2)",
+      "HJ012 (grade 0)"
+     ],
+     "relevant_total": 4,
+     "precision_ceiling": 0.8,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 1,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 4
+    },
+    "false_skill_matches": [],
+    "labels_of_relevant_jobs": {
+     "HJ034": "good",
+     "HJ035": "review",
+     "HJ036": "good",
+     "HJ098": "good"
+    },
+    "experience_of_relevant_jobs": {
+     "HJ034": "not_stated",
+     "HJ035": "uncertain",
+     "HJ036": "not_stated",
+     "HJ098": "not_stated"
+    },
+    "career_of_relevant_jobs": {
+     "HJ034": "aligned",
+     "HJ035": "aligned",
+     "HJ036": "aligned",
+     "HJ098": "aligned"
+    }
+   },
+   "HC22": {
+    "D4": {
+     "fixed": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.951,
+      "ndcg_at_10": 0.951,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.951,
+      "ndcg_at_10": 0.951,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "HJ025 (grade 3)",
+      "HJ054 (grade 0)",
+      "HJ030 (grade 2)",
+      "HJ032 (grade 1)",
+      "HJ097 (grade 0)"
+     ],
+     "relevant_total": 2,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 1,
+     "irrelevant_in_top5": 2,
+     "conflicts_in_top5": 1,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 2
+    },
+    "A": {
+     "fixed": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.946,
+      "ndcg_at_10": 0.946,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.946,
+      "ndcg_at_10": 0.946,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "HJ025 (grade 3)",
+      "HJ054 (grade 0)",
+      "HJ030 (grade 2)",
+      "HJ028 (grade 0)",
+      "HJ032 (grade 1)"
+     ],
+     "relevant_total": 2,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 2,
+     "irrelevant_in_top5": 2,
+     "conflicts_in_top5": 2,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 2
+    },
+    "false_skill_matches": [],
+    "labels_of_relevant_jobs": {
+     "HJ025": "good",
+     "HJ030": "review"
+    },
+    "experience_of_relevant_jobs": {
+     "HJ025": "not_stated",
+     "HJ030": "not_stated"
+    },
+    "career_of_relevant_jobs": {
+     "HJ025": "aligned",
+     "HJ030": "aligned"
+    }
+   },
+   "HC23": {
+    "D4": {
+     "fixed": {
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "ndcg_at_10": 0.164,
+      "mrr": 0.019,
+      "recall_at_10": 0.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "ndcg_at_10": 0.162,
+      "mrr": 0.018,
+      "recall_at_10": 0.0
+     },
+     "top5": [
+      "HJ022 (grade 0)",
+      "HJ071 (grade 0)",
+      "HJ068 (grade 0)",
+      "HJ085 (grade 0)",
+      "HJ070 (grade 0)"
+     ],
+     "relevant_total": 1,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 5,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 0
+    },
+    "A": {
+     "fixed": {
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "ndcg_at_10": 0.164,
+      "mrr": 0.019,
+      "recall_at_10": 0.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "ndcg_at_10": 0.162,
+      "mrr": 0.018,
+      "recall_at_10": 0.0
+     },
+     "top5": [
+      "HJ022 (grade 0)",
+      "HJ071 (grade 0)",
+      "HJ068 (grade 0)",
+      "HJ085 (grade 0)",
+      "HJ070 (grade 0)"
+     ],
+     "relevant_total": 1,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 5,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 0
+    },
+    "false_skill_matches": [],
+    "labels_of_relevant_jobs": {
+     "HJ019": "limited"
+    },
+    "experience_of_relevant_jobs": {
+     "HJ019": "not_stated"
+    },
+    "career_of_relevant_jobs": {
+     "HJ019": "aligned"
+    }
+   },
+   "HC24": {
+    "D4": {
+     "fixed": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.764,
+      "ndcg_at_10": 0.831,
+      "mrr": 0.5,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.764,
+      "ndcg_at_10": 0.831,
+      "mrr": 0.5,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "HJ084 (grade 1)",
+      "HJ081 (grade 2)",
+      "HJ073 (grade 1)",
+      "HJ082 (grade 0)",
+      "HJ074 (grade 1)"
+     ],
+     "relevant_total": 1,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 1,
+     "conflicts_in_top5": 1,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 1
+    },
+    "A": {
+     "fixed": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.773,
+      "ndcg_at_10": 0.84,
+      "mrr": 0.5,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.773,
+      "ndcg_at_10": 0.84,
+      "mrr": 0.5,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "HJ084 (grade 1)",
+      "HJ081 (grade 2)",
+      "HJ073 (grade 1)",
+      "HJ074 (grade 1)",
+      "HJ082 (grade 0)"
+     ],
+     "relevant_total": 1,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 1,
+     "irrelevant_in_top5": 1,
+     "conflicts_in_top5": 1,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 1
+    },
+    "false_skill_matches": [],
+    "labels_of_relevant_jobs": {
+     "HJ081": "good"
+    },
+    "experience_of_relevant_jobs": {
+     "HJ081": "not_stated"
+    },
+    "career_of_relevant_jobs": {
+     "HJ081": "aligned"
+    }
+   },
+   "HC25": {
+    "D4": {
+     "fixed": {
+      "precision_at_5": 0.6,
+      "ndcg_at_5": 0.962,
+      "ndcg_at_10": 0.988,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.6,
+      "ndcg_at_5": 0.962,
+      "ndcg_at_10": 0.988,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "HJ055 (grade 3)",
+      "HJ056 (grade 3)",
+      "HJ058 (grade 1)",
+      "HJ060 (grade 2)",
+      "HJ059 (grade 0)"
+     ],
+     "relevant_total": 3,
+     "precision_ceiling": 0.6,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 1,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 3
+    },
+    "A": {
+     "fixed": {
+      "precision_at_5": 0.6,
+      "ndcg_at_5": 0.962,
+      "ndcg_at_10": 0.988,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.6,
+      "ndcg_at_5": 0.962,
+      "ndcg_at_10": 0.988,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "HJ055 (grade 3)",
+      "HJ056 (grade 3)",
+      "HJ058 (grade 1)",
+      "HJ060 (grade 2)",
+      "HJ059 (grade 0)"
+     ],
+     "relevant_total": 3,
+     "precision_ceiling": 0.6,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 1,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 3
+    },
+    "false_skill_matches": [],
+    "labels_of_relevant_jobs": {
+     "HJ055": "good",
+     "HJ056": "good",
+     "HJ060": "review"
+    },
+    "experience_of_relevant_jobs": {
+     "HJ055": "not_stated",
+     "HJ056": "not_stated",
+     "HJ060": "not_stated"
+    },
+    "career_of_relevant_jobs": {
+     "HJ055": "aligned",
+     "HJ056": "aligned",
+     "HJ060": "aligned"
+    }
+   },
+   "HC26": {
+    "D4": {
+     "fixed": {
+      "precision_at_5": 0.8,
+      "ndcg_at_5": 0.72,
+      "ndcg_at_10": 0.881,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.8,
+      "ndcg_at_5": 0.72,
+      "ndcg_at_10": 0.881,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "HJ010 (grade 3)",
+      "HJ012 (grade 1)",
+      "HJ097 (grade 2)",
+      "HJ095 (grade 3)",
+      "HJ001 (grade 3)"
+     ],
+     "relevant_total": 8,
+     "precision_ceiling": 1.0,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 0,
+     "conflicts_in_top5": 1,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 8
+    },
+    "A": {
+     "fixed": {
+      "precision_at_5": 1.0,
+      "ndcg_at_5": 0.803,
+      "ndcg_at_10": 0.922,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 1.0,
+      "ndcg_at_5": 0.803,
+      "ndcg_at_10": 0.922,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "HJ010 (grade 3)",
+      "HJ097 (grade 2)",
+      "HJ095 (grade 3)",
+      "HJ001 (grade 3)",
+      "HJ008 (grade 2)"
+     ],
+     "relevant_total": 8,
+     "precision_ceiling": 1.0,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 0,
+     "conflicts_in_top5": 0,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 8
+    },
+    "false_skill_matches": [],
+    "labels_of_relevant_jobs": {
+     "HJ001": "review",
+     "HJ002": "review",
+     "HJ008": "review",
+     "HJ010": "good",
+     "HJ011": "review",
+     "HJ015": "review",
+     "HJ095": "review",
+     "HJ097": "review"
+    },
+    "experience_of_relevant_jobs": {
+     "HJ001": "meets",
+     "HJ002": "not_stated",
+     "HJ008": "not_stated",
+     "HJ010": "unknown",
+     "HJ011": "not_stated",
+     "HJ015": "not_stated",
+     "HJ095": "meets",
+     "HJ097": "not_stated"
+    },
+    "career_of_relevant_jobs": {
+     "HJ001": "transferable",
+     "HJ002": "transferable",
+     "HJ008": "transferable",
+     "HJ010": "aligned",
+     "HJ011": "aligned",
+     "HJ015": "aligned",
+     "HJ095": "transferable",
+     "HJ097": "aligned"
+    }
+   },
+   "HC27": {
+    "D4": {
+     "fixed": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.979,
+      "ndcg_at_10": 0.979,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.979,
+      "ndcg_at_10": 0.979,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "HJ061 (grade 2)",
+      "HJ065 (grade 2)",
+      "HJ064 (grade 0)",
+      "HJ063 (grade 0)",
+      "HJ066 (grade 1)"
+     ],
+     "relevant_total": 2,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 1,
+     "irrelevant_in_top5": 2,
+     "conflicts_in_top5": 2,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 2
+    },
+    "A": {
+     "fixed": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.979,
+      "ndcg_at_10": 0.979,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.979,
+      "ndcg_at_10": 0.979,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "HJ061 (grade 2)",
+      "HJ065 (grade 2)",
+      "HJ064 (grade 0)",
+      "HJ063 (grade 0)",
+      "HJ066 (grade 1)"
+     ],
+     "relevant_total": 2,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 3,
+     "irrelevant_in_top5": 2,
+     "conflicts_in_top5": 2,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 2
+    },
+    "false_skill_matches": [],
+    "labels_of_relevant_jobs": {
+     "HJ061": "good",
+     "HJ065": "good"
+    },
+    "experience_of_relevant_jobs": {
+     "HJ061": "not_stated",
+     "HJ065": "meets"
+    },
+    "career_of_relevant_jobs": {
+     "HJ061": "aligned",
+     "HJ065": "aligned"
+    }
+   },
+   "HC28": {
+    "D4": {
+     "fixed": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.67,
+      "ndcg_at_10": 0.67,
+      "mrr": 0.5,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.67,
+      "ndcg_at_10": 0.67,
+      "mrr": 0.5,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "HJ083 (grade 0)",
+      "HJ081 (grade 3)",
+      "HJ085 (grade 1)",
+      "HJ073 (grade 1)",
+      "HJ074 (grade 1)"
+     ],
+     "relevant_total": 1,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 1,
+     "conflicts_in_top5": 2,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 1
+    },
+    "A": {
+     "fixed": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.995,
+      "ndcg_at_10": 0.995,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.995,
+      "ndcg_at_10": 0.995,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "HJ081 (grade 3)",
+      "HJ073 (grade 1)",
+      "HJ074 (grade 1)",
+      "HJ083 (grade 0)",
+      "HJ085 (grade 1)"
+     ],
+     "relevant_total": 1,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 2,
+     "irrelevant_in_top5": 1,
+     "conflicts_in_top5": 2,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 1
+    },
+    "false_skill_matches": [
+     "HJ081: SIEM"
+    ],
+    "labels_of_relevant_jobs": {
+     "HJ081": "good"
+    },
+    "experience_of_relevant_jobs": {
+     "HJ081": "not_stated"
+    },
+    "career_of_relevant_jobs": {
+     "HJ081": "aligned"
+    }
+   },
+   "HC29": {
+    "D4": {
+     "fixed": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.986,
+      "ndcg_at_10": 0.986,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.978,
+      "ndcg_at_10": 0.978,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "HJ092 (grade 3)",
+      "HJ021 (grade 1)",
+      "HJ072 (grade 0)",
+      "HJ038 (grade 0)",
+      "HJ091 (grade 1)"
+     ],
+     "relevant_total": 1,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 2,
+     "irrelevant_in_top5": 2,
+     "conflicts_in_top5": 1,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 1
+    },
+    "A": {
+     "fixed": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.939,
+      "ndcg_at_10": 0.939,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.93,
+      "ndcg_at_10": 0.93,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "HJ092 (grade 3)",
+      "HJ021 (grade 1)",
+      "HJ072 (grade 0)",
+      "HJ097 (grade 0)",
+      "HJ069 (grade 0)"
+     ],
+     "relevant_total": 1,
+     "precision_ceiling": 0.2,
+     "unfilled_top5": 2,
+     "irrelevant_in_top5": 3,
+     "conflicts_in_top5": 2,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 1
+    },
+    "false_skill_matches": [
+     "HJ069: Data Analysis",
+     "HJ088: Data Analysis"
+    ],
+    "labels_of_relevant_jobs": {
+     "HJ092": "strong"
+    },
+    "experience_of_relevant_jobs": {
+     "HJ092": "not_stated"
+    },
+    "career_of_relevant_jobs": {
+     "HJ092": "aligned"
+    }
+   },
+   "HC30": {
+    "D4": {
+     "fixed": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.871,
+      "ndcg_at_10": 0.905,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.871,
+      "ndcg_at_10": 0.905,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "HJ050 (grade 3)",
+      "HJ054 (grade 2)",
+      "HJ097 (grade 0)",
+      "HJ015 (grade 0)",
+      "HJ010 (grade 0)"
+     ],
+     "relevant_total": 2,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 0,
+     "irrelevant_in_top5": 3,
+     "conflicts_in_top5": 1,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 2
+    },
+    "A": {
+     "fixed": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.909,
+      "ndcg_at_10": 0.908,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "tie_aware": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.909,
+      "ndcg_at_10": 0.908,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "top5": [
+      "HJ050 (grade 3)",
+      "HJ054 (grade 2)",
+      "HJ097 (grade 0)",
+      "HJ015 (grade 0)",
+      "HJ013 (grade 1)"
+     ],
+     "relevant_total": 2,
+     "precision_ceiling": 0.4,
+     "unfilled_top5": 1,
+     "irrelevant_in_top5": 2,
+     "conflicts_in_top5": 1,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 2
+    },
+    "false_skill_matches": [],
+    "labels_of_relevant_jobs": {
+     "HJ050": "strong",
+     "HJ054": "good"
+    },
+    "experience_of_relevant_jobs": {
+     "HJ050": "unknown",
+     "HJ054": "unknown"
+    },
+    "career_of_relevant_jobs": {
+     "HJ050": "aligned",
+     "HJ054": "aligned"
+    }
+   }
+  }
+ },
+ "change_D4_ndcg_at_10": 0.155,
+ "change_per_candidate": {
+  "HC19": 0.158,
+  "HC20": 0.577,
+  "HC21": 0.138,
+  "HC22": 0.275,
+  "HC23": -0.246,
+  "HC24": -0.146,
+  "HC25": 0.157,
+  "HC26": 0.324,
+  "HC27": 0.808,
+  "HC28": -0.29,
+  "HC29": 0.0,
+  "HC30": 0.105
+ }
+}
