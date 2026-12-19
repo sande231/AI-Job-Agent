@@ -391,3 +391,50 @@ def claim_probes_phase3g(name="claim_probes_phase3g.json"):
     job = dict(data["job"])
     job["description"] = job_description(job)
     return candidate, job, data["probes"]
+
+
+# Phase 3G.1: a fresh set for comparing the Phase 3G and Phase 3G.1 engines
+# (career areas, skill catalogue, career inference, transferable experience)
+# on identical inputs. 30 candidates (dev HC01-HC18, held-out HC19-HC30:
+# whole candidates held out) and 100 jobs in 13 career areas, with hand
+# requirement labels per job and hand skill labels per candidate; frozen
+# with the decision rule before any Phase 3G.1 matching change (hashes
+# pinned in test_phase3g1_evaluation.py). Earlier sets are unchanged.
+PHASE3G1_SPLITS = ("dev", "heldout")
+
+
+def candidates_phase3g1(split):
+    if split not in PHASE3G1_SPLITS:
+        raise ValueError(f"unknown Phase 3G.1 split: {split}")
+    result = []
+    for candidate in _load(DATASET / f"candidates_phase3g1_{split}.json")["candidates"]:
+        candidate = dict(candidate)
+        candidate["resume_text"] = resume_text(candidate) if candidate["resume_sections"] else ""
+        result.append(candidate)
+    return result
+
+
+def jobs_phase3g1():
+    result = []
+    for job in _load(DATASET / "jobs_phase3g1.json")["jobs"]:
+        job = dict(job)
+        job["description"] = job_description(job)
+        result.append(job)
+    return result
+
+
+def relevance_phase3g1_document():
+    return _load(GROUND_TRUTH / "relevance_phase3g1.json")
+
+
+def relevance_phase3g1():
+    """{candidate_id: {job_id: final grade}} over all 100 jobs - jobs not listed are 0."""
+    data = relevance_phase3g1_document()
+    all_jobs = list(data["job_facts"])
+    grades = {}
+    for candidate_id, by_grade in data["grades"].items():
+        grades[candidate_id] = {job_id: 0 for job_id in all_jobs}
+        for grade, job_ids in by_grade.items():
+            for job_id in job_ids:
+                grades[candidate_id][job_id] = int(grade)
+    return grades

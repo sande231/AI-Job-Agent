@@ -1,0 +1,1385 @@
+{
+ "_about": "Phase 3G.1 synthetic candidates (fresh set, frozen before any Phase 3G.1 matching change). Invented people with no contact details. Written by the same author as the matching rules and the evaluation code - not independent.",
+ "split": "dev",
+ "candidates": [
+  {
+   "id": "HC01",
+   "group": "student",
+   "area": "administrative",
+   "persona": "Business administration student working part-time at a campus front desk; wants part-time work or an internship only while in school (strict); takes the bus, so Baltimore or Towson (or remote) - other places cost 1.",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate HC01",
+     "lines": [
+      "Business administration student"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.S. Business Administration, Example Bay University, Expected May 2028",
+      "Relevant coursework: Business Communication, Office Systems"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Front Desk Assistant, Example Bay University Recreation Center, Sep 2025 - Present (part-time)",
+      "- Greet members, answer phones and handle questions with friendly customer service",
+      "- Schedule fitness classes and court bookings in the center's calendar",
+      "- Enter membership forms into Microsoft Excel"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Microsoft Office, Microsoft Excel, Microsoft Word, Microsoft Outlook, Scheduling, Data entry, Customer service"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Business administration student",
+    "career_goal": "Office or administrative work while I finish my degree.",
+    "education": "B.S. Business Administration, Example Bay University",
+    "expected_graduation": "2028-05",
+    "skills": [
+     "Microsoft Office",
+     "Microsoft Excel",
+     "Microsoft Word",
+     "Microsoft Outlook",
+     "Scheduling",
+     "Data entry",
+     "Customer service"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Part-time",
+     "Internship"
+    ],
+    "experience_level": "student",
+    "preferred_locations": [
+     "Baltimore, MD",
+     "Towson, MD"
+    ],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Administrative support"
+    ],
+    "preference_modes": {
+     "employment_types": "only"
+    }
+   }
+  },
+  {
+   "id": "HC02",
+   "group": "new_graduate",
+   "area": "marketing",
+   "persona": "Communications graduate (May 2026) with a social media internship and campus newspaper writing; wants full-time marketing work in Baltimore or remote; part-time only as a fallback (cost 1); other cities cost 1; contract work costs 1.",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate HC02",
+     "lines": [
+      "Communications graduate"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.A. Communications, Example Charles University, May 2026"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Social Media Intern, Example Riverfront Nonprofit, Sep 2025 - May 2026",
+      "- Planned and posted Instagram and Facebook content using Hootsuite",
+      "- Designed event graphics in Canva",
+      "- Wrote the monthly donor newsletter in Mailchimp",
+      "Staff Writer, The Example Charles Gazette (student newspaper), Sep 2023 - May 2026",
+      "- Wrote and edited weekly campus news stories"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Social media management, Canva, Mailchimp, Copywriting, Editing, Hootsuite, Google Analytics, Adobe Photoshop"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Communications graduate",
+    "career_goal": "An entry-level marketing role.",
+    "education": "B.A. Communications, Example Charles University",
+    "expected_graduation": "",
+    "skills": [
+     "Social media management",
+     "Canva",
+     "Mailchimp",
+     "Copywriting",
+     "Editing",
+     "Hootsuite",
+     "Google Analytics",
+     "Adobe Photoshop"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "entry",
+    "preferred_locations": [
+     "Baltimore, MD"
+    ],
+    "work_arrangements": [
+     "Hybrid",
+     "Remote",
+     "Onsite"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Marketing"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "HC03",
+   "group": "career_changer",
+   "area": "customer_service",
+   "persona": "Four years as a retail sales associate moving into customer support; full-time only (strict); excludes jobs that mention commission (exclude mode); Baltimore area or remote (other places cost 1).",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate HC03",
+     "lines": [
+      "Customer-focused retail professional"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Sales Associate, Example Town Center Store, Jun 2022 - Present",
+      "- Helped about 80 customers a day and resolved complaints, returns and exchanges calmly",
+      "- Handled cash and the point of sale system",
+      "- Trained six new hires on store procedures"
+     ]
+    },
+    {
+     "heading": "Training",
+     "lines": [
+      "Zendesk Customer Service Fundamentals (online course, 2026)"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Customer service, Conflict resolution, Point of sale, Cash handling, Microsoft Excel, Zendesk"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Customer-focused retail professional",
+    "career_goal": "A customer support role with a software or services company.",
+    "education": "",
+    "expected_graduation": "",
+    "skills": [
+     "Customer service",
+     "Conflict resolution",
+     "Point of sale",
+     "Cash handling",
+     "Microsoft Excel",
+     "Zendesk"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [
+     "Customer Support Specialist"
+    ],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "entry",
+    "preferred_locations": [
+     "Baltimore, MD"
+    ],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [
+     "commission"
+    ],
+    "career_areas": [
+     "Customer service"
+    ],
+    "preference_modes": {
+     "employment_types": "only",
+     "excluded_keywords": "exclude"
+    }
+   }
+  },
+  {
+   "id": "HC04",
+   "group": "experienced",
+   "area": "accounting",
+   "persona": "Staff accountant with five years of experience; full-time, Baltimore area, hybrid or onsite; will not relocate (other places cost 2).",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate HC04",
+     "lines": [
+      "Staff accountant"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.S. Accounting, Example Towson College, May 2021"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Staff Accountant, Example Riverside CPA Firm, Jun 2021 - Present",
+      "- Run month-end close and general ledger reconciliations for 15 clients",
+      "- Manage accounts payable and accounts receivable in QuickBooks and NetSuite",
+      "- Prepare monthly financial reports in Microsoft Excel"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Accounting, QuickBooks, NetSuite, Microsoft Excel, Accounts payable, Accounts receivable, Financial reporting, General ledger, Account reconciliation"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Staff accountant",
+    "career_goal": "A senior staff accountant role.",
+    "education": "B.S. Accounting, Example Towson College",
+    "expected_graduation": "",
+    "skills": [
+     "Accounting",
+     "QuickBooks",
+     "NetSuite",
+     "Microsoft Excel",
+     "Accounts payable",
+     "Accounts receivable",
+     "Financial reporting",
+     "General ledger",
+     "Account reconciliation"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "mid",
+    "preferred_locations": [
+     "Baltimore, MD",
+     "Columbia, MD",
+     "Towson, MD"
+    ],
+    "work_arrangements": [
+     "Hybrid",
+     "Onsite"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Accounting"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "HC05",
+   "group": "career_changer",
+   "area": "human_resources",
+   "persona": "Middle school teacher for six years who led new-teacher onboarding, moving into HR or training; full-time, Baltimore area, hybrid or onsite (other places cost 1).",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate HC05",
+     "lines": [
+      "Educator moving into human resources"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.A. English, Example Goucher College, May 2019"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "English Teacher, Example County Public Schools, Aug 2020 - Jun 2026",
+      "- Led onboarding and mentoring for 12 new teachers each year",
+      "- Planned and ran professional development training sessions for staff",
+      "- Scheduled parent conferences for 150 families"
+     ]
+    },
+    {
+     "heading": "Training",
+     "lines": [
+      "SHRM Essentials of Human Resources (course, 2026)"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Training, Onboarding, Microsoft Office, Google Workspace, Scheduling, Lesson planning"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Educator moving into human resources",
+    "career_goal": "An HR coordinator or training role.",
+    "education": "B.A. English, Example Goucher College",
+    "expected_graduation": "",
+    "skills": [
+     "Employee training",
+     "Onboarding",
+     "Microsoft Office",
+     "Google Workspace",
+     "Scheduling",
+     "Lesson planning"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [
+     "HR Coordinator",
+     "Training Coordinator"
+    ],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "entry",
+    "preferred_locations": [
+     "Baltimore, MD"
+    ],
+    "work_arrangements": [
+     "Hybrid",
+     "Onsite"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Human resources"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "HC06",
+   "group": "experienced",
+   "area": "it_support",
+   "persona": "IT support technician with three years of experience and CompTIA A+; full-time, Baltimore area, onsite or hybrid; remote also fine; will not relocate (2).",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate HC06",
+     "lines": [
+      "IT support technician"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "A.A.S. Information Technology, Example Community College, May 2023"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "IT Support Technician, Example Medical Group, Jun 2023 - Present",
+      "- Troubleshoot Windows and macOS laptops for 200 staff",
+      "- Create and disable user accounts in Active Directory",
+      "- Resolve about 30 ServiceNow tickets a week",
+      "- Image and deploy new laptops with Microsoft 365"
+     ]
+    },
+    {
+     "heading": "Certifications",
+     "lines": [
+      "CompTIA A+ (earned 2023)"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Windows, macOS, Active Directory, Troubleshooting, ServiceNow, Microsoft 365, Networking, PowerShell"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "IT support technician",
+    "career_goal": "A senior help desk or IT support role.",
+    "education": "A.A.S. Information Technology, Example Community College",
+    "expected_graduation": "",
+    "skills": [
+     "Windows",
+     "macOS",
+     "Active Directory",
+     "Troubleshooting",
+     "ServiceNow",
+     "Microsoft 365",
+     "Networking",
+     "PowerShell",
+     "CompTIA A+"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "mid",
+    "preferred_locations": [
+     "Baltimore, MD",
+     "Columbia, MD"
+    ],
+    "work_arrangements": [
+     "Onsite",
+     "Hybrid",
+     "Remote"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "IT support"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "HC07",
+   "group": "student",
+   "area": "cybersecurity",
+   "persona": "Cybersecurity student with a home lab and a part-time help desk job; internships only (strict); Maryland preferred (other places cost 1).",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate HC07",
+     "lines": [
+      "Cybersecurity student"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.S. Cybersecurity, Example Tech University, Expected May 2028",
+      "Relevant coursework: Computer Networks, Linux Administration"
+     ]
+    },
+    {
+     "heading": "Projects",
+     "lines": [
+      "Home SOC Lab - Set up Splunk to collect logs from three virtual machines and wrote alerts for failed logins",
+      "CTF Write-ups - Solved 25 capture-the-flag challenges with Kali Linux, Wireshark and Python scripts"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Student Help Desk Assistant, Example Tech University, Sep 2025 - Present (part-time)",
+      "- Troubleshoot Windows laptops and Wi-Fi problems for students"
+     ]
+    },
+    {
+     "heading": "Certifications",
+     "lines": [
+      "CompTIA Security+ (in progress)"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Linux, Python, Networking, Splunk, Wireshark, Kali Linux, Windows, Troubleshooting"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Cybersecurity student",
+    "career_goal": "A security internship.",
+    "education": "B.S. Cybersecurity, Example Tech University",
+    "expected_graduation": "2028-05",
+    "skills": [
+     "Linux",
+     "Python",
+     "Networking",
+     "Splunk",
+     "Wireshark",
+     "Kali Linux",
+     "Windows",
+     "Troubleshooting"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Internship"
+    ],
+    "experience_level": "student",
+    "preferred_locations": [
+     "Baltimore, MD",
+     "Columbia, MD",
+     "Annapolis, MD"
+    ],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Cybersecurity"
+    ],
+    "preference_modes": {
+     "employment_types": "only"
+    }
+   }
+  },
+  {
+   "id": "HC08",
+   "group": "incomplete_profile",
+   "area": "administrative",
+   "persona": "Almost empty profile: a headline and two skills, no resume text; wants office work in Baltimore, full-time or part-time; nothing else saved.",
+   "resume_sections": [],
+   "profile": {
+    "headline": "Looking for office work",
+    "career_goal": "",
+    "education": "",
+    "expected_graduation": "",
+    "skills": [
+     "Microsoft Word",
+     "Scheduling"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time",
+     "Part-time"
+    ],
+    "experience_level": "",
+    "preferred_locations": [
+     "Baltimore, MD"
+    ],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Administrative support"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "HC09",
+   "group": "keyword_heavy",
+   "area": "marketing",
+   "persona": "Business graduate whose resume is mostly a keyword block of marketing and data tools; real work is 18 months as a gym's marketing assistant (social posts, Canva flyers); aims at marketing analyst; Baltimore area or remote, full-time (other places cost 1).",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate HC09",
+     "lines": [
+      "Data-driven marketer"
+     ]
+    },
+    {
+     "heading": "Summary",
+     "lines": [
+      "Data-driven marketer skilled in SEO, SEM, Google Analytics, Tableau, SQL, Python, HubSpot, Salesforce and A/B testing."
+     ]
+    },
+    {
+     "heading": "Core Competencies",
+     "lines": [
+      "SEO, SEM, Google Analytics, Tableau, SQL, Python, Microsoft Excel, HubSpot, Salesforce, Content marketing, Copywriting, Email marketing, Social media management, Digital advertising, A/B testing, Power BI"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.A. Business, Example Temple College, May 2024"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Marketing Assistant, Example Fitness Gym, Jun 2024 - Dec 2025",
+      "- Posted class updates on Instagram and Facebook",
+      "- Made flyers in Canva and updated the website"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Data-driven marketer",
+    "career_goal": "A marketing analyst role.",
+    "education": "B.A. Business, Example Temple College",
+    "expected_graduation": "",
+    "skills": [
+     "SEO",
+     "SEM",
+     "Google Analytics",
+     "Tableau",
+     "SQL",
+     "Python",
+     "Microsoft Excel",
+     "HubSpot",
+     "Salesforce",
+     "Content marketing",
+     "Copywriting",
+     "Email marketing",
+     "Social media management",
+     "Digital advertising",
+     "A/B testing",
+     "Power BI",
+     "Canva"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [
+     "Marketing Analyst"
+    ],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "entry",
+    "preferred_locations": [
+     "Baltimore, MD"
+    ],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Marketing"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "HC10",
+   "group": "overlapping_roles",
+   "area": "healthcare_admin",
+   "persona": "Two overlapping part-time jobs since early 2024 (medical receptionist and billing clerk) plus a billing and coding certificate; wants full-time healthcare administration in the Baltimore area (other places cost 2; part-time costs 1).",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate HC10",
+     "lines": [
+      "Medical office professional"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Medical Receptionist, Example Family Clinic, Jan 2024 - Present (part-time)",
+      "- Schedule patient appointments and check patients in using Epic",
+      "- Verify insurance before visits and follow HIPAA privacy rules",
+      "Billing Clerk, Example Billing Partners, Mar 2024 - Present (part-time)",
+      "- Submit medical billing claims with ICD-10 codes and follow up on denials"
+     ]
+    },
+    {
+     "heading": "Certifications",
+     "lines": [
+      "Medical Billing and Coding Certificate, Example Career Institute (earned 2023)"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Patient scheduling, Epic, Medical billing, ICD-10, Insurance verification, HIPAA, Customer service, Data entry"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Medical office professional",
+    "career_goal": "A full-time role in healthcare administration.",
+    "education": "",
+    "expected_graduation": "",
+    "skills": [
+     "Patient scheduling",
+     "Epic",
+     "Medical billing",
+     "ICD-10",
+     "Insurance verification",
+     "HIPAA",
+     "Customer service",
+     "Data entry"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "entry",
+    "preferred_locations": [
+     "Baltimore, MD"
+    ],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Healthcare administration"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "HC11",
+   "group": "ambiguous_goals",
+   "area": "sales",
+   "persona": "Business graduate with a sales internship, a Tableau class project and a barista job; no career area or job titles saved; remote or Washington DC, full-time (other places cost 1). Judged against the work the resume shows most (sales and business analysis).",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate HC11",
+     "lines": [
+      "Business graduate"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.S. Business Administration, Example Georgetown College, May 2025"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Sales Intern, Example SaaS Startup, Jun 2024 - Aug 2024",
+      "- Prospected small businesses by phone and email and logged leads in Salesforce",
+      "Barista, Example Coffee House, Sep 2022 - Present (part-time)",
+      "- Served customers during the morning rush"
+     ]
+    },
+    {
+     "heading": "Projects",
+     "lines": [
+      "Regional Sales Dashboard (class project) - Built a Tableau dashboard from Microsoft Excel sales data"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Microsoft Excel, Tableau, Salesforce, Communication, Customer service"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Business graduate",
+    "career_goal": "",
+    "education": "B.S. Business Administration, Example Georgetown College",
+    "expected_graduation": "",
+    "skills": [
+     "Microsoft Excel",
+     "Tableau",
+     "Salesforce",
+     "Communication",
+     "Customer service"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "entry",
+    "preferred_locations": [
+     "Washington, DC"
+    ],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "HC12",
+   "group": "experienced",
+   "area": "operations",
+   "persona": "Logistics coordinator with six years of experience; full-time, onsite, Baltimore area only (other places cost 2).",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate HC12",
+     "lines": [
+      "Logistics coordinator"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Logistics Coordinator, Example Freight Company, Mar 2020 - Present",
+      "- Schedule inbound and outbound shipments for a 200,000 sq ft warehouse",
+      "- Manage inventory counts in SAP",
+      "- Build weekly reports in Microsoft Excel and work with 30 vendors"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Inventory management, SAP, Microsoft Excel, Shipment scheduling, Vendor management, Supply chain, Data entry"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Logistics coordinator",
+    "career_goal": "A senior logistics or inventory role.",
+    "education": "",
+    "expected_graduation": "",
+    "skills": [
+     "Inventory management",
+     "SAP",
+     "Microsoft Excel",
+     "Shipment scheduling",
+     "Vendor management",
+     "Supply chain",
+     "Data entry"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "mid",
+    "preferred_locations": [
+     "Baltimore, MD",
+     "Columbia, MD"
+    ],
+    "work_arrangements": [
+     "Onsite"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Operations",
+     "Logistics"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "HC13",
+   "group": "career_changer",
+   "area": "data",
+   "persona": "Marketing coordinator for seven years who only occasionally pulled campaign numbers into Excel; finished a data analytics certificate with SQL and Tableau course projects; aims at data analyst; Philadelphia or remote, full-time.",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate HC13",
+     "lines": [
+      "Marketing professional moving into data analysis"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Marketing Coordinator, Example Consumer Brands, Feb 2019 - Present",
+      "- Managed the social media calendar and planned 20 events a year",
+      "- Occasionally pulled campaign numbers into Microsoft Excel for the monthly meeting"
+     ]
+    },
+    {
+     "heading": "Certifications",
+     "lines": [
+      "Google Data Analytics Certificate (earned 2026)"
+     ]
+    },
+    {
+     "heading": "Projects",
+     "lines": [
+      "Bike Share Analysis (certificate project) - Wrote SQL queries on a public dataset and built a Tableau dashboard"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Microsoft Excel, SQL, Tableau, Google Analytics, Social media management, Campaign management"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Marketing professional moving into data analysis",
+    "career_goal": "A data analyst role.",
+    "education": "",
+    "expected_graduation": "",
+    "skills": [
+     "Microsoft Excel",
+     "SQL",
+     "Tableau",
+     "Google Analytics",
+     "Social media management",
+     "Campaign management"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [
+     "Data Analyst"
+    ],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "entry",
+    "preferred_locations": [
+     "Philadelphia, PA"
+    ],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Data analysis"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "HC14",
+   "group": "new_graduate",
+   "area": "software",
+   "persona": "Computer science graduate (May 2026) with one software internship; full-time only (strict); Baltimore, DC or remote; hybrid or remote (onsite costs 1).",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate HC14",
+     "lines": [
+      "Software engineer"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.S. Computer Science, Example Maryland University, May 2026"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Software Engineering Intern, Example Fintech Company, Jun 2025 - Aug 2025",
+      "- Built REST APIs in Python and reviewed code in Git"
+     ]
+    },
+    {
+     "heading": "Projects",
+     "lines": [
+      "Study Buddy - Built a React and JavaScript web app with a Java backend"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Python, Java, Git, REST APIs, React, JavaScript, SQL, AWS"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Software engineer",
+    "career_goal": "A junior software engineering role.",
+    "education": "B.S. Computer Science, Example Maryland University",
+    "expected_graduation": "",
+    "skills": [
+     "Python",
+     "Java",
+     "Git",
+     "REST APIs",
+     "React",
+     "JavaScript",
+     "SQL",
+     "AWS"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "entry",
+    "preferred_locations": [
+     "Baltimore, MD",
+     "Washington, DC"
+    ],
+    "work_arrangements": [
+     "Hybrid",
+     "Remote"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Software engineering"
+    ],
+    "preference_modes": {
+     "employment_types": "only"
+    }
+   }
+  },
+  {
+   "id": "HC15",
+   "group": "returning",
+   "area": "administrative",
+   "persona": "Office manager at a dental practice for seven years, then a career break since 2019; wants administrative work in Columbia or Baltimore, full-time or part-time, onsite or hybrid (other places cost 1).",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate HC15",
+     "lines": [
+      "Office administrator"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Office Manager, Example Dental Practice, Jan 2012 - Jun 2019",
+      "- Ran office administration for a practice with 12 staff",
+      "- Managed scheduling, patient records and vendor orders",
+      "- Kept the books in QuickBooks and prepared the annual budget",
+      "Career break, Jul 2019 - Present"
+     ]
+    },
+    {
+     "heading": "Training",
+     "lines": [
+      "Microsoft 365 Essentials (course, 2026)"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Office administration, Scheduling, QuickBooks, Microsoft Office, Records management, Customer service, Budgeting, Vendor management"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Office administrator",
+    "career_goal": "Return to office administration.",
+    "education": "",
+    "expected_graduation": "",
+    "skills": [
+     "Office administration",
+     "Scheduling",
+     "QuickBooks",
+     "Microsoft Office",
+     "Records management",
+     "Customer service",
+     "Budgeting",
+     "Vendor management"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time",
+     "Part-time"
+    ],
+    "experience_level": "mid",
+    "preferred_locations": [
+     "Columbia, MD",
+     "Baltimore, MD"
+    ],
+    "work_arrangements": [
+     "Onsite",
+     "Hybrid"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Administrative support"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "HC16",
+   "group": "career_changer",
+   "area": "it_support",
+   "persona": "Office administrator for five years whose computer work was basic (set up Microsoft 365 accounts, first contact for printer problems); A+ course in progress; wants IT support, Baltimore area, full-time.",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate HC16",
+     "lines": [
+      "Office administrator moving into IT support"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Office Administrator, Example Insurance Agency, Mar 2021 - Present",
+      "- Scheduled appointments and entered policy data",
+      "- Set up new staff accounts in Microsoft 365",
+      "- First point of contact for printer and laptop problems before calling the outside IT company"
+     ]
+    },
+    {
+     "heading": "Training",
+     "lines": [
+      "CompTIA A+ preparation course (in progress)"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Microsoft Office, Microsoft 365, Data entry, Scheduling, Troubleshooting, Customer service"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Office administrator moving into IT support",
+    "career_goal": "An entry-level IT support role.",
+    "education": "",
+    "expected_graduation": "",
+    "skills": [
+     "Microsoft Office",
+     "Microsoft 365",
+     "Data entry",
+     "Scheduling",
+     "Troubleshooting",
+     "Customer service"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [
+     "IT Support Specialist",
+     "Help Desk Technician"
+    ],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "entry",
+    "preferred_locations": [
+     "Baltimore, MD",
+     "Columbia, MD"
+    ],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "IT support"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "HC17",
+   "group": "experienced",
+   "area": "sales",
+   "persona": "Account executive with five years of B2B software sales after two years as an SDR; remote or New York, full-time (other places cost 1, onsite costs 1).",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate HC17",
+     "lines": [
+      "Account executive"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Account Executive, Example Software Company, Jan 2021 - Present",
+      "- Closed $1.2M a year in new B2B sales and managed my pipeline in Salesforce",
+      "- Negotiated multi-year contracts",
+      "Sales Development Representative, Example Software Company, Jan 2019 - Dec 2020",
+      "- Prospected 60 accounts a week by phone and email"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Salesforce, Negotiation, Prospecting, Pipeline management, B2B sales, HubSpot, Customer relationship management"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Account executive",
+    "career_goal": "A senior account executive role.",
+    "education": "",
+    "expected_graduation": "",
+    "skills": [
+     "Salesforce",
+     "Negotiation",
+     "Prospecting",
+     "Pipeline management",
+     "B2B sales",
+     "HubSpot",
+     "Customer relationship management"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "mid",
+    "preferred_locations": [
+     "New York, NY"
+    ],
+    "work_arrangements": [
+     "Remote",
+     "Hybrid"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Sales"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "HC18",
+   "group": "career_changer",
+   "area": "software",
+   "persona": "Coding bootcamp instructor for four years (taught Python and JavaScript, built course projects) after six years as a math teacher; aims at software engineering; Baltimore or remote, full-time.",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate HC18",
+     "lines": [
+      "Coding instructor moving into software engineering"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Coding Instructor, Example Code Bootcamp, Sep 2022 - Present",
+      "- Taught Python and JavaScript to evening cohorts of 25 students",
+      "- Reviewed student projects and wrote course materials",
+      "Math Teacher, Example High School, Aug 2016 - Jun 2022",
+      "- Taught algebra and geometry"
+     ]
+    },
+    {
+     "heading": "Projects",
+     "lines": [
+      "Cohort Tracker (personal project) - Built a Flask REST API in Python with a React front end, code on Git"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Python, JavaScript, React, Flask, Git, HTML, CSS, SQL"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Coding instructor moving into software engineering",
+    "career_goal": "A junior software engineer role.",
+    "education": "",
+    "expected_graduation": "",
+    "skills": [
+     "Python",
+     "JavaScript",
+     "React",
+     "Flask",
+     "Git",
+     "HTML",
+     "CSS",
+     "SQL"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [
+     "Software Engineer"
+    ],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "entry",
+    "preferred_locations": [
+     "Baltimore, MD"
+    ],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Software engineering"
+    ],
+    "preference_modes": {}
+   }
+  }
+ ]
+}

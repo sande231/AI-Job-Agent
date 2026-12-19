@@ -1,0 +1,871 @@
+{
+ "_about": "Phase 3G.1 synthetic candidates (fresh set, frozen before any Phase 3G.1 matching change). Invented people with no contact details. Written by the same author as the matching rules and the evaluation code - not independent.",
+ "split": "heldout",
+ "candidates": [
+  {
+   "id": "HC19",
+   "group": "student",
+   "area": "accounting",
+   "persona": "Accounting student with a summer accounts payable internship; internships or part-time only (strict); Baltimore area (other places cost 1).",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate HC19",
+     "lines": [
+      "Accounting student"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.S. Accounting, Example Loyola College, Expected May 2027",
+      "Relevant coursework: Intermediate Accounting"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Accounts Payable Intern, Example Manufacturing Company, Jun 2026 - Aug 2026",
+      "- Entered vendor invoices in QuickBooks and matched them to purchase orders"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "QuickBooks, Microsoft Excel, Accounts payable, Bookkeeping"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Accounting student",
+    "career_goal": "An accounting internship or part-time bookkeeping.",
+    "education": "B.S. Accounting, Example Loyola College",
+    "expected_graduation": "2027-05",
+    "skills": [
+     "QuickBooks",
+     "Microsoft Excel",
+     "Accounts payable",
+     "Bookkeeping"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Internship",
+     "Part-time"
+    ],
+    "experience_level": "student",
+    "preferred_locations": [
+     "Baltimore, MD",
+     "Towson, MD",
+     "Columbia, MD"
+    ],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Accounting"
+    ],
+    "preference_modes": {
+     "employment_types": "only"
+    }
+   }
+  },
+  {
+   "id": "HC20",
+   "group": "new_graduate",
+   "area": "human_resources",
+   "persona": "Psychology graduate (2026) with a summer HR internship; full-time HR in Baltimore or DC, hybrid or onsite (other places cost 1, part-time costs 1).",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate HC20",
+     "lines": [
+      "Human resources graduate"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.A. Psychology, Example Morgan College, May 2026"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Human Resources Intern, Example City Hospital, Jun 2025 - Aug 2025",
+      "- Scheduled candidate interviews and posted openings in Workday",
+      "- Prepared onboarding packets for new nurses"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Workday, Recruiting, Onboarding, Microsoft Office, Data entry"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Human resources graduate",
+    "career_goal": "An HR coordinator role.",
+    "education": "B.A. Psychology, Example Morgan College",
+    "expected_graduation": "",
+    "skills": [
+     "Workday",
+     "Recruiting",
+     "Onboarding",
+     "Microsoft Office",
+     "Data entry"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "entry",
+    "preferred_locations": [
+     "Baltimore, MD",
+     "Washington, DC"
+    ],
+    "work_arrangements": [
+     "Hybrid",
+     "Onsite"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Human resources"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "HC21",
+   "group": "career_changer",
+   "area": "accounting",
+   "persona": "Customer service representative at a utility for six years (billing questions, payments, data entry) who finished a bookkeeping course and the QuickBooks Certified User exam; wants bookkeeping or accounting clerk work, Baltimore area, full-time or part-time.",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate HC21",
+     "lines": [
+      "Customer service professional moving into bookkeeping"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Customer Service Representative, Example Utility Company, Apr 2020 - Present",
+      "- Answered billing questions and processed customer payments",
+      "- Entered account changes and kept call notes in Microsoft Excel"
+     ]
+    },
+    {
+     "heading": "Certifications",
+     "lines": [
+      "QuickBooks Certified User (earned 2026)"
+     ]
+    },
+    {
+     "heading": "Training",
+     "lines": [
+      "Bookkeeping Basics (community college course, 2026)"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Customer service, Data entry, QuickBooks, Microsoft Excel, Bookkeeping"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Customer service professional moving into bookkeeping",
+    "career_goal": "A bookkeeping or accounting clerk role.",
+    "education": "",
+    "expected_graduation": "",
+    "skills": [
+     "Customer service",
+     "Data entry",
+     "QuickBooks",
+     "Microsoft Excel",
+     "Bookkeeping"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [
+     "Bookkeeper"
+    ],
+    "employment_types": [
+     "Full-time",
+     "Part-time"
+    ],
+    "experience_level": "entry",
+    "preferred_locations": [
+     "Baltimore, MD"
+    ],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Accounting"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "HC22",
+   "group": "experienced",
+   "area": "marketing",
+   "persona": "Content marketer with five years of writing and SEO experience; remote only (strict); full-time preferred (part-time costs 1).",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate HC22",
+     "lines": [
+      "Content marketing specialist"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Content Marketing Specialist, Example SaaS Company, Mar 2023 - Present",
+      "- Write two blog posts a week and plan the content strategy with SEO keyword research",
+      "- Build email newsletters in HubSpot and publish in WordPress",
+      "Content Writer, Example Agency, Jan 2021 - Feb 2023",
+      "- Wrote copy for client websites and blogs"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Content marketing, Copywriting, SEO, WordPress, HubSpot, Email marketing, Google Analytics, Content strategy"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Content marketing specialist",
+    "career_goal": "A senior content marketing role.",
+    "education": "",
+    "expected_graduation": "",
+    "skills": [
+     "Content marketing",
+     "Copywriting",
+     "SEO",
+     "WordPress",
+     "HubSpot",
+     "Email marketing",
+     "Google Analytics",
+     "Content strategy"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "mid",
+    "preferred_locations": [],
+    "work_arrangements": [
+     "Remote"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Marketing",
+     "Content marketing"
+    ],
+    "preference_modes": {
+     "work_arrangements": "only"
+    }
+   }
+  },
+  {
+   "id": "HC23",
+   "group": "incomplete_profile",
+   "area": "business_operations",
+   "persona": "Business administration graduate with only a degree, a headline and one skill saved (no roles or projects); flexible about everything.",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate HC23",
+     "lines": [
+      "Business administration graduate"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.S. Business Administration, Example Salisbury College, May 2025"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Business administration graduate",
+    "career_goal": "",
+    "education": "B.S. Business Administration, Example Salisbury College",
+    "expected_graduation": "",
+    "skills": [
+     "Microsoft Excel"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [],
+    "experience_level": "",
+    "preferred_locations": [],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Business operations"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "HC24",
+   "group": "keyword_heavy",
+   "area": "cybersecurity",
+   "persona": "Help desk analyst for two years whose resume repeats a long list of security tools it never shows in use; aims at cybersecurity; Baltimore area or remote, full-time (other places cost 1).",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate HC24",
+     "lines": [
+      "Cybersecurity professional"
+     ]
+    },
+    {
+     "heading": "Summary",
+     "lines": [
+      "Cybersecurity professional with SIEM, Splunk, SOC, incident response, threat hunting, penetration testing, Burp Suite, Metasploit and Kali Linux experience."
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Help Desk Analyst, Example Credit Union, Jan 2024 - Dec 2025",
+      "- Reset passwords and resolved ServiceNow tickets for Windows users"
+     ]
+    },
+    {
+     "heading": "Technical Skills",
+     "lines": [
+      "SIEM, Splunk, SOC, Incident response, Threat hunting, Penetration testing, Burp Suite, Metasploit, Kali Linux, Wireshark, Python, Active Directory, Windows, Firewalls, IDS/IPS, NIST, ISO 27001"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Cybersecurity professional",
+    "career_goal": "A SOC analyst role.",
+    "education": "",
+    "expected_graduation": "",
+    "skills": [
+     "SIEM",
+     "Splunk",
+     "Incident response",
+     "Threat hunting",
+     "Penetration testing",
+     "Burp Suite",
+     "Metasploit",
+     "Kali Linux",
+     "Wireshark",
+     "Python",
+     "Active Directory",
+     "Windows",
+     "Firewalls",
+     "NIST"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "entry",
+    "preferred_locations": [
+     "Baltimore, MD",
+     "Columbia, MD"
+    ],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Cybersecurity"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "HC25",
+   "group": "overlapping_roles",
+   "area": "education",
+   "persona": "Math teacher since 2019 who has also tutored part-time since 2021 (overlapping); holds a Maryland teaching certificate; Baltimore or Columbia, onsite or remote, full-time or part-time.",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate HC25",
+     "lines": [
+      "Math teacher"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.S. Mathematics, Example Frostburg College, May 2019"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Math Teacher, Example High School, Aug 2019 - Present",
+      "- Plan lessons and manage classrooms of 30 students in algebra and geometry",
+      "Math Tutor, Example Tutoring Center, Sep 2021 - Present (part-time)",
+      "- Tutor algebra students online with Google Classroom"
+     ]
+    },
+    {
+     "heading": "Certifications",
+     "lines": [
+      "Maryland Professional Teaching Certificate (earned 2019)"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Lesson planning, Classroom management, Tutoring, Algebra, Google Classroom, Canvas"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Math teacher",
+    "career_goal": "A teaching or tutoring role.",
+    "education": "B.S. Mathematics, Example Frostburg College",
+    "expected_graduation": "",
+    "skills": [
+     "Lesson planning",
+     "Classroom management",
+     "Tutoring",
+     "Algebra",
+     "Google Classroom",
+     "Canvas"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time",
+     "Part-time"
+    ],
+    "experience_level": "mid",
+    "preferred_locations": [
+     "Baltimore, MD",
+     "Columbia, MD"
+    ],
+    "work_arrangements": [
+     "Onsite",
+     "Remote"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Education"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "HC26",
+   "group": "ambiguous_goals",
+   "area": "administrative",
+   "persona": "Two years as an administrative assistant, then two years as a bank customer service representative; no career area, job title or headline saved; Baltimore or remote, full-time (part-time or contract cost 1). Judged against the two areas the resume shows.",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate HC26",
+     "lines": []
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Customer Service Representative, Example Community Bank, Jan 2024 - Present",
+      "- Resolve account questions and complaints by phone and log cases in Salesforce",
+      "Administrative Assistant, Example Property Management, Jan 2022 - Dec 2023",
+      "- Managed scheduling for three property managers and entered lease data"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Scheduling, Data entry, Microsoft Office, Customer service, Conflict resolution, Salesforce"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "",
+    "career_goal": "",
+    "education": "",
+    "expected_graduation": "",
+    "skills": [
+     "Scheduling",
+     "Data entry",
+     "Microsoft Office",
+     "Customer service",
+     "Conflict resolution",
+     "Salesforce"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "",
+    "preferred_locations": [
+     "Baltimore, MD"
+    ],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "HC27",
+   "group": "career_changer",
+   "area": "healthcare_admin",
+   "persona": "Registered nurse for eight years (charge nurse: staff scheduling, Epic, HIPAA) moving into healthcare administration; Baltimore area, full-time, onsite or hybrid; will not relocate (2).",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate HC27",
+     "lines": [
+      "Registered nurse moving into healthcare administration"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.S. Nursing, Example Hopkins College, May 2018"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Registered Nurse, Example General Hospital, Jun 2018 - Present",
+      "- Charge nurse on a 30-bed unit: built staff scheduling for 25 nurses",
+      "- Documented patient care in Epic and followed HIPAA rules"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Epic, Patient care, HIPAA, Staff scheduling, Electronic health records"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Registered nurse moving into healthcare administration",
+    "career_goal": "A healthcare administration role.",
+    "education": "B.S. Nursing, Example Hopkins College",
+    "expected_graduation": "",
+    "skills": [
+     "Epic",
+     "Patient care",
+     "HIPAA",
+     "Staff scheduling",
+     "Electronic health records"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "mid",
+    "preferred_locations": [
+     "Baltimore, MD",
+     "Columbia, MD"
+    ],
+    "work_arrangements": [
+     "Onsite",
+     "Hybrid"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Healthcare administration"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "HC28",
+   "group": "experienced",
+   "area": "cybersecurity",
+   "persona": "IT support specialist for five years whose work included phishing reports, Nessus vulnerability scans and incident response; Security+ earned; aims at a security analyst role; Columbia, Baltimore or Annapolis, onsite or hybrid; will not relocate (2).",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate HC28",
+     "lines": [
+      "IT support specialist moving into security"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "IT Support Specialist, Example State University, Jul 2021 - Present",
+      "- Manage Active Directory accounts for 3,000 users",
+      "- Investigate phishing reports and assist with incident response",
+      "- Run monthly vulnerability scans with Nessus and track fixes"
+     ]
+    },
+    {
+     "heading": "Certifications",
+     "lines": [
+      "CompTIA Security+ (earned 2024)"
+     ]
+    },
+    {
+     "heading": "Training",
+     "lines": [
+      "Splunk Fundamentals 1 (course, 2025)"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Active Directory, Nessus, Vulnerability management, Incident response, Windows, Linux, Splunk"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "IT support specialist moving into security",
+    "career_goal": "A security analyst role.",
+    "education": "",
+    "expected_graduation": "",
+    "skills": [
+     "Active Directory",
+     "Nessus",
+     "Vulnerability management",
+     "Incident response",
+     "Windows",
+     "Linux",
+     "Splunk",
+     "CompTIA Security+"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "mid",
+    "preferred_locations": [
+     "Columbia, MD",
+     "Baltimore, MD",
+     "Annapolis, MD"
+    ],
+    "work_arrangements": [
+     "Onsite",
+     "Hybrid"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Cybersecurity"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "HC29",
+   "group": "student",
+   "area": "data",
+   "persona": "Information systems student with SQL, Tableau and pandas class projects and a cashier job; internships only (strict); DC, Baltimore or remote.",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate HC29",
+     "lines": [
+      "Information systems student"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.S. Information Systems, Example UMBC College, Expected May 2027"
+     ]
+    },
+    {
+     "heading": "Projects",
+     "lines": [
+      "Campus Dining Dashboard (class project) - Wrote SQL queries and built a Tableau dashboard",
+      "Bus Delay Study (class project) - Cleaned data with Python and pandas"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Cashier, Example Grocery, Jun 2024 - Present (part-time)",
+      "- Handled cash and helped customers"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "SQL, Python, Tableau, Microsoft Excel, pandas"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Information systems student",
+    "career_goal": "A data analyst internship.",
+    "education": "B.S. Information Systems, Example UMBC College",
+    "expected_graduation": "2027-05",
+    "skills": [
+     "SQL",
+     "Python",
+     "Tableau",
+     "Microsoft Excel",
+     "pandas"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Internship"
+    ],
+    "experience_level": "student",
+    "preferred_locations": [
+     "Washington, DC",
+     "Baltimore, MD"
+    ],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Data analysis"
+    ],
+    "preference_modes": {
+     "employment_types": "only"
+    }
+   }
+  },
+  {
+   "id": "HC30",
+   "group": "returning",
+   "area": "sales",
+   "persona": "Sales representative for six years (2014-2020), then a career break; wants remote sales or customer success work, full-time or part-time (onsite or hybrid costs 1).",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate HC30",
+     "lines": [
+      "Sales representative"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Sales Representative, Example Office Supplies Company, Mar 2014 - Feb 2020",
+      "- Managed 120 business accounts and grew B2B sales 15% a year",
+      "- Negotiated renewals and kept account notes in Salesforce",
+      "Career break, Mar 2020 - Present"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Sales, Customer relationship management, Salesforce, Negotiation, Account management, B2B sales"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Sales representative",
+    "career_goal": "A remote sales or customer success role.",
+    "education": "",
+    "expected_graduation": "",
+    "skills": [
+     "Sales",
+     "Customer relationship management",
+     "Salesforce",
+     "Negotiation",
+     "Account management",
+     "B2B sales"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time",
+     "Part-time"
+    ],
+    "experience_level": "mid",
+    "preferred_locations": [],
+    "work_arrangements": [
+     "Remote"
+    ],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Sales",
+     "Customer service"
+    ],
+    "preference_modes": {}
+   }
+  }
+ ]
+}

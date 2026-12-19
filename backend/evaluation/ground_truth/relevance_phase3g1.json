@@ -1,0 +1,4871 @@
+{
+ "_about": "Hand-written Phase 3G.1 judgments for 30 synthetic candidates x 100 synthetic jobs, written before any Phase 3G.1 matching change and before any comparison. 'qualification' is the hand fit grade Q (0-3, preferences ignored; jobs not listed are 0); 'preference_judgments' records each preference difference with the persona's stated cost (the largest cost of the pair's differences, not one point per difference); 'grades' is G = 0 for strict or excluded pairs, otherwise max(0, Q - cost). 'job_labels' are the hand-labelled requirements of each posting; 'candidate_labels' the skills each candidate really shows or lists. Rules: phase3g1_relevance_guide.md. Same author as the rules and the ranking code - not independent.",
+ "splits": {
+  "dev": [
+   "HC01",
+   "HC02",
+   "HC03",
+   "HC04",
+   "HC05",
+   "HC06",
+   "HC07",
+   "HC08",
+   "HC09",
+   "HC10",
+   "HC11",
+   "HC12",
+   "HC13",
+   "HC14",
+   "HC15",
+   "HC16",
+   "HC17",
+   "HC18"
+  ],
+  "heldout": [
+   "HC19",
+   "HC20",
+   "HC21",
+   "HC22",
+   "HC23",
+   "HC24",
+   "HC25",
+   "HC26",
+   "HC27",
+   "HC28",
+   "HC29",
+   "HC30"
+  ]
+ },
+ "qualification": {
+  "HC01": {
+   "HJ003": 3,
+   "HJ006": 3,
+   "HJ001": 2,
+   "HJ002": 2,
+   "HJ005": 2,
+   "HJ008": 2,
+   "HJ012": 2,
+   "HJ017": 2,
+   "HJ021": 2,
+   "HJ044": 2,
+   "HJ047": 2,
+   "HJ095": 2,
+   "HJ096": 2,
+   "HJ016": 1,
+   "HJ051": 1,
+   "HJ053": 1,
+   "HJ064": 1
+  },
+  "HC02": {
+   "HJ024": 3,
+   "HJ025": 2,
+   "HJ028": 2,
+   "HJ030": 2,
+   "HJ032": 2,
+   "HJ100": 2,
+   "HJ026": 1,
+   "HJ027": 1,
+   "HJ029": 1
+  },
+  "HC03": {
+   "HJ010": 3,
+   "HJ011": 3,
+   "HJ015": 3,
+   "HJ097": 3,
+   "HJ012": 2,
+   "HJ013": 2,
+   "HJ014": 2,
+   "HJ016": 2,
+   "HJ054": 2,
+   "HJ051": 1,
+   "HJ052": 1,
+   "HJ061": 1,
+   "HJ063": 1,
+   "HJ078": 1
+  },
+  "HC04": {
+   "HJ033": 3,
+   "HJ037": 2,
+   "HJ039": 2,
+   "HJ041": 2,
+   "HJ018": 1,
+   "HJ034": 1,
+   "HJ035": 1,
+   "HJ036": 1,
+   "HJ040": 1,
+   "HJ098": 1
+  },
+  "HC05": {
+   "HJ046": 3,
+   "HJ042": 2,
+   "HJ057": 2,
+   "HJ043": 1,
+   "HJ044": 1,
+   "HJ045": 1,
+   "HJ047": 1,
+   "HJ055": 1,
+   "HJ056": 1,
+   "HJ060": 1,
+   "HJ099": 1
+  },
+  "HC06": {
+   "HJ073": 3,
+   "HJ074": 3,
+   "HJ079": 3,
+   "HJ076": 2,
+   "HJ077": 2,
+   "HJ078": 2,
+   "HJ081": 1,
+   "HJ085": 1
+  },
+  "HC07": {
+   "HJ082": 3,
+   "HJ075": 2,
+   "HJ081": 2,
+   "HJ084": 1,
+   "HJ091": 1
+  },
+  "HC08": {
+   "HJ003": 2,
+   "HJ096": 2,
+   "HJ001": 1,
+   "HJ002": 1,
+   "HJ005": 1,
+   "HJ006": 1,
+   "HJ095": 1
+  },
+  "HC09": {
+   "HJ024": 2,
+   "HJ100": 2,
+   "HJ025": 1,
+   "HJ026": 1,
+   "HJ027": 1,
+   "HJ029": 1,
+   "HJ030": 1,
+   "HJ032": 1
+  },
+  "HC10": {
+   "HJ061": 3,
+   "HJ062": 3,
+   "HJ063": 3,
+   "HJ066": 3,
+   "HJ036": 2,
+   "HJ064": 2,
+   "HJ001": 1,
+   "HJ003": 1,
+   "HJ012": 1,
+   "HJ065": 1,
+   "HJ095": 1
+  },
+  "HC11": {
+   "HJ049": 3,
+   "HJ013": 2,
+   "HJ019": 2,
+   "HJ020": 2,
+   "HJ052": 2,
+   "HJ018": 1,
+   "HJ029": 1,
+   "HJ053": 1,
+   "HJ088": 1,
+   "HJ092": 1
+  },
+  "HC12": {
+   "HJ067": 3,
+   "HJ070": 3,
+   "HJ019": 2,
+   "HJ022": 2,
+   "HJ069": 2,
+   "HJ071": 2,
+   "HJ018": 1,
+   "HJ023": 1,
+   "HJ068": 1
+  },
+  "HC13": {
+   "HJ029": 3,
+   "HJ088": 2,
+   "HJ089": 2,
+   "HJ020": 1,
+   "HJ024": 1,
+   "HJ027": 1,
+   "HJ069": 1,
+   "HJ092": 1
+  },
+  "HC14": {
+   "HJ087": 3,
+   "HJ090": 2,
+   "HJ059": 1,
+   "HJ088": 1,
+   "HJ091": 1,
+   "HJ094": 1
+  },
+  "HC15": {
+   "HJ001": 3,
+   "HJ002": 3,
+   "HJ007": 3,
+   "HJ095": 3,
+   "HJ003": 2,
+   "HJ004": 2,
+   "HJ008": 2,
+   "HJ066": 2,
+   "HJ019": 1,
+   "HJ034": 1,
+   "HJ065": 1,
+   "HJ096": 1
+  },
+  "HC16": {
+   "HJ073": 2,
+   "HJ074": 2,
+   "HJ077": 2,
+   "HJ078": 2,
+   "HJ079": 2,
+   "HJ001": 1,
+   "HJ002": 1,
+   "HJ095": 1
+  },
+  "HC17": {
+   "HJ050": 3,
+   "HJ054": 2,
+   "HJ013": 1,
+   "HJ049": 1,
+   "HJ052": 1
+  },
+  "HC18": {
+   "HJ087": 3,
+   "HJ090": 2,
+   "HJ094": 2,
+   "HJ055": 1,
+   "HJ059": 1,
+   "HJ091": 1
+  },
+  "HC19": {
+   "HJ034": 3,
+   "HJ038": 3,
+   "HJ035": 2,
+   "HJ098": 2,
+   "HJ017": 1,
+   "HJ021": 1,
+   "HJ044": 1
+  },
+  "HC20": {
+   "HJ047": 3,
+   "HJ042": 2,
+   "HJ043": 2,
+   "HJ046": 2,
+   "HJ044": 1,
+   "HJ045": 1,
+   "HJ099": 1
+  },
+  "HC21": {
+   "HJ034": 2,
+   "HJ035": 2,
+   "HJ036": 2,
+   "HJ098": 2,
+   "HJ010": 1,
+   "HJ040": 1
+  },
+  "HC22": {
+   "HJ025": 3,
+   "HJ028": 2,
+   "HJ030": 2,
+   "HJ032": 2,
+   "HJ024": 1,
+   "HJ027": 1,
+   "HJ029": 1,
+   "HJ100": 1
+  },
+  "HC23": {
+   "HJ019": 2,
+   "HJ001": 1,
+   "HJ005": 1,
+   "HJ018": 1,
+   "HJ020": 1,
+   "HJ021": 1,
+   "HJ072": 1,
+   "HJ095": 1
+  },
+  "HC24": {
+   "HJ081": 2,
+   "HJ085": 2,
+   "HJ073": 1,
+   "HJ074": 1,
+   "HJ083": 1,
+   "HJ084": 1
+  },
+  "HC25": {
+   "HJ055": 3,
+   "HJ056": 3,
+   "HJ057": 2,
+   "HJ060": 2,
+   "HJ046": 1,
+   "HJ058": 1
+  },
+  "HC26": {
+   "HJ001": 3,
+   "HJ002": 3,
+   "HJ010": 3,
+   "HJ015": 3,
+   "HJ095": 3,
+   "HJ005": 2,
+   "HJ008": 2,
+   "HJ011": 2,
+   "HJ012": 2,
+   "HJ013": 2,
+   "HJ097": 2,
+   "HJ004": 1,
+   "HJ014": 1
+  },
+  "HC27": {
+   "HJ061": 2,
+   "HJ063": 2,
+   "HJ065": 2,
+   "HJ062": 1,
+   "HJ064": 1,
+   "HJ066": 1
+  },
+  "HC28": {
+   "HJ081": 3,
+   "HJ085": 3,
+   "HJ083": 2,
+   "HJ073": 1,
+   "HJ074": 1,
+   "HJ084": 1
+  },
+  "HC29": {
+   "HJ092": 3,
+   "HJ021": 1,
+   "HJ088": 1,
+   "HJ089": 1,
+   "HJ091": 1
+  },
+  "HC30": {
+   "HJ050": 3,
+   "HJ013": 2,
+   "HJ049": 2,
+   "HJ052": 2,
+   "HJ054": 2,
+   "HJ011": 1
+  }
+ },
+ "preference_judgments": {
+  "HC01": {
+   "HJ001": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 0,
+    "why": "employment: Full-time - breaks a strict filter",
+    "strict": true
+   },
+   "HJ002": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 0,
+    "why": "employment: Full-time - breaks a strict filter",
+    "strict": true
+   },
+   "HJ005": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 0,
+    "why": "employment: Contract - breaks a strict filter",
+    "strict": true
+   },
+   "HJ008": {
+    "conflicts": [
+     "place",
+     "employment"
+    ],
+    "effect": 0,
+    "why": "place: Columbia, MD; employment: Full-time - breaks a strict filter",
+    "strict": true
+   },
+   "HJ012": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 1,
+    "why": "place: Columbia, MD - persona cost 1"
+   },
+   "HJ095": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 0,
+    "why": "employment: Full-time - breaks a strict filter",
+    "strict": true
+   },
+   "HJ096": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 1,
+    "why": "place: Columbia, MD - persona cost 1"
+   },
+   "HJ053": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 1,
+    "why": "place: Washington, DC - persona cost 1"
+   }
+  },
+  "HC02": {
+   "HJ028": {
+    "conflicts": [
+     "place",
+     "employment"
+    ],
+    "effect": 1,
+    "why": "place: New York, NY; employment: Contract - persona cost 1"
+   },
+   "HJ032": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 1,
+    "why": "employment: Part-time - persona cost 1"
+   },
+   "HJ100": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 1,
+    "why": "employment: Part-time - persona cost 1"
+   },
+   "HJ026": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 1,
+    "why": "employment: Internship - persona cost 1"
+   },
+   "HJ027": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 1,
+    "why": "place: Arlington, VA - persona cost 1"
+   },
+   "HJ029": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 1,
+    "why": "place: Philadelphia, PA - persona cost 1"
+   }
+  },
+  "HC03": {
+   "HJ012": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 0,
+    "why": "employment: Part-time - breaks a strict filter",
+    "strict": true
+   },
+   "HJ013": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 1,
+    "why": "place: New York, NY - persona cost 1"
+   },
+   "HJ016": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 0,
+    "why": "employment: Part-time - breaks a strict filter",
+    "strict": true
+   },
+   "HJ051": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 0,
+    "why": "employment: Part-time - breaks a strict filter",
+    "strict": true
+   },
+   "HJ052": {
+    "conflicts": [
+     "excluded"
+    ],
+    "effect": 0,
+    "why": "excluded: commission - breaks a strict filter",
+    "strict": true
+   },
+   "HJ063": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 1,
+    "why": "place: Philadelphia, PA - persona cost 1"
+   }
+  },
+  "HC04": {
+   "HJ037": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 2,
+    "why": "place: Washington, DC - persona cost 2"
+   },
+   "HJ041": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 2,
+    "why": "place: Richmond, VA - persona cost 2"
+   },
+   "HJ018": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 2,
+    "why": "place: Philadelphia, PA - persona cost 2"
+   },
+   "HJ034": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 1,
+    "why": "employment: Part-time - persona cost 1"
+   }
+  },
+  "HC05": {
+   "HJ057": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 1,
+    "why": "place: Philadelphia, PA - persona cost 1"
+   },
+   "HJ043": {
+    "conflicts": [
+     "arrangement"
+    ],
+    "effect": 1,
+    "why": "arrangement: Remote - persona cost 1"
+   },
+   "HJ044": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 1,
+    "why": "employment: Internship - persona cost 1"
+   },
+   "HJ045": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 1,
+    "why": "place: Philadelphia, PA - persona cost 1"
+   },
+   "HJ047": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 1,
+    "why": "employment: Part-time - persona cost 1"
+   },
+   "HJ056": {
+    "conflicts": [
+     "arrangement",
+     "employment"
+    ],
+    "effect": 1,
+    "why": "arrangement: Remote; employment: Part-time - persona cost 1"
+   }
+  },
+  "HC06": {
+   "HJ076": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 2,
+    "why": "place: Richmond, VA - persona cost 2"
+   },
+   "HJ077": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 1,
+    "why": "employment: Part-time - persona cost 1"
+   },
+   "HJ085": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 2,
+    "why": "place: Philadelphia, PA - persona cost 2"
+   }
+  },
+  "HC07": {
+   "HJ075": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 1,
+    "why": "place: Philadelphia, PA - persona cost 1"
+   },
+   "HJ081": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 0,
+    "why": "employment: Full-time - breaks a strict filter",
+    "strict": true
+   },
+   "HJ084": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 0,
+    "why": "employment: Full-time - breaks a strict filter",
+    "strict": true
+   }
+  },
+  "HC08": {
+   "HJ005": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 1,
+    "why": "employment: Contract - persona cost 1"
+   },
+   "HJ006": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 1,
+    "why": "employment: Internship - persona cost 1"
+   }
+  },
+  "HC09": {
+   "HJ100": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 1,
+    "why": "employment: Part-time - persona cost 1"
+   },
+   "HJ026": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 1,
+    "why": "employment: Internship - persona cost 1"
+   },
+   "HJ027": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 1,
+    "why": "place: Arlington, VA - persona cost 1"
+   },
+   "HJ029": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 1,
+    "why": "place: Philadelphia, PA - persona cost 1"
+   },
+   "HJ032": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 1,
+    "why": "employment: Part-time - persona cost 1"
+   }
+  },
+  "HC10": {
+   "HJ063": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 2,
+    "why": "place: Philadelphia, PA - persona cost 2"
+   },
+   "HJ064": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 1,
+    "why": "employment: Part-time - persona cost 1"
+   },
+   "HJ003": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 1,
+    "why": "employment: Part-time - persona cost 1"
+   },
+   "HJ012": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 1,
+    "why": "employment: Part-time - persona cost 1"
+   }
+  },
+  "HC11": {
+   "HJ049": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 1,
+    "why": "place: New York, NY - persona cost 1"
+   },
+   "HJ013": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 1,
+    "why": "place: New York, NY - persona cost 1"
+   },
+   "HJ020": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 1,
+    "why": "place: Richmond, VA - persona cost 1"
+   },
+   "HJ052": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 1,
+    "why": "place: Columbia, MD - persona cost 1"
+   },
+   "HJ018": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 1,
+    "why": "place: Philadelphia, PA - persona cost 1"
+   },
+   "HJ029": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 1,
+    "why": "place: Philadelphia, PA - persona cost 1"
+   },
+   "HJ053": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 1,
+    "why": "employment: Internship - persona cost 1"
+   },
+   "HJ088": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 1,
+    "why": "place: Philadelphia, PA - persona cost 1"
+   },
+   "HJ092": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 1,
+    "why": "employment: Internship - persona cost 1"
+   }
+  },
+  "HC12": {
+   "HJ019": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 2,
+    "why": "place: Washington, DC - persona cost 2"
+   },
+   "HJ069": {
+    "conflicts": [
+     "place",
+     "arrangement"
+    ],
+    "effect": 2,
+    "why": "place: Philadelphia, PA; arrangement: Hybrid - persona cost 2"
+   },
+   "HJ071": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 2,
+    "why": "place: Washington, DC - persona cost 2"
+   },
+   "HJ018": {
+    "conflicts": [
+     "place",
+     "arrangement"
+    ],
+    "effect": 2,
+    "why": "place: Philadelphia, PA; arrangement: Hybrid - persona cost 2"
+   }
+  },
+  "HC13": {
+   "HJ020": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 1,
+    "why": "place: Richmond, VA - persona cost 1"
+   },
+   "HJ024": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 1,
+    "why": "place: Baltimore, MD - persona cost 1"
+   },
+   "HJ027": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 1,
+    "why": "place: Arlington, VA - persona cost 1"
+   },
+   "HJ092": {
+    "conflicts": [
+     "place",
+     "employment"
+    ],
+    "effect": 1,
+    "why": "place: Washington, DC; employment: Internship - persona cost 1"
+   }
+  },
+  "HC14": {
+   "HJ059": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 0,
+    "why": "employment: Part-time - breaks a strict filter",
+    "strict": true
+   },
+   "HJ088": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 1,
+    "why": "place: Philadelphia, PA - persona cost 1"
+   },
+   "HJ091": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 0,
+    "why": "employment: Internship - breaks a strict filter",
+    "strict": true
+   },
+   "HJ094": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 0,
+    "why": "employment: Part-time - breaks a strict filter",
+    "strict": true
+   }
+  },
+  "HC15": {
+   "HJ004": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 1,
+    "why": "place: Washington, DC - persona cost 1"
+   },
+   "HJ019": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 1,
+    "why": "place: Washington, DC - persona cost 1"
+   }
+  },
+  "HC16": {
+   "HJ077": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 1,
+    "why": "employment: Part-time - persona cost 1"
+   }
+  },
+  "HC17": {
+   "HJ052": {
+    "conflicts": [
+     "place",
+     "arrangement"
+    ],
+    "effect": 1,
+    "why": "place: Columbia, MD; arrangement: Onsite - persona cost 1"
+   }
+  },
+  "HC18": {
+   "HJ094": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 1,
+    "why": "employment: Part-time - persona cost 1"
+   },
+   "HJ059": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 1,
+    "why": "employment: Part-time - persona cost 1"
+   },
+   "HJ091": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 1,
+    "why": "employment: Internship - persona cost 1"
+   }
+  },
+  "HC19": {
+   "HJ038": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 1,
+    "why": "place: Philadelphia, PA - persona cost 1"
+   },
+   "HJ035": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 0,
+    "why": "employment: Full-time - breaks a strict filter",
+    "strict": true
+   },
+   "HJ098": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 0,
+    "why": "employment: Full-time - breaks a strict filter",
+    "strict": true
+   }
+  },
+  "HC20": {
+   "HJ047": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 1,
+    "why": "employment: Part-time - persona cost 1"
+   },
+   "HJ043": {
+    "conflicts": [
+     "arrangement"
+    ],
+    "effect": 1,
+    "why": "arrangement: Remote - persona cost 1"
+   },
+   "HJ044": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 1,
+    "why": "employment: Internship - persona cost 1"
+   },
+   "HJ045": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 1,
+    "why": "place: Philadelphia, PA - persona cost 1"
+   }
+  },
+  "HC21": {},
+  "HC22": {
+   "HJ028": {
+    "conflicts": [
+     "arrangement",
+     "employment"
+    ],
+    "effect": 0,
+    "why": "arrangement: Hybrid; employment: Contract - breaks a strict filter",
+    "strict": true
+   },
+   "HJ032": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 1,
+    "why": "employment: Part-time - persona cost 1"
+   },
+   "HJ024": {
+    "conflicts": [
+     "arrangement"
+    ],
+    "effect": 0,
+    "why": "arrangement: Hybrid - breaks a strict filter",
+    "strict": true
+   },
+   "HJ027": {
+    "conflicts": [
+     "arrangement"
+    ],
+    "effect": 0,
+    "why": "arrangement: Hybrid - breaks a strict filter",
+    "strict": true
+   },
+   "HJ029": {
+    "conflicts": [
+     "arrangement"
+    ],
+    "effect": 0,
+    "why": "arrangement: Hybrid - breaks a strict filter",
+    "strict": true
+   },
+   "HJ100": {
+    "conflicts": [
+     "arrangement",
+     "employment"
+    ],
+    "effect": 0,
+    "why": "arrangement: Onsite; employment: Part-time - breaks a strict filter",
+    "strict": true
+   }
+  },
+  "HC23": {},
+  "HC24": {
+   "HJ085": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 1,
+    "why": "place: Philadelphia, PA - persona cost 1"
+   },
+   "HJ083": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 1,
+    "why": "place: Richmond, VA - persona cost 1"
+   }
+  },
+  "HC25": {
+   "HJ057": {
+    "conflicts": [
+     "place",
+     "arrangement"
+    ],
+    "effect": 1,
+    "why": "place: Philadelphia, PA; arrangement: Hybrid - persona cost 1"
+   },
+   "HJ046": {
+    "conflicts": [
+     "arrangement"
+    ],
+    "effect": 1,
+    "why": "arrangement: Hybrid - persona cost 1"
+   }
+  },
+  "HC26": {
+   "HJ005": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 1,
+    "why": "employment: Contract - persona cost 1"
+   },
+   "HJ012": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 1,
+    "why": "employment: Part-time - persona cost 1"
+   },
+   "HJ013": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 1,
+    "why": "place: New York, NY - persona cost 1"
+   },
+   "HJ004": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 1,
+    "why": "place: Washington, DC - persona cost 1"
+   }
+  },
+  "HC27": {
+   "HJ063": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 2,
+    "why": "place: Philadelphia, PA - persona cost 2"
+   },
+   "HJ062": {
+    "conflicts": [
+     "arrangement"
+    ],
+    "effect": 1,
+    "why": "arrangement: Remote - persona cost 1"
+   },
+   "HJ064": {
+    "conflicts": [
+     "employment"
+    ],
+    "effect": 1,
+    "why": "employment: Part-time - persona cost 1"
+   }
+  },
+  "HC28": {
+   "HJ085": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 2,
+    "why": "place: Philadelphia, PA - persona cost 2"
+   },
+   "HJ083": {
+    "conflicts": [
+     "place"
+    ],
+    "effect": 2,
+    "why": "place: Richmond, VA - persona cost 2"
+   },
+   "HJ084": {
+    "conflicts": [
+     "arrangement"
+    ],
+    "effect": 1,
+    "why": "arrangement: Remote - persona cost 1"
+   }
+  },
+  "HC29": {
+   "HJ088": {
+    "conflicts": [
+     "place",
+     "employment"
+    ],
+    "effect": 0,
+    "why": "place: Philadelphia, PA; employment: Full-time - breaks a strict filter",
+    "strict": true
+   },
+   "HJ089": {
+    "conflicts": [
+     "place",
+     "employment"
+    ],
+    "effect": 0,
+    "why": "place: Philadelphia, PA; employment: Full-time - breaks a strict filter",
+    "strict": true
+   }
+  },
+  "HC30": {
+   "HJ013": {
+    "conflicts": [
+     "arrangement"
+    ],
+    "effect": 1,
+    "why": "arrangement: Hybrid - persona cost 1"
+   },
+   "HJ049": {
+    "conflicts": [
+     "arrangement"
+    ],
+    "effect": 1,
+    "why": "arrangement: Hybrid - persona cost 1"
+   },
+   "HJ052": {
+    "conflicts": [
+     "arrangement"
+    ],
+    "effect": 1,
+    "why": "arrangement: Onsite - persona cost 1"
+   }
+  }
+ },
+ "grades": {
+  "HC01": {
+   "3": [
+    "HJ003",
+    "HJ006"
+   ],
+   "2": [
+    "HJ017",
+    "HJ021",
+    "HJ044",
+    "HJ047"
+   ],
+   "1": [
+    "HJ012",
+    "HJ016",
+    "HJ051",
+    "HJ064",
+    "HJ096"
+   ]
+  },
+  "HC02": {
+   "3": [
+    "HJ024"
+   ],
+   "2": [
+    "HJ025",
+    "HJ030"
+   ],
+   "1": [
+    "HJ028",
+    "HJ032",
+    "HJ100"
+   ]
+  },
+  "HC03": {
+   "3": [
+    "HJ010",
+    "HJ011",
+    "HJ015",
+    "HJ097"
+   ],
+   "2": [
+    "HJ014",
+    "HJ054"
+   ],
+   "1": [
+    "HJ013",
+    "HJ061",
+    "HJ078"
+   ]
+  },
+  "HC04": {
+   "3": [
+    "HJ033"
+   ],
+   "2": [
+    "HJ039"
+   ],
+   "1": [
+    "HJ035",
+    "HJ036",
+    "HJ040",
+    "HJ098"
+   ]
+  },
+  "HC05": {
+   "3": [
+    "HJ046"
+   ],
+   "2": [
+    "HJ042"
+   ],
+   "1": [
+    "HJ055",
+    "HJ057",
+    "HJ060",
+    "HJ099"
+   ]
+  },
+  "HC06": {
+   "3": [
+    "HJ073",
+    "HJ074",
+    "HJ079"
+   ],
+   "2": [
+    "HJ078"
+   ],
+   "1": [
+    "HJ077",
+    "HJ081"
+   ]
+  },
+  "HC07": {
+   "3": [
+    "HJ082"
+   ],
+   "1": [
+    "HJ075",
+    "HJ091"
+   ]
+  },
+  "HC08": {
+   "2": [
+    "HJ003",
+    "HJ096"
+   ],
+   "1": [
+    "HJ001",
+    "HJ002",
+    "HJ095"
+   ]
+  },
+  "HC09": {
+   "2": [
+    "HJ024"
+   ],
+   "1": [
+    "HJ025",
+    "HJ030",
+    "HJ100"
+   ]
+  },
+  "HC10": {
+   "3": [
+    "HJ061",
+    "HJ062",
+    "HJ066"
+   ],
+   "2": [
+    "HJ036"
+   ],
+   "1": [
+    "HJ001",
+    "HJ063",
+    "HJ064",
+    "HJ065",
+    "HJ095"
+   ]
+  },
+  "HC11": {
+   "2": [
+    "HJ019",
+    "HJ049"
+   ],
+   "1": [
+    "HJ013",
+    "HJ020",
+    "HJ052"
+   ]
+  },
+  "HC12": {
+   "3": [
+    "HJ067",
+    "HJ070"
+   ],
+   "2": [
+    "HJ022"
+   ],
+   "1": [
+    "HJ023",
+    "HJ068"
+   ]
+  },
+  "HC13": {
+   "3": [
+    "HJ029"
+   ],
+   "2": [
+    "HJ088",
+    "HJ089"
+   ],
+   "1": [
+    "HJ069"
+   ]
+  },
+  "HC14": {
+   "3": [
+    "HJ087"
+   ],
+   "2": [
+    "HJ090"
+   ]
+  },
+  "HC15": {
+   "3": [
+    "HJ001",
+    "HJ002",
+    "HJ007",
+    "HJ095"
+   ],
+   "2": [
+    "HJ003",
+    "HJ008",
+    "HJ066"
+   ],
+   "1": [
+    "HJ004",
+    "HJ034",
+    "HJ065",
+    "HJ096"
+   ]
+  },
+  "HC16": {
+   "2": [
+    "HJ073",
+    "HJ074",
+    "HJ078",
+    "HJ079"
+   ],
+   "1": [
+    "HJ001",
+    "HJ002",
+    "HJ077",
+    "HJ095"
+   ]
+  },
+  "HC17": {
+   "3": [
+    "HJ050"
+   ],
+   "2": [
+    "HJ054"
+   ],
+   "1": [
+    "HJ013",
+    "HJ049"
+   ]
+  },
+  "HC18": {
+   "3": [
+    "HJ087"
+   ],
+   "2": [
+    "HJ090"
+   ],
+   "1": [
+    "HJ055",
+    "HJ094"
+   ]
+  },
+  "HC19": {
+   "3": [
+    "HJ034"
+   ],
+   "2": [
+    "HJ038"
+   ],
+   "1": [
+    "HJ017",
+    "HJ021",
+    "HJ044"
+   ]
+  },
+  "HC20": {
+   "2": [
+    "HJ042",
+    "HJ046",
+    "HJ047"
+   ],
+   "1": [
+    "HJ043",
+    "HJ099"
+   ]
+  },
+  "HC21": {
+   "2": [
+    "HJ034",
+    "HJ035",
+    "HJ036",
+    "HJ098"
+   ],
+   "1": [
+    "HJ010",
+    "HJ040"
+   ]
+  },
+  "HC22": {
+   "3": [
+    "HJ025"
+   ],
+   "2": [
+    "HJ030"
+   ],
+   "1": [
+    "HJ032"
+   ]
+  },
+  "HC23": {
+   "2": [
+    "HJ019"
+   ],
+   "1": [
+    "HJ001",
+    "HJ005",
+    "HJ018",
+    "HJ020",
+    "HJ021",
+    "HJ072",
+    "HJ095"
+   ]
+  },
+  "HC24": {
+   "2": [
+    "HJ081"
+   ],
+   "1": [
+    "HJ073",
+    "HJ074",
+    "HJ084",
+    "HJ085"
+   ]
+  },
+  "HC25": {
+   "3": [
+    "HJ055",
+    "HJ056"
+   ],
+   "2": [
+    "HJ060"
+   ],
+   "1": [
+    "HJ057",
+    "HJ058"
+   ]
+  },
+  "HC26": {
+   "3": [
+    "HJ001",
+    "HJ002",
+    "HJ010",
+    "HJ015",
+    "HJ095"
+   ],
+   "2": [
+    "HJ008",
+    "HJ011",
+    "HJ097"
+   ],
+   "1": [
+    "HJ005",
+    "HJ012",
+    "HJ013",
+    "HJ014"
+   ]
+  },
+  "HC27": {
+   "2": [
+    "HJ061",
+    "HJ065"
+   ],
+   "1": [
+    "HJ066"
+   ]
+  },
+  "HC28": {
+   "3": [
+    "HJ081"
+   ],
+   "1": [
+    "HJ073",
+    "HJ074",
+    "HJ085"
+   ]
+  },
+  "HC29": {
+   "3": [
+    "HJ092"
+   ],
+   "1": [
+    "HJ021",
+    "HJ091"
+   ]
+  },
+  "HC30": {
+   "3": [
+    "HJ050"
+   ],
+   "2": [
+    "HJ054"
+   ],
+   "1": [
+    "HJ011",
+    "HJ013",
+    "HJ049",
+    "HJ052"
+   ]
+  }
+ },
+ "relevant_count": {
+  "HC01": 6,
+  "HC02": 3,
+  "HC03": 6,
+  "HC04": 2,
+  "HC05": 2,
+  "HC06": 4,
+  "HC07": 1,
+  "HC08": 2,
+  "HC09": 1,
+  "HC10": 4,
+  "HC11": 2,
+  "HC12": 3,
+  "HC13": 3,
+  "HC14": 2,
+  "HC15": 7,
+  "HC16": 4,
+  "HC17": 2,
+  "HC18": 2,
+  "HC19": 2,
+  "HC20": 3,
+  "HC21": 4,
+  "HC22": 2,
+  "HC23": 1,
+  "HC24": 1,
+  "HC25": 3,
+  "HC26": 8,
+  "HC27": 2,
+  "HC28": 1,
+  "HC29": 1,
+  "HC30": 2
+ },
+ "strict_violations": {
+  "HC01": [
+   "HJ001",
+   "HJ002",
+   "HJ004",
+   "HJ005",
+   "HJ007",
+   "HJ008",
+   "HJ009",
+   "HJ010",
+   "HJ011",
+   "HJ013",
+   "HJ014",
+   "HJ015",
+   "HJ018",
+   "HJ019",
+   "HJ020",
+   "HJ022",
+   "HJ023",
+   "HJ024",
+   "HJ025",
+   "HJ027",
+   "HJ028",
+   "HJ029",
+   "HJ030",
+   "HJ031",
+   "HJ033",
+   "HJ035",
+   "HJ036",
+   "HJ037",
+   "HJ039",
+   "HJ040",
+   "HJ041",
+   "HJ042",
+   "HJ043",
+   "HJ045",
+   "HJ046",
+   "HJ048",
+   "HJ049",
+   "HJ050",
+   "HJ052",
+   "HJ054",
+   "HJ055",
+   "HJ057",
+   "HJ058",
+   "HJ060",
+   "HJ061",
+   "HJ062",
+   "HJ063",
+   "HJ065",
+   "HJ066",
+   "HJ067",
+   "HJ068",
+   "HJ069",
+   "HJ070",
+   "HJ071",
+   "HJ073",
+   "HJ074",
+   "HJ076",
+   "HJ078",
+   "HJ079",
+   "HJ080",
+   "HJ081",
+   "HJ083",
+   "HJ084",
+   "HJ085",
+   "HJ086",
+   "HJ087",
+   "HJ088",
+   "HJ089",
+   "HJ090",
+   "HJ093",
+   "HJ095",
+   "HJ097",
+   "HJ098",
+   "HJ099"
+  ],
+  "HC03": [
+   "HJ003",
+   "HJ005",
+   "HJ006",
+   "HJ012",
+   "HJ016",
+   "HJ017",
+   "HJ021",
+   "HJ026",
+   "HJ028",
+   "HJ032",
+   "HJ034",
+   "HJ038",
+   "HJ044",
+   "HJ047",
+   "HJ051",
+   "HJ052",
+   "HJ053",
+   "HJ056",
+   "HJ059",
+   "HJ064",
+   "HJ072",
+   "HJ075",
+   "HJ077",
+   "HJ082",
+   "HJ091",
+   "HJ092",
+   "HJ094",
+   "HJ096",
+   "HJ100"
+  ],
+  "HC07": [
+   "HJ001",
+   "HJ002",
+   "HJ003",
+   "HJ004",
+   "HJ005",
+   "HJ007",
+   "HJ008",
+   "HJ009",
+   "HJ010",
+   "HJ011",
+   "HJ012",
+   "HJ013",
+   "HJ014",
+   "HJ015",
+   "HJ016",
+   "HJ018",
+   "HJ019",
+   "HJ020",
+   "HJ022",
+   "HJ023",
+   "HJ024",
+   "HJ025",
+   "HJ027",
+   "HJ028",
+   "HJ029",
+   "HJ030",
+   "HJ031",
+   "HJ032",
+   "HJ033",
+   "HJ034",
+   "HJ035",
+   "HJ036",
+   "HJ037",
+   "HJ039",
+   "HJ040",
+   "HJ041",
+   "HJ042",
+   "HJ043",
+   "HJ045",
+   "HJ046",
+   "HJ047",
+   "HJ048",
+   "HJ049",
+   "HJ050",
+   "HJ051",
+   "HJ052",
+   "HJ054",
+   "HJ055",
+   "HJ056",
+   "HJ057",
+   "HJ058",
+   "HJ059",
+   "HJ060",
+   "HJ061",
+   "HJ062",
+   "HJ063",
+   "HJ064",
+   "HJ065",
+   "HJ066",
+   "HJ067",
+   "HJ068",
+   "HJ069",
+   "HJ070",
+   "HJ071",
+   "HJ073",
+   "HJ074",
+   "HJ076",
+   "HJ077",
+   "HJ078",
+   "HJ079",
+   "HJ080",
+   "HJ081",
+   "HJ083",
+   "HJ084",
+   "HJ085",
+   "HJ086",
+   "HJ087",
+   "HJ088",
+   "HJ089",
+   "HJ090",
+   "HJ093",
+   "HJ094",
+   "HJ095",
+   "HJ096",
+   "HJ097",
+   "HJ098",
+   "HJ099",
+   "HJ100"
+  ],
+  "HC14": [
+   "HJ003",
+   "HJ005",
+   "HJ006",
+   "HJ012",
+   "HJ016",
+   "HJ017",
+   "HJ021",
+   "HJ026",
+   "HJ028",
+   "HJ032",
+   "HJ034",
+   "HJ038",
+   "HJ044",
+   "HJ047",
+   "HJ051",
+   "HJ053",
+   "HJ056",
+   "HJ059",
+   "HJ064",
+   "HJ072",
+   "HJ075",
+   "HJ077",
+   "HJ082",
+   "HJ091",
+   "HJ092",
+   "HJ094",
+   "HJ096",
+   "HJ100"
+  ],
+  "HC19": [
+   "HJ001",
+   "HJ002",
+   "HJ004",
+   "HJ005",
+   "HJ007",
+   "HJ008",
+   "HJ009",
+   "HJ010",
+   "HJ011",
+   "HJ013",
+   "HJ014",
+   "HJ015",
+   "HJ018",
+   "HJ019",
+   "HJ020",
+   "HJ022",
+   "HJ023",
+   "HJ024",
+   "HJ025",
+   "HJ027",
+   "HJ028",
+   "HJ029",
+   "HJ030",
+   "HJ031",
+   "HJ033",
+   "HJ035",
+   "HJ036",
+   "HJ037",
+   "HJ039",
+   "HJ040",
+   "HJ041",
+   "HJ042",
+   "HJ043",
+   "HJ045",
+   "HJ046",
+   "HJ048",
+   "HJ049",
+   "HJ050",
+   "HJ052",
+   "HJ054",
+   "HJ055",
+   "HJ057",
+   "HJ058",
+   "HJ060",
+   "HJ061",
+   "HJ062",
+   "HJ063",
+   "HJ065",
+   "HJ066",
+   "HJ067",
+   "HJ068",
+   "HJ069",
+   "HJ070",
+   "HJ071",
+   "HJ073",
+   "HJ074",
+   "HJ076",
+   "HJ078",
+   "HJ079",
+   "HJ080",
+   "HJ081",
+   "HJ083",
+   "HJ084",
+   "HJ085",
+   "HJ086",
+   "HJ087",
+   "HJ088",
+   "HJ089",
+   "HJ090",
+   "HJ093",
+   "HJ095",
+   "HJ097",
+   "HJ098",
+   "HJ099"
+  ],
+  "HC22": [
+   "HJ001",
+   "HJ002",
+   "HJ003",
+   "HJ004",
+   "HJ006",
+   "HJ007",
+   "HJ008",
+   "HJ010",
+   "HJ012",
+   "HJ013",
+   "HJ014",
+   "HJ016",
+   "HJ017",
+   "HJ018",
+   "HJ019",
+   "HJ020",
+   "HJ021",
+   "HJ022",
+   "HJ023",
+   "HJ024",
+   "HJ026",
+   "HJ027",
+   "HJ028",
+   "HJ029",
+   "HJ031",
+   "HJ033",
+   "HJ034",
+   "HJ035",
+   "HJ036",
+   "HJ037",
+   "HJ038",
+   "HJ039",
+   "HJ040",
+   "HJ041",
+   "HJ042",
+   "HJ044",
+   "HJ045",
+   "HJ046",
+   "HJ047",
+   "HJ048",
+   "HJ049",
+   "HJ051",
+   "HJ052",
+   "HJ053",
+   "HJ055",
+   "HJ057",
+   "HJ058",
+   "HJ060",
+   "HJ061",
+   "HJ063",
+   "HJ064",
+   "HJ065",
+   "HJ066",
+   "HJ067",
+   "HJ068",
+   "HJ069",
+   "HJ070",
+   "HJ071",
+   "HJ072",
+   "HJ073",
+   "HJ074",
+   "HJ075",
+   "HJ076",
+   "HJ077",
+   "HJ080",
+   "HJ081",
+   "HJ082",
+   "HJ083",
+   "HJ085",
+   "HJ086",
+   "HJ087",
+   "HJ088",
+   "HJ089",
+   "HJ091",
+   "HJ092",
+   "HJ093",
+   "HJ094",
+   "HJ095",
+   "HJ096",
+   "HJ098",
+   "HJ099",
+   "HJ100"
+  ],
+  "HC29": [
+   "HJ001",
+   "HJ002",
+   "HJ003",
+   "HJ004",
+   "HJ005",
+   "HJ007",
+   "HJ008",
+   "HJ009",
+   "HJ010",
+   "HJ011",
+   "HJ012",
+   "HJ013",
+   "HJ014",
+   "HJ015",
+   "HJ016",
+   "HJ018",
+   "HJ019",
+   "HJ020",
+   "HJ022",
+   "HJ023",
+   "HJ024",
+   "HJ025",
+   "HJ027",
+   "HJ028",
+   "HJ029",
+   "HJ030",
+   "HJ031",
+   "HJ032",
+   "HJ033",
+   "HJ034",
+   "HJ035",
+   "HJ036",
+   "HJ037",
+   "HJ039",
+   "HJ040",
+   "HJ041",
+   "HJ042",
+   "HJ043",
+   "HJ045",
+   "HJ046",
+   "HJ047",
+   "HJ048",
+   "HJ049",
+   "HJ050",
+   "HJ051",
+   "HJ052",
+   "HJ054",
+   "HJ055",
+   "HJ056",
+   "HJ057",
+   "HJ058",
+   "HJ059",
+   "HJ060",
+   "HJ061",
+   "HJ062",
+   "HJ063",
+   "HJ064",
+   "HJ065",
+   "HJ066",
+   "HJ067",
+   "HJ068",
+   "HJ069",
+   "HJ070",
+   "HJ071",
+   "HJ073",
+   "HJ074",
+   "HJ076",
+   "HJ077",
+   "HJ078",
+   "HJ079",
+   "HJ080",
+   "HJ081",
+   "HJ083",
+   "HJ084",
+   "HJ085",
+   "HJ086",
+   "HJ087",
+   "HJ088",
+   "HJ089",
+   "HJ090",
+   "HJ093",
+   "HJ094",
+   "HJ095",
+   "HJ096",
+   "HJ097",
+   "HJ098",
+   "HJ099",
+   "HJ100"
+  ]
+ },
+ "job_facts": {
+  "HJ001": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "HJ002": {
+   "place": "Towson, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "HJ003": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Part-time"
+  },
+  "HJ004": {
+   "place": "Washington, DC",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "HJ005": {
+   "place": null,
+   "arrangement": "Remote",
+   "employment": "Contract"
+  },
+  "HJ006": {
+   "place": "Baltimore, MD",
+   "arrangement": "Hybrid",
+   "employment": "Internship"
+  },
+  "HJ007": {
+   "place": "Annapolis, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "HJ008": {
+   "place": "Columbia, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "HJ009": {
+   "place": null,
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "HJ010": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "HJ011": {
+   "place": null,
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "HJ012": {
+   "place": "Columbia, MD",
+   "arrangement": "Onsite",
+   "employment": "Part-time"
+  },
+  "HJ013": {
+   "place": "New York, NY",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "HJ014": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "HJ015": {
+   "place": null,
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "HJ016": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Part-time"
+  },
+  "HJ017": {
+   "place": "Towson, MD",
+   "arrangement": "Onsite",
+   "employment": "Internship"
+  },
+  "HJ018": {
+   "place": "Philadelphia, PA",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "HJ019": {
+   "place": "Washington, DC",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "HJ020": {
+   "place": "Richmond, VA",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "HJ021": {
+   "place": "Baltimore, MD",
+   "arrangement": "Hybrid",
+   "employment": "Internship"
+  },
+  "HJ022": {
+   "place": "Columbia, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "HJ023": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "HJ024": {
+   "place": "Baltimore, MD",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "HJ025": {
+   "place": null,
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "HJ026": {
+   "place": "Baltimore, MD",
+   "arrangement": "Hybrid",
+   "employment": "Internship"
+  },
+  "HJ027": {
+   "place": "Arlington, VA",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "HJ028": {
+   "place": "New York, NY",
+   "arrangement": "Hybrid",
+   "employment": "Contract"
+  },
+  "HJ029": {
+   "place": "Philadelphia, PA",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "HJ030": {
+   "place": null,
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "HJ031": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "HJ032": {
+   "place": null,
+   "arrangement": "Remote",
+   "employment": "Part-time"
+  },
+  "HJ033": {
+   "place": "Baltimore, MD",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "HJ034": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Part-time"
+  },
+  "HJ035": {
+   "place": "Columbia, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "HJ036": {
+   "place": "Towson, MD",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "HJ037": {
+   "place": "Washington, DC",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "HJ038": {
+   "place": "Philadelphia, PA",
+   "arrangement": "Hybrid",
+   "employment": "Internship"
+  },
+  "HJ039": {
+   "place": "Annapolis, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "HJ040": {
+   "place": "Baltimore, MD",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "HJ041": {
+   "place": "Richmond, VA",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "HJ042": {
+   "place": "Baltimore, MD",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "HJ043": {
+   "place": null,
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "HJ044": {
+   "place": "Towson, MD",
+   "arrangement": "Hybrid",
+   "employment": "Internship"
+  },
+  "HJ045": {
+   "place": "Philadelphia, PA",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "HJ046": {
+   "place": "Baltimore, MD",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "HJ047": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Part-time"
+  },
+  "HJ048": {
+   "place": "Washington, DC",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "HJ049": {
+   "place": "New York, NY",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "HJ050": {
+   "place": null,
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "HJ051": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Part-time"
+  },
+  "HJ052": {
+   "place": "Columbia, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "HJ053": {
+   "place": "Washington, DC",
+   "arrangement": "Hybrid",
+   "employment": "Internship"
+  },
+  "HJ054": {
+   "place": null,
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "HJ055": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "HJ056": {
+   "place": null,
+   "arrangement": "Remote",
+   "employment": "Part-time"
+  },
+  "HJ057": {
+   "place": "Philadelphia, PA",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "HJ058": {
+   "place": "Columbia, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "HJ059": {
+   "place": null,
+   "arrangement": "Remote",
+   "employment": "Part-time"
+  },
+  "HJ060": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "HJ061": {
+   "place": "Towson, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "HJ062": {
+   "place": null,
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "HJ063": {
+   "place": "Philadelphia, PA",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "HJ064": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Part-time"
+  },
+  "HJ065": {
+   "place": "Columbia, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "HJ066": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "HJ067": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "HJ068": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "HJ069": {
+   "place": "Philadelphia, PA",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "HJ070": {
+   "place": "Columbia, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "HJ071": {
+   "place": "Washington, DC",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "HJ072": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Internship"
+  },
+  "HJ073": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "HJ074": {
+   "place": "Columbia, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "HJ075": {
+   "place": "Philadelphia, PA",
+   "arrangement": "Onsite",
+   "employment": "Internship"
+  },
+  "HJ076": {
+   "place": "Richmond, VA",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "HJ077": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Part-time"
+  },
+  "HJ078": {
+   "place": null,
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "HJ079": {
+   "place": null,
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "HJ080": {
+   "place": "Washington, DC",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "HJ081": {
+   "place": "Columbia, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "HJ082": {
+   "place": "Annapolis, MD",
+   "arrangement": "Onsite",
+   "employment": "Internship"
+  },
+  "HJ083": {
+   "place": "Richmond, VA",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "HJ084": {
+   "place": null,
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "HJ085": {
+   "place": "Philadelphia, PA",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "HJ086": {
+   "place": "Columbia, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "HJ087": {
+   "place": "Baltimore, MD",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "HJ088": {
+   "place": "Philadelphia, PA",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "HJ089": {
+   "place": "Philadelphia, PA",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "HJ090": {
+   "place": null,
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "HJ091": {
+   "place": "Baltimore, MD",
+   "arrangement": "Hybrid",
+   "employment": "Internship"
+  },
+  "HJ092": {
+   "place": "Washington, DC",
+   "arrangement": "Hybrid",
+   "employment": "Internship"
+  },
+  "HJ093": {
+   "place": "New York, NY",
+   "arrangement": "Hybrid",
+   "employment": "Full-time"
+  },
+  "HJ094": {
+   "place": "Baltimore, MD",
+   "arrangement": "Hybrid",
+   "employment": "Part-time"
+  },
+  "HJ095": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "HJ096": {
+   "place": "Columbia, MD",
+   "arrangement": "Onsite",
+   "employment": "Part-time"
+  },
+  "HJ097": {
+   "place": null,
+   "arrangement": "Remote",
+   "employment": "Full-time"
+  },
+  "HJ098": {
+   "place": "Annapolis, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "HJ099": {
+   "place": "Columbia, MD",
+   "arrangement": "Onsite",
+   "employment": "Full-time"
+  },
+  "HJ100": {
+   "place": "Baltimore, MD",
+   "arrangement": "Onsite",
+   "employment": "Part-time"
+  }
+ },
+ "job_labels": {
+  "HJ001": {
+   "area": "administrative",
+   "level": "entry",
+   "required": [
+    [
+     "Calendar management"
+    ],
+    [
+     "Microsoft Office"
+    ],
+    [
+     "Data entry"
+    ]
+   ],
+   "preferred": [
+    "Records management"
+   ],
+   "years": 1,
+   "wording": "list"
+  },
+  "HJ002": {
+   "area": "administrative",
+   "level": "entry",
+   "required": [
+    [
+     "Office administration"
+    ],
+    [
+     "Scheduling"
+    ],
+    [
+     "Document preparation"
+    ],
+    [
+     "Customer service"
+    ]
+   ],
+   "preferred": [
+    "QuickBooks"
+   ],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ003": {
+   "area": "administrative",
+   "level": "entry",
+   "required": [
+    [
+     "Customer service"
+    ],
+    [
+     "Scheduling"
+    ],
+    [
+     "Microsoft Outlook"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ004": {
+   "area": "administrative",
+   "level": "mid",
+   "required": [
+    [
+     "Calendar management"
+    ],
+    [
+     "Travel coordination"
+    ],
+    [
+     "Microsoft Office"
+    ]
+   ],
+   "preferred": [
+    "Expense reporting"
+   ],
+   "years": 3,
+   "wording": "list"
+  },
+  "HJ005": {
+   "area": "administrative",
+   "level": "entry",
+   "required": [
+    [
+     "Data entry"
+    ],
+    [
+     "Microsoft Excel"
+    ]
+   ],
+   "preferred": [
+    "Records management"
+   ],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ006": {
+   "area": "administrative",
+   "level": "intern",
+   "required": [
+    [
+     "Microsoft Office"
+    ],
+    [
+     "Document preparation"
+    ],
+    [
+     "Scheduling"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ007": {
+   "area": "administrative",
+   "level": "senior",
+   "required": [
+    [
+     "Office administration"
+    ],
+    [
+     "Budgeting"
+    ],
+    [
+     "Vendor management"
+    ],
+    [
+     "QuickBooks"
+    ]
+   ],
+   "preferred": [],
+   "years": 5,
+   "wording": "list"
+  },
+  "HJ008": {
+   "area": "administrative",
+   "level": "entry",
+   "required": [
+    [
+     "Records management"
+    ],
+    [
+     "Data entry"
+    ]
+   ],
+   "preferred": [
+    "Document management"
+   ],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ009": {
+   "area": "administrative",
+   "level": "entry",
+   "required": [
+    [
+     "Calendar management"
+    ],
+    [
+     "Document preparation"
+    ],
+    [
+     "Records management"
+    ],
+    [
+     "Google Workspace"
+    ]
+   ],
+   "preferred": [],
+   "years": 1,
+   "wording": "prose"
+  },
+  "HJ010": {
+   "area": "customer_service",
+   "level": "entry",
+   "required": [
+    [
+     "Customer service"
+    ],
+    [
+     "Conflict resolution"
+    ],
+    [
+     "Salesforce",
+     "Zendesk"
+    ]
+   ],
+   "preferred": [],
+   "years": 1,
+   "wording": "list"
+  },
+  "HJ011": {
+   "area": "customer_service",
+   "level": "entry",
+   "required": [
+    [
+     "Customer support"
+    ],
+    [
+     "Zendesk"
+    ],
+    [
+     "Written communication"
+    ]
+   ],
+   "preferred": [
+    "SQL"
+   ],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ012": {
+   "area": "customer_service",
+   "level": "entry",
+   "required": [
+    [
+     "Customer service"
+    ],
+    [
+     "Data entry"
+    ]
+   ],
+   "preferred": [
+    "Spanish"
+   ],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ013": {
+   "area": "customer_service",
+   "level": "entry",
+   "required": [
+    [
+     "Customer relationship management"
+    ],
+    [
+     "Customer onboarding"
+    ],
+    [
+     "HubSpot"
+    ]
+   ],
+   "preferred": [
+    "SaaS"
+   ],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ014": {
+   "area": "customer_service",
+   "level": "mid",
+   "required": [
+    [
+     "Customer service"
+    ],
+    [
+     "Team leadership"
+    ],
+    [
+     "Conflict resolution"
+    ],
+    [
+     "Zendesk"
+    ]
+   ],
+   "preferred": [],
+   "years": 3,
+   "wording": "list"
+  },
+  "HJ015": {
+   "area": "customer_service",
+   "level": "entry",
+   "required": [
+    [
+     "Customer support"
+    ],
+    [
+     "Conflict resolution"
+    ],
+    [
+     "Freshdesk",
+     "Ticket management"
+    ]
+   ],
+   "preferred": [],
+   "years": 0.5,
+   "wording": "prose"
+  },
+  "HJ016": {
+   "area": "customer_service",
+   "level": "entry",
+   "required": [
+    [
+     "Customer service"
+    ],
+    [
+     "Cash handling"
+    ],
+    [
+     "Point of sale"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ017": {
+   "area": "customer_service",
+   "level": "intern",
+   "required": [
+    [
+     "Customer communication"
+    ],
+    [
+     "Microsoft Office"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ018": {
+   "area": "business_operations",
+   "level": "entry",
+   "required": [
+    [
+     "Microsoft Excel"
+    ],
+    [
+     "Process improvement"
+    ],
+    [
+     "Business analysis"
+    ]
+   ],
+   "preferred": [
+    "SQL",
+    "Tableau"
+   ],
+   "years": 2,
+   "wording": "list"
+  },
+  "HJ019": {
+   "area": "business_operations",
+   "level": "entry",
+   "required": [
+    [
+     "Scheduling"
+    ],
+    [
+     "Vendor management"
+    ],
+    [
+     "Microsoft Excel"
+    ],
+    [
+     "Project coordination"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ020": {
+   "area": "business_operations",
+   "level": "entry",
+   "required": [
+    [
+     "Business analysis"
+    ],
+    [
+     "Requirements gathering"
+    ],
+    [
+     "SQL"
+    ],
+    [
+     "Microsoft Excel"
+    ]
+   ],
+   "preferred": [
+    "Tableau",
+    "Power BI"
+   ],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ021": {
+   "area": "business_operations",
+   "level": "intern",
+   "required": [
+    [
+     "Microsoft Excel"
+    ],
+    [
+     "Data entry"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ022": {
+   "area": "business_operations",
+   "level": "entry",
+   "required": [
+    [
+     "Project coordination"
+    ],
+    [
+     "Smartsheet"
+    ],
+    [
+     "Scheduling"
+    ],
+    [
+     "Reporting"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "wording": "prose"
+  },
+  "HJ023": {
+   "area": "business_operations",
+   "level": "senior",
+   "required": [
+    [
+     "Budgeting"
+    ],
+    [
+     "Lean Six Sigma"
+    ],
+    [
+     "Team leadership"
+    ]
+   ],
+   "preferred": [],
+   "years": 8,
+   "wording": "list"
+  },
+  "HJ024": {
+   "area": "marketing",
+   "level": "entry",
+   "required": [
+    [
+     "Social media management"
+    ],
+    [
+     "Email marketing"
+    ],
+    [
+     "Canva"
+    ]
+   ],
+   "preferred": [
+    "Google Analytics"
+   ],
+   "years": 1,
+   "wording": "list"
+  },
+  "HJ025": {
+   "area": "marketing",
+   "level": "mid",
+   "required": [
+    [
+     "Content marketing"
+    ],
+    [
+     "Copywriting"
+    ],
+    [
+     "SEO"
+    ]
+   ],
+   "preferred": [
+    "HubSpot"
+   ],
+   "years": 2,
+   "wording": "list"
+  },
+  "HJ026": {
+   "area": "marketing",
+   "level": "intern",
+   "required": [
+    [
+     "Social media management"
+    ],
+    [
+     "Canva"
+    ],
+    [
+     "Photography"
+    ]
+   ],
+   "preferred": [
+    "Video editing"
+   ],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ027": {
+   "area": "marketing",
+   "level": "mid",
+   "required": [
+    [
+     "Digital advertising"
+    ],
+    [
+     "Campaign management"
+    ],
+    [
+     "Google Analytics"
+    ]
+   ],
+   "preferred": [],
+   "years": 2,
+   "wording": "list"
+  },
+  "HJ028": {
+   "area": "marketing",
+   "level": "entry",
+   "required": [
+    [
+     "Copywriting"
+    ],
+    [
+     "Editing"
+    ],
+    [
+     "Content strategy"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ029": {
+   "area": "marketing",
+   "level": "entry",
+   "required": [
+    [
+     "Google Analytics"
+    ],
+    [
+     "Microsoft Excel"
+    ],
+    [
+     "SQL"
+    ],
+    [
+     "Reporting"
+    ]
+   ],
+   "preferred": [
+    "Tableau"
+   ],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ030": {
+   "area": "marketing",
+   "level": "entry",
+   "required": [
+    [
+     "Email marketing"
+    ],
+    [
+     "Copywriting"
+    ],
+    [
+     "Klaviyo"
+    ]
+   ],
+   "preferred": [],
+   "years": 1,
+   "wording": "prose"
+  },
+  "HJ031": {
+   "area": "marketing",
+   "level": "senior",
+   "required": [
+    [
+     "Brand management"
+    ],
+    [
+     "Campaign management"
+    ],
+    [
+     "Budgeting"
+    ]
+   ],
+   "preferred": [],
+   "years": 7,
+   "wording": "list"
+  },
+  "HJ032": {
+   "area": "marketing",
+   "level": "entry",
+   "required": [
+    [
+     "Content writing"
+    ],
+    [
+     "SEO"
+    ],
+    [
+     "WordPress"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ033": {
+   "area": "accounting",
+   "level": "mid",
+   "required": [
+    [
+     "General ledger"
+    ],
+    [
+     "Account reconciliation"
+    ],
+    [
+     "QuickBooks",
+     "NetSuite"
+    ]
+   ],
+   "preferred": [
+    "CPA"
+   ],
+   "years": 2,
+   "wording": "list"
+  },
+  "HJ034": {
+   "area": "accounting",
+   "level": "entry",
+   "required": [
+    [
+     "Bookkeeping"
+    ],
+    [
+     "QuickBooks"
+    ],
+    [
+     "Accounts payable"
+    ],
+    [
+     "Accounts receivable"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ035": {
+   "area": "accounting",
+   "level": "entry",
+   "required": [
+    [
+     "Accounts payable"
+    ],
+    [
+     "Data entry"
+    ],
+    [
+     "Microsoft Excel"
+    ]
+   ],
+   "preferred": [],
+   "years": 1,
+   "wording": "list"
+  },
+  "HJ036": {
+   "area": "accounting",
+   "level": "entry",
+   "required": [
+    [
+     "Accounts receivable"
+    ],
+    [
+     "Billing"
+    ],
+    [
+     "Microsoft Excel"
+    ]
+   ],
+   "preferred": [
+    "Epic"
+   ],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ037": {
+   "area": "finance",
+   "level": "entry",
+   "required": [
+    [
+     "Financial reporting"
+    ],
+    [
+     "Financial modeling"
+    ],
+    [
+     "Microsoft Excel"
+    ]
+   ],
+   "preferred": [
+    "SQL"
+   ],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ038": {
+   "area": "accounting",
+   "level": "intern",
+   "required": [
+    [
+     "Microsoft Excel"
+    ]
+   ],
+   "preferred": [
+    "QuickBooks"
+   ],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ039": {
+   "area": "finance",
+   "level": "entry",
+   "required": [
+    [
+     "Budgeting"
+    ],
+    [
+     "Financial reporting"
+    ],
+    [
+     "Microsoft Excel"
+    ]
+   ],
+   "preferred": [],
+   "years": 2,
+   "wording": "prose"
+  },
+  "HJ040": {
+   "area": "accounting",
+   "level": "entry",
+   "required": [
+    [
+     "Payroll"
+    ],
+    [
+     "ADP"
+    ]
+   ],
+   "preferred": [],
+   "years": 1,
+   "wording": "list"
+  },
+  "HJ041": {
+   "area": "accounting",
+   "level": "senior",
+   "required": [
+    [
+     "CPA"
+    ],
+    [
+     "Financial reporting"
+    ],
+    [
+     "NetSuite"
+    ]
+   ],
+   "preferred": [],
+   "years": 5,
+   "wording": "list"
+  },
+  "HJ042": {
+   "area": "human_resources",
+   "level": "entry",
+   "required": [
+    [
+     "Onboarding"
+    ],
+    [
+     "HR administration"
+    ],
+    [
+     "Workday",
+     "Greenhouse"
+    ]
+   ],
+   "preferred": [],
+   "years": 1,
+   "wording": "list"
+  },
+  "HJ043": {
+   "area": "human_resources",
+   "level": "entry",
+   "required": [
+    [
+     "Recruiting"
+    ],
+    [
+     "Applicant tracking systems"
+    ],
+    [
+     "LinkedIn Recruiter"
+    ]
+   ],
+   "preferred": [],
+   "years": 1,
+   "wording": "list"
+  },
+  "HJ044": {
+   "area": "human_resources",
+   "level": "intern",
+   "required": [
+    [
+     "Microsoft Office"
+    ]
+   ],
+   "preferred": [
+    "Recruiting"
+   ],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ045": {
+   "area": "human_resources",
+   "level": "mid",
+   "required": [
+    [
+     "Employee relations"
+    ]
+   ],
+   "preferred": [],
+   "years": 3,
+   "wording": "list"
+  },
+  "HJ046": {
+   "area": "human_resources",
+   "level": "entry",
+   "required": [
+    [
+     "Employee training"
+    ],
+    [
+     "Onboarding"
+    ],
+    [
+     "Scheduling"
+    ]
+   ],
+   "preferred": [
+    "Teaching"
+   ],
+   "years": null,
+   "wording": "prose"
+  },
+  "HJ047": {
+   "area": "human_resources",
+   "level": "entry",
+   "required": [
+    [
+     "HR administration"
+    ],
+    [
+     "Data entry"
+    ],
+    [
+     "Records management"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ048": {
+   "area": "human_resources",
+   "level": "senior",
+   "required": [
+    [
+     "Employee relations"
+    ],
+    [
+     "Workforce planning"
+    ]
+   ],
+   "preferred": [],
+   "years": 8,
+   "wording": "list"
+  },
+  "HJ049": {
+   "area": "sales",
+   "level": "entry",
+   "required": [
+    [
+     "Prospecting"
+    ],
+    [
+     "Salesforce"
+    ],
+    [
+     "Communication"
+    ]
+   ],
+   "preferred": [
+    "Sales"
+   ],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ050": {
+   "area": "sales",
+   "level": "mid",
+   "required": [
+    [
+     "B2B sales"
+    ],
+    [
+     "Salesforce"
+    ],
+    [
+     "Negotiation"
+    ],
+    [
+     "Pipeline management"
+    ]
+   ],
+   "preferred": [],
+   "years": 3,
+   "wording": "list"
+  },
+  "HJ051": {
+   "area": "sales",
+   "level": "entry",
+   "required": [
+    [
+     "Customer service"
+    ],
+    [
+     "Point of sale"
+    ],
+    [
+     "Cash handling"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ052": {
+   "area": "sales",
+   "level": "entry",
+   "required": [
+    [
+     "Sales"
+    ],
+    [
+     "Customer relationship management"
+    ],
+    [
+     "Microsoft Excel"
+    ]
+   ],
+   "preferred": [],
+   "years": 1,
+   "wording": "list"
+  },
+  "HJ053": {
+   "area": "sales",
+   "level": "intern",
+   "required": [
+    [
+     "Communication"
+    ],
+    [
+     "Microsoft Office"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ054": {
+   "area": "sales",
+   "level": "mid",
+   "required": [
+    [
+     "Account management"
+    ],
+    [
+     "HubSpot"
+    ]
+   ],
+   "preferred": [],
+   "years": 2,
+   "wording": "prose"
+  },
+  "HJ055": {
+   "area": "education",
+   "level": "mid",
+   "required": [
+    [
+     "Teaching certification"
+    ],
+    [
+     "Lesson planning"
+    ],
+    [
+     "Classroom management"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ056": {
+   "area": "education",
+   "level": "entry",
+   "required": [
+    [
+     "Tutoring"
+    ],
+    [
+     "Algebra"
+    ]
+   ],
+   "preferred": [
+    "Teaching"
+   ],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ057": {
+   "area": "education",
+   "level": "mid",
+   "required": [
+    [
+     "Instructional design"
+    ],
+    [
+     "Articulate Storyline"
+    ],
+    [
+     "Canvas"
+    ]
+   ],
+   "preferred": [],
+   "years": 2,
+   "wording": "list"
+  },
+  "HJ058": {
+   "area": "education",
+   "level": "entry",
+   "required": [
+    [
+     "Classroom support"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ059": {
+   "area": "education",
+   "level": "mid",
+   "required": [
+    [
+     "Python"
+    ],
+    [
+     "JavaScript"
+    ],
+    [
+     "Teaching"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ060": {
+   "area": "education",
+   "level": "entry",
+   "required": [
+    [
+     "Scheduling"
+    ],
+    [
+     "Records management"
+    ],
+    [
+     "Reporting"
+    ],
+    [
+     "Volunteer coordination"
+    ]
+   ],
+   "preferred": [],
+   "years": 1,
+   "wording": "prose"
+  },
+  "HJ061": {
+   "area": "healthcare_admin",
+   "level": "entry",
+   "required": [
+    [
+     "Patient scheduling"
+    ],
+    [
+     "Epic"
+    ],
+    [
+     "Customer service"
+    ],
+    [
+     "HIPAA"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ062": {
+   "area": "healthcare_admin",
+   "level": "entry",
+   "required": [
+    [
+     "Medical billing"
+    ],
+    [
+     "ICD-10"
+    ],
+    [
+     "CPT coding"
+    ],
+    [
+     "Insurance claims"
+    ]
+   ],
+   "preferred": [],
+   "years": 1,
+   "wording": "list"
+  },
+  "HJ063": {
+   "area": "healthcare_admin",
+   "level": "entry",
+   "required": [
+    [
+     "Patient scheduling"
+    ],
+    [
+     "Insurance verification"
+    ],
+    [
+     "Customer service"
+    ]
+   ],
+   "preferred": [
+    "Epic"
+   ],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ064": {
+   "area": "healthcare_admin",
+   "level": "entry",
+   "required": [
+    [
+     "Medical records"
+    ],
+    [
+     "Data entry"
+    ],
+    [
+     "HIPAA"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ065": {
+   "area": "healthcare_admin",
+   "level": "mid",
+   "required": [
+    [
+     "Budgeting"
+    ],
+    [
+     "Staff scheduling"
+    ],
+    [
+     "HIPAA"
+    ]
+   ],
+   "preferred": [],
+   "years": 3,
+   "wording": "list"
+  },
+  "HJ066": {
+   "area": "healthcare_admin",
+   "level": "entry",
+   "required": [
+    [
+     "Patient scheduling"
+    ],
+    [
+     "Insurance verification"
+    ],
+    [
+     "Customer service"
+    ]
+   ],
+   "preferred": [
+    "Dentrix"
+   ],
+   "years": null,
+   "wording": "prose"
+  },
+  "HJ067": {
+   "area": "operations",
+   "level": "entry",
+   "required": [
+    [
+     "Shipment scheduling"
+    ],
+    [
+     "Inventory management"
+    ],
+    [
+     "Microsoft Excel"
+    ]
+   ],
+   "preferred": [],
+   "years": 1,
+   "wording": "list"
+  },
+  "HJ068": {
+   "area": "operations",
+   "level": "entry",
+   "required": [
+    [
+     "Forklift certification"
+    ],
+    [
+     "Inventory management"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ069": {
+   "area": "operations",
+   "level": "entry",
+   "required": [
+    [
+     "Supply chain"
+    ],
+    [
+     "Microsoft Excel"
+    ],
+    [
+     "SQL"
+    ],
+    [
+     "Data analysis"
+    ]
+   ],
+   "preferred": [
+    "SAP"
+   ],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ070": {
+   "area": "operations",
+   "level": "entry",
+   "required": [
+    [
+     "Inventory management"
+    ],
+    [
+     "Data entry"
+    ],
+    [
+     "SAP",
+     "Oracle"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ071": {
+   "area": "operations",
+   "level": "entry",
+   "required": [
+    [
+     "Scheduling"
+    ],
+    [
+     "Customer service"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "wording": "prose"
+  },
+  "HJ072": {
+   "area": "operations",
+   "level": "intern",
+   "required": [
+    [
+     "Microsoft Excel"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ073": {
+   "area": "it_support",
+   "level": "entry",
+   "required": [
+    [
+     "Windows"
+    ],
+    [
+     "Troubleshooting"
+    ],
+    [
+     "Active Directory"
+    ],
+    [
+     "Ticket management"
+    ]
+   ],
+   "preferred": [
+    "CompTIA A+"
+   ],
+   "years": 1,
+   "wording": "list"
+  },
+  "HJ074": {
+   "area": "it_support",
+   "level": "entry",
+   "required": [
+    [
+     "Troubleshooting"
+    ],
+    [
+     "Windows"
+    ],
+    [
+     "macOS"
+    ],
+    [
+     "Customer service"
+    ]
+   ],
+   "preferred": [
+    "CompTIA A+"
+   ],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ075": {
+   "area": "it_support",
+   "level": "intern",
+   "required": [
+    [
+     "Windows"
+    ],
+    [
+     "Troubleshooting"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ076": {
+   "area": "it_support",
+   "level": "mid",
+   "required": [
+    [
+     "Windows Server"
+    ],
+    [
+     "Active Directory"
+    ],
+    [
+     "PowerShell"
+    ]
+   ],
+   "preferred": [
+    "Azure"
+   ],
+   "years": 3,
+   "wording": "list"
+  },
+  "HJ077": {
+   "area": "it_support",
+   "level": "entry",
+   "required": [
+    [
+     "Troubleshooting"
+    ],
+    [
+     "Microsoft 365"
+    ],
+    [
+     "Networking"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ078": {
+   "area": "it_support",
+   "level": "entry",
+   "required": [
+    [
+     "Technical support"
+    ],
+    [
+     "Ticket management"
+    ],
+    [
+     "Customer communication"
+    ]
+   ],
+   "preferred": [
+    "SQL"
+   ],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ079": {
+   "area": "it_support",
+   "level": "entry",
+   "required": [
+    [
+     "Troubleshooting"
+    ],
+    [
+     "Google Workspace"
+    ],
+    [
+     "Okta"
+    ]
+   ],
+   "preferred": [
+    "CompTIA A+"
+   ],
+   "years": 1,
+   "wording": "prose"
+  },
+  "HJ080": {
+   "area": "it_support",
+   "level": "senior",
+   "required": [
+    [
+     "Team leadership"
+    ],
+    [
+     "Budgeting"
+    ],
+    [
+     "ITIL"
+    ]
+   ],
+   "preferred": [],
+   "years": 10,
+   "wording": "list"
+  },
+  "HJ081": {
+   "area": "cybersecurity",
+   "level": "entry",
+   "required": [
+    [
+     "Splunk"
+    ],
+    [
+     "Incident response"
+    ],
+    [
+     "Networking"
+    ]
+   ],
+   "preferred": [
+    "CompTIA Security+"
+   ],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ082": {
+   "area": "cybersecurity",
+   "level": "intern",
+   "required": [
+    [
+     "Linux"
+    ],
+    [
+     "Networking"
+    ],
+    [
+     "Python"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "wording": "list",
+   "note": "eligibility statement in the posting; never graded"
+  },
+  "HJ083": {
+   "area": "cybersecurity",
+   "level": "mid",
+   "required": [
+    [
+     "Vulnerability management"
+    ],
+    [
+     "Splunk"
+    ],
+    [
+     "CISSP",
+     "CompTIA Security+"
+    ]
+   ],
+   "preferred": [],
+   "years": 3,
+   "wording": "list"
+  },
+  "HJ084": {
+   "area": "cybersecurity",
+   "level": "entry",
+   "required": [
+    [
+     "Penetration testing"
+    ],
+    [
+     "Kali Linux"
+    ],
+    [
+     "Burp Suite"
+    ],
+    [
+     "Python"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ085": {
+   "area": "cybersecurity",
+   "level": "entry",
+   "required": [
+    [
+     "Microsoft Sentinel"
+    ],
+    [
+     "Incident response"
+    ],
+    [
+     "CompTIA Security+"
+    ]
+   ],
+   "preferred": [],
+   "years": 1,
+   "wording": "prose"
+  },
+  "HJ086": {
+   "area": "cybersecurity",
+   "level": "senior",
+   "required": [
+    [
+     "Team leadership"
+    ],
+    [
+     "Risk management"
+    ]
+   ],
+   "preferred": [],
+   "years": 8,
+   "wording": "list"
+  },
+  "HJ087": {
+   "area": "software",
+   "level": "entry",
+   "required": [
+    [
+     "Python",
+     "Java"
+    ],
+    [
+     "Git"
+    ],
+    [
+     "REST APIs"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ088": {
+   "area": "data",
+   "level": "entry",
+   "required": [
+    [
+     "SQL"
+    ],
+    [
+     "Microsoft Excel"
+    ],
+    [
+     "Tableau",
+     "Power BI"
+    ]
+   ],
+   "preferred": [],
+   "years": 2,
+   "wording": "list"
+  },
+  "HJ089": {
+   "area": "data",
+   "level": "entry",
+   "required": [
+    [
+     "Microsoft Excel"
+    ],
+    [
+     "Reporting"
+    ]
+   ],
+   "preferred": [
+    "SQL"
+   ],
+   "years": 2,
+   "wording": "list"
+  },
+  "HJ090": {
+   "area": "software",
+   "level": "mid",
+   "required": [
+    [
+     "React"
+    ],
+    [
+     "JavaScript"
+    ],
+    [
+     "CSS"
+    ]
+   ],
+   "preferred": [],
+   "years": 2,
+   "wording": "list"
+  },
+  "HJ091": {
+   "area": "software",
+   "level": "intern",
+   "required": [
+    [
+     "Python"
+    ],
+    [
+     "Git"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ092": {
+   "area": "data",
+   "level": "intern",
+   "required": [
+    [
+     "SQL"
+    ],
+    [
+     "Microsoft Excel"
+    ],
+    [
+     "Python"
+    ]
+   ],
+   "preferred": [
+    "Tableau"
+   ],
+   "years": null,
+   "wording": "list"
+  },
+  "HJ093": {
+   "area": "software",
+   "level": "senior",
+   "required": [
+    [
+     "Python"
+    ],
+    [
+     "AWS"
+    ],
+    [
+     "Kubernetes"
+    ]
+   ],
+   "preferred": [],
+   "years": 6,
+   "wording": "list"
+  },
+  "HJ094": {
+   "area": "software",
+   "level": "entry",
+   "required": [
+    [
+     "Shopify"
+    ],
+    [
+     "HTML"
+    ],
+    [
+     "CSS"
+    ],
+    [
+     "JavaScript"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "wording": "prose"
+  },
+  "HJ095": {
+   "area": "administrative",
+   "level": "entry",
+   "required": [
+    [
+     "Calendar management"
+    ],
+    [
+     "Microsoft Office"
+    ],
+    [
+     "Data entry"
+    ]
+   ],
+   "preferred": [
+    "Records management"
+   ],
+   "years": 1,
+   "wording": "list",
+   "note": "repost of HJ001"
+  },
+  "HJ096": {
+   "area": "administrative",
+   "level": "entry",
+   "required": [],
+   "preferred": [],
+   "years": null,
+   "wording": "prose",
+   "note": "names no skills"
+  },
+  "HJ097": {
+   "area": "customer_service",
+   "level": "entry",
+   "required": [
+    [
+     "Customer support"
+    ],
+    [
+     "Gorgias",
+     "Ticket management"
+    ]
+   ],
+   "preferred": [
+    "Customer service"
+   ],
+   "years": null,
+   "wording": "prose"
+  },
+  "HJ098": {
+   "area": "accounting",
+   "level": "entry",
+   "required": [
+    [
+     "Accounts payable"
+    ],
+    [
+     "QuickBooks"
+    ],
+    [
+     "Microsoft Excel"
+    ]
+   ],
+   "preferred": [
+    "Bookkeeping"
+   ],
+   "years": null,
+   "wording": "prose"
+  },
+  "HJ099": {
+   "area": "human_resources",
+   "level": "mid",
+   "required": [
+    [
+     "Onboarding"
+    ],
+    [
+     "Benefits administration"
+    ],
+    [
+     "Employee relations"
+    ],
+    [
+     "Records management"
+    ]
+   ],
+   "preferred": [],
+   "years": 2,
+   "wording": "prose"
+  },
+  "HJ100": {
+   "area": "marketing",
+   "level": "entry",
+   "required": [
+    [
+     "Social media management"
+    ],
+    [
+     "Canva"
+    ],
+    [
+     "Email marketing"
+    ]
+   ],
+   "preferred": [],
+   "years": null,
+   "wording": "prose"
+  }
+ },
+ "candidate_labels": {
+  "HC01": {
+   "group": "student",
+   "area": "administrative",
+   "has_skills": [
+    "Microsoft Office",
+    "Microsoft Excel",
+    "Microsoft Word",
+    "Microsoft Outlook",
+    "Scheduling",
+    "Data entry",
+    "Customer service"
+   ]
+  },
+  "HC02": {
+   "group": "new_graduate",
+   "area": "marketing",
+   "has_skills": [
+    "Social media management",
+    "Canva",
+    "Mailchimp",
+    "Email marketing",
+    "Copywriting",
+    "Editing",
+    "Hootsuite",
+    "Google Analytics",
+    "Adobe Photoshop"
+   ]
+  },
+  "HC03": {
+   "group": "career_changer",
+   "area": "customer_service",
+   "has_skills": [
+    "Customer service",
+    "Conflict resolution",
+    "Point of sale",
+    "Cash handling",
+    "Microsoft Excel",
+    "Zendesk",
+    "Customer support"
+   ]
+  },
+  "HC04": {
+   "group": "experienced",
+   "area": "accounting",
+   "has_skills": [
+    "Accounting",
+    "QuickBooks",
+    "NetSuite",
+    "Microsoft Excel",
+    "Accounts payable",
+    "Accounts receivable",
+    "Financial reporting",
+    "General ledger",
+    "Account reconciliation",
+    "Bookkeeping"
+   ]
+  },
+  "HC05": {
+   "group": "career_changer",
+   "area": "human_resources",
+   "has_skills": [
+    "Employee training",
+    "Onboarding",
+    "Microsoft Office",
+    "Google Workspace",
+    "Scheduling",
+    "Lesson planning",
+    "Teaching"
+   ]
+  },
+  "HC06": {
+   "group": "experienced",
+   "area": "it_support",
+   "has_skills": [
+    "Windows",
+    "macOS",
+    "Active Directory",
+    "Troubleshooting",
+    "ServiceNow",
+    "Microsoft 365",
+    "Networking",
+    "PowerShell",
+    "CompTIA A+",
+    "Ticket management",
+    "Technical support"
+   ]
+  },
+  "HC07": {
+   "group": "student",
+   "area": "cybersecurity",
+   "has_skills": [
+    "Linux",
+    "Python",
+    "Networking",
+    "Splunk",
+    "Wireshark",
+    "Kali Linux",
+    "Windows",
+    "Troubleshooting"
+   ]
+  },
+  "HC08": {
+   "group": "incomplete_profile",
+   "area": "administrative",
+   "has_skills": [
+    "Microsoft Word",
+    "Scheduling"
+   ]
+  },
+  "HC09": {
+   "group": "keyword_heavy",
+   "area": "marketing",
+   "has_skills": [
+    "SEO",
+    "SEM",
+    "Google Analytics",
+    "Tableau",
+    "SQL",
+    "Python",
+    "Microsoft Excel",
+    "HubSpot",
+    "Salesforce",
+    "Content marketing",
+    "Copywriting",
+    "Email marketing",
+    "Social media management",
+    "Digital advertising",
+    "A/B testing",
+    "Power BI",
+    "Canva"
+   ]
+  },
+  "HC10": {
+   "group": "overlapping_roles",
+   "area": "healthcare_admin",
+   "has_skills": [
+    "Patient scheduling",
+    "Epic",
+    "Medical billing",
+    "ICD-10",
+    "Insurance verification",
+    "HIPAA",
+    "Customer service",
+    "Data entry",
+    "Insurance claims"
+   ]
+  },
+  "HC11": {
+   "group": "ambiguous_goals",
+   "area": "sales",
+   "has_skills": [
+    "Microsoft Excel",
+    "Tableau",
+    "Salesforce",
+    "Communication",
+    "Customer service",
+    "Prospecting"
+   ]
+  },
+  "HC12": {
+   "group": "experienced",
+   "area": "operations",
+   "has_skills": [
+    "Inventory management",
+    "SAP",
+    "Microsoft Excel",
+    "Shipment scheduling",
+    "Vendor management",
+    "Supply chain",
+    "Data entry",
+    "Scheduling"
+   ]
+  },
+  "HC13": {
+   "group": "career_changer",
+   "area": "data",
+   "has_skills": [
+    "Microsoft Excel",
+    "SQL",
+    "Tableau",
+    "Google Analytics",
+    "Social media management",
+    "Campaign management"
+   ]
+  },
+  "HC14": {
+   "group": "new_graduate",
+   "area": "software",
+   "has_skills": [
+    "Python",
+    "Java",
+    "Git",
+    "REST APIs",
+    "React",
+    "JavaScript",
+    "SQL",
+    "AWS"
+   ]
+  },
+  "HC15": {
+   "group": "returning",
+   "area": "administrative",
+   "has_skills": [
+    "Office administration",
+    "Scheduling",
+    "QuickBooks",
+    "Microsoft Office",
+    "Records management",
+    "Customer service",
+    "Budgeting",
+    "Vendor management",
+    "Calendar management",
+    "Bookkeeping"
+   ]
+  },
+  "HC16": {
+   "group": "career_changer",
+   "area": "it_support",
+   "has_skills": [
+    "Microsoft Office",
+    "Microsoft 365",
+    "Data entry",
+    "Scheduling",
+    "Troubleshooting",
+    "Customer service"
+   ]
+  },
+  "HC17": {
+   "group": "experienced",
+   "area": "sales",
+   "has_skills": [
+    "Salesforce",
+    "Negotiation",
+    "Prospecting",
+    "Pipeline management",
+    "B2B sales",
+    "HubSpot",
+    "Customer relationship management",
+    "Sales",
+    "Account management"
+   ]
+  },
+  "HC18": {
+   "group": "career_changer",
+   "area": "software",
+   "has_skills": [
+    "Python",
+    "JavaScript",
+    "React",
+    "Flask",
+    "Git",
+    "HTML",
+    "CSS",
+    "SQL",
+    "REST APIs",
+    "Teaching"
+   ]
+  },
+  "HC19": {
+   "group": "student",
+   "area": "accounting",
+   "has_skills": [
+    "QuickBooks",
+    "Microsoft Excel",
+    "Accounts payable",
+    "Bookkeeping"
+   ]
+  },
+  "HC20": {
+   "group": "new_graduate",
+   "area": "human_resources",
+   "has_skills": [
+    "Workday",
+    "Recruiting",
+    "Onboarding",
+    "Microsoft Office",
+    "Data entry"
+   ]
+  },
+  "HC21": {
+   "group": "career_changer",
+   "area": "accounting",
+   "has_skills": [
+    "Customer service",
+    "Data entry",
+    "QuickBooks",
+    "Microsoft Excel",
+    "Bookkeeping",
+    "Billing"
+   ]
+  },
+  "HC22": {
+   "group": "experienced",
+   "area": "marketing",
+   "has_skills": [
+    "Content marketing",
+    "Copywriting",
+    "SEO",
+    "WordPress",
+    "HubSpot",
+    "Email marketing",
+    "Google Analytics",
+    "Content strategy",
+    "Content writing",
+    "Editing"
+   ]
+  },
+  "HC23": {
+   "group": "incomplete_profile",
+   "area": "business_operations",
+   "has_skills": [
+    "Microsoft Excel"
+   ]
+  },
+  "HC24": {
+   "group": "keyword_heavy",
+   "area": "cybersecurity",
+   "has_skills": [
+    "SIEM",
+    "Splunk",
+    "Incident response",
+    "Threat hunting",
+    "Penetration testing",
+    "Burp Suite",
+    "Metasploit",
+    "Kali Linux",
+    "Wireshark",
+    "Python",
+    "Active Directory",
+    "Windows",
+    "Firewalls",
+    "NIST",
+    "ServiceNow",
+    "Troubleshooting"
+   ]
+  },
+  "HC25": {
+   "group": "overlapping_roles",
+   "area": "education",
+   "has_skills": [
+    "Lesson planning",
+    "Classroom management",
+    "Tutoring",
+    "Algebra",
+    "Google Classroom",
+    "Canvas",
+    "Teaching",
+    "Teaching certification"
+   ]
+  },
+  "HC26": {
+   "group": "ambiguous_goals",
+   "area": "administrative",
+   "has_skills": [
+    "Scheduling",
+    "Data entry",
+    "Microsoft Office",
+    "Customer service",
+    "Conflict resolution",
+    "Salesforce",
+    "Calendar management"
+   ]
+  },
+  "HC27": {
+   "group": "career_changer",
+   "area": "healthcare_admin",
+   "has_skills": [
+    "Epic",
+    "Patient care",
+    "HIPAA",
+    "Staff scheduling",
+    "Electronic health records"
+   ]
+  },
+  "HC28": {
+   "group": "experienced",
+   "area": "cybersecurity",
+   "has_skills": [
+    "Active Directory",
+    "Nessus",
+    "Vulnerability management",
+    "Incident response",
+    "Windows",
+    "Linux",
+    "Splunk",
+    "CompTIA Security+",
+    "Troubleshooting"
+   ]
+  },
+  "HC29": {
+   "group": "student",
+   "area": "data",
+   "has_skills": [
+    "SQL",
+    "Python",
+    "Tableau",
+    "Microsoft Excel",
+    "pandas",
+    "Cash handling",
+    "Customer service"
+   ]
+  },
+  "HC30": {
+   "group": "returning",
+   "area": "sales",
+   "has_skills": [
+    "Sales",
+    "Customer relationship management",
+    "Salesforce",
+    "Negotiation",
+    "Account management",
+    "B2B sales"
+   ]
+  }
+ },
+ "duplicates": {
+  "HJ095": "HJ001"
+ },
+ "eligibility_notes": {
+  "HJ082": "The posting states a citizenship requirement. It describes the posting and never changes a grade."
+ }
+}
