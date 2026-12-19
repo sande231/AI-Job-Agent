@@ -18,6 +18,12 @@ _client = None
 
 logger = logging.getLogger("ai_job_agent")
 
+# Phase 3G: at DEBUG level the SDK and its HTTP client log the full request
+# options - the payload sent to the AI. Kept at WARNING here so a DEBUG
+# logging setup can never write candidate data to the logs.
+for _name in ("openai", "openai._base_client", "httpx", "httpx2", "httpcore"):
+    logging.getLogger(_name).setLevel(logging.WARNING)
+
 
 # =========================================================
 # APPLICATION FORM SAFETY RULES
@@ -1081,9 +1087,16 @@ Rules:
 
 Fields:
 - role_overview: what the role involves, from the posting only (2-3 sentences).
-- fit: why the candidate's background may fit; each item cites the
-  requirement_ids it addresses and the fact_ids that show it.
-- relevant: one fact_id each, with why it matters for this posting.
+- fit: each item cites the requirement_ids it addresses and the fact_ids
+  that show it. The app states what the cited facts show in its own
+  words; write your text as advice to the candidate (for example "Explain
+  how you used it and which parts you built"), not as a statement about
+  them - statements about the candidate are not shown.
+- relevant: one fact_id each, with advice on how to use it for this
+  posting (same rule: the app states the fact, you give the advice).
+- role_overview, next_steps: describe the role and the company only with
+  details the posting states (no team size, pay, culture, reputation,
+  remote or on-site arrangement or other detail it does not state).
 - requirements_to_review: one requirement_id each, with practical advice
   (add a real example if one exists, review the topic, practise with a
   small project, prepare to explain, or ask whether equivalents count).

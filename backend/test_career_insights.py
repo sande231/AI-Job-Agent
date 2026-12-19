@@ -208,8 +208,14 @@ def test_facts_are_assembled_locally_and_advice_is_kept_apart(student, ai):
     fit = content["sections"]["fit"][0]
     assert fit["facts"] == ["Course Planner (Academic project): PostgreSQL, Python, Flask"]
     assert fit["requirements"] == ["Python", "PostgreSQL"]
-    assert fit["advice"] == GOOD["fit"][0]["text"]
+    # Phase 3G templates: a statement about you is never shown in the AI's
+    # words - the app writes what the cited facts show, and keeps only the
+    # AI's advice sentences (here there are none).
+    assert fit["advice"] == "" and fit["statements_replaced"] == 1
+    assert fit["evidence"] == ["Python: met through Python - Course Planner (Academic project)",
+                               "PostgreSQL: met through PostgreSQL - Course Planner (Academic project)"]
     assert content["sections"]["role_overview"]["text"] == GOOD["role_overview"]
+    assert content["sections"]["role_overview"]["posting_facts"].startswith("Software Engineering Intern at Example Co")
     assert content["rejected"] == [] and content["accepted_count"] == 7
 
 

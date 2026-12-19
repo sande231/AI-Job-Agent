@@ -318,3 +318,59 @@ def test_frontend_fixture_is_this_backends_real_response(northwind):
     saved = json.loads(FIXTURE_PATH.read_text(encoding="utf-8"))
     assert built == saved, "Output changed: regenerate the frontend fixture with UPDATE_FIXTURES=1"
     assert "@" not in json.dumps(built)
+
+
+# ---------------------------------------------------------------------------
+# Northwind AI insight (the 3F screenshot's fake answer, through the checks)
+# ---------------------------------------------------------------------------
+
+def test_northwind_insight_explains_python_and_flask_and_drops_unstated_details(northwind, monkeypatch):
+    import httpx2
+
+    from services import ai_service
+    from test_phase3g_ai_spending import Transport
+
+    client, job_id = northwind
+    view = client.get(f"/discovered-jobs/{job_id}/career-insights").json()
+    render = {r["text"]: r for r in view["request"]["requirements"]} if "requirements" in view["request"] else {}
+    reply = {  # what the Phase 3F screenshot harness answered for this posting
+        "role_overview": "The Backend Developer Intern role works on the tasks the posting describes, within a small team.",
+        "fit": [{"text": "Your project work shows the Python or Java and Django or Flask this posting asks for.",
+                 "requirement_ids": ["R1", "R2"], "fact_ids": ["P1"]}],
+        "relevant": [{"fact_id": "P1", "requirement_ids": ["R1"],
+                      "text": "It is the clearest example of the work this posting describes."}],
+        "requirements_to_review": [{"requirement_id": "R3",
+                                    "text": "If you have used Docker, add a real example; otherwise review the basics."}],
+        "resume_emphasis": [{"fact_id": "P1", "text": "Say clearly what you built and which parts were yours."}],
+        "interview_topics": [{"topic": "Project walkthrough", "requirement_ids": ["R1"], "fact_ids": ["P1"],
+                              "text": "Be ready to explain how you used Python or Java in this project."}],
+        "next_steps": [{"text": "Review the basics of Docker before applying."}],
+    }
+    t = Transport(reply)
+    sdk = ai_service.build_client("sk-test-not-real", base_url="http://ai.invalid/v1",
+                                  http_client=httpx2.Client(transport=httpx2.MockTransport(t.handler)))
+    monkeypatch.setattr(ai_service, "_get_client", lambda: sdk)
+    key = view["request"]["consent_key"]
+    response = client.post(f"/discovered-jobs/{job_id}/career-insights?confirm=true&consent={key}")
+    assert response.status_code == 200, response.text
+    content = response.json()["insight"]["content"]
+    sections = content["sections"]
+    # The overview claimed a "small team" the posting never states: left out.
+    assert sections["role_overview"] is None
+    # "shows the Python or Java and Django or Flask" and "how you used Python or Java" credit
+    # every option: left out.
+    assert sections["fit"] == [] and sections["interview_topics"] == []
+    reasons = sorted(item["reason"] for item in content["rejected"])
+    assert reasons == ["options_as_matched", "options_as_matched", "posting_detail_not_stated"]
+    # What is shown about the candidate is written from the checked facts: Python, via Course Planner.
+    [relevant] = sections["relevant"]
+    assert relevant["evidence"] == ["Python or Java: met through Python - Course Planner (Academic project)"]
+    assert relevant["advice"] == "" and relevant["statements_replaced"] == 1
+    [emphasis] = sections["resume_emphasis"]
+    assert emphasis["advice"] == "Say clearly what you built and which parts were yours."
+    assert emphasis["evidence"] == ["Course Planner (Academic project) shows Flask, Python, PostgreSQL"]
+    shown = json.dumps(sections)
+    for wrong in ("Python or Java and Django or Flask this posting", "small team", "used Python or Java", "used Java",
+                  "used Django"):
+        assert wrong not in shown, wrong
+    assert len(t.sent) == 1 and render == render

@@ -183,3 +183,24 @@ test("3G copy: no internal phase names in what users read; earlier AI analyses s
   assert.match(read("./components/discover/JobDetailsPanel.jsx"), /title="Earlier AI analysis \(historical\)" icon=\{History\} collapsible defaultOpen=\{false\}/);
   assert.match(read("./components/applications/ApplicationAnalysis.jsx"), /<Disclosure title="Earlier AI analysis \(historical\)"/);
 });
+
+test("3G insights: statements about you come from the checked facts, never the AI's words", async () => {
+  const { insightSections } = await import("./careerInsights.js");
+  const content = insights.available.insight.content;
+  const sections = insightSections(content);
+  const fit = sections.find((section) => section.key === "fit").items[0];
+  assert.deepEqual(fit.evidence, [
+    "Python: met through Python - Course Planner (Academic project)",
+    "PostgreSQL: met through PostgreSQL - Course Planner (Academic project)",
+  ]);
+  assert.equal(fit.advice, "");
+  assert.equal(fit.replaced, true);
+  const overview = sections.find((section) => section.key === "role_overview");
+  assert.match(overview.postingFacts, /^Software Engineering Intern at Example Co/);
+  // The rendered card: the checked line, never the AI's statement.
+  const html = text(renderToHtml(InsightsModule.InsightContent, { content }));
+  assert.match(html, /Checked against your profile: Python: met through Python - Course Planner \(Academic project\)/);
+  assert.doesNotMatch(html, /Your project work shows/);
+  assert.match(html, /From the posting: Software Engineering Intern at Example Co/);
+  assert.ok(!JSON.stringify(sections).includes("Your project work shows"));
+});

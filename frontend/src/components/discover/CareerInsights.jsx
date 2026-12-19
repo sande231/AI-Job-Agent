@@ -19,12 +19,25 @@ export function InsightContent({ content }) {
         <section key={section.key} className="ci-section" aria-label={section.title}>
           <h4 className="lm-subtitle">{section.title}</h4>
           {section.overview && <p className="ci-overview">{section.overview}</p>}
+          {section.postingFacts && (
+            <p className="ci-reqs">
+              <span className="ci-facts-label">From the posting:</span> {section.postingFacts}
+            </p>
+          )}
           {section.items.length > 0 && (
             <ul className="ci-items">
               {section.items.map((item) => (
                 <li key={item.key}>
-                  <p className="ci-advice">{item.advice}</p>
-                  {item.facts.length > 0 && (
+                  {item.evidence.length > 0 && (
+                    <p className="ci-facts ci-evidence">
+                      <ShieldCheck size={13} aria-hidden="true" />
+                      <span>
+                        <span className="ci-facts-label">Checked against your profile:</span> {item.evidence.join("; ")}
+                      </span>
+                    </p>
+                  )}
+                  {item.advice && <p className="ci-advice">{item.advice}</p>}
+                  {item.evidence.length === 0 && item.facts.length > 0 && (
                     <p className="ci-facts">
                       <ShieldCheck size={13} aria-hidden="true" />
                       <span>

@@ -61,15 +61,20 @@ export function insightSections(content) {
   return INSIGHT_SECTIONS.map(([key, title]) => {
     if (key === "role_overview") {
       const overview = text(sections.role_overview?.text);
-      return { key, title, overview, items: [] };
+      // Phase 3G: what the posting states, from this app's reading, beside the AI's summary.
+      return { key, title, overview, postingFacts: text(sections.role_overview?.posting_facts), items: [] };
     }
     const items = list(sections[key]).map((item, index) => ({
       key: `${key}-${index}`,
       advice: text(item?.advice),
+      // Phase 3G: what the cited facts show, written by this app (a
+      // statement about you is never shown in the AI's words).
+      evidence: list(item?.evidence).map(text).filter(Boolean),
+      replaced: Number(item?.statements_replaced) > 0,
       facts: list(item?.facts).map(text).filter(Boolean),
       requirements: list(item?.requirements).map(text).filter(Boolean),
     }));
-    return { key, title, overview: "", items: items.filter((item) => item.advice) };
+    return { key, title, overview: "", postingFacts: "", items: items.filter((item) => item.advice || item.evidence.length) };
   }).filter((section) => section.overview || section.items.length);
 }
 

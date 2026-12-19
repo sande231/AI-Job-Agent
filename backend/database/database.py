@@ -39,7 +39,11 @@ def get_connection():
             "(backend/applications.db). Use a temporary folder."
         )
 
-    return sqlite3.connect(DATABASE_NAME)
+    connection = sqlite3.connect(DATABASE_NAME)
+    # Phase 3G: deleted rows (an insight, a note, a resume's derived data)
+    # are overwritten in the file, not left in free pages.
+    connection.execute("PRAGMA secure_delete = ON")
+    return connection
 
 
 # =========================================================

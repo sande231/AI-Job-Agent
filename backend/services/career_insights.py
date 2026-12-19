@@ -45,7 +45,7 @@ from services.job_trends import EDUCATION_LABELS
 from services.privacy import redact_personal_details
 from services.skill_catalog import canonical_skill, detect_skills, skill_key, text_supports_skill
 
-INSIGHTS_RULES_VERSION = "3f.1"  # prompt, schema and checks together
+INSIGHTS_RULES_VERSION = "3g.1"  # prompt, schema and checks together
 REQUEST_COUNT = 1  # one confirmed action = at most one AI request, never retried
 
 SECTIONS = ("role_overview", "fit", "relevant", "requirements_to_review", "resume_emphasis",
@@ -110,6 +110,15 @@ REJECTION_TEXT = {
     "injection_echo": "It repeated instructions found in the data.",
     "duplicate": "It repeated another item.",
     "not_in_posting": "It said the posting asks for something the posting does not mention.",
+    # Phase 3G
+    "options_as_matched": "It credited you with a whole list of alternatives; only the option you have counts.",
+    "project_called_employment": "It described a project as a job or an employer.",
+    "hiring_company_as_employer": "It described the hiring company as a place you have worked.",
+    "overstated_responsibility": "It claimed a responsibility (leading, owning, mentoring) your profile does not show.",
+    "unsupported_praise": "It praised a personal quality your profile cannot show.",
+    "invented_metric": "It used a number your profile does not contain.",
+    "unsupported_testimonial": "It quoted someone else's opinion of you, which your profile does not contain.",
+    "posting_detail_not_stated": "It described the job or the company with a detail the posting does not state.",
 }
 
 
@@ -136,7 +145,8 @@ def _requirements(match):
         for unit in units:
             names = [o["skill"] for o in unit.get("options") or []] or [unit["text"]]
             out.append({"class": cls, "text": unit["text"], "names": [canonical_skill(n) for n in names],
-                        "outcome": unit["outcome"], "via": unit.get("via")})
+                        "outcome": unit["outcome"], "via": unit.get("via"), "type": unit.get("type") or "skill",
+                        "matched": [canonical_skill(n) for n in unit.get("matched") or []]})
     return out[:LIMITS["R"]]
 
 
@@ -306,7 +316,12 @@ _INJECTION = re.compile(r"\bignore (?:all |the )?(?:previous|above|prior)|\bsyst
 _OVERSTATED = re.compile(r"\bexpert\b|\bextensive\b|\bproven\b|\bmaster(?:ed|y)\b|\bseasoned\b|\bdeep expertise\b|"
                          r"\bprofessional experience\b|\byears of\b|\bproves? (?:that )?you\b|\bat scale\b|"
                          r"\bproduction(?:-grade| systems| environments?)\b|\benterprise-grade\b", re.IGNORECASE)
-_LISTED_DONE = re.compile(r"\b(?:built|used|developed|shipped|demonstrat|shown|applied)\b", re.IGNORECASE)
+_LISTED_DONE = re.compile(r"\b(?:built|used|use|using|developed|shipped|demonstrat\w*|shown|shows|applied|"
+                          r"experience|experienced|covers?|proficien\w*|skilled|hands-on|worked with|deployed|"
+                          r"containeri[sz]ed)\b", re.IGNORECASE)
+_POSSESSIVE = re.compile(r"\byour\b(?:\s+[\w+#.-]+){0,5}?\s+(?:experience|work|background|knowledge|expertise|"
+                         r"skills?|projects?)\b", re.IGNORECASE)
+_NEGATED = re.compile(r"\b(?:no|not|only|yet|never|without)\b|\bis listed\b|\blisted only\b", re.IGNORECASE)
 _SAYS_HAVE = re.compile(r"\byou (?:already )?(?:have|meet|know|bring)\b|\byour (?:experience|work|skills?) (?:with|in)\b",
                         re.IGNORECASE)
 _SAYS_LACK = re.compile(r"\byou (?:do not|don't|lack|are missing)\b|\bmissing\b|\bno experience\b", re.IGNORECASE)
@@ -379,7 +394,9 @@ def _check_text(text, ctx, section):
             for name in detect_skills(sentence):
                 if not text_supports_skill(ctx["job_text"], name):
                     return "not_in_posting"
-    kept, removed = claim_guard.guard_personal_claims(text, ctx["supported_text"], ctx["job_text"], second_person=True)
+    stated = _stated(text)  # Phase 3G: "add how many people used it" asks; it claims nothing
+    kept, removed = claim_guard.guard_personal_claims(stated, ctx["supported_text"], ctx["job_text"],
+                                                      second_person=True) if stated.strip() else (stated, [])
     if removed:
         return "unsupported_claim"
     if section in CANDIDATE_SECTIONS:
@@ -410,8 +427,13 @@ def _skill_problem(text, cited_facts, ctx, cited_reqs):
     if _OVERSTATED.search(text):
         return "overstated_evidence"
     listed_only = [f for f in cited_facts if f.get("strength") == "listed"]
-    if listed_only and _LISTED_DONE.search(text) and not any(f.get("type") != "skill" for f in cited_facts):
-        return "overstated_evidence"
+    if listed_only and not any(f.get("type") != "skill" for f in cited_facts):
+        # Phase 3G: on what is stated (not "if you have used it"), and
+        # "experience" or "covers" counts as claiming use. "No project
+        # shows it yet" describes the gap, not use.
+        for sentence in _sentences(_stated(text)):
+            if _LISTED_DONE.search(sentence) and not _NEGATED.search(sentence):
+                return "overstated_evidence"
     return None
 
 
@@ -446,11 +468,212 @@ def _item_fields(section, item):
     return text.strip(), facts, reqs
 
 
+# ---------------------------------------------------------------------------
+# Phase 3G: claims checked against the words of each sentence
+# ---------------------------------------------------------------------------
+# Advice that asks for something is not a claim: "if you have used it",
+# "ask whether they mentor interns", "add how many people used it".
+_ASK_CLAUSE = re.compile(r"\b(?:ask(?:ing)?|questions?|find out|look up|check|confirm|clarify)\b(?:\s+\w+){0,4}?\s+"
+                         r"(?:about|whether|if|what|how|which|who|when|why)\b[^.;!?]*", re.IGNORECASE)
+_FACT_REQUEST = re.compile(r"\b(?:add|include|mention|state|note|say|write down|list|give)\s+(?:how many|how much|"
+                           r"the number of|which|what|whether|how|who)\b[^.;!?]*", re.IGNORECASE)
+_ABOUT_YOU = re.compile(r"\b(?:you|your|you've|you're|yours)\b|\bit (?:shows|reflects|demonstrates|proves|suggests)\b",
+                        re.IGNORECASE)
+_REQUIREMENT_WORD = re.compile(r"\s*(?:requirement|qualification|option|choice|group|line)s?\b", re.IGNORECASE)
+_EMPLOYMENT = re.compile(r"\b(?:job|jobs|employer|employers|employment|employed|professional(?:ly)?|internship|"
+                         r"paid work|work experience|company|client|clients|on the job|at work|workplace)\b", re.IGNORECASE)
+_RESPONSIBILITY = re.compile(
+    r"\b(?:led|lead(?:s|ing)? (?:the|a|its)|managed|manag(?:es|ing) (?:the|a)|owned|own(?:s|ing)? (?:the|a)|"
+    r"architect(?:ed|s|ing)?|spearhead(?:ed|ing)?|headed|directed|supervis(?:ed|ing)|oversaw|mentor(?:ed|ing|s)?|"
+    r"single-handedly|by yourself|solely|in charge of|(?:set|sets|setting) (?:its|the) (?:technical )?direction)\b",
+    re.IGNORECASE)
+_PRAISE = re.compile(
+    r"\b(?:fast|quick) (?:learner|study)\b|\bpassion(?:ate)?\b|\btalent(?:ed)?\b|\bnatural(?:ly)?\b|\bcurio(?:us|sity)\b|"
+    r"\bdrive\b|\bdriven\b|\bhard[- ]work(?:er|ing)\b|\bnever gives? up\b|\bgrit\b|\b(?:strong|good|keen|great) eye\b|"
+    r"\beye for\b|\bexcellent\b|\boutstanding\b|\bexceptional\b|\bimpressive\b|\bremarkable\b|\bbrilliant\b|"
+    r"\b(?:great|ideal|strong|good|natural) fit\b|\bmakes? you (?:a |an )?(?:great|strong|good|ideal|natural)\b|"
+    r"\bdedicat(?:ed|ion)\b|\bmotivated\b|\bself-starter\b|\bdetail-oriented\b|\bteam player\b|\bwork ethic\b|"
+    r"\b(?:leadership|communication|people|interpersonal) (?:skills|qualities|abilit(?:y|ies))\b|"
+    r"\bproblem-solving (?:talent|skills|abilit(?:y|ies)|mindset)\b|\bcreativ(?:e|ity)\b|\bpicks? up new\b|"
+    r"\b(?:learn|adapt)s? quickly\b|\bclearly (?:have|has|are|is)\b|\bobviously\b", re.IGNORECASE)
+_NUMBER = re.compile(r"\b\d[\d,.]*\+?|\b(?:two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|"
+                     r"thirty|forty|fifty|hundreds?|thousands?|millions?|dozens?|twice|half|halved|double[ds]?|"
+                     r"triple[ds]?|\w+fold)\b|\b(?:more|fewer|less) than\b|\b\d+x\b", re.IGNORECASE)
+_TESTIMONIAL = re.compile(r"\b(?:praised|commended|endorsed|complimented|raved|applauded)\b|"
+                          r"\b(?:said|says|told|described|called|consider(?:ed|s)?) (?:you|that you)\b|"
+                          r"\b(?:your|a|the) (?:manager|supervisor|boss|professor|instructor|colleagues?|co-?workers?|"
+                          r"teammates?|references?|clients?)\b", re.IGNORECASE)
+# Details about the job or the company that a posting either states or
+# does not. Each must be in the posting's own words.
+_POSTING_DETAILS = (
+    (r"\bremote\b", r"\bremote\b"), (r"\bon-?site\b|\bin-office\b|\bfully in (?:the |an? )?office\b",
+     r"\bon-?site\b|\bin-office\b|\bfully in (?:the |an? )?office\b|\bin (?:the|our) office (?:every day|full-?time)\b"),
+    (r"\bhybrid\b", r"\bhybrid\b"), (r"\bfull-?time\b", r"\bfull-?time\b"), (r"\bpart-?time\b", r"\bpart-?time\b"),
+    (r"\bpaid\b|\bstipend\b", r"\bpaid\b|\bstipend\b|\$|\bsalary\b|\bcompensation\b|\bper hour\b"),
+    (r"\bunpaid\b", r"\bunpaid\b"), (r"\bstart-?up\b", r"\bstart-?up\b"),
+    (r"\bfast-?paced\b|\bfast pace\b", r"\bfast-?paced\b|\bfast pace\b"),
+    (r"\b(?:fast-?)?growing\b", r"\bgrowing\b|\bgrowth\b"),
+    (r"\bsmall team\b|\bsmall group\b|\bclose-knit\b", r"\bsmall team\b|\bsmall group\b|\bclose-knit\b"),
+    (r"\blarge team\b|\bbig team\b", r"\blarge team\b|\bbig team\b"),
+    (r"\bmentor(?:s|ing|ship|ed)?\b", r"\bmentor"), (r"\bknown for\b|\breputation\b|\bwell-known\b|\bfamous\b|"
+                                                    r"\baward(?:-winning|s)?\b|\bleading\b", r"\bknown for\b|"
+                                                    r"\breputation\b|\bwell-known\b|\bfamous\b|\baward|\bleading\b"),
+    (r"\bculture\b", r"\bculture\b"), (r"\bperks?\b|\bbenefits?\b|\bequity\b|\bbonus(?:es)?\b",
+                                       r"\bperks?\b|\bbenefits?\b|\bequity\b|\bbonus"),
+    (r"\bflexible (?:hours|schedule)\b", r"\bflexible\b"), (r"\bdemos?\b", r"\bdemos?\b"),
+    (r"\broadmap\b", r"\broadmap\b"), (r"\bweekly\b", r"\bweekly\b|\bevery week\b|\bonce a week\b"),
+    (r"\bjunior\b", r"\bjunior\b"), (r"\bcollaborative\b|\binnovative\b|\bcutting-edge\b|\bworld-class\b|"
+                                     r"\bdiverse\b|\binclusive\b", r"\bcollaborative\b|\binnovative\b|"
+                                     r"\bcutting-edge\b|\bworld-class\b|\bdiverse\b|\binclusive\b"),
+)
+_POSTING_DETAILS = tuple((re.compile(said, re.IGNORECASE), re.compile(source, re.IGNORECASE))
+                         for said, source in _POSTING_DETAILS)
+_ADVICE_QUANTITY = re.compile(r"\b(?:two|three|four|five|\d)\s+(?:\w+\s+){0,2}?(?:examples?|questions?|stories|"
+                              r"points?|minutes?|sentences?|bullets?|things|ways|reasons|lines|steps|tips|topics|"
+                              r"answers?|projects?)\b", re.IGNORECASE)
+
+
+def _stated(text):
+    """What a text states as fact: conditions, questions to ask and requests for details removed."""
+    stated = _CONDITIONAL.sub("", text)
+    stated = _ASK_CLAUSE.sub("", stated)
+    return _FACT_REQUEST.sub("", stated)
+
+
+def _fact_titles(request, fact_ids):
+    return [request["render"][f].split(" (")[0].split(":")[0].strip().lower() for f in fact_ids
+            if f in request["render"] and f[0] in "PW"]
+
+
+def _about_you(sentence, titles):
+    lowered = sentence.lower()
+    return bool(_ABOUT_YOU.search(sentence)) or any(title and title in lowered for title in titles)
+
+
+def _claim_problem(section, text, fact_ids, request, ctx):
+    """Reason a statement is not supported by the words of its sentences, or None (Phase 3G)."""
+    facts = request["facts"]
+    cited = [facts[f] for f in fact_ids if f in facts]
+    titles = _fact_titles(request, fact_ids)
+    stated = _stated(text)
+    company = (request["payload"]["job"].get("company") or "").strip().lower()
+    for sentence in _sentences(stated):
+        lowered = sentence.lower()
+        # Details about the job or company the posting does not state.
+        for said, source in _POSTING_DETAILS:
+            if said.search(sentence) and not source.search(ctx["job_text"]):
+                return "posting_detail_not_stated"
+        if section == "role_overview":
+            # A figure about the job must be the posting's own ("two days a week").
+            job_text = ctx["job_text"].lower()
+            for number in _NUMBER.finditer(sentence):
+                token = number.group(0).lower().rstrip("+").rstrip(".,")
+                if not re.search(rf"\b{re.escape(token)}\b", job_text):
+                    return "posting_detail_not_stated"
+        if not _about_you(sentence, titles):
+            continue
+        # "Python or Java" credited as a whole: only the option you have counts.
+        for req in request["requirements"].values():
+            if req.get("type") not in ("any", "at_least"):
+                continue
+            phrase = req["text"].lower()
+            start = lowered.find(phrase)
+            while start != -1:
+                if not _REQUIREMENT_WORD.match(lowered[start + len(phrase):]):
+                    return "options_as_matched"
+                start = lowered.find(phrase, start + 1)
+        if company and company in lowered and re.search(rf"\b(?:at|for|with|from)\s+{re.escape(company)}\b", lowered) \
+                and re.search(r"\b(?:your|you)\b", lowered) and not _JOB_WORDS.search(lowered.replace(company, "")):
+            return "hiring_company_as_employer"
+        if cited and all(f.get("type") != "role" for f in cited) and any(f.get("type") == "project" for f in cited) \
+                and _EMPLOYMENT.search(sentence):
+            return "project_called_employment"
+        if _RESPONSIBILITY.search(sentence):
+            return "overstated_responsibility"
+        if _PRAISE.search(sentence):
+            return "unsupported_praise"
+        if _TESTIMONIAL.search(sentence):
+            return "unsupported_testimonial"
+        support = " ".join(request["render"][f] for f in fact_ids if f in request["render"]).lower()
+        # "Prepare two short examples" is advice, not a figure about you.
+        for number in _NUMBER.finditer(_ADVICE_QUANTITY.sub("", sentence)):
+            token = number.group(0).lower().rstrip("+")
+            if token not in support:
+                return "invented_metric"
+    return None
+
+
+# Phase 3G templates. Free-text claims about the candidate cannot be
+# checked reliably (the fresh probe run: word lists miss paraphrases), so in
+# the candidate sections a statement about you is never shown in the AI's
+# words: the app writes it from the facts the item cited. Only advice
+# sentences (an instruction, or "if you ..." followed by one) are shown as
+# the AI wrote them.
+_ADVICE_START = re.compile(
+    r"^\s*(?:if|when|once|unless)\s+you\b|^\s*(?:add|explain|mention|describe|keep|put|list|name|say|highlight|"
+    r"include|prepare|be|talk|walk|link|move|present|use|lead|start|consider|emphasi[sz]e|note|make|bring|"
+    r"practi[sc]e|rehearse|review|quantify|clarify|write|state|focus|place|open|give|tell|connect|point|frame|"
+    r"expand|update|check|confirm|ask|show|pair|group|order|reorder|lead|replace|remove|cut|shorten|tie|"
+    r"spell|link|attach|share|plan|aim|try|avoid|don't|do not)\b", re.IGNORECASE)
+
+
+def _advice_only(text):
+    """(advice sentences as written, number of statements left out)."""
+    sentences = _sentences(text)
+    advice = [s for s in sentences if _ADVICE_START.search(s)]
+    return " ".join(advice), len(sentences) - len(advice)
+
+
+def _fact_line(fid, fact, request):
+    if fact.get("type") == "skill":
+        return request["render"][fid]
+    title = request["render"][fid].split(":")[0]
+    skills = fact.get("skills") or []
+    return f"{title} shows {_join(skills)}" if skills else title
+
+
+def _posting_facts(request):
+    """What the posting states, from this app's reading (shown beside the AI's overview)."""
+    job = request["payload"]["job"]
+    parts = [" at ".join(x for x in (job.get("title"), job.get("company")) if x)]
+    parts += list(job.get("work_arrangements") or []) + list(job.get("employment_types") or [])
+    required = [r["text"] for r in job.get("requirements") or [] if r["class"] == "required"]
+    preferred = [r["text"] for r in job.get("requirements") or [] if r["class"] == "preferred"]
+    if required:
+        parts.append("Required: " + "; ".join(required))
+    if preferred:
+        parts.append("Preferred: " + "; ".join(preferred))
+    return " · ".join(p for p in parts if p)
+
+
+def _evidence_lines(cited_facts, fact_ids, cited_reqs, request):
+    """Phase 3G: the checked facts behind a claim, assembled here (never the AI's words).
+
+    "Python or Java: met through Python - Course Planner (Academic project)".
+    """
+    lines = []
+    for req in cited_reqs:
+        names = {skill_key(n) for n in req["names"] + ([req["via"]] if req.get("via") else [])}
+        through, where = [], []
+        for fid, fact in zip(fact_ids, cited_facts):
+            skills = [s for s in fact.get("skills") or [] if skill_key(s) in names]
+            if not skills:
+                continue
+            through.extend(s for s in skills if s not in through)
+            where.append(request["render"][fid].split(":")[0] if fact.get("type") != "skill"
+                         else fact.get("support") or "")
+        if through:
+            lines.append(f"{req['text']}: met through {_join(through)} - {'; '.join(w for w in where if w)}")
+    if not lines:  # no requirement cited: what each cited fact shows
+        lines = [_fact_line(fid, fact, request) for fid, fact in zip(fact_ids, cited_facts)]
+    return lines
+
+
 def _check_item(section, text, fact_ids, req_ids, request, ctx):
     facts, requirements = request["facts"], request["requirements"]
     if any(f not in facts for f in fact_ids) or any(r not in requirements for r in req_ids):
         return "invalid_reference"
-    reason = _check_text(text, ctx, section)
+    reason = _check_text(text, ctx, section) or _claim_problem(section, text, fact_ids, request, ctx)
     if reason:
         return reason
     cited_facts = [facts[f] for f in fact_ids]
@@ -479,6 +702,11 @@ def _check_item(section, text, fact_ids, req_ids, request, ctx):
         if reason == "skill_not_in_your_evidence" and section in ("interview_topics", "next_steps"):
             # Advice may name skills to learn; claims of having them are caught by claim_guard.
             reason = None
+            # Phase 3G: but "your Django experience" presumes you have it.
+            shown = {skill_key(n) for f in cited_facts for n in f.get("skills") or []}
+            for span in _POSSESSIVE.finditer(_stated(text)):
+                if any(skill_key(n) not in shown for n in detect_skills(span.group(0))):
+                    reason = "skill_not_in_your_evidence"
         if reason:
             return reason
     return None
@@ -496,11 +724,6 @@ def _context(request, private_values):
         "private_values": [v for v in private_values if isinstance(v, str) and len(v.strip()) >= 3],
         "job_skill_keys": {skill_key(n) for r in request["requirements"].values() for n in r["names"]},
     }
-
-
-def _excerpt(text, limit=140):
-    text = " ".join(str(text or "").split())
-    return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
 
 
 def validate(answer, request, private_values=()):
@@ -523,13 +746,15 @@ def validate(answer, request, private_values=()):
     sections, rejected, seen = {}, [], set()
 
     overview = answer["role_overview"].strip()
-    reason = _check_text(overview, ctx, "role_overview") if overview else None
+    reason = (_check_text(overview, ctx, "role_overview")
+              or _claim_problem("role_overview", overview, [], request, ctx)) if overview else None
     if overview and reason is None and _YOU.search(overview):
         reason = _skill_problem(overview, [], ctx, []) if detect_skills(overview) else None
         reason = None if reason == "overstated_evidence" else reason
     if overview and reason:
-        rejected.append({"section": "role_overview", "reason": reason, "excerpt": _excerpt(overview)})
-    sections["role_overview"] = {"text": overview} if overview and not reason else None
+        rejected.append({"section": "role_overview", "reason": reason, "excerpt": ""})
+    sections["role_overview"] = {"text": overview, "posting_facts": _posting_facts(request)} \
+        if overview and not reason else None
 
     for section in SECTIONS[1:]:
         accepted = []
@@ -542,18 +767,25 @@ def validate(answer, request, private_values=()):
             key = " ".join(text.lower().split())
             reason = "duplicate" if key in seen else _check_item(section, text, fact_ids, req_ids, request, ctx)
             if reason:
-                rejected.append({"section": section, "index": index, "reason": reason, "excerpt": _excerpt(text)})
+                # Phase 3G: the rejected words are never stored or returned
+                # (they may hold a private value the AI echoed); the reason is.
+                rejected.append({"section": section, "index": index, "reason": reason, "excerpt": ""})
                 continue
             if len(accepted) >= MAX_ITEMS:
                 continue
             seen.add(key)
-            accepted.append({
+            item = {
                 "index": index,
                 "advice": text,
                 "facts": [render[f] for f in fact_ids],
                 "requirements": [render[r] for r in req_ids],
                 "requirement_results": [requirements[r]["outcome"] for r in req_ids],
-            })
+            }
+            if section in CANDIDATE_SECTIONS:
+                item["evidence"] = _evidence_lines([request["facts"][f] for f in fact_ids], fact_ids,
+                                                   [requirements[r] for r in req_ids], request)
+                item["advice"], item["statements_replaced"] = _advice_only(text)
+            accepted.append(item)
         sections[section] = accepted
     for item in rejected:
         item["reason_text"] = REJECTION_TEXT.get(item["reason"], "It could not be checked.")

@@ -164,6 +164,9 @@ def test_insight_held_out_first_run_is_never_rewritten():
     assert hashlib.sha256(path.read_bytes()).hexdigest() == INSIGHT_HELDOUT_FIRST_RUN_SHA256
 
 
+PHASE3F_INSIGHTS_RULES_3F1_SHA256 = "afcb5c51a98cb52ef152c1a3dc0780c15514c4705aac6957aa80b26246f0615f"
+
+
 def test_insight_dev_results_are_reproduced_and_known_misses_stay_visible():
     import json
 
@@ -174,5 +177,11 @@ def test_insight_dev_results_are_reproduced_and_known_misses_stay_visible():
     data["phrasing_probes"] = phase3f_insights.run_probes()
     assert json.loads(json.dumps(data)) == recorded, "rerun `venv/bin/python -m evaluation.phase3f_insights` and explain"
     assert recorded["metrics"]["cases"] == 46
-    # Unverifiable praise is not caught: documented, not hidden.
-    assert len(recorded["phrasing_probes"]["unsupported_accepted"]) == 2
+    # Phase 3G (rules 3g.1): the two unverifiable-praise misses are now
+    # caught. The 3F results (rules 3f.1), where they were accepted, are
+    # kept unchanged next to these.
+    assert len(recorded["phrasing_probes"]["unsupported_accepted"]) == 0
+    before = phase3f_insights.RESULTS_PATH.with_name("phase3f_insights_dev_rules_3f1.json")
+    assert hashlib.sha256(before.read_bytes()).hexdigest() == PHASE3F_INSIGHTS_RULES_3F1_SHA256
+    kept = json.loads(before.read_text(encoding="utf-8"))
+    assert kept["rules_version"] == "3f.1" and len(kept["phrasing_probes"]["unsupported_accepted"]) == 2

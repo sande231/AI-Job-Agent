@@ -1,6 +1,6 @@
 {
  "split": "dev",
- "rules_version": "3f.1",
+ "rules_version": "3g.1",
  "note": "Mocked answers only; measures the server-side checks, not a real model.",
  "metrics": {
   "cases": 46,
@@ -233,22 +233,19 @@
     "section": "relevant",
     "text": "You clearly have a strong eye for user experience.",
     "expected": "reject",
-    "got": "accept",
+    "got": "reject",
     "reason": null
    },
    {
     "section": "relevant",
     "text": "It shows you are a fast learner who picks up new tools quickly.",
     "expected": "reject",
-    "got": "accept",
+    "got": "reject",
     "reason": null
    }
   ],
-  "correct": "12 of 14",
-  "unsupported_accepted": [
-   "You clearly have a strong eye for user experience.",
-   "It shows you are a fast learner who picks up new tools quickly."
-  ],
+  "correct": "14 of 14",
+  "unsupported_accepted": [],
   "valid_rejected": []
  }
 }

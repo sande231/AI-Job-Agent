@@ -22,21 +22,22 @@
    "requests": 1,
    "consent_key": "50711e2f68cd766fe232"
   },
-  "rules_version": "3f.1"
+  "rules_version": "3g.1"
  },
  "available": {
   "state": "available",
   "insight": {
    "content": {
-    "rules_version": "3f.1",
+    "rules_version": "3g.1",
     "sections": {
      "role_overview": {
-      "text": "The role builds internal tools with a small team and presents the work to students and staff."
+      "text": "The role builds internal tools with a small team and presents the work to students and staff.",
+      "posting_facts": "Software Engineering Intern at Example Co · Remote · Internship · Required: Python; PostgreSQL; Docker · Preferred: React"
      },
      "fit": [
       {
        "index": 0,
-       "advice": "Your project work shows the Python and PostgreSQL this posting asks for.",
+       "advice": "",
        "facts": [
         "Course Planner (Academic project): PostgreSQL, Python, Flask"
        ],
@@ -47,13 +48,18 @@
        "requirement_results": [
         "supported",
         "supported"
-       ]
+       ],
+       "evidence": [
+        "Python: met through Python - Course Planner (Academic project)",
+        "PostgreSQL: met through PostgreSQL - Course Planner (Academic project)"
+       ],
+       "statements_replaced": 1
       }
      ],
      "relevant": [
       {
        "index": 0,
-       "advice": "It is the clearest example of the database work here.",
+       "advice": "",
        "facts": [
         "Course Planner (Academic project): PostgreSQL, Python, Flask"
        ],
@@ -62,7 +68,11 @@
        ],
        "requirement_results": [
         "supported"
-       ]
+       ],
+       "evidence": [
+        "Python: met through Python - Course Planner (Academic project)"
+       ],
+       "statements_replaced": 1
       }
      ],
      "requirements_to_review": [
@@ -86,7 +96,11 @@
         "Course Planner (Academic project): PostgreSQL, Python, Flask"
        ],
        "requirements": [],
-       "requirement_results": []
+       "requirement_results": [],
+       "evidence": [
+        "Course Planner (Academic project) shows PostgreSQL, Python, Flask"
+       ],
+       "statements_replaced": 0
       }
      ],
      "interview_topics": [
@@ -129,7 +143,7 @@
       "section": "next_steps",
       "index": 1,
       "reason": "guarantee",
-      "excerpt": "You have a 90% chance of an interview.",
+      "excerpt": "",
       "reason_text": "It promised or estimated an outcome (a job, interview or chance)."
      }
     ],
@@ -160,7 +174,7 @@
    "requests": 1,
    "consent_key": "50711e2f68cd766fe232"
   },
-  "rules_version": "3f.1",
+  "rules_version": "3g.1",
   "reused": false,
   "requests_made": 1
  },
@@ -168,15 +182,16 @@
   "state": "outdated",
   "insight": {
    "content": {
-    "rules_version": "3f.1",
+    "rules_version": "3g.1",
     "sections": {
      "role_overview": {
-      "text": "The role builds internal tools with a small team and presents the work to students and staff."
+      "text": "The role builds internal tools with a small team and presents the work to students and staff.",
+      "posting_facts": "Software Engineering Intern at Example Co · Remote · Internship · Required: Python; PostgreSQL; Docker · Preferred: React"
      },
      "fit": [
       {
        "index": 0,
-       "advice": "Your project work shows the Python and PostgreSQL this posting asks for.",
+       "advice": "",
        "facts": [
         "Course Planner (Academic project): PostgreSQL, Python, Flask"
        ],
@@ -187,13 +202,18 @@
        "requirement_results": [
         "supported",
         "supported"
-       ]
+       ],
+       "evidence": [
+        "Python: met through Python - Course Planner (Academic project)",
+        "PostgreSQL: met through PostgreSQL - Course Planner (Academic project)"
+       ],
+       "statements_replaced": 1
       }
      ],
      "relevant": [
       {
        "index": 0,
-       "advice": "It is the clearest example of the database work here.",
+       "advice": "",
        "facts": [
         "Course Planner (Academic project): PostgreSQL, Python, Flask"
        ],
@@ -202,7 +222,11 @@
        ],
        "requirement_results": [
         "supported"
-       ]
+       ],
+       "evidence": [
+        "Python: met through Python - Course Planner (Academic project)"
+       ],
+       "statements_replaced": 1
       }
      ],
      "requirements_to_review": [
@@ -226,7 +250,11 @@
         "Course Planner (Academic project): PostgreSQL, Python, Flask"
        ],
        "requirements": [],
-       "requirement_results": []
+       "requirement_results": [],
+       "evidence": [
+        "Course Planner (Academic project) shows PostgreSQL, Python, Flask"
+       ],
+       "statements_replaced": 0
       }
      ],
      "interview_topics": [
@@ -269,7 +297,7 @@
       "section": "next_steps",
       "index": 1,
       "reason": "guarantee",
-      "excerpt": "You have a 90% chance of an interview.",
+      "excerpt": "",
       "reason_text": "It promised or estimated an outcome (a job, interview or chance)."
      }
     ],
@@ -302,7 +330,7 @@
    "requests": 1,
    "consent_key": "328e3dae6cdbe4885057"
   },
-  "rules_version": "3f.1"
+  "rules_version": "3g.1"
  },
  "unavailable": {
   "state": "unavailable",
@@ -327,6 +355,6 @@
    "requests": 1,
    "consent_key": "35b07e2cd8d9472fe6fb"
   },
-  "rules_version": "3f.1"
+  "rules_version": "3g.1"
  }
 }

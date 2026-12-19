@@ -188,6 +188,41 @@ assessment, labelled as AI.
 - Strict preference modes (`preference_modes`) are stored with the
   profile and never sent to any AI.
 
+## Feature-specific limits (Phase 3G)
+
+The rules are not the same for every AI feature. Each feature keeps to
+its own contract, checked on the bytes the installed SDK would send
+(`backend/test_phase3g_payload.py`, a mock HTTP transport):
+
+| Feature | What it sends | Matching exclusions and ignored evidence |
+|---|---|---|
+| AI career insights | Structured facts only (skills with their support, projects and roles as kind + skills, education as level/field/status), requirements with this app's result, the posting with contact, visa, eligibility and pay lines removed | **Applied**: an excluded skill or an ignored item is never credited. The posting may still name the skill: that is the employer's text, not a claim about you |
+| Cover letter (document and drawer), form answers, practice questions, the deprecated interview preparation, job match analysis, profile summary | Your resume text with contact details removed and personal-circumstance sentences replaced, plus confirmed profile facts | **Not applied**: these send your redacted resume text, so a skill you left out of matching, or a line you marked "ignore", can still be in it. Exclusions and "ignore" are matching choices |
+| Thank-you note | Job title, company, interview type only | Nothing about you is sent |
+
+Every feature, without exception, never sends the values in the list
+above (name, contact details, location, links, preferences, work
+authorization and visa details, salary, demographic answers, private
+application answers, interview notes, interviewer details, meeting links,
+saved answers).
+
+Logs, errors, storage and deletion (Phase 3G):
+- **Logs:** the SDK's DEBUG logging, which would print the full request,
+  is kept at WARNING, so even a DEBUG logging setup writes no payload.
+  Error logs name the endpoint and the error type only.
+- **Errors:** messages are fixed sentences. No AI text, no payload.
+- **Storage:** an insight stores only the checked text and the reasons
+  items were left out. The words of a rejected item are not stored,
+  because they could hold a private value the AI echoed.
+- **Deletion:** the database overwrites deleted rows in its file
+  (`PRAGMA secure_delete`), so a removed insight does not linger in free
+  pages.
+
+What these checks do not prove: they test this app's code with synthetic
+values. They cannot show what an AI provider does with a request once it
+receives it. The request asks the provider not to store it
+(`store=False`).
+
 ## How Phase 2G checked this
 
 Checked with synthetic data, a fake AI and outbound network blocked:
