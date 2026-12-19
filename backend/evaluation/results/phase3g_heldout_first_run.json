@@ -1,0 +1,1819 @@
+{
+ "decision_before_heldout": "D4 stays the default; nothing is proposed",
+ "heldout": {
+  "final": {
+   "label": "Phase 3G heldout candidates x 46 jobs (final grades G)",
+   "candidates": [
+    "GC08",
+    "GC09",
+    "GC10",
+    "GC11",
+    "GC12"
+   ],
+   "jobs": 46,
+   "means": {
+    "A_3e": {
+     "fixed": {
+      "precision_at_5": 0.32,
+      "ndcg_at_5": 0.748,
+      "ndcg_at_10": 0.753,
+      "mrr": 0.85,
+      "recall_at_10": 0.7
+     },
+     "tie_aware": {
+      "precision_at_5": 0.32,
+      "ndcg_at_5": 0.748,
+      "ndcg_at_10": 0.753,
+      "mrr": 0.85,
+      "recall_at_10": 0.7
+     },
+     "unfilled_top5": 11,
+     "irrelevant_in_top5": 14,
+     "conflicts_in_top5": 9,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 7,
+     "relevant_total": 11,
+     "precision_ceiling": 0.44
+    },
+    "D4_flexible_steps": {
+     "fixed": {
+      "precision_at_5": 0.36,
+      "ndcg_at_5": 0.84,
+      "ndcg_at_10": 0.847,
+      "mrr": 1.0,
+      "recall_at_10": 0.8
+     },
+     "tie_aware": {
+      "precision_at_5": 0.36,
+      "ndcg_at_5": 0.84,
+      "ndcg_at_10": 0.847,
+      "mrr": 1.0,
+      "recall_at_10": 0.8
+     },
+     "unfilled_top5": 8,
+     "irrelevant_in_top5": 12,
+     "conflicts_in_top5": 5,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 9,
+     "relevant_total": 11,
+     "precision_ceiling": 0.44
+    },
+    "D2_flexible_conflicts_first": {
+     "fixed": {
+      "precision_at_5": 0.36,
+      "ndcg_at_5": 0.789,
+      "ndcg_at_10": 0.796,
+      "mrr": 0.867,
+      "recall_at_10": 0.8
+     },
+     "tie_aware": {
+      "precision_at_5": 0.36,
+      "ndcg_at_5": 0.789,
+      "ndcg_at_10": 0.796,
+      "mrr": 0.867,
+      "recall_at_10": 0.8
+     },
+     "unfilled_top5": 8,
+     "irrelevant_in_top5": 12,
+     "conflicts_in_top5": 4,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 9,
+     "relevant_total": 11,
+     "precision_ceiling": 0.44
+    },
+    "D5_flexible_steps_conflicts_first": {
+     "fixed": {
+      "precision_at_5": 0.36,
+      "ndcg_at_5": 0.782,
+      "ndcg_at_10": 0.795,
+      "mrr": 0.867,
+      "recall_at_10": 0.8
+     },
+     "tie_aware": {
+      "precision_at_5": 0.36,
+      "ndcg_at_5": 0.782,
+      "ndcg_at_10": 0.795,
+      "mrr": 0.867,
+      "recall_at_10": 0.8
+     },
+     "unfilled_top5": 8,
+     "irrelevant_in_top5": 13,
+     "conflicts_in_top5": 3,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 9,
+     "relevant_total": 11,
+     "precision_ceiling": 0.44
+    }
+   },
+   "by_group": {
+    "student": {
+     "A_3e": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.988,
+      "ndcg_at_10": 0.988,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "D4_flexible_steps": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 1.0,
+      "ndcg_at_10": 1.0,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "D2_flexible_conflicts_first": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 1.0,
+      "ndcg_at_10": 1.0,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "D5_flexible_steps_conflicts_first": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 1.0,
+      "ndcg_at_10": 1.0,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     }
+    },
+    "career_changer": {
+     "A_3e": {
+      "precision_at_5": 0.6,
+      "ndcg_at_5": 0.94,
+      "ndcg_at_10": 0.966,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "D4_flexible_steps": {
+      "precision_at_5": 0.6,
+      "ndcg_at_5": 0.972,
+      "ndcg_at_10": 0.971,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "D2_flexible_conflicts_first": {
+      "precision_at_5": 0.6,
+      "ndcg_at_5": 0.972,
+      "ndcg_at_10": 0.971,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "D5_flexible_steps_conflicts_first": {
+      "precision_at_5": 0.6,
+      "ndcg_at_5": 0.94,
+      "ndcg_at_10": 0.964,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     }
+    },
+    "nontechnical": {
+     "A_3e": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.745,
+      "ndcg_at_10": 0.745,
+      "mrr": 1.0,
+      "recall_at_10": 0.5
+     },
+     "D4_flexible_steps": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.745,
+      "ndcg_at_10": 0.782,
+      "mrr": 1.0,
+      "recall_at_10": 0.5
+     },
+     "D2_flexible_conflicts_first": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.745,
+      "ndcg_at_10": 0.782,
+      "mrr": 1.0,
+      "recall_at_10": 0.5
+     },
+     "D5_flexible_steps_conflicts_first": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.745,
+      "ndcg_at_10": 0.782,
+      "mrr": 1.0,
+      "recall_at_10": 0.5
+     }
+    },
+    "experienced": {
+     "A_3e": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.427,
+      "ndcg_at_10": 0.427,
+      "mrr": 0.25,
+      "recall_at_10": 0.5
+     },
+     "D4_flexible_steps": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.843,
+      "ndcg_at_10": 0.843,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "D2_flexible_conflicts_first": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.587,
+      "ndcg_at_10": 0.587,
+      "mrr": 0.333,
+      "recall_at_10": 1.0
+     },
+     "D5_flexible_steps_conflicts_first": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.587,
+      "ndcg_at_10": 0.587,
+      "mrr": 0.333,
+      "recall_at_10": 1.0
+     }
+    },
+    "recent_graduate": {
+     "A_3e": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.64,
+      "ndcg_at_10": 0.64,
+      "mrr": 1.0,
+      "recall_at_10": 0.5
+     },
+     "D4_flexible_steps": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.64,
+      "ndcg_at_10": 0.64,
+      "mrr": 1.0,
+      "recall_at_10": 0.5
+     },
+     "D2_flexible_conflicts_first": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.64,
+      "ndcg_at_10": 0.64,
+      "mrr": 1.0,
+      "recall_at_10": 0.5
+     },
+     "D5_flexible_steps_conflicts_first": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.64,
+      "ndcg_at_10": 0.64,
+      "mrr": 1.0,
+      "recall_at_10": 0.5
+     }
+    }
+   },
+   "groups": {
+    "student": [
+     "GC08"
+    ],
+    "career_changer": [
+     "GC09"
+    ],
+    "nontechnical": [
+     "GC10"
+    ],
+    "experienced": [
+     "GC11"
+    ],
+    "recent_graduate": [
+     "GC12"
+    ]
+   },
+   "ndcg10_change_vs_D4": {
+    "A_3e": {
+     "GC08": -0.012,
+     "GC09": -0.005,
+     "GC10": -0.037,
+     "GC11": -0.416,
+     "GC12": 0.0
+    },
+    "D2_flexible_conflicts_first": {
+     "GC08": 0.0,
+     "GC09": 0.0,
+     "GC10": 0.0,
+     "GC11": -0.256,
+     "GC12": 0.0
+    },
+    "D5_flexible_steps_conflicts_first": {
+     "GC08": 0.0,
+     "GC09": -0.007,
+     "GC10": 0.0,
+     "GC11": -0.256,
+     "GC12": 0.0
+    }
+   },
+   "per_candidate": {
+    "A_3e": {
+     "GC08": {
+      "fixed": {
+       "precision_at_5": 0.4,
+       "ndcg_at_5": 0.988,
+       "ndcg_at_10": 0.988,
+       "mrr": 1.0,
+       "recall_at_10": 1.0
+      },
+      "tie_aware": {
+       "precision_at_5": 0.4,
+       "ndcg_at_5": 0.988,
+       "ndcg_at_10": 0.988,
+       "mrr": 1.0,
+       "recall_at_10": 1.0
+      },
+      "top5": [
+       "GJ36 (grade 3)",
+       "GJ35 (grade 2)",
+       "GJ33 (grade 0)",
+       "GJ46 (grade 0)",
+       "GJ37 (grade 1)"
+      ],
+      "relevant_total": 2,
+      "precision_ceiling": 0.4,
+      "unfilled_top5": 3,
+      "irrelevant_in_top5": 2,
+      "conflicts_in_top5": 3,
+      "strict_violations_in_main": 0,
+      "relevant_in_main": 2
+     },
+     "GC09": {
+      "fixed": {
+       "precision_at_5": 0.6,
+       "ndcg_at_5": 0.94,
+       "ndcg_at_10": 0.966,
+       "mrr": 1.0,
+       "recall_at_10": 1.0
+      },
+      "tie_aware": {
+       "precision_at_5": 0.6,
+       "ndcg_at_5": 0.94,
+       "ndcg_at_10": 0.966,
+       "mrr": 1.0,
+       "recall_at_10": 1.0
+      },
+      "top5": [
+       "GJ17 (grade 3)",
+       "GJ21 (grade 3)",
+       "GJ15 (grade 2)",
+       "GJ31 (grade 0)",
+       "GJ22 (grade 0)"
+      ],
+      "relevant_total": 3,
+      "precision_ceiling": 0.6,
+      "unfilled_top5": 0,
+      "irrelevant_in_top5": 2,
+      "conflicts_in_top5": 0,
+      "strict_violations_in_main": 0,
+      "relevant_in_main": 3
+     },
+     "GC10": {
+      "fixed": {
+       "precision_at_5": 0.2,
+       "ndcg_at_5": 0.745,
+       "ndcg_at_10": 0.745,
+       "mrr": 1.0,
+       "recall_at_10": 0.5
+      },
+      "tie_aware": {
+       "precision_at_5": 0.2,
+       "ndcg_at_5": 0.745,
+       "ndcg_at_10": 0.745,
+       "mrr": 1.0,
+       "recall_at_10": 0.5
+      },
+      "top5": [
+       "GJ31 (grade 3)",
+       "GJ26 (grade 0)",
+       "GJ29 (grade 0)",
+       "GJ24 (grade 0)",
+       "GJ25 (grade 0)"
+      ],
+      "relevant_total": 2,
+      "precision_ceiling": 0.4,
+      "unfilled_top5": 4,
+      "irrelevant_in_top5": 4,
+      "conflicts_in_top5": 4,
+      "strict_violations_in_main": 0,
+      "relevant_in_main": 1
+     },
+     "GC11": {
+      "fixed": {
+       "precision_at_5": 0.2,
+       "ndcg_at_5": 0.427,
+       "ndcg_at_10": 0.427,
+       "mrr": 0.25,
+       "recall_at_10": 0.5
+      },
+      "tie_aware": {
+       "precision_at_5": 0.2,
+       "ndcg_at_5": 0.427,
+       "ndcg_at_10": 0.427,
+       "mrr": 0.25,
+       "recall_at_10": 0.5
+      },
+      "top5": [
+       "GJ18 (grade 1)",
+       "GJ21 (grade 0)",
+       "GJ17 (grade 0)",
+       "GJ23 (grade 3)",
+       "GJ05 (grade 0)"
+      ],
+      "relevant_total": 2,
+      "precision_ceiling": 0.4,
+      "unfilled_top5": 2,
+      "irrelevant_in_top5": 3,
+      "conflicts_in_top5": 2,
+      "strict_violations_in_main": 0,
+      "relevant_in_main": 0
+     },
+     "GC12": {
+      "fixed": {
+       "precision_at_5": 0.2,
+       "ndcg_at_5": 0.64,
+       "ndcg_at_10": 0.64,
+       "mrr": 1.0,
+       "recall_at_10": 0.5
+      },
+      "tie_aware": {
+       "precision_at_5": 0.2,
+       "ndcg_at_5": 0.64,
+       "ndcg_at_10": 0.64,
+       "mrr": 1.0,
+       "recall_at_10": 0.5
+      },
+      "top5": [
+       "GJ39 (grade 3)",
+       "GJ42 (grade 1)",
+       "GJ41 (grade 0)",
+       "GJ31 (grade 0)",
+       "GJ26 (grade 0)"
+      ],
+      "relevant_total": 2,
+      "precision_ceiling": 0.4,
+      "unfilled_top5": 2,
+      "irrelevant_in_top5": 3,
+      "conflicts_in_top5": 0,
+      "strict_violations_in_main": 0,
+      "relevant_in_main": 1
+     }
+    },
+    "D4_flexible_steps": {
+     "GC08": {
+      "fixed": {
+       "precision_at_5": 0.4,
+       "ndcg_at_5": 1.0,
+       "ndcg_at_10": 1.0,
+       "mrr": 1.0,
+       "recall_at_10": 1.0
+      },
+      "tie_aware": {
+       "precision_at_5": 0.4,
+       "ndcg_at_5": 1.0,
+       "ndcg_at_10": 1.0,
+       "mrr": 1.0,
+       "recall_at_10": 1.0
+      },
+      "top5": [
+       "GJ36 (grade 3)",
+       "GJ35 (grade 2)",
+       "GJ37 (grade 1)",
+       "GJ19 (grade 0)",
+       "GJ01 (grade 0)"
+      ],
+      "relevant_total": 2,
+      "precision_ceiling": 0.4,
+      "unfilled_top5": 2,
+      "irrelevant_in_top5": 2,
+      "conflicts_in_top5": 2,
+      "strict_violations_in_main": 0,
+      "relevant_in_main": 2
+     },
+     "GC09": {
+      "fixed": {
+       "precision_at_5": 0.6,
+       "ndcg_at_5": 0.972,
+       "ndcg_at_10": 0.971,
+       "mrr": 1.0,
+       "recall_at_10": 1.0
+      },
+      "tie_aware": {
+       "precision_at_5": 0.6,
+       "ndcg_at_5": 0.972,
+       "ndcg_at_10": 0.971,
+       "mrr": 1.0,
+       "recall_at_10": 1.0
+      },
+      "top5": [
+       "GJ17 (grade 3)",
+       "GJ21 (grade 3)",
+       "GJ15 (grade 2)",
+       "GJ20 (grade 1)",
+       "GJ31 (grade 0)"
+      ],
+      "relevant_total": 3,
+      "precision_ceiling": 0.6,
+      "unfilled_top5": 0,
+      "irrelevant_in_top5": 1,
+      "conflicts_in_top5": 1,
+      "strict_violations_in_main": 0,
+      "relevant_in_main": 3
+     },
+     "GC10": {
+      "fixed": {
+       "precision_at_5": 0.2,
+       "ndcg_at_5": 0.745,
+       "ndcg_at_10": 0.783,
+       "mrr": 1.0,
+       "recall_at_10": 0.5
+      },
+      "tie_aware": {
+       "precision_at_5": 0.2,
+       "ndcg_at_5": 0.745,
+       "ndcg_at_10": 0.782,
+       "mrr": 1.0,
+       "recall_at_10": 0.5
+      },
+      "top5": [
+       "GJ31 (grade 3)",
+       "GJ17 (grade 0)",
+       "GJ21 (grade 0)",
+       "GJ39 (grade 0)",
+       "GJ15 (grade 0)"
+      ],
+      "relevant_total": 2,
+      "precision_ceiling": 0.4,
+      "unfilled_top5": 4,
+      "irrelevant_in_top5": 4,
+      "conflicts_in_top5": 0,
+      "strict_violations_in_main": 0,
+      "relevant_in_main": 1
+     },
+     "GC11": {
+      "fixed": {
+       "precision_at_5": 0.4,
+       "ndcg_at_5": 0.843,
+       "ndcg_at_10": 0.843,
+       "mrr": 1.0,
+       "recall_at_10": 1.0
+      },
+      "tie_aware": {
+       "precision_at_5": 0.4,
+       "ndcg_at_5": 0.843,
+       "ndcg_at_10": 0.843,
+       "mrr": 1.0,
+       "recall_at_10": 1.0
+      },
+      "top5": [
+       "GJ22 (grade 2)",
+       "GJ23 (grade 3)",
+       "GJ18 (grade 1)",
+       "GJ21 (grade 0)",
+       "GJ17 (grade 0)"
+      ],
+      "relevant_total": 2,
+      "precision_ceiling": 0.4,
+      "unfilled_top5": 0,
+      "irrelevant_in_top5": 2,
+      "conflicts_in_top5": 2,
+      "strict_violations_in_main": 0,
+      "relevant_in_main": 2
+     },
+     "GC12": {
+      "fixed": {
+       "precision_at_5": 0.2,
+       "ndcg_at_5": 0.64,
+       "ndcg_at_10": 0.64,
+       "mrr": 1.0,
+       "recall_at_10": 0.5
+      },
+      "tie_aware": {
+       "precision_at_5": 0.2,
+       "ndcg_at_5": 0.64,
+       "ndcg_at_10": 0.64,
+       "mrr": 1.0,
+       "recall_at_10": 0.5
+      },
+      "top5": [
+       "GJ39 (grade 3)",
+       "GJ42 (grade 1)",
+       "GJ41 (grade 0)",
+       "GJ31 (grade 0)",
+       "GJ26 (grade 0)"
+      ],
+      "relevant_total": 2,
+      "precision_ceiling": 0.4,
+      "unfilled_top5": 2,
+      "irrelevant_in_top5": 3,
+      "conflicts_in_top5": 0,
+      "strict_violations_in_main": 0,
+      "relevant_in_main": 1
+     }
+    },
+    "D2_flexible_conflicts_first": {
+     "GC08": {
+      "fixed": {
+       "precision_at_5": 0.4,
+       "ndcg_at_5": 1.0,
+       "ndcg_at_10": 1.0,
+       "mrr": 1.0,
+       "recall_at_10": 1.0
+      },
+      "tie_aware": {
+       "precision_at_5": 0.4,
+       "ndcg_at_5": 1.0,
+       "ndcg_at_10": 1.0,
+       "mrr": 1.0,
+       "recall_at_10": 1.0
+      },
+      "top5": [
+       "GJ36 (grade 3)",
+       "GJ35 (grade 2)",
+       "GJ37 (grade 1)",
+       "GJ01 (grade 0)",
+       "GJ43 (grade 0)"
+      ],
+      "relevant_total": 2,
+      "precision_ceiling": 0.4,
+      "unfilled_top5": 2,
+      "irrelevant_in_top5": 2,
+      "conflicts_in_top5": 1,
+      "strict_violations_in_main": 0,
+      "relevant_in_main": 2
+     },
+     "GC09": {
+      "fixed": {
+       "precision_at_5": 0.6,
+       "ndcg_at_5": 0.972,
+       "ndcg_at_10": 0.971,
+       "mrr": 1.0,
+       "recall_at_10": 1.0
+      },
+      "tie_aware": {
+       "precision_at_5": 0.6,
+       "ndcg_at_5": 0.972,
+       "ndcg_at_10": 0.971,
+       "mrr": 1.0,
+       "recall_at_10": 1.0
+      },
+      "top5": [
+       "GJ17 (grade 3)",
+       "GJ21 (grade 3)",
+       "GJ15 (grade 2)",
+       "GJ20 (grade 1)",
+       "GJ31 (grade 0)"
+      ],
+      "relevant_total": 3,
+      "precision_ceiling": 0.6,
+      "unfilled_top5": 0,
+      "irrelevant_in_top5": 1,
+      "conflicts_in_top5": 1,
+      "strict_violations_in_main": 0,
+      "relevant_in_main": 3
+     },
+     "GC10": {
+      "fixed": {
+       "precision_at_5": 0.2,
+       "ndcg_at_5": 0.745,
+       "ndcg_at_10": 0.783,
+       "mrr": 1.0,
+       "recall_at_10": 0.5
+      },
+      "tie_aware": {
+       "precision_at_5": 0.2,
+       "ndcg_at_5": 0.745,
+       "ndcg_at_10": 0.782,
+       "mrr": 1.0,
+       "recall_at_10": 0.5
+      },
+      "top5": [
+       "GJ31 (grade 3)",
+       "GJ17 (grade 0)",
+       "GJ21 (grade 0)",
+       "GJ39 (grade 0)",
+       "GJ15 (grade 0)"
+      ],
+      "relevant_total": 2,
+      "precision_ceiling": 0.4,
+      "unfilled_top5": 4,
+      "irrelevant_in_top5": 4,
+      "conflicts_in_top5": 0,
+      "strict_violations_in_main": 0,
+      "relevant_in_main": 1
+     },
+     "GC11": {
+      "fixed": {
+       "precision_at_5": 0.4,
+       "ndcg_at_5": 0.587,
+       "ndcg_at_10": 0.587,
+       "mrr": 0.333,
+       "recall_at_10": 1.0
+      },
+      "tie_aware": {
+       "precision_at_5": 0.4,
+       "ndcg_at_5": 0.587,
+       "ndcg_at_10": 0.587,
+       "mrr": 0.333,
+       "recall_at_10": 1.0
+      },
+      "top5": [
+       "GJ18 (grade 1)",
+       "GJ21 (grade 0)",
+       "GJ22 (grade 2)",
+       "GJ23 (grade 3)",
+       "GJ17 (grade 0)"
+      ],
+      "relevant_total": 2,
+      "precision_ceiling": 0.4,
+      "unfilled_top5": 0,
+      "irrelevant_in_top5": 2,
+      "conflicts_in_top5": 2,
+      "strict_violations_in_main": 0,
+      "relevant_in_main": 2
+     },
+     "GC12": {
+      "fixed": {
+       "precision_at_5": 0.2,
+       "ndcg_at_5": 0.64,
+       "ndcg_at_10": 0.64,
+       "mrr": 1.0,
+       "recall_at_10": 0.5
+      },
+      "tie_aware": {
+       "precision_at_5": 0.2,
+       "ndcg_at_5": 0.64,
+       "ndcg_at_10": 0.64,
+       "mrr": 1.0,
+       "recall_at_10": 0.5
+      },
+      "top5": [
+       "GJ39 (grade 3)",
+       "GJ42 (grade 1)",
+       "GJ41 (grade 0)",
+       "GJ31 (grade 0)",
+       "GJ26 (grade 0)"
+      ],
+      "relevant_total": 2,
+      "precision_ceiling": 0.4,
+      "unfilled_top5": 2,
+      "irrelevant_in_top5": 3,
+      "conflicts_in_top5": 0,
+      "strict_violations_in_main": 0,
+      "relevant_in_main": 1
+     }
+    },
+    "D5_flexible_steps_conflicts_first": {
+     "GC08": {
+      "fixed": {
+       "precision_at_5": 0.4,
+       "ndcg_at_5": 1.0,
+       "ndcg_at_10": 1.0,
+       "mrr": 1.0,
+       "recall_at_10": 1.0
+      },
+      "tie_aware": {
+       "precision_at_5": 0.4,
+       "ndcg_at_5": 1.0,
+       "ndcg_at_10": 1.0,
+       "mrr": 1.0,
+       "recall_at_10": 1.0
+      },
+      "top5": [
+       "GJ36 (grade 3)",
+       "GJ35 (grade 2)",
+       "GJ37 (grade 1)",
+       "GJ01 (grade 0)",
+       "GJ43 (grade 0)"
+      ],
+      "relevant_total": 2,
+      "precision_ceiling": 0.4,
+      "unfilled_top5": 2,
+      "irrelevant_in_top5": 2,
+      "conflicts_in_top5": 1,
+      "strict_violations_in_main": 0,
+      "relevant_in_main": 2
+     },
+     "GC09": {
+      "fixed": {
+       "precision_at_5": 0.6,
+       "ndcg_at_5": 0.94,
+       "ndcg_at_10": 0.964,
+       "mrr": 1.0,
+       "recall_at_10": 1.0
+      },
+      "tie_aware": {
+       "precision_at_5": 0.6,
+       "ndcg_at_5": 0.94,
+       "ndcg_at_10": 0.964,
+       "mrr": 1.0,
+       "recall_at_10": 1.0
+      },
+      "top5": [
+       "GJ17 (grade 3)",
+       "GJ21 (grade 3)",
+       "GJ15 (grade 2)",
+       "GJ31 (grade 0)",
+       "GJ22 (grade 0)"
+      ],
+      "relevant_total": 3,
+      "precision_ceiling": 0.6,
+      "unfilled_top5": 0,
+      "irrelevant_in_top5": 2,
+      "conflicts_in_top5": 0,
+      "strict_violations_in_main": 0,
+      "relevant_in_main": 3
+     },
+     "GC10": {
+      "fixed": {
+       "precision_at_5": 0.2,
+       "ndcg_at_5": 0.745,
+       "ndcg_at_10": 0.783,
+       "mrr": 1.0,
+       "recall_at_10": 0.5
+      },
+      "tie_aware": {
+       "precision_at_5": 0.2,
+       "ndcg_at_5": 0.745,
+       "ndcg_at_10": 0.782,
+       "mrr": 1.0,
+       "recall_at_10": 0.5
+      },
+      "top5": [
+       "GJ31 (grade 3)",
+       "GJ17 (grade 0)",
+       "GJ21 (grade 0)",
+       "GJ39 (grade 0)",
+       "GJ15 (grade 0)"
+      ],
+      "relevant_total": 2,
+      "precision_ceiling": 0.4,
+      "unfilled_top5": 4,
+      "irrelevant_in_top5": 4,
+      "conflicts_in_top5": 0,
+      "strict_violations_in_main": 0,
+      "relevant_in_main": 1
+     },
+     "GC11": {
+      "fixed": {
+       "precision_at_5": 0.4,
+       "ndcg_at_5": 0.587,
+       "ndcg_at_10": 0.587,
+       "mrr": 0.333,
+       "recall_at_10": 1.0
+      },
+      "tie_aware": {
+       "precision_at_5": 0.4,
+       "ndcg_at_5": 0.587,
+       "ndcg_at_10": 0.587,
+       "mrr": 0.333,
+       "recall_at_10": 1.0
+      },
+      "top5": [
+       "GJ18 (grade 1)",
+       "GJ21 (grade 0)",
+       "GJ22 (grade 2)",
+       "GJ23 (grade 3)",
+       "GJ17 (grade 0)"
+      ],
+      "relevant_total": 2,
+      "precision_ceiling": 0.4,
+      "unfilled_top5": 0,
+      "irrelevant_in_top5": 2,
+      "conflicts_in_top5": 2,
+      "strict_violations_in_main": 0,
+      "relevant_in_main": 2
+     },
+     "GC12": {
+      "fixed": {
+       "precision_at_5": 0.2,
+       "ndcg_at_5": 0.64,
+       "ndcg_at_10": 0.64,
+       "mrr": 1.0,
+       "recall_at_10": 0.5
+      },
+      "tie_aware": {
+       "precision_at_5": 0.2,
+       "ndcg_at_5": 0.64,
+       "ndcg_at_10": 0.64,
+       "mrr": 1.0,
+       "recall_at_10": 0.5
+      },
+      "top5": [
+       "GJ39 (grade 3)",
+       "GJ42 (grade 1)",
+       "GJ41 (grade 0)",
+       "GJ31 (grade 0)",
+       "GJ26 (grade 0)"
+      ],
+      "relevant_total": 2,
+      "precision_ceiling": 0.4,
+      "unfilled_top5": 2,
+      "irrelevant_in_top5": 3,
+      "conflicts_in_top5": 0,
+      "strict_violations_in_main": 0,
+      "relevant_in_main": 1
+     }
+    }
+   }
+  },
+  "qualification_only": {
+   "label": "Phase 3G heldout - qualification grades Q only (secondary view)",
+   "candidates": [
+    "GC08",
+    "GC09",
+    "GC10",
+    "GC11",
+    "GC12"
+   ],
+   "jobs": 46,
+   "means": {
+    "A_3e": {
+     "fixed": {
+      "precision_at_5": 0.36,
+      "ndcg_at_5": 0.672,
+      "ndcg_at_10": 0.713,
+      "mrr": 0.85,
+      "recall_at_10": 0.733
+     },
+     "tie_aware": {
+      "precision_at_5": 0.36,
+      "ndcg_at_5": 0.672,
+      "ndcg_at_10": 0.713,
+      "mrr": 0.85,
+      "recall_at_10": 0.733
+     },
+     "unfilled_top5": 11,
+     "irrelevant_in_top5": 12,
+     "conflicts_in_top5": 9,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 7,
+     "relevant_total": 14,
+     "precision_ceiling": 0.56
+    },
+    "D4_flexible_steps": {
+     "fixed": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.798,
+      "ndcg_at_10": 0.809,
+      "mrr": 1.0,
+      "recall_at_10": 0.767
+     },
+     "tie_aware": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.798,
+      "ndcg_at_10": 0.809,
+      "mrr": 1.0,
+      "recall_at_10": 0.767
+     },
+     "unfilled_top5": 8,
+     "irrelevant_in_top5": 12,
+     "conflicts_in_top5": 5,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 11,
+     "relevant_total": 14,
+     "precision_ceiling": 0.56
+    },
+    "D2_flexible_conflicts_first": {
+     "fixed": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.724,
+      "ndcg_at_10": 0.73,
+      "mrr": 0.867,
+      "recall_at_10": 0.767
+     },
+     "tie_aware": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.724,
+      "ndcg_at_10": 0.73,
+      "mrr": 0.867,
+      "recall_at_10": 0.767
+     },
+     "unfilled_top5": 8,
+     "irrelevant_in_top5": 12,
+     "conflicts_in_top5": 4,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 11,
+     "relevant_total": 14,
+     "precision_ceiling": 0.56
+    },
+    "D5_flexible_steps_conflicts_first": {
+     "fixed": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.719,
+      "ndcg_at_10": 0.729,
+      "mrr": 0.867,
+      "recall_at_10": 0.767
+     },
+     "tie_aware": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.719,
+      "ndcg_at_10": 0.728,
+      "mrr": 0.867,
+      "recall_at_10": 0.767
+     },
+     "unfilled_top5": 8,
+     "irrelevant_in_top5": 13,
+     "conflicts_in_top5": 3,
+     "strict_violations_in_main": 0,
+     "relevant_in_main": 11,
+     "relevant_total": 14,
+     "precision_ceiling": 0.56
+    }
+   },
+   "by_group": {
+    "student": {
+     "A_3e": {
+      "precision_at_5": 0.6,
+      "ndcg_at_5": 0.941,
+      "ndcg_at_10": 0.941,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "D4_flexible_steps": {
+      "precision_at_5": 0.6,
+      "ndcg_at_5": 0.927,
+      "ndcg_at_10": 0.925,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "D2_flexible_conflicts_first": {
+      "precision_at_5": 0.6,
+      "ndcg_at_5": 0.927,
+      "ndcg_at_10": 0.899,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "D5_flexible_steps_conflicts_first": {
+      "precision_at_5": 0.6,
+      "ndcg_at_5": 0.927,
+      "ndcg_at_10": 0.899,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     }
+    },
+    "career_changer": {
+     "A_3e": {
+      "precision_at_5": 0.6,
+      "ndcg_at_5": 0.885,
+      "ndcg_at_10": 0.956,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "D4_flexible_steps": {
+      "precision_at_5": 0.6,
+      "ndcg_at_5": 0.914,
+      "ndcg_at_10": 0.96,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "D2_flexible_conflicts_first": {
+      "precision_at_5": 0.6,
+      "ndcg_at_5": 0.914,
+      "ndcg_at_10": 0.96,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "D5_flexible_steps_conflicts_first": {
+      "precision_at_5": 0.6,
+      "ndcg_at_5": 0.885,
+      "ndcg_at_10": 0.951,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     }
+    },
+    "nontechnical": {
+     "A_3e": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.556,
+      "ndcg_at_10": 0.691,
+      "mrr": 1.0,
+      "recall_at_10": 0.667
+     },
+     "D4_flexible_steps": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.51,
+      "ndcg_at_10": 0.521,
+      "mrr": 1.0,
+      "recall_at_10": 0.333
+     },
+     "D2_flexible_conflicts_first": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.51,
+      "ndcg_at_10": 0.521,
+      "mrr": 1.0,
+      "recall_at_10": 0.333
+     },
+     "D5_flexible_steps_conflicts_first": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.51,
+      "ndcg_at_10": 0.521,
+      "mrr": 1.0,
+      "recall_at_10": 0.333
+     }
+    },
+    "experienced": {
+     "A_3e": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.337,
+      "ndcg_at_10": 0.337,
+      "mrr": 0.25,
+      "recall_at_10": 0.5
+     },
+     "D4_flexible_steps": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 1.0,
+      "ndcg_at_10": 1.0,
+      "mrr": 1.0,
+      "recall_at_10": 1.0
+     },
+     "D2_flexible_conflicts_first": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.631,
+      "ndcg_at_10": 0.631,
+      "mrr": 0.333,
+      "recall_at_10": 1.0
+     },
+     "D5_flexible_steps_conflicts_first": {
+      "precision_at_5": 0.4,
+      "ndcg_at_5": 0.631,
+      "ndcg_at_10": 0.631,
+      "mrr": 0.333,
+      "recall_at_10": 1.0
+     }
+    },
+    "recent_graduate": {
+     "A_3e": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.64,
+      "ndcg_at_10": 0.64,
+      "mrr": 1.0,
+      "recall_at_10": 0.5
+     },
+     "D4_flexible_steps": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.64,
+      "ndcg_at_10": 0.64,
+      "mrr": 1.0,
+      "recall_at_10": 0.5
+     },
+     "D2_flexible_conflicts_first": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.64,
+      "ndcg_at_10": 0.64,
+      "mrr": 1.0,
+      "recall_at_10": 0.5
+     },
+     "D5_flexible_steps_conflicts_first": {
+      "precision_at_5": 0.2,
+      "ndcg_at_5": 0.64,
+      "ndcg_at_10": 0.64,
+      "mrr": 1.0,
+      "recall_at_10": 0.5
+     }
+    }
+   },
+   "groups": {
+    "student": [
+     "GC08"
+    ],
+    "career_changer": [
+     "GC09"
+    ],
+    "nontechnical": [
+     "GC10"
+    ],
+    "experienced": [
+     "GC11"
+    ],
+    "recent_graduate": [
+     "GC12"
+    ]
+   },
+   "ndcg10_change_vs_D4": {
+    "A_3e": {
+     "GC08": 0.016,
+     "GC09": -0.004,
+     "GC10": 0.17,
+     "GC11": -0.663,
+     "GC12": 0.0
+    },
+    "D2_flexible_conflicts_first": {
+     "GC08": -0.026,
+     "GC09": 0.0,
+     "GC10": 0.0,
+     "GC11": -0.369,
+     "GC12": 0.0
+    },
+    "D5_flexible_steps_conflicts_first": {
+     "GC08": -0.026,
+     "GC09": -0.009,
+     "GC10": 0.0,
+     "GC11": -0.369,
+     "GC12": 0.0
+    }
+   },
+   "per_candidate": {
+    "A_3e": {
+     "GC08": {
+      "fixed": {
+       "precision_at_5": 0.6,
+       "ndcg_at_5": 0.941,
+       "ndcg_at_10": 0.941,
+       "mrr": 1.0,
+       "recall_at_10": 1.0
+      },
+      "tie_aware": {
+       "precision_at_5": 0.6,
+       "ndcg_at_5": 0.941,
+       "ndcg_at_10": 0.941,
+       "mrr": 1.0,
+       "recall_at_10": 1.0
+      },
+      "top5": [
+       "GJ36 (grade 3)",
+       "GJ35 (grade 2)",
+       "GJ33 (grade 1)",
+       "GJ46 (grade 0)",
+       "GJ37 (grade 2)"
+      ],
+      "relevant_total": 3,
+      "precision_ceiling": 0.6,
+      "unfilled_top5": 3,
+      "irrelevant_in_top5": 1,
+      "conflicts_in_top5": 3,
+      "strict_violations_in_main": 0,
+      "relevant_in_main": 2
+     },
+     "GC09": {
+      "fixed": {
+       "precision_at_5": 0.6,
+       "ndcg_at_5": 0.885,
+       "ndcg_at_10": 0.958,
+       "mrr": 1.0,
+       "recall_at_10": 1.0
+      },
+      "tie_aware": {
+       "precision_at_5": 0.6,
+       "ndcg_at_5": 0.885,
+       "ndcg_at_10": 0.956,
+       "mrr": 1.0,
+       "recall_at_10": 1.0
+      },
+      "top5": [
+       "GJ17 (grade 3)",
+       "GJ21 (grade 3)",
+       "GJ15 (grade 2)",
+       "GJ31 (grade 0)",
+       "GJ22 (grade 0)"
+      ],
+      "relevant_total": 4,
+      "precision_ceiling": 0.8,
+      "unfilled_top5": 0,
+      "irrelevant_in_top5": 2,
+      "conflicts_in_top5": 0,
+      "strict_violations_in_main": 0,
+      "relevant_in_main": 3
+     },
+     "GC10": {
+      "fixed": {
+       "precision_at_5": 0.2,
+       "ndcg_at_5": 0.556,
+       "ndcg_at_10": 0.691,
+       "mrr": 1.0,
+       "recall_at_10": 0.667
+      },
+      "tie_aware": {
+       "precision_at_5": 0.2,
+       "ndcg_at_5": 0.556,
+       "ndcg_at_10": 0.691,
+       "mrr": 1.0,
+       "recall_at_10": 0.667
+      },
+      "top5": [
+       "GJ31 (grade 3)",
+       "GJ26 (grade 1)",
+       "GJ29 (grade 0)",
+       "GJ24 (grade 0)",
+       "GJ25 (grade 0)"
+      ],
+      "relevant_total": 3,
+      "precision_ceiling": 0.6,
+      "unfilled_top5": 4,
+      "irrelevant_in_top5": 3,
+      "conflicts_in_top5": 4,
+      "strict_violations_in_main": 0,
+      "relevant_in_main": 1
+     },
+     "GC11": {
+      "fixed": {
+       "precision_at_5": 0.2,
+       "ndcg_at_5": 0.337,
+       "ndcg_at_10": 0.337,
+       "mrr": 0.25,
+       "recall_at_10": 0.5
+      },
+      "tie_aware": {
+       "precision_at_5": 0.2,
+       "ndcg_at_5": 0.337,
+       "ndcg_at_10": 0.337,
+       "mrr": 0.25,
+       "recall_at_10": 0.5
+      },
+      "top5": [
+       "GJ18 (grade 1)",
+       "GJ21 (grade 0)",
+       "GJ17 (grade 0)",
+       "GJ23 (grade 3)",
+       "GJ05 (grade 0)"
+      ],
+      "relevant_total": 2,
+      "precision_ceiling": 0.4,
+      "unfilled_top5": 2,
+      "irrelevant_in_top5": 3,
+      "conflicts_in_top5": 2,
+      "strict_violations_in_main": 0,
+      "relevant_in_main": 0
+     },
+     "GC12": {
+      "fixed": {
+       "precision_at_5": 0.2,
+       "ndcg_at_5": 0.64,
+       "ndcg_at_10": 0.64,
+       "mrr": 1.0,
+       "recall_at_10": 0.5
+      },
+      "tie_aware": {
+       "precision_at_5": 0.2,
+       "ndcg_at_5": 0.64,
+       "ndcg_at_10": 0.64,
+       "mrr": 1.0,
+       "recall_at_10": 0.5
+      },
+      "top5": [
+       "GJ39 (grade 3)",
+       "GJ42 (grade 1)",
+       "GJ41 (grade 0)",
+       "GJ31 (grade 0)",
+       "GJ26 (grade 0)"
+      ],
+      "relevant_total": 2,
+      "precision_ceiling": 0.4,
+      "unfilled_top5": 2,
+      "irrelevant_in_top5": 3,
+      "conflicts_in_top5": 0,
+      "strict_violations_in_main": 0,
+      "relevant_in_main": 1
+     }
+    },
+    "D4_flexible_steps": {
+     "GC08": {
+      "fixed": {
+       "precision_at_5": 0.6,
+       "ndcg_at_5": 0.927,
+       "ndcg_at_10": 0.925,
+       "mrr": 1.0,
+       "recall_at_10": 1.0
+      },
+      "tie_aware": {
+       "precision_at_5": 0.6,
+       "ndcg_at_5": 0.927,
+       "ndcg_at_10": 0.925,
+       "mrr": 1.0,
+       "recall_at_10": 1.0
+      },
+      "top5": [
+       "GJ36 (grade 3)",
+       "GJ35 (grade 2)",
+       "GJ37 (grade 2)",
+       "GJ19 (grade 0)",
+       "GJ01 (grade 0)"
+      ],
+      "relevant_total": 3,
+      "precision_ceiling": 0.6,
+      "unfilled_top5": 2,
+      "irrelevant_in_top5": 2,
+      "conflicts_in_top5": 2,
+      "strict_violations_in_main": 0,
+      "relevant_in_main": 3
+     },
+     "GC09": {
+      "fixed": {
+       "precision_at_5": 0.6,
+       "ndcg_at_5": 0.914,
+       "ndcg_at_10": 0.96,
+       "mrr": 1.0,
+       "recall_at_10": 1.0
+      },
+      "tie_aware": {
+       "precision_at_5": 0.6,
+       "ndcg_at_5": 0.914,
+       "ndcg_at_10": 0.96,
+       "mrr": 1.0,
+       "recall_at_10": 1.0
+      },
+      "top5": [
+       "GJ17 (grade 3)",
+       "GJ21 (grade 3)",
+       "GJ15 (grade 2)",
+       "GJ20 (grade 1)",
+       "GJ31 (grade 0)"
+      ],
+      "relevant_total": 4,
+      "precision_ceiling": 0.8,
+      "unfilled_top5": 0,
+      "irrelevant_in_top5": 1,
+      "conflicts_in_top5": 1,
+      "strict_violations_in_main": 0,
+      "relevant_in_main": 4
+     },
+     "GC10": {
+      "fixed": {
+       "precision_at_5": 0.2,
+       "ndcg_at_5": 0.51,
+       "ndcg_at_10": 0.522,
+       "mrr": 1.0,
+       "recall_at_10": 0.333
+      },
+      "tie_aware": {
+       "precision_at_5": 0.2,
+       "ndcg_at_5": 0.51,
+       "ndcg_at_10": 0.521,
+       "mrr": 1.0,
+       "recall_at_10": 0.333
+      },
+      "top5": [
+       "GJ31 (grade 3)",
+       "GJ17 (grade 0)",
+       "GJ21 (grade 0)",
+       "GJ39 (grade 0)",
+       "GJ15 (grade 0)"
+      ],
+      "relevant_total": 3,
+      "precision_ceiling": 0.6,
+      "unfilled_top5": 4,
+      "irrelevant_in_top5": 4,
+      "conflicts_in_top5": 0,
+      "strict_violations_in_main": 0,
+      "relevant_in_main": 1
+     },
+     "GC11": {
+      "fixed": {
+       "precision_at_5": 0.4,
+       "ndcg_at_5": 1.0,
+       "ndcg_at_10": 1.0,
+       "mrr": 1.0,
+       "recall_at_10": 1.0
+      },
+      "tie_aware": {
+       "precision_at_5": 0.4,
+       "ndcg_at_5": 1.0,
+       "ndcg_at_10": 1.0,
+       "mrr": 1.0,
+       "recall_at_10": 1.0
+      },
+      "top5": [
+       "GJ22 (grade 3)",
+       "GJ23 (grade 3)",
+       "GJ18 (grade 1)",
+       "GJ21 (grade 0)",
+       "GJ17 (grade 0)"
+      ],
+      "relevant_total": 2,
+      "precision_ceiling": 0.4,
+      "unfilled_top5": 0,
+      "irrelevant_in_top5": 2,
+      "conflicts_in_top5": 2,
+      "strict_violations_in_main": 0,
+      "relevant_in_main": 2
+     },
+     "GC12": {
+      "fixed": {
+       "precision_at_5": 0.2,
+       "ndcg_at_5": 0.64,
+       "ndcg_at_10": 0.64,
+       "mrr": 1.0,
+       "recall_at_10": 0.5
+      },
+      "tie_aware": {
+       "precision_at_5": 0.2,
+       "ndcg_at_5": 0.64,
+       "ndcg_at_10": 0.64,
+       "mrr": 1.0,
+       "recall_at_10": 0.5
+      },
+      "top5": [
+       "GJ39 (grade 3)",
+       "GJ42 (grade 1)",
+       "GJ41 (grade 0)",
+       "GJ31 (grade 0)",
+       "GJ26 (grade 0)"
+      ],
+      "relevant_total": 2,
+      "precision_ceiling": 0.4,
+      "unfilled_top5": 2,
+      "irrelevant_in_top5": 3,
+      "conflicts_in_top5": 0,
+      "strict_violations_in_main": 0,
+      "relevant_in_main": 1
+     }
+    },
+    "D2_flexible_conflicts_first": {
+     "GC08": {
+      "fixed": {
+       "precision_at_5": 0.6,
+       "ndcg_at_5": 0.927,
+       "ndcg_at_10": 0.899,
+       "mrr": 1.0,
+       "recall_at_10": 1.0
+      },
+      "tie_aware": {
+       "precision_at_5": 0.6,
+       "ndcg_at_5": 0.927,
+       "ndcg_at_10": 0.899,
+       "mrr": 1.0,
+       "recall_at_10": 1.0
+      },
+      "top5": [
+       "GJ36 (grade 3)",
+       "GJ35 (grade 2)",
+       "GJ37 (grade 2)",
+       "GJ01 (grade 0)",
+       "GJ43 (grade 0)"
+      ],
+      "relevant_total": 3,
+      "precision_ceiling": 0.6,
+      "unfilled_top5": 2,
+      "irrelevant_in_top5": 2,
+      "conflicts_in_top5": 1,
+      "strict_violations_in_main": 0,
+      "relevant_in_main": 3
+     },
+     "GC09": {
+      "fixed": {
+       "precision_at_5": 0.6,
+       "ndcg_at_5": 0.914,
+       "ndcg_at_10": 0.96,
+       "mrr": 1.0,
+       "recall_at_10": 1.0
+      },
+      "tie_aware": {
+       "precision_at_5": 0.6,
+       "ndcg_at_5": 0.914,
+       "ndcg_at_10": 0.96,
+       "mrr": 1.0,
+       "recall_at_10": 1.0
+      },
+      "top5": [
+       "GJ17 (grade 3)",
+       "GJ21 (grade 3)",
+       "GJ15 (grade 2)",
+       "GJ20 (grade 1)",
+       "GJ31 (grade 0)"
+      ],
+      "relevant_total": 4,
+      "precision_ceiling": 0.8,
+      "unfilled_top5": 0,
+      "irrelevant_in_top5": 1,
+      "conflicts_in_top5": 1,
+      "strict_violations_in_main": 0,
+      "relevant_in_main": 4
+     },
+     "GC10": {
+      "fixed": {
+       "precision_at_5": 0.2,
+       "ndcg_at_5": 0.51,
+       "ndcg_at_10": 0.522,
+       "mrr": 1.0,
+       "recall_at_10": 0.333
+      },
+      "tie_aware": {
+       "precision_at_5": 0.2,
+       "ndcg_at_5": 0.51,
+       "ndcg_at_10": 0.521,
+       "mrr": 1.0,
+       "recall_at_10": 0.333
+      },
+      "top5": [
+       "GJ31 (grade 3)",
+       "GJ17 (grade 0)",
+       "GJ21 (grade 0)",
+       "GJ39 (grade 0)",
+       "GJ15 (grade 0)"
+      ],
+      "relevant_total": 3,
+      "precision_ceiling": 0.6,
+      "unfilled_top5": 4,
+      "irrelevant_in_top5": 4,
+      "conflicts_in_top5": 0,
+      "strict_violations_in_main": 0,
+      "relevant_in_main": 1
+     },
+     "GC11": {
+      "fixed": {
+       "precision_at_5": 0.4,
+       "ndcg_at_5": 0.631,
+       "ndcg_at_10": 0.631,
+       "mrr": 0.333,
+       "recall_at_10": 1.0
+      },
+      "tie_aware": {
+       "precision_at_5": 0.4,
+       "ndcg_at_5": 0.631,
+       "ndcg_at_10": 0.631,
+       "mrr": 0.333,
+       "recall_at_10": 1.0
+      },
+      "top5": [
+       "GJ18 (grade 1)",
+       "GJ21 (grade 0)",
+       "GJ22 (grade 3)",
+       "GJ23 (grade 3)",
+       "GJ17 (grade 0)"
+      ],
+      "relevant_total": 2,
+      "precision_ceiling": 0.4,
+      "unfilled_top5": 0,
+      "irrelevant_in_top5": 2,
+      "conflicts_in_top5": 2,
+      "strict_violations_in_main": 0,
+      "relevant_in_main": 2
+     },
+     "GC12": {
+      "fixed": {
+       "precision_at_5": 0.2,
+       "ndcg_at_5": 0.64,
+       "ndcg_at_10": 0.64,
+       "mrr": 1.0,
+       "recall_at_10": 0.5
+      },
+      "tie_aware": {
+       "precision_at_5": 0.2,
+       "ndcg_at_5": 0.64,
+       "ndcg_at_10": 0.64,
+       "mrr": 1.0,
+       "recall_at_10": 0.5
+      },
+      "top5": [
+       "GJ39 (grade 3)",
+       "GJ42 (grade 1)",
+       "GJ41 (grade 0)",
+       "GJ31 (grade 0)",
+       "GJ26 (grade 0)"
+      ],
+      "relevant_total": 2,
+      "precision_ceiling": 0.4,
+      "unfilled_top5": 2,
+      "irrelevant_in_top5": 3,
+      "conflicts_in_top5": 0,
+      "strict_violations_in_main": 0,
+      "relevant_in_main": 1
+     }
+    },
+    "D5_flexible_steps_conflicts_first": {
+     "GC08": {
+      "fixed": {
+       "precision_at_5": 0.6,
+       "ndcg_at_5": 0.927,
+       "ndcg_at_10": 0.899,
+       "mrr": 1.0,
+       "recall_at_10": 1.0
+      },
+      "tie_aware": {
+       "precision_at_5": 0.6,
+       "ndcg_at_5": 0.927,
+       "ndcg_at_10": 0.899,
+       "mrr": 1.0,
+       "recall_at_10": 1.0
+      },
+      "top5": [
+       "GJ36 (grade 3)",
+       "GJ35 (grade 2)",
+       "GJ37 (grade 2)",
+       "GJ01 (grade 0)",
+       "GJ43 (grade 0)"
+      ],
+      "relevant_total": 3,
+      "precision_ceiling": 0.6,
+      "unfilled_top5": 2,
+      "irrelevant_in_top5": 2,
+      "conflicts_in_top5": 1,
+      "strict_violations_in_main": 0,
+      "relevant_in_main": 3
+     },
+     "GC09": {
+      "fixed": {
+       "precision_at_5": 0.6,
+       "ndcg_at_5": 0.885,
+       "ndcg_at_10": 0.951,
+       "mrr": 1.0,
+       "recall_at_10": 1.0
+      },
+      "tie_aware": {
+       "precision_at_5": 0.6,
+       "ndcg_at_5": 0.885,
+       "ndcg_at_10": 0.951,
+       "mrr": 1.0,
+       "recall_at_10": 1.0
+      },
+      "top5": [
+       "GJ17 (grade 3)",
+       "GJ21 (grade 3)",
+       "GJ15 (grade 2)",
+       "GJ31 (grade 0)",
+       "GJ22 (grade 0)"
+      ],
+      "relevant_total": 4,
+      "precision_ceiling": 0.8,
+      "unfilled_top5": 0,
+      "irrelevant_in_top5": 2,
+      "conflicts_in_top5": 0,
+      "strict_violations_in_main": 0,
+      "relevant_in_main": 4
+     },
+     "GC10": {
+      "fixed": {
+       "precision_at_5": 0.2,
+       "ndcg_at_5": 0.51,
+       "ndcg_at_10": 0.522,
+       "mrr": 1.0,
+       "recall_at_10": 0.333
+      },
+      "tie_aware": {
+       "precision_at_5": 0.2,
+       "ndcg_at_5": 0.51,
+       "ndcg_at_10": 0.521,
+       "mrr": 1.0,
+       "recall_at_10": 0.333
+      },
+      "top5": [
+       "GJ31 (grade 3)",
+       "GJ17 (grade 0)",
+       "GJ21 (grade 0)",
+       "GJ39 (grade 0)",
+       "GJ15 (grade 0)"
+      ],
+      "relevant_total": 3,
+      "precision_ceiling": 0.6,
+      "unfilled_top5": 4,
+      "irrelevant_in_top5": 4,
+      "conflicts_in_top5": 0,
+      "strict_violations_in_main": 0,
+      "relevant_in_main": 1
+     },
+     "GC11": {
+      "fixed": {
+       "precision_at_5": 0.4,
+       "ndcg_at_5": 0.631,
+       "ndcg_at_10": 0.631,
+       "mrr": 0.333,
+       "recall_at_10": 1.0
+      },
+      "tie_aware": {
+       "precision_at_5": 0.4,
+       "ndcg_at_5": 0.631,
+       "ndcg_at_10": 0.631,
+       "mrr": 0.333,
+       "recall_at_10": 1.0
+      },
+      "top5": [
+       "GJ18 (grade 1)",
+       "GJ21 (grade 0)",
+       "GJ22 (grade 3)",
+       "GJ23 (grade 3)",
+       "GJ17 (grade 0)"
+      ],
+      "relevant_total": 2,
+      "precision_ceiling": 0.4,
+      "unfilled_top5": 0,
+      "irrelevant_in_top5": 2,
+      "conflicts_in_top5": 2,
+      "strict_violations_in_main": 0,
+      "relevant_in_main": 2
+     },
+     "GC12": {
+      "fixed": {
+       "precision_at_5": 0.2,
+       "ndcg_at_5": 0.64,
+       "ndcg_at_10": 0.64,
+       "mrr": 1.0,
+       "recall_at_10": 0.5
+      },
+      "tie_aware": {
+       "precision_at_5": 0.2,
+       "ndcg_at_5": 0.64,
+       "ndcg_at_10": 0.64,
+       "mrr": 1.0,
+       "recall_at_10": 0.5
+      },
+      "top5": [
+       "GJ39 (grade 3)",
+       "GJ42 (grade 1)",
+       "GJ41 (grade 0)",
+       "GJ31 (grade 0)",
+       "GJ26 (grade 0)"
+      ],
+      "relevant_total": 2,
+      "precision_ceiling": 0.4,
+      "unfilled_top5": 2,
+      "irrelevant_in_top5": 3,
+      "conflicts_in_top5": 0,
+      "strict_violations_in_main": 0,
+      "relevant_in_main": 1
+     }
+    }
+   }
+  }
+ }
+}

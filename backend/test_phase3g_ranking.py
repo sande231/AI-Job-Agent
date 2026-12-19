@@ -156,3 +156,28 @@ def test_the_comparison_keeps_c2_c9_and_has_no_strict_violations():
         for name in phase3g.SHOWN:
             if name != "A_3e":
                 assert block["means"][name]["strict_violations_in_main"] == 0, (block["label"], name)
+
+
+# Written before the held-out run (9e18c60), then the one held-out run.
+DECISION_SHA256 = "20af7aadb677f10b2a18a568f32bc5ee10d199ff62f19e2d67d00fdba4869cfc"
+HELDOUT_FIRST_RUN_SHA256 = "f23293468a062d9aabb656537818674d46e635e1dd33cd7f4f9a18e18453abf6"
+
+
+def test_decision_and_first_heldout_run_are_kept_and_d4_stays():
+    from evaluation import phase3g
+
+    assert hashlib.sha256(phase3g.DECISION_PATH.read_bytes()).hexdigest() == DECISION_SHA256
+    assert hashlib.sha256(phase3g.HELDOUT_FIRST_PATH.read_bytes()).hexdigest() == HELDOUT_FIRST_RUN_SHA256
+    decision = json.loads(phase3g.DECISION_PATH.read_text(encoding="utf-8"))
+    assert decision["proposal"] is None and decision["default"] == "D4_flexible_steps"
+    from services import job_ranking
+
+    assert job_ranking.POLICIES["default"] == job_ranking.POLICIES["flexible_steps"]
+
+
+def test_the_first_heldout_run_and_the_decision_are_never_rewritten(capsys):
+    from evaluation import phase3g
+
+    assert phase3g.main(["phase3g", "--heldout-first-run"]) == 1
+    assert "never rewritten" in capsys.readouterr().out
+    assert hashlib.sha256(phase3g.HELDOUT_FIRST_PATH.read_bytes()).hexdigest() == HELDOUT_FIRST_RUN_SHA256
