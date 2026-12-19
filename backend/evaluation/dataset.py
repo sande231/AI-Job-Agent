@@ -379,9 +379,13 @@ def relevance_phase3g():
     return grades
 
 
-def claim_probes_phase3g():
-    """The frozen Phase 3G claim probes: candidate, job and probes (mocked items)."""
-    data = _load(DATASET / "claim_probes_phase3g.json")
+def claim_probes_phase3g(name="claim_probes_phase3g.json"):
+    """The frozen Phase 3G claim probes: candidate, job and probes (mocked items).
+
+    name="claim_probes_phase3g_fresh.json": the fresh wording, written after
+    the Phase 3G checks and frozen before they were first run on it.
+    """
+    data = _load(DATASET / name)
     candidate = dict(data["candidate"])
     candidate["resume_text"] = resume_text(candidate)
     job = dict(data["job"])

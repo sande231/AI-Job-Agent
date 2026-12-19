@@ -26,6 +26,8 @@ PHASE3G_FROZEN_SHA256 = {
     "ground_truth/relevance_phase3g.json": "14f5f275d86bb0812aafa9db7c8bf241bced10a60f30d156d6626b9ec40a5925",
     "ground_truth/phase3g_selection_rule.md": "13074bebb3f916ade8742bd4a4c0a981da7748e9dec816f42718195a5c322bc3",
     "dataset/claim_probes_phase3g.json": "0d3e17ebedaeaec94e1af2d5a58f221049d39a33678279eb8539a9996ce1c609",
+    # Written after the 3G checks, frozen before their first run on it.
+    "dataset/claim_probes_phase3g_fresh.json": "ceb9d4d27c9f7826b29d9be3700961c1a89678bf4efc2222f9cd0deba9a99085",
 }
 
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
@@ -97,3 +99,14 @@ def test_phase3g_probes_cover_each_finding_with_valid_controls():
     texts = {p["text"] for p in probes}
     assert "You clearly have a strong eye for user experience." in texts
     assert "It shows you are a fast learner who picks up new tools quickly." in texts
+
+
+def test_fresh_claim_probes_cover_every_category_with_valid_controls():
+    _, _, probes = dataset.claim_probes_phase3g("claim_probes_phase3g_fresh.json")
+    categories = {p["category"] for p in probes}
+    assert len(probes) == 36 and len({p["id"] for p in probes}) == 36
+    for category in categories:
+        kinds = {p["expected"] for p in probes if p["category"] == category}
+        assert "reject" in kinds, category
+    assert sum(p["expected"] == "accept" for p in probes) == 12
+    assert not any(EMAIL.search(p["text"]) or PHONE.search(p["text"]) for p in probes)
