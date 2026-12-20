@@ -1,0 +1,190 @@
+import { useId, useState } from "react";
+import { ExternalLink, Layers, Undo2 } from "lucide-react";
+
+import { apiRequest, getErrorMessage } from "../../api";
+import { DONE_TEXT, SOURCE_TYPE_NOTE, confirmation, safeLink, sourceFacts, sourcesText } from "../../duplicates";
+import { countLabel } from "../../text";
+import Button from "../ui/Button";
+import ConfirmDialog from "../ui/ConfirmDialog";
+
+// Phase 4B: the sources of one saved job and the postings that may be
+// the same job. Every decision asks first, says what happened and can be
+// undone. Links are opened by the person only (never fetched by the app).
+function SourceItem({ entry, children }) {
+  const link = safeLink(entry.job_url);
+  return (
+    <li className="dup-source">
+      <div className="dup-source-head">
+        <span className="dup-source-name">{entry.source || "Unknown source"}</span>
+        {entry.representative && <span className="dup-badge">Shown for this job</span>}
+        {entry.application && <span className="dup-badge is-application">In Applications ({entry.application.status})</span>}
+      </div>
+      {entry.title && <p className="dup-source-title">{entry.title}</p>}
+      <p className="dup-source-facts">{sourceFacts(entry).join(" · ")}</p>
+      {SOURCE_TYPE_NOTE[entry.source_type] && entry.source_type === "Sample data" && (
+        <p className="dup-source-why">{SOURCE_TYPE_NOTE[entry.source_type]}</p>
+      )}
+      {Array.isArray(entry.why) && entry.why.length > 0 && (
+        <p className="dup-source-why">
+          <span className="sr-only">Why: </span>
+          {entry.why.join(" ")}
+        </p>
+      )}
+      <div className="dup-source-actions">
+        {link && (
+          <a className="link-button" href={link} target="_blank" rel="noopener noreferrer">
+            Open posting <ExternalLink size={13} aria-hidden="true" />
+            <span className="sr-only"> (opens the source's site in a new tab)</span>
+          </a>
+        )}
+        {children}
+      </div>
+    </li>
+  );
+}
+
+function DuplicateSources({ jobId, duplicates, onChanged }) {
+  const [open, setOpen] = useState(false);
+  const [pending, setPending] = useState(null); // { kind, body, title }
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [done, setDone] = useState(null); // { text, actionId }
+  const listId = useId();
+
+  if (!duplicates || typeof duplicates !== "object") {
+    return null;
+  }
+
+  const sources = Array.isArray(duplicates.sources_detail) ? duplicates.sources_detail : [];
+  const possible = Array.isArray(duplicates.possible) ? duplicates.possible : [];
+  const representative = sources.find((entry) => entry.representative);
+  const inApplications = duplicates.application_in_opportunity;
+
+  if (sources.length < 2 && possible.length === 0 && !done) {
+    return null;
+  }
+
+  const ask = (kind, body, title = "") => {
+    setError("");
+    setPending({ kind, body, title });
+  };
+
+  const run = async () => {
+    if (!pending) return;
+    setBusy(true);
+    setError("");
+    try {
+      const result = await apiRequest(`/duplicates/${pending.kind}`, { method: "POST", body: pending.body });
+      setDone({ text: DONE_TEXT[pending.kind], actionId: result?.action_id ?? null });
+      setPending(null);
+      onChanged?.(result?.duplicates?.opportunity_id ?? jobId);
+    } catch (failure) {
+      setError(getErrorMessage(failure));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const undo = async () => {
+    if (!done?.actionId) return;
+    setBusy(true);
+    try {
+      const result = await apiRequest(`/duplicates/actions/${done.actionId}/undo`, { method: "POST" });
+      setDone({ text: "Undone.", actionId: null });
+      onChanged?.(result?.duplicates?.opportunity_id ?? jobId);
+    } catch (failure) {
+      setDone({ text: getErrorMessage(failure), actionId: null });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const ask_text = pending ? confirmation(pending.kind, { sources: sources.length, title: pending.title }) : null;
+
+  return (
+    <div className="dup-sources">
+      {sources.length > 1 && (
+        <>
+          <p className="dup-summary">
+            <Layers size={16} aria-hidden="true" />
+            <span>
+              {sourcesText(sources.length)}.
+              {representative && ` Details and match shown from ${representative.source || "one source"}.`}
+              {duplicates.grouped_by_you && " You grouped these postings."}
+            </span>
+            <button type="button" className="link-button" aria-expanded={open} aria-controls={listId} onClick={() => setOpen((v) => !v)}>
+              {open ? "Hide sources" : "View all sources"}
+            </button>
+          </p>
+          {inApplications && (
+            <p className="dup-note">
+              This job is in Applications (application #{inApplications.id}, {inApplications.status}) - one application for all of its
+              sources.
+            </p>
+          )}
+          {open && (
+            <ul id={listId} className="dup-source-list" aria-label="Sources of this job">
+              {sources.map((entry) => (
+                <SourceItem key={entry.id} entry={entry}>
+                  {!entry.representative && (
+                    <Button size="sm" variant="ghost" onClick={() => ask("representative", { job_id: entry.id })} disabled={busy}>
+                      Show this posting
+                    </Button>
+                  )}
+                  <Button size="sm" variant="ghost" onClick={() => ask("separate", { job_id: entry.id })} disabled={busy}>
+                    Separate posting
+                  </Button>
+                </SourceItem>
+              ))}
+            </ul>
+          )}
+        </>
+      )}
+
+      {possible.length > 0 && (
+        <div className="dup-possible">
+          <p className="dup-possible-title">Possible duplicates: {countLabel(possible.length, "saved posting")} may be the same job.</p>
+          <ul className="dup-source-list" aria-label="Possible duplicates">
+            {possible.map((entry) => (
+              <SourceItem key={entry.id} entry={entry}>
+                <Button size="sm" variant="secondary" onClick={() => ask("group", { job_ids: [jobId, entry.id] }, entry.title)} disabled={busy}>
+                  Group as one job
+                </Button>
+                <Button size="sm" variant="ghost" onClick={() => ask("different", { job_ids: [jobId, entry.id] })} disabled={busy}>
+                  These are different jobs
+                </Button>
+              </SourceItem>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {done && (
+        <p className="detail-notice tone-success dup-done" role="status">
+          {done.text}
+          {done.actionId && (
+            <Button size="sm" variant="ghost" icon={Undo2} onClick={undo} disabled={busy}>
+              Undo grouping
+            </Button>
+          )}
+        </p>
+      )}
+
+      <ConfirmDialog
+        open={Boolean(pending)}
+        title={ask_text?.title}
+        message={ask_text?.message}
+        confirmLabel={ask_text?.confirm}
+        busy={busy}
+        error={error}
+        onConfirm={run}
+        onCancel={() => {
+          setPending(null);
+          setError("");
+        }}
+      />
+    </div>
+  );
+}
+
+export default DuplicateSources;

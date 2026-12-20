@@ -531,3 +531,23 @@ def test_no_ai_and_no_provider_request_for_duplicates(student, monkeypatch, main
     student.get("/duplicates/review")
     student.post("/duplicates/group", json={"job_ids": [a, b]})
     student.get("/duplicates/actions")
+
+
+def test_dashboard_counts_one_opportunity_once(student, monkeypatch, main_module):
+    two_sources(monkeypatch, main_module)
+    student.post("/jobs/live-discover-and-save")
+    monkeypatch.setenv("JOB_AGENT_AUTOMATIC_GROUPING", "0")
+    separate = student.get("/dashboard").json()
+    monkeypatch.delenv("JOB_AGENT_AUTOMATIC_GROUPING")
+    grouped = student.get("/dashboard").json()
+    separate_total = sum(separate["local_match_counts"].values())
+    grouped_total = sum(grouped["local_match_counts"].values())
+    assert separate_total == 2 and grouped_total == 1
+    assert grouped["duplicate_summary"]["opportunities"] == 1
+    ids = [job["id"] for job in grouped["top_discovered_jobs"]]
+    assert len(ids) == len(set(ids)) and len(ids) <= 1
+    # In Applications through one source: the opportunity is not an open job.
+    first = student.get("/discovered-jobs").json()["jobs"][0]["duplicates"]["opportunity_id"]
+    student.post(f"/discovered-jobs/{first}/apply")
+    after = student.get("/dashboard").json()
+    assert sum(after["local_match_counts"].values()) == 0 and after["top_discovered_jobs"] == []

@@ -21,8 +21,8 @@ import {
 import { analysisCaption, analysisNotice, checkNotes, eligibilityTopic } from "../../analysis";
 import {
   formatDate,
-  formatSalary,
   isSavedTab,
+  salaryParts,
   matchCategory,
   postingAge,
   sourceText,
@@ -38,6 +38,7 @@ import { PHONE_QUERY, useMediaQuery } from "../../useMediaQuery";
 import AIInsights from "./AIInsights";
 import CompanyMark from "./CompanyMark";
 import Section from "./DetailSection";
+import DuplicateSources from "./DuplicateSources";
 import JobActions from "./JobActions";
 import JobDescription from "./JobDescription";
 import LocalGuidance from "./LocalGuidance";
@@ -137,6 +138,7 @@ function JobDetailsPanel({
   onOpenSaved,
   onOpenInterviews,
   insightsView = null,
+  onDuplicatesChanged,
 }) {
   const item = toListJob(job, tab);
   // Phones: the longer analysis sections can be folded away.
@@ -148,7 +150,7 @@ function JobDetailsPanel({
   const caption = isSaved ? analysisCaption(job) : "";
   const category = isSaved ? stateCategory(item.state, item.score) : matchCategory(item.score);
   const complete = item.analysis === "complete";
-  const salary = formatSalary(item.salary);
+  const salary = salaryParts(item.salary);
   const age = postingAge(item.postedAt);
   // Only in a single job's details response (GET /discovered-jobs/{id}).
   const requirements = postingRequirements(job?.requirements);
@@ -193,7 +195,11 @@ function JobDetailsPanel({
             <Meta icon={MapPin}>{item.location || "Location not provided"}</Meta>
             {item.extraArrangements.length > 0 && <Meta icon={Globe}>{item.extraArrangements.join(" / ")}</Meta>}
             {item.employment && <Meta icon={BriefcaseBusiness}>{item.employment}</Meta>}
-            {salary && <Meta icon={DollarSign}>{salary} (stated by employer)</Meta>}
+            {salary && (
+              <Meta icon={DollarSign}>
+                {salary.amount} (stated by employer{salary.missing ? `; ${salary.missing} not stated` : ""})
+              </Meta>
+            )}
             {item.postedAt && (
               <Meta icon={CalendarDays}>
                 Posted {formatDate(item.postedAt)}
@@ -249,6 +255,11 @@ function JobDetailsPanel({
           <AlertTriangle size={16} aria-hidden="true" />
           Could not load the latest saved analysis: {loadError}
         </p>
+      )}
+
+      {/* Phase 4B: the job's other sources and possible duplicates. */}
+      {isSaved && job?.duplicates && (!phone || !match || part === "overview") && (
+        <DuplicateSources jobId={item.id} duplicates={job.duplicates} onChanged={onDuplicatesChanged} />
       )}
 
       {tab === "live" && (

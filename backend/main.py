@@ -4208,7 +4208,15 @@ def get_dashboard():
     # is still shown, labelled as such.
     context = current_analysis_context()
     matches = local_matches(discovered_jobs)
-    open_jobs = [job for job in discovered_jobs if job["status"] not in MOVED_DISCOVERED_STATUSES]
+    # Phase 4B: one opportunity counts once (its representative posting),
+    # and an opportunity already in Applications through any of its
+    # sources is not an open job. Ranks are unchanged.
+    opportunities = duplicates.current_opportunities(discovered_jobs)
+    moved_groups = {opportunities.group_id(job["id"]) for job in discovered_jobs
+                    if job["status"] in MOVED_DISCOVERED_STATUSES}
+    open_jobs = duplicates.one_per_opportunity(opportunities, [
+        job for job in discovered_jobs
+        if job["status"] not in MOVED_DISCOVERED_STATUSES and opportunities.group_id(job["id"]) not in moved_groups])
     recommended = sorted(
         (job for job in open_jobs
          if local_recommended(matches[job["id"]])),
@@ -4256,4 +4264,5 @@ def get_dashboard():
         "recent_applications": recent_applications,
         "review_jobs_count": len(review_jobs),
         "offers_count": len(offers),
+        "duplicate_summary": opportunities.summary(),
     }

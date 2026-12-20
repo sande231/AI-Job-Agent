@@ -2831,3 +2831,201 @@
   padding: 0;
   list-style: none;
 }
+
+/* ---------- Phase 4B: duplicate postings ---------- */
+
+.job-row-sources,
+.job-row-possible {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-xs);
+  font-weight: 500;
+}
+
+.job-row-sources {
+  color: var(--color-primary-active);
+}
+
+.job-row-possible {
+  color: var(--color-warning-strong);
+}
+
+.dup-sources {
+  display: grid;
+  gap: var(--space-1);
+  margin: var(--space-1-5) 0;
+}
+
+.dup-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  padding: var(--space-1) var(--space-1-5);
+  border: 1px solid var(--color-primary-border);
+  border-radius: var(--radius-md);
+  background: var(--color-primary-soft);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+}
+
+.dup-summary > span {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.dup-note,
+.dup-possible-title {
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+
+.dup-possible-title {
+  font-weight: 600;
+  color: var(--color-warning-strong);
+}
+
+.dup-source-list,
+.dup-review-list,
+.dup-review-jobs {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dup-source,
+.dup-review-item {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-1) var(--space-1-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-card);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.dup-source-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.dup-source-name {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.dup-badge {
+  padding: 1px 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-subtle);
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.dup-badge.is-application {
+  background: var(--color-success-soft);
+  color: var(--color-success-strong);
+}
+
+.dup-source-title {
+  color: var(--color-text);
+  font-size: var(--text-sm);
+}
+
+.dup-source-facts,
+.dup-source-why {
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+}
+
+.dup-source-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 4px;
+}
+
+.dup-source-actions .link-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dup-done {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.dup-review-item fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.dup-review-legend {
+  margin-bottom: 4px;
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.dup-review-job {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: 4px 8px;
+}
+
+.dup-review-job input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+}
+
+.dup-review-job label {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.dup-review-drawer .filter-drawer-body {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1-5);
+}
+
+.run-counts-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 2px var(--space-2);
+  margin: 4px 0 0;
+}
+
+.run-counts-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px dotted var(--color-border);
+}
+
+.run-counts-row dt {
+  color: var(--color-text-secondary);
+}
+
+.run-counts-row dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}

@@ -186,6 +186,17 @@ def current_opportunities(saved=None):
                          applications=applications)
 
 
+def one_per_opportunity(opportunities, jobs):
+    """The jobs with one posting per opportunity: its representative when
+    it is among them, otherwise the first of them (order kept)."""
+    chosen = {}
+    for job in jobs:
+        group = opportunities.group_id(job["id"])
+        if group not in chosen or opportunities.representative_of[group] == job["id"]:
+            chosen[group] = job["id"]
+    return [job for job in jobs if chosen[opportunities.group_id(job["id"])] == job["id"]]
+
+
 # ---------------------------------------------------------------- detail
 
 def _source_entry(opportunities, job_id):

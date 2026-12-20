@@ -4,6 +4,33 @@ import { AlertCircle, Loader2, Radar, Sparkles, X } from "lucide-react";
 import { countLabel } from "../../text";
 import Button from "../ui/Button";
 
+// Phase 4B (correction A): the counts of the run, folded away.
+function RunCounts({ run }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  if (!run) return null;
+  return (
+    <div className="run-counts">
+      <p className="run-summary-detail">
+        {run.headline}.{" "}
+        <button type="button" className="link-button" aria-expanded={open} aria-controls={id} onClick={() => setOpen((v) => !v)}>
+          {open ? "Hide details" : "Show details"}
+        </button>
+      </p>
+      {open && (
+        <dl id={id} className="run-counts-list">
+          {run.rows.map(([label, value]) => (
+            <div key={label} className="run-counts-row">
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </div>
+  );
+}
+
 function RunSummary({ summary, planText, onDismiss }) {
   const details = [
     summary.duplicates && `${summary.duplicates} already discovered`,
@@ -30,6 +57,8 @@ function RunSummary({ summary, planText, onDismiss }) {
             “Other saved”. Compared with your profile on this server - no AI was used.
           </p>
         )}
+        {summary.run?.partialMessage && <p className="run-summary-detail run-summary-note">{summary.run.partialMessage}</p>}
+        <RunCounts run={summary.run} />
         {notes.map((note) => (
           <p key={note} className="run-summary-detail run-summary-note">
             {note}

@@ -4,6 +4,7 @@
 // file calls the backend, and nothing guesses: a fact the posting does
 // not state stays null and is shown as unknown.
 
+import { duplicateInfo, runSummaryText } from "./duplicates.js";
 import { LABEL_ORDER, MATCH_LABELS, localMatchOf, localTabFor } from "./localMatch.js";
 import { fitItems } from "./preferences.js";
 import { countLabel } from "./text.js";
@@ -255,6 +256,10 @@ export function toListJob(raw, tab, index = 0) {
     reasonKind: tab === "skipped" ? skipReasonKind(raw?.reason) : null,
     // Phase 4A: sample data, never a live posting.
     sample: isSampleJob(raw),
+    // Phase 4B: one card per opportunity; how many sources it has and
+    // how many other saved postings may be the same job.
+    sources: tab === "live" || tab === "skipped" ? 1 : duplicateInfo(raw).sources,
+    possibleDuplicates: tab === "live" || tab === "skipped" ? 0 : duplicateInfo(raw).possible,
   };
 }
 
@@ -497,7 +502,13 @@ const SALARY_PERIODS = { hour: " per hour", day: " per day", week: " per week", 
 // Phase 4B: only what the source stated - no currency or period is
 // assumed (a job board's amounts often state neither).
 export function formatSalary(salary, locale = "en-US") {
-  if (!salary) return "";
+  const parts = salaryParts(salary, locale);
+  return parts ? parts.amount + (parts.missing ? ` (${parts.missing} not stated)` : "") : "";
+}
+
+// { amount: "52,000 – 61,000 per year", missing: "currency" | "currency and period" | "" }
+export function salaryParts(salary, locale = "en-US") {
+  if (!salary) return null;
 
   const currency = typeof salary.currency === "string" && /^[A-Z]{3}$/.test(salary.currency) ? salary.currency : null;
   const money = (value) => {
@@ -515,10 +526,10 @@ export function formatSalary(salary, locale = "en-US") {
   let amount = "";
   if (low !== null && high !== null && low !== high) amount = `${money(low)} – ${money(high)}`;
   else if (low !== null || high !== null) amount = money(low ?? high);
-  if (!amount) return "";
+  if (!amount) return null;
   const period = SALARY_PERIODS[salary.period] || "";
   const missing = [!currency && "currency", !period && "period"].filter(Boolean);
-  return amount + period + (missing.length ? ` (${missing.join(" and ")} not stated)` : "");
+  return { amount: amount + period, missing: missing.join(" and ") };
 }
 
 // Paragraphs and bullet lists from plain posting text.
@@ -621,6 +632,8 @@ export function discoverySummary(result) {
   const count = (kind) => skipped.filter((job) => skipReasonKind(job.reason) === kind).length;
 
   return {
+    // Phase 4B: the run's counts (searches, postings, sources).
+    run: runSummaryText(result?.run_summary),
     // Phase 4A: the search stopped early or left results out.
     incomplete: result?.partial === true,
     providerNotes: providerNotes(result),

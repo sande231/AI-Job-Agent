@@ -1,5 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { AlertCircle, Filter, ListFilter, Radar, SearchX, Sparkles, SkipForward } from "lucide-react";
+import { AlertCircle, Copy, Filter, ListFilter, Radar, SearchX, Sparkles, SkipForward } from "lucide-react";
 
 import { apiRequest, getErrorMessage, isHttpStatus } from "../api";
 import DiscoverySummary from "../components/discover/DiscoverySummary";
@@ -30,6 +30,7 @@ import {
   toListJobs,
 } from "../discovery";
 import { getDiscoveryState, saveDiscoveryState } from "../discoveryStore";
+import { oneCardPerOpportunity, reviewCount } from "../duplicates";
 import { isFilteredOut } from "../localMatch";
 import { WIDE_QUERY, useMediaQuery } from "../useMediaQuery";
 import { planSummary } from "../preferences";
@@ -37,6 +38,8 @@ import { countLabel } from "../text";
 
 // Phase 3F: local trends load only when opened.
 const JobTrendsDrawer = lazy(() => import("../components/discover/JobTrendsDrawer"));
+// Phase 4B: the duplicate review loads only when opened.
+const DuplicateReviewDrawer = lazy(() => import("../components/discover/DuplicateReviewDrawer"));
 
 const SAVED_STATUSES = [...RECOMMENDED_STATUSES, ...OTHER_SAVED_STATUSES];
 
@@ -44,8 +47,11 @@ const SAVED_STATUSES = [...RECOMMENDED_STATUSES, ...OTHER_SAVED_STATUSES];
 // (_tab): its local match decides (Phase 3E, see savedTabForJob). A job
 // keeps its tab when it is saved to Applications (it stays visible,
 // marked Saved) and moves only when its local match changes.
+//
+// Phase 4B: one card per opportunity - the posting shown for it; its
+// other sources stay saved and are listed in the job's details.
 function savedJobs(result) {
-  return (result.jobs || [])
+  return oneCardPerOpportunity(result.jobs || [])
     .filter((job) => SAVED_STATUSES.includes(job.status))
     .map((job) => ({ ...job, _tab: savedTabForJob(job) }));
 }
@@ -103,7 +109,9 @@ function DiscoverJobsPage({ onNavigate = () => {}, onOpenInterviewPrep }) {
   const [sortByTab, setSortByTab] = useState(initial.sort);
   const [selectedByTab, setSelectedByTab] = useState(initial.selected);
   const [mobileView, setMobileView] = useState(initial.mobileView);
-  const [recommended, setRecommended] = useState({ status: "loading", jobs: [], error: "" });
+  const [recommended, setRecommended] = useState({ status: "loading", jobs: [], error: "", duplicates: null });
+  const [reviewOpen, setReviewOpen] = useState(false);
+  const [detailVersion, setDetailVersion] = useState(0);
   const [live, setLive] = useState({ jobs: initial.liveJobs, search: initial.liveSearch });
   const [skipped, setSkipped] = useState(initial.skippedJobs);
   const [lastRun, setLastRun] = useState(initial.lastRun);
@@ -128,9 +136,12 @@ function DiscoverJobsPage({ onNavigate = () => {}, onOpenInterviewPrep }) {
   const loadRecommended = useCallback(async () => {
     try {
       const result = await apiRequest("/discovered-jobs");
-      setRecommended({ status: "ready", jobs: savedJobs(result), error: "" });
+      const jobs = savedJobs(result);
+      setRecommended({ status: "ready", jobs, error: "", duplicates: result.duplicate_summary || null });
+      return jobs;
     } catch (error) {
       setRecommended((current) => ({ ...current, status: "error", error: getErrorMessage(error) }));
+      return null;
     }
   }, []);
 
@@ -140,7 +151,7 @@ function DiscoverJobsPage({ onNavigate = () => {}, onOpenInterviewPrep }) {
     apiRequest("/discovered-jobs")
       .then((result) => {
         if (!cancelled) {
-          setRecommended({ status: "ready", jobs: savedJobs(result), error: "" });
+          setRecommended({ status: "ready", jobs: savedJobs(result), error: "", duplicates: result.duplicate_summary || null });
         }
       })
       .catch((error) => {
@@ -355,6 +366,18 @@ function DiscoverJobsPage({ onNavigate = () => {}, onOpenInterviewPrep }) {
     setFiltersByTab((current) => ({ ...current, [target]: DEFAULT_FILTERS }));
   };
 
+  // Phase 4B: after a duplicate decision the cards change; show the job
+  // that now stands for the opportunity, with fresh details.
+  const duplicatesChanged = async (id) => {
+    const jobs = await loadRecommended();
+    setDetailVersion((value) => value + 1);
+    const target = jobs?.find((job) => job.id === id);
+    if (target) {
+      setTab(target._tab);
+      setSelectedByTab((current) => ({ ...current, [target._tab]: `job-${id}` }));
+    }
+  };
+
   const previewLiveJobs = async () => {
     setBusy("preview");
     setRunError({ message: "", retry: null });
@@ -500,7 +523,7 @@ function DiscoverJobsPage({ onNavigate = () => {}, onOpenInterviewPrep }) {
   if (isSavedTab(selected?.tab)) {
     details = (
       <SavedJobDetails
-        key={selected.key}
+        key={`${selected.key}-${detailVersion}`}
         job={selected.raw}
         onUpdated={replaceJob}
         onSaved={replaceJob}
@@ -510,6 +533,7 @@ function DiscoverJobsPage({ onNavigate = () => {}, onOpenInterviewPrep }) {
         backLabel="Back to results"
         onEditPreferences={() => onNavigate("profile")}
         onOpenInterviews={onOpenInterviewPrep}
+        onDuplicatesChanged={duplicatesChanged}
       />
     );
   } else if (selected) {
@@ -528,6 +552,7 @@ function DiscoverJobsPage({ onNavigate = () => {}, onOpenInterviewPrep }) {
 
   const showWorkspace = !(isSavedTab(tab) && recommended.status !== "ready") && all.length > 0;
   const filteredOutCount = lists.other.filter((job) => isFilteredOut(job.match)).length;
+  const toReview = recommended.status === "ready" ? reviewCount(recommended.duplicates) : 0;
 
   return (
     <div className={`discover-page is-${mobileView}`}>
@@ -563,6 +588,19 @@ function DiscoverJobsPage({ onNavigate = () => {}, onOpenInterviewPrep }) {
                 </Button>
                 <Button size="sm" variant="ghost" onClick={() => onNavigate("profile")}>
                   Change preferences
+                </Button>
+              </span>
+            </div>
+          )}
+          {isSavedTab(tab) && toReview > 0 && (
+            <div className="filtered-out-note dup-review-note" role="note">
+              <Copy size={15} aria-hidden="true" />
+              <span>
+                {countLabel(toReview, "saved job has", "saved jobs have")} possible duplicates - not grouped until you decide.
+              </span>
+              <span className="filtered-out-actions">
+                <Button size="sm" variant="ghost" onClick={() => setReviewOpen(true)}>
+                  Review possible duplicates
                 </Button>
               </span>
             </div>
@@ -616,6 +654,18 @@ function DiscoverJobsPage({ onNavigate = () => {}, onOpenInterviewPrep }) {
         onChange={setFilters}
         shown={visible.length}
       />
+      {reviewOpen && (
+        <Suspense fallback={null}>
+          <DuplicateReviewDrawer
+            open={reviewOpen}
+            onClose={() => setReviewOpen(false)}
+            onChanged={() => {
+              loadRecommended();
+              setDetailVersion((value) => value + 1);
+            }}
+          />
+        </Suspense>
+      )}
       {trendsOpen && (
         <Suspense fallback={null}>
           <JobTrendsDrawer

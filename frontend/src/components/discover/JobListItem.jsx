@@ -1,6 +1,7 @@
-import { AlertTriangle, EyeOff, Filter, History, Info } from "lucide-react";
+import { AlertTriangle, Copy, EyeOff, Filter, History, Info, Layers } from "lucide-react";
 
 import { isSavedTab, postingAge, stateCategory } from "../../discovery";
+import { possibleText, sourcesText } from "../../duplicates";
 import { EXPERIENCE_CONFIRM_TEXT, excludedText, filteredText, matchSummaryText } from "../../localMatch";
 import StatusBadge from "../ui/StatusBadge";
 import CompanyMark from "./CompanyMark";
@@ -58,6 +59,16 @@ function JobListItem({ job, selected, onSelect, onKeyDown, now }) {
           <span className="job-row-title">{job.title || "Untitled position"}</span>
           <span className="job-row-company">{job.company || "Company not provided"}</span>
           <span className="job-row-facts">{facts.join(" · ")}</span>
+          {job.sources > 1 && (
+            <span className="job-row-sources">
+              <Layers size={13} aria-hidden="true" /> {sourcesText(job.sources)}
+            </span>
+          )}
+          {job.possibleDuplicates > 0 && (
+            <span className="job-row-possible">
+              <Copy size={13} aria-hidden="true" /> {possibleText(job.possibleDuplicates)}
+            </span>
+          )}
 
           {job.sample && (
             <span className="job-row-reason job-row-sample">
