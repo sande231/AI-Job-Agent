@@ -1,0 +1,1177 @@
+{
+ "about": "Synthetic Adzuna-shaped answers (Phase 4A, frozen before the refactor). Invented companies and example.* links only.",
+ "scenarios": {
+  "normal_four_searches": [
+   {
+    "status": 200,
+    "json": {
+     "count": 2,
+     "results": [
+      {
+       "id": "4000000001",
+       "title": "Backend Engineer Intern",
+       "company": {
+        "display_name": "Example Health"
+       },
+       "location": {
+        "display_name": "Baltimore, Maryland",
+        "area": [
+         "US",
+         "Maryland"
+        ]
+       },
+       "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+       "redirect_url": "https://www.adzuna.example/land/ad/1?se=a&v=1",
+       "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+       },
+       "created": "2026-12-02T08:00:00Z",
+       "contract_time": "full_time",
+       "salary_min": 40000,
+       "salary_max": 45000,
+       "salary_is_predicted": "0"
+      },
+      {
+       "id": "4000000002",
+       "title": "Data Analyst Intern",
+       "company": {
+        "display_name": "Example Retail"
+       },
+       "location": {
+        "display_name": "Towson, Maryland",
+        "area": [
+         "US",
+         "Maryland"
+        ]
+       },
+       "description": "Analyze data with SQL and Python, build dashboards in Tableau and present findings to the product team every week.",
+       "redirect_url": "https://www.adzuna.example/land/ad/2",
+       "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+       },
+       "created": "2026-12-03T08:00:00Z",
+       "contract_type": "permanent",
+       "salary_min": 52000,
+       "salary_max": 61000,
+       "salary_is_predicted": "1"
+      }
+     ]
+    }
+   },
+   {
+    "status": 200,
+    "json": {
+     "count": 2,
+     "results": [
+      {
+       "id": "4000000001",
+       "title": "Backend Engineer Intern",
+       "company": {
+        "display_name": "Example Health"
+       },
+       "location": {
+        "display_name": "Baltimore, Maryland",
+        "area": [
+         "US",
+         "Maryland"
+        ]
+       },
+       "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+       "redirect_url": "https://www.adzuna.example/land/ad/1?se=b&v=2",
+       "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+       },
+       "created": "2026-12-02T08:00:00Z",
+       "contract_time": "full_time",
+       "salary_min": 40000,
+       "salary_max": 45000,
+       "salary_is_predicted": "0"
+      },
+      {
+       "id": "4000000003",
+       "title": "IT Support Technician",
+       "company": {
+        "display_name": "Example Clinic"
+       },
+       "location": {
+        "display_name": "Remote",
+        "area": [
+         "US",
+         "Maryland"
+        ]
+       },
+       "description": "Help desk support for 900 staff: reset passwords in Active Directory, image laptops and document fixes in the ticket system. On-site position.",
+       "redirect_url": "https://www.adzuna.example/land/ad/3",
+       "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+       },
+       "created": "2026-12-04T08:00:00Z",
+       "contract_time": "part_time"
+      }
+     ]
+    }
+   },
+   {
+    "status": 200,
+    "json": {
+     "count": 2,
+     "results": [
+      {
+       "id": "4000000002",
+       "title": "Data Analyst Intern",
+       "company": {
+        "display_name": "Example Retail"
+       },
+       "location": {
+        "display_name": "Towson, Maryland",
+        "area": [
+         "US",
+         "Maryland"
+        ]
+       },
+       "description": "Analyze data with SQL and Python, build dashboards in Tableau and present findings to the product team every week.",
+       "redirect_url": "https://www.adzuna.example/land/ad/2b",
+       "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+       },
+       "created": "2026-12-03T08:00:00Z",
+       "contract_type": "permanent",
+       "salary_min": 52000,
+       "salary_max": 61000,
+       "salary_is_predicted": "1"
+      },
+      {
+       "id": "4000000004",
+       "title": "Software Engineering Intern",
+       "company": {
+        "display_name": "Example Labs"
+       },
+       "location": {
+        "display_name": "Columbia, Maryland",
+        "area": [
+         "US",
+         "Maryland"
+        ]
+       },
+       "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+       "redirect_url": "https://www.adzuna.example/land/ad/4",
+       "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+       },
+       "created": "2026-12-05T08:00:00Z"
+      }
+     ]
+    }
+   },
+   {
+    "status": 200,
+    "json": {
+     "count": 0,
+     "results": []
+    }
+   }
+  ],
+  "normal_one_search": [
+   {
+    "status": 200,
+    "json": {
+     "count": 4,
+     "results": [
+      {
+       "id": "4000000001",
+       "title": "Backend Engineer Intern",
+       "company": {
+        "display_name": "Example Health"
+       },
+       "location": {
+        "display_name": "Baltimore, Maryland",
+        "area": [
+         "US",
+         "Maryland"
+        ]
+       },
+       "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+       "redirect_url": "https://www.adzuna.example/land/ad/1?se=a&v=1",
+       "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+       },
+       "created": "2026-12-02T08:00:00Z",
+       "contract_time": "full_time",
+       "salary_min": 40000,
+       "salary_max": 45000,
+       "salary_is_predicted": "0"
+      },
+      {
+       "id": "4000000002",
+       "title": "Data Analyst Intern",
+       "company": {
+        "display_name": "Example Retail"
+       },
+       "location": {
+        "display_name": "Towson, Maryland",
+        "area": [
+         "US",
+         "Maryland"
+        ]
+       },
+       "description": "Analyze data with SQL and Python, build dashboards in Tableau and present findings to the product team every week.",
+       "redirect_url": "https://www.adzuna.example/land/ad/2",
+       "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+       },
+       "created": "2026-12-03T08:00:00Z",
+       "contract_type": "permanent",
+       "salary_min": 52000,
+       "salary_max": 61000,
+       "salary_is_predicted": "1"
+      },
+      {
+       "id": "4000000003",
+       "title": "IT Support Technician",
+       "company": {
+        "display_name": "Example Clinic"
+       },
+       "location": {
+        "display_name": "Remote",
+        "area": [
+         "US",
+         "Maryland"
+        ]
+       },
+       "description": "Help desk support for 900 staff: reset passwords in Active Directory, image laptops and document fixes in the ticket system. On-site position.",
+       "redirect_url": "https://www.adzuna.example/land/ad/3",
+       "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+       },
+       "created": "2026-12-04T08:00:00Z",
+       "contract_time": "part_time"
+      },
+      {
+       "id": "4000000004",
+       "title": "Software Engineering Intern",
+       "company": {
+        "display_name": "Example Labs"
+       },
+       "location": {
+        "display_name": "Columbia, Maryland",
+        "area": [
+         "US",
+         "Maryland"
+        ]
+       },
+       "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+       "redirect_url": "https://www.adzuna.example/land/ad/4",
+       "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+       },
+       "created": "2026-12-05T08:00:00Z"
+      }
+     ]
+    }
+   }
+  ],
+  "empty": [
+   {
+    "status": 200,
+    "json": {
+     "count": 0,
+     "results": []
+    }
+   },
+   {
+    "status": 200,
+    "json": {
+     "count": 0,
+     "results": []
+    }
+   },
+   {
+    "status": 200,
+    "json": {
+     "count": 0,
+     "results": []
+    }
+   },
+   {
+    "status": 200,
+    "json": {
+     "count": 0,
+     "results": []
+    }
+   }
+  ],
+  "missing_fields": [
+   {
+    "status": 200,
+    "json": {
+     "count": 5,
+     "results": [
+      {
+       "id": "4000000101",
+       "title": "Platform Intern",
+       "redirect_url": "https://www.adzuna.example/land/ad/101",
+       "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore."
+      },
+      {
+       "id": "4000000102",
+       "company": {
+        "display_name": "Example Co"
+       },
+       "redirect_url": "https://www.adzuna.example/land/ad/102",
+       "description": "Analyze data with SQL and Python, build dashboards in Tableau and present findings to the product team every week."
+      },
+      {
+       "id": "4000000103",
+       "title": "QA Intern",
+       "company": {},
+       "location": {},
+       "redirect_url": "https://www.adzuna.example/land/ad/103"
+      },
+      {
+       "id": "4000000104",
+       "title": "Data Intern",
+       "company": {
+        "display_name": "Example Data"
+       },
+       "location": {
+        "display_name": "Remote"
+       },
+       "description": "Analyze data with SQL and Python, build dashboards in Tableau and present findings to the product team every week."
+      },
+      {
+       "id": "4000000105",
+       "title": "Analyst Intern",
+       "company": {
+        "display_name": "Example Bank"
+       },
+       "location": {
+        "display_name": "Remote",
+        "area": [
+         "US",
+         "Maryland"
+        ]
+       },
+       "description": "Analyze data with SQL and Python, build dashboards in Tableau and present findings to the product team every week.",
+       "redirect_url": "https://www.adzuna.example/land/ad/105",
+       "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+       },
+       "created": "2026-12-07T08:00:00Z",
+       "salary_min": 50000,
+       "salary_is_predicted": "0"
+      }
+     ]
+    }
+   },
+   {
+    "status": 200,
+    "json": {
+     "count": 0,
+     "results": []
+    }
+   },
+   {
+    "status": 200,
+    "json": {
+     "count": 0,
+     "results": []
+    }
+   },
+   {
+    "status": 200,
+    "json": {
+     "count": 0,
+     "results": []
+    }
+   }
+  ],
+  "null_fields": [
+   {
+    "status": 200,
+    "json": {
+     "count": 2,
+     "results": [
+      {
+       "id": "4000000201",
+       "title": null,
+       "company": {
+        "display_name": "Example Null"
+       },
+       "location": {
+        "display_name": "Remote"
+       },
+       "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+       "redirect_url": "https://www.adzuna.example/land/ad/201"
+      },
+      {
+       "id": "4000000202",
+       "title": "Null Company Intern",
+       "company": null,
+       "location": null,
+       "description": null,
+       "redirect_url": null,
+       "category": null
+      }
+     ]
+    }
+   },
+   {
+    "status": 200,
+    "json": {
+     "count": 0,
+     "results": []
+    }
+   },
+   {
+    "status": 200,
+    "json": {
+     "count": 0,
+     "results": []
+    }
+   },
+   {
+    "status": 200,
+    "json": {
+     "count": 0,
+     "results": []
+    }
+   }
+  ],
+  "invalid_values": [
+   {
+    "status": 200,
+    "json": {
+     "count": 8,
+     "results": [
+      {
+       "id": "4000000301",
+       "title": "Bad Date Intern",
+       "company": {
+        "display_name": "Example A"
+       },
+       "location": {
+        "display_name": "Remote",
+        "area": [
+         "US",
+         "Maryland"
+        ]
+       },
+       "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+       "redirect_url": "https://www.adzuna.example/land/ad/301",
+       "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+       },
+       "created": "not-a-date"
+      },
+      {
+       "id": "4000000302",
+       "title": "Bad Salary Intern",
+       "company": {
+        "display_name": "Example B"
+       },
+       "location": {
+        "display_name": "Remote",
+        "area": [
+         "US",
+         "Maryland"
+        ]
+       },
+       "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+       "redirect_url": "https://www.adzuna.example/land/ad/302",
+       "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+       },
+       "created": "2026-12-06T08:00:00Z",
+       "salary_min": "abc",
+       "salary_max": -5,
+       "salary_is_predicted": "0"
+      },
+      {
+       "id": "4000000303",
+       "title": "Script Link Intern",
+       "company": {
+        "display_name": "Example C"
+       },
+       "location": {
+        "display_name": "Remote",
+        "area": [
+         "US",
+         "Maryland"
+        ]
+       },
+       "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+       "redirect_url": "javascript:alert(1)",
+       "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+       },
+       "created": "2026-12-07T08:00:00Z"
+      },
+      {
+       "id": "4000000304",
+       "title": "FTP Link Intern",
+       "company": {
+        "display_name": "Example D"
+       },
+       "location": {
+        "display_name": "Remote",
+        "area": [
+         "US",
+         "Maryland"
+        ]
+       },
+       "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+       "redirect_url": "ftp://files.example/job",
+       "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+       },
+       "created": "2026-12-08T08:00:00Z"
+      },
+      {
+       "id": "4000000305",
+       "title": "Credential Link Intern",
+       "company": {
+        "display_name": "Example E"
+       },
+       "location": {
+        "display_name": "Remote",
+        "area": [
+         "US",
+         "Maryland"
+        ]
+       },
+       "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+       "redirect_url": "https://user:secret@jobs.example/ad/305",
+       "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+       },
+       "created": "2026-12-09T08:00:00Z"
+      },
+      {
+       "id": "4000000306",
+       "title": "Markup Intern",
+       "company": {
+        "display_name": "Example F"
+       },
+       "location": {
+        "display_name": "Remote",
+        "area": [
+         "US",
+         "Maryland"
+        ]
+       },
+       "description": "<b>Python</b> &amp; SQL\u0000 work\u0007 with <script>alert(1)</script> tests and Git reviews for the backend group in Baltimore every week.",
+       "redirect_url": "https://www.adzuna.example/land/ad/306",
+       "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+       },
+       "created": "2026-12-01T08:00:00Z"
+      },
+      {
+       "id": "4000000307",
+       "title": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+       "company": {
+        "display_name": "Example G"
+       },
+       "location": {
+        "display_name": "Remote",
+        "area": [
+         "US",
+         "Maryland"
+        ]
+       },
+       "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+       "redirect_url": "https://www.adzuna.example/land/ad/307",
+       "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+       },
+       "created": "2026-12-02T08:00:00Z"
+      },
+      {
+       "id": "4000000308",
+       "title": "Relative Link Intern",
+       "company": {
+        "display_name": "Example H"
+       },
+       "location": {
+        "display_name": "Remote",
+        "area": [
+         "US",
+         "Maryland"
+        ]
+       },
+       "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+       "redirect_url": "/land/ad/308",
+       "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+       },
+       "created": "2026-12-03T08:00:00Z"
+      }
+     ]
+    }
+   },
+   {
+    "status": 200,
+    "json": {
+     "count": 0,
+     "results": []
+    }
+   },
+   {
+    "status": 200,
+    "json": {
+     "count": 0,
+     "results": []
+    }
+   },
+   {
+    "status": 200,
+    "json": {
+     "count": 0,
+     "results": []
+    }
+   }
+  ],
+  "duplicate_ids": [
+   {
+    "status": 200,
+    "json": {
+     "count": 2,
+     "results": [
+      {
+       "id": "4000000401",
+       "title": "Duplicate Id Intern",
+       "company": {
+        "display_name": "Example Twin"
+       },
+       "location": {
+        "display_name": "Remote",
+        "area": [
+         "US",
+         "Maryland"
+        ]
+       },
+       "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+       "redirect_url": "https://www.adzuna.example/land/ad/401",
+       "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+       },
+       "created": "2026-12-06T08:00:00Z"
+      },
+      {
+       "id": "4000000401",
+       "title": "Duplicate Id Intern (relisted)",
+       "company": {
+        "display_name": "Example Twin"
+       },
+       "location": {
+        "display_name": "Remote",
+        "area": [
+         "US",
+         "Maryland"
+        ]
+       },
+       "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+       "redirect_url": "https://www.adzuna.example/land/ad/401-relisted",
+       "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+       },
+       "created": "2026-12-06T08:00:00Z"
+      }
+     ]
+    }
+   },
+   {
+    "status": 200,
+    "json": {
+     "count": 0,
+     "results": []
+    }
+   },
+   {
+    "status": 200,
+    "json": {
+     "count": 0,
+     "results": []
+    }
+   },
+   {
+    "status": 200,
+    "json": {
+     "count": 0,
+     "results": []
+    }
+   }
+  ],
+  "no_results_key": [
+   {
+    "status": 200,
+    "json": {
+     "count": 0
+    }
+   },
+   {
+    "status": 200,
+    "json": {
+     "count": 0,
+     "results": []
+    }
+   },
+   {
+    "status": 200,
+    "json": {
+     "count": 0,
+     "results": []
+    }
+   },
+   {
+    "status": 200,
+    "json": {
+     "count": 0,
+     "results": []
+    }
+   }
+  ],
+  "results_not_list": [
+   {
+    "status": 200,
+    "json": {
+     "results": "unexpected"
+    }
+   },
+   {
+    "status": 200,
+    "json": {
+     "count": 0,
+     "results": []
+    }
+   },
+   {
+    "status": 200,
+    "json": {
+     "count": 0,
+     "results": []
+    }
+   },
+   {
+    "status": 200,
+    "json": {
+     "count": 0,
+     "results": []
+    }
+   }
+  ],
+  "non_dict_items": [
+   {
+    "status": 200,
+    "json": {
+     "results": [
+      1,
+      null,
+      "x",
+      {
+       "id": "4000000001",
+       "title": "Backend Engineer Intern",
+       "company": {
+        "display_name": "Example Health"
+       },
+       "location": {
+        "display_name": "Baltimore, Maryland",
+        "area": [
+         "US",
+         "Maryland"
+        ]
+       },
+       "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+       "redirect_url": "https://www.adzuna.example/land/ad/1?se=a&v=1",
+       "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+       },
+       "created": "2026-12-02T08:00:00Z",
+       "contract_time": "full_time",
+       "salary_min": 40000,
+       "salary_max": 45000,
+       "salary_is_predicted": "0"
+      }
+     ]
+    }
+   },
+   {
+    "status": 200,
+    "json": {
+     "count": 0,
+     "results": []
+    }
+   },
+   {
+    "status": 200,
+    "json": {
+     "count": 0,
+     "results": []
+    }
+   },
+   {
+    "status": 200,
+    "json": {
+     "count": 0,
+     "results": []
+    }
+   }
+  ],
+  "json_not_object": [
+   {
+    "status": 200,
+    "json": [
+     {
+      "id": "4000000001",
+      "title": "Backend Engineer Intern",
+      "company": {
+       "display_name": "Example Health"
+      },
+      "location": {
+       "display_name": "Baltimore, Maryland",
+       "area": [
+        "US",
+        "Maryland"
+       ]
+      },
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "redirect_url": "https://www.adzuna.example/land/ad/1?se=a&v=1",
+      "category": {
+       "label": "IT Jobs",
+       "tag": "it-jobs"
+      },
+      "created": "2026-12-02T08:00:00Z",
+      "contract_time": "full_time",
+      "salary_min": 40000,
+      "salary_max": 45000,
+      "salary_is_predicted": "0"
+     }
+    ]
+   },
+   {
+    "status": 200,
+    "json": {
+     "count": 0,
+     "results": []
+    }
+   },
+   {
+    "status": 200,
+    "json": {
+     "count": 0,
+     "results": []
+    }
+   },
+   {
+    "status": 200,
+    "json": {
+     "count": 0,
+     "results": []
+    }
+   }
+  ],
+  "invalid_json": [
+   {
+    "status": 200,
+    "body": "<html>gateway</html>"
+   },
+   {
+    "status": 200,
+    "json": {
+     "count": 0,
+     "results": []
+    }
+   },
+   {
+    "status": 200,
+    "json": {
+     "count": 0,
+     "results": []
+    }
+   },
+   {
+    "status": 200,
+    "json": {
+     "count": 0,
+     "results": []
+    }
+   }
+  ],
+  "http_401": [
+   {
+    "status": 401
+   }
+  ],
+  "http_403": [
+   {
+    "status": 403
+   }
+  ],
+  "http_429": [
+   {
+    "status": 429
+   }
+  ],
+  "http_500": [
+   {
+    "status": 500
+   }
+  ],
+  "http_503": [
+   {
+    "status": 503
+   }
+  ],
+  "timeout": [
+   {
+    "raise": "timeout"
+   }
+  ],
+  "connection_error": [
+   {
+    "raise": "connection"
+   }
+  ],
+  "second_search_fails": [
+   {
+    "status": 200,
+    "json": {
+     "count": 2,
+     "results": [
+      {
+       "id": "4000000001",
+       "title": "Backend Engineer Intern",
+       "company": {
+        "display_name": "Example Health"
+       },
+       "location": {
+        "display_name": "Baltimore, Maryland",
+        "area": [
+         "US",
+         "Maryland"
+        ]
+       },
+       "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+       "redirect_url": "https://www.adzuna.example/land/ad/1?se=a&v=1",
+       "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+       },
+       "created": "2026-12-02T08:00:00Z",
+       "contract_time": "full_time",
+       "salary_min": 40000,
+       "salary_max": 45000,
+       "salary_is_predicted": "0"
+      },
+      {
+       "id": "4000000002",
+       "title": "Data Analyst Intern",
+       "company": {
+        "display_name": "Example Retail"
+       },
+       "location": {
+        "display_name": "Towson, Maryland",
+        "area": [
+         "US",
+         "Maryland"
+        ]
+       },
+       "description": "Analyze data with SQL and Python, build dashboards in Tableau and present findings to the product team every week.",
+       "redirect_url": "https://www.adzuna.example/land/ad/2",
+       "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+       },
+       "created": "2026-12-03T08:00:00Z",
+       "contract_type": "permanent",
+       "salary_min": 52000,
+       "salary_max": 61000,
+       "salary_is_predicted": "1"
+      }
+     ]
+    }
+   },
+   {
+    "status": 429
+   },
+   {
+    "status": 200,
+    "json": {
+     "count": 1,
+     "results": [
+      {
+       "id": "4000000003",
+       "title": "IT Support Technician",
+       "company": {
+        "display_name": "Example Clinic"
+       },
+       "location": {
+        "display_name": "Remote",
+        "area": [
+         "US",
+         "Maryland"
+        ]
+       },
+       "description": "Help desk support for 900 staff: reset passwords in Active Directory, image laptops and document fixes in the ticket system. On-site position.",
+       "redirect_url": "https://www.adzuna.example/land/ad/3",
+       "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+       },
+       "created": "2026-12-04T08:00:00Z",
+       "contract_time": "part_time"
+      }
+     ]
+    }
+   },
+   {
+    "status": 200,
+    "json": {
+     "count": 1,
+     "results": [
+      {
+       "id": "4000000004",
+       "title": "Software Engineering Intern",
+       "company": {
+        "display_name": "Example Labs"
+       },
+       "location": {
+        "display_name": "Columbia, Maryland",
+        "area": [
+         "US",
+         "Maryland"
+        ]
+       },
+       "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+       "redirect_url": "https://www.adzuna.example/land/ad/4",
+       "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+       },
+       "created": "2026-12-05T08:00:00Z"
+      }
+     ]
+    }
+   }
+  ],
+  "third_search_times_out": [
+   {
+    "status": 200,
+    "json": {
+     "count": 1,
+     "results": [
+      {
+       "id": "4000000001",
+       "title": "Backend Engineer Intern",
+       "company": {
+        "display_name": "Example Health"
+       },
+       "location": {
+        "display_name": "Baltimore, Maryland",
+        "area": [
+         "US",
+         "Maryland"
+        ]
+       },
+       "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+       "redirect_url": "https://www.adzuna.example/land/ad/1?se=a&v=1",
+       "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+       },
+       "created": "2026-12-02T08:00:00Z",
+       "contract_time": "full_time",
+       "salary_min": 40000,
+       "salary_max": 45000,
+       "salary_is_predicted": "0"
+      }
+     ]
+    }
+   },
+   {
+    "status": 200,
+    "json": {
+     "count": 1,
+     "results": [
+      {
+       "id": "4000000003",
+       "title": "IT Support Technician",
+       "company": {
+        "display_name": "Example Clinic"
+       },
+       "location": {
+        "display_name": "Remote",
+        "area": [
+         "US",
+         "Maryland"
+        ]
+       },
+       "description": "Help desk support for 900 staff: reset passwords in Active Directory, image laptops and document fixes in the ticket system. On-site position.",
+       "redirect_url": "https://www.adzuna.example/land/ad/3",
+       "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+       },
+       "created": "2026-12-04T08:00:00Z",
+       "contract_time": "part_time"
+      }
+     ]
+    }
+   },
+   {
+    "raise": "timeout"
+   },
+   {
+    "status": 200,
+    "json": {
+     "count": 1,
+     "results": [
+      {
+       "id": "4000000004",
+       "title": "Software Engineering Intern",
+       "company": {
+        "display_name": "Example Labs"
+       },
+       "location": {
+        "display_name": "Columbia, Maryland",
+        "area": [
+         "US",
+         "Maryland"
+        ]
+       },
+       "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+       "redirect_url": "https://www.adzuna.example/land/ad/4",
+       "category": {
+        "label": "IT Jobs",
+        "tag": "it-jobs"
+       },
+       "created": "2026-12-05T08:00:00Z"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

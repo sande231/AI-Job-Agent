@@ -1,0 +1,6394 @@
+{
+ "endpoints": {
+  "_sample": {
+   "discover_and_save": {
+    "ai_requests": 0,
+    "message": "Job discovery and saving completed",
+    "saved_count": 3,
+    "saved_jobs": [
+     {
+      "company": "Future Tech",
+      "description": "Looking for a computer science student with Python, Git, REST API, Docker, and SQL experience.",
+      "job_url": "https://example.com/jobs/software-engineering-intern",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "good"
+      },
+      "location": "Remote",
+      "posting_facts": {
+       "description_is_partial": false,
+       "employment_type": "Internship",
+       "posted_at": null,
+       "salary": null,
+       "work_arrangements": [
+        "Remote"
+       ]
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {},
+      "source": "Sample Jobs",
+      "title": "Software Engineering Intern"
+     },
+     {
+      "company": "AI Labs",
+      "description": "Seeking an intern with Python, machine learning, NumPy, Pandas, Scikit-learn, and Git experience.",
+      "job_url": "https://example.com/jobs/ml-intern",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "limited"
+      },
+      "location": "New York, NY",
+      "posting_facts": {
+       "description_is_partial": false,
+       "employment_type": "Internship",
+       "posted_at": null,
+       "salary": null,
+       "work_arrangements": []
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {},
+      "source": "Sample Jobs",
+      "title": "Machine Learning Intern"
+     },
+     {
+      "company": "Web Systems",
+      "description": "Looking for React, JavaScript, CSS, HTML, and frontend development experience.",
+      "job_url": "https://example.com/jobs/frontend-intern",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "limited"
+      },
+      "location": "Remote",
+      "posting_facts": {
+       "description_is_partial": false,
+       "employment_type": "Internship",
+       "posted_at": null,
+       "salary": null,
+       "work_arrangements": [
+        "Remote"
+       ]
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {},
+      "source": "Sample Jobs",
+      "title": "Frontend Developer Intern"
+     }
+    ],
+    "skipped_count": 0,
+    "skipped_jobs": [],
+    "status": 200
+   },
+   "discover_and_save_again": {
+    "ai_requests": 0,
+    "message": "Job discovery and saving completed",
+    "saved_count": 0,
+    "saved_jobs": [],
+    "skipped_count": 3,
+    "skipped_jobs": [
+     {
+      "company": "Future Tech",
+      "description": "Looking for a computer science student with Python, Git, REST API, Docker, and SQL experience.",
+      "job_url": "https://example.com/jobs/software-engineering-intern",
+      "location": "Remote",
+      "reason": "Job already discovered",
+      "source": "Sample Jobs",
+      "title": "Software Engineering Intern"
+     },
+     {
+      "company": "AI Labs",
+      "description": "Seeking an intern with Python, machine learning, NumPy, Pandas, Scikit-learn, and Git experience.",
+      "job_url": "https://example.com/jobs/ml-intern",
+      "location": "New York, NY",
+      "reason": "Job already discovered",
+      "source": "Sample Jobs",
+      "title": "Machine Learning Intern"
+     },
+     {
+      "company": "Web Systems",
+      "description": "Looking for React, JavaScript, CSS, HTML, and frontend development experience.",
+      "job_url": "https://example.com/jobs/frontend-intern",
+      "location": "Remote",
+      "reason": "Job already discovered",
+      "source": "Sample Jobs",
+      "title": "Frontend Developer Intern"
+     }
+    ],
+    "status": 200
+   },
+   "discover_preview": {
+    "jobs": [
+     {
+      "company": "Future Tech",
+      "description": "Looking for a computer science student with Python, Git, REST API, Docker, and SQL experience.",
+      "job_url": "https://example.com/jobs/software-engineering-intern",
+      "location": "Remote",
+      "source": "Sample Jobs",
+      "title": "Software Engineering Intern"
+     },
+     {
+      "company": "AI Labs",
+      "description": "Seeking an intern with Python, machine learning, NumPy, Pandas, Scikit-learn, and Git experience.",
+      "job_url": "https://example.com/jobs/ml-intern",
+      "location": "New York, NY",
+      "source": "Sample Jobs",
+      "title": "Machine Learning Intern"
+     },
+     {
+      "company": "Web Systems",
+      "description": "Looking for React, JavaScript, CSS, HTML, and frontend development experience.",
+      "job_url": "https://example.com/jobs/frontend-intern",
+      "location": "Remote",
+      "source": "Sample Jobs",
+      "title": "Frontend Developer Intern"
+     }
+    ],
+    "message": "Internship discovery preview completed",
+    "status": 200,
+    "total_jobs": 3
+   }
+  },
+  "connection_error": {
+   "live_discover_and_save": {
+    "code": "job_search_error",
+    "status": 502
+   },
+   "live_preview": {
+    "code": "job_search_error",
+    "status": 502
+   },
+   "saved_after_discover": []
+  },
+  "duplicate_ids": {
+   "live_discover_and_save": {
+    "ai_requests": 0,
+    "jobs_checked": 2,
+    "message": "Live internship discovery completed",
+    "saved_count": 2,
+    "saved_jobs": [
+     {
+      "company": "Example Twin",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/401",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "good"
+      },
+      "location": "Remote",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Internship",
+       "posted_at": "2026-12-06T08:00:00Z",
+       "salary": null,
+       "work_arrangements": [
+        "Remote",
+        "Hybrid"
+       ]
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-06T08:00:00Z",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Duplicate Id Intern"
+     },
+     {
+      "company": "Example Twin",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/401-relisted",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "good"
+      },
+      "location": "Remote",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Internship",
+       "posted_at": "2026-12-06T08:00:00Z",
+       "salary": null,
+       "work_arrangements": [
+        "Remote",
+        "Hybrid"
+       ]
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-06T08:00:00Z",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Duplicate Id Intern (relisted)"
+     }
+    ],
+    "skipped_count": 0,
+    "skipped_jobs": [],
+    "status": 200
+   },
+   "live_preview": {
+    "jobs": [
+     {
+      "company": "Example Twin",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/401",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "good"
+      },
+      "location": "Remote",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Internship",
+       "posted_at": "2026-12-06T08:00:00Z",
+       "salary": null,
+       "work_arrangements": [
+        "Remote",
+        "Hybrid"
+       ]
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-06T08:00:00Z",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Duplicate Id Intern"
+     },
+     {
+      "company": "Example Twin",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/401-relisted",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "good"
+      },
+      "location": "Remote",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Internship",
+       "posted_at": "2026-12-06T08:00:00Z",
+       "salary": null,
+       "work_arrangements": [
+        "Remote",
+        "Hybrid"
+       ]
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-06T08:00:00Z",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Duplicate Id Intern (relisted)"
+     }
+    ],
+    "message": "Live internships retrieved successfully",
+    "notes": [],
+    "search": {
+     "keyword": "software engineering intern",
+     "where": null
+    },
+    "status": 200,
+    "total_jobs": 2
+   },
+   "saved_after_discover": [
+    {
+     "company": "Example Twin",
+     "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+     "job_url": "https://www.adzuna.example/land/ad/401-relisted",
+     "location": "Remote",
+     "search_details": {
+      "category": "IT Jobs",
+      "contract_time": null,
+      "contract_type": null,
+      "created": "2026-12-06T08:00:00Z",
+      "keyword": "software engineering intern",
+      "where": null
+     },
+     "source": "Adzuna",
+     "title": "Duplicate Id Intern (relisted)"
+    },
+    {
+     "company": "Example Twin",
+     "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+     "job_url": "https://www.adzuna.example/land/ad/401",
+     "location": "Remote",
+     "search_details": {
+      "category": "IT Jobs",
+      "contract_time": null,
+      "contract_type": null,
+      "created": "2026-12-06T08:00:00Z",
+      "keyword": "software engineering intern",
+      "where": null
+     },
+     "source": "Adzuna",
+     "title": "Duplicate Id Intern"
+    }
+   ]
+  },
+  "empty": {
+   "live_discover_and_save": {
+    "ai_requests": 0,
+    "jobs_checked": 0,
+    "message": "Live internship discovery completed",
+    "saved_count": 0,
+    "saved_jobs": [],
+    "skipped_count": 0,
+    "skipped_jobs": [],
+    "status": 200
+   },
+   "live_preview": {
+    "jobs": [],
+    "message": "Live internships retrieved successfully",
+    "notes": [],
+    "search": {
+     "keyword": "software engineering intern",
+     "where": null
+    },
+    "status": 200,
+    "total_jobs": 0
+   },
+   "saved_after_discover": []
+  },
+  "http_401": {
+   "live_discover_and_save": {
+    "code": "job_search_error",
+    "status": 502
+   },
+   "live_preview": {
+    "code": "job_search_error",
+    "status": 502
+   },
+   "saved_after_discover": []
+  },
+  "http_403": {
+   "live_discover_and_save": {
+    "code": "job_search_error",
+    "status": 502
+   },
+   "live_preview": {
+    "code": "job_search_error",
+    "status": 502
+   },
+   "saved_after_discover": []
+  },
+  "http_429": {
+   "live_discover_and_save": {
+    "code": "job_search_error",
+    "status": 502
+   },
+   "live_preview": {
+    "code": "job_search_error",
+    "status": 502
+   },
+   "saved_after_discover": []
+  },
+  "http_500": {
+   "live_discover_and_save": {
+    "code": "job_search_error",
+    "status": 502
+   },
+   "live_preview": {
+    "code": "job_search_error",
+    "status": 502
+   },
+   "saved_after_discover": []
+  },
+  "http_503": {
+   "live_discover_and_save": {
+    "code": "job_search_error",
+    "status": 502
+   },
+   "live_preview": {
+    "code": "job_search_error",
+    "status": 502
+   },
+   "saved_after_discover": []
+  },
+  "invalid_json": {
+   "live_discover_and_save": {
+    "code": "job_search_error",
+    "status": 502
+   },
+   "live_preview": {
+    "code": "job_search_error",
+    "status": 502
+   },
+   "saved_after_discover": []
+  },
+  "invalid_values": {
+   "live_discover_and_save": {
+    "ai_requests": 0,
+    "jobs_checked": 8,
+    "message": "Live internship discovery completed",
+    "saved_count": 8,
+    "saved_jobs": [
+     {
+      "company": "Example A",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/301",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "good"
+      },
+      "location": "Remote",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Internship",
+       "posted_at": null,
+       "salary": null,
+       "work_arrangements": [
+        "Remote",
+        "Hybrid"
+       ]
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "not-a-date",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Bad Date Intern"
+     },
+     {
+      "company": "Example B",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/302",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "good"
+      },
+      "location": "Remote",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Internship",
+       "posted_at": "2026-12-06T08:00:00Z",
+       "salary": null,
+       "work_arrangements": [
+        "Remote",
+        "Hybrid"
+       ]
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-06T08:00:00Z",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Bad Salary Intern"
+     },
+     {
+      "company": "Example C",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "javascript:alert(1)",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "good"
+      },
+      "location": "Remote",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Internship",
+       "posted_at": "2026-12-07T08:00:00Z",
+       "salary": null,
+       "work_arrangements": [
+        "Remote",
+        "Hybrid"
+       ]
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-07T08:00:00Z",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Script Link Intern"
+     },
+     {
+      "company": "Example D",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "ftp://files.example/job",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "good"
+      },
+      "location": "Remote",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Internship",
+       "posted_at": "2026-12-08T08:00:00Z",
+       "salary": null,
+       "work_arrangements": [
+        "Remote",
+        "Hybrid"
+       ]
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-08T08:00:00Z",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "FTP Link Intern"
+     },
+     {
+      "company": "Example E",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://user:secret@jobs.example/ad/305",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "good"
+      },
+      "location": "Remote",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Internship",
+       "posted_at": "2026-12-09T08:00:00Z",
+       "salary": null,
+       "work_arrangements": [
+        "Remote",
+        "Hybrid"
+       ]
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-09T08:00:00Z",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Credential Link Intern"
+     },
+     {
+      "company": "Example F",
+      "description": "<b>Python</b> &amp; SQL\u0000 work\u0007 with <script>alert(1)</script> tests and Git reviews for the backend group in Baltimore every week.",
+      "job_url": "https://www.adzuna.example/land/ad/306",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "good"
+      },
+      "location": "Remote",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Internship",
+       "posted_at": "2026-12-01T08:00:00Z",
+       "salary": null,
+       "work_arrangements": [
+        "Remote"
+       ]
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-01T08:00:00Z",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Markup Intern"
+     },
+     {
+      "company": "Example G",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/307",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "good"
+      },
+      "location": "Remote",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": null,
+       "posted_at": "2026-12-02T08:00:00Z",
+       "salary": null,
+       "work_arrangements": [
+        "Remote",
+        "Hybrid"
+       ]
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-02T08:00:00Z",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+     },
+     {
+      "company": "Example H",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "/land/ad/308",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "good"
+      },
+      "location": "Remote",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Internship",
+       "posted_at": "2026-12-03T08:00:00Z",
+       "salary": null,
+       "work_arrangements": [
+        "Remote",
+        "Hybrid"
+       ]
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-03T08:00:00Z",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Relative Link Intern"
+     }
+    ],
+    "skipped_count": 0,
+    "skipped_jobs": [],
+    "status": 200
+   },
+   "live_preview": {
+    "jobs": [
+     {
+      "company": "Example A",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/301",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "good"
+      },
+      "location": "Remote",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Internship",
+       "posted_at": null,
+       "salary": null,
+       "work_arrangements": [
+        "Remote",
+        "Hybrid"
+       ]
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "not-a-date",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Bad Date Intern"
+     },
+     {
+      "company": "Example B",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/302",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "good"
+      },
+      "location": "Remote",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Internship",
+       "posted_at": "2026-12-06T08:00:00Z",
+       "salary": null,
+       "work_arrangements": [
+        "Remote",
+        "Hybrid"
+       ]
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-06T08:00:00Z",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Bad Salary Intern"
+     },
+     {
+      "company": "Example C",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "javascript:alert(1)",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "good"
+      },
+      "location": "Remote",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Internship",
+       "posted_at": "2026-12-07T08:00:00Z",
+       "salary": null,
+       "work_arrangements": [
+        "Remote",
+        "Hybrid"
+       ]
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-07T08:00:00Z",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Script Link Intern"
+     },
+     {
+      "company": "Example D",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "ftp://files.example/job",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "good"
+      },
+      "location": "Remote",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Internship",
+       "posted_at": "2026-12-08T08:00:00Z",
+       "salary": null,
+       "work_arrangements": [
+        "Remote",
+        "Hybrid"
+       ]
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-08T08:00:00Z",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "FTP Link Intern"
+     },
+     {
+      "company": "Example E",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://user:secret@jobs.example/ad/305",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "good"
+      },
+      "location": "Remote",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Internship",
+       "posted_at": "2026-12-09T08:00:00Z",
+       "salary": null,
+       "work_arrangements": [
+        "Remote",
+        "Hybrid"
+       ]
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-09T08:00:00Z",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Credential Link Intern"
+     },
+     {
+      "company": "Example F",
+      "description": "<b>Python</b> &amp; SQL\u0000 work\u0007 with <script>alert(1)</script> tests and Git reviews for the backend group in Baltimore every week.",
+      "job_url": "https://www.adzuna.example/land/ad/306",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "good"
+      },
+      "location": "Remote",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Internship",
+       "posted_at": "2026-12-01T08:00:00Z",
+       "salary": null,
+       "work_arrangements": [
+        "Remote"
+       ]
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-01T08:00:00Z",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Markup Intern"
+     },
+     {
+      "company": "Example G",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/307",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "good"
+      },
+      "location": "Remote",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": null,
+       "posted_at": "2026-12-02T08:00:00Z",
+       "salary": null,
+       "work_arrangements": [
+        "Remote",
+        "Hybrid"
+       ]
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-02T08:00:00Z",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+     },
+     {
+      "company": "Example H",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "/land/ad/308",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "good"
+      },
+      "location": "Remote",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Internship",
+       "posted_at": "2026-12-03T08:00:00Z",
+       "salary": null,
+       "work_arrangements": [
+        "Remote",
+        "Hybrid"
+       ]
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-03T08:00:00Z",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Relative Link Intern"
+     }
+    ],
+    "message": "Live internships retrieved successfully",
+    "notes": [],
+    "search": {
+     "keyword": "software engineering intern",
+     "where": null
+    },
+    "status": 200,
+    "total_jobs": 8
+   },
+   "saved_after_discover": [
+    {
+     "company": "Example H",
+     "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+     "job_url": "/land/ad/308",
+     "location": "Remote",
+     "search_details": {
+      "category": "IT Jobs",
+      "contract_time": null,
+      "contract_type": null,
+      "created": "2026-12-03T08:00:00Z",
+      "keyword": "software engineering intern",
+      "where": null
+     },
+     "source": "Adzuna",
+     "title": "Relative Link Intern"
+    },
+    {
+     "company": "Example G",
+     "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+     "job_url": "https://www.adzuna.example/land/ad/307",
+     "location": "Remote",
+     "search_details": {
+      "category": "IT Jobs",
+      "contract_time": null,
+      "contract_type": null,
+      "created": "2026-12-02T08:00:00Z",
+      "keyword": "software engineering intern",
+      "where": null
+     },
+     "source": "Adzuna",
+     "title": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+    },
+    {
+     "company": "Example F",
+     "description": "<b>Python</b> &amp; SQL\u0000 work\u0007 with <script>alert(1)</script> tests and Git reviews for the backend group in Baltimore every week.",
+     "job_url": "https://www.adzuna.example/land/ad/306",
+     "location": "Remote",
+     "search_details": {
+      "category": "IT Jobs",
+      "contract_time": null,
+      "contract_type": null,
+      "created": "2026-12-01T08:00:00Z",
+      "keyword": "software engineering intern",
+      "where": null
+     },
+     "source": "Adzuna",
+     "title": "Markup Intern"
+    },
+    {
+     "company": "Example E",
+     "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+     "job_url": "https://user:secret@jobs.example/ad/305",
+     "location": "Remote",
+     "search_details": {
+      "category": "IT Jobs",
+      "contract_time": null,
+      "contract_type": null,
+      "created": "2026-12-09T08:00:00Z",
+      "keyword": "software engineering intern",
+      "where": null
+     },
+     "source": "Adzuna",
+     "title": "Credential Link Intern"
+    },
+    {
+     "company": "Example D",
+     "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+     "job_url": "ftp://files.example/job",
+     "location": "Remote",
+     "search_details": {
+      "category": "IT Jobs",
+      "contract_time": null,
+      "contract_type": null,
+      "created": "2026-12-08T08:00:00Z",
+      "keyword": "software engineering intern",
+      "where": null
+     },
+     "source": "Adzuna",
+     "title": "FTP Link Intern"
+    },
+    {
+     "company": "Example C",
+     "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+     "job_url": "javascript:alert(1)",
+     "location": "Remote",
+     "search_details": {
+      "category": "IT Jobs",
+      "contract_time": null,
+      "contract_type": null,
+      "created": "2026-12-07T08:00:00Z",
+      "keyword": "software engineering intern",
+      "where": null
+     },
+     "source": "Adzuna",
+     "title": "Script Link Intern"
+    },
+    {
+     "company": "Example B",
+     "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+     "job_url": "https://www.adzuna.example/land/ad/302",
+     "location": "Remote",
+     "search_details": {
+      "category": "IT Jobs",
+      "contract_time": null,
+      "contract_type": null,
+      "created": "2026-12-06T08:00:00Z",
+      "keyword": "software engineering intern",
+      "where": null
+     },
+     "source": "Adzuna",
+     "title": "Bad Salary Intern"
+    },
+    {
+     "company": "Example A",
+     "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+     "job_url": "https://www.adzuna.example/land/ad/301",
+     "location": "Remote",
+     "search_details": {
+      "category": "IT Jobs",
+      "contract_time": null,
+      "contract_type": null,
+      "created": "not-a-date",
+      "keyword": "software engineering intern",
+      "where": null
+     },
+     "source": "Adzuna",
+     "title": "Bad Date Intern"
+    }
+   ]
+  },
+  "json_not_object": {
+   "live_discover_and_save": {
+    "code": "internal_error",
+    "status": 500
+   },
+   "live_preview": {
+    "code": "internal_error",
+    "status": 500
+   },
+   "saved_after_discover": []
+  },
+  "missing_fields": {
+   "live_discover_and_save": {
+    "ai_requests": 0,
+    "jobs_checked": 4,
+    "message": "Live internship discovery completed",
+    "saved_count": 4,
+    "saved_jobs": [
+     {
+      "company": "Unknown Company",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/101",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "good"
+      },
+      "location": "",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Internship",
+       "posted_at": null,
+       "salary": null,
+       "work_arrangements": [
+        "Hybrid"
+       ]
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": null,
+       "contract_time": null,
+       "contract_type": null,
+       "created": null,
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Platform Intern"
+     },
+     {
+      "company": "Example Co",
+      "description": "Analyze data with SQL and Python, build dashboards in Tableau and present findings to the product team every week.",
+      "job_url": "https://www.adzuna.example/land/ad/102",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "review"
+      },
+      "location": "",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": null,
+       "posted_at": null,
+       "salary": null,
+       "work_arrangements": []
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": null,
+       "contract_time": null,
+       "contract_type": null,
+       "created": null,
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Unknown Position"
+     },
+     {
+      "company": "Unknown Company",
+      "description": "",
+      "job_url": "https://www.adzuna.example/land/ad/103",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "insufficient"
+      },
+      "location": "",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Internship",
+       "posted_at": null,
+       "salary": null,
+       "work_arrangements": []
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": null,
+       "contract_time": null,
+       "contract_type": null,
+       "created": null,
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "QA Intern"
+     },
+     {
+      "company": "Example Bank",
+      "description": "Analyze data with SQL and Python, build dashboards in Tableau and present findings to the product team every week.",
+      "job_url": "https://www.adzuna.example/land/ad/105",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "review"
+      },
+      "location": "Remote",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Internship",
+       "posted_at": "2026-12-07T08:00:00Z",
+       "salary": {
+        "currency": "USD",
+        "max": null,
+        "min": 50000.0
+       },
+       "work_arrangements": [
+        "Remote"
+       ]
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-07T08:00:00Z",
+       "keyword": "software engineering intern",
+       "salary_max": null,
+       "salary_min": 50000.0,
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Analyst Intern"
+     }
+    ],
+    "skipped_count": 0,
+    "skipped_jobs": [],
+    "status": 200
+   },
+   "live_preview": {
+    "jobs": [
+     {
+      "company": "Unknown Company",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/101",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "good"
+      },
+      "location": "",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Internship",
+       "posted_at": null,
+       "salary": null,
+       "work_arrangements": [
+        "Hybrid"
+       ]
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": null,
+       "contract_time": null,
+       "contract_type": null,
+       "created": null,
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Platform Intern"
+     },
+     {
+      "company": "Example Co",
+      "description": "Analyze data with SQL and Python, build dashboards in Tableau and present findings to the product team every week.",
+      "job_url": "https://www.adzuna.example/land/ad/102",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "review"
+      },
+      "location": "",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": null,
+       "posted_at": null,
+       "salary": null,
+       "work_arrangements": []
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": null,
+       "contract_time": null,
+       "contract_type": null,
+       "created": null,
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Unknown Position"
+     },
+     {
+      "company": "Unknown Company",
+      "description": "",
+      "job_url": "https://www.adzuna.example/land/ad/103",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "insufficient"
+      },
+      "location": "",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Internship",
+       "posted_at": null,
+       "salary": null,
+       "work_arrangements": []
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": null,
+       "contract_time": null,
+       "contract_type": null,
+       "created": null,
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "QA Intern"
+     },
+     {
+      "company": "Example Data",
+      "description": "Analyze data with SQL and Python, build dashboards in Tableau and present findings to the product team every week.",
+      "job_url": "",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "review"
+      },
+      "location": "Remote",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Internship",
+       "posted_at": null,
+       "salary": null,
+       "work_arrangements": [
+        "Remote"
+       ]
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": null,
+       "contract_time": null,
+       "contract_type": null,
+       "created": null,
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Data Intern"
+     },
+     {
+      "company": "Example Bank",
+      "description": "Analyze data with SQL and Python, build dashboards in Tableau and present findings to the product team every week.",
+      "job_url": "https://www.adzuna.example/land/ad/105",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "review"
+      },
+      "location": "Remote",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Internship",
+       "posted_at": "2026-12-07T08:00:00Z",
+       "salary": {
+        "currency": "USD",
+        "max": null,
+        "min": 50000.0
+       },
+       "work_arrangements": [
+        "Remote"
+       ]
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-07T08:00:00Z",
+       "keyword": "software engineering intern",
+       "salary_max": null,
+       "salary_min": 50000.0,
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Analyst Intern"
+     }
+    ],
+    "message": "Live internships retrieved successfully",
+    "notes": [],
+    "search": {
+     "keyword": "software engineering intern",
+     "where": null
+    },
+    "status": 200,
+    "total_jobs": 5
+   },
+   "saved_after_discover": [
+    {
+     "company": "Example Bank",
+     "description": "Analyze data with SQL and Python, build dashboards in Tableau and present findings to the product team every week.",
+     "job_url": "https://www.adzuna.example/land/ad/105",
+     "location": "Remote",
+     "search_details": {
+      "category": "IT Jobs",
+      "contract_time": null,
+      "contract_type": null,
+      "created": "2026-12-07T08:00:00Z",
+      "keyword": "software engineering intern",
+      "salary_max": null,
+      "salary_min": 50000.0,
+      "where": null
+     },
+     "source": "Adzuna",
+     "title": "Analyst Intern"
+    },
+    {
+     "company": "Unknown Company",
+     "description": "",
+     "job_url": "https://www.adzuna.example/land/ad/103",
+     "location": "",
+     "search_details": {
+      "category": null,
+      "contract_time": null,
+      "contract_type": null,
+      "created": null,
+      "keyword": "software engineering intern",
+      "where": null
+     },
+     "source": "Adzuna",
+     "title": "QA Intern"
+    },
+    {
+     "company": "Example Co",
+     "description": "Analyze data with SQL and Python, build dashboards in Tableau and present findings to the product team every week.",
+     "job_url": "https://www.adzuna.example/land/ad/102",
+     "location": "",
+     "search_details": {
+      "category": null,
+      "contract_time": null,
+      "contract_type": null,
+      "created": null,
+      "keyword": "software engineering intern",
+      "where": null
+     },
+     "source": "Adzuna",
+     "title": "Unknown Position"
+    },
+    {
+     "company": "Unknown Company",
+     "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+     "job_url": "https://www.adzuna.example/land/ad/101",
+     "location": "",
+     "search_details": {
+      "category": null,
+      "contract_time": null,
+      "contract_type": null,
+      "created": null,
+      "keyword": "software engineering intern",
+      "where": null
+     },
+     "source": "Adzuna",
+     "title": "Platform Intern"
+    }
+   ]
+  },
+  "no_results_key": {
+   "live_discover_and_save": {
+    "ai_requests": 0,
+    "jobs_checked": 0,
+    "message": "Live internship discovery completed",
+    "saved_count": 0,
+    "saved_jobs": [],
+    "skipped_count": 0,
+    "skipped_jobs": [],
+    "status": 200
+   },
+   "live_preview": {
+    "jobs": [],
+    "message": "Live internships retrieved successfully",
+    "notes": [],
+    "search": {
+     "keyword": "software engineering intern",
+     "where": null
+    },
+    "status": 200,
+    "total_jobs": 0
+   },
+   "saved_after_discover": []
+  },
+  "non_dict_items": {
+   "live_discover_and_save": {
+    "code": "internal_error",
+    "status": 500
+   },
+   "live_preview": {
+    "code": "internal_error",
+    "status": 500
+   },
+   "saved_after_discover": []
+  },
+  "normal_four_searches": {
+   "live_discover_and_save": {
+    "ai_requests": 0,
+    "jobs_checked": 4,
+    "message": "Live internship discovery completed",
+    "saved_count": 4,
+    "saved_jobs": [
+     {
+      "company": "Example Health",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/1?se=a&v=1",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "good"
+      },
+      "location": "Baltimore, Maryland",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Internship",
+       "posted_at": "2026-12-02T08:00:00Z",
+       "salary": {
+        "currency": "USD",
+        "max": 45000.0,
+        "min": 40000.0
+       },
+       "work_arrangements": [
+        "Hybrid"
+       ]
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": "full_time",
+       "contract_type": null,
+       "created": "2026-12-02T08:00:00Z",
+       "keyword": "software engineering intern",
+       "salary_max": 45000.0,
+       "salary_min": 40000.0,
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Backend Engineer Intern"
+     },
+     {
+      "company": "Example Retail",
+      "description": "Analyze data with SQL and Python, build dashboards in Tableau and present findings to the product team every week.",
+      "job_url": "https://www.adzuna.example/land/ad/2",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "limited"
+      },
+      "location": "Towson, Maryland",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Internship",
+       "posted_at": "2026-12-03T08:00:00Z",
+       "salary": null,
+       "work_arrangements": []
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": "permanent",
+       "created": "2026-12-03T08:00:00Z",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Data Analyst Intern"
+     },
+     {
+      "company": "Example Clinic",
+      "description": "Help desk support for 900 staff: reset passwords in Active Directory, image laptops and document fixes in the ticket system. On-site position.",
+      "job_url": "https://www.adzuna.example/land/ad/3",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "limited"
+      },
+      "location": "Remote",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Part-time",
+       "posted_at": "2026-12-04T08:00:00Z",
+       "salary": null,
+       "work_arrangements": [
+        "Remote",
+        "Onsite"
+       ]
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": "part_time",
+       "contract_type": null,
+       "created": "2026-12-04T08:00:00Z",
+       "keyword": "AI intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "IT Support Technician"
+     },
+     {
+      "company": "Example Labs",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/4",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "good"
+      },
+      "location": "Columbia, Maryland",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Internship",
+       "posted_at": "2026-12-05T08:00:00Z",
+       "salary": null,
+       "work_arrangements": [
+        "Hybrid"
+       ]
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-05T08:00:00Z",
+       "keyword": "machine learning intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Software Engineering Intern"
+     }
+    ],
+    "skipped_count": 0,
+    "skipped_jobs": [],
+    "status": 200
+   },
+   "live_preview": {
+    "jobs": [
+     {
+      "company": "Example Health",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/1?se=a&v=1",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "good"
+      },
+      "location": "Baltimore, Maryland",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Internship",
+       "posted_at": "2026-12-02T08:00:00Z",
+       "salary": {
+        "currency": "USD",
+        "max": 45000.0,
+        "min": 40000.0
+       },
+       "work_arrangements": [
+        "Hybrid"
+       ]
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": "full_time",
+       "contract_type": null,
+       "created": "2026-12-02T08:00:00Z",
+       "keyword": "software engineering intern",
+       "salary_max": 45000.0,
+       "salary_min": 40000.0,
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Backend Engineer Intern"
+     },
+     {
+      "company": "Example Retail",
+      "description": "Analyze data with SQL and Python, build dashboards in Tableau and present findings to the product team every week.",
+      "job_url": "https://www.adzuna.example/land/ad/2",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "limited"
+      },
+      "location": "Towson, Maryland",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Internship",
+       "posted_at": "2026-12-03T08:00:00Z",
+       "salary": null,
+       "work_arrangements": []
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": "permanent",
+       "created": "2026-12-03T08:00:00Z",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Data Analyst Intern"
+     }
+    ],
+    "message": "Live internships retrieved successfully",
+    "notes": [],
+    "search": {
+     "keyword": "software engineering intern",
+     "where": null
+    },
+    "status": 200,
+    "total_jobs": 2
+   },
+   "saved_after_discover": [
+    {
+     "company": "Example Labs",
+     "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+     "job_url": "https://www.adzuna.example/land/ad/4",
+     "location": "Columbia, Maryland",
+     "search_details": {
+      "category": "IT Jobs",
+      "contract_time": null,
+      "contract_type": null,
+      "created": "2026-12-05T08:00:00Z",
+      "keyword": "machine learning intern",
+      "where": null
+     },
+     "source": "Adzuna",
+     "title": "Software Engineering Intern"
+    },
+    {
+     "company": "Example Clinic",
+     "description": "Help desk support for 900 staff: reset passwords in Active Directory, image laptops and document fixes in the ticket system. On-site position.",
+     "job_url": "https://www.adzuna.example/land/ad/3",
+     "location": "Remote",
+     "search_details": {
+      "category": "IT Jobs",
+      "contract_time": "part_time",
+      "contract_type": null,
+      "created": "2026-12-04T08:00:00Z",
+      "keyword": "AI intern",
+      "where": null
+     },
+     "source": "Adzuna",
+     "title": "IT Support Technician"
+    },
+    {
+     "company": "Example Retail",
+     "description": "Analyze data with SQL and Python, build dashboards in Tableau and present findings to the product team every week.",
+     "job_url": "https://www.adzuna.example/land/ad/2",
+     "location": "Towson, Maryland",
+     "search_details": {
+      "category": "IT Jobs",
+      "contract_time": null,
+      "contract_type": "permanent",
+      "created": "2026-12-03T08:00:00Z",
+      "keyword": "software engineering intern",
+      "where": null
+     },
+     "source": "Adzuna",
+     "title": "Data Analyst Intern"
+    },
+    {
+     "company": "Example Health",
+     "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+     "job_url": "https://www.adzuna.example/land/ad/1?se=a&v=1",
+     "location": "Baltimore, Maryland",
+     "search_details": {
+      "category": "IT Jobs",
+      "contract_time": "full_time",
+      "contract_type": null,
+      "created": "2026-12-02T08:00:00Z",
+      "keyword": "software engineering intern",
+      "salary_max": 45000.0,
+      "salary_min": 40000.0,
+      "where": null
+     },
+     "source": "Adzuna",
+     "title": "Backend Engineer Intern"
+    }
+   ]
+  },
+  "normal_one_search": {
+   "live_discover_and_save": {
+    "ai_requests": 0,
+    "jobs_checked": 4,
+    "message": "Live internship discovery completed",
+    "saved_count": 4,
+    "saved_jobs": [
+     {
+      "company": "Example Health",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/1?se=a&v=1",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "good"
+      },
+      "location": "Baltimore, Maryland",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Internship",
+       "posted_at": "2026-12-02T08:00:00Z",
+       "salary": {
+        "currency": "USD",
+        "max": 45000.0,
+        "min": 40000.0
+       },
+       "work_arrangements": [
+        "Hybrid"
+       ]
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": "full_time",
+       "contract_type": null,
+       "created": "2026-12-02T08:00:00Z",
+       "keyword": "software engineering intern",
+       "salary_max": 45000.0,
+       "salary_min": 40000.0,
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Backend Engineer Intern"
+     },
+     {
+      "company": "Example Retail",
+      "description": "Analyze data with SQL and Python, build dashboards in Tableau and present findings to the product team every week.",
+      "job_url": "https://www.adzuna.example/land/ad/2",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "limited"
+      },
+      "location": "Towson, Maryland",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Internship",
+       "posted_at": "2026-12-03T08:00:00Z",
+       "salary": null,
+       "work_arrangements": []
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": "permanent",
+       "created": "2026-12-03T08:00:00Z",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Data Analyst Intern"
+     },
+     {
+      "company": "Example Clinic",
+      "description": "Help desk support for 900 staff: reset passwords in Active Directory, image laptops and document fixes in the ticket system. On-site position.",
+      "job_url": "https://www.adzuna.example/land/ad/3",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "limited"
+      },
+      "location": "Remote",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Part-time",
+       "posted_at": "2026-12-04T08:00:00Z",
+       "salary": null,
+       "work_arrangements": [
+        "Remote",
+        "Onsite"
+       ]
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": "part_time",
+       "contract_type": null,
+       "created": "2026-12-04T08:00:00Z",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "IT Support Technician"
+     },
+     {
+      "company": "Example Labs",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/4",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "good"
+      },
+      "location": "Columbia, Maryland",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Internship",
+       "posted_at": "2026-12-05T08:00:00Z",
+       "salary": null,
+       "work_arrangements": [
+        "Hybrid"
+       ]
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-05T08:00:00Z",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Software Engineering Intern"
+     }
+    ],
+    "skipped_count": 0,
+    "skipped_jobs": [],
+    "status": 200
+   },
+   "live_preview": {
+    "jobs": [
+     {
+      "company": "Example Health",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/1?se=a&v=1",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "good"
+      },
+      "location": "Baltimore, Maryland",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Internship",
+       "posted_at": "2026-12-02T08:00:00Z",
+       "salary": {
+        "currency": "USD",
+        "max": 45000.0,
+        "min": 40000.0
+       },
+       "work_arrangements": [
+        "Hybrid"
+       ]
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": "full_time",
+       "contract_type": null,
+       "created": "2026-12-02T08:00:00Z",
+       "keyword": "software engineering intern",
+       "salary_max": 45000.0,
+       "salary_min": 40000.0,
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Backend Engineer Intern"
+     },
+     {
+      "company": "Example Retail",
+      "description": "Analyze data with SQL and Python, build dashboards in Tableau and present findings to the product team every week.",
+      "job_url": "https://www.adzuna.example/land/ad/2",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "limited"
+      },
+      "location": "Towson, Maryland",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Internship",
+       "posted_at": "2026-12-03T08:00:00Z",
+       "salary": null,
+       "work_arrangements": []
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": "permanent",
+       "created": "2026-12-03T08:00:00Z",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Data Analyst Intern"
+     },
+     {
+      "company": "Example Clinic",
+      "description": "Help desk support for 900 staff: reset passwords in Active Directory, image laptops and document fixes in the ticket system. On-site position.",
+      "job_url": "https://www.adzuna.example/land/ad/3",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "limited"
+      },
+      "location": "Remote",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Part-time",
+       "posted_at": "2026-12-04T08:00:00Z",
+       "salary": null,
+       "work_arrangements": [
+        "Remote",
+        "Onsite"
+       ]
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": "part_time",
+       "contract_type": null,
+       "created": "2026-12-04T08:00:00Z",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "IT Support Technician"
+     },
+     {
+      "company": "Example Labs",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/4",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "good"
+      },
+      "location": "Columbia, Maryland",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Internship",
+       "posted_at": "2026-12-05T08:00:00Z",
+       "salary": null,
+       "work_arrangements": [
+        "Hybrid"
+       ]
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-05T08:00:00Z",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Software Engineering Intern"
+     }
+    ],
+    "message": "Live internships retrieved successfully",
+    "notes": [],
+    "search": {
+     "keyword": "software engineering intern",
+     "where": null
+    },
+    "status": 200,
+    "total_jobs": 4
+   },
+   "saved_after_discover": [
+    {
+     "company": "Example Labs",
+     "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+     "job_url": "https://www.adzuna.example/land/ad/4",
+     "location": "Columbia, Maryland",
+     "search_details": {
+      "category": "IT Jobs",
+      "contract_time": null,
+      "contract_type": null,
+      "created": "2026-12-05T08:00:00Z",
+      "keyword": "software engineering intern",
+      "where": null
+     },
+     "source": "Adzuna",
+     "title": "Software Engineering Intern"
+    },
+    {
+     "company": "Example Clinic",
+     "description": "Help desk support for 900 staff: reset passwords in Active Directory, image laptops and document fixes in the ticket system. On-site position.",
+     "job_url": "https://www.adzuna.example/land/ad/3",
+     "location": "Remote",
+     "search_details": {
+      "category": "IT Jobs",
+      "contract_time": "part_time",
+      "contract_type": null,
+      "created": "2026-12-04T08:00:00Z",
+      "keyword": "software engineering intern",
+      "where": null
+     },
+     "source": "Adzuna",
+     "title": "IT Support Technician"
+    },
+    {
+     "company": "Example Retail",
+     "description": "Analyze data with SQL and Python, build dashboards in Tableau and present findings to the product team every week.",
+     "job_url": "https://www.adzuna.example/land/ad/2",
+     "location": "Towson, Maryland",
+     "search_details": {
+      "category": "IT Jobs",
+      "contract_time": null,
+      "contract_type": "permanent",
+      "created": "2026-12-03T08:00:00Z",
+      "keyword": "software engineering intern",
+      "where": null
+     },
+     "source": "Adzuna",
+     "title": "Data Analyst Intern"
+    },
+    {
+     "company": "Example Health",
+     "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+     "job_url": "https://www.adzuna.example/land/ad/1?se=a&v=1",
+     "location": "Baltimore, Maryland",
+     "search_details": {
+      "category": "IT Jobs",
+      "contract_time": "full_time",
+      "contract_type": null,
+      "created": "2026-12-02T08:00:00Z",
+      "keyword": "software engineering intern",
+      "salary_max": 45000.0,
+      "salary_min": 40000.0,
+      "where": null
+     },
+     "source": "Adzuna",
+     "title": "Backend Engineer Intern"
+    }
+   ]
+  },
+  "null_fields": {
+   "live_discover_and_save": {
+    "code": "internal_error",
+    "status": 500
+   },
+   "live_preview": {
+    "jobs": [
+     {
+      "company": "Example Null",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/201",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "good"
+      },
+      "location": "Remote",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": null,
+       "posted_at": null,
+       "salary": null,
+       "work_arrangements": [
+        "Remote",
+        "Hybrid"
+       ]
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": null,
+       "contract_time": null,
+       "contract_type": null,
+       "created": null,
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": null
+     },
+     {
+      "company": "Unknown Company",
+      "description": null,
+      "job_url": null,
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "insufficient"
+      },
+      "location": "",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Internship",
+       "posted_at": null,
+       "salary": null,
+       "work_arrangements": []
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": null,
+       "contract_time": null,
+       "contract_type": null,
+       "created": null,
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Null Company Intern"
+     }
+    ],
+    "message": "Live internships retrieved successfully",
+    "notes": [],
+    "search": {
+     "keyword": "software engineering intern",
+     "where": null
+    },
+    "status": 200,
+    "total_jobs": 2
+   },
+   "saved_after_discover": []
+  },
+  "results_not_list": {
+   "live_discover_and_save": {
+    "code": "internal_error",
+    "status": 500
+   },
+   "live_preview": {
+    "code": "internal_error",
+    "status": 500
+   },
+   "saved_after_discover": []
+  },
+  "second_search_fails": {
+   "live_discover_and_save": {
+    "code": "job_search_error",
+    "status": 502
+   },
+   "live_preview": {
+    "jobs": [
+     {
+      "company": "Example Health",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/1?se=a&v=1",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "good"
+      },
+      "location": "Baltimore, Maryland",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Internship",
+       "posted_at": "2026-12-02T08:00:00Z",
+       "salary": {
+        "currency": "USD",
+        "max": 45000.0,
+        "min": 40000.0
+       },
+       "work_arrangements": [
+        "Hybrid"
+       ]
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": "full_time",
+       "contract_type": null,
+       "created": "2026-12-02T08:00:00Z",
+       "keyword": "software engineering intern",
+       "salary_max": 45000.0,
+       "salary_min": 40000.0,
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Backend Engineer Intern"
+     },
+     {
+      "company": "Example Retail",
+      "description": "Analyze data with SQL and Python, build dashboards in Tableau and present findings to the product team every week.",
+      "job_url": "https://www.adzuna.example/land/ad/2",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "limited"
+      },
+      "location": "Towson, Maryland",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Internship",
+       "posted_at": "2026-12-03T08:00:00Z",
+       "salary": null,
+       "work_arrangements": []
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": "permanent",
+       "created": "2026-12-03T08:00:00Z",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Data Analyst Intern"
+     }
+    ],
+    "message": "Live internships retrieved successfully",
+    "notes": [],
+    "search": {
+     "keyword": "software engineering intern",
+     "where": null
+    },
+    "status": 200,
+    "total_jobs": 2
+   },
+   "saved_after_discover": []
+  },
+  "third_search_times_out": {
+   "live_discover_and_save": {
+    "code": "job_search_error",
+    "status": 502
+   },
+   "live_preview": {
+    "jobs": [
+     {
+      "company": "Example Health",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/1?se=a&v=1",
+      "local_match": {
+       "conflicts": null,
+       "filtered": false,
+       "label": "good"
+      },
+      "location": "Baltimore, Maryland",
+      "posting_facts": {
+       "description_is_partial": true,
+       "employment_type": "Internship",
+       "posted_at": "2026-12-02T08:00:00Z",
+       "salary": {
+        "currency": "USD",
+        "max": 45000.0,
+        "min": 40000.0
+       },
+       "work_arrangements": [
+        "Hybrid"
+       ]
+      },
+      "preference_fit": {
+       "employment_type": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "industry": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "job_title": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "location": {
+        "detail": "",
+        "status": "not_set"
+       },
+       "work_arrangement": {
+        "detail": "",
+        "status": "not_set"
+       }
+      },
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": "full_time",
+       "contract_type": null,
+       "created": "2026-12-02T08:00:00Z",
+       "keyword": "software engineering intern",
+       "salary_max": 45000.0,
+       "salary_min": 40000.0,
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Backend Engineer Intern"
+     }
+    ],
+    "message": "Live internships retrieved successfully",
+    "notes": [],
+    "search": {
+     "keyword": "software engineering intern",
+     "where": null
+    },
+    "status": 200,
+    "total_jobs": 1
+   },
+   "saved_after_discover": []
+  },
+  "timeout": {
+   "live_discover_and_save": {
+    "code": "job_search_error",
+    "status": 502
+   },
+   "live_preview": {
+    "code": "job_search_error",
+    "status": 502
+   },
+   "saved_after_discover": []
+  }
+ },
+ "functions": {
+  "connection_error": {
+   "multiple_default_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "software engineering intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "code": null,
+    "raised": "ConnectionError",
+    "status": null
+   },
+   "multiple_preferences_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "Backend Engineer intern",
+       "where": "Baltimore, MD"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "code": null,
+    "raised": "ConnectionError",
+    "status": null
+   },
+   "search_internships": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 10,
+       "what": "backend intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "code": null,
+    "raised": "ConnectionError",
+    "status": null
+   }
+  },
+  "duplicate_ids": {
+   "multiple_default_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "software engineering intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     },
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "AI intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     },
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "machine learning intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     },
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "generative AI intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "jobs": [
+     {
+      "company": "Example Twin",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/401",
+      "location": "Remote",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-06T08:00:00Z",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "search_keyword": "software engineering intern",
+      "source": "Adzuna",
+      "title": "Duplicate Id Intern"
+     },
+     {
+      "company": "Example Twin",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/401-relisted",
+      "location": "Remote",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-06T08:00:00Z",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "search_keyword": "software engineering intern",
+      "source": "Adzuna",
+      "title": "Duplicate Id Intern (relisted)"
+     }
+    ]
+   },
+   "multiple_preferences_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "Backend Engineer intern",
+       "where": "Baltimore, MD"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     },
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "Backend Engineer intern remote"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "jobs": [
+     {
+      "company": "Example Twin",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/401",
+      "location": "Remote",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-06T08:00:00Z",
+       "keyword": "Backend Engineer intern",
+       "where": "Baltimore, MD"
+      },
+      "search_keyword": "Backend Engineer intern",
+      "source": "Adzuna",
+      "title": "Duplicate Id Intern"
+     },
+     {
+      "company": "Example Twin",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/401-relisted",
+      "location": "Remote",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-06T08:00:00Z",
+       "keyword": "Backend Engineer intern",
+       "where": "Baltimore, MD"
+      },
+      "search_keyword": "Backend Engineer intern",
+      "source": "Adzuna",
+      "title": "Duplicate Id Intern (relisted)"
+     }
+    ]
+   },
+   "search_internships": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 10,
+       "what": "backend intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "jobs": [
+     {
+      "company": "Example Twin",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/401",
+      "location": "Remote",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-06T08:00:00Z",
+       "keyword": "backend intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Duplicate Id Intern"
+     },
+     {
+      "company": "Example Twin",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/401-relisted",
+      "location": "Remote",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-06T08:00:00Z",
+       "keyword": "backend intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Duplicate Id Intern (relisted)"
+     }
+    ]
+   }
+  },
+  "empty": {
+   "multiple_default_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "software engineering intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     },
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "AI intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     },
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "machine learning intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     },
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "generative AI intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "jobs": []
+   },
+   "multiple_preferences_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "Backend Engineer intern",
+       "where": "Baltimore, MD"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     },
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "Backend Engineer intern remote"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "jobs": []
+   },
+   "search_internships": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 10,
+       "what": "backend intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "jobs": []
+   }
+  },
+  "http_401": {
+   "multiple_default_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "software engineering intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "code": null,
+    "raised": "HTTPError",
+    "status": null
+   },
+   "multiple_preferences_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "Backend Engineer intern",
+       "where": "Baltimore, MD"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "code": null,
+    "raised": "HTTPError",
+    "status": null
+   },
+   "search_internships": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 10,
+       "what": "backend intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "code": null,
+    "raised": "HTTPError",
+    "status": null
+   }
+  },
+  "http_403": {
+   "multiple_default_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "software engineering intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "code": null,
+    "raised": "HTTPError",
+    "status": null
+   },
+   "multiple_preferences_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "Backend Engineer intern",
+       "where": "Baltimore, MD"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "code": null,
+    "raised": "HTTPError",
+    "status": null
+   },
+   "search_internships": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 10,
+       "what": "backend intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "code": null,
+    "raised": "HTTPError",
+    "status": null
+   }
+  },
+  "http_429": {
+   "multiple_default_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "software engineering intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "code": null,
+    "raised": "HTTPError",
+    "status": null
+   },
+   "multiple_preferences_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "Backend Engineer intern",
+       "where": "Baltimore, MD"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "code": null,
+    "raised": "HTTPError",
+    "status": null
+   },
+   "search_internships": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 10,
+       "what": "backend intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "code": null,
+    "raised": "HTTPError",
+    "status": null
+   }
+  },
+  "http_500": {
+   "multiple_default_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "software engineering intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "code": null,
+    "raised": "HTTPError",
+    "status": null
+   },
+   "multiple_preferences_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "Backend Engineer intern",
+       "where": "Baltimore, MD"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "code": null,
+    "raised": "HTTPError",
+    "status": null
+   },
+   "search_internships": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 10,
+       "what": "backend intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "code": null,
+    "raised": "HTTPError",
+    "status": null
+   }
+  },
+  "http_503": {
+   "multiple_default_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "software engineering intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "code": null,
+    "raised": "HTTPError",
+    "status": null
+   },
+   "multiple_preferences_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "Backend Engineer intern",
+       "where": "Baltimore, MD"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "code": null,
+    "raised": "HTTPError",
+    "status": null
+   },
+   "search_internships": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 10,
+       "what": "backend intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "code": null,
+    "raised": "HTTPError",
+    "status": null
+   }
+  },
+  "invalid_json": {
+   "multiple_default_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "software engineering intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "code": null,
+    "raised": "JSONDecodeError",
+    "status": null
+   },
+   "multiple_preferences_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "Backend Engineer intern",
+       "where": "Baltimore, MD"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "code": null,
+    "raised": "JSONDecodeError",
+    "status": null
+   },
+   "search_internships": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 10,
+       "what": "backend intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "code": null,
+    "raised": "JSONDecodeError",
+    "status": null
+   }
+  },
+  "invalid_values": {
+   "multiple_default_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "software engineering intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     },
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "AI intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     },
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "machine learning intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     },
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "generative AI intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "jobs": [
+     {
+      "company": "Example A",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/301",
+      "location": "Remote",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "not-a-date",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "search_keyword": "software engineering intern",
+      "source": "Adzuna",
+      "title": "Bad Date Intern"
+     },
+     {
+      "company": "Example B",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/302",
+      "location": "Remote",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-06T08:00:00Z",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "search_keyword": "software engineering intern",
+      "source": "Adzuna",
+      "title": "Bad Salary Intern"
+     },
+     {
+      "company": "Example C",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "javascript:alert(1)",
+      "location": "Remote",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-07T08:00:00Z",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "search_keyword": "software engineering intern",
+      "source": "Adzuna",
+      "title": "Script Link Intern"
+     },
+     {
+      "company": "Example D",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "ftp://files.example/job",
+      "location": "Remote",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-08T08:00:00Z",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "search_keyword": "software engineering intern",
+      "source": "Adzuna",
+      "title": "FTP Link Intern"
+     },
+     {
+      "company": "Example E",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://user:secret@jobs.example/ad/305",
+      "location": "Remote",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-09T08:00:00Z",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "search_keyword": "software engineering intern",
+      "source": "Adzuna",
+      "title": "Credential Link Intern"
+     },
+     {
+      "company": "Example F",
+      "description": "<b>Python</b> &amp; SQL\u0000 work\u0007 with <script>alert(1)</script> tests and Git reviews for the backend group in Baltimore every week.",
+      "job_url": "https://www.adzuna.example/land/ad/306",
+      "location": "Remote",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-01T08:00:00Z",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "search_keyword": "software engineering intern",
+      "source": "Adzuna",
+      "title": "Markup Intern"
+     },
+     {
+      "company": "Example G",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/307",
+      "location": "Remote",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-02T08:00:00Z",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "search_keyword": "software engineering intern",
+      "source": "Adzuna",
+      "title": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+     },
+     {
+      "company": "Example H",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "/land/ad/308",
+      "location": "Remote",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-03T08:00:00Z",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "search_keyword": "software engineering intern",
+      "source": "Adzuna",
+      "title": "Relative Link Intern"
+     }
+    ]
+   },
+   "multiple_preferences_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "Backend Engineer intern",
+       "where": "Baltimore, MD"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     },
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "Backend Engineer intern remote"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "jobs": [
+     {
+      "company": "Example A",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/301",
+      "location": "Remote",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "not-a-date",
+       "keyword": "Backend Engineer intern",
+       "where": "Baltimore, MD"
+      },
+      "search_keyword": "Backend Engineer intern",
+      "source": "Adzuna",
+      "title": "Bad Date Intern"
+     },
+     {
+      "company": "Example B",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/302",
+      "location": "Remote",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-06T08:00:00Z",
+       "keyword": "Backend Engineer intern",
+       "where": "Baltimore, MD"
+      },
+      "search_keyword": "Backend Engineer intern",
+      "source": "Adzuna",
+      "title": "Bad Salary Intern"
+     },
+     {
+      "company": "Example C",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "javascript:alert(1)",
+      "location": "Remote",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-07T08:00:00Z",
+       "keyword": "Backend Engineer intern",
+       "where": "Baltimore, MD"
+      },
+      "search_keyword": "Backend Engineer intern",
+      "source": "Adzuna",
+      "title": "Script Link Intern"
+     },
+     {
+      "company": "Example D",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "ftp://files.example/job",
+      "location": "Remote",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-08T08:00:00Z",
+       "keyword": "Backend Engineer intern",
+       "where": "Baltimore, MD"
+      },
+      "search_keyword": "Backend Engineer intern",
+      "source": "Adzuna",
+      "title": "FTP Link Intern"
+     },
+     {
+      "company": "Example E",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://user:secret@jobs.example/ad/305",
+      "location": "Remote",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-09T08:00:00Z",
+       "keyword": "Backend Engineer intern",
+       "where": "Baltimore, MD"
+      },
+      "search_keyword": "Backend Engineer intern",
+      "source": "Adzuna",
+      "title": "Credential Link Intern"
+     },
+     {
+      "company": "Example F",
+      "description": "<b>Python</b> &amp; SQL\u0000 work\u0007 with <script>alert(1)</script> tests and Git reviews for the backend group in Baltimore every week.",
+      "job_url": "https://www.adzuna.example/land/ad/306",
+      "location": "Remote",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-01T08:00:00Z",
+       "keyword": "Backend Engineer intern",
+       "where": "Baltimore, MD"
+      },
+      "search_keyword": "Backend Engineer intern",
+      "source": "Adzuna",
+      "title": "Markup Intern"
+     },
+     {
+      "company": "Example G",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/307",
+      "location": "Remote",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-02T08:00:00Z",
+       "keyword": "Backend Engineer intern",
+       "where": "Baltimore, MD"
+      },
+      "search_keyword": "Backend Engineer intern",
+      "source": "Adzuna",
+      "title": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+     },
+     {
+      "company": "Example H",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "/land/ad/308",
+      "location": "Remote",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-03T08:00:00Z",
+       "keyword": "Backend Engineer intern",
+       "where": "Baltimore, MD"
+      },
+      "search_keyword": "Backend Engineer intern",
+      "source": "Adzuna",
+      "title": "Relative Link Intern"
+     }
+    ]
+   },
+   "search_internships": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 10,
+       "what": "backend intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "jobs": [
+     {
+      "company": "Example A",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/301",
+      "location": "Remote",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "not-a-date",
+       "keyword": "backend intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Bad Date Intern"
+     },
+     {
+      "company": "Example B",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/302",
+      "location": "Remote",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-06T08:00:00Z",
+       "keyword": "backend intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Bad Salary Intern"
+     },
+     {
+      "company": "Example C",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "javascript:alert(1)",
+      "location": "Remote",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-07T08:00:00Z",
+       "keyword": "backend intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Script Link Intern"
+     },
+     {
+      "company": "Example D",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "ftp://files.example/job",
+      "location": "Remote",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-08T08:00:00Z",
+       "keyword": "backend intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "FTP Link Intern"
+     },
+     {
+      "company": "Example E",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://user:secret@jobs.example/ad/305",
+      "location": "Remote",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-09T08:00:00Z",
+       "keyword": "backend intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Credential Link Intern"
+     },
+     {
+      "company": "Example F",
+      "description": "<b>Python</b> &amp; SQL\u0000 work\u0007 with <script>alert(1)</script> tests and Git reviews for the backend group in Baltimore every week.",
+      "job_url": "https://www.adzuna.example/land/ad/306",
+      "location": "Remote",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-01T08:00:00Z",
+       "keyword": "backend intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Markup Intern"
+     },
+     {
+      "company": "Example G",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/307",
+      "location": "Remote",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-02T08:00:00Z",
+       "keyword": "backend intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+     },
+     {
+      "company": "Example H",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "/land/ad/308",
+      "location": "Remote",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-03T08:00:00Z",
+       "keyword": "backend intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Relative Link Intern"
+     }
+    ]
+   }
+  },
+  "json_not_object": {
+   "multiple_default_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "software engineering intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "code": null,
+    "raised": "AttributeError",
+    "status": null
+   },
+   "multiple_preferences_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "Backend Engineer intern",
+       "where": "Baltimore, MD"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "code": null,
+    "raised": "AttributeError",
+    "status": null
+   },
+   "search_internships": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 10,
+       "what": "backend intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "code": null,
+    "raised": "AttributeError",
+    "status": null
+   }
+  },
+  "missing_fields": {
+   "multiple_default_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "software engineering intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     },
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "AI intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     },
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "machine learning intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     },
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "generative AI intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "jobs": [
+     {
+      "company": "Unknown Company",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/101",
+      "location": "",
+      "search_details": {
+       "category": null,
+       "contract_time": null,
+       "contract_type": null,
+       "created": null,
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "search_keyword": "software engineering intern",
+      "source": "Adzuna",
+      "title": "Platform Intern"
+     },
+     {
+      "company": "Example Co",
+      "description": "Analyze data with SQL and Python, build dashboards in Tableau and present findings to the product team every week.",
+      "job_url": "https://www.adzuna.example/land/ad/102",
+      "location": "",
+      "search_details": {
+       "category": null,
+       "contract_time": null,
+       "contract_type": null,
+       "created": null,
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "search_keyword": "software engineering intern",
+      "source": "Adzuna",
+      "title": "Unknown Position"
+     },
+     {
+      "company": "Unknown Company",
+      "description": "",
+      "job_url": "https://www.adzuna.example/land/ad/103",
+      "location": "",
+      "search_details": {
+       "category": null,
+       "contract_time": null,
+       "contract_type": null,
+       "created": null,
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "search_keyword": "software engineering intern",
+      "source": "Adzuna",
+      "title": "QA Intern"
+     },
+     {
+      "company": "Example Bank",
+      "description": "Analyze data with SQL and Python, build dashboards in Tableau and present findings to the product team every week.",
+      "job_url": "https://www.adzuna.example/land/ad/105",
+      "location": "Remote",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-07T08:00:00Z",
+       "keyword": "software engineering intern",
+       "salary_max": null,
+       "salary_min": 50000.0,
+       "where": null
+      },
+      "search_keyword": "software engineering intern",
+      "source": "Adzuna",
+      "title": "Analyst Intern"
+     }
+    ]
+   },
+   "multiple_preferences_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "Backend Engineer intern",
+       "where": "Baltimore, MD"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     },
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "Backend Engineer intern remote"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "jobs": [
+     {
+      "company": "Unknown Company",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/101",
+      "location": "",
+      "search_details": {
+       "category": null,
+       "contract_time": null,
+       "contract_type": null,
+       "created": null,
+       "keyword": "Backend Engineer intern",
+       "where": "Baltimore, MD"
+      },
+      "search_keyword": "Backend Engineer intern",
+      "source": "Adzuna",
+      "title": "Platform Intern"
+     },
+     {
+      "company": "Example Co",
+      "description": "Analyze data with SQL and Python, build dashboards in Tableau and present findings to the product team every week.",
+      "job_url": "https://www.adzuna.example/land/ad/102",
+      "location": "",
+      "search_details": {
+       "category": null,
+       "contract_time": null,
+       "contract_type": null,
+       "created": null,
+       "keyword": "Backend Engineer intern",
+       "where": "Baltimore, MD"
+      },
+      "search_keyword": "Backend Engineer intern",
+      "source": "Adzuna",
+      "title": "Unknown Position"
+     },
+     {
+      "company": "Unknown Company",
+      "description": "",
+      "job_url": "https://www.adzuna.example/land/ad/103",
+      "location": "",
+      "search_details": {
+       "category": null,
+       "contract_time": null,
+       "contract_type": null,
+       "created": null,
+       "keyword": "Backend Engineer intern",
+       "where": "Baltimore, MD"
+      },
+      "search_keyword": "Backend Engineer intern",
+      "source": "Adzuna",
+      "title": "QA Intern"
+     },
+     {
+      "company": "Example Bank",
+      "description": "Analyze data with SQL and Python, build dashboards in Tableau and present findings to the product team every week.",
+      "job_url": "https://www.adzuna.example/land/ad/105",
+      "location": "Remote",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-07T08:00:00Z",
+       "keyword": "Backend Engineer intern",
+       "salary_max": null,
+       "salary_min": 50000.0,
+       "where": "Baltimore, MD"
+      },
+      "search_keyword": "Backend Engineer intern",
+      "source": "Adzuna",
+      "title": "Analyst Intern"
+     }
+    ]
+   },
+   "search_internships": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 10,
+       "what": "backend intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "jobs": [
+     {
+      "company": "Unknown Company",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/101",
+      "location": "",
+      "search_details": {
+       "category": null,
+       "contract_time": null,
+       "contract_type": null,
+       "created": null,
+       "keyword": "backend intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Platform Intern"
+     },
+     {
+      "company": "Example Co",
+      "description": "Analyze data with SQL and Python, build dashboards in Tableau and present findings to the product team every week.",
+      "job_url": "https://www.adzuna.example/land/ad/102",
+      "location": "",
+      "search_details": {
+       "category": null,
+       "contract_time": null,
+       "contract_type": null,
+       "created": null,
+       "keyword": "backend intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Unknown Position"
+     },
+     {
+      "company": "Unknown Company",
+      "description": "",
+      "job_url": "https://www.adzuna.example/land/ad/103",
+      "location": "",
+      "search_details": {
+       "category": null,
+       "contract_time": null,
+       "contract_type": null,
+       "created": null,
+       "keyword": "backend intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "QA Intern"
+     },
+     {
+      "company": "Example Data",
+      "description": "Analyze data with SQL and Python, build dashboards in Tableau and present findings to the product team every week.",
+      "job_url": "",
+      "location": "Remote",
+      "search_details": {
+       "category": null,
+       "contract_time": null,
+       "contract_type": null,
+       "created": null,
+       "keyword": "backend intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Data Intern"
+     },
+     {
+      "company": "Example Bank",
+      "description": "Analyze data with SQL and Python, build dashboards in Tableau and present findings to the product team every week.",
+      "job_url": "https://www.adzuna.example/land/ad/105",
+      "location": "Remote",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-07T08:00:00Z",
+       "keyword": "backend intern",
+       "salary_max": null,
+       "salary_min": 50000.0,
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Analyst Intern"
+     }
+    ]
+   }
+  },
+  "no_results_key": {
+   "multiple_default_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "software engineering intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     },
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "AI intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     },
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "machine learning intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     },
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "generative AI intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "jobs": []
+   },
+   "multiple_preferences_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "Backend Engineer intern",
+       "where": "Baltimore, MD"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     },
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "Backend Engineer intern remote"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "jobs": []
+   },
+   "search_internships": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 10,
+       "what": "backend intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "jobs": []
+   }
+  },
+  "non_dict_items": {
+   "multiple_default_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "software engineering intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "code": null,
+    "raised": "AttributeError",
+    "status": null
+   },
+   "multiple_preferences_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "Backend Engineer intern",
+       "where": "Baltimore, MD"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "code": null,
+    "raised": "AttributeError",
+    "status": null
+   },
+   "search_internships": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 10,
+       "what": "backend intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "code": null,
+    "raised": "AttributeError",
+    "status": null
+   }
+  },
+  "normal_four_searches": {
+   "multiple_default_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "software engineering intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     },
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "AI intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     },
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "machine learning intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     },
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "generative AI intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "jobs": [
+     {
+      "company": "Example Health",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/1?se=a&v=1",
+      "location": "Baltimore, Maryland",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": "full_time",
+       "contract_type": null,
+       "created": "2026-12-02T08:00:00Z",
+       "keyword": "software engineering intern",
+       "salary_max": 45000.0,
+       "salary_min": 40000.0,
+       "where": null
+      },
+      "search_keyword": "software engineering intern",
+      "source": "Adzuna",
+      "title": "Backend Engineer Intern"
+     },
+     {
+      "company": "Example Retail",
+      "description": "Analyze data with SQL and Python, build dashboards in Tableau and present findings to the product team every week.",
+      "job_url": "https://www.adzuna.example/land/ad/2",
+      "location": "Towson, Maryland",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": "permanent",
+       "created": "2026-12-03T08:00:00Z",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "search_keyword": "software engineering intern",
+      "source": "Adzuna",
+      "title": "Data Analyst Intern"
+     },
+     {
+      "company": "Example Clinic",
+      "description": "Help desk support for 900 staff: reset passwords in Active Directory, image laptops and document fixes in the ticket system. On-site position.",
+      "job_url": "https://www.adzuna.example/land/ad/3",
+      "location": "Remote",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": "part_time",
+       "contract_type": null,
+       "created": "2026-12-04T08:00:00Z",
+       "keyword": "AI intern",
+       "where": null
+      },
+      "search_keyword": "AI intern",
+      "source": "Adzuna",
+      "title": "IT Support Technician"
+     },
+     {
+      "company": "Example Labs",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/4",
+      "location": "Columbia, Maryland",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-05T08:00:00Z",
+       "keyword": "machine learning intern",
+       "where": null
+      },
+      "search_keyword": "machine learning intern",
+      "source": "Adzuna",
+      "title": "Software Engineering Intern"
+     }
+    ]
+   },
+   "multiple_preferences_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "Backend Engineer intern",
+       "where": "Baltimore, MD"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     },
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "Backend Engineer intern remote"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "jobs": [
+     {
+      "company": "Example Health",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/1?se=a&v=1",
+      "location": "Baltimore, Maryland",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": "full_time",
+       "contract_type": null,
+       "created": "2026-12-02T08:00:00Z",
+       "keyword": "Backend Engineer intern",
+       "salary_max": 45000.0,
+       "salary_min": 40000.0,
+       "where": "Baltimore, MD"
+      },
+      "search_keyword": "Backend Engineer intern",
+      "source": "Adzuna",
+      "title": "Backend Engineer Intern"
+     },
+     {
+      "company": "Example Retail",
+      "description": "Analyze data with SQL and Python, build dashboards in Tableau and present findings to the product team every week.",
+      "job_url": "https://www.adzuna.example/land/ad/2",
+      "location": "Towson, Maryland",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": "permanent",
+       "created": "2026-12-03T08:00:00Z",
+       "keyword": "Backend Engineer intern",
+       "where": "Baltimore, MD"
+      },
+      "search_keyword": "Backend Engineer intern",
+      "source": "Adzuna",
+      "title": "Data Analyst Intern"
+     },
+     {
+      "company": "Example Clinic",
+      "description": "Help desk support for 900 staff: reset passwords in Active Directory, image laptops and document fixes in the ticket system. On-site position.",
+      "job_url": "https://www.adzuna.example/land/ad/3",
+      "location": "Remote",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": "part_time",
+       "contract_type": null,
+       "created": "2026-12-04T08:00:00Z",
+       "keyword": "Backend Engineer intern remote",
+       "where": null
+      },
+      "search_keyword": "Backend Engineer intern remote",
+      "source": "Adzuna",
+      "title": "IT Support Technician"
+     }
+    ]
+   },
+   "search_internships": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 10,
+       "what": "backend intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "jobs": [
+     {
+      "company": "Example Health",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/1?se=a&v=1",
+      "location": "Baltimore, Maryland",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": "full_time",
+       "contract_type": null,
+       "created": "2026-12-02T08:00:00Z",
+       "keyword": "backend intern",
+       "salary_max": 45000.0,
+       "salary_min": 40000.0,
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Backend Engineer Intern"
+     },
+     {
+      "company": "Example Retail",
+      "description": "Analyze data with SQL and Python, build dashboards in Tableau and present findings to the product team every week.",
+      "job_url": "https://www.adzuna.example/land/ad/2",
+      "location": "Towson, Maryland",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": "permanent",
+       "created": "2026-12-03T08:00:00Z",
+       "keyword": "backend intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Data Analyst Intern"
+     }
+    ]
+   }
+  },
+  "normal_one_search": {
+   "multiple_default_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "software engineering intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     },
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "AI intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     },
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "machine learning intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     },
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "generative AI intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "jobs": [
+     {
+      "company": "Example Health",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/1?se=a&v=1",
+      "location": "Baltimore, Maryland",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": "full_time",
+       "contract_type": null,
+       "created": "2026-12-02T08:00:00Z",
+       "keyword": "software engineering intern",
+       "salary_max": 45000.0,
+       "salary_min": 40000.0,
+       "where": null
+      },
+      "search_keyword": "software engineering intern",
+      "source": "Adzuna",
+      "title": "Backend Engineer Intern"
+     },
+     {
+      "company": "Example Retail",
+      "description": "Analyze data with SQL and Python, build dashboards in Tableau and present findings to the product team every week.",
+      "job_url": "https://www.adzuna.example/land/ad/2",
+      "location": "Towson, Maryland",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": "permanent",
+       "created": "2026-12-03T08:00:00Z",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "search_keyword": "software engineering intern",
+      "source": "Adzuna",
+      "title": "Data Analyst Intern"
+     },
+     {
+      "company": "Example Clinic",
+      "description": "Help desk support for 900 staff: reset passwords in Active Directory, image laptops and document fixes in the ticket system. On-site position.",
+      "job_url": "https://www.adzuna.example/land/ad/3",
+      "location": "Remote",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": "part_time",
+       "contract_type": null,
+       "created": "2026-12-04T08:00:00Z",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "search_keyword": "software engineering intern",
+      "source": "Adzuna",
+      "title": "IT Support Technician"
+     },
+     {
+      "company": "Example Labs",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/4",
+      "location": "Columbia, Maryland",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-05T08:00:00Z",
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "search_keyword": "software engineering intern",
+      "source": "Adzuna",
+      "title": "Software Engineering Intern"
+     }
+    ]
+   },
+   "multiple_preferences_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "Backend Engineer intern",
+       "where": "Baltimore, MD"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     },
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "Backend Engineer intern remote"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "jobs": [
+     {
+      "company": "Example Health",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/1?se=a&v=1",
+      "location": "Baltimore, Maryland",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": "full_time",
+       "contract_type": null,
+       "created": "2026-12-02T08:00:00Z",
+       "keyword": "Backend Engineer intern",
+       "salary_max": 45000.0,
+       "salary_min": 40000.0,
+       "where": "Baltimore, MD"
+      },
+      "search_keyword": "Backend Engineer intern",
+      "source": "Adzuna",
+      "title": "Backend Engineer Intern"
+     },
+     {
+      "company": "Example Retail",
+      "description": "Analyze data with SQL and Python, build dashboards in Tableau and present findings to the product team every week.",
+      "job_url": "https://www.adzuna.example/land/ad/2",
+      "location": "Towson, Maryland",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": "permanent",
+       "created": "2026-12-03T08:00:00Z",
+       "keyword": "Backend Engineer intern",
+       "where": "Baltimore, MD"
+      },
+      "search_keyword": "Backend Engineer intern",
+      "source": "Adzuna",
+      "title": "Data Analyst Intern"
+     },
+     {
+      "company": "Example Clinic",
+      "description": "Help desk support for 900 staff: reset passwords in Active Directory, image laptops and document fixes in the ticket system. On-site position.",
+      "job_url": "https://www.adzuna.example/land/ad/3",
+      "location": "Remote",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": "part_time",
+       "contract_type": null,
+       "created": "2026-12-04T08:00:00Z",
+       "keyword": "Backend Engineer intern",
+       "where": "Baltimore, MD"
+      },
+      "search_keyword": "Backend Engineer intern",
+      "source": "Adzuna",
+      "title": "IT Support Technician"
+     },
+     {
+      "company": "Example Labs",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/4",
+      "location": "Columbia, Maryland",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-05T08:00:00Z",
+       "keyword": "Backend Engineer intern",
+       "where": "Baltimore, MD"
+      },
+      "search_keyword": "Backend Engineer intern",
+      "source": "Adzuna",
+      "title": "Software Engineering Intern"
+     }
+    ]
+   },
+   "search_internships": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 10,
+       "what": "backend intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "jobs": [
+     {
+      "company": "Example Health",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/1?se=a&v=1",
+      "location": "Baltimore, Maryland",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": "full_time",
+       "contract_type": null,
+       "created": "2026-12-02T08:00:00Z",
+       "keyword": "backend intern",
+       "salary_max": 45000.0,
+       "salary_min": 40000.0,
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Backend Engineer Intern"
+     },
+     {
+      "company": "Example Retail",
+      "description": "Analyze data with SQL and Python, build dashboards in Tableau and present findings to the product team every week.",
+      "job_url": "https://www.adzuna.example/land/ad/2",
+      "location": "Towson, Maryland",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": "permanent",
+       "created": "2026-12-03T08:00:00Z",
+       "keyword": "backend intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Data Analyst Intern"
+     },
+     {
+      "company": "Example Clinic",
+      "description": "Help desk support for 900 staff: reset passwords in Active Directory, image laptops and document fixes in the ticket system. On-site position.",
+      "job_url": "https://www.adzuna.example/land/ad/3",
+      "location": "Remote",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": "part_time",
+       "contract_type": null,
+       "created": "2026-12-04T08:00:00Z",
+       "keyword": "backend intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "IT Support Technician"
+     },
+     {
+      "company": "Example Labs",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/4",
+      "location": "Columbia, Maryland",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": null,
+       "created": "2026-12-05T08:00:00Z",
+       "keyword": "backend intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Software Engineering Intern"
+     }
+    ]
+   }
+  },
+  "null_fields": {
+   "multiple_default_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "software engineering intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     },
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "AI intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     },
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "machine learning intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     },
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "generative AI intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "jobs": [
+     {
+      "company": "Example Null",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/201",
+      "location": "Remote",
+      "search_details": {
+       "category": null,
+       "contract_time": null,
+       "contract_type": null,
+       "created": null,
+       "keyword": "software engineering intern",
+       "where": null
+      },
+      "search_keyword": "software engineering intern",
+      "source": "Adzuna",
+      "title": null
+     }
+    ]
+   },
+   "multiple_preferences_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "Backend Engineer intern",
+       "where": "Baltimore, MD"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     },
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "Backend Engineer intern remote"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "jobs": [
+     {
+      "company": "Example Null",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/201",
+      "location": "Remote",
+      "search_details": {
+       "category": null,
+       "contract_time": null,
+       "contract_type": null,
+       "created": null,
+       "keyword": "Backend Engineer intern",
+       "where": "Baltimore, MD"
+      },
+      "search_keyword": "Backend Engineer intern",
+      "source": "Adzuna",
+      "title": null
+     }
+    ]
+   },
+   "search_internships": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 10,
+       "what": "backend intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "jobs": [
+     {
+      "company": "Example Null",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/201",
+      "location": "Remote",
+      "search_details": {
+       "category": null,
+       "contract_time": null,
+       "contract_type": null,
+       "created": null,
+       "keyword": "backend intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": null
+     },
+     {
+      "company": "Unknown Company",
+      "description": null,
+      "job_url": null,
+      "location": "",
+      "search_details": {
+       "category": null,
+       "contract_time": null,
+       "contract_type": null,
+       "created": null,
+       "keyword": "backend intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Null Company Intern"
+     }
+    ]
+   }
+  },
+  "results_not_list": {
+   "multiple_default_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "software engineering intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "code": null,
+    "raised": "AttributeError",
+    "status": null
+   },
+   "multiple_preferences_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "Backend Engineer intern",
+       "where": "Baltimore, MD"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "code": null,
+    "raised": "AttributeError",
+    "status": null
+   },
+   "search_internships": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 10,
+       "what": "backend intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "code": null,
+    "raised": "AttributeError",
+    "status": null
+   }
+  },
+  "second_search_fails": {
+   "multiple_default_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "software engineering intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     },
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "AI intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "code": null,
+    "raised": "HTTPError",
+    "status": null
+   },
+   "multiple_preferences_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "Backend Engineer intern",
+       "where": "Baltimore, MD"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     },
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "Backend Engineer intern remote"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "code": null,
+    "raised": "HTTPError",
+    "status": null
+   },
+   "search_internships": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 10,
+       "what": "backend intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "jobs": [
+     {
+      "company": "Example Health",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/1?se=a&v=1",
+      "location": "Baltimore, Maryland",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": "full_time",
+       "contract_type": null,
+       "created": "2026-12-02T08:00:00Z",
+       "keyword": "backend intern",
+       "salary_max": 45000.0,
+       "salary_min": 40000.0,
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Backend Engineer Intern"
+     },
+     {
+      "company": "Example Retail",
+      "description": "Analyze data with SQL and Python, build dashboards in Tableau and present findings to the product team every week.",
+      "job_url": "https://www.adzuna.example/land/ad/2",
+      "location": "Towson, Maryland",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": null,
+       "contract_type": "permanent",
+       "created": "2026-12-03T08:00:00Z",
+       "keyword": "backend intern",
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Data Analyst Intern"
+     }
+    ]
+   }
+  },
+  "third_search_times_out": {
+   "multiple_default_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "software engineering intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     },
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "AI intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     },
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "machine learning intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "code": null,
+    "raised": "Timeout",
+    "status": null
+   },
+   "multiple_preferences_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "Backend Engineer intern",
+       "where": "Baltimore, MD"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     },
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "Backend Engineer intern remote"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "jobs": [
+     {
+      "company": "Example Health",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/1?se=a&v=1",
+      "location": "Baltimore, Maryland",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": "full_time",
+       "contract_type": null,
+       "created": "2026-12-02T08:00:00Z",
+       "keyword": "Backend Engineer intern",
+       "salary_max": 45000.0,
+       "salary_min": 40000.0,
+       "where": "Baltimore, MD"
+      },
+      "search_keyword": "Backend Engineer intern",
+      "source": "Adzuna",
+      "title": "Backend Engineer Intern"
+     },
+     {
+      "company": "Example Clinic",
+      "description": "Help desk support for 900 staff: reset passwords in Active Directory, image laptops and document fixes in the ticket system. On-site position.",
+      "job_url": "https://www.adzuna.example/land/ad/3",
+      "location": "Remote",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": "part_time",
+       "contract_type": null,
+       "created": "2026-12-04T08:00:00Z",
+       "keyword": "Backend Engineer intern remote",
+       "where": null
+      },
+      "search_keyword": "Backend Engineer intern remote",
+      "source": "Adzuna",
+      "title": "IT Support Technician"
+     }
+    ]
+   },
+   "search_internships": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 10,
+       "what": "backend intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "jobs": [
+     {
+      "company": "Example Health",
+      "description": "Build Python services, write tests and review code with the backend group. Use SQL and Git every day. Hybrid role in Baltimore.",
+      "job_url": "https://www.adzuna.example/land/ad/1?se=a&v=1",
+      "location": "Baltimore, Maryland",
+      "search_details": {
+       "category": "IT Jobs",
+       "contract_time": "full_time",
+       "contract_type": null,
+       "created": "2026-12-02T08:00:00Z",
+       "keyword": "backend intern",
+       "salary_max": 45000.0,
+       "salary_min": 40000.0,
+       "where": null
+      },
+      "source": "Adzuna",
+      "title": "Backend Engineer Intern"
+     }
+    ]
+   }
+  },
+  "timeout": {
+   "multiple_default_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "software engineering intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "code": null,
+    "raised": "Timeout",
+    "status": null
+   },
+   "multiple_preferences_plan": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 1,
+       "what": "Backend Engineer intern",
+       "where": "Baltimore, MD"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "code": null,
+    "raised": "Timeout",
+    "status": null
+   },
+   "search_internships": {
+    "calls": [
+     {
+      "kwargs": [],
+      "params": {
+       "app_id": "<app_id>",
+       "app_key": "<app_key>",
+       "content-type": "application/json",
+       "results_per_page": 10,
+       "what": "backend intern"
+      },
+      "timeout": 20,
+      "url": "https://api.adzuna.com/v1/api/jobs/us/search/1"
+     }
+    ],
+    "code": null,
+    "raised": "Timeout",
+    "status": null
+   }
+  }
+ }
+}
