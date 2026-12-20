@@ -11,7 +11,9 @@ shown and counted.
 No AI, no network, no link is visited.
 """
 
+import hashlib
 import os
+import threading
 from dataclasses import dataclass, field
 
 from database import database as db
@@ -39,7 +41,7 @@ SOURCE_TYPE_LABELS = {
 
 # ---------------------------------------------------------------- saving
 
-def existing_source_posting(job):
+def existing_source_posting(job, connection=None):
     """
     The saved row that is this same posting of the same source, or None.
 
@@ -47,7 +49,8 @@ def existing_source_posting(job):
     used before Phase 4B) from the same provider or from a row saved
     before providers were recorded; or, when the saved row has no
     provider job id to tell them apart, the same title, company and
-    location from the same provider. A copy of the posting from another
+    location from the same provider. "connection": one read connection
+    shared by many lookups (database.lookup_connection), or None. A copy of the posting from another
     provider is not this posting: it is saved as another source of the
     opportunity and grouped (that is how its source is kept).
     """
@@ -57,18 +60,18 @@ def existing_source_posting(job):
     provider_job_id = clean_identifier(record.get("provider_job_id"))
 
     if provider and provider_job_id:
-        rows = db.find_discovered_jobs_by_provider_job(provider, provider_job_id)
+        rows = db.find_discovered_jobs_by_provider_job(provider, provider_job_id, connection)
         if rows:
             return rows[0]
 
     link = link_facts(job.get("job_url"))
     if link is not None and not link.generic:
-        for row in db.find_discovered_jobs_by_legacy_url(job.get("job_url")):
+        for row in db.find_discovered_jobs_by_legacy_url(job.get("job_url"), connection):
             if row["_provider"] in (None, provider):
                 return row
 
-    for row in db.find_discovered_jobs_by_identity(legacy_identity_key(job.get("title"), job.get("company"),
-                                                                       job.get("location"))):
+    identity = legacy_identity_key(job.get("title"), job.get("company"), job.get("location"))
+    for row in db.find_discovered_jobs_by_identity(identity, connection):
         if row["_provider"] in (None, provider) and not row["_provider_job_id"]:
             return row
 
@@ -159,17 +162,32 @@ def _representative_rank(record, posting, applications):
     )
 
 
-def current_opportunities(saved=None):
-    """Group every saved posting (or the given list of saved jobs)."""
-    saved = db.get_discovered_jobs_from_db() if saved is None else saved
-    jobs = {job["id"]: job for job in saved}
-    records = [engine_record(job) for job in saved]
-    decisions = [(a, b, d) for a, b, d in db.active_duplicate_decisions() if a in jobs and b in jobs]
-    result = grouping.group_postings(records, decisions=decisions, automatic=automatic_grouping_enabled())
-    applications = _application_summaries()
+# The last grouping, kept under a fingerprint of everything it was computed
+# from (the engine's records, the person's decisions and representative
+# choices, the application links and the automatic switch). Grouping is a
+# pure, order-independent function of those inputs, so an equal
+# fingerprint means an equal answer: nothing has to be invalidated, and a
+# change anywhere (a new posting, an edit, a decision, an undo, an
+# application) changes the fingerprint and computes the groups again.
+_CACHE = {"key": None, "value": None}
+_CACHE_LOCK = threading.Lock()
 
+
+def _fingerprint(records, decisions, actions, applications, automatic):
+    # Order kept: a later decision on the same pair replaces an earlier one.
+    material = repr((records, list(decisions), actions, sorted(applications), automatic))
+    return hashlib.blake2b(material.encode("utf-8", "surrogatepass"), digest_size=32).digest()
+
+
+def clear_cache():
+    with _CACHE_LOCK:
+        _CACHE.update(key=None, value=None)
+
+
+def _compute(records, decisions, actions, applications, automatic, jobs):
+    result = grouping.group_postings(records, decisions=decisions, automatic=automatic)
     choices = {}
-    for action in db.duplicate_actions():
+    for action in actions:
         if action["kind"] == "representative" and action["job_ids"] and action["job_ids"][0] in jobs:
             choices[result.membership[action["job_ids"][0]]] = action["job_ids"][0]
 
@@ -182,7 +200,29 @@ def current_opportunities(saved=None):
         representative_of[group_id] = min(
             members, key=lambda key: _representative_rank(by_key[key], result.postings.get(key), applications))
         chosen[group_id] = False
-    return Opportunities(jobs=jobs, result=result, representative_of=representative_of, chosen=chosen,
+    return result, representative_of, chosen
+
+
+def current_opportunities(saved=None):
+    """Group every saved posting (or the given list of saved jobs)."""
+    saved = db.get_discovered_jobs_from_db() if saved is None else saved
+    jobs = {job["id"]: job for job in saved}
+    records = [engine_record(job) for job in saved]
+    decisions = [(a, b, d) for a, b, d in db.active_duplicate_decisions() if a in jobs and b in jobs]
+    applications = _application_summaries()
+    actions = [{"kind": action["kind"], "job_ids": list(action["job_ids"] or [])}
+               for action in db.duplicate_actions() if action["kind"] == "representative"]
+    automatic = automatic_grouping_enabled()
+
+    key = _fingerprint(records, decisions, actions, {job_id: None for job_id in applications}, automatic)
+    with _CACHE_LOCK:
+        cached = _CACHE["value"] if _CACHE["key"] == key else None
+    if cached is None:
+        cached = _compute(records, decisions, actions, applications, automatic, jobs)
+        with _CACHE_LOCK:
+            _CACHE.update(key=key, value=cached)
+    result, representative_of, chosen = cached
+    return Opportunities(jobs=jobs, result=result, representative_of=dict(representative_of), chosen=dict(chosen),
                          applications=applications)
 
 

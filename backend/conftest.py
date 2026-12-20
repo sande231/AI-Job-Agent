@@ -84,10 +84,13 @@ def forget_provider_retry_times():
     """Phase 4B: a provider's "wait before asking again" lives in memory;
     each test starts without one."""
     from services.discovery.orchestrator import RETRY_TIMES
+    from services.duplicates import service as duplicates
 
     RETRY_TIMES.clear()
+    duplicates.clear_cache()  # the last grouping (Phase 4B), kept per process
     yield
     RETRY_TIMES.clear()
+    duplicates.clear_cache()
 
 
 @pytest.fixture(autouse=True)

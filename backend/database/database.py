@@ -1,6 +1,7 @@
 import json
 import os
 import sqlite3
+from contextlib import contextmanager
 
 from datetime import datetime
 from pathlib import Path
@@ -1838,39 +1839,51 @@ def discovered_job_exists(
     return row is not None
 
 
-def find_discovered_jobs_by_provider_job(provider, provider_job_id):
+@contextmanager
+def lookup_connection():
+    """One read connection for many duplicate lookups (Phase 4B: Find &
+    Save looks up every posting it found). Each lookup is a single SELECT
+    in autocommit mode, so it sees every write committed before it,
+    including postings saved earlier in the same run."""
+    connection = get_connection()
+    try:
+        yield connection
+    finally:
+        connection.close()
+
+
+def _lookup(connection, sql, params):
+    if connection is not None:
+        return connection.execute(sql, params).fetchall()
+    with lookup_connection() as own:
+        return own.execute(sql, params).fetchall()
+
+
+def find_discovered_jobs_by_provider_job(provider, provider_job_id, connection=None):
     """Saved postings with this provider's job id (Phase 4B, indexed)."""
     if not provider or not provider_job_id:
         return []
-    connection = get_connection()
-    try:
-        rows = connection.execute(f"""
-            SELECT {", ".join(DISCOVERED_JOB_COLUMNS)}
-            FROM discovered_jobs
-            WHERE provider = ? AND provider_job_id = ?
-            ORDER BY id
-        """, (provider, provider_job_id)).fetchall()
-    finally:
-        connection.close()
+    rows = _lookup(connection, f"""
+        SELECT {", ".join(DISCOVERED_JOB_COLUMNS)}
+        FROM discovered_jobs
+        WHERE provider = ? AND provider_job_id = ?
+        ORDER BY id
+    """, (provider, provider_job_id))
     return [_discovered_job_from_row(row) for row in rows]
 
 
-def _discovered_jobs_where(column, value):
+def _discovered_jobs_where(column, value, connection=None):
     """Saved postings whose indexed identity column equals value, with
     their provider and provider job id (Phase 4B)."""
     if not value:
         return []
-    connection = get_connection()
-    try:
-        rows = connection.execute(f"""
-            SELECT {", ".join(DISCOVERED_JOB_COLUMNS)}, provider, provider_job_id
-            FROM discovered_jobs
-            WHERE {column} = ?
-            ORDER BY id
-            LIMIT 200
-        """, (value,)).fetchall()
-    finally:
-        connection.close()
+    rows = _lookup(connection, f"""
+        SELECT {", ".join(DISCOVERED_JOB_COLUMNS)}, provider, provider_job_id
+        FROM discovered_jobs
+        WHERE {column} = ?
+        ORDER BY id
+        LIMIT 200
+    """, (value,))
     out = []
     for row in rows:
         job = _discovered_job_from_row(row[:len(DISCOVERED_JOB_COLUMNS)])
@@ -1884,16 +1897,16 @@ def find_discovered_jobs_by_link_key(link_key):
     return _discovered_jobs_where("link_key", link_key)
 
 
-def find_discovered_jobs_by_legacy_url(job_url):
+def find_discovered_jobs_by_legacy_url(job_url, connection=None):
     """Saved postings with the same link by the pre-4B rule (indexed)."""
     from services.duplicates.normalize import legacy_url_base
 
-    return _discovered_jobs_where("legacy_url_key", legacy_url_base(job_url))
+    return _discovered_jobs_where("legacy_url_key", legacy_url_base(job_url), connection)
 
 
-def find_discovered_jobs_by_identity(identity_key):
+def find_discovered_jobs_by_identity(identity_key, connection=None):
     """Saved postings with the same LOWER(TRIM()) title/company/location (indexed)."""
-    return _discovered_jobs_where("identity_key", identity_key)
+    return _discovered_jobs_where("identity_key", identity_key, connection)
 
 
 def identity_of_discovered_job(job_id):

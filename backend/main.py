@@ -225,6 +225,7 @@ from database.database import (
     create_discovered_jobs_table,
     save_discovered_job_to_db,
     get_discovered_jobs_from_db,
+    lookup_connection,
     discovered_job_exists,
     find_discovered_job,
     find_discovered_job_by_url,
@@ -3215,43 +3216,46 @@ def live_discover_and_save_jobs():
     saved_ids = []
     skipped_jobs = []
 
-    for job in jobs:
-        # Phase 4B: the same posting of the same source is found again
-        # (indexed lookups); a copy from another source is saved as one
-        # more source of the opportunity and grouped, not dropped.
-        existing_job = existing_source_posting(job)
+    # Phase 4B: one read connection for every lookup of this run.
+    with lookup_connection() as lookup:
+        for job in jobs:
+            # Phase 4B: the same posting of the same source is found again
+            # (indexed lookups on one read connection); a copy from another
+            # source is saved as one more source of the opportunity and
+            # grouped, not dropped.
+            existing_job = existing_source_posting(job, lookup)
 
-        if existing_job is not None:
-            reason = "Job already discovered"
+            if existing_job is not None:
+                reason = "Job already discovered"
 
-            # The posting's text changed since it was saved: keep the
-            # newer text; a saved AI analysis is then shown as possibly
-            # outdated (no automatic, paid re-analysis). The local match
-            # follows the new text at once.
-            new_description = job.get("description") or ""
+                # The posting's text changed since it was saved: keep the
+                # newer text; a saved AI analysis is then shown as possibly
+                # outdated (no automatic, paid re-analysis). The local match
+                # follows the new text at once.
+                new_description = job.get("description") or ""
 
-            if (
-                new_description.strip()
-                and fingerprint(new_description)
-                != fingerprint(existing_job["description"])
-            ):
-                update_discovered_job_description(
-                    existing_job["id"],
-                    new_description,
-                )
-                reason = (
-                    "Job already discovered - its description changed, "
-                    "so the saved analysis may be outdated"
-                )
+                if (
+                    new_description.strip()
+                    and fingerprint(new_description)
+                    != fingerprint(existing_job["description"])
+                ):
+                    update_discovered_job_description(
+                        existing_job["id"],
+                        new_description,
+                    )
+                    reason = (
+                        "Job already discovered - its description changed, "
+                        "so the saved analysis may be outdated"
+                    )
 
-            skipped_jobs.append({
-                **job,
-                "id": existing_job["id"],
-                "reason": reason,
-            })
-            continue
+                skipped_jobs.append({
+                    **job,
+                    "id": existing_job["id"],
+                    "reason": reason,
+                })
+                continue
 
-        saved_ids.append(save_found_job(job))
+            saved_ids.append(save_found_job(job))
 
     saved_jobs = saved_with_local_matches(saved_ids, context)
     summary = discovery_run_summary(report, len(jobs), saved_ids, skipped_jobs)

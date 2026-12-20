@@ -551,3 +551,101 @@ def test_dashboard_counts_one_opportunity_once(student, monkeypatch, main_module
     student.post(f"/discovered-jobs/{first}/apply")
     after = student.get("/dashboard").json()
     assert sum(after["local_match_counts"].values()) == 0 and after["top_discovered_jobs"] == []
+
+
+def test_the_grouping_cache_recomputes_after_every_change_and_never_answers_differently(student, monkeypatch):
+    """The last grouping is reused only for exactly the same inputs."""
+    from services.duplicates import grouping
+
+    calls = []
+    real = grouping.group_postings
+
+    def counted(*args, **kwargs):
+        calls.append(1)
+        return real(*args, **kwargs)
+
+    monkeypatch.setattr(grouping, "group_postings", counted)
+
+    def state():
+        o = duplicates.current_opportunities()
+        return ({k: tuple(v) for k, v in o.result.groups.items()}, dict(o.representative_of),
+                {k: sorted(v) for k, v in o.result.possible_links.items()}, o.summary())
+
+    def fresh():
+        duplicates.clear_cache()
+        return state()
+
+    a, b = _possible_pair(student)
+    c = database.save_discovered_job_to_db("Data Analyst", "Example Co", "", "Remote",
+                                           "https://board-c.example.com/view/3000003", "Board C", None, "Discovered")
+    first = state()
+    assert state() == first and len(calls) == 1          # same inputs: reused
+    assert student.get("/discovered-jobs").status_code == 200
+    assert len(calls) == 1
+
+    def changed(step):
+        before = len(calls)
+        step()
+        now = state()
+        # (An API decision computes the new groups itself, for its answer.)
+        assert len(calls) > before, "a change must compute the groups again"
+        assert now == fresh(), "the cached answer must equal a fresh one"
+        return now
+
+    group = student.post("/duplicates/group", json={"job_ids": [a, b]}).json()["action_id"]
+    after_group = state()
+    assert after_group[0] != first[0] and after_group == fresh()
+    def ok(response):
+        assert response.status_code == 200, response.text
+
+    changed(lambda: ok(student.post(f"/duplicates/actions/{group}/undo")))
+    changed(lambda: ok(student.post("/duplicates/different", json={"job_ids": [a, c]})))
+    changed(lambda: ok(student.post("/duplicates/group", json={"job_ids": [a, b]})))
+    shown = changed(lambda: ok(student.post("/duplicates/representative", json={"job_id": b})))
+    assert b in shown[1].values()
+    # A refused request changes nothing, so nothing is computed again.
+    before = len(calls)
+    assert student.post("/duplicates/representative", json={"job_id": c}).status_code == 409
+    assert state() == shown and len(calls) == before
+    changed(lambda: database.save_discovered_job_to_db(
+        "Data Analyst", "Example Co", "", "Remote", "https://board-d.example.com/view/4000004", "Board D", None,
+        "Discovered"))
+
+    # An edit of a posting's text (any write path, here plain SQL) is seen.
+    def edit():
+        connection = sqlite3.connect("applications.db")
+        connection.execute("UPDATE discovered_jobs SET title = 'Data Engineer' WHERE id = ?", (c,))
+        connection.commit()
+        connection.close()
+    edited = changed(edit)
+    assert not edited[2].get(c), "the edited posting no longer looks like the others"
+
+    # An application changes which posting is shown (the person's own
+    # choice of b is undone first, so the application decides).
+    latest = student.get("/duplicates/actions").json()["actions"]
+    chosen = next(x["id"] for x in latest if x["kind"] == "representative" and not x["undone_at"])
+    changed(lambda: ok(student.post(f"/duplicates/actions/{chosen}/undo")))
+    without = state()
+    assert a in without[1].values() and b not in without[1].values()  # the lower id, all else equal
+    with_application = changed(lambda: student.post(f"/discovered-jobs/{b}/apply"))
+    assert b in with_application[1].values() and a not in with_application[1].values()
+    # The automatic switch is part of the inputs.
+    changed(lambda: monkeypatch.setenv("JOB_AGENT_AUTOMATIC_GROUPING", "0"))
+    # Removing a source.
+    changed(lambda: database.remove_discovered_job(c))
+
+
+def test_one_lookup_connection_sees_postings_saved_during_the_run(client):
+    """Find & Save shares one read connection for its lookups: a posting
+    saved after it was opened (through another connection) is found."""
+    job = {"title": "QA Intern", "company": "Example Labs", "location": "Remote",
+           "job_url": "https://jobs.example.com/qa/1", "source": "Adzuna",
+           "search_details": {"source_record": {"provider": "adzuna", "provider_job_id": "q-1"}}}
+    with database.lookup_connection() as lookup:
+        assert duplicates.existing_source_posting(job, lookup) is None
+        saved = database.save_discovered_job_to_db(job["title"], job["company"], "", job["location"], job["job_url"],
+                                                   "Adzuna", None, "Discovered", search_details=job["search_details"])
+        assert duplicates.existing_source_posting(job, lookup)["id"] == saved
+        without_id = {**job, "search_details": {"source_record": {"provider": "adzuna"}}}
+        assert duplicates.existing_source_posting(without_id, lookup)["id"] == saved  # the same link
+        assert duplicates.existing_source_posting(without_id, None)["id"] == saved
