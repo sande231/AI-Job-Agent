@@ -105,3 +105,32 @@ def test_decision_policy_is_unchanged_above_its_amendments():
     text = (EVALUATION / "ground_truth/phase4b_decision_policy.md").read_text()
     head, _, _ = text.partition("## 11. Amendments")
     assert hashlib.sha256(head.encode()).hexdigest() == POLICY_BEFORE_AMENDMENTS
+
+
+# Written once each (--decide, then --heldout-first-run) and never rewritten.
+DECISION_SHA = "58cd722104f9ea74f3d222074011f2128242b0483bc245809c3338c3a59aaa37"
+HELDOUT_FIRST_RUN_SHA = "1f553f41f6cffc0a0439930b204ec4fff391063fa5bb08a1e74cadd9c082c2ae"
+
+
+def test_decision_and_held_out_first_run_are_kept_as_written():
+    assert _sha("results/phase4b_decision.json") == DECISION_SHA
+    assert _sha("results/phase4b_heldout_first_run.json") == HELDOUT_FIRST_RUN_SHA
+
+
+def test_the_evaluation_reproduces_dev_and_the_held_out_first_run_exactly():
+    from evaluation import phase4b_duplicates as evaluation
+
+    assert evaluation._dump(evaluation.evaluate("dev")) == (EVALUATION / "results/phase4b_dev.json").read_text()
+    frozen = json.loads((EVALUATION / "results/phase4b_heldout_first_run.json").read_text())
+    assert evaluation._dump(evaluation.evaluate("heldout")) == evaluation._dump(frozen["result"])
+
+
+def test_held_out_gate_as_recorded():
+    """The frozen gate: precise and safe, so automatic grouping is on; the
+    recall target was not met (reported, not hidden)."""
+    frozen = json.loads((EVALUATION / "results/phase4b_heldout_first_run.json").read_text())
+    gate, overall, safety = frozen["gate"], frozen["result"]["overall"], frozen["result"]["safety"]
+    assert gate["automatic_grouping_enabled"] is True
+    assert gate["recall_at_least_0_85"] is False
+    assert overall["precision"] >= 0.99
+    assert safety == {"groups_across_conflicting_requisitions": 0, "groups_joining_sample_and_live": 0}

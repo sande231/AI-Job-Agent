@@ -1,0 +1,3858 @@
+{
+ "gate": {
+  "automatic_grouping_enabled": true,
+  "precision_at_least_0_99": true,
+  "recall_at_least_0_85": false,
+  "zero_conflicting_requisition_groups": true,
+  "zero_sample_live_groups": true
+ },
+ "result": {
+  "ambiguous_only": {
+   "distinct_pairs": 60,
+   "duplicate_pairs": 35,
+   "f1": null,
+   "false_negatives": 35,
+   "false_positives": 2,
+   "pairs": 95,
+   "possible_among_distinct": 54,
+   "possible_rate_among_distinct": 0.9,
+   "precision": 0.0,
+   "precision_ci95": [
+    0.0,
+    0.6576
+   ],
+   "recall": 0.0,
+   "recall_ci95": [
+    0.0,
+    0.0989
+   ],
+   "review_coverage": 0.9429,
+   "true_positives": 0
+  },
+  "candidates": {
+   "compared_pairs": 3095,
+   "recall": 0.984,
+   "retrieved": 307,
+   "skipped_blocks": 0,
+   "true_duplicate_pairs": 312
+  },
+  "complete_descriptions": {
+   "distinct_pairs": 824,
+   "duplicate_pairs": 53,
+   "f1": 0.7674,
+   "false_negatives": 20,
+   "false_positives": 0,
+   "pairs": 877,
+   "possible_among_distinct": 292,
+   "possible_rate_among_distinct": 0.3544,
+   "precision": 1.0,
+   "precision_ci95": [
+    0.8957,
+    1.0
+   ],
+   "recall": 0.6226,
+   "recall_ci95": [
+    0.4881,
+    0.7406
+   ],
+   "review_coverage": 0.9811,
+   "true_positives": 33
+  },
+  "errors": {
+   "false_negatives": [
+    {
+     "a": {
+      "company": "Harborview Software",
+      "id": "heldout-0185",
+      "location": "Philadelphia, PA",
+      "provider": "feed_g",
+      "requisition": "R-67614",
+      "title": "Software Engineering Intern"
+     },
+     "ambiguous": false,
+     "b": {
+      "company": "Harborview Software",
+      "id": "heldout-0186",
+      "location": "Philadelphia, Pennsylvania",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "SOFTWARE ENGINEERING INTERN"
+     },
+     "cases": [
+      "identical_template",
+      "separate_teams"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "confirmed",
+      "not_grouped_because": "Different employer requisition IDs.",
+      "outcome": "possible",
+      "path": "C4",
+      "reasons": [
+       "Same employer, title and location, with a matching job description and posting date."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Harborview Software",
+      "id": "heldout-0186",
+      "location": "Philadelphia, Pennsylvania",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "SOFTWARE ENGINEERING INTERN"
+     },
+     "ambiguous": false,
+     "b": {
+      "company": "Harborview Software",
+      "id": "heldout-0187",
+      "location": "Philadelphia, PA",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Software Engineering Intern"
+     },
+     "cases": [
+      "identical_template",
+      "separate_teams"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "confirmed",
+      "not_grouped_because": "Different employer requisition IDs.",
+      "outcome": "possible",
+      "path": "C4",
+      "reasons": [
+       "Same employer, title and location, with a matching job description and posting date."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Ivybridge IT Services",
+      "id": "heldout-0234",
+      "location": "Sacramento, CA",
+      "provider": "public",
+      "requisition": "ANN-27-7885",
+      "title": "IT Support Specialist"
+     },
+     "ambiguous": true,
+     "b": {
+      "company": "Keystone Talent Solutions",
+      "id": "heldout-0742",
+      "location": "Sacramento, CA",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "IT Support Specialist"
+     },
+     "cases": [
+      "agency_listing",
+      "separate_teams"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "One listing is from a staffing agency.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Ivybridge IT Services",
+      "id": "heldout-0239",
+      "location": "Columbia, MD",
+      "provider": "public",
+      "requisition": "ANN-27-6005",
+      "title": "IT Support Specialist"
+     },
+     "ambiguous": true,
+     "b": {
+      "company": "Keystone Talent Solutions",
+      "id": "heldout-0743",
+      "location": "Columbia, MD (Hybrid)",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "IT Support Specialist"
+     },
+     "cases": [
+      "agency_listing",
+      "location_specific"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "One listing is from a staffing agency.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Ivybridge IT Services",
+      "id": "heldout-0240",
+      "location": "Columbia, Maryland",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "IT Support Spec."
+     },
+     "ambiguous": true,
+     "b": {
+      "company": "Keystone Talent Solutions",
+      "id": "heldout-0743",
+      "location": "Columbia, MD (Hybrid)",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "IT Support Specialist"
+     },
+     "cases": [
+      "agency_listing",
+      "location_specific"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "One listing is from a staffing agency.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Evergreen Partners",
+      "id": "heldout-0246",
+      "location": "Boston, MA",
+      "provider": "public",
+      "requisition": "ANN-27-7697",
+      "title": "Administrative Assistant"
+     },
+     "ambiguous": true,
+     "b": {
+      "company": "Keystone Talent Solutions",
+      "id": "heldout-0744",
+      "location": "Boston, MA",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Administrative Assistant"
+     },
+     "cases": [
+      "agency_listing",
+      "separate_teams"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "One listing is from a staffing agency.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Evergreen Partners, Corporation",
+      "id": "heldout-0247",
+      "location": "Boston, MA",
+      "provider": "board_b",
+      "requisition": "ANN-27-7697",
+      "title": "Administrative Assistant"
+     },
+     "ambiguous": true,
+     "b": {
+      "company": "Keystone Talent Solutions",
+      "id": "heldout-0744",
+      "location": "Boston, MA",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Administrative Assistant"
+     },
+     "cases": [
+      "agency_listing",
+      "separate_teams"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "One listing is from a staffing agency.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Evergreen Partners",
+      "id": "heldout-0251",
+      "location": "Baltimore, MD",
+      "provider": "public",
+      "requisition": "ANN-27-6484",
+      "title": "Administrative Assistant"
+     },
+     "ambiguous": true,
+     "b": {
+      "company": "Keystone Talent Solutions",
+      "id": "heldout-0745",
+      "location": "Baltimore, MD",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Administrative Assistant"
+     },
+     "cases": [
+      "agency_listing",
+      "location_specific"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "One listing is from a staffing agency.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Evergreen Partners",
+      "id": "heldout-0252",
+      "location": "Baltimore, MD",
+      "provider": "board_b",
+      "requisition": "ANN-27-6484",
+      "title": "Administrative Assistant"
+     },
+     "ambiguous": true,
+     "b": {
+      "company": "Keystone Talent Solutions",
+      "id": "heldout-0745",
+      "location": "Baltimore, MD",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Administrative Assistant"
+     },
+     "cases": [
+      "agency_listing",
+      "location_specific"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "One listing is from a staffing agency.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Evergreen Partners",
+      "id": "heldout-0259",
+      "location": "Boston, MA",
+      "provider": "public",
+      "requisition": "ANN-27-4546",
+      "title": "Executive Assistant"
+     },
+     "ambiguous": true,
+     "b": {
+      "company": "Keystone Talent Solutions",
+      "id": "heldout-0746",
+      "location": "Boston, MA",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Executive Assistant"
+     },
+     "cases": [
+      "agency_listing",
+      "recreated_requisition"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "One listing is from a staffing agency.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Riverbend Financial",
+      "id": "heldout-0265",
+      "location": "Arlington, Virginia, United States",
+      "provider": "feed_l",
+      "requisition": null,
+      "title": "Financial Analyst"
+     },
+     "ambiguous": true,
+     "b": {
+      "company": "Keystone Talent Solutions",
+      "id": "heldout-0747",
+      "location": "Arlington, VA",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Financial Analyst"
+     },
+     "cases": [
+      "agency_listing",
+      "separate_teams"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "One listing is from a staffing agency.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Riverbend Financial",
+      "id": "heldout-0266",
+      "location": "Arlington, VA",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Financial Analyst"
+     },
+     "ambiguous": true,
+     "b": {
+      "company": "Keystone Talent Solutions",
+      "id": "heldout-0747",
+      "location": "Arlington, VA",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Financial Analyst"
+     },
+     "cases": [
+      "agency_listing",
+      "separate_teams"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "One listing is from a staffing agency.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Riverbend Financial",
+      "id": "heldout-0273",
+      "location": "Arlington, Virginia, United States",
+      "provider": "feed_l",
+      "requisition": "REQ-6521",
+      "title": "Financial Analyst Intern"
+     },
+     "ambiguous": true,
+     "b": {
+      "company": "Keystone Talent Solutions",
+      "id": "heldout-0748",
+      "location": "Arlington, VA",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Financial Analyst Intern"
+     },
+     "cases": [
+      "agency_listing",
+      "intern_vs_full_time"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "One listing is from a staffing agency.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Riverbend Financial",
+      "id": "heldout-0274",
+      "location": "Arlington, Virginia",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Financial Analyst Intern"
+     },
+     "ambiguous": true,
+     "b": {
+      "company": "Keystone Talent Solutions",
+      "id": "heldout-0748",
+      "location": "Arlington, VA",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Financial Analyst Intern"
+     },
+     "cases": [
+      "agency_listing",
+      "intern_vs_full_time"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "One listing is from a staffing agency.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Riverbend Financial",
+      "id": "heldout-0275",
+      "location": "Arlington, VA",
+      "provider": "board_b",
+      "requisition": "REQ-6521",
+      "title": "Financial Analyst Intern"
+     },
+     "ambiguous": true,
+     "b": {
+      "company": "Keystone Talent Solutions",
+      "id": "heldout-0748",
+      "location": "Arlington, VA",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Financial Analyst Intern"
+     },
+     "cases": [
+      "agency_listing",
+      "intern_vs_full_time"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "One listing is from a staffing agency.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Riverbend Financial",
+      "id": "heldout-0276",
+      "location": "Remote, US",
+      "provider": "feed_l",
+      "requisition": "REQ-1141",
+      "title": "Financial Analyst"
+     },
+     "ambiguous": false,
+     "b": {
+      "company": "Riverbend Financial",
+      "id": "heldout-0277",
+      "location": "Remote",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Financial Analyst"
+     },
+     "cases": [
+      "remote_regions"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Riverbend Financial",
+      "id": "heldout-0280",
+      "location": "Arlington, Virginia, United States; Richmond, Virginia, United States",
+      "provider": "feed_l",
+      "requisition": null,
+      "title": "Accounts Payable Specialist"
+     },
+     "ambiguous": true,
+     "b": {
+      "company": "Keystone Talent Solutions",
+      "id": "heldout-0749",
+      "location": "Arlington, VA / Richmond, VA",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Accounts Payable Specialist"
+     },
+     "cases": [
+      "agency_listing",
+      "multi_location"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "One listing is from a staffing agency.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Riverbend Financial",
+      "id": "heldout-0281",
+      "location": "Arlington, VA / Richmond, VA",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Accounts Payable Specialist"
+     },
+     "ambiguous": true,
+     "b": {
+      "company": "Keystone Talent Solutions",
+      "id": "heldout-0749",
+      "location": "Arlington, VA / Richmond, VA",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Accounts Payable Specialist"
+     },
+     "cases": [
+      "agency_listing",
+      "multi_location"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "One listing is from a staffing agency.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Westbrook Telecom",
+      "id": "heldout-0285",
+      "location": "Washington, District of Columbia",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Customer Success Associate"
+     },
+     "ambiguous": true,
+     "b": {
+      "company": "Keystone Talent Solutions",
+      "id": "heldout-0750",
+      "location": "Washington, DC",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Customer Success Associate"
+     },
+     "cases": [
+      "agency_listing",
+      "location_specific"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "One listing is from a staffing agency.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Westbrook Telecom",
+      "id": "heldout-0288",
+      "location": "Washington, District of Columbia",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Call Center Representative"
+     },
+     "ambiguous": true,
+     "b": {
+      "company": "Keystone Talent Solutions",
+      "id": "heldout-0751",
+      "location": "Washington, DC / Sacramento, CA",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Call Center Representative"
+     },
+     "cases": [
+      "agency_listing",
+      "multi_location"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "One listing is from a staffing agency.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Westbrook Telecom",
+      "id": "heldout-0289",
+      "location": "Sacramento, California",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Call Center Representative"
+     },
+     "ambiguous": true,
+     "b": {
+      "company": "Keystone Talent Solutions",
+      "id": "heldout-0751",
+      "location": "Washington, DC / Sacramento, CA",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Call Center Representative"
+     },
+     "cases": [
+      "agency_listing",
+      "multi_location"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "One listing is from a staffing agency.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Westbrook Telecom",
+      "id": "heldout-0290",
+      "location": "Washington, DC / Sacramento, CA",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Call Center Representative"
+     },
+     "ambiguous": true,
+     "b": {
+      "company": "Keystone Talent Solutions",
+      "id": "heldout-0751",
+      "location": "Washington, DC / Sacramento, CA",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Call Center Representative"
+     },
+     "cases": [
+      "agency_listing",
+      "multi_location"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "One listing is from a staffing agency.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Clearwater Media",
+      "id": "heldout-0299",
+      "location": "Remote - US",
+      "provider": "feed_g",
+      "requisition": "R-41976",
+      "title": "Marketing Coordinator"
+     },
+     "ambiguous": false,
+     "b": {
+      "company": "Clearwater Media Inc.",
+      "id": "heldout-0300",
+      "location": "Remote",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Marketing Coordinator"
+     },
+     "cases": [
+      "remote_regions"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Clearwater Media Inc.",
+      "id": "heldout-0300",
+      "location": "Remote",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Marketing Coordinator"
+     },
+     "ambiguous": false,
+     "b": {
+      "company": "Clearwater Media, Inc",
+      "id": "heldout-0301",
+      "location": "Remote (US only)",
+      "provider": "board_b",
+      "requisition": "R-41976",
+      "title": "  marketing coordinator "
+     },
+     "cases": [
+      "remote_regions"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Windward Health",
+      "id": "heldout-0320",
+      "location": "Denver, CO",
+      "provider": "public",
+      "requisition": "ANN-27-1979",
+      "title": "Health Information Specialist"
+     },
+     "ambiguous": false,
+     "b": {
+      "company": "Windward Health",
+      "id": "heldout-0321",
+      "location": "Denver, Colorado",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Health Information Specialist"
+     },
+     "cases": [
+      "recreated_requisition"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "confirmed",
+      "not_grouped_because": "Different employer requisition IDs.",
+      "outcome": "possible",
+      "path": "C4",
+      "reasons": [
+       "Same employer, title and location, with a matching job description and posting date."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Windward Health",
+      "id": "heldout-0321",
+      "location": "Denver, Colorado",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Health Information Specialist"
+     },
+     "ambiguous": false,
+     "b": {
+      "company": "Windward Health",
+      "id": "heldout-0322",
+      "location": "Denver, CO",
+      "provider": "board_b",
+      "requisition": "ANN-27-1979",
+      "title": "  health information specialist "
+     },
+     "cases": [
+      "recreated_requisition"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "confirmed",
+      "not_grouped_because": "Different employer requisition IDs.",
+      "outcome": "possible",
+      "path": "C4",
+      "reasons": [
+       "Same employer, title and location, with a matching job description and posting date."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Windward Health",
+      "id": "heldout-0323",
+      "location": "Denver, CO",
+      "provider": "public",
+      "requisition": "ANN-27-4856",
+      "title": "Health Information Specialist"
+     },
+     "ambiguous": false,
+     "b": {
+      "company": "Windward Health LLC",
+      "id": "heldout-0324",
+      "location": "Denver, Colorado",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Health Information Specialist"
+     },
+     "cases": [
+      "recreated_requisition"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "confirmed",
+      "not_grouped_because": "Different employer requisition IDs.",
+      "outcome": "possible",
+      "path": "C4",
+      "reasons": [
+       "Same employer, title and location, with a matching job description and posting date."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Windward Health",
+      "id": "heldout-0323",
+      "location": "Denver, CO",
+      "provider": "public",
+      "requisition": "ANN-27-4856",
+      "title": "Health Information Specialist"
+     },
+     "ambiguous": false,
+     "b": {
+      "company": "Windward Health, LLC",
+      "id": "heldout-0325",
+      "location": "Denver, CO",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Health Information Specialist"
+     },
+     "cases": [
+      "recreated_requisition"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "confirmed",
+      "not_grouped_because": "Different employer requisition IDs.",
+      "outcome": "possible",
+      "path": "C4",
+      "reasons": [
+       "Same employer, title and location, with a matching job description and posting date."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Windward Health LLC",
+      "id": "heldout-0324",
+      "location": "Denver, Colorado",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Health Information Specialist"
+     },
+     "ambiguous": false,
+     "b": {
+      "company": "Windward Health, LLC",
+      "id": "heldout-0325",
+      "location": "Denver, CO",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Health Information Specialist"
+     },
+     "cases": [
+      "recreated_requisition"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "confirmed",
+      "not_grouped_because": "Different employer requisition IDs.",
+      "outcome": "possible",
+      "path": "C4",
+      "reasons": [
+       "Same employer, title and location, with a matching job description and posting date."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Fairhaven Public Schools",
+      "id": "heldout-0335",
+      "location": "Remote - US",
+      "provider": "public",
+      "requisition": "ANN-27-5545",
+      "title": "Curriculum Coordinator"
+     },
+     "ambiguous": false,
+     "b": {
+      "company": "Fairhaven Public Schools Corporation",
+      "id": "heldout-0336",
+      "location": "Remote",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Curriculum Coordinator"
+     },
+     "cases": [
+      "remote_regions"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Fairhaven Public Schools Corporation",
+      "id": "heldout-0336",
+      "location": "Remote",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Curriculum Coordinator"
+     },
+     "ambiguous": false,
+     "b": {
+      "company": "Fairhaven Public Schools, Corporation",
+      "id": "heldout-0337",
+      "location": "Remote (US only)",
+      "provider": "board_b",
+      "requisition": "ANN-27-5545",
+      "title": "Curriculum Coordinator"
+     },
+     "cases": [
+      "remote_regions"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Ashford Analytics Corporation",
+      "id": "heldout-0525",
+      "location": "Philadelphia, Pennsylvania",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "DATA ANALYST"
+     },
+     "ambiguous": false,
+     "b": {
+      "company": "Ashford Analytics",
+      "id": "heldout-0526",
+      "location": "Philadelphia, PA",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Data Analyst"
+     },
+     "cases": [
+      "separate_teams"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Ashford Analytics",
+      "id": "heldout-0531",
+      "location": "Philadelphia, PA",
+      "provider": "feed_g",
+      "requisition": "R-28817",
+      "title": "Data Scientist"
+     },
+     "ambiguous": false,
+     "b": {
+      "company": "Ashford Analytics Corporation",
+      "id": "heldout-0532",
+      "location": "Philadelphia, Pennsylvania",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Data Scientist"
+     },
+     "cases": [
+      "recreated_requisition"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "confirmed",
+      "not_grouped_because": "The employer's own job system lists these as separate postings.",
+      "outcome": "possible",
+      "path": "C4",
+      "reasons": [
+       "Same employer, title and location, with a matching job description and posting date."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Ashford Analytics Corporation",
+      "id": "heldout-0532",
+      "location": "Philadelphia, Pennsylvania",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Data Scientist"
+     },
+     "ambiguous": false,
+     "b": {
+      "company": "Ashford Analytics",
+      "id": "heldout-0727",
+      "location": "Philadelphia, PA",
+      "provider": "feed_g",
+      "requisition": "R-28817",
+      "title": "Data Scientist"
+     },
+     "cases": [
+      "recreated_requisition",
+      "repost_new_url"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "confirmed",
+      "not_grouped_because": "The employer's own job system lists these as separate postings.",
+      "outcome": "possible",
+      "path": "C4",
+      "reasons": [
+       "Same employer, title and location, with a matching job description and posting date."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Marlow AI Labs Group",
+      "id": "heldout-0545",
+      "location": "Sacramento, California",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Applied Scientist Intern"
+     },
+     "ambiguous": false,
+     "b": {
+      "company": "Marlow AI Labs Group",
+      "id": "heldout-0708",
+      "location": "Sacramento, California",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "APPLIED SCIENTIST INTERN"
+     },
+     "cases": [
+      "intern_vs_full_time",
+      "repost"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Cedarbrook Security",
+      "id": "heldout-0551",
+      "location": "Columbus, Ohio",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Sr. Cybersecurity Engineer"
+     },
+     "ambiguous": false,
+     "b": {
+      "company": "CS",
+      "id": "heldout-0552",
+      "location": "Columbus, OH",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Senior Cybersecurity Engineer"
+     },
+     "cases": [
+      "levels"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "The company names may be an abbreviation of each other.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Cedarbrook Security",
+      "id": "heldout-0556",
+      "location": "Columbus, Ohio",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Security Analyst"
+     },
+     "ambiguous": false,
+     "b": {
+      "company": "Cedarbrook Security",
+      "id": "heldout-0557",
+      "location": "Boston, Massachusetts",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Security Analyst"
+     },
+     "cases": [
+      "multi_location"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Similar job description, different locations. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Cedarbrook Security",
+      "id": "heldout-0556",
+      "location": "Columbus, Ohio",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Security Analyst"
+     },
+     "ambiguous": false,
+     "b": {
+      "company": "Cedarbrook Security Co.",
+      "id": "heldout-0709",
+      "location": "Columbus, Ohio; Boston, Massachusetts",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Security Analyst"
+     },
+     "cases": [
+      "multi_location",
+      "repost"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Cedarbrook Security",
+      "id": "heldout-0557",
+      "location": "Boston, Massachusetts",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Security Analyst"
+     },
+     "ambiguous": false,
+     "b": {
+      "company": "Cedarbrook Security Co.",
+      "id": "heldout-0709",
+      "location": "Columbus, Ohio; Boston, Massachusetts",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Security Analyst"
+     },
+     "cases": [
+      "multi_location",
+      "repost"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Maplewood IT Services",
+      "id": "heldout-0560",
+      "location": "Columbia, MD",
+      "provider": "feed_g",
+      "requisition": null,
+      "title": "Help Desk Technician"
+     },
+     "ambiguous": true,
+     "b": {
+      "company": "Keystone Talent Solutions",
+      "id": "heldout-0761",
+      "location": "Columbia, MD",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Help Desk Technician"
+     },
+     "cases": [
+      "agency_listing",
+      "separate_teams"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "One listing is from a staffing agency.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Maplewood IT Services Inc.",
+      "id": "heldout-0561",
+      "location": "Columbia, Maryland",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Help Desk Technician"
+     },
+     "ambiguous": true,
+     "b": {
+      "company": "Keystone Talent Solutions",
+      "id": "heldout-0761",
+      "location": "Columbia, MD",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Help Desk Technician"
+     },
+     "cases": [
+      "agency_listing",
+      "separate_teams"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "One description is a shorter version of the other.",
+       "One listing is from a staffing agency.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Maplewood IT Services",
+      "id": "heldout-0562",
+      "location": "Columbia, MD",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Help Desk Technician"
+     },
+     "ambiguous": true,
+     "b": {
+      "company": "Keystone Talent Solutions",
+      "id": "heldout-0761",
+      "location": "Columbia, MD",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Help Desk Technician"
+     },
+     "cases": [
+      "agency_listing",
+      "separate_teams"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "One listing is from a staffing agency.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Maplewood IT Services",
+      "id": "heldout-0566",
+      "location": "Columbia, MD",
+      "provider": "feed_g",
+      "requisition": null,
+      "title": "Help Desk Technician (Part-Time)"
+     },
+     "ambiguous": true,
+     "b": {
+      "company": "Keystone Talent Solutions",
+      "id": "heldout-0762",
+      "location": "Columbia, MD",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Help Desk Technician (Part-Time)"
+     },
+     "cases": [
+      "agency_listing",
+      "part_time"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "One listing is from a staffing agency.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Maplewood IT Services Inc.",
+      "id": "heldout-0567",
+      "location": "Columbia, Maryland",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Help Desk Tech (Part-Time)"
+     },
+     "ambiguous": true,
+     "b": {
+      "company": "Keystone Talent Solutions",
+      "id": "heldout-0762",
+      "location": "Columbia, MD",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Help Desk Technician (Part-Time)"
+     },
+     "cases": [
+      "agency_listing",
+      "part_time"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "One listing is from a staffing agency.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Oakridge Partners",
+      "id": "heldout-0573",
+      "location": "Silver Spring, Maryland, United States",
+      "provider": "feed_l",
+      "requisition": null,
+      "title": "Administrative Assistant"
+     },
+     "ambiguous": true,
+     "b": {
+      "company": "Keystone Talent Solutions",
+      "id": "heldout-0763",
+      "location": "Silver Spring, MD (Hybrid)",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Administrative Assistant"
+     },
+     "cases": [
+      "agency_listing",
+      "location_specific"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "One listing is from a staffing agency.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Oakridge Partners",
+      "id": "heldout-0577",
+      "location": "Remote, US",
+      "provider": "feed_l",
+      "requisition": null,
+      "title": "Administrative Assistant"
+     },
+     "ambiguous": true,
+     "b": {
+      "company": "Keystone Talent Solutions",
+      "id": "heldout-0764",
+      "location": "Remote (US only)",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Administrative Assistant"
+     },
+     "cases": [
+      "agency_listing",
+      "remote_regions"
+     ],
+     "outcome": "distinct",
+     "why": {
+      "classification": "not compared",
+      "outcome": "distinct",
+      "path": null,
+      "reasons": [
+       "Not compared (nothing in common to compare)."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Oakridge Partners",
+      "id": "heldout-0578",
+      "location": "Remote (US only)",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Administrative Assistant"
+     },
+     "ambiguous": true,
+     "b": {
+      "company": "Keystone Talent Solutions",
+      "id": "heldout-0764",
+      "location": "Remote (US only)",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Administrative Assistant"
+     },
+     "cases": [
+      "agency_listing",
+      "remote_regions"
+     ],
+     "outcome": "distinct",
+     "why": {
+      "classification": "not compared",
+      "outcome": "distinct",
+      "path": null,
+      "reasons": [
+       "Not compared (nothing in common to compare)."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Fenwick Financial",
+      "id": "heldout-0586",
+      "location": "Seattle, WA",
+      "provider": "feed_g",
+      "requisition": "R-10354",
+      "title": "Accounts Payable Specialist"
+     },
+     "ambiguous": true,
+     "b": {
+      "company": "Keystone Talent Solutions",
+      "id": "heldout-0765",
+      "location": "Seattle, WA",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Accounts Payable Specialist"
+     },
+     "cases": [
+      "agency_listing",
+      "separate_teams"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "One listing is from a staffing agency.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Fenwick Financial",
+      "id": "heldout-0587",
+      "location": "Seattle, WA",
+      "provider": "board_b",
+      "requisition": "R-10354",
+      "title": "Accounts Payable Specialist"
+     },
+     "ambiguous": true,
+     "b": {
+      "company": "Keystone Talent Solutions",
+      "id": "heldout-0765",
+      "location": "Seattle, WA",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Accounts Payable Specialist"
+     },
+     "cases": [
+      "agency_listing",
+      "separate_teams"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "One listing is from a staffing agency.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Fenwick Financial",
+      "id": "heldout-0594",
+      "location": "Seattle, WA",
+      "provider": "feed_g",
+      "requisition": null,
+      "title": "Senior Accounts Payable Specialist"
+     },
+     "ambiguous": true,
+     "b": {
+      "company": "Keystone Talent Solutions",
+      "id": "heldout-0766",
+      "location": "Seattle, WA",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Senior Accounts Payable Specialist"
+     },
+     "cases": [
+      "agency_listing",
+      "levels"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "One listing is from a staffing agency.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Fenwick Financial Corporation",
+      "id": "heldout-0595",
+      "location": "Seattle, Washington",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Senior Accounts Payable Specialist"
+     },
+     "ambiguous": true,
+     "b": {
+      "company": "Keystone Talent Solutions",
+      "id": "heldout-0766",
+      "location": "Seattle, WA",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Senior Accounts Payable Specialist"
+     },
+     "cases": [
+      "agency_listing",
+      "levels"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "One listing is from a staffing agency.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Fenwick Financial, Corporation",
+      "id": "heldout-0596",
+      "location": "Seattle, WA",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Senior Accounts Payable Specialist"
+     },
+     "ambiguous": true,
+     "b": {
+      "company": "Keystone Talent Solutions",
+      "id": "heldout-0766",
+      "location": "Seattle, WA",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Senior Accounts Payable Specialist"
+     },
+     "cases": [
+      "agency_listing",
+      "levels"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "One listing is from a staffing agency.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Granite Telecom",
+      "id": "heldout-0602",
+      "location": "Austin, Texas, United States",
+      "provider": "feed_l",
+      "requisition": null,
+      "title": "Customer Support Representative"
+     },
+     "ambiguous": true,
+     "b": {
+      "company": "Keystone Talent Solutions",
+      "id": "heldout-0767",
+      "location": "Austin, TX",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Customer Support Representative"
+     },
+     "cases": [
+      "agency_listing",
+      "separate_teams"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "One description is a shorter version of the other.",
+       "One listing is from a staffing agency.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Granite Telecom",
+      "id": "heldout-0603",
+      "location": "Austin, Texas",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Customer Support Representative"
+     },
+     "ambiguous": true,
+     "b": {
+      "company": "Keystone Talent Solutions",
+      "id": "heldout-0767",
+      "location": "Austin, TX",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Customer Support Representative"
+     },
+     "cases": [
+      "agency_listing",
+      "separate_teams"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "One listing is from a staffing agency.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Granite Telecom",
+      "id": "heldout-0608",
+      "location": "Austin, Texas",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Customer Support Rep (Part-Time)"
+     },
+     "ambiguous": true,
+     "b": {
+      "company": "Keystone Talent Solutions",
+      "id": "heldout-0768",
+      "location": "Austin, TX",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Customer Support Representative (Part-Time)"
+     },
+     "cases": [
+      "agency_listing",
+      "part_time"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "One listing is from a staffing agency.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Granite Telecom",
+      "id": "heldout-0609",
+      "location": "Remote",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Customer Support Rep"
+     },
+     "ambiguous": false,
+     "b": {
+      "company": "Granite Telecom",
+      "id": "heldout-0610",
+      "location": "Remote (US only)",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Customer Support Representative"
+     },
+     "cases": [
+      "remote_regions"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Bellmont Media",
+      "id": "heldout-0614",
+      "location": "Washington, District of Columbia",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "DIGITAL MARKETING SPECIALIST"
+     },
+     "ambiguous": false,
+     "b": {
+      "company": "Bellmont Media",
+      "id": "heldout-0615",
+      "location": "Washington, DC",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Digital Marketing Specialist"
+     },
+     "cases": [
+      "identical_template",
+      "separate_teams"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "BM",
+      "id": "heldout-0616",
+      "location": "Washington, DC",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Digital Marketing Specialist"
+     },
+     "ambiguous": false,
+     "b": {
+      "company": "Bellmont Media",
+      "id": "heldout-0712",
+      "location": "Washington, District of Columbia",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Digital Marketing Specialist"
+     },
+     "cases": [
+      "repost",
+      "separate_teams"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "One description is a shorter version of the other.",
+       "The company names may be an abbreviation of each other.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Bluefin Health",
+      "id": "heldout-0623",
+      "location": "Hybrid - Albany, NY",
+      "provider": "feed_g",
+      "requisition": null,
+      "title": "Health Information Specialist"
+     },
+     "ambiguous": false,
+     "b": {
+      "company": "Bluefin Health",
+      "id": "heldout-0624",
+      "location": "Albany, New York",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "HEALTH INFORMATION SPECIALIST"
+     },
+     "cases": [
+      "separate_teams"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "One description is a shorter version of the other.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Bluefin Health",
+      "id": "heldout-0624",
+      "location": "Albany, New York",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "HEALTH INFORMATION SPECIALIST"
+     },
+     "ambiguous": false,
+     "b": {
+      "company": "Bluefin Health",
+      "id": "heldout-0625",
+      "location": "Albany, NY (Hybrid)",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Health Information Specialist"
+     },
+     "cases": [
+      "separate_teams"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Bluefin Health",
+      "id": "heldout-0633",
+      "location": "Albany, NY",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Health Information Specialist (Part-Time)"
+     },
+     "ambiguous": false,
+     "b": {
+      "company": "Bluefin Health",
+      "id": "heldout-0713",
+      "location": "Albany, New York",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Health Information Specialist (Part-Time)"
+     },
+     "cases": [
+      "part_time",
+      "repost"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Bluefin Health",
+      "id": "heldout-0634",
+      "location": "Remote - US",
+      "provider": "feed_g",
+      "requisition": "R-18223",
+      "title": "Health Information Specialist"
+     },
+     "ambiguous": false,
+     "b": {
+      "company": "Bluefin Health",
+      "id": "heldout-0635",
+      "location": "Remote",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Health Information Specialist"
+     },
+     "cases": [
+      "remote_regions"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Bluefin Health",
+      "id": "heldout-0635",
+      "location": "Remote",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Health Information Specialist"
+     },
+     "ambiguous": false,
+     "b": {
+      "company": "BH",
+      "id": "heldout-0636",
+      "location": "Remote (US only)",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Health Information Specialist"
+     },
+     "cases": [
+      "remote_regions"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "not compared",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Not compared (nothing in common to compare)."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Bluefin Health",
+      "id": "heldout-0635",
+      "location": "Remote",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Health Information Specialist"
+     },
+     "ambiguous": false,
+     "b": {
+      "company": "Bluefin Health",
+      "id": "heldout-0729",
+      "location": "Remote - US",
+      "provider": "feed_g",
+      "requisition": "R-18223",
+      "title": "Health Information Specialist"
+     },
+     "cases": [
+      "remote_regions",
+      "repost_new_url"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Bluefin Health",
+      "id": "heldout-0640",
+      "location": "Albany, NY",
+      "provider": "feed_g",
+      "requisition": "R-89953",
+      "title": "Medical Office Coordinator"
+     },
+     "ambiguous": false,
+     "b": {
+      "company": "Bluefin Health",
+      "id": "heldout-0641",
+      "location": "Albany, New York",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "MEDICAL OFFICE COORDINATOR"
+     },
+     "cases": [
+      "recreated_requisition"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "One description is a shorter version of the other.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Lakeshore Public Schools",
+      "id": "heldout-0642",
+      "location": "Albany, New York, United States",
+      "provider": "feed_l",
+      "requisition": null,
+      "title": "Curriculum Coordinator"
+     },
+     "ambiguous": false,
+     "b": {
+      "company": "Lakeshore Public Schools",
+      "id": "heldout-0643",
+      "location": "Albany, New York",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Curriculum Coord."
+     },
+     "cases": [
+      "identical_template",
+      "separate_teams"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "confirmed",
+      "not_grouped_because": "This posting fits more than one opening, so it was not grouped automatically.",
+      "outcome": "possible",
+      "path": "C4",
+      "reasons": [
+       "Same employer, title and location, with a matching job description and posting date."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Lakeshore Public Schools",
+      "id": "heldout-0643",
+      "location": "Albany, New York",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Curriculum Coord."
+     },
+     "ambiguous": false,
+     "b": {
+      "company": "Lakeshore Public Schools",
+      "id": "heldout-0644",
+      "location": "Albany, NY",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "  curriculum coordinator "
+     },
+     "cases": [
+      "identical_template",
+      "separate_teams"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "confirmed",
+      "not_grouped_because": "This posting fits more than one opening, so it was not grouped automatically.",
+      "outcome": "possible",
+      "path": "C4",
+      "reasons": [
+       "Same employer, title and location, with a matching job description and posting date."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Lakeshore Public Schools",
+      "id": "heldout-0651",
+      "location": "Albany, New York",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Curriculum Coord. (Part-Time)"
+     },
+     "ambiguous": false,
+     "b": {
+      "company": "Lakeshore Public Schools",
+      "id": "heldout-0714",
+      "location": "Albany, New York",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Curriculum Coordinator (Part-Time)"
+     },
+     "cases": [
+      "part_time",
+      "repost"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Lakeshore Public Schools",
+      "id": "heldout-0656",
+      "location": "Albany, New York, United States",
+      "provider": "feed_l",
+      "requisition": null,
+      "title": "Curriculum Coordinator"
+     },
+     "ambiguous": false,
+     "b": {
+      "company": "Lakeshore Public Schools LLC",
+      "id": "heldout-0657",
+      "location": "Albany, New York",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "CURRICULUM COORD."
+     },
+     "cases": [
+      "identical_template"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "confirmed",
+      "not_grouped_because": "This posting fits more than one opening, so it was not grouped automatically.",
+      "outcome": "possible",
+      "path": "C4",
+      "reasons": [
+       "Same employer, title and location, with a matching job description and posting date."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Willowmére Logistics",
+      "id": "heldout-0669",
+      "location": "Raleigh, NC",
+      "provider": "feed_g",
+      "requisition": null,
+      "title": "Logistics Associate"
+     },
+     "ambiguous": false,
+     "b": {
+      "company": "Willowmére Logistics",
+      "id": "heldout-0670",
+      "location": "Raleigh, North Carolina",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "LOGISTICS ASSOCIATE"
+     },
+     "cases": [
+      "recreated_requisition"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "confirmed",
+      "not_grouped_because": "The employer's own job system lists these as separate postings.",
+      "outcome": "possible",
+      "path": "C4",
+      "reasons": [
+       "Same employer, title and location, with a matching job description and posting date."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Willowmére Logistics",
+      "id": "heldout-0669",
+      "location": "Raleigh, NC",
+      "provider": "feed_g",
+      "requisition": null,
+      "title": "Logistics Associate"
+     },
+     "ambiguous": false,
+     "b": {
+      "company": "Willowmére Logistics Corporation",
+      "id": "heldout-0715",
+      "location": "Raleigh, North Carolina",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Logistics Associate"
+     },
+     "cases": [
+      "recreated_requisition",
+      "repost"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "confirmed",
+      "not_grouped_because": "The employer's own job system lists these as separate postings.",
+      "outcome": "possible",
+      "path": "C4",
+      "reasons": [
+       "Same employer, title and location, with a matching job description and posting date."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Willowmére Logistics",
+      "id": "heldout-0670",
+      "location": "Raleigh, North Carolina",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "LOGISTICS ASSOCIATE"
+     },
+     "ambiguous": false,
+     "b": {
+      "company": "Willowmére Logistics",
+      "id": "heldout-0671",
+      "location": "Raleigh, NC",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Logistics Associate"
+     },
+     "cases": [
+      "recreated_requisition"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "confirmed",
+      "not_grouped_because": "The employer's own job system lists these as separate postings.",
+      "outcome": "possible",
+      "path": "C4",
+      "reasons": [
+       "Same employer, title and location, with a matching job description and posting date."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Willowmére Logistics",
+      "id": "heldout-0670",
+      "location": "Raleigh, North Carolina",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "LOGISTICS ASSOCIATE"
+     },
+     "ambiguous": false,
+     "b": {
+      "company": "Willowmére Logistics Corporation",
+      "id": "heldout-0715",
+      "location": "Raleigh, North Carolina",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Logistics Associate"
+     },
+     "cases": [
+      "recreated_requisition",
+      "repost"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "possible",
+      "outcome": "possible",
+      "path": null,
+      "reasons": [
+       "Same job title at the same employer.",
+       "Similar job description.",
+       "Same location.",
+       "Not enough evidence to group them automatically. Review before grouping."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Willowmére Logistics",
+      "id": "heldout-0671",
+      "location": "Raleigh, NC",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Logistics Associate"
+     },
+     "ambiguous": false,
+     "b": {
+      "company": "Willowmére Logistics Corporation",
+      "id": "heldout-0715",
+      "location": "Raleigh, North Carolina",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Logistics Associate"
+     },
+     "cases": [
+      "recreated_requisition",
+      "repost"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "confirmed",
+      "not_grouped_because": "The employer's own job system lists these as separate postings.",
+      "outcome": "possible",
+      "path": "C4",
+      "reasons": [
+       "Same employer, title and location, with a matching job description and posting date."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Willowmére Logistics",
+      "id": "heldout-0672",
+      "location": "Raleigh, NC",
+      "provider": "feed_g",
+      "requisition": "R-87221",
+      "title": "Logistics Associate"
+     },
+     "ambiguous": false,
+     "b": {
+      "company": "Willowmére Logistics Corporation",
+      "id": "heldout-0673",
+      "location": "Raleigh, North Carolina",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Logistics Associate"
+     },
+     "cases": [
+      "recreated_requisition"
+     ],
+     "outcome": "possible",
+     "why": {
+      "classification": "confirmed",
+      "not_grouped_because": "The employer's own job system lists these as separate postings.",
+      "outcome": "possible",
+      "path": "C4",
+      "reasons": [
+       "Same employer, title and location, with a matching job description and posting date."
+      ]
+     }
+    }
+   ],
+   "false_positives": [
+    {
+     "a": {
+      "company": "Bellmont Media",
+      "id": "heldout-0614",
+      "location": "Washington, District of Columbia",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "DIGITAL MARKETING SPECIALIST"
+     },
+     "ambiguous": true,
+     "b": {
+      "company": "Bellmont Media, Co",
+      "id": "heldout-0622",
+      "location": "Washington, DC",
+      "provider": "board_b",
+      "requisition": null,
+      "title": "Digital Marketing Specialist"
+     },
+     "cases": [
+      "identical_template",
+      "separate_teams"
+     ],
+     "outcome": "confirmed",
+     "why": {
+      "classification": "confirmed",
+      "outcome": "confirmed",
+      "path": "C4",
+      "reasons": [
+       "Same employer, title and location, with a matching job description and posting date."
+      ]
+     }
+    },
+    {
+     "a": {
+      "company": "Bluefin Health",
+      "id": "heldout-0639",
+      "location": "Albany, New York",
+      "provider": "board_a",
+      "requisition": null,
+      "title": "Medical Office Coordinator"
+     },
+     "ambiguous": true,
+     "b": {
+      "company": "Bluefin Health",
+      "id": "heldout-0640",
+      "location": "Albany, NY",
+      "provider": "feed_g",
+      "requisition": "R-89953",
+      "title": "Medical Office Coordinator"
+     },
+     "cases": [
+      "recreated_requisition"
+     ],
+     "outcome": "confirmed",
+     "why": {
+      "classification": "confirmed",
+      "outcome": "confirmed",
+      "path": "C4",
+      "reasons": [
+       "Same employer, title and location, with a matching job description and posting date."
+      ]
+     }
+    }
+   ]
+  },
+  "groups": {
+   "groups_with_more_than_one_posting": 123,
+   "incorrectly_combined_groups": 2,
+   "incorrectly_separated_opportunities": 41,
+   "multi_posting_opportunities": 140,
+   "pair_precision": 0.9916,
+   "pair_recall": 0.7596,
+   "predicted_groups": 222
+  },
+  "incomplete_description": {
+   "distinct_pairs": 2521,
+   "duplicate_pairs": 259,
+   "f1": 0.8774,
+   "false_negatives": 55,
+   "false_positives": 2,
+   "pairs": 2780,
+   "possible_among_distinct": 1003,
+   "possible_rate_among_distinct": 0.3979,
+   "precision": 0.9903,
+   "precision_ci95": [
+    0.9653,
+    0.9973
+   ],
+   "recall": 0.7876,
+   "recall_ci95": [
+    0.7338,
+    0.8331
+   ],
+   "review_coverage": 0.9961,
+   "true_positives": 204
+  },
+  "opportunities": 180,
+  "overall": {
+   "distinct_pairs": 3345,
+   "duplicate_pairs": 312,
+   "f1": 0.8603,
+   "false_negatives": 75,
+   "false_positives": 2,
+   "pairs": 3657,
+   "possible_among_distinct": 1295,
+   "possible_rate_among_distinct": 0.3871,
+   "precision": 0.9916,
+   "precision_ci95": [
+    0.97,
+    0.9977
+   ],
+   "recall": 0.7596,
+   "recall_ci95": [
+    0.7092,
+    0.8037
+   ],
+   "review_coverage": 0.9936,
+   "true_positives": 237
+  },
+  "per_career_area": {
+   "administration": {
+    "distinct_pairs": 561,
+    "duplicate_pairs": 38,
+    "f1": 0.8824,
+    "false_negatives": 8,
+    "false_positives": 0,
+    "pairs": 599,
+    "possible_among_distinct": 184,
+    "possible_rate_among_distinct": 0.328,
+    "precision": 1.0,
+    "precision_ci95": [
+     0.8865,
+     1.0
+    ],
+    "recall": 0.7895,
+    "recall_ci95": [
+     0.6365,
+     0.8893
+    ],
+    "review_coverage": 0.9474,
+    "true_positives": 30
+   },
+   "ai": {
+    "distinct_pairs": 107,
+    "duplicate_pairs": 12,
+    "f1": 0.9565,
+    "false_negatives": 1,
+    "false_positives": 0,
+    "pairs": 119,
+    "possible_among_distinct": 19,
+    "possible_rate_among_distinct": 0.1776,
+    "precision": 1.0,
+    "precision_ci95": [
+     0.7412,
+     1.0
+    ],
+    "recall": 0.9167,
+    "recall_ci95": [
+     0.6461,
+     0.9851
+    ],
+    "review_coverage": 1.0,
+    "true_positives": 11
+   },
+   "customer_support": {
+    "distinct_pairs": 230,
+    "duplicate_pairs": 22,
+    "f1": 0.7778,
+    "false_negatives": 8,
+    "false_positives": 0,
+    "pairs": 252,
+    "possible_among_distinct": 105,
+    "possible_rate_among_distinct": 0.4565,
+    "precision": 1.0,
+    "precision_ci95": [
+     0.7847,
+     1.0
+    ],
+    "recall": 0.6364,
+    "recall_ci95": [
+     0.4295,
+     0.8027
+    ],
+    "review_coverage": 1.0,
+    "true_positives": 14
+   },
+   "cybersecurity": {
+    "distinct_pairs": 82,
+    "duplicate_pairs": 9,
+    "f1": 0.7143,
+    "false_negatives": 4,
+    "false_positives": 0,
+    "pairs": 91,
+    "possible_among_distinct": 13,
+    "possible_rate_among_distinct": 0.1585,
+    "precision": 1.0,
+    "precision_ci95": [
+     0.5655,
+     1.0
+    ],
+    "recall": 0.5556,
+    "recall_ci95": [
+     0.2666,
+     0.8112
+    ],
+    "review_coverage": 1.0,
+    "true_positives": 5
+   },
+   "data_science": {
+    "distinct_pairs": 104,
+    "duplicate_pairs": 12,
+    "f1": 0.8571,
+    "false_negatives": 3,
+    "false_positives": 0,
+    "pairs": 116,
+    "possible_among_distinct": 23,
+    "possible_rate_among_distinct": 0.2212,
+    "precision": 1.0,
+    "precision_ci95": [
+     0.7008,
+     1.0
+    ],
+    "recall": 0.75,
+    "recall_ci95": [
+     0.4677,
+     0.9111
+    ],
+    "review_coverage": 1.0,
+    "true_positives": 9
+   },
+   "education": {
+    "distinct_pairs": 236,
+    "duplicate_pairs": 21,
+    "f1": 0.8333,
+    "false_negatives": 6,
+    "false_positives": 0,
+    "pairs": 257,
+    "possible_among_distinct": 164,
+    "possible_rate_among_distinct": 0.6949,
+    "precision": 1.0,
+    "precision_ci95": [
+     0.7961,
+     1.0
+    ],
+    "recall": 0.7143,
+    "recall_ci95": [
+     0.5004,
+     0.8619
+    ],
+    "review_coverage": 1.0,
+    "true_positives": 15
+   },
+   "finance": {
+    "distinct_pairs": 388,
+    "duplicate_pairs": 50,
+    "f1": 0.8506,
+    "false_negatives": 13,
+    "false_positives": 0,
+    "pairs": 438,
+    "possible_among_distinct": 40,
+    "possible_rate_among_distinct": 0.1031,
+    "precision": 1.0,
+    "precision_ci95": [
+     0.9059,
+     1.0
+    ],
+    "recall": 0.74,
+    "recall_ci95": [
+     0.6045,
+     0.8413
+    ],
+    "review_coverage": 1.0,
+    "true_positives": 37
+   },
+   "healthcare_admin": {
+    "distinct_pairs": 486,
+    "duplicate_pairs": 38,
+    "f1": 0.8,
+    "false_negatives": 12,
+    "false_positives": 1,
+    "pairs": 524,
+    "possible_among_distinct": 231,
+    "possible_rate_among_distinct": 0.4753,
+    "precision": 0.963,
+    "precision_ci95": [
+     0.8172,
+     0.9934
+    ],
+    "recall": 0.6842,
+    "recall_ci95": [
+     0.5254,
+     0.8092
+    ],
+    "review_coverage": 1.0,
+    "true_positives": 26
+   },
+   "it_support": {
+    "distinct_pairs": 149,
+    "duplicate_pairs": 21,
+    "f1": 0.7647,
+    "false_negatives": 8,
+    "false_positives": 0,
+    "pairs": 170,
+    "possible_among_distinct": 78,
+    "possible_rate_among_distinct": 0.5235,
+    "precision": 1.0,
+    "precision_ci95": [
+     0.7719,
+     1.0
+    ],
+    "recall": 0.619,
+    "recall_ci95": [
+     0.4088,
+     0.7925
+    ],
+    "review_coverage": 1.0,
+    "true_positives": 13
+   },
+   "marketing": {
+    "distinct_pairs": 178,
+    "duplicate_pairs": 15,
+    "f1": 0.8148,
+    "false_negatives": 4,
+    "false_positives": 1,
+    "pairs": 193,
+    "possible_among_distinct": 112,
+    "possible_rate_among_distinct": 0.6292,
+    "precision": 0.9167,
+    "precision_ci95": [
+     0.6461,
+     0.9851
+    ],
+    "recall": 0.7333,
+    "recall_ci95": [
+     0.4805,
+     0.891
+    ],
+    "review_coverage": 1.0,
+    "true_positives": 11
+   },
+   "operations": {
+    "distinct_pairs": 347,
+    "duplicate_pairs": 34,
+    "f1": 0.9032,
+    "false_negatives": 6,
+    "false_positives": 0,
+    "pairs": 381,
+    "possible_among_distinct": 63,
+    "possible_rate_among_distinct": 0.1816,
+    "precision": 1.0,
+    "precision_ci95": [
+     0.8794,
+     1.0
+    ],
+    "recall": 0.8235,
+    "recall_ci95": [
+     0.6649,
+     0.9165
+    ],
+    "review_coverage": 1.0,
+    "true_positives": 28
+   },
+   "software_internship": {
+    "distinct_pairs": 477,
+    "duplicate_pairs": 40,
+    "f1": 0.9744,
+    "false_negatives": 2,
+    "false_positives": 0,
+    "pairs": 517,
+    "possible_among_distinct": 263,
+    "possible_rate_among_distinct": 0.5514,
+    "precision": 1.0,
+    "precision_ci95": [
+     0.9082,
+     1.0
+    ],
+    "recall": 0.95,
+    "recall_ci95": [
+     0.835,
+     0.9862
+    ],
+    "review_coverage": 1.0,
+    "true_positives": 38
+   }
+  },
+  "per_case": {
+   "agency_listing": {
+    "distinct_pairs": 354,
+    "duplicate_pairs": 35,
+    "f1": null,
+    "false_negatives": 35,
+    "false_positives": 0,
+    "pairs": 389,
+    "possible_among_distinct": 69,
+    "possible_rate_among_distinct": 0.1949,
+    "precision": null,
+    "precision_ci95": [
+     null,
+     null
+    ],
+    "recall": 0.0,
+    "recall_ci95": [
+     0.0,
+     0.0989
+    ],
+    "review_coverage": 0.9429,
+    "true_positives": 0
+   },
+   "cohort": {
+    "distinct_pairs": 161,
+    "duplicate_pairs": 5,
+    "f1": 1.0,
+    "false_negatives": 0,
+    "false_positives": 0,
+    "pairs": 166,
+    "possible_among_distinct": 0,
+    "possible_rate_among_distinct": 0.0,
+    "precision": 1.0,
+    "precision_ci95": [
+     0.5655,
+     1.0
+    ],
+    "recall": 1.0,
+    "recall_ci95": [
+     0.5655,
+     1.0
+    ],
+    "review_coverage": 1.0,
+    "true_positives": 5
+   },
+   "identical_template": {
+    "distinct_pairs": 465,
+    "duplicate_pairs": 21,
+    "f1": 0.8108,
+    "false_negatives": 6,
+    "false_positives": 1,
+    "pairs": 486,
+    "possible_among_distinct": 267,
+    "possible_rate_among_distinct": 0.5742,
+    "precision": 0.9375,
+    "precision_ci95": [
+     0.7167,
+     0.9889
+    ],
+    "recall": 0.7143,
+    "recall_ci95": [
+     0.5004,
+     0.8619
+    ],
+    "review_coverage": 1.0,
+    "true_positives": 15
+   },
+   "intern_vs_full_time": {
+    "distinct_pairs": 304,
+    "duplicate_pairs": 19,
+    "f1": 0.8824,
+    "false_negatives": 4,
+    "false_positives": 0,
+    "pairs": 323,
+    "possible_among_distinct": 0,
+    "possible_rate_among_distinct": 0.0,
+    "precision": 1.0,
+    "precision_ci95": [
+     0.7961,
+     1.0
+    ],
+    "recall": 0.7895,
+    "recall_ci95": [
+     0.5667,
+     0.9149
+    ],
+    "review_coverage": 1.0,
+    "true_positives": 15
+   },
+   "levels": {
+    "distinct_pairs": 542,
+    "duplicate_pairs": 42,
+    "f1": 0.95,
+    "false_negatives": 4,
+    "false_positives": 0,
+    "pairs": 584,
+    "possible_among_distinct": 0,
+    "possible_rate_among_distinct": 0.0,
+    "precision": 1.0,
+    "precision_ci95": [
+     0.9082,
+     1.0
+    ],
+    "recall": 0.9048,
+    "recall_ci95": [
+     0.7793,
+     0.9623
+    ],
+    "review_coverage": 1.0,
+    "true_positives": 38
+   },
+   "location_specific": {
+    "distinct_pairs": 813,
+    "duplicate_pairs": 33,
+    "f1": 0.9,
+    "false_negatives": 6,
+    "false_positives": 0,
+    "pairs": 846,
+    "possible_among_distinct": 358,
+    "possible_rate_among_distinct": 0.4403,
+    "precision": 1.0,
+    "precision_ci95": [
+     0.8754,
+     1.0
+    ],
+    "recall": 0.8182,
+    "recall_ci95": [
+     0.6561,
+     0.9139
+    ],
+    "review_coverage": 1.0,
+    "true_positives": 27
+   },
+   "multi_location": {
+    "distinct_pairs": 508,
+    "duplicate_pairs": 35,
+    "f1": 0.871,
+    "false_negatives": 8,
+    "false_positives": 0,
+    "pairs": 543,
+    "possible_among_distinct": 148,
+    "possible_rate_among_distinct": 0.2913,
+    "precision": 1.0,
+    "precision_ci95": [
+     0.8754,
+     1.0
+    ],
+    "recall": 0.7714,
+    "recall_ci95": [
+     0.6098,
+     0.8793
+    ],
+    "review_coverage": 1.0,
+    "true_positives": 27
+   },
+   "part_time": {
+    "distinct_pairs": 384,
+    "duplicate_pairs": 18,
+    "f1": 0.8387,
+    "false_negatives": 5,
+    "false_positives": 0,
+    "pairs": 402,
+    "possible_among_distinct": 259,
+    "possible_rate_among_distinct": 0.6745,
+    "precision": 1.0,
+    "precision_ci95": [
+     0.7719,
+     1.0
+    ],
+    "recall": 0.7222,
+    "recall_ci95": [
+     0.4913,
+     0.875
+    ],
+    "review_coverage": 1.0,
+    "true_positives": 13
+   },
+   "recreated_requisition": {
+    "distinct_pairs": 408,
+    "duplicate_pairs": 20,
+    "f1": 0.3846,
+    "false_negatives": 15,
+    "false_positives": 1,
+    "pairs": 428,
+    "possible_among_distinct": 127,
+    "possible_rate_among_distinct": 0.3113,
+    "precision": 0.8333,
+    "precision_ci95": [
+     0.4365,
+     0.9699
+    ],
+    "recall": 0.25,
+    "recall_ci95": [
+     0.1119,
+     0.4687
+    ],
+    "review_coverage": 1.0,
+    "true_positives": 5
+   },
+   "remote_regions": {
+    "distinct_pairs": 753,
+    "duplicate_pairs": 35,
+    "f1": 0.8136,
+    "false_negatives": 11,
+    "false_positives": 0,
+    "pairs": 788,
+    "possible_among_distinct": 446,
+    "possible_rate_among_distinct": 0.5923,
+    "precision": 1.0,
+    "precision_ci95": [
+     0.862,
+     1.0
+    ],
+    "recall": 0.6857,
+    "recall_ci95": [
+     0.5202,
+     0.8145
+    ],
+    "review_coverage": 0.9429,
+    "true_positives": 24
+   },
+   "repost": {
+    "distinct_pairs": 278,
+    "duplicate_pairs": 33,
+    "f1": 0.8421,
+    "false_negatives": 9,
+    "false_positives": 0,
+    "pairs": 311,
+    "possible_among_distinct": 113,
+    "possible_rate_among_distinct": 0.4065,
+    "precision": 1.0,
+    "precision_ci95": [
+     0.862,
+     1.0
+    ],
+    "recall": 0.7273,
+    "recall_ci95": [
+     0.5578,
+     0.8493
+    ],
+    "review_coverage": 1.0,
+    "true_positives": 24
+   },
+   "repost_new_url": {
+    "distinct_pairs": 128,
+    "duplicate_pairs": 16,
+    "f1": 0.9333,
+    "false_negatives": 2,
+    "false_positives": 0,
+    "pairs": 144,
+    "possible_among_distinct": 60,
+    "possible_rate_among_distinct": 0.4688,
+    "precision": 1.0,
+    "precision_ci95": [
+     0.7847,
+     1.0
+    ],
+    "recall": 0.875,
+    "recall_ci95": [
+     0.6398,
+     0.965
+    ],
+    "review_coverage": 1.0,
+    "true_positives": 14
+   },
+   "sample": {
+    "distinct_pairs": 39,
+    "duplicate_pairs": 0,
+    "f1": null,
+    "false_negatives": 0,
+    "false_positives": 0,
+    "pairs": 39,
+    "possible_among_distinct": 0,
+    "possible_rate_among_distinct": 0.0,
+    "precision": null,
+    "precision_ci95": [
+     null,
+     null
+    ],
+    "recall": null,
+    "recall_ci95": [
+     null,
+     null
+    ],
+    "review_coverage": null,
+    "true_positives": 0
+   },
+   "seasonal": {
+    "distinct_pairs": 162,
+    "duplicate_pairs": 6,
+    "f1": 1.0,
+    "false_negatives": 0,
+    "false_positives": 0,
+    "pairs": 168,
+    "possible_among_distinct": 109,
+    "possible_rate_among_distinct": 0.6728,
+    "precision": 1.0,
+    "precision_ci95": [
+     0.6097,
+     1.0
+    ],
+    "recall": 1.0,
+    "recall_ci95": [
+     0.6097,
+     1.0
+    ],
+    "review_coverage": 1.0,
+    "true_positives": 6
+   },
+   "separate_teams": {
+    "distinct_pairs": 1590,
+    "duplicate_pairs": 82,
+    "f1": 0.8472,
+    "false_negatives": 21,
+    "false_positives": 1,
+    "pairs": 1672,
+    "possible_among_distinct": 779,
+    "possible_rate_among_distinct": 0.4899,
+    "precision": 0.9839,
+    "precision_ci95": [
+     0.9141,
+     0.9971
+    ],
+    "recall": 0.7439,
+    "recall_ci95": [
+     0.64,
+     0.826
+    ],
+    "review_coverage": 1.0,
+    "true_positives": 61
+   },
+   "shared_template_other_employer": {
+    "distinct_pairs": 386,
+    "duplicate_pairs": 8,
+    "f1": 1.0,
+    "false_negatives": 0,
+    "false_positives": 0,
+    "pairs": 394,
+    "possible_among_distinct": 32,
+    "possible_rate_among_distinct": 0.0829,
+    "precision": 1.0,
+    "precision_ci95": [
+     0.6756,
+     1.0
+    ],
+    "recall": 1.0,
+    "recall_ci95": [
+     0.6756,
+     1.0
+    ],
+    "review_coverage": 1.0,
+    "true_positives": 8
+   }
+  },
+  "per_provider_pair": {
+   "board_a+board_a": {
+    "distinct_pairs": 414,
+    "duplicate_pairs": 20,
+    "f1": 0.8235,
+    "false_negatives": 6,
+    "false_positives": 0,
+    "pairs": 434,
+    "possible_among_distinct": 177,
+    "possible_rate_among_distinct": 0.4275,
+    "precision": 1.0,
+    "precision_ci95": [
+     0.7847,
+     1.0
+    ],
+    "recall": 0.7,
+    "recall_ci95": [
+     0.481,
+     0.8545
+    ],
+    "review_coverage": 1.0,
+    "true_positives": 14
+   },
+   "board_a+board_b": {
+    "distinct_pairs": 722,
+    "duplicate_pairs": 85,
+    "f1": 0.8138,
+    "false_negatives": 26,
+    "false_positives": 1,
+    "pairs": 807,
+    "possible_among_distinct": 242,
+    "possible_rate_among_distinct": 0.3352,
+    "precision": 0.9833,
+    "precision_ci95": [
+     0.9114,
+     0.9971
+    ],
+    "recall": 0.6941,
+    "recall_ci95": [
+     0.5895,
+     0.7819
+    ],
+    "review_coverage": 1.0,
+    "true_positives": 59
+   },
+   "board_a+feed_g": {
+    "distinct_pairs": 352,
+    "duplicate_pairs": 45,
+    "f1": 0.85,
+    "false_negatives": 11,
+    "false_positives": 1,
+    "pairs": 397,
+    "possible_among_distinct": 160,
+    "possible_rate_among_distinct": 0.4545,
+    "precision": 0.9714,
+    "precision_ci95": [
+     0.8547,
+     0.9949
+    ],
+    "recall": 0.7556,
+    "recall_ci95": [
+     0.6133,
+     0.8576
+    ],
+    "review_coverage": 1.0,
+    "true_positives": 34
+   },
+   "board_a+feed_l": {
+    "distinct_pairs": 283,
+    "duplicate_pairs": 39,
+    "f1": 0.96,
+    "false_negatives": 3,
+    "false_positives": 0,
+    "pairs": 322,
+    "possible_among_distinct": 130,
+    "possible_rate_among_distinct": 0.4594,
+    "precision": 1.0,
+    "precision_ci95": [
+     0.9036,
+     1.0
+    ],
+    "recall": 0.9231,
+    "recall_ci95": [
+     0.7968,
+     0.9735
+    ],
+    "review_coverage": 1.0,
+    "true_positives": 36
+   },
+   "board_a+public": {
+    "distinct_pairs": 136,
+    "duplicate_pairs": 17,
+    "f1": 0.9032,
+    "false_negatives": 3,
+    "false_positives": 0,
+    "pairs": 153,
+    "possible_among_distinct": 71,
+    "possible_rate_among_distinct": 0.5221,
+    "precision": 1.0,
+    "precision_ci95": [
+     0.7847,
+     1.0
+    ],
+    "recall": 0.8235,
+    "recall_ci95": [
+     0.5897,
+     0.9381
+    ],
+    "review_coverage": 1.0,
+    "true_positives": 14
+   },
+   "board_a+sample": {
+    "distinct_pairs": 12,
+    "duplicate_pairs": 0,
+    "f1": null,
+    "false_negatives": 0,
+    "false_positives": 0,
+    "pairs": 12,
+    "possible_among_distinct": 0,
+    "possible_rate_among_distinct": 0.0,
+    "precision": null,
+    "precision_ci95": [
+     null,
+     null
+    ],
+    "recall": null,
+    "recall_ci95": [
+     null,
+     null
+    ],
+    "review_coverage": null,
+    "true_positives": 0
+   },
+   "board_b+board_b": {
+    "distinct_pairs": 339,
+    "duplicate_pairs": 10,
+    "f1": null,
+    "false_negatives": 10,
+    "false_positives": 0,
+    "pairs": 349,
+    "possible_among_distinct": 94,
+    "possible_rate_among_distinct": 0.2773,
+    "precision": null,
+    "precision_ci95": [
+     null,
+     null
+    ],
+    "recall": 0.0,
+    "recall_ci95": [
+     -0.0,
+     0.2775
+    ],
+    "review_coverage": 0.9,
+    "true_positives": 0
+   },
+   "board_b+feed_g": {
+    "distinct_pairs": 237,
+    "duplicate_pairs": 35,
+    "f1": 0.9394,
+    "false_negatives": 4,
+    "false_positives": 0,
+    "pairs": 272,
+    "possible_among_distinct": 91,
+    "possible_rate_among_distinct": 0.384,
+    "precision": 1.0,
+    "precision_ci95": [
+     0.8897,
+     1.0
+    ],
+    "recall": 0.8857,
+    "recall_ci95": [
+     0.7405,
+     0.9546
+    ],
+    "review_coverage": 1.0,
+    "true_positives": 31
+   },
+   "board_b+feed_l": {
+    "distinct_pairs": 240,
+    "duplicate_pairs": 32,
+    "f1": 0.8966,
+    "false_negatives": 6,
+    "false_positives": 0,
+    "pairs": 272,
+    "possible_among_distinct": 81,
+    "possible_rate_among_distinct": 0.3375,
+    "precision": 1.0,
+    "precision_ci95": [
+     0.8713,
+     1.0
+    ],
+    "recall": 0.8125,
+    "recall_ci95": [
+     0.6469,
+     0.9111
+    ],
+    "review_coverage": 0.9688,
+    "true_positives": 26
+   },
+   "board_b+public": {
+    "distinct_pairs": 166,
+    "duplicate_pairs": 22,
+    "f1": 0.8421,
+    "false_negatives": 6,
+    "false_positives": 0,
+    "pairs": 188,
+    "possible_among_distinct": 57,
+    "possible_rate_among_distinct": 0.3434,
+    "precision": 1.0,
+    "precision_ci95": [
+     0.8064,
+     1.0
+    ],
+    "recall": 0.7273,
+    "recall_ci95": [
+     0.5185,
+     0.8685
+    ],
+    "review_coverage": 1.0,
+    "true_positives": 16
+   },
+   "board_b+sample": {
+    "distinct_pairs": 14,
+    "duplicate_pairs": 0,
+    "f1": null,
+    "false_negatives": 0,
+    "false_positives": 0,
+    "pairs": 14,
+    "possible_among_distinct": 0,
+    "possible_rate_among_distinct": 0.0,
+    "precision": null,
+    "precision_ci95": [
+     null,
+     null
+    ],
+    "recall": null,
+    "recall_ci95": [
+     null,
+     null
+    ],
+    "review_coverage": null,
+    "true_positives": 0
+   },
+   "feed_g+feed_g": {
+    "distinct_pairs": 205,
+    "duplicate_pairs": 7,
+    "f1": 1.0,
+    "false_negatives": 0,
+    "false_positives": 0,
+    "pairs": 212,
+    "possible_among_distinct": 95,
+    "possible_rate_among_distinct": 0.4634,
+    "precision": 1.0,
+    "precision_ci95": [
+     0.6457,
+     1.0
+    ],
+    "recall": 1.0,
+    "recall_ci95": [
+     0.6457,
+     1.0
+    ],
+    "review_coverage": 1.0,
+    "true_positives": 7
+   },
+   "feed_g+feed_l": {
+    "distinct_pairs": 3,
+    "duplicate_pairs": 0,
+    "f1": null,
+    "false_negatives": 0,
+    "false_positives": 0,
+    "pairs": 3,
+    "possible_among_distinct": 0,
+    "possible_rate_among_distinct": 0.0,
+    "precision": null,
+    "precision_ci95": [
+     null,
+     null
+    ],
+    "recall": null,
+    "recall_ci95": [
+     null,
+     null
+    ],
+    "review_coverage": null,
+    "true_positives": 0
+   },
+   "feed_g+public": {
+    "distinct_pairs": 4,
+    "duplicate_pairs": 0,
+    "f1": null,
+    "false_negatives": 0,
+    "false_positives": 0,
+    "pairs": 4,
+    "possible_among_distinct": 0,
+    "possible_rate_among_distinct": 0.0,
+    "precision": null,
+    "precision_ci95": [
+     null,
+     null
+    ],
+    "recall": null,
+    "recall_ci95": [
+     null,
+     null
+    ],
+    "review_coverage": null,
+    "true_positives": 0
+   },
+   "feed_g+sample": {
+    "distinct_pairs": 11,
+    "duplicate_pairs": 0,
+    "f1": null,
+    "false_negatives": 0,
+    "false_positives": 0,
+    "pairs": 11,
+    "possible_among_distinct": 0,
+    "possible_rate_among_distinct": 0.0,
+    "precision": null,
+    "precision_ci95": [
+     null,
+     null
+    ],
+    "recall": null,
+    "recall_ci95": [
+     null,
+     null
+    ],
+    "review_coverage": null,
+    "true_positives": 0
+   },
+   "feed_l+feed_l": {
+    "distinct_pairs": 124,
+    "duplicate_pairs": 0,
+    "f1": null,
+    "false_negatives": 0,
+    "false_positives": 0,
+    "pairs": 124,
+    "possible_among_distinct": 62,
+    "possible_rate_among_distinct": 0.5,
+    "precision": null,
+    "precision_ci95": [
+     null,
+     null
+    ],
+    "recall": null,
+    "recall_ci95": [
+     null,
+     null
+    ],
+    "review_coverage": null,
+    "true_positives": 0
+   },
+   "feed_l+public": {
+    "distinct_pairs": 7,
+    "duplicate_pairs": 0,
+    "f1": null,
+    "false_negatives": 0,
+    "false_positives": 0,
+    "pairs": 7,
+    "possible_among_distinct": 0,
+    "possible_rate_among_distinct": 0.0,
+    "precision": null,
+    "precision_ci95": [
+     null,
+     null
+    ],
+    "recall": null,
+    "recall_ci95": [
+     null,
+     null
+    ],
+    "review_coverage": null,
+    "true_positives": 0
+   },
+   "feed_l+sample": {
+    "distinct_pairs": 1,
+    "duplicate_pairs": 0,
+    "f1": null,
+    "false_negatives": 0,
+    "false_positives": 0,
+    "pairs": 1,
+    "possible_among_distinct": 0,
+    "possible_rate_among_distinct": 0.0,
+    "precision": null,
+    "precision_ci95": [
+     null,
+     null
+    ],
+    "recall": null,
+    "recall_ci95": [
+     null,
+     null
+    ],
+    "review_coverage": null,
+    "true_positives": 0
+   },
+   "public+public": {
+    "distinct_pairs": 74,
+    "duplicate_pairs": 0,
+    "f1": null,
+    "false_negatives": 0,
+    "false_positives": 0,
+    "pairs": 74,
+    "possible_among_distinct": 35,
+    "possible_rate_among_distinct": 0.473,
+    "precision": null,
+    "precision_ci95": [
+     null,
+     null
+    ],
+    "recall": null,
+    "recall_ci95": [
+     null,
+     null
+    ],
+    "review_coverage": null,
+    "true_positives": 0
+   },
+   "public+sample": {
+    "distinct_pairs": 1,
+    "duplicate_pairs": 0,
+    "f1": null,
+    "false_negatives": 0,
+    "false_positives": 0,
+    "pairs": 1,
+    "possible_among_distinct": 0,
+    "possible_rate_among_distinct": 0.0,
+    "precision": null,
+    "precision_ci95": [
+     null,
+     null
+    ],
+    "recall": null,
+    "recall_ci95": [
+     null,
+     null
+    ],
+    "review_coverage": null,
+    "true_positives": 0
+   }
+  },
+  "postings": 399,
+  "rules_version": "4b.1",
+  "safety": {
+   "groups_across_conflicting_requisitions": 0,
+   "groups_joining_sample_and_live": 0
+  },
+  "split": "heldout",
+  "without_ambiguous": {
+   "distinct_pairs": 3285,
+   "duplicate_pairs": 277,
+   "f1": 0.9222,
+   "false_negatives": 40,
+   "false_positives": 0,
+   "pairs": 3562,
+   "possible_among_distinct": 1241,
+   "possible_rate_among_distinct": 0.3778,
+   "precision": 1.0,
+   "precision_ci95": [
+    0.984,
+    1.0
+   ],
+   "recall": 0.8556,
+   "recall_ci95": [
+    0.8093,
+    0.8921
+   ],
+   "review_coverage": 1.0,
+   "true_positives": 237
+  }
+ }
+}
