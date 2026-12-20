@@ -1,0 +1,86 @@
+{
+ "incomplete_find_and_save": {
+  "data_kind": "live",
+  "providers": [
+   {
+    "provider": "adzuna",
+    "name": "Adzuna",
+    "kind": "live",
+    "status": "partial",
+    "failure": "rate_limited",
+    "message": "Adzuna is limiting requests right now. The search was not retried automatically. Try again later.",
+    "requests": 2,
+    "results": 2,
+    "unusable_results": 0,
+    "searches_run": 1,
+    "searches_planned": 4
+   }
+  ],
+  "partial": true,
+  "unusable_postings": 0,
+  "jobs_checked": 2,
+  "saved_count": 2,
+  "skipped_count": 0
+ },
+ "preview_with_unusable": {
+  "data_kind": "live",
+  "providers": [
+   {
+    "provider": "adzuna",
+    "name": "Adzuna",
+    "kind": "live",
+    "status": "ok",
+    "failure": null,
+    "message": null,
+    "requests": 1,
+    "results": 1,
+    "unusable_results": 3,
+    "searches_run": 1,
+    "searches_planned": 1
+   }
+  ],
+  "partial": false,
+  "unusable_postings": 3,
+  "total_jobs": 1
+ },
+ "preview_empty": {
+  "data_kind": "live",
+  "providers": [
+   {
+    "provider": "adzuna",
+    "name": "Adzuna",
+    "kind": "live",
+    "status": "empty",
+    "failure": null,
+    "message": null,
+    "requests": 1,
+    "results": 0,
+    "unusable_results": 0,
+    "searches_run": 1,
+    "searches_planned": 1
+   }
+  ],
+  "partial": false,
+  "unusable_postings": 0,
+  "total_jobs": 0
+ },
+ "rate_limited_error": {
+  "error": {
+   "status": 502,
+   "code": "job_search_error",
+   "message": "Adzuna is limiting requests right now. The search was not retried automatically. Try again later.",
+   "details": {
+    "reason": "rate_limited",
+    "provider": "adzuna"
+   }
+  }
+ },
+ "sample_save": {
+  "data_kind": "sample",
+  "saved_count": 3,
+  "skipped_count": 0,
+  "sources": [
+   "Sample Jobs"
+  ]
+ }
+}

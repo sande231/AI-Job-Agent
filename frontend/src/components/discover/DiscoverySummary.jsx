@@ -14,11 +14,13 @@ function RunSummary({ summary, planText, onDismiss }) {
     summary.aiFailed && `${summary.aiFailed} where the AI analysis failed`,
   ].filter(Boolean);
 
+  const notes = Array.isArray(summary.providerNotes) ? summary.providerNotes : [];
+
   return (
-    <div className="run-summary" role="status">
+    <div className={`run-summary${summary.incomplete ? " is-incomplete" : ""}`} role="status">
       <div>
         <p className="run-summary-title">
-          Discovery complete
+          {summary.incomplete ? "Discovery incomplete" : "Discovery complete"}
           {summary.checked !== null && ` · ${countLabel(summary.checked, "job")} checked`} ·{" "}
           {countLabel(summary.saved, "new job")} saved · {summary.skipped} skipped
         </p>
@@ -28,6 +30,11 @@ function RunSummary({ summary, planText, onDismiss }) {
             “Other saved”. Compared with your profile on this server - no AI was used.
           </p>
         )}
+        {notes.map((note) => (
+          <p key={note} className="run-summary-detail run-summary-note">
+            {note}
+          </p>
+        ))}
         {details.length > 0 && <p className="run-summary-detail">Skipped: {details.join(", ")}.</p>}
         {(summary.notEnoughInformation > 0 || summary.needsReview > 0) && (
           <p className="run-summary-detail">

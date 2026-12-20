@@ -19,7 +19,16 @@ import {
 } from "lucide-react";
 
 import { analysisCaption, analysisNotice, checkNotes, eligibilityTopic } from "../../analysis";
-import { formatDate, formatSalary, isSavedTab, matchCategory, postingAge, stateCategory, toListJob } from "../../discovery";
+import {
+  formatDate,
+  formatSalary,
+  isSavedTab,
+  matchCategory,
+  postingAge,
+  sourceText,
+  stateCategory,
+  toListJob,
+} from "../../discovery";
 import { MATCH_LABELS, localMatchOf, preferenceSummary, sameCount } from "../../localMatch";
 import Button from "../ui/Button";
 import { SkeletonBlock } from "../ui/LoadingSkeleton";
@@ -192,7 +201,7 @@ function JobDetailsPanel({
                 {age && !phone ? ` · ${age}` : ""}
               </Meta>
             )}
-            {job?.source && <Meta icon={Info}>Source: {job.source}</Meta>}
+            {job?.source && <Meta icon={Info}>Source: {sourceText(job, item.tab)}</Meta>}
           </ul>
           {item.status && <StatusBadge status={item.status} className="jd-status" />}
         </div>

@@ -394,7 +394,10 @@ test("discovery summary counts come from the real response", () => {
       { reason: "AI analysis failed - try again later" },
     ],
   });
+  // Phase 4A (changed assertion): two new fields - a response without
+  // provider details is a complete search with no notes.
   assert.deepEqual(summary, {
+    incomplete: false, providerNotes: [],
     checked: 6, saved: 2, skipped: 4, duplicates: 2, changedDescriptions: 1, preferences: 1, noDescription: 0,
     notEnoughInformation: 0, needsReview: 0, aiFailed: 1, lowScore: 0, recommended: null,
   });

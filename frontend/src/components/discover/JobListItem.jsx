@@ -59,6 +59,11 @@ function JobListItem({ job, selected, onSelect, onKeyDown, now }) {
           <span className="job-row-company">{job.company || "Company not provided"}</span>
           <span className="job-row-facts">{facts.join(" · ")}</span>
 
+          {job.sample && (
+            <span className="job-row-reason job-row-sample">
+              <Info size={13} aria-hidden="true" /> Sample job - not a live posting
+            </span>
+          )}
           {job.tab === "skipped" && (
             <span className="job-row-reason">{SKIP_LABELS[job.reasonKind] || SKIP_LABELS.other}</span>
           )}

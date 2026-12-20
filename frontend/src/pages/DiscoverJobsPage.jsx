@@ -24,6 +24,7 @@ import {
   filterJobs,
   filterOptions,
   preferenceSummary,
+  providerNotes,
   sortJobs,
   sortOptions,
   toListJobs,
@@ -367,7 +368,11 @@ function DiscoverJobsPage({ onNavigate = () => {}, onOpenInterviewPrep }) {
       setLive({ jobs: result.jobs || [], search: search || null });
       setTab("live");
       setMobileView("list");
-      setNotice(`${countLabel(result.total_jobs ?? (result.jobs || []).length, "live job")} retrieved${searched}. Preview only - nothing analyzed or saved.`);
+      // Phase 4A: an incomplete answer or left-out results are said, not hidden.
+      const notes = providerNotes(result);
+      setNotice(
+        [`${countLabel(result.total_jobs ?? (result.jobs || []).length, "live job")} retrieved${searched}. Preview only - nothing analyzed or saved.`, ...notes].join(" ")
+      );
     } catch (error) {
       setRunError({ message: getErrorMessage(error), retry: "preview" });
     } finally {

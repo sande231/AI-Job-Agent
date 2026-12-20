@@ -6,6 +6,7 @@
 
 import { LABEL_ORDER, MATCH_LABELS, localMatchOf, localTabFor } from "./localMatch.js";
 import { fitItems } from "./preferences.js";
+import { countLabel } from "./text.js";
 
 export const TABS = [
   { id: "recommended", label: "Recommended" },
@@ -252,6 +253,8 @@ export function toListJob(raw, tab, index = 0) {
     match,
     reason: text(raw?.reason),
     reasonKind: tab === "skipped" ? skipReasonKind(raw?.reason) : null,
+    // Phase 4A: sample data, never a live posting.
+    sample: isSampleJob(raw),
   };
 }
 
@@ -547,11 +550,64 @@ export function descriptionBlocks(value) {
 export const LONG_DESCRIPTION = 1200;
 
 // What the last "Find & Save Jobs" run did, from its real response.
+// ------------------------------------------------- sources (Phase 4A)
+
+// The built-in demonstration jobs. Never live postings, never shown in
+// place of a live search that failed.
+export const SAMPLE_SOURCE = "Sample Jobs";
+
+export function isSampleJob(raw) {
+  return text(raw?.source) === SAMPLE_SOURCE;
+}
+
+// "Source: ..." in the job details: where the posting came from, and
+// whether it is a live result not saved yet or sample data.
+export function sourceText(raw, tab) {
+  const source = text(raw?.source);
+  if (!source) return "";
+  if (isSampleJob(raw)) return `${source} - sample data for trying the app, not a live posting`;
+  if (tab === "live") return `${source} - live result, not saved`;
+  return source;
+}
+
+// What the person should know about the last search besides its jobs: a
+// job board that stopped early (the jobs it returned are kept), one that
+// could not be searched while another could, and results that could not
+// be used. Empty when the search was complete.
+export function providerNotes(result) {
+  const providers = Array.isArray(result?.providers) ? result.providers : [];
+  const notes = [];
+  for (const provider of providers) {
+    if (!provider || typeof provider !== "object") continue;
+    const name = text(provider.name) || "The job board";
+    const message = text(provider.message);
+    if (provider.status === "partial") {
+      const searches =
+        typeof provider.searches_run === "number" && typeof provider.searches_planned === "number" && provider.searches_planned > 0
+          ? ` ${provider.searches_run} of ${countLabel(provider.searches_planned, "search", "searches")} finished.`
+          : "";
+      notes.push(`Incomplete results from ${name}: ${message || "it stopped early."}${searches} The jobs it returned were kept.`);
+    } else if (provider.failure) {
+      notes.push(`${name} could not be searched: ${message || "it returned an error."}`);
+    }
+  }
+  const unusable = typeof result?.unusable_postings === "number" ? result.unusable_postings : 0;
+  if (unusable > 0) {
+    notes.push(
+      `${countLabel(unusable, "result")} from the job board could not be used (no title, or no safe link) and ${unusable === 1 ? "was" : "were"} left out.`
+    );
+  }
+  return notes;
+}
+
 export function discoverySummary(result) {
   const skipped = Array.isArray(result?.skipped_jobs) ? result.skipped_jobs : [];
   const count = (kind) => skipped.filter((job) => skipReasonKind(job.reason) === kind).length;
 
   return {
+    // Phase 4A: the search stopped early or left results out.
+    incomplete: result?.partial === true,
+    providerNotes: providerNotes(result),
     checked: typeof result?.jobs_checked === "number" ? result.jobs_checked : null,
     saved: typeof result?.saved_count === "number" ? result.saved_count : 0,
     skipped: skipped.length,

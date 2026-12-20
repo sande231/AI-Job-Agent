@@ -769,3 +769,43 @@ def test_test_processes_never_read_the_env_file(testing, loads, tmp_path):
                          capture_output=True, text=True, timeout=60)
     assert out.returncode == 0, out.stderr
     assert (int(out.stdout.strip()) > 0) is loads
+
+
+# ------------------------------------------- the frontend's fixture (real)
+
+def build_discovery_fixture(student, monkeypatch):
+    """What the Discover page receives for an incomplete run, results left
+    out, an empty answer and sample jobs - real responses, trimmed to the
+    fields the page reads about the search itself."""
+    keep = ("data_kind", "providers", "partial", "unusable_postings", "total_jobs", "jobs_checked",
+            "saved_count", "skipped_count")
+
+    def trim(body):
+        return {key: body[key] for key in keep if key in body}
+
+    out = {}
+    replay(monkeypatch, SCENARIOS["second_search_fails"])
+    out["incomplete_find_and_save"] = trim(student.post("/jobs/live-discover-and-save").json())
+    replay(monkeypatch, SCENARIOS["non_dict_items"])
+    out["preview_with_unusable"] = trim(student.get("/jobs/live-preview").json())
+    replay(monkeypatch, SCENARIOS["empty"])
+    out["preview_empty"] = trim(student.get("/jobs/live-preview").json())
+    replay(monkeypatch, SCENARIOS["http_429"])
+    out["rate_limited_error"] = student.get("/jobs/live-preview").json()
+    sample = student.post("/jobs/discover-and-save").json()
+    out["sample_save"] = {**trim(sample), "sources": sorted({job["source"] for job in sample["saved_jobs"]})}
+    return out
+
+
+def test_frontend_discovery_fixture_is_this_backends_real_response(keys, student, monkeypatch):
+    import json
+    import os
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parent.parent / "frontend" / "src" / "testing" / "fixtures" / "discovery_4a.json"
+    built = json.loads(json.dumps(build_discovery_fixture(student, monkeypatch)))
+    if os.environ.get("UPDATE_FIXTURES") == "1":
+        path.write_text(json.dumps(built, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    assert built == json.loads(path.read_text(encoding="utf-8")), "Regenerate with UPDATE_FIXTURES=1"
+    for secret in SECRETS:
+        assert secret not in json.dumps(built)

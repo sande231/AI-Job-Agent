@@ -176,6 +176,17 @@
   margin-top: 2px;
 }
 
+/* Phase 4A: a search that stopped early or left results out. */
+.run-summary.is-incomplete {
+  border-color: var(--color-warning-border);
+  background: var(--color-warning-soft);
+  color: var(--color-warning-strong);
+}
+
+.run-summary-note {
+  font-weight: 600;
+}
+
 /* ---------- Workspace (list + details) ---------- */
 
 .discover-workspace {
