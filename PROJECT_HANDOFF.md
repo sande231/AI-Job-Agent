@@ -1,8 +1,24 @@
 # AI Job Agent — Project Handoff
 
-> **Status (2026-12-20): Phase 4A is complete** on
+> **Status (2026-12-20): Phase 4B is complete** on
 > `phase2-ui-redesign-sanitized`, in local commits that are not pushed.
-> It waits for the owner's review, and **Phase 4B has NOT started**.
+> It waits for the owner's review, and **Phase 4C has NOT started**.
+>
+> Phase 4B added duplicate detection across sources:
+> - one card per job with all its sources;
+> - possible duplicates shown for the person to decide;
+> - every decision asked first and undoable;
+> - one application per job;
+> - matching and ranking unchanged;
+> - indexed duplicate lookups (Find & Save again 7.3× faster at 5,000 saved jobs);
+> - the Phase 4A display corrections.
+>
+> Held-out recall was 0.76, below the 0.85 target; this is reported.
+> See the "Phase 4B" section at the end, `docs/PHASE4B_DUPLICATE_DETECTION.md`
+> and `~/AI-Job-Agent-review/PHASE4B_FINAL_REPORT.txt`.
+
+> Earlier status (2026-12-20): **Phase 4A is complete** and was approved
+> by the owner.
 >
 > Phase 4A built the job discovery architecture:
 > - a provider interface;
@@ -4113,5 +4129,62 @@ Known limitations:
 - `retrieved_at` is the first retrieval only;
 - the Phase 3 limitations (see the closure decisions at the top).
 
-**Phase 4B has not started.** It needs the owner's review of the Phase
-4A report and approval.
+Phase 4B was then approved and implemented (next section).
+
+## Phase 4B (2026-12-20): duplicate detection, opportunity grouping and source preservation
+
+Branch `phase2-ui-redesign-sanitized`, local commits only (nothing pushed
+or merged). Starting point: `4ed9540`. Details:
+`docs/PHASE4B_DUPLICATE_DETECTION.md`.
+
+Commits:
+- `12fe83e`: the frozen evaluation set, label guide and decision policy (before any rule), and the recorded Phase 4A duplicate behaviour;
+- `f791e14`: policy amendment A1 (two clarifications, before any rule ran);
+- `350b29c`: the duplicate engine (`backend/services/duplicates/`);
+- `a843aaa`: the frozen decision on dev and the single held-out run;
+- `8aa1881`: the app integration (upgrade, indexed lookups, sources kept, decisions, applications, trends);
+- `7058f3a`: the Phase 4A display corrections A, B and C;
+- `3234ced`: the frontend and the dashboard;
+- `b0f55d1`: the grouping cache and one lookup connection per Find & Save;
+- `1bf6d1e`: fixes found in the browser review (undo kept after a decision, badge, headline count);
+- then the benchmark and docs commit.
+
+What it does:
+- **Three outcomes.** Confirmed (same provider job id, same stated requisition, same job-specific link, or a corroborated copy from another provider of the same employer) is shown as one card with every source. Possible is shown for the person to decide, never grouped automatically. Distinct stays separate. Title + company + location alone, or the description alone, never confirms.
+- **Hard contradictions** keep postings apart: sample vs live, different requisitions, level, season, year, cohort, employment type, specialty, remote region, employer.
+- **Sources kept.** A second provider's copy is saved as one more source (Phase 4A dropped it). Every source keeps its row, analysis and match; requirements are never combined. The posting shown follows a fixed order (the person's choice, the one in Applications, the employer's own system, a complete description...).
+- **The person decides.** Group as one job, These are different jobs, Separate posting and Show this posting are stored actions, each undoable. Sample and live are never joined, and two applications are never grouped.
+- **Integrity.** One application per opportunity (409 shows the existing one). Statuses and notes are never merged. D4 matching and ranking are identical with grouping on or off, and the number of sources never boosts a rank. The dashboard and trends count an opportunity once.
+- **Database (additive).** Nine identity columns, six indexes and two decision tables. The upgrade is transactional and idempotent. Groups are computed on read and cached under a fingerprint of their inputs.
+- **Corrections to Phase 4A:**
+  - A: a run summary with its details folded away;
+  - B: the partial-failure sentence, and Retry-After respected with no automatic retry;
+  - C: salary shown with only the terms the source stated;
+  - D: sample jobs never grouped with live ones;
+  - E: gallery print CSS.
+
+Evaluation (synthetic, same author; not independent): held-out precision
+0.992 [0.970, 0.998], **recall 0.760 (target 0.85 not met)**, review
+coverage 0.994, zero groups across conflicting requisitions or sample and
+live. Automatic grouping is on (the gate passed); `JOB_AGENT_AUTOMATIC_GROUPING=0`
+switches it off.
+
+Checks at the end:
+- backend 2150 passed; frontend 523 passed; lint clean; build without a size warning (index 408.44 kB, the review drawer a 4.7 kB lazy chunk);
+- 11 of 11 historical evaluations exact, and the Phase 4B evaluation reproduces;
+- the real database unchanged (SHA-256 prefix `ef8938cc34fe9533`).
+- **Browser review:** offline, at 1440, 1024, 820, 390 and 320 px and 200% zoom, with fake providers. 296 checks and 138 page audits passed, with no page errors, no outside requests, no AI and no provider request on page load. The output is in `~/AI-Job-Agent-review/phase4b-screenshots-2026-12-20-0847/`.
+- **Benchmark:** `docs/PHASE4B_DUPLICATE_DETECTION.md`, section 12.
+  - Find & Save again: 3.60 s → 0.49 s at 5,000;
+  - lookups indexed;
+  - a cold list read costs about 14% more (grouping);
+  - a Phase 3 matching-cache cliff above about 8,000 saved jobs predates 4B and is left for Phase 4F.
+
+Decisions waiting for the owner: see section 29 of
+`~/AI-Job-Agent-review/PHASE4B_FINAL_REPORT.txt` (recall below target, the
+review load, same-provider postings with different ids, a remove-source
+control, the description salary reading, the trends identity, the 4A
+gallery print CSS).
+
+**Phase 4C has not started.** It needs the owner's review of the Phase 4B
+report and approval.

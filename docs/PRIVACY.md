@@ -312,6 +312,20 @@ not what a provider does with it.
 
 See `docs/PHASE4A_DISCOVERY_ARCHITECTURE.md`, section 8.
 
+## Duplicate detection (Phase 4B)
+
+- **Entirely local:**
+  - postings are compared on the server by fixed rules;
+  - no AI request, no provider request, and no posting link is visited, fetched or followed to check identity (links are compared as text);
+  - tests block sockets and the AI client.
+- **No candidate data is used:** duplicate decisions read only the saved postings and the person's own grouping decisions. The profile, resume, notes and applications never enter a comparison (an application only decides which posting is shown, and blocks grouping two applications together).
+- **Decisions stay on this computer:** `duplicate_actions` holds job ids, the kind of decision and times. Nothing is logged except counts.
+- **Untrusted input:**
+  - request bodies are validated (2-20 distinct positive ids, unknown fields refused);
+  - posting text is treated as text (HTML stripped for comparison, never rendered);
+  - only http(s) links are offered to the person, opened in a new tab with `noopener noreferrer`.
+- **Provider waits:** a provider's `Retry-After` is kept in memory only (seconds, no answer text).
+
 ## How Phase 2G checked this
 
 Checked with synthetic data, a fake AI and outbound network blocked:

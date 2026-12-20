@@ -71,6 +71,12 @@ Rules for each method:
   - Fill only fields the provider states. Never infer work arrangement, seniority, employment type, salary, currency, sponsorship or eligibility from text; the local engine does its own reading later.
   - Put provider-specific values the rest of the app already reads into `source_values` only if needed. Keep raw answers out.
 - **Credentials:** keep them server-side, read through a callable, and never put them in `search_details`, logs, errors or answers.
+- **Phase 4B, duplicate detection:**
+  - Set `source_type` on the class: `aggregator` for a board that lists other sites' postings, `employer_feed` for an employer's own applicant system, `public_board`. Pass it to `JobPosting(source_type=self.source_type)`.
+  - Fill `requisition_id` only from a field the provider documents as the employer's requisition number. Never parse it out of text, and never build one.
+  - Fill `application_url` when the provider gives the employer's own posting link. It is compared as text and never visited.
+  - Give a stable `provider_job_id`: a repeat of the same id from the same provider is skipped, while a different id is kept as another posting.
+  - On HTTP 429 or 503, pass the `Retry-After` header to `failure_for_http_status(status, name, retry_after)` (parsed with `errors.parse_retry_after`). The orchestrator then sends nothing to the provider before that time. Never retry.
 
 ## 3. Budgets
 

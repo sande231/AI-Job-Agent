@@ -367,6 +367,17 @@ Reproduce:
 
 ## 12. Phase 4B readiness
 
+**Update (2026-12-20): Phase 4B is implemented** (see
+`docs/PHASE4B_DUPLICATE_DETECTION.md`). Two Phase 4A behaviours changed
+on purpose:
+- a second provider's copy is kept as another source, no longer dropped;
+- postings from one provider with different job ids are no longer
+  dropped for sharing a title, company and location, a careers page, or
+  a link that differs only in its query, fragment or path case.
+
+The orchestrator also respects a provider's `Retry-After`, and its
+outcome reports `received`, `searches_failed` and `retry_after_seconds`.
+
 Phase 4B can build on what 4A provides:
 - one record per posting with provider id and job id;
 - an orchestrator that merges providers in a stable order, with a single place for duplicate rules;

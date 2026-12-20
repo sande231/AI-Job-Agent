@@ -212,6 +212,41 @@ the end of Phase 3E. For every schema the test checks that:
 - The matching fingerprint leaves `source_record` out, so saved jobs from before Phase 4A keep their fingerprints and matches. All Phase 3 evaluations reproduce exactly.
 - Sample jobs are stored exactly as before.
 
+## Phase 4B: identity columns and duplicate decisions (additive)
+
+- **New `discovered_jobs` columns** (all `TEXT`, all derived from the row's own title, company, location, link and `search_details.source_record`; nothing is invented):
+  - `identity_key`: the Phase 4A title/company/location lookup in `LOWER(TRIM())` form (ASCII-only lowering, spaces trimmed, exactly as SQLite did);
+  - `legacy_url_key`: the Phase 4A link lookup (lowercased, before `?`);
+  - `link_key`: a job-specific link in comparison form (null for careers pages and shared forms);
+  - `provider`, `provider_job_id`: from the provider record. Older rows get `adzuna` or `sample` from their source name, and no job id;
+  - `requisition_id`: only when the provider stated one;
+  - `employer_key`, `title_key`, `identity_version`.
+- **Indexes:**
+  - `idx_discovered_identity`, `idx_discovered_legacy_url`;
+  - `idx_discovered_link` (partial);
+  - `idx_discovered_provider_job` (partial);
+  - `idx_discovered_requisition` (partial);
+  - `idx_discovered_employer_title`.
+
+  The Find & Save, manual and sample duplicate lookups now use them and give exactly the Phase 4A answers.
+- **New tables:**
+  - `duplicate_actions`: one row per decision of the person (group, different, separate, representative), with `undone_at`;
+  - `duplicate_pair_decisions`: its pair decisions, `job_a < job_b`, cascading with the action.
+
+  Automatic groups are never stored: they are computed when read.
+- **How the upgrade runs:**
+  - missing columns are added (a concurrent start that added them first is tolerated);
+  - every row not yet at this normalization version is filled in **one transaction** (`BEGIN IMMEDIATE`). An interrupted upgrade leaves no half-filled row, and the next start finishes it;
+  - indexes and tables use `IF NOT EXISTS`, and a second run changes nothing;
+  - no existing value is changed, and no row is deleted.
+- **Tests:**
+  - `test_populated_migrations.py` adds the Phase 4A schema (`12_4ed9540.sql`);
+  - `test_phase4b_integration.py` covers:
+    - an upgrade from a populated Phase 4A database with duplicates, missing provider records and broken JSON;
+    - three repeated runs, an interrupted run, four concurrent upgrades;
+    - foreign keys, removing a source, deleting an application.
+- **Removing a source:** `database.remove_discovered_job(id)` deletes that posting and the decisions that name it. It never deletes an application, which keeps its own copy of the job. There is no UI control for it yet.
+
 ## Rules for new migrations
 
 - Add; don't change or remove. Never drop or rename a column that an

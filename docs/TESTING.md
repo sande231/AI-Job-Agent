@@ -379,6 +379,66 @@ Assertions changed in Phase 4A (none weakened):
 - `frontend/src/discover.test.js`: the run summary has two new fields (`incomplete: false`, `providerNotes: []`); the rest is unchanged.
 - `test_career_insights` and `test_phase3g_payload`: no assertion changed. Their setup now sets a fake OpenAI key, because they had relied on the machine's `.env` being loaded.
 
+## Phase 4B tests (duplicate detection)
+
+- **Frozen first** (commit 12fe83e, before any rule):
+  - the Phase 4A duplicate behaviour (`test_data/duplicates/legacy_duplicates.json`);
+  - the synthetic duplicate set and its labels (`evaluation/make_duplicates_phase4b.py`, seed 4242);
+  - the label guide, and the decision policy with its thresholds and acceptance gate.
+- **`backend/test_phase4b_evaluation.py` (9 tests):**
+  - pinned hashes of the data, the labels, the policy above its amendments, the decision and the held-out first run;
+  - size and variety checks; splits disjoint by employer; no truth fields in the inputs; example domains only;
+  - the evaluation reproduces dev and the held-out run exactly; the gate as recorded.
+- **`backend/test_phase4b_engine.py` (21 tests):**
+  - normalization of employers, titles, locations, links and identifiers;
+  - legacy keys equal to SQLite's `LOWER(TRIM())`;
+  - description content without HTML or boilerplate;
+  - identifiers versus contradictions; text or identity alone never confirms;
+  - transitive conflicts; groups that do not depend on input order;
+  - the person's decisions; sample never joined; automatic grouping off; malformed input.
+- **`backend/test_phase4b_integration.py` (34 tests):**
+  - the upgrade: populated, repeated, interrupted, concurrent;
+  - indexed lookups: `EXPLAIN QUERY PLAN` shows an index, and the answers equal the old full-scan SQL on random data;
+  - saving: two providers keep both sources as one opportunity; found again saves nothing; a pre-4B row is still found;
+  - decisions persist across a new client, and each can be undone;
+  - refusals: invalid requests (422), unknown ids (404), sample with live, two applications;
+  - simultaneous decisions;
+  - applications:
+    - one per opportunity, with the existing one shown;
+    - grouping never changes an application;
+    - removing a source or deleting an application keeps the rest;
+  - matching identical with grouping on or off;
+  - trends and dashboard count an opportunity once; no AI;
+  - the grouping cache: reused only for identical inputs, computed again after every kind of change (decision, undo, new or edited posting, application, removed source, switch), and always equal to a fresh computation;
+  - one lookup connection for a Find & Save run sees postings saved during the run.
+- **`backend/test_phase4b_legacy.py` (1 test):** replays the Phase 4A recording on today's code. Each intended difference is listed with its reason.
+- **`backend/test_phase4b_corrections.py` (17 tests):**
+  - Retry-After parsing, waiting without sending, and no invented wait;
+  - Find & Save keeping results with the partial message;
+  - the run summary counts;
+  - salary terms shown only when stated, with the Phase 3 values marked `assumed`.
+- **`frontend/src/phase4b.test.js` (9 tests):**
+  - one card per opportunity; wording without figures; only http(s) links;
+  - list rows; the sources section (accessible toggle, reasons, no `javascript:` link);
+  - the review drawer's labels; lazy loading; the run summary and its headline (new jobs, not saved postings);
+  - a decision's message and Undo grouping survive the reload after it; no "Shown for this job" badge on a possible duplicate.
+- **Evaluation:** `JOB_AGENT_TESTING=1 venv/bin/python -m evaluation.phase4b_duplicates --check`. `--decide` and `--heldout-first-run` were run once and must not be run again.
+- **Benchmark:** `backend/evaluation/benchmark_phase4b.py`, comparing a `git archive` copy of 4ed9540 with the current code at 100 to 20,000 postings (results: `backend/evaluation/results/phase4b_benchmark.json`; see `docs/PHASE4B_DUPLICATE_DETECTION.md`, section 12).
+
+Assertions changed in Phase 4B (none weakened; each change is an intended behaviour change, commented in place):
+
+- `test_phase4a_discovery`:
+  - two providers with the same posting now keep both (as sources), and a repeat within one provider is still dropped;
+  - the provider record may hold `source_type` and `requisition_id`.
+- `test_job_preferences`: the provider record holds `source_type: "aggregator"`.
+- `test_job_analysis`: the details carry `duplicates` (the list carries its short form); the comparisons leave it out the way they leave out `local_match`, and assert it separately.
+- `test_phase4a_legacy`: shown salaries no longer say `USD` (correction C). The amounts still match the recording.
+- `test_matching_baseline`: the host check accepts reserved example domains (RFC 2606/6761) only in the Phase 4B files. Every other file keeps `jobs.example.com` only.
+- `test_populated_migrations`: 12 historical schemas (the Phase 4A one added).
+- `frontend/src/discover.test.js`: `formatSalary` says what is not stated; the run summary has `run` and `newJobs`.
+- `frontend/src/phase3c.test.js`: `salaryText` without a currency shows the plain amount and says so.
+- Fixtures regenerated with `UPDATE_FIXTURES=1` (only new keys): `matching_3e.json`, `display_3g.json`, `discovery_4a.json`.
+
 ## Safety built into the backend tests
 
 `backend/conftest.py` makes every test safe to run on a machine that

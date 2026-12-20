@@ -5,7 +5,8 @@
 | Step | State |
 |---|---|
 | 4A | **Implemented** (approved by the project owner; local commits, not pushed). See `docs/PHASE4A_DISCOVERY_ARCHITECTURE.md`, `docs/PROVIDER_INTEGRATION_GUIDE.md` and `docs/PHASE4_FUTURE_PROVIDERS.md`. |
-| 4B-4F | **Not started.** Each step needs the owner's approval first. |
+| 4B | **Implemented** (local commits, not pushed; waiting for the owner's review). Held-out precision 0.992, recall 0.760: the recall target of 0.85 was not met. See `docs/PHASE4B_DUPLICATE_DETECTION.md`. Merging only groups postings, never hides or deletes them. |
+| 4C-4F | **Not started.** Each step needs the owner's approval first. |
 
 The scope, the sources and every outside connection still need approval.
 
