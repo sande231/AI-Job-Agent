@@ -1,6 +1,37 @@
 # AI Job Agent — Project Handoff
 
-> **Status (2026-12-19): Phase 3 is closed (Phase 3G.2 complete)** on
+> **Status (2026-12-20): Phase 4A is complete** on
+> `phase2-ui-redesign-sanitized`, in local commits that are not pushed.
+> It waits for the owner's review, and **Phase 4B has NOT started**.
+>
+> Phase 4A built the job discovery architecture:
+> - a provider interface;
+> - one standard job record;
+> - an orchestrator with request budgets, partial results and independent provider failures;
+> - adapters for Adzuna (same requests as before), the sample jobs and a test-only fake provider;
+> - safe handling of malformed answers and unsafe links;
+> - one live search at a time;
+> - test processes no longer read `backend/.env`.
+>
+> See the "Phase 4A" section at the end, plus:
+> - `docs/PHASE4A_DISCOVERY_ARCHITECTURE.md`
+> - `docs/PROVIDER_INTEGRATION_GUIDE.md`
+> - `docs/PHASE4_FUTURE_PROVIDERS.md`
+>
+> **Branches (since 2026-12-19):**
+> - Work happens on `phase2-ui-redesign-sanitized`, which tracks `origin/phase2-ui-redesign` (pushed at `e961229`).
+> - The repository's `user.email` is the GitHub noreply address.
+> - The original local branch `phase2-ui-redesign` (`3737077`) keeps the university address and must **never be pushed**.
+> - Older sections cite commits by their original hashes. `docs/SANITIZED_COMMIT_MAP.md` gives the sanitized hash of each one.
+> - `main` and `origin/main` are still `55ef9ab`.
+>
+> **Phase 3 closure decisions (owner, 2026-12-19), still in force:**
+> 1. Unknown experience stays unknown. Zero experience is never assumed. The RC15 and HC08 ranking drops are known limitations.
+> 2. The historical evaluation labels stay frozen. The HC20 scheduling disagreement is accepted. Month counts include the first and last month (verified: RC01 is 36 months, the label says 35).
+> 3. The retired endpoints keep returning 410 Gone. They are not deleted, and external callers are not assumed absent.
+> 4. Paid AI evaluation is not approved. The plan is kept for later.
+
+> Earlier status (2026-12-19): **Phase 3 is closed (Phase 3G.2 complete)** on
 > `phase2-ui-redesign`. Phase 3G.2 made the final matching corrections:
 > - the senses of scheduling;
 > - experience accuracy;
@@ -4002,11 +4033,12 @@ Steps (local commits; the start was `d7905e5`):
   (`~/AI-Job-Agent-review/phase3g2-screenshots-2026-12-19-1504/`), the
   Phase 3 final report, the Phase 4 proposal, and the final bundle.
 
-Open decisions and known limitations:
+Open decisions and known limitations (the four decisions were made at
+the Phase 3 closure, see the status at the top):
 
 - **RC15 / HC08** (thin profiles): with no work history, postings asking
-  for years are no longer pushed down. Keep this, or go back to "below"
-  for that case?
+  for years are no longer pushed down. *Decided: keep "unknown"; a known
+  limitation.*
 - **Career areas from job titles only** (RC11/RJ40: a clinic front desk
   is shown as related, not verified).
 - **Label disagreements, labels unchanged**: HC20 interview scheduling is
@@ -4019,3 +4051,67 @@ Open decisions and known limitations:
 - **Same author** for rules, data and labels; mocked AI only; no real
   phones, screen reader, Safari or Firefox.
 
+
+## Phase 4A (2026-12-20): job discovery architecture and multi-source foundation
+
+Branch `phase2-ui-redesign-sanitized`, local commits only (nothing pushed
+or merged). Starting point: `e961229`.
+
+Commits:
+- `90278af`: frozen fixtures and the recorded pre-4A behaviour;
+- `b8df317`: the provider architecture;
+- `c0578b9`: test processes no longer read `.env`;
+- `f571632`: the frontend states;
+- `c5cb19d`: the benchmark and a validation speed-up;
+- then the docs commit.
+
+What was built (details: `docs/PHASE4A_DISCOVERY_ARCHITECTURE.md`):
+
+- **`backend/services/discovery/`:**
+  - a `JobProvider` interface;
+  - one standard `JobPosting` record (only what the provider states; unknowns stay unknown; nothing inferred; no raw answers);
+  - validation of untrusted answers;
+  - provider failure kinds with safe messages;
+  - an orchestrator with budgets (searches, results, pages, time, answer size, one request at a time per provider, providers in parallel, no retries), cancellation, partial results and independent provider failures;
+  - adapters for Adzuna (the same requests as before), the sample jobs, and a fake provider that exists only in tests.
+- **`job_discovery_service.py`:** now a thin compatibility layer. The endpoints and their answers are unchanged, except for additive fields: `data_kind`, `providers`, `partial` and `unusable_postings`. A second live search while one runs gets 409 `search_in_progress`.
+- **Intentional behaviour changes** (section 7 of the architecture doc, each tested):
+  - malformed answers give 502 instead of 500;
+  - results without a usable title, or with an unsafe link, are not saved;
+  - one posting per provider job id;
+  - earlier searches' jobs are kept when a later search fails.
+- **No schema change.** `search_details.source_record` sits in the existing JSON column and is left out of the matching fingerprint. All 11 Phase 3 evaluations reproduce exactly.
+- **Frontend** (same design):
+  - "Discovery incomplete" in the warning style, with the job board's message;
+  - a note when results could not be used;
+  - sample jobs marked as sample data;
+  - source lines for live (not saved), saved and sample jobs;
+  - no control for any provider that is not implemented.
+
+Checks at the end:
+- backend 2065 passed; frontend 514 passed; lint clean; build without a size warning;
+- 11 of 11 evaluations exact;
+- the real database unchanged (SHA-256 prefix `ef8938cc34fe9533`).
+- **Browser review:** offline, with a scripted fake job board, at 1440, 820, 390 and 320 px. It covered 17 states (loading, errors, empty, partial, sample, live, saved): 192 checks and 68 page audits, all passing. The output is in `~/AI-Job-Agent-review/phase4a-screenshots-2026-12-20-0002/`.
+- **Benchmark (100-5,000 jobs, old vs new):**
+  - normalization takes about 9 µs more per result (validation);
+  - persistence, matching and listing are unchanged;
+  - the payload is 6% larger;
+  - a pre-existing quadratic duplicate lookup is noted for Phase 4F.
+
+Other docs:
+- `docs/PROVIDER_INTEGRATION_GUIDE.md`: how to add an approved provider;
+- `docs/PHASE4_FUTURE_PROVIDERS.md`: an offline checklist for Greenhouse, Lever, Ashby, USAJOBS, other APIs and employer feeds. Nothing was contacted and no capability is claimed;
+- `docs/SANITIZED_COMMIT_MAP.md`: original to sanitized commit hashes.
+
+Known limitations:
+- no cross-source duplicate detection (Phase 4B);
+- no pagination or server-side filtering at scale (Phase 4F);
+- Adzuna descriptions are snippets;
+- the Phase 3 display still labels Adzuna salaries as USD (unchanged assumption);
+- no cancel button;
+- `retrieved_at` is the first retrieval only;
+- the Phase 3 limitations (see the closure decisions at the top).
+
+**Phase 4B has not started.** It needs the owner's review of the Phase
+4A report and approval.

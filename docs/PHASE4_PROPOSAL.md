@@ -1,10 +1,26 @@
-# Phase 4 proposal: advanced job discovery (not started)
+# Phase 4 proposal: advanced job discovery
 
-**Status: a proposal for review. Nothing here is implemented.** Phase 4
-starts only after the user approves it. The scope, the sources and every
-outside connection need that approval first.
+**Status (2026-12-20):**
 
-## 1. Where discovery stands after Phase 3
+| Step | State |
+|---|---|
+| 4A | **Implemented** (approved by the project owner; local commits, not pushed). See `docs/PHASE4A_DISCOVERY_ARCHITECTURE.md`, `docs/PROVIDER_INTEGRATION_GUIDE.md` and `docs/PHASE4_FUTURE_PROVIDERS.md`. |
+| 4B-4F | **Not started.** Each step needs the owner's approval first. |
+
+The scope, the sources and every outside connection still need approval.
+
+Phase 3 closure decisions, still in force:
+- unknown experience stays unknown;
+- the historical evaluation labels stay frozen;
+- the retired endpoints keep returning 410;
+- paid AI evaluation is not approved.
+
+## 1. Where discovery stood after Phase 3
+
+(Phase 4A has since moved Adzuna and the sample jobs behind a provider
+interface, added request budgets, partial results and safe handling of
+malformed answers. The points below on duplicates, freshness and scale
+still hold.)
 
 - **One live source.** The Adzuna search API (`services/job_discovery_service.py`) is
   called only when the person starts a search, with their own keys. Up to
@@ -47,7 +63,7 @@ outside connection need that approval first.
 
 | Step | What | Notes |
 |---|---|---|
-| 4A | **Source adapter interface** and a fake source for tests; Adzuna moved behind it unchanged | No new outside connection. Frozen fixtures of source responses |
+| 4A | **Source adapter interface** and a fake source for tests; Adzuna moved behind it unchanged | **Done.** No new outside connection. Frozen fixtures of source responses |
 | 4B | **Duplicate detection**: normalized URL, canonical company names, title normalization, description similarity (local shingles / MinHash), and a frozen hand-labelled duplicate set with a written decision rule | Measured precision and recall of "same posting"; merging never deletes a saved job or a person's notes or status |
 | 4C | **Freshness**: first seen, last seen, the source's own date, "may be closed" after N days unseen or a link check the person starts | No background crawling without consent; a link check is one request per posting, on request |
 | 4D | **Source reliability facts**: per-source counts of incomplete postings, broken links, reposts and posting-check warnings | Facts with counts, no opaque score; the person can hide a source |
@@ -78,9 +94,10 @@ outside connection need that approval first.
    it.
 4. The scale target (for example 5,000 or 20,000 saved jobs) and the
    acceptable response time.
-5. Whether the Phase 3G.2 open items (the RC15 thin-profile behaviour,
-   career areas from titles only, removing the 410 stubs after checking
-   logs) come first.
+5. ~~Whether the Phase 3G.2 open items come first~~: decided at the
+   Phase 3 closure. Unknown experience stays unknown (RC15/HC08 remain
+   known limitations), and the 410 stubs stay. Career areas from titles
+   only remains a known limitation.
 
 ## 6. Out of scope for Phase 4 (unless asked)
 

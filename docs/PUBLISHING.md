@@ -1,5 +1,15 @@
 # Publishing to GitHub
 
+> **Superseded (2026-12-19).** The work was published differently, with
+> the owner's authorization:
+> - the unpublished commits were rewritten in a temporary copy, with only the email changed to the GitHub noreply address;
+> - the result was pushed as `origin/phase2-ui-redesign` (`e961229`);
+> - development continues on `phase2-ui-redesign-sanitized`, and the repository's `user.email` is the noreply address;
+> - the original local branch `phase2-ui-redesign` (`3737077`) keeps the university address and must never be pushed;
+> - `main` was not changed.
+>
+> See `docs/SANITIZED_COMMIT_MAP.md`. The plan below is kept as a record.
+
 A plan only (Phase 2G.1). Nothing here has been run: no publication
 branch exists, Git settings are unchanged, and nothing has been pushed.
 

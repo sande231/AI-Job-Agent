@@ -281,6 +281,37 @@ not what a provider does with it.
   duplicate-request protection and time limits are unchanged and are
   tested next to the caps (`backend/test_phase3g2_ai_limits.py`).
 
+## Job discovery providers (Phase 4A)
+
+- **Sent to a job provider:**
+  - the search words from the titles the person chose for searching (or the default internship searches);
+  - the preferred location;
+  - the Full-time filter.
+
+  This is the same as before Phase 4A. Everything else in the profile stays on the server. Tests fill the profile with a name, email, phone, links, an excluded skill and a resume, and check every request parameter.
+- **Never sent to a provider:**
+  - resume text, name, contact details;
+  - notes, interview answers, AI insights;
+  - evidence choices, excluded skills (they filter results locally);
+  - citizenship or visa information.
+- **Provider keys:**
+  - stay on the server: read per request and passed only to the adapter;
+  - never logged, returned to the browser, stored with a saved job, or put in an error message. A provider error carries only its kind (for example `rate_limited`), never the provider's error text, which can contain the request URL with the keys;
+  - tests check answers, logs, saved rows, outcome reports and exceptions.
+- **Provider answers are untrusted:**
+  - size limits;
+  - only safe http(s) links kept;
+  - control characters removed;
+  - dates and amounts validated;
+  - nothing inferred, and nothing stored raw.
+
+  The app never visits a posting link by itself.
+- **Live searches only when the person asks.** Nothing searches on page load, the dashboard, job details, profile edits or trends. Only one live search runs at a time.
+- **Sample jobs are labelled as sample data**, and are never shown in place of a failed live search.
+- **Test isolation.** Automated test processes (`JOB_AGENT_TESTING=1`) no longer read `backend/.env`, so no real key or address is loaded into a test run.
+
+See `docs/PHASE4A_DISCOVERY_ARCHITECTURE.md`, section 8.
+
 ## How Phase 2G checked this
 
 Checked with synthetic data, a fake AI and outbound network blocked:

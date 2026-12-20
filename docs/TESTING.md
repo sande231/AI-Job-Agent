@@ -12,9 +12,10 @@ npm run lint      # oxlint
 npm run build     # also catches import and syntax errors
 ```
 
-Results at the end of Phase 3G.2 (2026-12-19): backend 1963 passed and 0
-xfailed; frontend 505 passed; lint has no warnings; the build succeeds
-with no size warning. (End of Phase 3G.1: 1854 passed, 498 passed. End of Phase 3G: 1713 passed and 0
+Results at the end of Phase 4A (2026-12-20): backend 2065 passed and 0
+xfailed; frontend 514 passed; lint has no warnings; the build succeeds
+with no size warning. All 11 Phase 3 evaluations reproduce exactly. (End
+of Phase 3G.2: 1963 passed, 505 passed. End of Phase 3G.1: 1854 passed, 498 passed. End of Phase 3G: 1713 passed and 0
 xfailed; frontend 487 passed; lint has no warnings; the build succeeds
 with no size warning. (End of Phase 3F: 1564 passed, 475 passed. End of Phase 3E: 1495 passed, 459 passed. End of Phase 3D: 1414 passed, 444 passed. End of Phase 3C.1: 1320 passed, 428 passed. End of Phase 3C: 1159 passed, 417 passed. End of Phase 3B: 1032 passed, 406 passed. End of Phase 3A: 875 passed and 8 xfailed, 390 passed.
 End of Phase 2G.1: 866 passed, 390 passed.)
@@ -343,6 +344,41 @@ Phase 2G.1 added:
   "nothing can submit an application or contact anyone" check in
   `frontend/src/preparation.test.js`.
 
+## Phase 4A tests (job discovery)
+
+- **Frozen fixtures first** (`backend/test_data/discovery/`):
+  - `make_fixtures.py` wrote 21 Adzuna-shaped scenarios to `adzuna_fixtures.json`: normal, empty, missing/null/invalid fields, unsafe links, duplicate ids, malformed bodies, HTTP 401/403/429/500/503, timeout, connection error, and a later search failing;
+  - `record_legacy.py` recorded what the code before Phase 4A (commit e961229) did with each scenario (`legacy_behaviour.json`). It replays the fixtures through a fake `requests.get` (`replay.py`), with no network.
+- **`backend/test_phase4a_legacy.py` (4 tests).**
+  - Pins both files' hashes.
+  - Replays every scenario on the current code: the requests sent, the jobs returned, the rows saved and the matches must equal the recording.
+  - The exceptions are the listed, intentional changes (`CHANGED_ON_PURPOSE`). For those, the outcome must differ and the requests must stay the same.
+- **`backend/test_phase4a_discovery.py` (98 tests):**
+  - the provider contract (every provider), the standard record, and validation (links, dates, amounts, text limits);
+  - the Adzuna adapter (same parameters, timeout, no retry, error translation, size limits);
+  - the sample and fake providers (the fake one refuses to exist outside tests, and is never registered);
+  - the orchestrator: budgets, pages, time, cancellation, partial results, independent providers, deterministic order, duplicates within a run;
+  - the endpoints: partial results kept, 409 for a second live search, no sample substitution, and no provider request on page load, dashboard, job details, profile edits or trends;
+  - privacy: only search preferences sent, and fake keys absent from answers, logs, saved rows, outcomes and exceptions;
+  - the same posting from two providers gets the same match;
+  - test processes never read `.env` (a subprocess probe);
+  - the frontend fixture `discovery_4a.json` is this backend's real answer (`UPDATE_FIXTURES=1` rewrites it);
+  - sockets are blocked for the whole file.
+- **`frontend/src/phase4a.test.js` (9 tests):**
+  - the incomplete-run notes, the unusable-results note, sample/live/saved source lines, and the sample row mark;
+  - the "Discovery incomplete" summary, rendered from the backend's real answers;
+  - no control for any provider that is not implemented.
+- **Benchmark:** `backend/evaluation/benchmark_phase4a.py` (old vs new; see `docs/PHASE4A_DISCOVERY_ARCHITECTURE.md`, section 10).
+
+Assertions changed in Phase 4A (none weakened):
+
+- `test_job_preferences.test_duplicates_across_searches_are_removed`:
+  - `search_details` now also holds `source_record`;
+  - the legacy keys are still compared exactly;
+  - the record itself is asserted exactly.
+- `frontend/src/discover.test.js`: the run summary has two new fields (`incomplete: false`, `providerNotes: []`); the rest is unchanged.
+- `test_career_insights` and `test_phase3g_payload`: no assertion changed. Their setup now sets a fake OpenAI key, because they had relied on the machine's `.env` being loaded.
+
 ## Safety built into the backend tests
 
 `backend/conftest.py` makes every test safe to run on a machine that
@@ -358,6 +394,12 @@ holds real data:
 - The OpenAI client, the Adzuna request function and the Gmail service
   are replaced with functions that fail the test if called. Tests that
   need AI output pass a fake response.
+- Since Phase 4A, test processes never read `backend/.env`. With
+  `JOB_AGENT_TESTING=1`, `config.py`, `ai_service.py` and
+  `job_discovery_service.py` skip `load_dotenv`. A test that needs "AI
+  configured" sets a fake key itself.
+- `test_phase4a_discovery.py` also blocks sockets (`no_sockets`), so no
+  connection can be opened whatever the code does.
 
 Do not import `backend/main.py` outside pytest (for example in a quick
 script): importing it creates and upgrades the database in the current

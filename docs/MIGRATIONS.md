@@ -202,6 +202,16 @@ the end of Phase 3E. For every schema the test checks that:
   applies to new answers only. A version bump would have marked every
   saved insight outdated for a display-only change.
 
+## Phase 4A: no schema change
+
+- No table or column was added, changed or removed.
+- Jobs saved by a live search now carry `search_details.source_record`:
+  - the provider, its job id, the retrieval time, and the standard fields the provider states (section 4 of `docs/PHASE4A_DISCOVERY_ARCHITECTURE.md`);
+  - it lives in the existing JSON text column;
+  - older rows simply do not have it.
+- The matching fingerprint leaves `source_record` out, so saved jobs from before Phase 4A keep their fingerprints and matches. All Phase 3 evaluations reproduce exactly.
+- Sample jobs are stored exactly as before.
+
 ## Rules for new migrations
 
 - Add; don't change or remove. Never drop or rename a column that an
