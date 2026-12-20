@@ -49,6 +49,24 @@ def posting_key(job):
     return hashlib.sha256(data.encode("utf-8")).hexdigest()
 
 
+def one_per_opportunity(jobs, opportunity_of):
+    """
+    Phase 4B: keep one posting per confirmed opportunity (several sources
+    of one job count once). opportunity_of(job) -> (opportunity id,
+    whether this posting represents it). The representative is kept when
+    it is among the jobs, otherwise the first of them; the order of the
+    jobs is unchanged. Returns (jobs, number of extra sources left out).
+    """
+    chosen = {}
+    for job in jobs:
+        opportunity, representative = opportunity_of(job)
+        if opportunity not in chosen or representative:
+            if opportunity not in chosen or not chosen[opportunity][1]:
+                chosen[opportunity] = (job["id"], representative)
+    kept = [job for job in jobs if chosen[opportunity_of(job)[0]][0] == job["id"]]
+    return kept, len(jobs) - len(kept)
+
+
 def distinct_postings(jobs):
     seen, out, reposts = set(), [], 0
     for job in jobs:
@@ -151,13 +169,17 @@ def scope_text(places, total, reposts):
     return text + ". Skipped search results are never saved, so they are not counted."
 
 
-def trends(jobs, candidate=None, scope_label="these postings", place_of=None):
+def trends(jobs, candidate=None, scope_label="these postings", place_of=None, opportunity_of=None):
     """Counts over the given saved postings (dicts with title, company, description, location).
 
     place_of(job) -> "recommended" | "other" | "filtered" | "applications"
     says where each posting is shown, to explain the scope.
     """
+    grouped = 0
+    if opportunity_of is not None:
+        jobs, grouped = one_per_opportunity(jobs, opportunity_of)
     postings, reposts = distinct_postings(jobs)
+    reposts += grouped
     total = len(postings)
     names = {}
     required, preferred, options = {}, {}, {}
@@ -262,6 +284,7 @@ def trends(jobs, candidate=None, scope_label="these postings", place_of=None):
         "scope": scope_label,
         "postings": total,
         "reposts_merged": reposts,
+        "sources_grouped": grouped,   # Phase 4B: of reposts_merged, other sources of a grouped opportunity
         "postings_without_skills": no_skills,
         "small_sample": total < SMALL_SAMPLE,
         "warning": warning,

@@ -228,7 +228,7 @@ def run_discovery(providers, queries, page_size, *, budget=None, cancel=None, cl
         runs = [one(provider) for provider in providers]
 
     result = DiscoveryResult(outcomes=[outcome for _, outcome in runs])
-    seen_urls, seen_jobs, seen_ids = set(), set(), set()
+    seen = set()
 
     for found, _ in runs:
         for posting, query in found:
@@ -238,18 +238,38 @@ def run_discovery(providers, queries, page_size, *, budget=None, cancel=None, cl
                 if not url and not keep_unlinked:
                     result.unlinked_removed += 1
                     continue
-                provider_key = (posting.provider, posting.provider_job_id) if posting.provider_job_id else None
-                if (url and url in seen_urls) or job_identity(job) in seen_jobs or (
-                        provider_key and provider_key in seen_ids):
+                keys = same_posting_keys(posting, job)
+                if keys & seen:
                     result.duplicates_removed += 1
                     continue
-                if url:
-                    seen_urls.add(url)
-                seen_jobs.add(job_identity(job))
-                if provider_key:
-                    seen_ids.add(provider_key)
+                seen |= keys
             if mark_search:
                 job["search_keyword"] = query.keyword
             result.jobs.append(job)
 
     return result
+
+
+def same_posting_keys(posting, job):
+    """
+    Phase 4B: what makes two results the same posting of the same
+    provider (a repeat, found by two searches or twice in one answer):
+    the provider's job id, or a job-specific link, or - only when the
+    provider sends no job id - the same title, company and location. Within
+    one provider any link that is not a generic careers page or form is
+    taken as naming the posting, as before Phase 4B.
+    A posting from another provider is never a repeat: it is kept as an
+    extra source of the opportunity (grouped later, see
+    services/duplicates/).
+    """
+    from services.duplicates.normalize import link_facts
+
+    keys = set()
+    if posting.provider_job_id:
+        keys.add(("id", posting.provider, posting.provider_job_id))
+    link = link_facts(job.get("job_url"))
+    if link and not link.generic:
+        keys.add(("link", posting.provider, link.key))
+    if not posting.provider_job_id:
+        keys.add(("identity", posting.provider) + job_identity(job))
+    return keys

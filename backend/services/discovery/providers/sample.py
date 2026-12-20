@@ -51,6 +51,7 @@ class SampleProvider(JobProvider):
     id = "sample"
     display_name = "Sample Jobs"
     kind = KIND_SAMPLE
+    source_type = "sample"
     max_page_size = len(SAMPLE_JOBS)
 
     def configuration_status(self):

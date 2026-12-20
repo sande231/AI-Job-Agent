@@ -206,6 +206,7 @@ class AdzunaProvider(JobProvider):
             salary_min=salary.get("salary_min"),
             salary_max=salary.get("salary_max"),
             posted_at=iso_datetime(raw.get("created")),
+            source_type=self.source_type,
             description_is_partial=True,
             description_clipped=description_clipped,
             link_rejected=link_rejected,

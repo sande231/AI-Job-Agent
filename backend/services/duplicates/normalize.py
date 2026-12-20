@@ -33,10 +33,14 @@ def words(text):
             if w]
 
 
+def ascii_lower(text):
+    """SQLite's LOWER(x): ASCII letters lowered only."""
+    return "".join(chr(ord(c) + 32) if "A" <= c <= "Z" else c for c in str(text or ""))
+
+
 def ascii_lower_trim(text):
     """SQLite's LOWER(TRIM(x)): spaces trimmed, ASCII letters lowered only."""
-    value = str(text or "").strip(" ")
-    return "".join(chr(ord(c) + 32) if "A" <= c <= "Z" else c for c in value)
+    return ascii_lower(str(text or "").strip(" "))
 
 
 def legacy_identity_key(title, company, location):
@@ -52,14 +56,14 @@ def legacy_url_key(url):
     base being the incoming link without query, fragment and trailing "/".
     For a saved link that is its ASCII-lowered text up to the first "?".
     """
-    text = ascii_lower_trim(url) if url else ""
+    text = ascii_lower(url) if url else ""
     return text.split("?", 1)[0] if text else None
 
 
 def legacy_url_base(url):
     """The incoming side of the pre-4B link lookup (None for no link)."""
     base = (url or "").split("?")[0].split("#")[0].rstrip("/")
-    return ascii_lower_trim(base) or None
+    return ascii_lower(base) or None
 
 
 # ---------------------------------------------------------------------------
@@ -376,6 +380,7 @@ class LinkFacts:
     key: str            # comparison form (never visited)
     job_specific: bool
     ids: frozenset      # identifier keys this link proves (canonical key + declared patterns)
+    generic: bool = False  # a careers page, search page or shared form: names no posting
 
 
 def link_facts(url, patterns=()):
@@ -414,12 +419,13 @@ def link_facts(url, patterns=()):
         any(k.lower() in JOB_ID_PARAMS and v.strip() for k, v in query) or bool(fragment and re.search(r"\d", fragment))
     if specific and segments and all(s.lower() in GENERIC_SEGMENTS for s in segments) and not query and not fragment:
         specific = False
+    generic = not query and not fragment and all(s.lower() in GENERIC_SEGMENTS for s in segments)
     ids = {"link:" + key} if specific else set()
     for pattern in patterns:
         found = _pattern_id(pattern, host, path, query)
         if found:
             ids.add(f"pattern:{pattern['name']}:{found}")
-    return LinkFacts(original=url, key=key, job_specific=specific, ids=frozenset(ids))
+    return LinkFacts(original=url, key=key, job_specific=specific, ids=frozenset(ids), generic=generic)
 
 
 def _pattern_id(pattern, host, path, query):

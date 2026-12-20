@@ -319,15 +319,26 @@ def test_duplicate_provider_job_ids_are_one_posting(keys, monkeypatch):
     assert [job["title"] for job in jobs] == ["Duplicate Id Intern"]
 
 
-def test_the_same_posting_from_two_fake_providers_is_kept_once():
+def test_the_same_posting_from_two_fake_providers_is_kept_as_two_sources():
+    # Phase 4B (intentional change): Phase 4A dropped the second
+    # provider's copy, losing its source. Both are kept now; the
+    # duplicate engine groups them as one opportunity
+    # (test_phase4b_integration.py).
     shared = fake_job(1)
     a = FakeProvider("fake-a", "Fake A", jobs=[shared, fake_job(2)])
     b = FakeProvider("fake-b", "Fake B", jobs=[dict(shared), fake_job(3)])
     result = run([a, b])
-    assert [job["title"] for job in result.jobs] == [
-        "Software Engineering Intern 1", "Software Engineering Intern 2", "Software Engineering Intern 3"]
+    assert [(job["title"], job["source"]) for job in result.jobs] == [
+        ("Software Engineering Intern 1", "Fake A"), ("Software Engineering Intern 2", "Fake A"),
+        ("Software Engineering Intern 1", "Fake B"), ("Software Engineering Intern 3", "Fake B")]
+    assert result.duplicates_removed == 0
+
+
+def test_a_repeat_within_one_provider_is_still_kept_once():
+    a = FakeProvider("fake-a", "Fake A", jobs=[fake_job(1), fake_job(1), fake_job(2)])
+    result = run([a])
+    assert [job["title"] for job in result.jobs] == ["Software Engineering Intern 1", "Software Engineering Intern 2"]
     assert result.duplicates_removed == 1
-    assert result.jobs[0]["source"] == "Fake A"
 
 
 def test_similar_postings_with_other_links_are_not_merged_yet():
@@ -643,7 +654,8 @@ def test_saved_search_details_hold_only_search_words(keys, student, monkeypatch)
         assert set(details) <= {"keyword", "where", "category", "contract_time", "contract_type", "created",
                                 "salary_min", "salary_max", SOURCE_RECORD}
         assert set(details[SOURCE_RECORD]) <= {
-            "provider", "kind", "provider_job_id", "application_url", "country", "work_arrangement",
+            "provider", "kind", "provider_job_id", "source_type", "requisition_id",  # Phase 4B
+            "application_url", "country", "work_arrangement",
             "employment_type", "experience_level", "salary_currency", "salary_period", "posted_at",
             "updated_at", "expires_at", "retrieved_at", "description_partial", "description_clipped",
             "link_rejected"}

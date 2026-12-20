@@ -99,6 +99,9 @@ class JobProvider(ABC):
     id = None                      # unique, lower case, e.g. "adzuna"
     display_name = None            # shown to the person, e.g. "Adzuna"
     kind = KIND_LIVE               # live / sample / test
+    # Phase 4B: aggregator (lists other sites' postings), employer_feed
+    # (an employer's own applicant system), public_board, sample or test.
+    source_type = "aggregator"
     supported_filters = frozenset()  # filter names this provider accepts
     supports_where = False
     supports_pagination = False

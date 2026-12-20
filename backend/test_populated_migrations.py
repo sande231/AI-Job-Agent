@@ -45,8 +45,10 @@ UPCOMING_INTERVIEW_DATE = "2030-01-15 10:00:00"
 
 def test_all_historical_schemas_are_present():
     # 11_6dde660.sql: the end of Phase 3E (Phase 3F adds career_insights
-    # and the preference_modes profile column).
-    assert len(SCHEMAS) == 11
+    # and the preference_modes profile column). 12_4ed9540.sql: the end of
+    # Phase 4A, the last schema before the Phase 4B identity columns and
+    # duplicate decision tables.
+    assert len(SCHEMAS) == 12
 
 
 def _columns(connection, table):

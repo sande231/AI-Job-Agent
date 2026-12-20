@@ -95,6 +95,8 @@ from services.ai_service import (
 )
 from services import match_policy
 from services.posting_checks import description_quality
+from services.duplicates import service as duplicates
+from services.duplicates.service import existing_source_posting
 from services.ats_detector import detect_ats_platform
 from services.apply_adapters import get_adapter_for_url
 
@@ -145,6 +147,7 @@ from services.email_classifier import (
 )
 from models.discovered_job import DiscoveredJob
 from models.insights import TrendsRequest
+from models.duplicates import DuplicateJobRequest, DuplicateJobsRequest
 from models.ai_requests import AiRequestPreview
 from database import career_insights as insights_db
 from models.profile import Profile
@@ -226,6 +229,9 @@ from database.database import (
     find_discovered_job_by_url,
     get_discovered_job_by_id,
     update_discovered_job_status,
+    record_duplicate_action,
+    duplicate_actions,
+    undo_duplicate_action,
     update_discovered_job_description,
     update_application_notes,
     mark_application_applied,
@@ -2054,10 +2060,19 @@ def get_discovered_jobs():
         for job in saved
     ]
 
+    # Phase 4B: every saved posting is still listed (each keeps its own
+    # analysis and match); "duplicates" says which opportunity it belongs
+    # to, so the page shows one card per opportunity. Grouping never
+    # changes a match or the order of matches.
+    opportunities = duplicates.current_opportunities(saved)
+    for job in jobs:
+        job["duplicates"] = opportunities.info(job["id"])
+
     return {
         "message": "Discovered jobs retrieved successfully",
         "total_jobs": len(jobs),
         "jobs": jobs,
+        "duplicate_summary": opportunities.summary(),
         "matching": matching_info(),
     }
 
@@ -2090,11 +2105,101 @@ def get_discovered_job(job_id: int):
     described = describe_saved_job(job_id)
     described["local_match"] = saved_job_match_detail(job_id)
     described["application"] = application_link(job_id, described["local_match"].get("guidance"))
+    # Phase 4B: the other sources of this opportunity and possible
+    # duplicates, with plain reasons. The match above is this posting's own.
+    described["duplicates"] = duplicates.duplicate_detail(duplicates.current_opportunities(), job_id)
 
     return {
         "job": described,
         "matching": matching_info(),
     }
+
+
+# ---------------------------------------------------------------------------
+# Phase 4B: duplicate review and the person's decisions. Local only; a
+# decision changes how postings are grouped and counted, never a saved
+# posting, an analysis or an application. Every decision can be undone.
+# ---------------------------------------------------------------------------
+
+def _require_jobs(job_ids):
+    for job_id in job_ids:
+        require_discovered_job(job_id)
+
+
+@app.get("/duplicates/review")
+def duplicates_review():
+    """Opportunities that may be the same job, for the person to decide."""
+    opportunities = duplicates.current_opportunities()
+    return {"review": duplicates.review_queue(opportunities), "summary": opportunities.summary()}
+
+
+@app.get("/duplicates/actions")
+def duplicates_actions():
+    """The person's duplicate decisions, newest first (undone ones included)."""
+    return {"actions": list(reversed(duplicate_actions(include_undone=True)))}
+
+
+def _decision_result(action_id, job_id, message):
+    opportunities = duplicates.current_opportunities()
+    return {"message": message, "action_id": action_id,
+            "duplicates": duplicates.duplicate_detail(opportunities, job_id),
+            "summary": opportunities.summary()}
+
+
+@app.post("/duplicates/group")
+def duplicates_group(body: DuplicateJobsRequest):
+    """Show the selected postings as one opportunity (with their groups)."""
+    _require_jobs(body.job_ids)
+    opportunities = duplicates.current_opportunities()
+    problem = duplicates.group_conflict(opportunities, body.job_ids)
+    if problem:
+        raise ConflictError(problem, code="duplicate_group_refused")
+    action_id = record_duplicate_action("group", body.job_ids, duplicates.plan_group(body.job_ids))
+    return _decision_result(action_id, min(body.job_ids), "Grouped as one job. You can undo this.")
+
+
+@app.post("/duplicates/different")
+def duplicates_different(body: DuplicateJobsRequest):
+    """These postings are different jobs: never grouped or suggested together."""
+    _require_jobs(body.job_ids)
+    action_id = record_duplicate_action("different", body.job_ids, duplicates.plan_different(body.job_ids))
+    return _decision_result(action_id, min(body.job_ids), "Marked as different jobs. You can undo this.")
+
+
+@app.post("/duplicates/separate")
+def duplicates_separate(body: DuplicateJobRequest):
+    """Take one posting out of its group (it becomes its own opportunity)."""
+    _require_jobs([body.job_id])
+    pairs = duplicates.plan_separate(duplicates.current_opportunities(), body.job_id)
+    if not pairs:
+        raise ConflictError("This posting is not grouped with any other.", code="duplicate_not_grouped")
+    action_id = record_duplicate_action("separate", [body.job_id] + [b for _, b, _ in pairs], pairs)
+    return _decision_result(action_id, body.job_id, "Posting separated. You can undo this.")
+
+
+@app.post("/duplicates/representative")
+def duplicates_representative(body: DuplicateJobRequest):
+    """Show this posting for its opportunity (display only: every source,
+    its analysis and its match are kept)."""
+    _require_jobs([body.job_id])
+    if len(duplicates.current_opportunities().members(body.job_id)) < 2:
+        raise ConflictError("This posting is not grouped with any other.", code="duplicate_not_grouped")
+    action_id = record_duplicate_action("representative", [body.job_id], [])
+    return _decision_result(action_id, body.job_id, "This posting is now shown for the job. You can undo this.")
+
+
+@app.post("/duplicates/actions/{action_id}/undo")
+def duplicates_undo(action_id: int):
+    action = next((a for a in duplicate_actions(include_undone=True) if a["id"] == action_id), None)
+    if action is None:
+        raise NotFoundError("Decision not found.", code="duplicate_action_not_found")
+    if not undo_duplicate_action(action_id):
+        raise ConflictError("This decision was already undone.", code="duplicate_action_undone")
+    remaining = [j for j in action["job_ids"] if get_discovered_job_by_id(j) is not None]
+    opportunities = duplicates.current_opportunities()
+    return {"message": "Undone.", "action_id": action_id,
+            "duplicates": duplicates.duplicate_detail(opportunities, remaining[0]) if remaining else None,
+            "summary": opportunities.summary()}
 
 
 
@@ -2136,7 +2241,14 @@ def job_trends_for(body: TrendsRequest):
             return "filtered"
         return "recommended" if match and local_recommended(match) else "other"
 
-    return {"trends": job_trends.trends(jobs, None if candidate.get("empty") else candidate, label, place_of),
+    # Phase 4B: the sources of one confirmed opportunity count once.
+    opportunities = duplicates.current_opportunities(saved) if jobs else None
+
+    def opportunity_of(job):
+        return opportunities.representative(job["id"]), opportunities.representative(job["id"]) == job["id"]
+
+    return {"trends": job_trends.trends(jobs, None if candidate.get("empty") else candidate, label, place_of,
+                                        opportunity_of if opportunities else None),
             "matching": matching_info()}
 
 
@@ -3103,11 +3215,10 @@ def live_discover_and_save_jobs():
     skipped_jobs = []
 
     for job in jobs:
-        existing_job = find_discovered_job(
-            job["title"],
-            job["company"],
-            job.get("location"),
-        ) or find_discovered_job_by_url(job.get("job_url"))
+        # Phase 4B: the same posting of the same source is found again
+        # (indexed lookups); a copy from another source is saved as one
+        # more source of the opportunity and grouped, not dropped.
+        existing_job = existing_source_posting(job)
 
         if existing_job is not None:
             reason = "Job already discovered"
@@ -3230,6 +3341,16 @@ def apply_to_discovered_job(job_id: int):
             "This job is already in Applications "
             f"(application #{existing['id']}).",
             code="job_already_moved",
+        )
+
+    # Phase 4B: another source of the same opportunity is already in
+    # Applications - show that application instead of making a second one.
+    in_group = duplicates.current_opportunities().application_in_group(job_id, others_only=True)
+    if in_group is not None:
+        raise ConflictError(
+            "This job is already in Applications through another source "
+            f"(application #{in_group[1]['id']}).",
+            code="opportunity_already_in_applications",
         )
 
     try:

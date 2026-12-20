@@ -193,6 +193,16 @@
    ],
    "rank": 1,
    "tied_with_next": false
+  },
+  "duplicates": {
+   "opportunity_id": 1,
+   "representative": true,
+   "sources": 1,
+   "source_ids": [
+    1
+   ],
+   "possible_duplicates": 0,
+   "grouped_by_you": false
   }
  },
  "details": {
@@ -1061,13 +1071,46 @@
     }
    }
   },
-  "application": null
+  "application": null,
+  "duplicates": {
+   "opportunity_id": 1,
+   "representative": true,
+   "sources": 1,
+   "source_ids": [
+    1
+   ],
+   "possible_duplicates": 0,
+   "grouped_by_you": false,
+   "representative_chosen_by_you": false,
+   "sources_detail": [
+    {
+     "id": 1,
+     "title": "Backend Developer Intern",
+     "company": "Northwind Apps",
+     "location": "Baltimore, MD",
+     "source": "Synthetic",
+     "source_type": "Added by you",
+     "job_url": "https://jobs.example.com/g3-0",
+     "application_url": null,
+     "posted_at": "2026-11-10T09:00:00Z",
+     "description_partial": false,
+     "requisition_id": null,
+     "representative": true,
+     "application": null,
+     "status": "Discovered",
+     "why": []
+    }
+   ],
+   "possible": [],
+   "application_in_opportunity": null
+  }
  },
  "trends": {
   "version": "3g.2",
   "scope": "your saved Discover postings",
   "postings": 4,
   "reposts_merged": 0,
+  "sources_grouped": 0,
   "postings_without_skills": 0,
   "small_sample": true,
   "warning": "Only 4 postings - too few to show a pattern. Treat these counts as a summary of these postings only.",
@@ -1223,6 +1266,7 @@
   "scope": "the selected jobs",
   "postings": 8,
   "reposts_merged": 0,
+  "sources_grouped": 0,
   "postings_without_skills": 0,
   "small_sample": true,
   "warning": "Only 8 postings - too few to show a pattern. Treat these counts as a summary of these postings only.",

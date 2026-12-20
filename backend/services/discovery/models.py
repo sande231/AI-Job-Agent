@@ -57,6 +57,11 @@ class JobPosting:
     posted_at: Optional[str] = None          # source posting date (UTC ISO), if valid
     updated_at: Optional[str] = None
     expires_at: Optional[str] = None
+    # Phase 4B: what kind of source this is (aggregator, employer_feed,
+    # public_board, sample, test) and the employer's requisition number
+    # only when the source states it (never derived from text).
+    source_type: Optional[str] = None
+    requisition_id: Optional[str] = None
     description_is_partial: bool = False     # the provider sends a snippet, not the full text
     description_clipped: bool = False        # longer than this app keeps
     link_rejected: bool = False              # a link was sent but is not a safe http(s) link
@@ -76,6 +81,8 @@ class JobPosting:
             "provider": self.provider,
             "kind": self.kind,
             "provider_job_id": self.provider_job_id,
+            "source_type": self.source_type,
+            "requisition_id": self.requisition_id,
             "application_url": self.application_url,
             "country": self.country,
             "work_arrangement": self.work_arrangement,

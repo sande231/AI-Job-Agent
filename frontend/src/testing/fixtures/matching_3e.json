@@ -196,6 +196,16 @@
      "matched_skills": [],
      "rank": 6,
      "tied_with_next": false
+    },
+    "duplicates": {
+     "opportunity_id": 8,
+     "representative": true,
+     "sources": 1,
+     "source_ids": [
+      8
+     ],
+     "possible_duplicates": 0,
+     "grouped_by_you": false
     }
    },
    {
@@ -396,6 +406,16 @@
      ],
      "rank": 3,
      "tied_with_next": false
+    },
+    "duplicates": {
+     "opportunity_id": 7,
+     "representative": true,
+     "sources": 1,
+     "source_ids": [
+      7
+     ],
+     "possible_duplicates": 0,
+     "grouped_by_you": false
     }
    },
    {
@@ -576,6 +596,16 @@
      "matched_skills": [],
      "rank": 5,
      "tied_with_next": false
+    },
+    "duplicates": {
+     "opportunity_id": 6,
+     "representative": true,
+     "sources": 1,
+     "source_ids": [
+      6
+     ],
+     "possible_duplicates": 0,
+     "grouped_by_you": false
     }
    },
    {
@@ -779,6 +809,16 @@
      "matched_skills": [],
      "rank": 7,
      "tied_with_next": false
+    },
+    "duplicates": {
+     "opportunity_id": 5,
+     "representative": true,
+     "sources": 1,
+     "source_ids": [
+      5
+     ],
+     "possible_duplicates": 0,
+     "grouped_by_you": false
     }
    },
    {
@@ -981,6 +1021,16 @@
      "matched_skills": [],
      "rank": 8,
      "tied_with_next": false
+    },
+    "duplicates": {
+     "opportunity_id": 4,
+     "representative": true,
+     "sources": 1,
+     "source_ids": [
+      4
+     ],
+     "possible_duplicates": 0,
+     "grouped_by_you": false
     }
    },
    {
@@ -1182,6 +1232,16 @@
      ],
      "rank": 4,
      "tied_with_next": false
+    },
+    "duplicates": {
+     "opportunity_id": 3,
+     "representative": true,
+     "sources": 1,
+     "source_ids": [
+      3
+     ],
+     "possible_duplicates": 0,
+     "grouped_by_you": false
     }
    },
    {
@@ -1376,6 +1436,16 @@
      ],
      "rank": 2,
      "tied_with_next": false
+    },
+    "duplicates": {
+     "opportunity_id": 2,
+     "representative": true,
+     "sources": 1,
+     "source_ids": [
+      2
+     ],
+     "possible_duplicates": 0,
+     "grouped_by_you": false
     }
    },
    {
@@ -1569,9 +1639,27 @@
      ],
      "rank": 1,
      "tied_with_next": false
+    },
+    "duplicates": {
+     "opportunity_id": 1,
+     "representative": true,
+     "sources": 1,
+     "source_ids": [
+      1
+     ],
+     "possible_duplicates": 0,
+     "grouped_by_you": false
     }
    }
   ],
+  "duplicate_summary": {
+   "postings": 8,
+   "opportunities": 8,
+   "grouped_opportunities": 0,
+   "extra_sources": 0,
+   "opportunities_to_review": 0,
+   "automatic_grouping": true
+  },
   "matching": {
    "rules_version": "3g.3",
    "policy_version": "3f.1",

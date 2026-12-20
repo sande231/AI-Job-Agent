@@ -55,7 +55,7 @@ class FakeProvider(JobProvider):
     max_page_size = 50
 
     def __init__(self, provider_id="fake", name="Fake Jobs", jobs=None, failures=None, answers=None,
-                 limits=None, delay_seconds=0, sleep=None, configured=True):
+                 limits=None, delay_seconds=0, sleep=None, configured=True, source_type="aggregator"):
         if os.environ.get("JOB_AGENT_TESTING") != "1":
             raise RuntimeError("the fake provider exists for tests only")
         self.id = provider_id
@@ -67,6 +67,7 @@ class FakeProvider(JobProvider):
         self.delay_seconds = delay_seconds
         self.sleep = sleep
         self.configured = configured
+        self.source_type = source_type
         self.requests = []
 
     def configuration_status(self):
@@ -122,6 +123,10 @@ class FakeProvider(JobProvider):
             salary_currency=clean_text(raw.get("currency"), 8)[0],
             salary_period=clean_text(raw.get("period"), 16)[0],
             posted_at=iso_datetime(raw.get("posted")),
+            application_url=safe_url(raw.get("apply_url")),
+            source_type=self.source_type,
+            requisition_id=clean_text(raw.get("requisition"), 100)[0],
+            description_is_partial=bool(raw.get("partial")),
             description_clipped=description_clipped,
             link_rejected=link is None and isinstance(link_raw, str) and bool(link_raw.strip()),
         )

@@ -404,9 +404,12 @@ def test_saved_analysis_is_returned_complete_and_current(
     listed = client.get("/discovered-jobs").json()["jobs"]
     assert "requirements" in job
     # Phase 3F: the details also link to an application saved from the job.
-    details_only = ("requirements", "local_match", "application")
-    assert [{k: v for k, v in item.items() if k != "local_match"} for item in listed] == [
+    # Phase 4B: both carry "duplicates" (the list the short facts, the
+    # details also the sources); the short facts must agree.
+    details_only = ("requirements", "local_match", "application", "duplicates")
+    assert [{k: v for k, v in item.items() if k not in ("local_match", "duplicates")} for item in listed] == [
         {key: value for key, value in job.items() if key not in details_only}]
+    assert listed[0]["duplicates"].items() <= job["duplicates"].items()
     # Phase 3E: the local match agrees; only the details explain it in full.
     for key in ("label", "coverage", "career", "preference_summary", "rank"):
         assert listed[0]["local_match"][key] == job["local_match"][key], key
@@ -423,8 +426,10 @@ def test_discovery_response_matches_what_was_saved(
     saved = client.post("/jobs/live-discover-and-save").json()["saved_jobs"][0]
     shown = client.get(f"/discovered-jobs/{saved['id']}").json()["job"]
 
+    # Phase 4B: the details also list the job's sources ("duplicates").
     assert {k: v for k, v in saved.items() if k != "local_match"} == \
-        {k: v for k, v in shown.items() if k not in ("local_match", "application")}
+        {k: v for k, v in shown.items() if k not in ("local_match", "application", "duplicates")}
+    assert shown["duplicates"]["sources"] == 1
     assert shown["application"] is None  # nothing saved to Applications yet
     assert saved["local_match"]["label"] == shown["local_match"]["label"]
 
@@ -661,12 +666,13 @@ def test_analysis_stays_available_after_moving_to_applications(
     analysis = client.get(f"/applications/{application_id}/analysis").json()
 
     assert analysis["discovered_job_id"] == job_id
+    # Phase 4B: "duplicates" (the job's sources) is shown in Discover only.
     assert {
         key: value for key, value in analysis["job"].items()
         if key not in ("status", "application")
     } == {
         key: value for key, value in discovered.items()
-        if key not in ("status", "application")
+        if key not in ("status", "application", "duplicates")
     }
     # Phase 3F: read before saving there was no application; now there is.
     assert discovered["application"] is None
@@ -793,7 +799,9 @@ print(json.dumps({{
     data = json.loads(result.stdout.strip().splitlines()[-1])
 
     assert data["job"]["job"] == expected
-    assert data["application"]["job"] == expected
+    # Phase 4B: "duplicates" (the job's sources) is shown in Discover only.
+    assert data["application"]["job"] == {k: v for k, v in expected.items() if k != "duplicates"}
+    assert data["job"]["job"]["duplicates"]["application_in_opportunity"]["id"] == application_id
     assert data["job"]["job"]["analysis_outdated"] is False
 
 

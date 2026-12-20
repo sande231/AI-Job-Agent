@@ -308,8 +308,10 @@ def test_duplicates_across_searches_are_removed(monkeypatch):
     }
     retrieved = record.pop("retrieved_at")
     assert re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", retrieved)
+    # Phase 4B (changed assertion): the record also names the kind of
+    # source (Adzuna lists other sites' postings).
     assert record == {"provider": "adzuna", "kind": "live", "employment_type": "full_time",
-                      "description_partial": True}
+                      "description_partial": True, "source_type": "aggregator"}
 
 
 @pytest.fixture

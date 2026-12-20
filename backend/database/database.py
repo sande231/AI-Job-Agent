@@ -1328,6 +1328,118 @@ def create_discovered_jobs_table():
     connection.commit()
     connection.close()
 
+    migrate_discovered_job_identity()
+    create_duplicate_decision_tables()
+
+
+# ---------------------------------------------------------------------------
+# Phase 4B: identity columns (indexed duplicate lookups) and the person's
+# own duplicate decisions. Additive only: no row is deleted or rewritten
+# apart from filling the new columns, which are derived from the row's own
+# title, company, location, link and provider record.
+# ---------------------------------------------------------------------------
+
+IDENTITY_COLUMN_TYPES = (
+    ("identity_key", "TEXT"),       # the pre-4B title/company/location lookup, LOWER(TRIM()) form
+    ("legacy_url_key", "TEXT"),     # the pre-4B link lookup
+    ("link_key", "TEXT"),           # job-specific link, comparison form (Phase 4B)
+    ("provider", "TEXT"),
+    ("provider_job_id", "TEXT"),
+    ("requisition_id", "TEXT"),     # only when the source states one
+    ("employer_key", "TEXT"),
+    ("title_key", "TEXT"),
+    ("identity_version", "TEXT"),
+)
+
+IDENTITY_INDEXES = (
+    "CREATE INDEX IF NOT EXISTS idx_discovered_identity ON discovered_jobs (identity_key)",
+    "CREATE INDEX IF NOT EXISTS idx_discovered_legacy_url ON discovered_jobs (legacy_url_key)",
+    "CREATE INDEX IF NOT EXISTS idx_discovered_link ON discovered_jobs (link_key) WHERE link_key IS NOT NULL",
+    "CREATE INDEX IF NOT EXISTS idx_discovered_provider_job ON discovered_jobs (provider, provider_job_id) "
+    "WHERE provider_job_id IS NOT NULL",
+    "CREATE INDEX IF NOT EXISTS idx_discovered_requisition ON discovered_jobs (employer_key, requisition_id) "
+    "WHERE requisition_id IS NOT NULL",
+    "CREATE INDEX IF NOT EXISTS idx_discovered_employer_title ON discovered_jobs (employer_key, title_key)",
+)
+
+
+def _identity_values(title, company, location, job_url, source, search_details):
+    from services.duplicates.identity import IDENTITY_COLUMNS, identity_columns
+
+    values = identity_columns(title, company, location, job_url, source, search_details)
+    return [values[name] for name in IDENTITY_COLUMNS]
+
+
+def migrate_discovered_job_identity():
+    """
+    Add and fill the identity columns. One transaction: an interrupted
+    run leaves no half-filled rows and the next start finishes it. Rows
+    already filled by this normalization version are not touched again.
+    """
+    from services.duplicates.identity import IDENTITY_COLUMNS
+    from services.duplicates.normalize import NORMALIZATION_VERSION
+
+    connection = get_connection()
+    try:
+        existing = {row[1] for row in connection.execute("PRAGMA table_info(discovered_jobs)")}
+        for name, kind in IDENTITY_COLUMN_TYPES:
+            if name not in existing:
+                try:
+                    connection.execute(f"ALTER TABLE discovered_jobs ADD COLUMN {name} {kind}")
+                except sqlite3.OperationalError as error:
+                    # Another start-up added it a moment ago.
+                    if "duplicate column" not in str(error):
+                        raise
+        connection.commit()
+
+        connection.execute("BEGIN IMMEDIATE")
+        rows = connection.execute("""
+            SELECT id, title, company, location, job_url, source, search_details
+            FROM discovered_jobs
+            WHERE identity_version IS NULL OR identity_version != ?
+        """, (NORMALIZATION_VERSION,)).fetchall()
+        assignments = ", ".join(f"{name} = ?" for name in IDENTITY_COLUMNS)
+        for row in rows:
+            connection.execute(f"UPDATE discovered_jobs SET {assignments} WHERE id = ?",
+                               (*_identity_values(*row[1:]), row[0]))
+        for statement in IDENTITY_INDEXES:
+            connection.execute(statement)
+        connection.commit()
+    except Exception:
+        connection.rollback()
+        raise
+    finally:
+        connection.close()
+
+
+def create_duplicate_decision_tables():
+    """The person's duplicate decisions: grouping, separating, marking two
+    jobs different, choosing the posting used for matching. An undo marks
+    the action undone (kept for the record); nothing else is changed."""
+    connection = get_connection()
+    connection.executescript("""
+        CREATE TABLE IF NOT EXISTS duplicate_actions (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            kind TEXT NOT NULL CHECK (kind IN ('group', 'separate', 'different', 'representative')),
+            job_ids TEXT NOT NULL,
+            created_at TEXT NOT NULL,
+            undone_at TEXT
+        );
+        CREATE TABLE IF NOT EXISTS duplicate_pair_decisions (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            action_id INTEGER NOT NULL REFERENCES duplicate_actions (id) ON DELETE CASCADE,
+            job_a INTEGER NOT NULL,
+            job_b INTEGER NOT NULL,
+            decision TEXT NOT NULL CHECK (decision IN ('same', 'different')),
+            CHECK (job_a < job_b)
+        );
+        CREATE INDEX IF NOT EXISTS idx_duplicate_pairs_action ON duplicate_pair_decisions (action_id);
+        CREATE INDEX IF NOT EXISTS idx_duplicate_pairs_a ON duplicate_pair_decisions (job_a);
+        CREATE INDEX IF NOT EXISTS idx_duplicate_pairs_b ON duplicate_pair_decisions (job_b);
+    """)
+    connection.commit()
+    connection.close()
+
 
 def _to_json(value):
     return json.dumps(value) if value is not None else None
@@ -1404,9 +1516,19 @@ def save_discovered_job_to_db(
             search_details,
             analysis_version,
             analysis_checks,
-            analysis_issue
+            analysis_issue,
+            identity_key,
+            legacy_url_key,
+            link_key,
+            provider,
+            provider_job_id,
+            requisition_id,
+            employer_key,
+            title_key,
+            identity_version
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
+                ?, ?, ?, ?, ?, ?, ?, ?, ?)
     """, (
         title,
         company,
@@ -1433,6 +1555,7 @@ def save_discovered_job_to_db(
         analysis_version,
         _to_json(analysis_checks),
         _to_json(analysis_issue),
+        *_identity_values(title, company, location, job_url, source, search_details),
     ))
 
     connection.commit()
@@ -1641,9 +1764,13 @@ def update_discovered_job_description(job_id, description):
 def find_discovered_job_by_url(job_url):
     """
     The saved job with the same link (tracking parameters after "?"
-    ignored), or None. Never matches an empty link.
+    ignored), or None. Never matches an empty link. Phase 4B: the same
+    rule as before (LOWER(link) = LOWER(base) or LIKE base + "?%"),
+    through an index (legacy_url_key) instead of a scan of every row.
     """
-    base = (job_url or "").split("?")[0].split("#")[0].rstrip("/")
+    from services.duplicates.normalize import legacy_url_base
+
+    base = legacy_url_base(job_url)
 
     if not base:
         return None
@@ -1654,20 +1781,14 @@ def find_discovered_job_by_url(job_url):
         row = connection.execute(f"""
             SELECT {", ".join(DISCOVERED_JOB_COLUMNS)}
             FROM discovered_jobs
-            WHERE LOWER(job_url) = LOWER(?)
-               OR LOWER(job_url) LIKE LOWER(?) ESCAPE '\\'
+            WHERE legacy_url_key = ?
             ORDER BY id
             LIMIT 1
-        """, (base, _like_prefix(base) + "?%")).fetchone()
+        """, (base,)).fetchone()
     finally:
         connection.close()
 
     return _discovered_job_from_row(row) if row else None
-
-
-def _like_prefix(text):
-    """Escape LIKE wildcards so a URL is matched literally."""
-    return text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
 
 
 def find_discovered_job(
@@ -1675,27 +1796,22 @@ def find_discovered_job(
     company,
     location=None,
 ):
-    """The saved job with the same title, company and location, or None."""
+    """The saved job with the same title, company and location, or None.
+    Phase 4B: the same LOWER(TRIM()) rule, through an index."""
+    from services.duplicates.normalize import legacy_identity_key
+
     connection = get_connection()
-    cursor = connection.cursor()
 
-    cursor.execute(f"""
-        SELECT {", ".join(DISCOVERED_JOB_COLUMNS)}
-        FROM discovered_jobs
-        WHERE LOWER(TRIM(title)) = LOWER(TRIM(?))
-          AND LOWER(TRIM(company)) = LOWER(TRIM(?))
-          AND LOWER(TRIM(COALESCE(location, '')))
-              = LOWER(TRIM(COALESCE(?, '')))
-        ORDER BY id
-        LIMIT 1
-    """, (
-        title,
-        company,
-        location,
-    ))
-
-    row = cursor.fetchone()
-    connection.close()
+    try:
+        row = connection.execute(f"""
+            SELECT {", ".join(DISCOVERED_JOB_COLUMNS)}
+            FROM discovered_jobs
+            WHERE identity_key = ?
+            ORDER BY id
+            LIMIT 1
+        """, (legacy_identity_key(title, company, location),)).fetchone()
+    finally:
+        connection.close()
 
     return _discovered_job_from_row(row) if row else None
 
@@ -1705,25 +1821,194 @@ def discovered_job_exists(
     company,
     location=None,
 ):
+    from services.duplicates.normalize import legacy_identity_key
+
     connection = get_connection()
-    cursor = connection.cursor()
 
-    cursor.execute("""
-        SELECT 1
-        FROM discovered_jobs
-        WHERE LOWER(TRIM(title)) = LOWER(TRIM(?))
-          AND LOWER(TRIM(company)) = LOWER(TRIM(?))
-          AND LOWER(TRIM(COALESCE(location, '')))
-              = LOWER(TRIM(COALESCE(?, '')))
-        LIMIT 1
-    """, (
-        title,
-        company,
-        location,
-    ))
-
-    row = cursor.fetchone()
-
-    connection.close()
+    try:
+        row = connection.execute("""
+            SELECT 1
+            FROM discovered_jobs
+            WHERE identity_key = ?
+            LIMIT 1
+        """, (legacy_identity_key(title, company, location),)).fetchone()
+    finally:
+        connection.close()
 
     return row is not None
+
+
+def find_discovered_jobs_by_provider_job(provider, provider_job_id):
+    """Saved postings with this provider's job id (Phase 4B, indexed)."""
+    if not provider or not provider_job_id:
+        return []
+    connection = get_connection()
+    try:
+        rows = connection.execute(f"""
+            SELECT {", ".join(DISCOVERED_JOB_COLUMNS)}
+            FROM discovered_jobs
+            WHERE provider = ? AND provider_job_id = ?
+            ORDER BY id
+        """, (provider, provider_job_id)).fetchall()
+    finally:
+        connection.close()
+    return [_discovered_job_from_row(row) for row in rows]
+
+
+def _discovered_jobs_where(column, value):
+    """Saved postings whose indexed identity column equals value, with
+    their provider and provider job id (Phase 4B)."""
+    if not value:
+        return []
+    connection = get_connection()
+    try:
+        rows = connection.execute(f"""
+            SELECT {", ".join(DISCOVERED_JOB_COLUMNS)}, provider, provider_job_id
+            FROM discovered_jobs
+            WHERE {column} = ?
+            ORDER BY id
+            LIMIT 200
+        """, (value,)).fetchall()
+    finally:
+        connection.close()
+    out = []
+    for row in rows:
+        job = _discovered_job_from_row(row[:len(DISCOVERED_JOB_COLUMNS)])
+        job["_provider"], job["_provider_job_id"] = row[-2], row[-1]
+        out.append(job)
+    return out
+
+
+def find_discovered_jobs_by_link_key(link_key):
+    """Saved postings with this job-specific link (indexed)."""
+    return _discovered_jobs_where("link_key", link_key)
+
+
+def find_discovered_jobs_by_legacy_url(job_url):
+    """Saved postings with the same link by the pre-4B rule (indexed)."""
+    from services.duplicates.normalize import legacy_url_base
+
+    return _discovered_jobs_where("legacy_url_key", legacy_url_base(job_url))
+
+
+def find_discovered_jobs_by_identity(identity_key):
+    """Saved postings with the same LOWER(TRIM()) title/company/location (indexed)."""
+    return _discovered_jobs_where("identity_key", identity_key)
+
+
+def identity_of_discovered_job(job_id):
+    """The identity columns of one saved posting (Phase 4B)."""
+    from services.duplicates.identity import IDENTITY_COLUMNS
+
+    connection = get_connection()
+    try:
+        row = connection.execute(f"SELECT {', '.join(IDENTITY_COLUMNS)} FROM discovered_jobs WHERE id = ?",
+                                 (job_id,)).fetchone()
+    finally:
+        connection.close()
+    return dict(zip(IDENTITY_COLUMNS, row)) if row else None
+
+
+# ---------------------------------------------------------------------------
+# Phase 4B: the person's duplicate decisions
+# ---------------------------------------------------------------------------
+
+def record_duplicate_action(kind, job_ids, pairs):
+    """
+    One action of the person (group / separate / different /
+    representative) with its pair decisions [(job_a, job_b, decision)].
+    One transaction. Returns the action id.
+    """
+    connection = get_connection()
+    try:
+        connection.execute("BEGIN IMMEDIATE")
+        cursor = connection.execute(
+            "INSERT INTO duplicate_actions (kind, job_ids, created_at) VALUES (?, ?, ?)",
+            (kind, json.dumps([int(j) for j in job_ids]), datetime.now().isoformat(timespec="seconds")),
+        )
+        action_id = cursor.lastrowid
+        for a, b, decision in pairs:
+            a, b = sorted((int(a), int(b)))
+            connection.execute(
+                "INSERT INTO duplicate_pair_decisions (action_id, job_a, job_b, decision) VALUES (?, ?, ?, ?)",
+                (action_id, a, b, decision),
+            )
+        connection.commit()
+    except Exception:
+        connection.rollback()
+        raise
+    finally:
+        connection.close()
+    return action_id
+
+
+def duplicate_actions(include_undone=False):
+    connection = get_connection()
+    try:
+        rows = connection.execute(f"""
+            SELECT id, kind, job_ids, created_at, undone_at
+            FROM duplicate_actions
+            {"" if include_undone else "WHERE undone_at IS NULL"}
+            ORDER BY id
+        """).fetchall()
+    finally:
+        connection.close()
+    return [{"id": r[0], "kind": r[1], "job_ids": _load_json_list(r[2]), "created_at": r[3], "undone_at": r[4]}
+            for r in rows]
+
+
+def active_duplicate_decisions():
+    """[(job_a, job_b, decision)] of actions not undone, oldest first: a
+    later decision on the same pair replaces an earlier one."""
+    connection = get_connection()
+    try:
+        rows = connection.execute("""
+            SELECT d.job_a, d.job_b, d.decision
+            FROM duplicate_pair_decisions d
+            JOIN duplicate_actions a ON a.id = d.action_id
+            WHERE a.undone_at IS NULL
+            ORDER BY a.id, d.id
+        """).fetchall()
+    finally:
+        connection.close()
+    latest = {}
+    for a, b, decision in rows:
+        latest[(a, b)] = decision
+    return [(a, b, decision) for (a, b), decision in latest.items()]
+
+
+def undo_duplicate_action(action_id):
+    """Mark an action undone. Returns False when it does not exist or was
+    already undone. Nothing else changes."""
+    connection = get_connection()
+    try:
+        cursor = connection.execute(
+            "UPDATE duplicate_actions SET undone_at = ? WHERE id = ? AND undone_at IS NULL",
+            (datetime.now().isoformat(timespec="seconds"), action_id),
+        )
+        connection.commit()
+        return cursor.rowcount == 1
+    finally:
+        connection.close()
+
+
+def remove_discovered_job(job_id):
+    """
+    Remove one saved posting (a source that is no longer wanted) and the
+    duplicate decisions that name it. Applications are never deleted: an
+    application keeps its own copy of the job's title, company,
+    description and link. Other postings of the same opportunity are not
+    touched. Returns whether a posting was removed.
+    """
+    connection = get_connection()
+    try:
+        connection.execute("BEGIN IMMEDIATE")
+        connection.execute("DELETE FROM duplicate_pair_decisions WHERE job_a = ? OR job_b = ?", (job_id, job_id))
+        cursor = connection.execute("DELETE FROM discovered_jobs WHERE id = ?", (job_id,))
+        connection.commit()
+        return cursor.rowcount == 1
+    except Exception:
+        connection.rollback()
+        raise
+    finally:
+        connection.close()
