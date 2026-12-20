@@ -10,13 +10,15 @@ import ConfirmDialog from "../ui/ConfirmDialog";
 // Phase 4B: the sources of one saved job and the postings that may be
 // the same job. Every decision asks first, says what happened and can be
 // undone. Links are opened by the person only (never fetched by the app).
-function SourceItem({ entry, children }) {
+// shownBadge: false for a possible duplicate - it belongs to another job, so
+// "Shown for this job" would mislead.
+function SourceItem({ entry, children, shownBadge = true }) {
   const link = safeLink(entry.job_url);
   return (
     <li className="dup-source">
       <div className="dup-source-head">
         <span className="dup-source-name">{entry.source || "Unknown source"}</span>
-        {entry.representative && <span className="dup-badge">Shown for this job</span>}
+        {shownBadge && entry.representative && <span className="dup-badge">Shown for this job</span>}
         {entry.application && <span className="dup-badge is-application">In Applications ({entry.application.status})</span>}
       </div>
       {entry.title && <p className="dup-source-title">{entry.title}</p>}
@@ -43,13 +45,22 @@ function SourceItem({ entry, children }) {
   );
 }
 
-function DuplicateSources({ jobId, duplicates, onChanged }) {
+// "done" (the last decision's message and its undoable action) comes from
+// the page when it is given: the details are reloaded after a decision, and
+// the message with its Undo grouping must survive that reload.
+function DuplicateSources({ jobId, duplicates, onChanged, done: doneFromPage }) {
   const [open, setOpen] = useState(false);
   const [pending, setPending] = useState(null); // { kind, body, title }
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [done, setDone] = useState(null); // { text, actionId }
+  const [ownDone, setOwnDone] = useState(null); // { text, actionId }
+  const done = doneFromPage === undefined ? ownDone : doneFromPage;
   const listId = useId();
+
+  const finish = (opportunityId, value) => {
+    if (doneFromPage === undefined) setOwnDone(value);
+    onChanged?.(opportunityId, value);
+  };
 
   if (!duplicates || typeof duplicates !== "object") {
     return null;
@@ -75,9 +86,8 @@ function DuplicateSources({ jobId, duplicates, onChanged }) {
     setError("");
     try {
       const result = await apiRequest(`/duplicates/${pending.kind}`, { method: "POST", body: pending.body });
-      setDone({ text: DONE_TEXT[pending.kind], actionId: result?.action_id ?? null });
       setPending(null);
-      onChanged?.(result?.duplicates?.opportunity_id ?? jobId);
+      finish(result?.duplicates?.opportunity_id ?? jobId, { text: DONE_TEXT[pending.kind], actionId: result?.action_id ?? null });
     } catch (failure) {
       setError(getErrorMessage(failure));
     } finally {
@@ -90,10 +100,9 @@ function DuplicateSources({ jobId, duplicates, onChanged }) {
     setBusy(true);
     try {
       const result = await apiRequest(`/duplicates/actions/${done.actionId}/undo`, { method: "POST" });
-      setDone({ text: "Undone.", actionId: null });
-      onChanged?.(result?.duplicates?.opportunity_id ?? jobId);
+      finish(result?.duplicates?.opportunity_id ?? jobId, { text: "Undone.", actionId: null });
     } catch (failure) {
-      setDone({ text: getErrorMessage(failure), actionId: null });
+      finish(jobId, { text: getErrorMessage(failure), actionId: done.actionId });
     } finally {
       setBusy(false);
     }
@@ -146,7 +155,7 @@ function DuplicateSources({ jobId, duplicates, onChanged }) {
           <p className="dup-possible-title">Possible duplicates: {countLabel(possible.length, "saved posting")} may be the same job.</p>
           <ul className="dup-source-list" aria-label="Possible duplicates">
             {possible.map((entry) => (
-              <SourceItem key={entry.id} entry={entry}>
+              <SourceItem key={entry.id} entry={entry} shownBadge={false}>
                 <Button size="sm" variant="secondary" onClick={() => ask("group", { job_ids: [jobId, entry.id] }, entry.title)} disabled={busy}>
                   Group as one job
                 </Button>

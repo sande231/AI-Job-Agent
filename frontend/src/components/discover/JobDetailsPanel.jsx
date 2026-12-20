@@ -139,6 +139,7 @@ function JobDetailsPanel({
   onOpenInterviews,
   insightsView = null,
   onDuplicatesChanged,
+  duplicateDone,
 }) {
   const item = toListJob(job, tab);
   // Phones: the longer analysis sections can be folded away.
@@ -259,7 +260,12 @@ function JobDetailsPanel({
 
       {/* Phase 4B: the job's other sources and possible duplicates. */}
       {isSaved && job?.duplicates && (!phone || !match || part === "overview") && (
-        <DuplicateSources jobId={item.id} duplicates={job.duplicates} onChanged={onDuplicatesChanged} />
+        <DuplicateSources
+          jobId={item.id}
+          duplicates={job.duplicates}
+          onChanged={onDuplicatesChanged}
+          done={onDuplicatesChanged ? (duplicateDone?.jobId === item.id ? duplicateDone : null) : undefined}
+        />
       )}
 
       {tab === "live" && (

@@ -401,11 +401,12 @@ test("discovery summary counts come from the real response", () => {
   });
   // Phase 4A (changed assertion): two new fields - a response without
   // provider details is a complete search with no notes. Phase 4B: "run"
-  // (the run's counts) is null without a run summary.
+  // (the run's counts) and "newJobs" (new jobs among the saved postings)
+  // are null without a run summary.
   assert.deepEqual(summary, {
     run: null,
     incomplete: false, providerNotes: [],
-    checked: 6, saved: 2, skipped: 4, duplicates: 2, changedDescriptions: 1, preferences: 1, noDescription: 0,
+    checked: 6, saved: 2, newJobs: null, skipped: 4, duplicates: 2, changedDescriptions: 1, preferences: 1, noDescription: 0,
     notEnoughInformation: 0, needsReview: 0, aiFailed: 1, lowScore: 0, recommended: null,
   });
   assert.equal(discoverySummary({}).checked, null, "unknown stays unknown");

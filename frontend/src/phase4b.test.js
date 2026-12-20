@@ -114,12 +114,32 @@ test("4B: the sources section - summary, an accessible toggle, possible duplicat
   assert.match(plain, /Group as one job/);
   assert.match(plain, /These are different jobs/);
   assert.match(plain, /Similar job description, different locations\. Review before grouping\./);
+  // "Shown for this job" only for this job's own sources, never for a possible duplicate (another job).
+  const possibleHtml = html.slice(html.indexOf("Possible duplicates:"));
+  assert.doesNotMatch(possibleHtml, /Shown for this job/);
+  // (The job's own sources are collapsed here; only the possible list turns the badge off.)
+  assert.equal((read("components/discover/DuplicateSources.jsx").match(/shownBadge=\{false\}/g) || []).length, 1);
   assert.match(html, /rel="noopener noreferrer"/);
   assert.doesNotMatch(html, /javascript:/);
   assert.doesNotMatch(plain, /\d+\s?%|confidence/i);
   // Nothing to show for a job with one source and no possible duplicates.
   const lone = renderToHtml(Sources, { jobId: 3, duplicates: { sources: 1, sources_detail: [{ id: 3 }], possible: [] } });
   assert.equal(lone, "");
+});
+
+test("4B: the message of a decision and its Undo grouping survive the reload that follows", async () => {
+  // The page keeps the last decision (the details are reloaded after it) and gives it back.
+  const Sources = await compileComponent(here("components/discover/DuplicateSources.jsx"));
+  const kept = renderToHtml(Sources, { jobId: 1, duplicates: SOURCES, onChanged() {}, done: { text: "Grouped as one job.", actionId: 7 } });
+  assert.match(text(kept), /Grouped as one job\./);
+  assert.match(text(kept), /Undo grouping/);
+  assert.match(kept, /role="status"/);
+  const none = renderToHtml(Sources, { jobId: 1, duplicates: SOURCES, onChanged() {}, done: null });
+  assert.doesNotMatch(text(none), /Undo grouping/);
+  const page = read("pages/DiscoverJobsPage.jsx");
+  assert.match(page, /duplicateDone=\{duplicateDone\}/);
+  assert.match(page, /setDuplicateDone\(done \? \{ \.\.\.done, jobId: id \} : null\)/);
+  assert.match(read("components/discover/JobDetailsPanel.jsx"), /duplicateDone\?\.jobId === item\.id/);
 });
 
 test("4B: the review drawer and its controls are labelled", async () => {
@@ -181,4 +201,12 @@ test("4B: the run summary separates searches, postings and sources, with details
   assert.match(plain, /1 of 4 searches finished/);
   assert.match(plain, /Show details/);
   assert.match(html, /aria-expanded="false"/);
+  // The headline counts new jobs like the counts below it (3 postings saved: 1 new job, 2 more sources).
+  assert.equal(summary.newJobs, 1);
+  assert.match(plain, /Discovery incomplete · 4 jobs checked · 1 new job saved · 0 skipped/);
+  const withMatches = text(renderToHtml(Summary, {
+    preferences: [], onEditPreferences() {}, onPreview() {}, onDiscover() {}, onDismissRun() {},
+    lastRun: { ...summary, recommended: 2 },
+  }));
+  assert.match(withMatches, /2 of the saved postings are in “Recommended”/);
 });

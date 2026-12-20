@@ -112,6 +112,9 @@ function DiscoverJobsPage({ onNavigate = () => {}, onOpenInterviewPrep }) {
   const [recommended, setRecommended] = useState({ status: "loading", jobs: [], error: "", duplicates: null });
   const [reviewOpen, setReviewOpen] = useState(false);
   const [detailVersion, setDetailVersion] = useState(0);
+  // The last duplicate decision taken in the details ({ jobId, text, actionId }):
+  // kept here so its message and Undo grouping survive the reload that follows.
+  const [duplicateDone, setDuplicateDone] = useState(null);
   const [live, setLive] = useState({ jobs: initial.liveJobs, search: initial.liveSearch });
   const [skipped, setSkipped] = useState(initial.skippedJobs);
   const [lastRun, setLastRun] = useState(initial.lastRun);
@@ -368,7 +371,8 @@ function DiscoverJobsPage({ onNavigate = () => {}, onOpenInterviewPrep }) {
 
   // Phase 4B: after a duplicate decision the cards change; show the job
   // that now stands for the opportunity, with fresh details.
-  const duplicatesChanged = async (id) => {
+  const duplicatesChanged = async (id, done = null) => {
+    setDuplicateDone(done ? { ...done, jobId: id } : null);
     const jobs = await loadRecommended();
     setDetailVersion((value) => value + 1);
     const target = jobs?.find((job) => job.id === id);
@@ -534,6 +538,7 @@ function DiscoverJobsPage({ onNavigate = () => {}, onOpenInterviewPrep }) {
         onEditPreferences={() => onNavigate("profile")}
         onOpenInterviews={onOpenInterviewPrep}
         onDuplicatesChanged={duplicatesChanged}
+        duplicateDone={duplicateDone}
       />
     );
   } else if (selected) {

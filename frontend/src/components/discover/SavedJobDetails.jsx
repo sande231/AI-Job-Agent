@@ -24,6 +24,7 @@ function SavedJobDetails({
   onEditPreferences,
   onOpenInterviews,
   onDuplicatesChanged,
+  duplicateDone,
 }) {
   const state = useSavedJob(job, { onUpdated, onSaved, onRemoved });
   const current = state.job;
@@ -67,6 +68,7 @@ function SavedJobDetails({
       onEditPreferences={onEditPreferences}
       onOpenInterviews={onOpenInterviews}
       onDuplicatesChanged={onDuplicatesChanged}
+      duplicateDone={duplicateDone}
     />
   );
 }

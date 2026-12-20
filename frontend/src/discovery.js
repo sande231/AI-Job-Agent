@@ -639,6 +639,9 @@ export function discoverySummary(result) {
     providerNotes: providerNotes(result),
     checked: typeof result?.jobs_checked === "number" ? result.jobs_checked : null,
     saved: typeof result?.saved_count === "number" ? result.saved_count : 0,
+    // Phase 4B: new jobs among the saved postings (a posting can be another
+    // source of a job already saved); null without a run summary.
+    newJobs: typeof result?.run_summary?.postings?.new_jobs === "number" ? result.run_summary.postings.new_jobs : null,
     skipped: skipped.length,
     duplicates: count("duplicate"),
     changedDescriptions: skipped.filter((job) => /description changed/i.test(job.reason || "")).length,

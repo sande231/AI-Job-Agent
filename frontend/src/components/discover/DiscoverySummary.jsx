@@ -42,6 +42,10 @@ function RunSummary({ summary, planText, onDismiss }) {
   ].filter(Boolean);
 
   const notes = Array.isArray(summary.providerNotes) ? summary.providerNotes : [];
+  // Phase 4B: saved postings can include more sources of jobs already saved;
+  // the headline counts new jobs, like the run's counts below it.
+  const newJobs = typeof summary.newJobs === "number" ? summary.newJobs : summary.saved;
+  const postingsOnly = newJobs !== summary.saved;
 
   return (
     <div className={`run-summary${summary.incomplete ? " is-incomplete" : ""}`} role="status">
@@ -49,12 +53,12 @@ function RunSummary({ summary, planText, onDismiss }) {
         <p className="run-summary-title">
           {summary.incomplete ? "Discovery incomplete" : "Discovery complete"}
           {summary.checked !== null && ` · ${countLabel(summary.checked, "job")} checked`} ·{" "}
-          {countLabel(summary.saved, "new job")} saved · {summary.skipped} skipped
+          {countLabel(newJobs, "new job")} saved · {summary.skipped} skipped
         </p>
         {summary.saved > 0 && summary.recommended !== null && (
           <p className="run-summary-detail">
-            {summary.recommended} of the new jobs {summary.recommended === 1 ? "is" : "are"} in “Recommended”; the rest are in
-            “Other saved”. Compared with your profile on this server - no AI was used.
+            {summary.recommended} of the {postingsOnly ? "saved postings" : "new jobs"} {summary.recommended === 1 ? "is" : "are"} in
+            “Recommended”; the rest are in “Other saved”. Compared with your profile on this server - no AI was used.
           </p>
         )}
         {summary.run?.partialMessage && <p className="run-summary-detail run-summary-note">{summary.run.partialMessage}</p>}
