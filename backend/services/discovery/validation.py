@@ -16,6 +16,9 @@ MAX_ID_CHARS = 200
 
 # Control characters other than tab, line feed and carriage return.
 _CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
+# Any whitespace: for str patterns, \s is exactly str.isspace() (checked for
+# every code point), at a fraction of the cost of testing each character.
+_SPACE = re.compile(r"\s")
 
 
 def clean_text(value, max_chars=None):
@@ -45,7 +48,7 @@ def safe_url(value):
     if not isinstance(value, str):
         return None
     url = value.strip()
-    if not url or len(url) > MAX_URL_CHARS or _CONTROL.search(url) or any(c.isspace() for c in url):
+    if not url or len(url) > MAX_URL_CHARS or _CONTROL.search(url) or _SPACE.search(url):
         return None
     try:
         parts = urlsplit(url)
