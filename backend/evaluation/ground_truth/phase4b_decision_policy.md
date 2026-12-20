@@ -230,3 +230,44 @@ implementing, before any rule had run on any data):**
    common case of one employer posting listed twice by an aggregator;
    checking either side alone would let a snippet that fits two openings
    attach through the opening's side.
+
+**Development history (2026-12-20, dev split only; the held-out split was
+not opened).** First run of the implementation: precision 0.985, recall
+0.635 (TP 195, FP 3, FN 112).
+
+Implementation fixes (the code did not do what this policy says; found by
+reading dev errors, so they are dev-informed):
+
+- F1. Uniqueness counted the starting components of a posting's C4
+  partners; "fits exactly one group" means partners joined to each other
+  (by identifiers or C4) count as one group. Three postings of one opening
+  linked only by C4 were all refused.
+- F2. A heading such as "What you will do:" is its own sentence whether a
+  source wrote it as a paragraph or ran it into the next line (sentence
+  split at ":"). Formatting differences made it boilerplate on one side
+  only.
+- F3. The cut-off last sentence of a partial description that begins one
+  of the employer's repeated sentences (a truncated company introduction)
+  is that boilerplate too.
+
+After F1-F3: precision 0.952, recall 0.779 (TP 239, FP 12, FN 68).
+
+**A2 (2026-12-20, rule change on dev evidence).** Group consistency: two
+postings from the same employer feed or public board (an employer's own
+system) with different provider job ids are a conflict in a group unless
+an identifier edge (C1-C3) joins them directly. Why: an employer's own
+system lists separate openings as separate postings; without this, C4
+chains through aggregator copies joined openings written from an
+identical template (9 of the 12 false positives). Dev: precision 0.952 ->
+0.987, recall 0.779 -> 0.766.
+
+**A3 (2026-12-20, rule change on dev evidence).** C4 location: two remote
+postings are compatible only when they state the same region or neither
+states one (for a remote opening the region is its location; one side's
+silence is not agreement). Why: "Remote" joined "Remote (Canada only)".
+Dev: precision 0.987 -> 0.991, recall 0.766 -> 0.739.
+
+Dev after A3 (the decision): precision 0.991 (TP 227, FP 2; both false
+positives are the ambiguous recreated-requisition case), recall 0.739,
+review coverage 0.987. Without ambiguous pairs: precision 1.000, recall
+0.832. No further change before the held-out run.
