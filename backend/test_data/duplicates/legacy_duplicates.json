@@ -1,0 +1,313 @@
+{
+ "about": "Duplicate handling before Phase 4B, recorded on commit 4ed9540 by record_legacy_duplicates.py (synthetic data only).",
+ "applications": {
+  "linked_by_id": true,
+  "same_title_company_location": true,
+  "same_url_case_and_space": true,
+  "suffix_variant_not_found": false
+ },
+ "find_and_save": {
+  "case_variant_identity": {
+   "descriptions": [
+    "Build Python services, write tests and review code with the "
+   ],
+   "first_saved": 1,
+   "rows": 1,
+   "second_reasons": [
+    "Job already discovered"
+   ],
+   "second_saved": 0,
+   "second_skipped": 1
+  },
+  "found_again_description_changed": {
+   "descriptions": [
+    "Build Python services and data pipelines, write tests and re"
+   ],
+   "first_saved": 1,
+   "rows": 1,
+   "second_reasons": [
+    "Job already discovered - its description changed, so the saved analysis may be outdated"
+   ],
+   "second_saved": 0,
+   "second_skipped": 1
+  },
+  "found_again_other_id_same_identity": {
+   "descriptions": [
+    "Build Python services, write tests and review code with the "
+   ],
+   "first_saved": 1,
+   "rows": 1,
+   "second_reasons": [
+    "Job already discovered"
+   ],
+   "second_saved": 0,
+   "second_skipped": 1
+  },
+  "found_again_same_id": {
+   "descriptions": [
+    "Build Python services, write tests and review code with the "
+   ],
+   "first_saved": 1,
+   "rows": 1,
+   "second_reasons": [
+    "Job already discovered"
+   ],
+   "second_saved": 0,
+   "second_skipped": 1
+  },
+  "location_differs": {
+   "descriptions": [
+    "Build Python services, write tests and review code with the ",
+    "Build Python services, write tests and review code with the "
+   ],
+   "first_saved": 1,
+   "rows": 2,
+   "second_reasons": [],
+   "second_saved": 1,
+   "second_skipped": 0
+  },
+  "same_link_other_title": {
+   "descriptions": [
+    "Build Python services, write tests and review code with the "
+   ],
+   "first_saved": 1,
+   "rows": 1,
+   "second_reasons": [
+    "Job already discovered"
+   ],
+   "second_saved": 0,
+   "second_skipped": 1
+  },
+  "unicode_case_identity": {
+   "descriptions": [
+    "Build Python services, write tests and review code with the ",
+    "Build Python services, write tests and review code with the "
+   ],
+   "first_saved": 1,
+   "rows": 2,
+   "second_reasons": [],
+   "second_saved": 1,
+   "second_skipped": 0
+  }
+ },
+ "fingerprint": {
+  "same_posting_two_providers_same_fingerprint": true
+ },
+ "manual_and_sample": {
+  "manual": [
+   200,
+   409,
+   200,
+   200
+  ],
+  "manual_conflict_code": "duplicate_discovered_job",
+  "sample_again": [
+   0,
+   3
+  ],
+  "sample_first": [
+   3,
+   0
+  ]
+ },
+ "orchestrator": {
+  "abbreviation_variant": {
+   "duplicates_removed": 0,
+   "kept": [
+    [
+     "Board A",
+     "1"
+    ],
+    [
+     "Board A",
+     "2"
+    ]
+   ],
+   "unlinked_removed": 0
+  },
+  "case_and_space_variants": {
+   "duplicates_removed": 1,
+   "kept": [
+    [
+     "Board A",
+     "1"
+    ]
+   ],
+   "unlinked_removed": 0
+  },
+  "generic_careers_page": {
+   "duplicates_removed": 1,
+   "kept": [
+    [
+     "Board A",
+     "1"
+    ]
+   ],
+   "unlinked_removed": 0
+  },
+  "legal_suffix_variant": {
+   "duplicates_removed": 0,
+   "kept": [
+    [
+     "Board A",
+     "1"
+    ],
+    [
+     "Board A",
+     "2"
+    ]
+   ],
+   "unlinked_removed": 0
+  },
+  "link_fragment_identifies_job": {
+   "duplicates_removed": 1,
+   "kept": [
+    [
+     "Board A",
+     "1"
+    ]
+   ],
+   "unlinked_removed": 0
+  },
+  "link_path_case_differs": {
+   "duplicates_removed": 1,
+   "kept": [
+    [
+     "Board A",
+     "1"
+    ]
+   ],
+   "unlinked_removed": 0
+  },
+  "link_query_identifies_job": {
+   "duplicates_removed": 1,
+   "kept": [
+    [
+     "Board A",
+     "1"
+    ]
+   ],
+   "unlinked_removed": 0
+  },
+  "posting_without_link": {
+   "duplicates_removed": 0,
+   "kept": [
+    [
+     "Board A",
+     "2"
+    ]
+   ],
+   "unlinked_removed": 1
+  },
+  "same_provider_same_id_two_links": {
+   "duplicates_removed": 1,
+   "kept": [
+    [
+     "Board A",
+     "1"
+    ]
+   ],
+   "unlinked_removed": 0
+  },
+  "same_provider_same_title_company_location_other_id": {
+   "duplicates_removed": 1,
+   "kept": [
+    [
+     "Board A",
+     "1"
+    ]
+   ],
+   "unlinked_removed": 0
+  },
+  "same_provider_tracking_parameters": {
+   "duplicates_removed": 1,
+   "kept": [
+    [
+     "Board A",
+     "1"
+    ]
+   ],
+   "unlinked_removed": 0
+  },
+  "seasons_differ": {
+   "duplicates_removed": 0,
+   "kept": [
+    [
+     "Board A",
+     "1"
+    ],
+    [
+     "Board A",
+     "2"
+    ]
+   ],
+   "unlinked_removed": 0
+  },
+  "senior_vs_junior": {
+   "duplicates_removed": 0,
+   "kept": [
+    [
+     "Board A",
+     "1"
+    ],
+    [
+     "Board A",
+     "2"
+    ]
+   ],
+   "unlinked_removed": 0
+  },
+  "two_providers_same_link": {
+   "duplicates_removed": 1,
+   "kept": [
+    [
+     "Board A",
+     "1"
+    ]
+   ],
+   "unlinked_removed": 0
+  },
+  "two_providers_same_posting_other_links": {
+   "duplicates_removed": 1,
+   "kept": [
+    [
+     "Board A",
+     "1"
+    ]
+   ],
+   "unlinked_removed": 0
+  },
+  "unicode_variant": {
+   "duplicates_removed": 0,
+   "kept": [
+    [
+     "Board A",
+     "1"
+    ],
+    [
+     "Board A",
+     "2"
+    ]
+   ],
+   "unlinked_removed": 0
+  }
+ },
+ "trends": {
+  "case_and_space": {
+   "counted": 1,
+   "reposts_merged": 1
+  },
+  "one_word_changed": {
+   "counted": 2,
+   "reposts_merged": 0
+  },
+  "repost_other_link": {
+   "counted": 1,
+   "reposts_merged": 1
+  },
+  "same_text_other_location": {
+   "counted": 1,
+   "reposts_merged": 1
+  }
+ }
+}
