@@ -736,3 +736,36 @@ def test_the_socket_guard_blocks_connections():
         socket.create_connection(("127.0.0.1", 9))
     with pytest.raises(AssertionError, match="network connection"):
         socket.getaddrinfo("localhost", 9)
+
+
+# ------------------------------------------------- test processes and .env
+
+DOTENV_PROBE = """
+import os, sys
+import dotenv
+calls = []
+dotenv.load_dotenv = lambda *args, **kwargs: calls.append(1) or False
+import config
+from services import ai_service, job_discovery_service
+print(len(calls))
+"""
+
+
+@pytest.mark.parametrize("testing, loads", [("1", False), (None, True)])
+def test_test_processes_never_read_the_env_file(testing, loads, tmp_path):
+    # The probe replaces load_dotenv before any import, so this test reads
+    # no .env file either way; it only counts the attempts.
+    import os
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("OPENAI", "ADZUNA", "JOB_AGENT_TESTING"))}
+    if testing:
+        env["JOB_AGENT_TESTING"] = testing
+    backend = Path(__file__).resolve().parent
+    env["PYTHONPATH"] = str(backend)
+    out = subprocess.run([sys.executable, "-c", DOTENV_PROBE], cwd=tmp_path, env=env,
+                         capture_output=True, text=True, timeout=60)
+    assert out.returncode == 0, out.stderr
+    assert (int(out.stdout.strip()) > 0) is loads

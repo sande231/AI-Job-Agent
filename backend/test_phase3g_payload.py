@@ -57,6 +57,9 @@ class Wire:
 def wire(monkeypatch):
     def install(reply, mode="ok"):
         w = Wire(reply, mode)
+        # Phase 4A: configured the way the server is, with a fake key (test
+        # processes no longer read backend/.env).
+        monkeypatch.setenv("OPENAI_API_KEY", "sk-test-not-real-3g")
         client = ai_service.build_client("sk-test-not-real-3g", base_url="http://ai.invalid/v1",
                                          http_client=httpx2.Client(transport=httpx2.MockTransport(w.handler)))
         monkeypatch.setattr(ai_service, "_get_client", lambda: client)

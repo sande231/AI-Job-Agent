@@ -345,6 +345,9 @@ def test_build_request_limits_and_ids_are_request_scoped():
 def build_insights_fixture(client, ai, monkeypatch):
     """The real responses the page renders: none, available (one item left
     out), outdated and unavailable. Times are fixed so the file is stable."""
+    # Phase 4A: a fake key, so "AI configured" no longer depends on the
+    # machine's backend/.env (test processes do not read it any more).
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test-not-a-real-key-123")
     job_id = save_job()
     views = {"none": get_insight(client, job_id)}
     ai.reply = {**GOOD, "next_steps": GOOD["next_steps"] + [{"text": "You have a 90% chance of an interview."}]}

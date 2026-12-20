@@ -15,8 +15,11 @@ from dotenv import load_dotenv
 BACKEND_DIR = Path(__file__).resolve().parent
 
 # Load backend/.env no matter which folder the server is started from.
-# Existing environment variables are NOT overwritten.
-load_dotenv(BACKEND_DIR / ".env")
+# Existing environment variables are NOT overwritten. Automated tests
+# (JOB_AGENT_TESTING=1) never read it (Phase 4A): no real key or address
+# is loaded into a test process.
+if os.environ.get("JOB_AGENT_TESTING") != "1":
+    load_dotenv(BACKEND_DIR / ".env")
 
 
 TRUE_VALUES = {"1", "true", "yes", "on"}

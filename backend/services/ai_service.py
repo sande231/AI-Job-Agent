@@ -13,7 +13,9 @@ from errors import (AI_INCOMPLETE_MESSAGE, AI_OUTPUT_LIMIT_MESSAGE, AIOutputLimi
 from services.privacy import redact_personal_details
 
 
-load_dotenv()
+# Automated tests (JOB_AGENT_TESTING=1) never read backend/.env (Phase 4A).
+if os.environ.get("JOB_AGENT_TESTING") != "1":
+    load_dotenv()
 
 _client = None
 
