@@ -214,4 +214,19 @@ review.
 
 ## 11. Amendments
 
-(none yet)
+**A1 (2026-12-20, two clarifications of ambiguous text, written while
+implementing, before any rule had run on any data):**
+
+1. Step 4, different cities. A pair whose locations are different cities
+   (both known, no city in common) is POSSIBLE only through the
+   description rule (content Jaccard at least 0.80); the title rule of
+   step 4 does not apply to it. Otherwise it is DISTINCT. (Read with
+   section 3's "location-specific openings" this was the intent; the text
+   allowed both readings.)
+2. C4 uniqueness. In each C4 pair, uniqueness is checked for the posting
+   with the less complete description (partial before complete, then
+   fewer content tokens): the posting being attached must fit exactly one
+   group by C4. Checking it on the complete side as well would refuse the
+   common case of one employer posting listed twice by an aggregator;
+   checking either side alone would let a snippet that fits two openings
+   attach through the opening's side.
