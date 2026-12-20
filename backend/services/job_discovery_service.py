@@ -1,17 +1,40 @@
+"""
+Live job discovery - the entry points the app has used since Phase 1, now
+running on the provider architecture of Phase 4A (services/discovery/).
+
+- get_sample_internships(): the built-in sample jobs (never live).
+- search_internships(): one Adzuna search (the live preview).
+- search_multiple_internship_categories(): the searches of a plan
+  (Find & Save), duplicates within the run removed.
+
+Both live searches send exactly the requests sent before Phase 4A and
+return the same job dictionaries; what changed is listed in
+docs/PHASE4A_DISCOVERY_ARCHITECTURE.md (malformed answers, unsafe links,
+postings without a title, a later search failing). They never fall back
+to sample jobs. Pass report={} to receive what each provider did.
+"""
+
 import logging
 import os
 
-import requests
+import requests  # noqa: F401 - tests replace requests.get through this module
 from dotenv import load_dotenv
 
-from errors import ServiceNotConfiguredError
+from errors import JobSearchError, ServiceNotConfiguredError
+from services.discovery import errors as provider_errors
+from services.discovery.base import SearchQuery
+from services.discovery.orchestrator import job_identity, normalized_job_url, run_discovery  # noqa: F401
+from services.discovery.providers import adzuna
+from services.discovery.providers.sample import SampleProvider
 from services.job_preferences import (
     DEFAULT_SEARCH_KEYWORDS,
     MAX_SEARCHES,
 )
 
-
-load_dotenv()
+# Automated tests (JOB_AGENT_TESTING=1) never read backend/.env: no real
+# key is loaded into a test process.
+if os.environ.get("JOB_AGENT_TESTING") != "1":
+    load_dotenv()
 
 logger = logging.getLogger("ai_job_agent")
 
@@ -19,52 +42,47 @@ logger = logging.getLogger("ai_job_agent")
 ADZUNA_APP_ID = os.getenv("ADZUNA_APP_ID")
 ADZUNA_APP_KEY = os.getenv("ADZUNA_APP_KEY")
 
-ADZUNA_BASE_URL = (
-    "https://api.adzuna.com/v1/api/jobs/us/search"
-)
+ADZUNA_BASE_URL = adzuna.BASE_URL
+
+stated_salary = adzuna.stated_salary
+
+# Kept for callers of the older name.
+MAX_SEARCH_KEYWORDS = MAX_SEARCHES
+
+
+def _adzuna_credentials():
+    # Read when a request is made (tests and server configuration can
+    # change them), and only ever passed to the Adzuna adapter.
+    return ADZUNA_APP_ID, ADZUNA_APP_KEY
+
+
+def adzuna_provider():
+    return adzuna.AdzunaProvider(_adzuna_credentials)
 
 
 def get_sample_internships():
-    jobs = [
-        {
-            "title": "Software Engineering Intern",
-            "company": "Future Tech",
-            "description": (
-                "Looking for a computer science student with "
-                "Python, Git, REST API, Docker, and SQL experience."
-            ),
-            "location": "Remote",
-            "job_url": (
-                "https://example.com/jobs/"
-                "software-engineering-intern"
-            ),
-            "source": "Sample Jobs",
-        },
-        {
-            "title": "Machine Learning Intern",
-            "company": "AI Labs",
-            "description": (
-                "Seeking an intern with Python, machine learning, "
-                "NumPy, Pandas, Scikit-learn, and Git experience."
-            ),
-            "location": "New York, NY",
-            "job_url": "https://example.com/jobs/ml-intern",
-            "source": "Sample Jobs",
-        },
-        {
-            "title": "Frontend Developer Intern",
-            "company": "Web Systems",
-            "description": (
-                "Looking for React, JavaScript, CSS, HTML, "
-                "and frontend development experience."
-            ),
-            "location": "Remote",
-            "job_url": "https://example.com/jobs/frontend-intern",
-            "source": "Sample Jobs",
-        },
-    ]
+    """The sample jobs as discovered-job dictionaries (source "Sample Jobs")."""
+    result = run_discovery([SampleProvider()], [SearchQuery("sample")], page_size=SampleProvider.max_page_size,
+                           dedupe=False, keep_unlinked=True, mark_search=False)
+    return result.jobs
 
-    return jobs
+
+def raise_for_failure(result):
+    """No usable result and a provider failed: the error the API returns."""
+    if result.jobs or not result.failed:
+        return
+    failure = result.failed[0]
+    if failure.failure == provider_errors.NOT_CONFIGURED:
+        raise ServiceNotConfiguredError(
+            "Live job search is not set up on the server yet.",
+            code="job_search_not_configured",
+        )
+    raise JobSearchError(failure.message, details={"reason": failure.failure, "provider": failure.provider})
+
+
+def _filters(extra_params, provider):
+    # Only filters the provider accepts (before Phase 4A others were ignored too).
+    return {name: value for name, value in (extra_params or {}).items() if name in provider.supported_filters}
 
 
 def search_internships(
@@ -72,180 +90,53 @@ def search_internships(
     results_per_page=10,
     where=None,
     extra_params=None,
+    report=None,
 ):
-    if not ADZUNA_APP_ID or not ADZUNA_APP_KEY:
-        # The variable names go to the server log only.
-        logger.error(
-            "ADZUNA_APP_ID / ADZUNA_APP_KEY are not set in backend/.env"
-        )
-
-        raise ServiceNotConfiguredError(
-            "Live job search is not set up on the server yet.",
-            code="job_search_not_configured",
-        )
-
-    url = f"{ADZUNA_BASE_URL}/1"
-
-    params = {
-        "app_id": ADZUNA_APP_ID,
-        "app_key": ADZUNA_APP_KEY,
-        "results_per_page": results_per_page,
-        "what": keyword,
-        "content-type": "application/json",
-    }
-
-    # Only filters listed in the Adzuna documentation (see
-    # services/job_preferences.py).
-    if where:
-        params["where"] = where
-
-    for name in ("full_time", "what_exclude"):
-        if extra_params and name in extra_params:
-            params[name] = extra_params[name]
-
-    response = requests.get(
-        url,
-        params=params,
-        timeout=20,
+    """One Adzuna search (one request), every usable result returned."""
+    provider = adzuna_provider()
+    result = run_discovery(
+        [provider],
+        [SearchQuery(keyword, where, _filters(extra_params, provider))],
+        page_size=results_per_page,
+        dedupe=False,
+        keep_unlinked=True,
+        mark_search=False,
     )
-
-    response.raise_for_status()
-
-    data = response.json()
-
-    discovered_jobs = []
-
-    for job in data.get("results", []):
-        company_data = job.get("company") or {}
-        location_data = job.get("location") or {}
-        category_data = job.get("category") or {}
-
-        discovered_jobs.append({
-            "title": job.get(
-                "title",
-                "Unknown Position",
-            ),
-            "company": company_data.get(
-                "display_name",
-                "Unknown Company",
-            ),
-            "description": job.get(
-                "description",
-                "",
-            ),
-            "location": location_data.get(
-                "display_name",
-                "",
-            ),
-            "job_url": job.get(
-                "redirect_url",
-                "",
-            ),
-            "source": "Adzuna",
-            # How it was found and what Adzuna says about it - used to
-            # tell confirmed preference matches from unknowns.
-            "search_details": {
-                "keyword": keyword,
-                "where": where,
-                "category": category_data.get("label"),
-                "contract_time": job.get("contract_time"),
-                "contract_type": job.get("contract_type"),
-                # When the ad was posted (ISO time from Adzuna).
-                "created": job.get("created"),
-                # Only a salary the employer stated: Adzuna also returns
-                # its own estimates (salary_is_predicted = 1), which are
-                # not kept.
-                **stated_salary(job),
-            },
-        })
-
-    return discovered_jobs
-
-def stated_salary(job):
-    """{"salary_min", "salary_max"} from an Adzuna result, or {} when
-    there is no salary or it is Adzuna's prediction."""
-    if str(job.get("salary_is_predicted", "1")).strip() != "0":
-        return {}
-
-    def amount(value):
-        try:
-            number = float(value)
-        except (TypeError, ValueError):
-            return None
-
-        return number if number > 0 else None
-
-    low, high = amount(job.get("salary_min")), amount(job.get("salary_max"))
-
-    if low is None and high is None:
-        return {}
-
-    return {"salary_min": low, "salary_max": high}
-
-
-# Kept for callers of the older name.
-MAX_SEARCH_KEYWORDS = MAX_SEARCHES
-
-
-def normalized_job_url(url):
-    """The job link without tracking parameters (?se=..., &v=...)."""
-    return (url or "").split("?")[0].split("#")[0].rstrip("/").lower()
-
-
-def job_identity(job):
-    """Same title, company and location = the same job."""
-    return tuple(
-        " ".join(str(job.get(key) or "").lower().split())
-        for key in ("title", "company", "location")
-    )
+    if report is not None:
+        report.update(result.summary())
+    raise_for_failure(result)
+    return result.jobs
 
 
 def search_multiple_internship_categories(
     results_per_category=3,
     keywords=None,
     plan=None,
+    report=None,
 ):
     """
     Run the searches of a plan (services/job_preferences.py), or one
     search per keyword. A job found by several searches, or listed
     twice with different tracking links, is returned once.
     """
+    provider = adzuna_provider()
+
     if plan is not None:
         searches = plan["searches"][:MAX_SEARCHES]
-        extra_params = plan.get("params") or {}
+        filters = _filters(plan.get("params"), provider)
     else:
         searches = [
             {"keyword": keyword, "where": None}
             for keyword in list(keywords or DEFAULT_SEARCH_KEYWORDS)[:MAX_SEARCHES]
         ]
-        extra_params = {}
+        filters = {}
 
-    all_jobs = []
-    seen_urls = set()
-    seen_jobs = set()
-
-    for search in searches:
-        jobs = search_internships(
-            keyword=search["keyword"],
-            results_per_page=results_per_category,
-            where=search.get("where"),
-            extra_params=extra_params,
-        )
-
-        for job in jobs:
-            url = normalized_job_url(job.get("job_url"))
-
-            if not url:
-                continue
-
-            if url in seen_urls or job_identity(job) in seen_jobs:
-                continue
-
-            seen_urls.add(url)
-            seen_jobs.add(job_identity(job))
-
-            job["search_keyword"] = search["keyword"]
-
-            all_jobs.append(job)
-
-    return all_jobs
+    result = run_discovery(
+        [provider],
+        [SearchQuery(search["keyword"], search.get("where"), filters) for search in searches],
+        page_size=results_per_category,
+    )
+    if report is not None:
+        report.update(result.summary())
+    raise_for_failure(result)
+    return result.jobs

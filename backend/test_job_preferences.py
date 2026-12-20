@@ -9,6 +9,8 @@ Job preferences in live discovery (Phase 1 final fixes).
   AI analysis for clear conflicts, empty postings or saved jobs.
 """
 
+import re
+
 import pytest
 
 from database import database
@@ -291,7 +293,12 @@ def test_duplicates_across_searches_are_removed(monkeypatch):
     )
 
     assert len(jobs) == 1
-    assert jobs[0]["search_details"] == {
+    # Phase 4A (changed assertion): search_details also carries the
+    # provider record, checked exactly below; every earlier key is still
+    # compared exactly.
+    details = dict(jobs[0]["search_details"])
+    record = details.pop("source_record")
+    assert details == {
         "keyword": "Backend Engineer intern",
         "where": "Baltimore, MD",
         "category": "IT Jobs",
@@ -299,6 +306,10 @@ def test_duplicates_across_searches_are_removed(monkeypatch):
         "contract_type": None,
         "created": None,
     }
+    retrieved = record.pop("retrieved_at")
+    assert re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", retrieved)
+    assert record == {"provider": "adzuna", "kind": "live", "employment_type": "full_time",
+                      "description_partial": True}
 
 
 @pytest.fixture

@@ -2893,12 +2893,33 @@ def scheduler_status():
         ],
     }
 
+# Phase 4A: one live job search at a time. A second click or a second tab
+# while a search runs gets 409 and sends nothing, so it cannot use the
+# job board's quota twice.
+_live_search_lock = threading.Lock()
+
+
+@contextmanager
+def one_live_search():
+    if not _live_search_lock.acquire(blocking=False):
+        raise ConflictError(
+            "A job search is already running. Wait for it to finish - nothing extra was sent.",
+            code="search_in_progress",
+        )
+    try:
+        yield
+    finally:
+        _live_search_lock.release()
+
+
 @app.get("/jobs/discover-preview")
 def discover_jobs_preview():
     jobs = get_sample_internships()
 
     return {
         "message": "Internship discovery preview completed",
+        # Phase 4A: sample jobs are never live postings.
+        "data_kind": "sample",
         "total_jobs": len(jobs),
         "jobs": jobs,
     }
@@ -2989,6 +3010,7 @@ def discover_and_save_jobs():
 
     return {
         "message": "Job discovery and saving completed",
+        "data_kind": "sample",
         "candidate": saved_profile["name"],
         "saved_count": len(saved_jobs),
         "skipped_count": len(skipped_jobs),
@@ -3009,13 +3031,16 @@ def live_jobs_preview():
     profile = load_candidate_profile() or {}
     plan = search_plan_for(profile)
     search = plan["searches"][0]
+    report = {}
 
-    jobs = search_internships(
-        keyword=search["keyword"],
-        results_per_page=10,
-        where=search["where"],
-        extra_params=plan["params"],
-    )
+    with one_live_search():
+        jobs = search_internships(
+            keyword=search["keyword"],
+            results_per_page=10,
+            where=search["where"],
+            extra_params=plan["params"],
+            report=report,
+        )
 
     preferences = {key: profile.get(key) for key in PREFERENCE_FIELDS}
 
@@ -3033,6 +3058,12 @@ def live_jobs_preview():
 
     return {
         "message": "Live internships retrieved successfully",
+        # Phase 4A: live results, what each provider did, and whether any
+        # results were left out as unusable.
+        "data_kind": "live",
+        "providers": report.get("providers", []),
+        "partial": report.get("partial", False),
+        "unusable_postings": report.get("unusable_postings", 0),
         "search": search,
         "notes": plan["notes"],
         "total_jobs": len(jobs),
@@ -3059,10 +3090,14 @@ def live_discover_and_save_jobs():
     # (titles, locations, Full-time) - at most 4 searches, duplicates
     # across searches removed. See services/job_preferences.py.
     plan = search_plan_for(saved_profile)
-    jobs = search_multiple_internship_categories(
-        results_per_category=1,
-        plan=plan,
-    )
+    report = {}
+
+    with one_live_search():
+        jobs = search_multiple_internship_categories(
+            results_per_category=1,
+            plan=plan,
+            report=report,
+        )
 
     saved_ids = []
     skipped_jobs = []
@@ -3118,6 +3153,12 @@ def live_discover_and_save_jobs():
 
     return {
         "message": "Live internship discovery completed",
+        # Phase 4A: "partial" = some searches failed after others returned
+        # jobs; the jobs found were still saved (see "providers").
+        "data_kind": "live",
+        "providers": report.get("providers", []),
+        "partial": report.get("partial", False),
+        "unusable_postings": report.get("unusable_postings", 0),
         "candidate": saved_profile["name"],
         "search_plan": plan,
         "jobs_checked": len(jobs),

@@ -110,6 +110,11 @@ class ExternalServiceError(ApiError):
     code = "external_service_error"
 
 
+class JobSearchError(ExternalServiceError):
+    """502 from live job search (Phase 4A): details.reason says what kind of failure."""
+    code = "job_search_error"
+
+
 class ServiceTimeoutError(ApiError):
     status_code = 504
     code = "service_timeout"

@@ -415,7 +415,8 @@ def posting_facts(job):
         "employment_type": employment,
         "posted_at": _posted_at(details.get("created")),
         "salary": salary,
-        "description_is_partial": (job.get("source") or "") == "Adzuna",
+        "description_is_partial": (job.get("source") or "") == "Adzuna"
+        or (details.get("source_record") or {}).get("description_partial") is True,
     }
 
 

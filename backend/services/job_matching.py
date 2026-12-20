@@ -462,7 +462,11 @@ def _group_names(group):
 
 
 def job_fingerprint(job):
-    data = [job.get("title"), job.get("location"), job.get("description"), job.get("search_details") or {},
+    # Phase 4A: the provider record (which provider, when retrieved) is not
+    # part of the posting, so the same posting from two providers has the
+    # same fingerprint and the same match.
+    details = {key: value for key, value in (job.get("search_details") or {}).items() if key != "source_record"}
+    data = [job.get("title"), job.get("location"), job.get("description"), details,
             MATCHING_RULES_VERSION, CATALOG_VERSION]
     return hashlib.sha256(json.dumps(data, sort_keys=True, default=str).encode("utf-8")).hexdigest()
 
