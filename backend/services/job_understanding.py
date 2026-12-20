@@ -1338,11 +1338,15 @@ def _read_compensation(posting, details):
             if period is None:
                 period = next((name for name, pattern in _PERIODS if pattern.search(window_before)), None)
             kind = "stipend" if re.search(r"\bstipend\b", sentence, re.IGNORECASE) else "salary"
+            assumed = [] if currency is None or symbol not in ("$", "") or suffix else ["currency"]
+            if symbol in ("US$", "USD") or (suffix or "").upper() == "USD":
+                assumed = []
             if period is None:
                 if kind == "stipend":
                     period = "total"
                 elif minimum >= 1000 or thousands:
                     period = "year"
+                    assumed.append("period")
             place = None
             if len(found) >= 2:
                 label = re.search(r"([A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2})\s*:?\s*$", sentence[:match.start()])
@@ -1354,7 +1358,7 @@ def _read_compensation(posting, details):
                 quote_end += tail.end()
             items.append({
                 "kind": kind, "min": minimum, "max": maximum, "period": period, "currency": currency,
-                "location": place, "source": "description",
+                "location": place, "source": "description", "assumed": assumed,
                 "evidence": _ev(posting.text, quote_start, quote_end, line, "pay_amount"),
                 "context": _ev(posting.text, start, end, line, "pay_sentence"),
             })
@@ -1366,8 +1370,12 @@ def _read_compensation(posting, details):
             items.append({
                 "kind": "salary", "min": low if low is not None else high, "max": high if high is not None else low,
                 "period": "year" if min(values) >= 1000 else None,
-                # The app searches the US job board, which gives US dollars.
+                # The app searches the US job board, which gives US dollars
+                # (the Phase 3C convention the frozen Phase 3 measurements score).
+                # Phase 4B: the board states neither, so both are marked as
+                # assumed and the page does not show them as stated.
                 "currency": "USD", "location": None, "source": "job_board", "evidence": None,
+                "assumed": ["currency"] + (["period"] if min(values) >= 1000 else []),
             })
     return items
 

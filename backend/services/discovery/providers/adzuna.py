@@ -59,6 +59,18 @@ def _plain(value, max_chars=64):
     return None if clipped else text
 
 
+def _retry_after(response):
+    """Phase 4B: the Retry-After header of an error answer, in seconds (or None)."""
+    import time
+
+    headers = getattr(response, "headers", None)
+    try:
+        value = headers.get("Retry-After") if headers is not None else None
+    except Exception:
+        return None
+    return errors.parse_retry_after(value, time.time())
+
+
 class AdzunaProvider(JobProvider):
     id = "adzuna"
     display_name = "Adzuna"
@@ -115,7 +127,7 @@ class AdzunaProvider(JobProvider):
 
         status = getattr(response, "status_code", None)
         if isinstance(status, int) and status >= 400:
-            raise errors.failure_for_http_status(status, self.display_name)
+            raise errors.failure_for_http_status(status, self.display_name, _retry_after(response))
         try:
             response.raise_for_status()
         except requests.HTTPError:

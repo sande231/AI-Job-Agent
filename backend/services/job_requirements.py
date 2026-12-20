@@ -373,13 +373,25 @@ def _salary(usable, details):
             period = "year"
         else:
             period = None
-        return {"min": low, "max": high, "period": period, "currency": "USD", "source": "description", "quote": _quote(sentence)}
+        # Phase 4B: what the text did not state is marked, so the page can
+        # show only what the posting says ("$" is not always US dollars; a
+        # large amount is not always per year). The values are the Phase 3C
+        # convention the frozen Phase 3 measurements score.
+        assumed = ["currency"] if "USD" not in sentence.upper() and "US$" not in sentence.upper() else []
+        if period == "year" and not _YEAR.search(sentence):
+            assumed.append("period")
+        return {"min": low, "max": high, "period": period, "currency": "USD", "source": "description",
+                "quote": _quote(sentence), "assumed": assumed}
 
     low, high = details.get("salary_min"), details.get("salary_max")
     if isinstance(low, (int, float)) or isinstance(high, (int, float)):
         values = [v for v in (low, high) if isinstance(v, (int, float))]
         period = "year" if min(values) >= 1000 else None
-        return {"min": low, "max": high, "period": period, "currency": "USD", "source": "job_board", "quote": None}
+        # Phase 4B: the job board states neither currency nor period; the
+        # Phase 3C convention (US dollars, per year above 1,000) is kept for
+        # the frozen Phase 3 measurements and marked as assumed for display.
+        return {"min": low, "max": high, "period": period, "currency": "USD", "source": "job_board", "quote": None,
+                "assumed": ["currency"] + (["period"] if period else [])}
     return None
 
 

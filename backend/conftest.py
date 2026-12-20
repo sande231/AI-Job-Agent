@@ -80,6 +80,17 @@ def main_module(tmp_path_factory):
 
 
 @pytest.fixture(autouse=True)
+def forget_provider_retry_times():
+    """Phase 4B: a provider's "wait before asking again" lives in memory;
+    each test starts without one."""
+    from services.discovery.orchestrator import RETRY_TIMES
+
+    RETRY_TIMES.clear()
+    yield
+    RETRY_TIMES.clear()
+
+
+@pytest.fixture(autouse=True)
 def block_external_services(monkeypatch):
     """
     Safety net for every test: OpenAI, Adzuna and Gmail can never be

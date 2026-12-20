@@ -35,6 +35,9 @@ def _response(answer, url, params):
         response.headers["Content-Type"] = "application/json"
     else:
         response._content = (answer.get("body") or "").encode("utf-8")
+    # Phase 4B: answers may carry headers (Retry-After).
+    for name, value in (answer.get("headers") or {}).items():
+        response.headers[name] = value
     return response
 
 

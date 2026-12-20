@@ -44,9 +44,9 @@ function monthYear(value) {
 
 function money(value, currency, digits) {
   try {
+    // Phase 4B: no currency is assumed; without one, the plain amount.
     return new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency: currency || "USD",
+      ...(currency ? { style: "currency", currency } : {}),
       minimumFractionDigits: digits,
       maximumFractionDigits: digits,
     }).format(value);
@@ -62,12 +62,18 @@ export function salaryText(salary) {
   if (low === null && high === null) return "";
   // Both ends with the same precision: "$28.00 – $32.50", "$40".
   const digits = [low, high].some((value) => value !== null && !Number.isInteger(value)) ? 2 : 0;
+  // Phase 4B: a currency or period the posting did not state ("assumed")
+  // is not shown as stated.
+  const assumed = Array.isArray(salary.assumed) ? salary.assumed : [];
+  const currency = assumed.includes("currency") ? null : salary.currency;
   const range =
     low !== null && high !== null && low !== high
-      ? `${money(low, salary.currency, digits)} – ${money(high, salary.currency, digits)}`
-      : money(low ?? high, salary.currency, digits);
-  const period = salary.period === "hour" ? " per hour" : salary.period === "year" ? " per year" : "";
-  return range + period;
+      ? `${money(low, currency, digits)} – ${money(high, currency, digits)}`
+      : money(low ?? high, currency, digits);
+  const shownPeriod = assumed.includes("period") ? null : salary.period;
+  const period = shownPeriod === "hour" ? " per hour" : shownPeriod === "year" ? " per year" : "";
+  const missing = [!currency && "currency", assumed.includes("period") && "period"].filter(Boolean);
+  return range + period + (missing.length ? ` (${missing.join(" and ")} not stated)` : "");
 }
 
 function degreeText(degree) {

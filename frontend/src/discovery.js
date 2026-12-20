@@ -492,17 +492,33 @@ export function formatDate(date, locale) {
     : "";
 }
 
+const SALARY_PERIODS = { hour: " per hour", day: " per day", week: " per week", month: " per month", year: " per year" };
+
+// Phase 4B: only what the source stated - no currency or period is
+// assumed (a job board's amounts often state neither).
 export function formatSalary(salary, locale = "en-US") {
   if (!salary) return "";
 
-  const money = (value) =>
-    new Intl.NumberFormat(locale, { style: "currency", currency: salary.currency || "USD", maximumFractionDigits: 0 }).format(value);
+  const currency = typeof salary.currency === "string" && /^[A-Z]{3}$/.test(salary.currency) ? salary.currency : null;
+  const money = (value) => {
+    if (currency) {
+      try {
+        return new Intl.NumberFormat(locale, { style: "currency", currency, maximumFractionDigits: 0 }).format(value);
+      } catch {
+        return `${new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(value)} ${currency}`;
+      }
+    }
+    return new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(value);
+  };
   const low = typeof salary.min === "number" ? salary.min : null;
   const high = typeof salary.max === "number" ? salary.max : null;
-
-  if (low !== null && high !== null && low !== high) return `${money(low)} – ${money(high)}`;
-  if (low !== null || high !== null) return money(low ?? high);
-  return "";
+  let amount = "";
+  if (low !== null && high !== null && low !== high) amount = `${money(low)} – ${money(high)}`;
+  else if (low !== null || high !== null) amount = money(low ?? high);
+  if (!amount) return "";
+  const period = SALARY_PERIODS[salary.period] || "";
+  const missing = [!currency && "currency", !period && "period"].filter(Boolean);
+  return amount + period + (missing.length ? ` (${missing.join(" and ")} not stated)` : "");
 }
 
 // Paragraphs and bullet lists from plain posting text.

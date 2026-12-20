@@ -12,8 +12,11 @@
     "requests": 2,
     "results": 2,
     "unusable_results": 0,
+    "received": 2,
+    "searches_failed": 1,
     "searches_run": 1,
-    "searches_planned": 4
+    "searches_planned": 4,
+    "retry_after_seconds": null
    }
   ],
   "partial": true,
@@ -35,8 +38,11 @@
     "requests": 1,
     "results": 1,
     "unusable_results": 3,
+    "received": 4,
+    "searches_failed": 0,
     "searches_run": 1,
-    "searches_planned": 1
+    "searches_planned": 1,
+    "retry_after_seconds": null
    }
   ],
   "partial": false,
@@ -56,8 +62,11 @@
     "requests": 1,
     "results": 0,
     "unusable_results": 0,
+    "received": 0,
+    "searches_failed": 0,
     "searches_run": 1,
-    "searches_planned": 1
+    "searches_planned": 1,
+    "retry_after_seconds": null
    }
   ],
   "partial": false,

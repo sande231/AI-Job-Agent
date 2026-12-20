@@ -118,7 +118,13 @@ test("requirements: zero years, a preferred degree, a graduation window and year
     ["No minimum (0 years accepted)", "Master's degree (preferred)", "Between Dec 2027 and Jun 2028", "$120,000 – $145,000 per year"]
   );
   assert.equal(found.facts.at(-1).note, "from the job board's listing");
-  assert.equal(salaryText({ min: 40, max: 40, period: "hour" }), "$40 per hour");
+  // Phase 4B (changed): a currency the posting did not state is not shown.
+  assert.equal(salaryText({ min: 40, max: 40, period: "hour" }), "40 per hour (currency not stated)");
+  assert.equal(salaryText({ min: 40, max: 40, period: "hour", currency: "USD" }), "$40 per hour");
+  assert.equal(salaryText({ min: 150000, max: 175000, period: "year", currency: "USD", assumed: ["currency", "period"] }),
+    "150,000 – 175,000 (currency and period not stated)");
+  assert.equal(salaryText({ min: 90000, max: 90000, period: "year", currency: "USD", assumed: ["period"] }),
+    "$90,000 (period not stated)");
 });
 
 test("requirements: the ignored note names what was not counted", () => {

@@ -380,6 +380,40 @@ def _posted_at(value):
     return value.strip()
 
 
+# Phase 4B: a provider's salary amounts say nothing about currency or
+# period unless the provider states them; nothing is assumed (no "USD",
+# no "per year" because an amount is large).
+_STATED_PERIODS = {"hour": "hour", "hourly": "hour", "year": "year", "yearly": "year", "annual": "year",
+                   "annually": "year", "month": "month", "monthly": "month", "week": "week", "weekly": "week",
+                   "day": "day", "daily": "day"}
+
+
+def shown_posting_facts(job):
+    """
+    posting_facts() as the page shows them (Phase 4B): the salary carries
+    only the currency and period the provider stated (None otherwise).
+    posting_facts() itself is unchanged - its "USD" is the Phase 3
+    convention the frozen matching baseline records.
+    """
+    facts = posting_facts(job)
+    if facts.get("salary"):
+        currency, period = stated_salary_terms(job.get("search_details"))
+        facts["salary"] = {**facts["salary"], "currency": currency, "period": period}
+    return facts
+
+
+def stated_salary_terms(details):
+    """(currency, period) the provider stated with its salary, else None."""
+    record = (details or {}).get("source_record") if isinstance(details, dict) else None
+    record = record if isinstance(record, dict) else {}
+    currency = record.get("salary_currency")
+    currency = currency.strip().upper() if isinstance(currency, str) and currency.strip().isalpha() \
+        and len(currency.strip()) == 3 else None
+    period = record.get("salary_period")
+    period = _STATED_PERIODS.get(period.strip().lower()) if isinstance(period, str) else None
+    return currency, period
+
+
 def posting_facts(job):
     """
     What the posting itself says - for display and filtering. Never a

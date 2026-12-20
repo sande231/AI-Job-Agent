@@ -102,9 +102,29 @@ def _normalize(value):
     return _without_source_record(json.loads(json.dumps(value, sort_keys=True, default=str)))
 
 
+def _with_phase4b_salary(value):
+    """
+    Phase 4B display correction C (intended): a job board's salary amounts
+    are shown without a currency or period the board did not state (Adzuna
+    states neither). Phase 4A showed "USD". Only that changes in the
+    recording: the amounts are the same.
+    """
+    if isinstance(value, dict):
+        out = {k: _with_phase4b_salary(v) for k, v in value.items()}
+        facts = out.get("posting_facts")
+        if isinstance(facts, dict) and isinstance(facts.get("salary"), dict):
+            assert facts["salary"].get("currency") == "USD"
+            out["posting_facts"] = {**facts, "salary": {**facts["salary"], "currency": None, "period": None}}
+        return out
+    if isinstance(value, list):
+        return [_with_phase4b_salary(v) for v in value]
+    return value
+
+
 def _compare(now, before, scenario, kind):
     changed = CHANGED_ON_PURPOSE.get(scenario, {})
     for part, expected in before.items():
+        expected = _with_phase4b_salary(expected)
         got = _normalize(now[part])
         if part not in changed:
             assert got == expected, f"{scenario} / {kind} / {part} differs from the recording"

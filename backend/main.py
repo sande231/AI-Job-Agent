@@ -73,6 +73,7 @@ from services.job_discovery_service import (
 )
 from services.job_preferences import (
     posting_facts,
+    shown_posting_facts,
     preference_fit,
     search_plan_for,
 )
@@ -3158,7 +3159,7 @@ def live_jobs_preview():
 
     for job in jobs:
         job["preference_fit"] = preference_fit(job, preferences)
-        job["posting_facts"] = posting_facts(job)
+        job["posting_facts"] = shown_posting_facts(job)
 
     # Phase 3E: matched locally too (no AI), so unsaved results can be
     # compared the same way as saved ones.
@@ -3253,6 +3254,7 @@ def live_discover_and_save_jobs():
         saved_ids.append(save_found_job(job))
 
     saved_jobs = saved_with_local_matches(saved_ids, context)
+    summary = discovery_run_summary(report, len(jobs), saved_ids, skipped_jobs)
 
     # Shown in the "Already saved" list: same read-only facts as live
     # results (no AI involved).
@@ -3260,7 +3262,7 @@ def live_discover_and_save_jobs():
 
     for skipped in skipped_jobs:
         skipped["preference_fit"] = preference_fit(skipped, preferences)
-        skipped["posting_facts"] = posting_facts(skipped)
+        skipped["posting_facts"] = shown_posting_facts(skipped)
 
     return {
         "message": "Live internship discovery completed",
@@ -3277,9 +3279,64 @@ def live_discover_and_save_jobs():
         "skipped_count": len(skipped_jobs),
         "saved_jobs": saved_jobs,
         "skipped_jobs": skipped_jobs,
+        # Phase 4B: what happened, in one place (searches, postings,
+        # sources of jobs already saved), and a plain sentence when some
+        # searches did not finish.
+        "run_summary": summary,
         "ai_requests": 0,
         "matching": matching_info(),
     }
+
+
+def discovery_run_summary(report, checked, saved_ids, skipped_jobs):
+    """
+    Phase 4B: the counts of one Find & Save run. Searches: planned,
+    finished, failed, not tried (a provider stopped, was not set up, or
+    asked to wait). Postings: received, unusable, repeats within this
+    search, without a usable link, found again (already saved), saved as
+    another source of a job already saved or found twice in this run, and
+    new jobs saved.
+    """
+    providers = report.get("providers", [])
+    planned = sum(p.get("searches_planned") or 0 for p in providers)
+    finished = sum(p.get("searches_run") or 0 for p in providers)
+    failed = sum(p.get("searches_failed") or 0 for p in providers)
+    opportunities = duplicates.current_opportunities() if saved_ids else None
+    new = set(saved_ids)
+    other_sources, new_groups = 0, set()
+    for job_id in saved_ids:
+        members = set(opportunities.members(job_id))
+        if members - new:
+            other_sources += 1
+        else:
+            new_groups.add(opportunities.group_id(job_id))
+    new_jobs = len(new_groups)
+    summary = {
+        "searches": {"planned": planned, "finished": finished, "failed": failed,
+                     "not_tried": max(0, planned - finished - failed)},
+        "postings": {
+            "received": sum(p.get("received") or 0 for p in providers),
+            "unusable": report.get("unusable_postings", 0),
+            "repeated_in_search": report.get("duplicates_removed", 0),
+            "without_link": report.get("unlinked_removed", 0),
+            "checked": checked,
+            "already_saved": len(skipped_jobs),
+            "saved_postings": len(saved_ids),
+            "sources_of_saved_jobs": other_sources,
+            "sources_found_together": len(saved_ids) - other_sources - new_jobs,
+            "new_jobs": new_jobs,
+        },
+        "partial": bool(report.get("partial")),
+        "partial_message": None,
+    }
+    if any(p.get("failure") for p in providers):
+        kept = len(saved_ids) + len(skipped_jobs)
+        if kept:
+            summary["partial_message"] = (
+                f"Some searches did not finish. The {kept} {'posting' if kept == 1 else 'postings'} found before "
+                "that were kept" + (" and the new ones saved." if saved_ids else ".")
+                + " Nothing was retried automatically.")
+    return summary
 
 # Statuses a discovered job gets once it is in Applications
 # ("Applied" = moved by an older version).

@@ -37,14 +37,52 @@ MESSAGES = {
 }
 
 
+# Phase 4B: the provider said when to ask again (Retry-After). No search
+# is sent to it before then; nothing is retried automatically.
+WAIT_MESSAGE = ("{name} asked this app to wait before searching again. Nothing was sent. "
+                "Try again in about {minutes}.")
+MAX_RETRY_AFTER_SECONDS = 24 * 3600
+
+
+def wait_text(seconds):
+    minutes = max(1, -(-int(seconds) // 60))
+    if minutes >= 120:
+        return f"{-(-minutes // 60)} hours"
+    return "1 minute" if minutes == 1 else f"{minutes} minutes"
+
+
+def parse_retry_after(value, now_epoch):
+    """Seconds to wait from a Retry-After header (delay seconds or an
+    HTTP date), capped at 24 hours; None when absent or unreadable."""
+    if not isinstance(value, str) or not value.strip() or len(value) > 64:
+        return None
+    text = value.strip()
+    if text.isdigit():
+        seconds = int(text)
+    else:
+        from email.utils import parsedate_to_datetime
+
+        try:
+            when = parsedate_to_datetime(text)
+        except (TypeError, ValueError, IndexError):
+            return None
+        if when is None or when.tzinfo is None:
+            return None
+        seconds = int(when.timestamp() - now_epoch)
+    if seconds <= 0:
+        return None
+    return min(seconds, MAX_RETRY_AFTER_SECONDS)
+
+
 class ProviderFailure(Exception):
     """One failed provider request, as a kind with a safe message."""
 
-    def __init__(self, kind, provider_name="The job board", http_status=None):
+    def __init__(self, kind, provider_name="The job board", http_status=None, retry_after=None):
         if kind not in FAILURE_KINDS:
             raise ValueError(f"unknown provider failure kind: {kind}")
         self.kind = kind
         self.http_status = http_status
+        self.retry_after = retry_after          # seconds, only when the provider said so
         self.message = MESSAGES[kind].format(name=provider_name)
         super().__init__(self.message)
 
@@ -52,12 +90,15 @@ class ProviderFailure(Exception):
         return self.message
 
 
-def failure_for_http_status(status, provider_name):
-    """The failure kind for an HTTP error status from a provider."""
+def failure_for_http_status(status, provider_name, retry_after=None):
+    """The failure kind for an HTTP error status from a provider.
+    retry_after (seconds) is kept for 429 and 503 only."""
     if status in (401, 403):
         return ProviderFailure(AUTH_FAILED, provider_name, status)
     if status == 429:
-        return ProviderFailure(RATE_LIMITED, provider_name, status)
+        return ProviderFailure(RATE_LIMITED, provider_name, status, retry_after)
+    if status == 503:
+        return ProviderFailure(UNAVAILABLE, provider_name, status, retry_after)
     if status in (408, 504):
         return ProviderFailure(TIMEOUT, provider_name, status)
     if status is not None and 400 <= status < 500:

@@ -364,9 +364,14 @@ test("posting age and salary are shown only when known", () => {
   assert.equal(postingAge(null, now), "");
   assert.equal(postingAge(new Date("2027-01-01T00:00:00Z"), now), "", "future dates are not guessed at");
 
-  assert.equal(formatSalary({ min: 45000, max: 52000, currency: "USD" }), "$45,000 – $52,000");
-  assert.equal(formatSalary({ min: 50000, max: 50000, currency: "USD" }), "$50,000");
-  assert.equal(formatSalary({ min: null, max: 60000 }), "$60,000");
+  // Phase 4B (changed): no currency or period is assumed; what was not
+  // stated is said so.
+  assert.equal(formatSalary({ min: 45000, max: 52000, currency: "USD" }), "$45,000 – $52,000 (period not stated)");
+  assert.equal(formatSalary({ min: 50000, max: 50000, currency: "USD", period: "year" }), "$50,000 per year");
+  assert.equal(formatSalary({ min: null, max: 60000 }), "60,000 (currency and period not stated)");
+  assert.equal(formatSalary({ min: 20, max: 25, currency: "CAD", period: "hour" }), "CA$20 – CA$25 per hour");
+  assert.equal(formatSalary({ min: 52000, max: 61000, currency: null, period: null }),
+    "52,000 – 61,000 (currency and period not stated)");
   assert.equal(formatSalary(null), "");
   assert.equal(formatSalary({}), "");
 });

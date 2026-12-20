@@ -17,7 +17,7 @@ import hashlib
 import re
 from datetime import datetime, timezone
 
-from services.job_preferences import posting_facts, preference_fit
+from services.job_preferences import preference_fit, shown_posting_facts
 from services.job_requirements import extract_requirements
 from services.match_policy import ANALYSIS_VERSION, category_label, match_category
 from services.posting_checks import eligibility_statements
@@ -253,7 +253,7 @@ def describe_job(
 
     # match / conflict / unknown per job preference (never guessed).
     described["preference_fit"] = preference_fit(job, preferences or {})
-    described["posting_facts"] = posting_facts(job)
+    described["posting_facts"] = shown_posting_facts(job)
 
     # What the posting asks for (Phase 3C), read from its own text. Shown
     # for one job at a time; it does not change the score or the ranking.

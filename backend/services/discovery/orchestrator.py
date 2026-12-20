@@ -26,6 +26,7 @@ from the preferences the person chose for searching.
 """
 
 import logging
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
@@ -85,8 +86,10 @@ class ProviderOutcome:
     usable: int = 0              # results that became a posting
     unusable: int = 0            # results that were not a usable posting
     searches_run: int = 0
+    searches_failed: int = 0     # Phase 4B: a search whose first request failed
     searches_planned: int = 0
     more_available: bool = False  # the provider had more pages than the budget allowed
+    retry_after_seconds: int = None  # Phase 4B: the provider asked to wait this long
 
     def public(self):
         """What the browser may see (no credential, URL or provider error text)."""
@@ -100,8 +103,11 @@ class ProviderOutcome:
             "requests": self.requests,
             "results": self.usable,
             "unusable_results": self.unusable,
+            "received": self.received,
+            "searches_failed": self.searches_failed,
             "searches_run": self.searches_run,
             "searches_planned": self.searches_planned,
+            "retry_after_seconds": self.retry_after_seconds,
         }
 
 
@@ -131,14 +137,57 @@ class DiscoveryResult:
             "partial": self.partial,
             "unusable_postings": self.unusable,
             "duplicates_removed": self.duplicates_removed,
+            "unlinked_removed": self.unlinked_removed,
         }
 
 
-def _run_provider(provider, queries, page_size, deadline, cancel, clock, now):
+class RetryTimes:
+    """
+    Phase 4B: when each provider said it may be asked again (from its
+    Retry-After answer). Kept in memory for this server process; a search
+    before then sends nothing to that provider. Never used to retry.
+    """
+
+    def __init__(self):
+        self._until = {}
+        self._lock = threading.Lock()
+
+    def wait_left(self, provider_id, clock):
+        with self._lock:
+            until = self._until.get(provider_id)
+            if until is None:
+                return 0
+            left = until - clock()
+            if left <= 0:
+                del self._until[provider_id]
+                return 0
+            return left
+
+    def note(self, provider_id, seconds, clock):
+        with self._lock:
+            self._until[provider_id] = max(self._until.get(provider_id, 0), clock() + seconds)
+
+    def clear(self):
+        with self._lock:
+            self._until.clear()
+
+
+RETRY_TIMES = RetryTimes()
+
+
+def _run_provider(provider, queries, page_size, deadline, cancel, clock, now, retry_times=RETRY_TIMES):
     limits = provider.limits
     outcome = ProviderOutcome(provider=provider.id, name=provider.display_name, kind=provider.kind,
                               searches_planned=min(len(queries), limits.max_searches))
     found = []
+
+    wait = retry_times.wait_left(provider.id, clock) if retry_times is not None else 0
+    if wait > 0:
+        outcome.status = outcome.failure = errors.RATE_LIMITED
+        outcome.message = errors.WAIT_MESSAGE.format(name=provider.display_name, minutes=errors.wait_text(wait))
+        outcome.retry_after_seconds = int(-(-wait // 1))
+        logger.info("Job search %s skipped: the provider asked to wait (%d s left)", provider.id, wait)
+        return found, outcome
 
     if provider.configuration_status() == CONFIG_MISSING:
         failure = errors.ProviderFailure(errors.NOT_CONFIGURED, provider.display_name)
@@ -170,6 +219,8 @@ def _run_provider(provider, queries, page_size, deadline, cancel, clock, now):
                 result = provider.search(query, page, size, timeout, now())
             except errors.ProviderFailure as error:
                 failure = error
+                if page == 1:
+                    outcome.searches_failed += 1
                 break
             if page == 1:
                 outcome.searches_run += 1
@@ -189,6 +240,11 @@ def _run_provider(provider, queries, page_size, deadline, cancel, clock, now):
         outcome.message = failure.message
         outcome.http_status = failure.http_status
         outcome.status = PARTIAL if found else failure.kind
+        if failure.retry_after and retry_times is not None:
+            retry_times.note(provider.id, failure.retry_after, clock)
+            outcome.retry_after_seconds = int(failure.retry_after)
+            outcome.message = (f"{failure.message} {provider.display_name} asked to wait about "
+                               f"{errors.wait_text(failure.retry_after)} before the next search.")
     else:
         outcome.status = OK if found else EMPTY
 
@@ -200,7 +256,7 @@ def _run_provider(provider, queries, page_size, deadline, cancel, clock, now):
 
 
 def run_discovery(providers, queries, page_size, *, budget=None, cancel=None, clock=time.monotonic,
-                  now=utc_now_iso, dedupe=True, keep_unlinked=False, mark_search=True):
+                  now=utc_now_iso, dedupe=True, keep_unlinked=False, mark_search=True, retry_times=RETRY_TIMES):
     """
     Run "queries" (SearchQuery list) on every provider. Returns a
     DiscoveryResult whose jobs are the app's discovered-job dictionaries,
@@ -219,7 +275,7 @@ def run_discovery(providers, queries, page_size, *, budget=None, cancel=None, cl
         raise ValueError("each provider can run once per discovery")
 
     def one(provider):
-        return _run_provider(provider, queries, page_size, deadline, cancel, clock, now)
+        return _run_provider(provider, queries, page_size, deadline, cancel, clock, now, retry_times)
 
     if len(providers) > 1 and budget.max_concurrent_providers > 1:
         with ThreadPoolExecutor(max_workers=min(len(providers), budget.max_concurrent_providers)) as pool:
