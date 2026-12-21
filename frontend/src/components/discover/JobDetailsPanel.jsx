@@ -34,7 +34,7 @@ import Button from "../ui/Button";
 import { SkeletonBlock } from "../ui/LoadingSkeleton";
 import StatusBadge from "../ui/StatusBadge";
 import { postingRequirements, requirementsSummary } from "../../requirements";
-import { formatStatedDate } from "../../freshness";
+import { formatStated } from "../../freshness";
 import { PHONE_QUERY, useMediaQuery } from "../../useMediaQuery";
 import AIInsights from "./AIInsights";
 import CompanyMark from "./CompanyMark";
@@ -205,7 +205,7 @@ function JobDetailsPanel({
             )}
             {item.postedAt && (
               <Meta icon={CalendarDays}>
-                Posted {item.freshness?.posted ? formatStatedDate(item.freshness.posted.date) : formatDate(item.postedAt)}
+                Posted {item.freshness?.posted ? formatStated(item.freshness.posted) : formatDate(item.postedAt)}
                 {/* Phase 3G.1: phones show the date only (the age made this line wrap twice). */}
                 {age && !phone ? ` · ${age}` : ""}
               </Meta>

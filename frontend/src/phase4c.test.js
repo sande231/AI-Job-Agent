@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import { DEFAULT_FILTERS, activeFilterChips, cardFreshness, filterJobs, filterOptions, toListJob } from "./discovery.js";
 import {
   availabilitySentence,
+  formatStated,
   formatStatedDate,
   freshnessOf,
   freshnessRows,
@@ -86,12 +87,25 @@ test("4C: freshness is read from the response; stated dates never move a day", (
   assert.equal(freshnessOf({ freshness: { availability: "maybe" } }), null);
 });
 
+test("4C: a stated time with its zone is a moment (shown in the reader's zone); a date alone is shown as written", () => {
+  const closes = freshnessOf({ freshness: fresh("recently_observed", { closes: { date: "2027-01-02", precision: "datetime", text: "2027-01-01T23:59:00-05:00", source: "Feed", passed: false } }) }).closes;
+  const moment = new Date("2027-01-01T23:59:00-05:00");
+  assert.equal(formatStated(closes), moment.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }));
+  const dateOnly = freshnessOf({ freshness: fresh("recently_observed", { closes: { date: "2027-01-01", precision: "date", text: "2027-01-01", source: "Feed", passed: false } }) }).closes;
+  assert.equal(formatStated(dateOnly), "Jan 1, 2027");
+  const noZone = freshnessOf({ freshness: fresh("recently_observed", { posted: { date: "2026-12-01", precision: "no_time_zone", text: "2026-12-01T23:30:00", source: "Feed" } }) }).posted;
+  assert.equal(formatStated(noZone), "Dec 1, 2026");
+  assert.equal(formatStated(null), "");
+});
+
 test("4C: availability says what it is based on and never promises a job is open", () => {
   const [seen, , absent, closed, unknown] = JOBS.map((job) => freshnessOf(job));
-  assert.match(availabilitySentence(seen), /^Seen in a search on Dec 1[78], 2026 \(Board A\)\.$/);
+  // "Seen" is a moment of this app's own: shown in the reader's time zone.
+  const seenDay = new Date("2026-12-18T15:00:00Z").toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+  assert.equal(availabilitySentence(seen), `Seen in a search on ${seenDay} (Board A).`);
   assert.equal(
     availabilitySentence(absent),
-    "May be closed: not returned by 2 complete searches (Dec 4, 2026 and Dec 5, 2026) that found it before. The link was not checked.",
+    "May be closed: 2 complete searches that found it before did not return it (Dec 4, 2026 and Dec 5, 2026; dates in UTC). The link was not checked.",
   );
   assert.equal(
     availabilitySentence(closed),

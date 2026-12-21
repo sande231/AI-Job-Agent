@@ -1,7 +1,7 @@
 import { AlertTriangle, CalendarClock, Copy, EyeOff, Filter, History, Info, Layers } from "lucide-react";
 
 import { cardFreshness, isSavedTab, postingAge, stateCategory } from "../../discovery";
-import { FRESHNESS_CHIPS, formatStatedDate } from "../../freshness";
+import { FRESHNESS_CHIPS, formatStated } from "../../freshness";
 import { possibleText, sourcesText } from "../../duplicates";
 import { EXPERIENCE_CONFIRM_TEXT, excludedText, filteredText, matchSummaryText } from "../../localMatch";
 import StatusBadge from "../ui/StatusBadge";
@@ -36,7 +36,7 @@ function JobListItem({ job, selected, onSelect, onKeyDown, now }) {
   const chip = fresh && !job.sample ? FRESHNESS_CHIPS[fresh.state] : null;
   const ageText = postingAge(job.postedAt, now);
   const age = fresh?.state === "older_posting" && job.freshness?.posted
-    ? `Posted ${formatStatedDate(job.freshness.posted.date)}`
+    ? `Posted ${formatStated(job.freshness.posted)}`
     : ageText ? `Posted ${ageText.charAt(0).toLowerCase()}${ageText.slice(1)}` : "";
   const facts = [job.location || "Location not provided", ...job.extraArrangements, job.employment, age].filter(Boolean);
   const match = job.match;
