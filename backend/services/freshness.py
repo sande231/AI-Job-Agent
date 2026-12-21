@@ -278,8 +278,12 @@ def opportunity(members, per_job, now):
         "state": card_state(availability, age),
         "supported_by": supported_by,
         "supported_by_source": states[supported_by]["source"] if supported_by is not None else None,
+        # Phase 4C.1: with the date as the source wrote it (text, precision), so
+        # the page shows it in the same calendar as every other stated date.
         "earliest_posted": ({"date": earliest[0].isoformat(), "job_id": earliest[1],
-                             "source": states[earliest[1]]["source"]} if earliest else None),
+                             "source": states[earliest[1]]["source"],
+                             "precision": states[earliest[1]]["posted"].get("precision"),
+                             "text": states[earliest[1]]["posted"].get("text")} if earliest else None),
         "sources": len(states),
         "by_availability": {key: len(value) for key, value in sorted(by.items())},
     }
