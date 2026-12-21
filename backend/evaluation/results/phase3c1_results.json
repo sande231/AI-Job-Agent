@@ -1562,7 +1562,7 @@
     "salary_found": {
      "min": 150000,
      "max": 175000,
-     "currency": "USD"
+     "currency": null
     }
    }
   }
@@ -2877,7 +2877,7 @@
     "employment_type": "44/44",
     "work_arrangements": "44/44",
     "location_restriction": "44/44",
-    "salary": "44/44",
+    "salary": "42/44",
     "sponsorship": "44/44",
     "citizenship_required": "44/44",
     "clearance": "44/44"
@@ -2893,6 +2893,9 @@
      "other_not_classified": [
       "REST API"
      ]
+    },
+    "J05": {
+     "salary": "mismatch"
     },
     "J12": {
      "preferred": {
@@ -2928,6 +2931,9 @@
       ],
       "missed": []
      }
+    },
+    "J44": {
+     "salary": "mismatch"
     }
    }
   },

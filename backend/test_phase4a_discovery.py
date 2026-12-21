@@ -658,7 +658,9 @@ def test_saved_search_details_hold_only_search_words(keys, student, monkeypatch)
             "application_url", "country", "work_arrangement",
             "employment_type", "experience_level", "salary_currency", "salary_period", "posted_at",
             "updated_at", "expires_at", "retrieved_at", "description_partial", "description_clipped",
-            "link_rejected"}
+            "link_rejected",
+            # Phase 4C: the stated amounts, salary wording, dates as written and open/closed status.
+            "salary_min", "salary_max", "salary_text", "posted_text", "expires_text", "status"}
 
 
 # ------------------------------------------- no request without the person

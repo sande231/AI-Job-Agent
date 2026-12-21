@@ -1,0 +1,1130 @@
+{
+ "about": "Phase 4C salary reading (rules 4c.1): '$' alone is no longer read as US dollars, amounts of 1,000 or more (or 'k') are no longer read as per year, the job board's amounts get no currency or period, 'per day' is read. Matching and ranking do not use salary.",
+ "files": {
+  "phase3c1_results.json": {
+   "compared_with": "phase3c1_results_rules_3c1_2.json",
+   "changed_values": 4,
+   "changes": [
+    {
+     "path": "/jobs/per_job/J44/salary_found/currency",
+     "before": "USD",
+     "after": null
+    },
+    {
+     "path": "/phase3c/requirements_development_set/fields_correct/salary",
+     "before": "44/44",
+     "after": "42/44"
+    },
+    {
+     "path": "/phase3c/requirements_development_set/jobs_with_differences/J05",
+     "before": "<absent>",
+     "after": {
+      "salary": "mismatch"
+     }
+    },
+    {
+     "path": "/phase3c/requirements_development_set/jobs_with_differences/J44",
+     "before": "<absent>",
+     "after": {
+      "salary": "mismatch"
+     }
+    }
+   ]
+  },
+  "phase3c1_evaluation.json": {
+   "compared_with": "phase3c1_evaluation_rules_3c1_2.json",
+   "changed_values": 16,
+   "changes": [
+    {
+     "path": "/dev/extractor_version",
+     "before": "3c1.2",
+     "after": "4c.1"
+    },
+    {
+     "path": "/dev/jobs/fields/compensation/errors",
+     "before": "<absent>",
+     "after": [
+      {
+       "case": "D01",
+       "expected": [
+        {
+         "kind": "salary",
+         "min": 115000,
+         "max": 135000,
+         "period": "year",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "salary",
+         "min": 115000,
+         "max": 135000,
+         "period": "year",
+         "currency": null,
+         "location": null
+        }
+       ]
+      },
+      {
+       "case": "D02",
+       "expected": [
+        {
+         "kind": "salary",
+         "min": 24,
+         "max": 24,
+         "period": "hour",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "salary",
+         "min": 24,
+         "max": 24,
+         "period": "hour",
+         "currency": null,
+         "location": null
+        }
+       ]
+      },
+      {
+       "case": "D03",
+       "expected": [
+        {
+         "kind": "salary",
+         "min": 160000,
+         "max": 190000,
+         "period": "year",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "salary",
+         "min": 160000,
+         "max": 190000,
+         "period": null,
+         "currency": null,
+         "location": null
+        }
+       ]
+      },
+      {
+       "case": "D04",
+       "expected": [
+        {
+         "kind": "salary",
+         "min": 55,
+         "max": 65,
+         "period": "hour",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "salary",
+         "min": 55,
+         "max": 65,
+         "period": "hour",
+         "currency": null,
+         "location": null
+        }
+       ]
+      },
+      {
+       "case": "D05",
+       "expected": [
+        {
+         "kind": "salary",
+         "min": 19,
+         "max": 19,
+         "period": "hour",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "salary",
+         "min": 19,
+         "max": 19,
+         "period": "hour",
+         "currency": null,
+         "location": null
+        }
+       ]
+      },
+      {
+       "case": "D06",
+       "expected": [
+        {
+         "kind": "salary",
+         "min": 48000,
+         "max": 56000,
+         "period": "year",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "salary",
+         "min": 48000,
+         "max": 56000,
+         "period": "year",
+         "currency": null,
+         "location": null
+        }
+       ]
+      },
+      {
+       "case": "D08",
+       "expected": [
+        {
+         "kind": "salary",
+         "min": 135000,
+         "max": 160000,
+         "period": "year",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "salary",
+         "min": 135000,
+         "max": 160000,
+         "period": null,
+         "currency": null,
+         "location": null
+        }
+       ]
+      },
+      {
+       "case": "D09",
+       "expected": [
+        {
+         "kind": "salary",
+         "min": 20,
+         "max": 20,
+         "period": "hour",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "salary",
+         "min": 20,
+         "max": 20,
+         "period": "hour",
+         "currency": null,
+         "location": null
+        }
+       ]
+      },
+      {
+       "case": "D10",
+       "expected": [
+        {
+         "kind": "stipend",
+         "min": 2800,
+         "max": 2800,
+         "period": "month",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "stipend",
+         "min": 2800,
+         "max": 2800,
+         "period": "month",
+         "currency": null,
+         "location": null
+        }
+       ]
+      },
+      {
+       "case": "D11",
+       "expected": [
+        {
+         "kind": "salary",
+         "min": 17.5,
+         "max": 17.5,
+         "period": "hour",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "salary",
+         "min": 17.5,
+         "max": 17.5,
+         "period": "hour",
+         "currency": null,
+         "location": null
+        }
+       ]
+      },
+      {
+       "case": "D12",
+       "expected": [
+        {
+         "kind": "salary",
+         "min": 50,
+         "max": 60,
+         "period": "hour",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "salary",
+         "min": 50,
+         "max": 60,
+         "period": "hour",
+         "currency": null,
+         "location": null
+        }
+       ]
+      },
+      {
+       "case": "D13",
+       "expected": [
+        {
+         "kind": "salary",
+         "min": 28,
+         "max": 28,
+         "period": "hour",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "salary",
+         "min": 28,
+         "max": 28,
+         "period": "hour",
+         "currency": null,
+         "location": null
+        }
+       ]
+      },
+      {
+       "case": "D14",
+       "expected": [
+        {
+         "kind": "salary",
+         "min": 140000,
+         "max": 160000,
+         "period": "year",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "salary",
+         "min": 140000,
+         "max": 160000,
+         "period": null,
+         "currency": null,
+         "location": null
+        }
+       ]
+      },
+      {
+       "case": "D15",
+       "expected": [
+        {
+         "kind": "salary",
+         "min": 21,
+         "max": 21,
+         "period": "hour",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "salary",
+         "min": 21,
+         "max": 21,
+         "period": "hour",
+         "currency": null,
+         "location": null
+        }
+       ]
+      },
+      {
+       "case": "D16",
+       "expected": [
+        {
+         "kind": "salary",
+         "min": 125000,
+         "max": 150000,
+         "period": "year",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "salary",
+         "min": 125000,
+         "max": 150000,
+         "period": null,
+         "currency": null,
+         "location": null
+        }
+       ]
+      },
+      {
+       "case": "D17",
+       "expected": [
+        {
+         "kind": "salary",
+         "min": 22,
+         "max": 22,
+         "period": "hour",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "salary",
+         "min": 22,
+         "max": 22,
+         "period": "hour",
+         "currency": null,
+         "location": null
+        }
+       ]
+      },
+      {
+       "case": "D20",
+       "expected": [
+        {
+         "kind": "salary",
+         "min": 23,
+         "max": 26,
+         "period": "hour",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "salary",
+         "min": 23,
+         "max": 26,
+         "period": "hour",
+         "currency": null,
+         "location": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "path": "/dev/jobs/fields/compensation/positive",
+     "before": "17/17",
+     "after": "0/17"
+    },
+    {
+     "path": "/dev/jobs/fields/compensation/wrong",
+     "before": 0,
+     "after": 17
+    },
+    {
+     "path": "/dev/snippets/salary/cases_fully_correct",
+     "before": "10/10",
+     "after": "4/10"
+    },
+    {
+     "path": "/dev/snippets/salary/fields/compensation/errors",
+     "before": "<absent>",
+     "after": [
+      {
+       "case": "S01",
+       "expected": [
+        {
+         "kind": "salary",
+         "min": 25,
+         "max": 25,
+         "period": "hour",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "salary",
+         "min": 25,
+         "max": 25,
+         "period": "hour",
+         "currency": null,
+         "location": null
+        }
+       ]
+      },
+      {
+       "case": "S02",
+       "expected": [
+        {
+         "kind": "salary",
+         "min": 20,
+         "max": 30,
+         "period": "hour",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "salary",
+         "min": 20,
+         "max": 30,
+         "period": "hour",
+         "currency": null,
+         "location": null
+        }
+       ]
+      },
+      {
+       "case": "S03",
+       "expected": [
+        {
+         "kind": "salary",
+         "min": 70000,
+         "max": 95000,
+         "period": "year",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "salary",
+         "min": 70000,
+         "max": 95000,
+         "period": "year",
+         "currency": null,
+         "location": null
+        }
+       ]
+      },
+      {
+       "case": "S04",
+       "expected": [
+        {
+         "kind": "salary",
+         "min": 80000,
+         "max": 110000,
+         "period": "year",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "salary",
+         "min": 80000,
+         "max": 110000,
+         "period": null,
+         "currency": null,
+         "location": null
+        }
+       ]
+      },
+      {
+       "case": "S05",
+       "expected": [
+        {
+         "kind": "stipend",
+         "min": 8000,
+         "max": 8000,
+         "period": "total",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "stipend",
+         "min": 8000,
+         "max": 8000,
+         "period": "total",
+         "currency": null,
+         "location": null
+        }
+       ]
+      },
+      {
+       "case": "S09",
+       "expected": [
+        {
+         "kind": "salary",
+         "min": 120000,
+         "max": 140000,
+         "period": "year",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "salary",
+         "min": 120000,
+         "max": 140000,
+         "period": null,
+         "currency": null,
+         "location": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "path": "/dev/snippets/salary/fields/compensation/positive",
+     "before": "10/10",
+     "after": "4/10"
+    },
+    {
+     "path": "/dev/snippets/salary/fields/compensation/wrong",
+     "before": 0,
+     "after": 6
+    },
+    {
+     "path": "/heldout/extractor_version",
+     "before": "3c1.2",
+     "after": "4c.1"
+    },
+    {
+     "path": "/heldout/jobs/fields/compensation/errors",
+     "before": "<absent>",
+     "after": [
+      {
+       "case": "K01",
+       "expected": [
+        {
+         "kind": "salary",
+         "min": 125000,
+         "max": 150000,
+         "period": "year",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "salary",
+         "min": 125000,
+         "max": 150000,
+         "period": "year",
+         "currency": null,
+         "location": null
+        }
+       ]
+      },
+      {
+       "case": "K02",
+       "expected": [
+        {
+         "kind": "salary",
+         "min": 52000,
+         "max": 52000,
+         "period": "year",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "salary",
+         "min": 52000,
+         "max": 52000,
+         "period": null,
+         "currency": null,
+         "location": null
+        }
+       ]
+      },
+      {
+       "case": "K03",
+       "expected": [
+        {
+         "kind": "salary",
+         "min": 170000,
+         "max": 200000,
+         "period": "year",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "salary",
+         "min": 170000,
+         "max": 200000,
+         "period": null,
+         "currency": null,
+         "location": null
+        }
+       ]
+      },
+      {
+       "case": "K04",
+       "expected": [
+        {
+         "kind": "salary",
+         "min": 20,
+         "max": 28,
+         "period": "hour",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "salary",
+         "min": 20,
+         "max": 28,
+         "period": "hour",
+         "currency": null,
+         "location": null
+        }
+       ]
+      },
+      {
+       "case": "K06",
+       "expected": [
+        {
+         "kind": "salary",
+         "min": 19,
+         "max": 19,
+         "period": "hour",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "salary",
+         "min": 19,
+         "max": 19,
+         "period": "hour",
+         "currency": null,
+         "location": null
+        }
+       ]
+      },
+      {
+       "case": "K07",
+       "expected": [
+        {
+         "kind": "salary",
+         "min": 110000,
+         "max": 130000,
+         "period": "year",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "salary",
+         "min": 110000,
+         "max": 130000,
+         "period": null,
+         "currency": "USD",
+         "location": null
+        }
+       ]
+      },
+      {
+       "case": "K10",
+       "expected": [
+        {
+         "kind": "salary",
+         "min": 175000,
+         "max": 205000,
+         "period": "year",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "salary",
+         "min": 175000,
+         "max": 205000,
+         "period": null,
+         "currency": null,
+         "location": null
+        }
+       ]
+      },
+      {
+       "case": "K11",
+       "expected": [
+        {
+         "kind": "salary",
+         "min": 16,
+         "max": 16,
+         "period": "hour",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "salary",
+         "min": 16,
+         "max": 16,
+         "period": "hour",
+         "currency": null,
+         "location": null
+        }
+       ]
+      },
+      {
+       "case": "K12",
+       "expected": [
+        {
+         "kind": "salary",
+         "min": 130000,
+         "max": 150000,
+         "period": "year",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "salary",
+         "min": 130000,
+         "max": 150000,
+         "period": "year",
+         "currency": null,
+         "location": null
+        }
+       ]
+      },
+      {
+       "case": "K13",
+       "expected": [
+        {
+         "kind": "salary",
+         "min": 18,
+         "max": 18,
+         "period": "hour",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "salary",
+         "min": 18,
+         "max": 18,
+         "period": "hour",
+         "currency": null,
+         "location": null
+        }
+       ]
+      },
+      {
+       "case": "K14",
+       "expected": [
+        {
+         "kind": "salary",
+         "min": 70000,
+         "max": 85000,
+         "period": "year",
+         "currency": "GBP"
+        }
+       ],
+       "got": [
+        {
+         "kind": "salary",
+         "min": 70000,
+         "max": 85000,
+         "period": null,
+         "currency": "GBP",
+         "location": null
+        }
+       ]
+      },
+      {
+       "case": "K15",
+       "expected": [
+        {
+         "kind": "stipend",
+         "min": 3500,
+         "max": 3500,
+         "period": "total",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "stipend",
+         "min": 3500,
+         "max": 3500,
+         "period": "total",
+         "currency": null,
+         "location": null
+        }
+       ]
+      },
+      {
+       "case": "K16",
+       "expected": [
+        {
+         "kind": "salary",
+         "min": 85000,
+         "max": 95000,
+         "period": "year",
+         "currency": null
+        }
+       ],
+       "got": [
+        {
+         "kind": "salary",
+         "min": 85000,
+         "max": 95000,
+         "period": null,
+         "currency": null,
+         "location": null
+        }
+       ]
+      },
+      {
+       "case": "K17",
+       "expected": [
+        {
+         "kind": "salary",
+         "min": 45,
+         "max": 55,
+         "period": "hour",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "salary",
+         "min": 45,
+         "max": 55,
+         "period": "hour",
+         "currency": null,
+         "location": null
+        }
+       ]
+      },
+      {
+       "case": "K18",
+       "expected": [
+        {
+         "kind": "salary",
+         "min": 55,
+         "max": 55,
+         "period": "hour",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "salary",
+         "min": 55,
+         "max": 55,
+         "period": "hour",
+         "currency": null,
+         "location": null
+        }
+       ]
+      },
+      {
+       "case": "K19",
+       "expected": [
+        {
+         "kind": "salary",
+         "min": 62000,
+         "max": 70000,
+         "period": "year",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "salary",
+         "min": 62000,
+         "max": 70000,
+         "period": "year",
+         "currency": null,
+         "location": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "path": "/heldout/jobs/fields/compensation/positive",
+     "before": "17/17",
+     "after": "1/17"
+    },
+    {
+     "path": "/heldout/jobs/fields/compensation/wrong",
+     "before": 0,
+     "after": 16
+    },
+    {
+     "path": "/heldout/snippets/salary/cases_fully_correct",
+     "before": "10/10",
+     "after": "5/10"
+    },
+    {
+     "path": "/heldout/snippets/salary/fields/compensation/errors",
+     "before": "<absent>",
+     "after": [
+      {
+       "case": "S11",
+       "expected": [
+        {
+         "kind": "salary",
+         "min": 18.5,
+         "max": 18.5,
+         "period": "hour",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "salary",
+         "min": 18.5,
+         "max": 18.5,
+         "period": "hour",
+         "currency": null,
+         "location": null
+        }
+       ]
+      },
+      {
+       "case": "S12",
+       "expected": [
+        {
+         "kind": "salary",
+         "min": 1200,
+         "max": 1200,
+         "period": "week",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "salary",
+         "min": 1200,
+         "max": 1200,
+         "period": "week",
+         "currency": null,
+         "location": null
+        }
+       ]
+      },
+      {
+       "case": "S14",
+       "expected": [
+        {
+         "kind": "salary",
+         "min": 150000,
+         "max": 180000,
+         "period": "year",
+         "currency": "USD",
+         "location": "San Francisco"
+        },
+        {
+         "kind": "salary",
+         "min": 130000,
+         "max": 155000,
+         "period": "year",
+         "currency": "USD",
+         "location": "Austin"
+        }
+       ],
+       "got": [
+        {
+         "kind": "salary",
+         "min": 150000,
+         "max": 180000,
+         "period": null,
+         "currency": null,
+         "location": "San Francisco"
+        },
+        {
+         "kind": "salary",
+         "min": 130000,
+         "max": 155000,
+         "period": null,
+         "currency": null,
+         "location": "Austin"
+        }
+       ]
+      },
+      {
+       "case": "S18",
+       "expected": [
+        {
+         "kind": "stipend",
+         "min": 2500,
+         "max": 2500,
+         "period": "month",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "stipend",
+         "min": 2500,
+         "max": 2500,
+         "period": "month",
+         "currency": null,
+         "location": null
+        }
+       ]
+      },
+      {
+       "case": "S19",
+       "expected": [
+        {
+         "kind": "salary",
+         "min": 95000,
+         "max": 95000,
+         "period": "year",
+         "currency": "USD"
+        }
+       ],
+       "got": [
+        {
+         "kind": "salary",
+         "min": 95000,
+         "max": 95000,
+         "period": null,
+         "currency": "USD",
+         "location": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "path": "/heldout/snippets/salary/fields/compensation/positive",
+     "before": "9/9",
+     "after": "4/9"
+    },
+    {
+     "path": "/heldout/snippets/salary/fields/compensation/wrong",
+     "before": 0,
+     "after": 5
+    }
+   ],
+   "compensation_error_reasons": {
+    "/dev/jobs/fields/compensation": {
+     "currency_not_stated": 13,
+     "currency_not_stated+period_not_stated": 4
+    },
+    "/dev/snippets/salary/fields/compensation": {
+     "currency_not_stated": 4,
+     "currency_not_stated+period_not_stated": 2
+    },
+    "/heldout/jobs/fields/compensation": {
+     "currency_not_stated": 10,
+     "currency_not_stated+period_not_stated": 3,
+     "period_not_stated": 3
+    },
+    "/heldout/snippets/salary/fields/compensation": {
+     "currency_not_stated": 3,
+     "currency_not_stated+period_not_stated": 1,
+     "period_not_stated": 1
+    }
+   }
+  }
+ }
+}

@@ -203,6 +203,41 @@
    ],
    "possible_duplicates": 0,
    "grouped_by_you": false
+  },
+  "freshness": {
+   "availability": "unknown",
+   "age": "recent",
+   "state": "unknown",
+   "posted": {
+    "date": "2026-11-10",
+    "precision": "datetime",
+    "text": "2026-11-10T09:00:00Z",
+    "source": "Synthetic",
+    "in_future": false
+   },
+   "closes": null,
+   "status": null,
+   "first_seen_at": null,
+   "last_seen_at": null,
+   "evidence": null,
+   "source": "Synthetic",
+   "rules_version": "4c.1"
+  },
+  "opportunity_freshness": {
+   "availability": "unknown",
+   "age": "recent",
+   "state": "unknown",
+   "supported_by": null,
+   "supported_by_source": null,
+   "earliest_posted": {
+    "date": "2026-11-10",
+    "job_id": 1,
+    "source": "Synthetic"
+   },
+   "sources": 1,
+   "by_availability": {
+    "unknown": 1
+   }
   }
  },
  "details": {
@@ -271,7 +306,7 @@
    "description_is_partial": false
   },
   "requirements": {
-   "version": "3c1.2",
+   "version": "4c.1",
    "skills": {
     "required": [
      {
@@ -343,7 +378,7 @@
     "statements": []
    },
    "ignored": [],
-   "rules_version": "3c1.2",
+   "rules_version": "4c.1",
    "truncated": false,
    "skill_classes": {
     "required": [
@@ -1103,6 +1138,49 @@
    ],
    "possible": [],
    "application_in_opportunity": null
+  },
+  "freshness": {
+   "availability": "unknown",
+   "age": "recent",
+   "state": "unknown",
+   "posted": {
+    "date": "2026-11-10",
+    "precision": "datetime",
+    "text": "2026-11-10T09:00:00Z",
+    "source": "Synthetic",
+    "in_future": false
+   },
+   "closes": null,
+   "status": null,
+   "first_seen_at": null,
+   "last_seen_at": null,
+   "evidence": null,
+   "source": "Synthetic",
+   "rules_version": "4c.1"
+  },
+  "opportunity_freshness": {
+   "availability": "unknown",
+   "age": "recent",
+   "state": "unknown",
+   "supported_by": null,
+   "supported_by_source": null,
+   "earliest_posted": {
+    "date": "2026-11-10",
+    "job_id": 1,
+    "source": "Synthetic"
+   },
+   "sources": 1,
+   "by_availability": {
+    "unknown": 1
+   }
+  },
+  "salary": {
+   "statements": [],
+   "opportunity": {
+    "statements": [],
+    "sources": 0,
+    "conflict": null
+   }
   }
  },
  "trends": {

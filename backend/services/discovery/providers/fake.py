@@ -8,6 +8,8 @@ no endpoint can select it. It sends nothing anywhere.
 Its jobs are plain dictionaries:
     {"id", "title", "company", "location", "description", "url",
      "posted", "salary_min", "salary_max", "currency", "period", "type"}
+and, from Phase 4C, "closes" (a closing date), "status" (open/closed) and
+"salary_text" (the salary as worded).
 Scripted behaviour: failures={request_number: kind} (request_number
 counts from 1), delay_seconds per request (with a clock you control),
 and answers={request_number: "not_a_list" | "too_many"} to produce
@@ -28,6 +30,8 @@ from services.discovery.validation import (
     positive_number,
     provider_id_text,
     safe_url,
+    stated_status,
+    stated_text,
 )
 
 
@@ -123,6 +127,11 @@ class FakeProvider(JobProvider):
             salary_currency=clean_text(raw.get("currency"), 8)[0],
             salary_period=clean_text(raw.get("period"), 16)[0],
             posted_at=iso_datetime(raw.get("posted")),
+            posted_text=stated_text(raw.get("posted")),
+            expires_at=iso_datetime(raw.get("closes")),
+            expires_text=stated_text(raw.get("closes")),
+            stated_status=stated_status(raw.get("status")),
+            salary_text=stated_text(raw.get("salary_text"), 200),
             application_url=safe_url(raw.get("apply_url")),
             source_type=self.source_type,
             requisition_id=clean_text(raw.get("requisition"), 100)[0],

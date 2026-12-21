@@ -30,8 +30,9 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
 
+
+from services import clock as app_clock
 from services.discovery import errors
 from services.discovery.base import NOT_CONFIGURED as CONFIG_MISSING
 
@@ -43,7 +44,31 @@ PARTIAL = "partial"
 
 
 def utc_now_iso():
-    return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    # Phase 4C: from the app's clock (services/clock.py), so a fixed time can be set in tests.
+    return app_clock.utc_iso()
+
+
+# Phase 4C: what happened to each search of a run, for availability
+# evidence (services/freshness.py). "complete": every request of the
+# search succeeded; "failed": a request failed; "not_tried": the provider
+# stopped before it, was not set up, or asked to wait.
+OBSERVED_IN = "_observed_in"
+SEARCH_COMPLETE = "complete"
+SEARCH_FAILED = "failed"
+SEARCH_NOT_TRIED = "not_tried"
+
+
+def search_signature(provider_id, query, page_size):
+    """
+    One search, as text: the provider, the words, the place, the filters
+    and the page size, normalized (case, spaces and filter order do not
+    matter). A changed preference or filter gives another signature.
+    """
+    def norm(value):
+        return " ".join(str(value or "").lower().split())
+
+    filters = ";".join(f"{norm(k)}={norm(v)}" for k, v in sorted((query.filters or {}).items()))
+    return "|".join((provider_id, norm(query.keyword), norm(query.where), filters, str(int(page_size))))
 
 
 def normalized_job_url(url):
@@ -90,6 +115,7 @@ class ProviderOutcome:
     searches_planned: int = 0
     more_available: bool = False  # the provider had more pages than the budget allowed
     retry_after_seconds: int = None  # Phase 4B: the provider asked to wait this long
+    searches: list = field(default_factory=list)  # Phase 4C: one record per planned search (server only)
 
     def public(self):
         """What the browser may see (no credential, URL or provider error text)."""
@@ -131,8 +157,13 @@ class DiscoveryResult:
     def unusable(self):
         return sum(o.unusable for o in self.outcomes)
 
+    def search_records(self):
+        """Phase 4C: every planned search of the run (server only, never sent to the browser)."""
+        return [record for outcome in self.outcomes for record in outcome.searches]
+
     def summary(self):
         return {
+            "search_records": self.search_records(),
             "providers": [o.public() for o in self.outcomes],
             "partial": self.partial,
             "unusable_postings": self.unusable,
@@ -180,9 +211,25 @@ def _run_provider(provider, queries, page_size, deadline, cancel, clock, now, re
     outcome = ProviderOutcome(provider=provider.id, name=provider.display_name, kind=provider.kind,
                               searches_planned=min(len(queries), limits.max_searches))
     found = []
+    planned = list(queries[:limits.max_searches])
+    size = max(1, min(page_size, limits.max_results_per_search, provider.max_page_size))
+    started = now()
+
+    def record(query, status, exhaustive=False, received=0):
+        outcome.searches.append({
+            "provider": provider.id, "signature": search_signature(provider.id, query, size),
+            "keyword": query.keyword, "where": query.where, "filters": dict(query.filters or {}),
+            "page_size": size, "status": status, "exhaustive": bool(exhaustive), "received": received,
+            "searched_at": started,
+        })
+
+    def not_tried(rest):
+        for query in rest:
+            record(query, SEARCH_NOT_TRIED)
 
     wait = retry_times.wait_left(provider.id, clock) if retry_times is not None else 0
     if wait > 0:
+        not_tried(planned)
         outcome.status = outcome.failure = errors.RATE_LIMITED
         outcome.message = errors.WAIT_MESSAGE.format(name=provider.display_name, minutes=errors.wait_text(wait))
         outcome.retry_after_seconds = int(-(-wait // 1))
@@ -194,15 +241,19 @@ def _run_provider(provider, queries, page_size, deadline, cancel, clock, now, re
         outcome.status, outcome.failure, outcome.message = failure.kind, failure.kind, failure.message
         # Which settings are missing (their names only), for the server log.
         logger.error("Job search %s is not configured: %s", provider.id, provider.configuration_log())
+        not_tried(planned)
         return found, outcome
 
-    size = max(1, min(page_size, limits.max_results_per_search, provider.max_page_size))
     provider_deadline = min(deadline, clock() + limits.max_seconds)
     failure = None
 
-    for query in queries[:limits.max_searches]:
+    for position, query in enumerate(planned):
         if failure is not None:
+            not_tried(planned[position:])
             break
+        received = 0
+        exhaustive = False
+        tried = False
         for page in range(1, limits.max_pages_per_search + 1):
             if cancel is not None and cancel.is_set():
                 failure = errors.ProviderFailure(errors.CANCELLED, provider.display_name)
@@ -215,6 +266,7 @@ def _run_provider(provider, queries, page_size, deadline, cancel, clock, now, re
                 break
             timeout = min(limits.request_timeout_seconds, remaining)
             outcome.requests += 1
+            tried = True
             try:
                 result = provider.search(query, page, size, timeout, now())
             except errors.ProviderFailure as error:
@@ -226,14 +278,25 @@ def _run_provider(provider, queries, page_size, deadline, cancel, clock, now, re
                 outcome.searches_run += 1
             outcome.received += result.received
             outcome.unusable += result.unusable
+            received += result.received
             room = limits.max_results_per_run - outcome.usable
             kept = result.postings[:room]
             outcome.usable += len(kept)
-            found.extend((posting, query) for posting in kept)
+            found.extend((posting, query, search_signature(provider.id, query, size)) for posting in kept)
             if not result.has_more or result.received < size:
+                # Phase 4C: every result of this search came back only if the
+                # provider said no more pages exist, fewer came back than were
+                # asked for, and none was cut by the run's limit.
+                exhaustive = not result.has_more and result.received < size and len(kept) == len(result.postings)
                 break
             if page == limits.max_pages_per_search:
                 outcome.more_available = True
+        if failure is not None:
+            record(query, SEARCH_FAILED if tried else SEARCH_NOT_TRIED, received=received)
+            not_tried(planned[position + 1:])
+            break
+        record(query, SEARCH_COMPLETE if tried else SEARCH_NOT_TRIED, exhaustive=exhaustive and tried,
+               received=received)
 
     if failure is not None:
         outcome.failure = failure.kind
@@ -284,10 +347,10 @@ def run_discovery(providers, queries, page_size, *, budget=None, cancel=None, cl
         runs = [one(provider) for provider in providers]
 
     result = DiscoveryResult(outcomes=[outcome for _, outcome in runs])
-    seen = set()
+    seen = {}
 
     for found, _ in runs:
-        for posting, query in found:
+        for posting, query, signature in found:
             job = posting.to_discovered_job(search=query.as_search() if posting.kind != "sample" else None)
             if dedupe:
                 url = normalized_job_url(job.get("job_url"))
@@ -295,12 +358,21 @@ def run_discovery(providers, queries, page_size, *, budget=None, cancel=None, cl
                     result.unlinked_removed += 1
                     continue
                 keys = same_posting_keys(posting, job)
-                if keys & seen:
+                repeated = keys & seen.keys()
+                if repeated:
                     result.duplicates_removed += 1
+                    # Phase 4C: the first copy was returned by this search too.
+                    first = seen[next(iter(sorted(repeated)))]
+                    if mark_search and signature not in first[OBSERVED_IN]:
+                        first[OBSERVED_IN].append(signature)
                     continue
-                seen |= keys
+                for key in keys:
+                    seen[key] = job
             if mark_search:
                 job["search_keyword"] = query.keyword
+                # Phase 4C: which searches returned it (server only: removed
+                # before anything is sent to the browser).
+                job[OBSERVED_IN] = [signature]
             result.jobs.append(job)
 
     return result

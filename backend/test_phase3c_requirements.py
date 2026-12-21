@@ -199,7 +199,8 @@ def test_employment_type(title, text, details, value, source):
     ("Compensation: USD 160,000 to 190,000 annually.", (160000, 190000, "year")),
     ("Paid internship: $40/hr.", (40, 40, "hour")),
     ("Pay: $22 to $26 an hour.", (22, 26, "hour")),
-    ("Compensation: $180,000 - $220,000.", (180000, 220000, "year")),
+    # Phase 4C: no period is stated (before: "year", from the amount).
+    ("Compensation: $180,000 - $220,000.", (180000, 220000, None)),
 ])
 def test_salary_from_the_text(text, salary):
     found = extract(text)["salary"]

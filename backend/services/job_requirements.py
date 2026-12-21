@@ -367,31 +367,26 @@ def _salary(usable, details):
             low = high = _amount(found.group(1), found.group(2))
         if not (_PAY_CUE.search(sentence) or _HOUR.search(sentence) or _YEAR.search(sentence)):
             continue
+        # Phase 4C: only a stated period and a stated currency (rules 3c1.2
+        # read 1,000 or more as per year and "$" as US dollars, marked
+        # "assumed"; neither is guessed now).
         if _HOUR.search(sentence):
             period = "hour"
-        elif _YEAR.search(sentence) or low >= 1000:
+        elif _YEAR.search(sentence):
             period = "year"
         else:
             period = None
-        # Phase 4B: what the text did not state is marked, so the page can
-        # show only what the posting says ("$" is not always US dollars; a
-        # large amount is not always per year). The values are the Phase 3C
-        # convention the frozen Phase 3 measurements score.
-        assumed = ["currency"] if "USD" not in sentence.upper() and "US$" not in sentence.upper() else []
-        if period == "year" and not _YEAR.search(sentence):
-            assumed.append("period")
-        return {"min": low, "max": high, "period": period, "currency": "USD", "source": "description",
-                "quote": _quote(sentence), "assumed": assumed}
+        upper = sentence.upper()
+        currency = "USD" if "USD" in upper or "US$" in upper else None
+        return {"min": low, "max": high, "period": period, "currency": currency,
+                "symbol": "$" if currency is None and "$" in sentence else None, "source": "description",
+                "quote": _quote(sentence), "assumed": []}
 
     low, high = details.get("salary_min"), details.get("salary_max")
     if isinstance(low, (int, float)) or isinstance(high, (int, float)):
-        values = [v for v in (low, high) if isinstance(v, (int, float))]
-        period = "year" if min(values) >= 1000 else None
-        # Phase 4B: the job board states neither currency nor period; the
-        # Phase 3C convention (US dollars, per year above 1,000) is kept for
-        # the frozen Phase 3 measurements and marked as assumed for display.
-        return {"min": low, "max": high, "period": period, "currency": "USD", "source": "job_board", "quote": None,
-                "assumed": ["currency"] + (["period"] if period else [])}
+        # Phase 4C: the job board states neither currency nor period.
+        return {"min": low, "max": high, "period": None, "currency": None, "symbol": None, "source": "job_board",
+                "quote": None, "assumed": []}
     return None
 
 

@@ -56,7 +56,15 @@ class JobPosting:
     salary_period: Optional[str] = None
     posted_at: Optional[str] = None          # source posting date (UTC ISO), if valid
     updated_at: Optional[str] = None
-    expires_at: Optional[str] = None
+    expires_at: Optional[str] = None         # source closing date (UTC ISO), if valid
+    # Phase 4C: the dates exactly as the source wrote them (their precision
+    # - date only, a time without a zone - is read from this text, never
+    # assumed), the source's own open/closed statement, and its salary
+    # wording.
+    posted_text: Optional[str] = None
+    expires_text: Optional[str] = None
+    stated_status: Optional[str] = None      # "open" / "closed", only when the source states it
+    salary_text: Optional[str] = None
     # Phase 4B: what kind of source this is (aggregator, employer_feed,
     # public_board, sample, test) and the employer's requisition number
     # only when the source states it (never derived from text).
@@ -88,11 +96,19 @@ class JobPosting:
             "work_arrangement": self.work_arrangement,
             "employment_type": self.employment_type,
             "experience_level": self.experience_level,
+            # Phase 4C: the stated amounts of every provider (Phase 4A kept
+            # only the currency and period here).
+            "salary_min": self.salary_min,
+            "salary_max": self.salary_max,
             "salary_currency": self.salary_currency,
             "salary_period": self.salary_period,
+            "salary_text": self.salary_text,
             "posted_at": self.posted_at,
+            "posted_text": self.posted_text,
             "updated_at": self.updated_at,
             "expires_at": self.expires_at,
+            "expires_text": self.expires_text,
+            "status": self.stated_status,
             "retrieved_at": self.retrieved_at,
             "description_partial": self.description_is_partial or None,
             "description_clipped": self.description_clipped or None,

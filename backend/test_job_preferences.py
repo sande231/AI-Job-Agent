@@ -467,7 +467,7 @@ def test_posting_facts_only_report_what_the_posting_says():
         "work_arrangements": ["Hybrid"],
         "employment_type": "Internship",
         "posted_at": "2026-12-01T10:00:00Z",
-        "salary": {"min": 50000.0, "max": 60000.0, "currency": "USD"},
+        "salary": {"min": 50000.0, "max": 60000.0, "currency": None},  # Phase 4C: not stated (was "USD")
         "description_is_partial": True,
     }
 

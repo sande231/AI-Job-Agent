@@ -208,16 +208,21 @@ def _pay(text, location="Baltimore, MD"):
             for item in read(text, location=location)["compensation"]]
 
 
+# Phase 4C (rules 4c.1): "$" alone is not a currency (rules 3c1.2 read it as
+# USD in a US posting), and "k" or an amount of 1,000 or more is not a
+# period (3c1.2 read "Base salary $80k-$110k." as per year).
 @pytest.mark.parametrize("text, location, expected", [
-    ("$25 per hour.", "Baltimore, MD", ("salary", 25, 25, "hour", "USD")),
-    ("$20–$30/hour.", "Baltimore, MD", ("salary", 20, 30, "hour", "USD")),
-    ("$70,000–$95,000 annually.", "Baltimore, MD", ("salary", 70000, 95000, "year", "USD")),
-    ("Base salary $80k–$110k.", "Baltimore, MD", ("salary", 80000, 110000, "year", "USD")),
-    ("This summer role includes an $8,000 stipend.", "Boston, MA", ("stipend", 8000, 8000, "total", "USD")),
+    ("$25 per hour.", "Baltimore, MD", ("salary", 25, 25, "hour", None)),
+    ("$20–$30/hour.", "Baltimore, MD", ("salary", 20, 30, "hour", None)),
+    ("$70,000–$95,000 annually.", "Baltimore, MD", ("salary", 70000, 95000, "year", None)),
+    ("Base salary $80k–$110k.", "Baltimore, MD", ("salary", 80000, 110000, None, None)),
+    ("This summer role includes an $8,000 stipend.", "Boston, MA", ("stipend", 8000, 8000, "total", None)),
     ("Salary: £35,000 per year.", "London, UK", ("salary", 35000, 35000, "year", "GBP")),
     ("Compensation: €4,000 per month.", "Berlin, Germany", ("salary", 4000, 4000, "month", "EUR")),
     ("CAD 65,000 annually.", "Toronto, ON", ("salary", 65000, 65000, "year", "CAD")),
-    ("We pay $1,200 per week.", "Denver, CO", ("salary", 1200, 1200, "week", "USD")),
+    ("We pay $1,200 per week.", "Denver, CO", ("salary", 1200, 1200, "week", None)),
+    ("US$ 900 per week.", "Denver, CO", ("salary", 900, 900, "week", "USD")),
+    ("We pay $200 per day.", "Denver, CO", ("salary", 200, 200, "day", None)),
 ])
 def test_pay_is_read_as_written(text, location, expected):
     assert _pay(text, location) == [dict(zip(("kind", "min", "max", "period", "currency"), expected))]
@@ -229,8 +234,9 @@ def test_a_bare_dollar_sign_without_us_context_has_no_currency():
 
 
 def test_bonuses_benefits_revenue_and_budgets_are_not_pay():
+    # Phase 4C: no period or currency is stated (3c1.2: "year", "USD").
     assert _pay("Salary $120,000 - $140,000 plus a $10,000 signing bonus and 401(k) match.") == [
-        {"kind": "salary", "min": 120000, "max": 140000, "period": "year", "currency": "USD"}]
+        {"kind": "salary", "min": 120000, "max": 140000, "period": None, "currency": None}]
     assert _pay("Our company raised $40 million and serves $2B in transactions.") == []
     assert _pay("Benefits: health insurance and a $2,000 learning budget.") == []
 
@@ -340,12 +346,14 @@ def test_lists_never_read_descriptions_and_details_do(client, monkeypatch, main_
     monkeypatch.setattr(job_requirements, "understand_posting", original)
     detail = client.get(f"/discovered-jobs/{job_id}").json()["job"]["requirements"]
     assert [g["type"] for g in detail["groups"]] == ["any"]
-    assert detail["compensation"][0]["currency"] == "USD"
+    # Phase 4C: "$30 per hour" states the period, not the currency (3c1.2: "USD").
+    assert detail["compensation"][0]["currency"] is None
+    assert detail["compensation"][0]["symbol"] == "$"
     assert detail["location"]["restrictions"][0]["kind"] == "country"
 
 
 def test_every_reading_names_its_rules_version():
     from services.job_understanding import RULES_VERSION
 
-    assert RULES_VERSION == "3c1.2"
+    assert RULES_VERSION == "4c.1"  # Phase 4C: pay read as stated only (was 3c1.2)
     assert read("Python required.")["rules_version"] == RULES_VERSION

@@ -114,9 +114,11 @@ def test_evaluation_data_has_no_personal_details():
     phone = re.compile(r"\(?\b\d{3}\)?[ .-]\d{3}[ .-]\d{4}\b")
     links = re.compile(r"https?://([^/\s\"]+)")
 
-    # Phase 4B duplicate data simulates several providers and employer
-    # sites, so its links use other reserved example domains (RFC 2606 /
-    # RFC 6761: example.com/.net/.org and the .example top-level domain).
+    # Phase 4B duplicate data (and the Phase 4C freshness matrix, whose
+    # opportunities have several sources) simulates several providers and
+    # employer sites, so its links use other reserved example domains
+    # (RFC 2606 / RFC 6761: example.com/.net/.org and the .example
+    # top-level domain).
     reserved = re.compile(r"^(?:[a-z0-9-]+\.)*(?:example|example\.com|example\.net|example\.org)$")
 
     for path in EVALUATION.rglob("*.json"):
@@ -124,7 +126,7 @@ def test_evaluation_data_has_no_personal_details():
         assert not email.search(text), path.name
         assert not phone.search(text), path.name
         hosts = {host for host in links.findall(text)}
-        if path.name.startswith(("duplicates_phase4b", "phase4b_")):
+        if path.name.startswith(("duplicates_phase4b", "phase4b_", "freshness_phase4c", "phase4c_")):
             assert all(reserved.match(host) for host in hosts), (path.name, hosts)
         else:
             assert hosts <= {"jobs.example.com"}, path.name

@@ -62,7 +62,8 @@ test("3C.1 requirements: classes, choices, facts, eligibility and conflicts are 
   const sponsorship = found.eligibility.find((row) => row.key === "sponsorship");
   assert.equal(sponsorship.quote, "");
   assert.match(sponsorship.note, /Unclear or contradictory/);
-  assert.equal(facts["pay-0"], "$115,000 – $135,000 per year");
+  // Phase 4C: "$" alone does not state the currency (rules 3c1.2 read it as USD).
+  assert.equal(facts["pay-0"], "$115,000 – $135,000 per year (currency not stated)");
   assert.deepEqual(found.eligibility.map((row) => row.value), [
     "Work authorization required",
     "Contradicts itself about visa sponsorship",
@@ -211,7 +212,7 @@ test("3C.1 details: the section shows duties, choices, facts, eligibility and th
   assert.doesNotMatch(section, /Tags: Python Java/);
   // The pay sentence is quoted whole, but the bonus is not read as pay.
   const pay = postingRequirements(REQUIREMENTS).facts.filter((fact) => fact.label === "Pay");
-  assert.deepEqual(pay.map((fact) => fact.value), ["$115,000 – $135,000 per year"]);
+  assert.deepEqual(pay.map((fact) => fact.value), ["$115,000 – $135,000 per year (currency not stated)"]);
 });
 
 test("3C.1 details: eligibility is not shown twice for a saved job", () => {

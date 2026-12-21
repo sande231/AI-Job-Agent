@@ -31,6 +31,7 @@ from services.discovery.validation import (
     positive_number,
     provider_id_text,
     safe_url,
+    stated_text,
 )
 
 logger = logging.getLogger("ai_job_agent")
@@ -218,6 +219,7 @@ class AdzunaProvider(JobProvider):
             salary_min=salary.get("salary_min"),
             salary_max=salary.get("salary_max"),
             posted_at=iso_datetime(raw.get("created")),
+            posted_text=stated_text(raw.get("created")),
             source_type=self.source_type,
             description_is_partial=True,
             description_clipped=description_clipped,

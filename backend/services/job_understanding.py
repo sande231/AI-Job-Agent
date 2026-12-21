@@ -49,7 +49,7 @@ from services.skill_catalog import skill_mentions
 #   3c1.1  b97f520  first Phase 3C.1 rules.
 #   3c1.2           later fixes (from c6bc58d), ruled-out remote, per-fact
 #                   location evidence, group headings.
-RULES_VERSION = "3c1.2"
+RULES_VERSION = "4c.1"
 
 # Longer descriptions are read up to this many characters of text; the
 # result says so ("truncated"). Real postings are far shorter.
@@ -696,6 +696,7 @@ _PAY_CUE = re.compile(
 )
 _PERIODS = [
     ("hour", re.compile(r"(?:/\s*h(?:ou)?r\b|\bper\s+h(?:ou)?r\b|\ban\s+h(?:ou)?r\b|\bhourly\b|/h\b)", re.IGNORECASE)),
+    ("day", re.compile(r"(?:/\s*day\b|\bper\s+day\b|\ba\s+day\b|\bdaily\b)", re.IGNORECASE)),  # Phase 4C
     ("week", re.compile(r"(?:/\s*w(?:ee)?k\b|\bper\s+week\b|\ba\s+week\b|\bweekly\b)", re.IGNORECASE)),
     ("month", re.compile(r"(?:/\s*mo(?:nth)?\b|\bper\s+month\b|\ba\s+month\b|\bmonthly\b)", re.IGNORECASE)),
     ("year", re.compile(r"(?:/\s*y(?:ea)?r\b|\bper\s+year\b|\ba\s+year\b|\bannually\b|\bannual\b|\bper\s+annum\b|\byearly\b)", re.IGNORECASE)),
@@ -1301,8 +1302,12 @@ def _read_location(posting, conflicts):
 
 
 def _read_compensation(posting, details):
+    # Phase 4C: only what the text states. "$" alone is kept as the symbol
+    # (several currencies use it), never read as US dollars; an amount of
+    # 1,000 or more, or "k", says nothing about the period. Before Phase 4C
+    # (rules 3c1.2) "$" in a US posting was read as USD and such amounts
+    # as per year, marked "assumed".
     items = []
-    us_context = bool(_US_CONTEXT.search(posting.location) or _US_CONTEXT.search(posting.text))
 
     for start, end, line in posting.sentences:
         sentence = posting.text[start:end]
@@ -1323,30 +1328,20 @@ def _read_compensation(posting, details):
             found.append(match)
         for match in found:
             cur1, low, k1, cur2, high, k2, suffix = match.groups()
-            thousands = k1 or k2
             minimum = _amount(low, k1 or (k2 if high and not k1 else None))
             maximum = _amount(high, k2) if high else minimum
             symbol = (cur1 or "").strip()
             currency = _CURRENCY_CODES.get(symbol)
             if suffix:
                 currency = suffix.upper()
-            if currency is None and symbol == "$":
-                currency = "USD" if us_context else None
             window_after = sentence[match.end():match.end() + 40]
             window_before = sentence[max(0, match.start() - 40):match.start()]
             period = next((name for name, pattern in _PERIODS if pattern.search(window_after)), None)
             if period is None:
                 period = next((name for name, pattern in _PERIODS if pattern.search(window_before)), None)
             kind = "stipend" if re.search(r"\bstipend\b", sentence, re.IGNORECASE) else "salary"
-            assumed = [] if currency is None or symbol not in ("$", "") or suffix else ["currency"]
-            if symbol in ("US$", "USD") or (suffix or "").upper() == "USD":
-                assumed = []
-            if period is None:
-                if kind == "stipend":
-                    period = "total"
-                elif minimum >= 1000 or thousands:
-                    period = "year"
-                    assumed.append("period")
+            if period is None and kind == "stipend":
+                period = "total"   # a stipend with no period is one amount
             place = None
             if len(found) >= 2:
                 label = re.search(r"([A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2})\s*:?\s*$", sentence[:match.start()])
@@ -1358,7 +1353,8 @@ def _read_compensation(posting, details):
                 quote_end += tail.end()
             items.append({
                 "kind": kind, "min": minimum, "max": maximum, "period": period, "currency": currency,
-                "location": place, "source": "description", "assumed": assumed,
+                "symbol": symbol if symbol and not symbol.isalpha() else None,
+                "location": place, "source": "description", "assumed": [],
                 "evidence": _ev(posting.text, quote_start, quote_end, line, "pay_amount"),
                 "context": _ev(posting.text, start, end, line, "pay_sentence"),
             })
@@ -1366,16 +1362,13 @@ def _read_compensation(posting, details):
     if not any(item["kind"] != "unpaid" for item in items):
         low, high = details.get("salary_min"), details.get("salary_max")
         if isinstance(low, (int, float)) or isinstance(high, (int, float)):
-            values = [v for v in (low, high) if isinstance(v, (int, float))]
             items.append({
                 "kind": "salary", "min": low if low is not None else high, "max": high if high is not None else low,
-                "period": "year" if min(values) >= 1000 else None,
-                # The app searches the US job board, which gives US dollars
-                # (the Phase 3C convention the frozen Phase 3 measurements score).
-                # Phase 4B: the board states neither, so both are marked as
-                # assumed and the page does not show them as stated.
-                "currency": "USD", "location": None, "source": "job_board", "evidence": None,
-                "assumed": ["currency"] + (["period"] if min(values) >= 1000 else []),
+                # Phase 4C: the job board states neither currency nor period,
+                # so neither is given (before: US dollars, and per year above
+                # 1,000 - the Phase 3C convention, marked "assumed").
+                "period": None, "currency": None, "symbol": None, "location": None, "source": "job_board",
+                "evidence": None, "assumed": [],
             })
     return items
 

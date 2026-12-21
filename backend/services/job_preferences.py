@@ -385,15 +385,16 @@ def _posted_at(value):
 # no "per year" because an amount is large).
 _STATED_PERIODS = {"hour": "hour", "hourly": "hour", "year": "year", "yearly": "year", "annual": "year",
                    "annually": "year", "month": "month", "monthly": "month", "week": "week", "weekly": "week",
-                   "day": "day", "daily": "day"}
+                   "day": "day", "daily": "day",
+                   # Phase 4C: the same periods written "per ..." / "a ..." / "an ...".
+                   "hr": "hour", "annum": "year", "yr": "year"}
 
 
 def shown_posting_facts(job):
     """
     posting_facts() as the page shows them (Phase 4B): the salary carries
     only the currency and period the provider stated (None otherwise).
-    posting_facts() itself is unchanged - its "USD" is the Phase 3
-    convention the frozen matching baseline records.
+    Since Phase 4C posting_facts() itself no longer assumes "USD".
     """
     facts = posting_facts(job)
     if facts.get("salary"):
@@ -409,9 +410,19 @@ def stated_salary_terms(details):
     currency = record.get("salary_currency")
     currency = currency.strip().upper() if isinstance(currency, str) and currency.strip().isalpha() \
         and len(currency.strip()) == 3 else None
-    period = record.get("salary_period")
-    period = _STATED_PERIODS.get(period.strip().lower()) if isinstance(period, str) else None
-    return currency, period
+    return currency, stated_period(record.get("salary_period"))
+
+
+def stated_period(value):
+    """A stated payment period as hour / day / week / month / year, else None (never guessed)."""
+    if not isinstance(value, str):
+        return None
+    text = " ".join(value.strip().lower().split())
+    for prefix in ("per ", "an ", "a ", "/"):
+        if text.startswith(prefix):
+            text = text[len(prefix):].strip()
+            break
+    return _STATED_PERIODS.get(text)
 
 
 def posting_facts(job):
@@ -437,9 +448,15 @@ def posting_facts(job):
     else:
         employment = None
 
+    # Phase 4C: the amounts any provider stated (Adzuna's legacy fields, or
+    # the standard record of every other provider); the currency only when
+    # stated (before Phase 4C: always "USD", the Phase 3 convention).
+    record = details.get("source_record") if isinstance(details.get("source_record"), dict) else {}
     low, high = details.get("salary_min"), details.get("salary_max")
+    if not (isinstance(low, (int, float)) or isinstance(high, (int, float))):
+        low, high = record.get("salary_min"), record.get("salary_max")
     salary = (
-        {"min": low, "max": high, "currency": "USD"}
+        {"min": low, "max": high, "currency": stated_salary_terms(details)[0]}
         if isinstance(low, (int, float)) or isinstance(high, (int, float))
         else None
     )

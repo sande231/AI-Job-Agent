@@ -98,6 +98,12 @@ from services import match_policy
 from services.posting_checks import description_quality
 from services.duplicates import service as duplicates
 from services.duplicates.service import existing_source_posting
+# Phase 4C: freshness, availability and per-source salary.
+from services import clock as app_clock
+from services import freshness as freshness_rules
+from services import salary as salary_rules
+from services.discovery.orchestrator import OBSERVED_IN
+from database import freshness as freshness_db
 from services.ats_detector import detect_ats_platform
 from services.apply_adapters import get_adapter_for_url
 
@@ -2070,6 +2076,14 @@ def get_discovered_jobs():
     for job in jobs:
         job["duplicates"] = opportunities.info(job["id"])
 
+    # Phase 4C: each posting's freshness (its own source's dates and
+    # availability) and its opportunity's (from every source, naming the
+    # one behind the statement). Worked out now; nothing is fetched.
+    fresh, opportunity_fresh = freshness_rules.freshness_for(saved, opportunities.members)
+    for job in jobs:
+        job["freshness"] = fresh.get(job["id"])
+        job["opportunity_freshness"] = opportunity_fresh.get(job["id"])
+
     return {
         "message": "Discovered jobs retrieved successfully",
         "total_jobs": len(jobs),
@@ -2109,7 +2123,18 @@ def get_discovered_job(job_id: int):
     described["application"] = application_link(job_id, described["local_match"].get("guidance"))
     # Phase 4B: the other sources of this opportunity and possible
     # duplicates, with plain reasons. The match above is this posting's own.
-    described["duplicates"] = duplicates.duplicate_detail(duplicates.current_opportunities(), job_id)
+    opportunities = duplicates.current_opportunities()
+    described["duplicates"] = duplicates.duplicate_detail(opportunities, job_id)
+
+    # Phase 4C: freshness as in the list, and the salary every source of
+    # the opportunity states (kept apart; a difference is named).
+    members = [row for row in (get_discovered_job_by_id(member) for member in opportunities.members(job_id)) if row]
+    if not any(row["id"] == job_id for row in members):
+        members.append(get_discovered_job_by_id(job_id))
+    fresh, opportunity_fresh = freshness_rules.freshness_for(members, opportunities.members)
+    described["freshness"] = fresh.get(job_id)
+    described["opportunity_freshness"] = opportunity_fresh.get(job_id)
+    described["salary"] = salary_rules.salary_view(next(row for row in members if row["id"] == job_id), members)
 
     return {
         "job": described,
@@ -3215,6 +3240,7 @@ def live_discover_and_save_jobs():
 
     saved_ids = []
     skipped_jobs = []
+    observations = []   # Phase 4C: (saved job id, posting) returned by this run
 
     # Phase 4B: one read connection for every lookup of this run.
     with lookup_connection() as lookup:
@@ -3248,14 +3274,22 @@ def live_discover_and_save_jobs():
                         "so the saved analysis may be outdated"
                     )
 
+                observations.append((existing_job["id"], job))
                 skipped_jobs.append({
-                    **job,
+                    **{key: value for key, value in job.items() if key != OBSERVED_IN},
                     "id": existing_job["id"],
                     "reason": reason,
                 })
                 continue
 
             saved_ids.append(save_found_job(job))
+            observations.append((saved_ids[-1], job))
+
+    # Phase 4C: what this run observed - its searches (complete or not,
+    # exhaustive or not) and every posting it returned - for availability
+    # evidence. Only here: a run that ended in an error never reaches this
+    # line, and a preview never records anything.
+    freshness_db.record_run(report.get("search_records") or [], observations, app_clock.utc_iso())
 
     saved_jobs = saved_with_local_matches(saved_ids, context)
     summary = discovery_run_summary(report, len(jobs), saved_ids, skipped_jobs)

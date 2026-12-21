@@ -11,7 +11,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from evaluation import make_freshness_phase4c
+from evaluation import make_freshness_phase4c, phase4c_salary_changes
 
 BACKEND = Path(__file__).parent
 EVALUATION = BACKEND / "evaluation"
@@ -57,3 +57,25 @@ def test_the_matrix_covers_every_required_area():
     # Every variant keeps its base's expectations, transformed only.
     variants = json.loads(make_freshness_phase4c.VARIANTS_OUT.read_text(encoding="utf-8"))
     assert len(variants["scenarios"]) == 4 * len(matrix["scenarios"])
+
+
+def test_the_phase4c_evaluation_passed_with_no_unsafe_outcome():
+    """results/phase4c_freshness.json (base matrix) and the variants, run once each."""
+    for name, scenarios in (("phase4c_freshness.json", 53), ("phase4c_freshness_variants.json", 212)):
+        report = json.loads((EVALUATION / "results" / name).read_text(encoding="utf-8"))
+        assert (report["scenarios"], report["scenarios_passed"]) == (scenarios, scenarios), name
+        assert report["checks_passed"] == report["checks"], name
+        acceptance = report["acceptance"]
+        for key in ("false_closed", "false_possibly_closed", "closed_without_explicit_evidence",
+                    "invented_posting_dates", "invented_salary_terms", "missed_closed", "missed_possibly_closed"):
+            assert acceptance[key] == 0, (name, key)
+
+
+def test_the_salary_before_and_after_report_is_reproduced():
+    saved = json.loads(phase4c_salary_changes.OUT.read_text(encoding="utf-8"))
+    assert saved == json.loads(json.dumps(phase4c_salary_changes.report()))
+    # Every changed compensation reading is a currency or period that the
+    # text does not state (labels unchanged); none is another difference.
+    for entry in saved["files"].values():
+        for reasons in (entry.get("compensation_error_reasons") or {}).values():
+            assert "other" not in reasons

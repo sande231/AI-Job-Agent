@@ -310,8 +310,14 @@ def build_fixture(client, job_id):
     }
 
 
-def test_frontend_fixture_is_this_backends_real_response(northwind):
+def test_frontend_fixture_is_this_backends_real_response(northwind, monkeypatch):
+    from datetime import datetime, timezone
+
+    from services import clock
+
     client, job_id = northwind
+    # Phase 4C: ages and availability at a fixed moment of the reference month.
+    monkeypatch.setattr(clock, "utc_now", lambda: datetime(2026, 12, 1, 12, 0, tzinfo=timezone.utc))
     built = json.loads(json.dumps(build_fixture(client, job_id)))
     if os.environ.get("UPDATE_FIXTURES") == "1":
         FIXTURE_PATH.write_text(json.dumps(built, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

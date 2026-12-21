@@ -172,9 +172,10 @@ def test_salary_shows_only_stated_terms(keys, student, monkeypatch):
     for job in with_salary:
         assert job["posting_facts"]["salary"]["currency"] is None
         assert job["posting_facts"]["salary"]["period"] is None
-        # The Phase 3 function itself is unchanged (its value is recorded
-        # by the frozen matching baseline).
-        assert posting_facts(job)["salary"]["currency"] == "USD"
+        # Phase 4C: the Phase 3 function no longer assumes US dollars
+        # either (before: "USD", recorded by the matching baseline, whose
+        # current results were regenerated; the old ones are kept).
+        assert posting_facts(job)["salary"]["currency"] is None
 
 
 def test_a_stated_currency_and_period_are_shown():
@@ -192,12 +193,14 @@ def test_requirements_mark_what_the_job_board_did_not_state():
 
     details = {"salary_min": 150000, "salary_max": 175000}
     salary = job_requirements.extract_requirements("Backend Engineer", "Build services in Go.", details)["salary"]
-    assert (salary["currency"], salary["period"]) == ("USD", "year")      # Phase 3C values, scored as before
-    assert salary["assumed"] == ["currency", "period"]
+    # Phase 4C: the job board states neither, so neither is given (before:
+    # "USD" and "year", marked assumed).
+    assert (salary["currency"], salary["period"]) == (None, None)
+    assert salary["assumed"] == []
     understood = job_understanding.understand_posting("Backend Engineer", "Build services in Go.", details)
     pay = [item for item in understood["compensation"] if item["source"] == "job_board"]
-    assert pay and pay[0]["assumed"] == ["currency", "period"]
+    assert pay and (pay[0]["currency"], pay[0]["period"], pay[0]["assumed"]) == (None, None, [])
     stated = job_requirements.extract_requirements("Intern", "Pay: $25 per hour.", {})["salary"]
-    assert stated["period"] == "hour" and stated["assumed"] == ["currency"]
+    assert stated["period"] == "hour" and stated["currency"] is None and stated["symbol"] == "$"
     stated = job_requirements.extract_requirements("Intern", "Pay: USD 60,000 per year.", {})["salary"]
     assert stated is None or stated["assumed"] == []

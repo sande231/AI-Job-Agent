@@ -1,8 +1,8 @@
 {
- "_about": "Output of backend extract_requirements (rules 3c1.2) for a synthetic posting, used as UI test input. Regenerate if the response shape changes.",
+ "_about": "Output of backend extract_requirements (rules 4c.1) for a synthetic posting, used as UI test input. Regenerate if the response shape changes.",
  "posting": "About Example Harbor Analytics\nWe help clinics plan staff schedules. Our stack also includes AWS.\nWhat you'll do:\n- Build data pipelines with Airflow and dbt\n- Model data in Snowflake\nRequirements:\n- 3+ years of experience with Python and SQL\n- Experience with Spark or Databricks\n- Bachelor's degree in computer science or equivalent experience\nNice to have:\n- Kafka\nWe don't use Angular.\nFull-time. Hybrid: two days a week in our Baltimore office.\nRemote work is not available; must reside in Maryland.\nSalary: $115,000–$135,000 per year, plus a $5,000 signing bonus.\nApplicants must be authorized to work in the United States. We cannot sponsor visas now or in the future.\nVisa sponsorship is available for exceptional candidates.\nTags: Python Java React AWS Docker Kubernetes",
  "requirements": {
-  "version": "3c1.2",
+  "version": "4c.1",
   "skills": {
    "required": [
     {
@@ -86,9 +86,11 @@
    "min": 115000,
    "max": 135000,
    "period": "year",
-   "currency": "USD",
+   "currency": null,
+   "symbol": "$",
    "source": "description",
-   "quote": "Salary: $115,000–$135,000 per year, plus a $5,000 signing bonus."
+   "quote": "Salary: $115,000–$135,000 per year, plus a $5,000 signing bonus.",
+   "assumed": []
   },
   "eligibility": {
    "sponsorship": "conflicting",
@@ -161,7 +163,7 @@
     }
    }
   ],
-  "rules_version": "3c1.2",
+  "rules_version": "4c.1",
   "truncated": false,
   "skill_classes": {
    "required": [
@@ -468,9 +470,11 @@
     "min": 115000,
     "max": 135000,
     "period": "year",
-    "currency": "USD",
+    "currency": null,
+    "symbol": "$",
     "location": null,
     "source": "description",
+    "assumed": [],
     "evidence": {
      "quote": "$115,000–$135,000 per year",
      "start": 513,

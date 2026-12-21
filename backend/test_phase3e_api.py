@@ -424,6 +424,13 @@ FIXTURE_JOBS = [
 
 def build_frontend_fixture(client, monkeypatch):
     import main
+    from datetime import datetime, timezone
+
+    from services import clock
+
+    # Phase 4C: posting ages and availability are worked out at the app's
+    # clock; the fixture is built at a fixed moment of its reference month.
+    monkeypatch.setattr(clock, "utc_now", lambda: datetime(2026, 12, 1, 12, 0, tzinfo=timezone.utc))
 
     monkeypatch.setattr(main, "local_candidate",
                         lambda profile=None: job_matching.candidate_for(

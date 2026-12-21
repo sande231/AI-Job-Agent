@@ -267,7 +267,7 @@ function educationRow(education, add) {
   add("degree", "Education", value ? value.charAt(0).toUpperCase() + value.slice(1) : "", list(education.evidence)[0]);
 }
 
-const PERIODS = { hour: " per hour", week: " per week", month: " per month", year: " per year", total: " in total" };
+const PERIODS = { hour: " per hour", day: " per day", week: " per week", month: " per month", year: " per year", total: " in total" };
 
 // One pay statement as the posting gives it. No conversion; a currency the
 // posting does not make clear is not guessed.
@@ -278,10 +278,13 @@ export function payText(item) {
   const high = isNumber(item.max) ? item.max : null;
   if (low === null && high === null) return "";
   const digits = [low, high].some((value) => value !== null && !Number.isInteger(value)) ? 2 : 0;
+  // Phase 4C: a sign written without a currency code ("$", used by several
+  // currencies) is shown as written; the currency is still "not stated".
+  const symbol = !item.currency && typeof item.symbol === "string" && item.symbol.length <= 4 ? item.symbol : "";
   const format = (value) =>
     item.currency
       ? money(value, item.currency, digits)
-      : new Intl.NumberFormat("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
+      : symbol + new Intl.NumberFormat("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
   const range = low !== null && high !== null && low !== high ? `${format(low)} – ${format(high)}` : format(low ?? high);
   const kind = item.kind === "stipend" ? " stipend" : "";
   const where = text(item.location) ? `${text(item.location)}: ` : "";

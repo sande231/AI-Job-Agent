@@ -77,6 +77,31 @@ def iso_datetime(value):
     return moment.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
 
 
+def stated_text(value, max_chars=64):
+    """Phase 4C: a short stated value (a date as written) kept as sent, else None."""
+    if not isinstance(value, str):
+        return None
+    text, clipped = clean_text(value.strip(), max_chars)
+    return None if clipped or not text else text
+
+
+# Phase 4C: a source's own statement that a posting is open or closed.
+_OPEN_WORDS = {"open", "active", "accepting applications", "published"}
+_CLOSED_WORDS = {"closed", "expired", "filled", "inactive", "archived", "no longer accepting applications"}
+
+
+def stated_status(value):
+    """"open" / "closed" when the source says so in its status field, else None (never guessed)."""
+    if not isinstance(value, str):
+        return None
+    text = " ".join(value.lower().split())
+    if text in _OPEN_WORDS:
+        return "open"
+    if text in _CLOSED_WORDS:
+        return "closed"
+    return None
+
+
 def positive_number(value):
     """A positive amount, or None (text that is not a number, zero, negative)."""
     if isinstance(value, bool):

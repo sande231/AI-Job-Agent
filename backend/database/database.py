@@ -1332,6 +1332,10 @@ def create_discovered_jobs_table():
     migrate_discovered_job_identity()
     create_duplicate_decision_tables()
 
+    # Phase 4C: the app's own search and observation records (additive).
+    from database.freshness import create_freshness_tables
+    create_freshness_tables()
+
 
 # ---------------------------------------------------------------------------
 # Phase 4B: identity columns (indexed duplicate lookups) and the person's
@@ -2017,6 +2021,7 @@ def remove_discovered_job(job_id):
     try:
         connection.execute("BEGIN IMMEDIATE")
         connection.execute("DELETE FROM duplicate_pair_decisions WHERE job_a = ? OR job_b = ?", (job_id, job_id))
+        connection.execute("DELETE FROM posting_observations WHERE discovered_job_id = ?", (job_id,))
         cursor = connection.execute("DELETE FROM discovered_jobs WHERE id = ?", (job_id,))
         connection.commit()
         return cursor.rowcount == 1
