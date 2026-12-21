@@ -231,6 +231,20 @@ test("4C.1: first found before the current posting date - a short note that clai
     assert.equal(foundBeforePosted(sameDay), false);
     assert.equal(foundBeforePosted(before), false);
     assert.equal(foundBeforePosted(freshnessOf({ freshness: freshness({ posted: posted("2026-12-19"), first_seen_at: null }) })), false);
+    // A stated time with its zone: found before it in the reader's calendar.
+    assert.equal(foundBeforePosted(freshnessOf({ freshness: freshness({ posted: posted("2026-12-19", "datetime", "2026-12-19T08:00:00Z"), first_seen_at: "2026-12-18T15:00:00Z" }) })), true);
+  } finally {
+    delete process.env.TZ;
+  }
+  // A date alone: found late on Nov 10 in the Americas is Nov 11 in UTC - not before a posting dated Nov 11.
+  const edge = freshnessOf({ freshness: freshness({ posted: posted("2026-11-11"), first_seen_at: "2026-11-11T02:00:00Z" }) });
+  const dayBefore = freshnessOf({ freshness: freshness({ posted: posted("2026-11-11"), first_seen_at: "2026-11-10T20:00:00Z" }) });
+  inEveryZone((zone) => {
+    assert.equal(foundBeforePosted(edge), false, zone);
+    assert.equal(foundBeforePosted(dayBefore), !["Asia/Kathmandu", "Pacific/Kiritimati"].includes(zone), zone);   // already Nov 11 there
+  });
+  process.env.TZ = "UTC";
+  try {
     const Details = await compileComponent(here("components/discover/FreshnessDetails.jsx"));
     assert.match(text(renderToHtml(Details, { freshness: later })), new RegExp(REPOST_NOTE.replace(/[.()]/g, "\\$&")));
     assert.doesNotMatch(text(renderToHtml(Details, { freshness: before })), /first found before/);

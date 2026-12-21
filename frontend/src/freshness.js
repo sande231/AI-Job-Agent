@@ -202,11 +202,15 @@ export const REPOST_NOTE =
   "This job was first found before its current posting date. The source may have updated or reposted it.";
 
 // First found on an earlier calendar day than the date the source now
-// states (both in the calendar they are shown in). Not proof of a repost.
+// states. A stated time with its zone is compared in the reader's calendar;
+// a date alone has no zone, so the day this app found it must be earlier
+// both in UTC and in the reader's calendar (found late on Nov 10 in New York
+// is Nov 11 in UTC: not before a posting dated Nov 11). Not proof of a repost.
 export function foundBeforePosted(fresh) {
   if (!fresh?.firstSeen || !fresh?.posted) return false;
   const posted = shownDayNumber(fresh.posted);
-  return posted !== null && localDayNumber(fresh.firstSeen) < posted;
+  if (posted === null || localDayNumber(fresh.firstSeen) >= posted) return false;
+  return Boolean(fresh.posted.moment) || Math.floor(fresh.firstSeen.getTime() / DAY_MS) < posted;
 }
 
 const by = (source) => (source ? ` (stated by ${source})` : " (stated by the source)");
