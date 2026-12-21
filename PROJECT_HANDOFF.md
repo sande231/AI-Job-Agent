@@ -1,8 +1,13 @@
 # AI Job Agent — Project Handoff
 
-> **Status (2026-12-20): Phase 4B is complete** on
-> `phase2-ui-redesign-sanitized`, in local commits that are not pushed.
-> It waits for the owner's review, and **Phase 4C has NOT started**.
+> **Status (2026-12-20): Phase 4C is in progress** (freshness,
+> availability, expiration information and salary accuracy), authorized
+> after the owner accepted Phase 4B. Phase 4D has NOT started.
+
+> Earlier status (2026-12-20): **Phase 4B is complete and accepted** by
+> the owner, and pushed with Phase 4A to `origin/phase2-ui-redesign`
+> (`c6ae6de`). The owner's decisions are in the "Phase 4B" section at the
+> end and in `docs/PHASE4B_DUPLICATE_DETECTION.md`, section 14.
 >
 > Phase 4B added duplicate detection across sources:
 > - one card per job with all its sources;
@@ -35,7 +40,7 @@
 > - `docs/PHASE4_FUTURE_PROVIDERS.md`
 >
 > **Branches (since 2026-12-19):**
-> - Work happens on `phase2-ui-redesign-sanitized`, which tracks `origin/phase2-ui-redesign` (pushed at `e961229`).
+> - Work happens on `phase2-ui-redesign-sanitized`, which tracks `origin/phase2-ui-redesign` (pushed at `e961229`, then at `c6ae6de` with Phases 4A and 4B).
 > - The repository's `user.email` is the GitHub noreply address.
 > - The original local branch `phase2-ui-redesign` (`3737077`) keeps the university address and must **never be pushed**.
 > - Older sections cite commits by their original hashes. `docs/SANITIZED_COMMIT_MAP.md` gives the sanitized hash of each one.
@@ -4180,11 +4185,35 @@ Checks at the end:
   - a cold list read costs about 14% more (grouping);
   - a Phase 3 matching-cache cliff above about 8,000 saved jobs predates 4B and is left for Phase 4F.
 
-Decisions waiting for the owner: see section 29 of
-`~/AI-Job-Agent-review/PHASE4B_FINAL_REPORT.txt` (recall below target, the
-review load, same-provider postings with different ids, a remove-source
-control, the description salary reading, the trends identity, the 4A
-gallery print CSS).
+**Accepted by the owner on 2026-12-20** and pushed to
+`origin/phase2-ui-redesign` (`e961229..c6ae6de`, a fast-forward, after a
+privacy scan of all 16 outgoing commits). The report's review-coverage
+wording was corrected at acceptance: 73 of the 75 missed held-out pairs
+are shown as possible duplicates, and 2 are not (coverage 310/312; the
+calculation is in `docs/PHASE4B_DUPLICATE_DETECTION.md`, section 3).
 
-**Phase 4C has not started.** It needs the owner's review of the Phase 4B
-report and approval.
+Owner decisions at acceptance:
+
+1. **Automatic grouping stays enabled** with the current conservative
+   rules (held-out recall 0.76 against a 0.85 target, precision 0.992).
+2. **The possible-duplicate review load is accepted temporarily** and is
+   a known limitation (about 38% of hard distinct pairs are shown as
+   possible). The automatic grouping thresholds are **not** to be
+   loosened to reduce it.
+3. **Same provider, different job ids**, otherwise similar information:
+   both postings are kept (shown as possible duplicates), as implemented.
+4. **Remove-source control: deferred** until it can include clear
+   confirmation and undo safeguards. Today `database.remove_discovered_job`
+   exists, with no UI control.
+5. **Salary: the unsupported "a dollar amount over 1,000 is an annual
+   salary" assumption is to be removed in Phase 4C.** The original frozen
+   evaluations are preserved, and changed results are reported
+   separately.
+6. **Trends keep their current behaviour** (the posting identity ignores
+   location). Location-aware counting is future work.
+7. **The improved Phase 4A gallery print layout is kept**, with its
+   original backup (`gallery.before-print-css.html`).
+8. **Stated salary amounts from all supported providers are to be
+   stored in Phase 4C** (the Phase 4A gap in section 13).
+
+Phase 4C was then authorized (next section).

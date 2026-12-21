@@ -1,8 +1,8 @@
 # Phase 4B: duplicate detection, opportunity grouping and source preservation
 
-Status (2026-12-20): implemented on `phase2-ui-redesign-sanitized` in
-local commits (not pushed), waiting for the owner's review. Phase 4C has
-not started.
+Status (2026-12-20): implemented on `phase2-ui-redesign-sanitized`,
+**accepted by the owner** with the decisions in section 14, and pushed to
+`origin/phase2-ui-redesign` (`c6ae6de`).
 
 Everything here runs locally: no AI, no provider request and no link is
 visited. All data used to build and measure it is synthetic.
@@ -70,13 +70,28 @@ and the held-out set was run **once**:
 | Precision (95% Wilson) | 0.991 [0.969, 0.998] | **0.992 [0.970, 0.998]** |
 | Recall | 0.739 [0.688, 0.785] | **0.760 [0.709, 0.804]** |
 | F1 | 0.847 | 0.860 |
-| Review coverage (duplicates confirmed or shown as possible) | 0.987 | 0.994 |
+| Review coverage (duplicates confirmed or shown as possible; see below) | 0.987 | 0.994 |
 | TP / FP / FN | 227 / 2 / 80 | 237 / 2 / 75 |
 | Without ambiguous pairs: precision / recall | 1.000 / 0.832 | 1.000 / 0.856 |
 | Distinct pairs shown as possible (review load) | 1,303 of 3,508 (37%) | 1,295 of 3,345 (39%) |
 | Groups across conflicting requisitions | 0 | 0 |
 | Groups joining sample and live | 0 | 0 |
 | Candidate recall (duplicate pairs compared at all) | 0.987 | 0.984 |
+
+**How review coverage is calculated** (`confusion()` in
+`evaluation/phase4b_duplicates.py`; policy section 8). Each labelled pair
+gets its *final* outcome from the groups: "confirmed" when both postings
+end in the same group, "possible" when their two groups are linked as
+possible duplicates, otherwise "distinct". This is not the pair's own
+classification: a group conflict can turn a confirmed pair into a possible
+link, and two postings never compared with each other can still be grouped
+or linked through other postings of their groups. Review coverage is the
+share of duplicate-labelled pairs whose outcome is confirmed or possible.
+Held-out: (237 grouped + 73 possible) / 312 = 0.9936. Of the 75 missed
+pairs, 55 were classified possible, 17 confirmed but kept apart by a group
+conflict (all 17 shown as possible) and 3 never compared (1 still shown as
+possible through its groups; 2 agency listings not shown at all, the only
+uncovered pairs). Dev: (227 + 76) / 307 = 0.987.
 
 **Gate:** automatic grouping is enabled because held-out precision is at
 least 0.99 and both safety counts are zero. **The recall target (0.85)
@@ -320,20 +335,53 @@ What changed and why:
   synthetic.
 - Recall is 0.76: many true duplicates are left as "possible" for the
   person. About 38% of hard distinct pairs are shown as possible, which
-  is a real review load in a large saved list.
+  is a real review load in a large saved list. **Known limitation,
+  accepted temporarily by the owner (decision 2); the automatic grouping
+  thresholds must not be loosened to reduce it.**
 - Groups are computed in memory over all saved postings, then reused
   while their inputs are unchanged. A computation from scratch takes about
   1.9 s at 20,000 postings (section 12). Paging and server-side filtering
   remain Phase 4F.
-- No delete-source control in the UI.
+- No delete-source control in the UI (deferred by the owner until it can
+  include clear confirmation and undo safeguards, decision 4).
 - Retry-After waits live in memory and are forgotten on restart (no
   request is sent automatically either way).
 - Only Adzuna is a live provider today, so cross-provider copies arise
   only from future providers or manual entries.
-- Found in the browser review, left for Phase 4C (it predates 4B):
+- Found in the browser review, approved for Phase 4C (decision 8; it predates 4B):
   `JobPosting.source_record()` keeps a provider's stated salary currency
   and period but not the amounts. Only Adzuna's amounts reach the saved
   job (through its own `source_values`), so another provider's stated
   salary is not displayed yet.
 - A grouping cache entry is the last computation only: in a server with
   several worker processes, each keeps its own.
+
+## 14. Owner decisions at acceptance (2026-12-20)
+
+Phase 4B was accepted with these decisions:
+
+1. **Automatic grouping stays enabled** with the current conservative
+   rules (held-out recall 0.76 against a 0.85 target, precision 0.992).
+2. **The possible-duplicate review load is accepted temporarily** and is
+   a known limitation (about 38% of hard distinct pairs are shown as
+   possible). The automatic grouping thresholds are **not** to be
+   loosened to reduce it.
+3. **Same provider, different job ids**, otherwise similar information:
+   both postings are kept (shown as possible duplicates), as implemented.
+4. **Remove-source control: deferred** until it can include clear
+   confirmation and undo safeguards. Today `database.remove_discovered_job`
+   exists, with no UI control.
+5. **Salary: the unsupported "a dollar amount over 1,000 is an annual
+   salary" assumption is to be removed in Phase 4C.** The original frozen
+   evaluations are preserved, and changed results are reported
+   separately.
+6. **Trends keep their current behaviour** (the posting identity ignores
+   location). Location-aware counting is future work.
+7. **The improved Phase 4A gallery print layout is kept**, with its
+   original backup (`gallery.before-print-css.html`).
+8. **Stated salary amounts from all supported providers are to be
+   stored in Phase 4C** (the Phase 4A gap in section 13).
+
+The final report (`~/AI-Job-Agent-review/PHASE4B_FINAL_REPORT.txt`,
+section 29 and its addenda) records the same decisions, the review
+coverage reconciliation and the push.
