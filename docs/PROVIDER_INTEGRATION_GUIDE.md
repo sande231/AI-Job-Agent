@@ -77,6 +77,11 @@ Rules for each method:
   - Fill `application_url` when the provider gives the employer's own posting link. It is compared as text and never visited.
   - Give a stable `provider_job_id`: a repeat of the same id from the same provider is skipped, while a different id is kept as another posting.
   - On HTTP 429 or 503, pass the `Retry-After` header to `failure_for_http_status(status, name, retry_after)` (parsed with `errors.parse_retry_after`). The orchestrator then sends nothing to the provider before that time. Never retry.
+- **Phase 4C, freshness and salary:**
+  - Fill `posted_at` (UTC) and `posted_text` (the value as written, through `validation.stated_text`) only from the provider's own posting-date field. Never use the retrieval time as a posting date.
+  - Fill `expires_at` / `expires_text` only from a documented closing or expiry field, and `stated_status` only through `validation.stated_status` (open/closed words). Anything else stays `None`, so availability stays unknown.
+  - Fill `salary_min`, `salary_max`, `salary_currency` and `salary_period` only when the provider states them, plus `salary_text` for its wording. Never infer a currency from "$" or a period from an amount, and never convert.
+  - Set `supports_pagination` and report `has_more` truthfully. A search counts as exhaustive (and can support "may be closed") only when the provider says no more pages exist, fewer results came back than were asked for, and nothing was cut.
 
 ## 3. Budgets
 

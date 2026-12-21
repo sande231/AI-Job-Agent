@@ -326,6 +326,23 @@ See `docs/PHASE4A_DISCOVERY_ARCHITECTURE.md`, section 8.
   - only http(s) links are offered to the person, opened in a new tab with `noopener noreferrer`.
 - **Provider waits:** a provider's `Retry-After` is kept in memory only (seconds, no answer text).
 
+## Freshness and availability (Phase 4C)
+
+- **Local records only:**
+  - `discovery_searches` keeps, per Find & Save search, its time, provider, outcome and a signature: the person's own search words, place and filters, already kept with saved jobs since Phase 2;
+  - `posting_observations` keeps which saved posting a search returned, and the dates and status the source stated.
+
+  Nothing about the person's profile, resume or applications is stored there.
+- **Never sent to the browser:**
+  - the search records and the internal `_observed_in` tags are removed before every response (tested);
+  - pages receive only the derived dates, availability and the sentence explaining them.
+- **No link is ever visited:**
+  - "may be closed" comes only from this app's own complete searches, and the page says the link was not checked;
+  - nothing runs in the background;
+  - a preview records nothing.
+- **Logs:** no search words, signatures or posting text are logged by Phase 4C code.
+- **Salary:** each source's stated salary is shown as stated. Nothing about the person (expected pay, for example) is used or stored.
+
 ## How Phase 2G checked this
 
 Checked with synthetic data, a fake AI and outbound network blocked:

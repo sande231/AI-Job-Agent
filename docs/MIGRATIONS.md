@@ -247,6 +247,27 @@ the end of Phase 3E. For every schema the test checks that:
     - foreign keys, removing a source, deleting an application.
 - **Removing a source:** `database.remove_discovered_job(id)` deletes that posting and the decisions that name it. It never deletes an application, which keeps its own copy of the job. There is no UI control for it yet.
 
+## Phase 4C: search and observation records (additive)
+
+- **No change to existing tables:** no column is added to `discovered_jobs`, and no existing row is changed.
+- **New tables** (`database/freshness.py`, created from `create_discovered_jobs_table()`):
+  - `discovery_searches`: one row per planned search of a Find & Save run (searched_at, provider, signature, status `complete`/`failed`/`not_tried`, exhaustive, received, page_size);
+  - `posting_observations`: one row per saved posting returned by a search (discovered_job_id with `ON DELETE CASCADE`, search_id, signature, observed_at, and the posting date, closing date and status as the source stated them then);
+  - indexes `idx_discovery_searches_signature` (signature, searched_at) and `idx_posting_observations_job` (discovered_job_id, observed_at).
+- **Nothing is backfilled:**
+  - a saved job from before Phase 4C has no observation until a search returns it again;
+  - its "first discovered" time comes only from its own `source_record.retrieved_at` (Phase 4A and later), read when needed, never copied;
+  - "last seen" stays unknown.
+- **Idempotent:** `CREATE ... IF NOT EXISTS` in one transaction; repeated starts change nothing.
+- **Removing a source:** `remove_discovered_job` also deletes that posting's observations (foreign keys are not enforced on every connection).
+- **Source record (JSON):**
+  - new postings also keep `salary_min`, `salary_max`, `salary_text`, `posted_text`, `expires_text` and `status`, when stated;
+  - older rows are read as they are.
+- **Tests:**
+  - `test_populated_migrations.py` adds the Phase 4B schema (`13_c6ae6de.sql`, 13 schemas);
+  - `test_phase4c_freshness.py` upgrades a populated Phase 4B database three times. Rows and applications are unchanged, and no observation or search is invented;
+  - the 4C matrix's migration scenarios start from the Phase 4B schema.
+
 ## Rules for new migrations
 
 - Add; don't change or remove. Never drop or rename a column that an

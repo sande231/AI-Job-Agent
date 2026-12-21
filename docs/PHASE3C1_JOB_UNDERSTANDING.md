@@ -446,3 +446,22 @@ reader.
 - The deprecated `POST /match-job` and
   `POST /applications/{id}/interview-prep` endpoints are kept, with their
   protections.
+
+## 9. Phase 4C update (rules 3c1.2 -> 4c.1)
+
+Phase 4C removed the readers' currency and period guesses:
+- "$" no longer means USD;
+- 1,000 or more, or "k", no longer means per year;
+- the job board's amounts get neither;
+- "per day" is now read.
+
+The frozen labels are unchanged:
+- the 3c1.2 current results are kept as `evaluation/results/phase3c1_results_rules_3c1_2.json` and `phase3c1_evaluation_rules_3c1_2.json`;
+- `phase3c1_results.json` and `phase3c1_evaluation.json` are regenerated.
+
+Every changed value is in `evaluation/results/phase4c_salary_changes.json`:
+- compensation scores fall (for example, held-out jobs 17/17 -> 1/17), only because the labels record USD/year for texts that do not state them;
+- no other field changed.
+
+See `docs/PHASE4C_FRESHNESS_AND_SALARY.md`, section 7.
+

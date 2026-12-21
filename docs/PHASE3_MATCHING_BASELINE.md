@@ -480,3 +480,12 @@ Changes against 3C:
   §6.
 - **Ranking with resume evidence** was tried offline only. The app's
   matching is unchanged.
+
+## Phase 4C note (2026-12-20)
+
+`phase3c1_results.json` was regenerated:
+- 4 values changed, all salary: J44's currency is no longer guessed as USD, and the Phase 3C requirements salary field reads 42/44 instead of 44/44 (J05 and J44 state no currency or period, which their labels assumed);
+- matching figures are unchanged;
+- the previous file is kept as `phase3c1_results_rules_3c1_2.json`;
+- the differences are listed in `evaluation/results/phase4c_salary_changes.json`.
+

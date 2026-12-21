@@ -439,6 +439,48 @@ Assertions changed in Phase 4B (none weakened; each change is an intended behavi
 - `frontend/src/phase3c.test.js`: `salaryText` without a currency shows the plain amount and says so.
 - Fixtures regenerated with `UPDATE_FIXTURES=1` (only new keys): `matching_3e.json`, `display_3g.json`, `discovery_4a.json`.
 
+## Phase 4C tests (freshness, availability, salary)
+
+- **Frozen first** (commit 5137a3d, before any rule):
+  - the policy `evaluation/ground_truth/phase4c_freshness_policy.md`;
+  - the matrix (53 scenarios, 65 checks) and its 212 metamorphic variants, from `evaluation/make_freshness_phase4c.py`;
+  - the API-level runner `evaluation/phase4c_freshness.py`;
+  - the 3c1.2 copies of the Phase 3C.1 current results;
+  - the Phase 4B schema.
+- **`backend/test_phase4c_evaluation.py` (5 tests):**
+  - pinned hashes; the generator reproduces the matrix; every required area is covered;
+  - the recorded runs passed with zero unsafe outcomes;
+  - the salary before/after report reproduces, and every changed reading is an unstated currency or period.
+- **`backend/test_phase4c_freshness.py` (26 tests):**
+  - stated dates keep their precision; non-dates are unknown;
+  - closing dates in time zones; age by UTC calendar day; the card order;
+  - a discovery date is never a posting date;
+  - an opportunity is closed only when every source is;
+  - search records:
+    - complete, failed, not tried, limited, cut by the run limit;
+    - waiting providers;
+    - signature normalization;
+    - two searches returning one posting;
+  - the browser never sees the search records or `_observed_in`;
+  - a run ending in an error records nothing; a preview changes nothing;
+  - removing a posting removes its observations;
+  - per-source salary and conflicts; currency and period never guessed;
+  - the Phase 4B upgrade without invented observations.
+- **`frontend/src/phase4c.test.js` (10 tests):**
+  - reading freshness; stated dates never move a day; a time with its zone is shown in the reader's zone (the tests pass at UTC-11, -5, +5:30 and +14);
+  - availability sentences (never "open", never a figure);
+  - the source's dates and the app's dates labelled apart; the opportunity sentence;
+  - filters off by default, with counts and chips;
+  - card chips only for older, may-be-closed and closed jobs; the details markup;
+  - salary statements and the named difference; a source's posting date said once.
+- **Evaluation:**
+  - `cd <temp folder> && JOB_AGENT_TESTING=1 PYTHONPATH=<backend> <backend>/venv/bin/python -m evaluation.phase4c_freshness --check`;
+  - `--variants` was run once and should not be run again to tune anything;
+  - `evaluation.phase4c_salary_changes --check` reproduces the before/after salary file.
+- **Benchmark:** `backend/evaluation/benchmark_phase4c.py`, comparing a `git archive` copy of c6ae6de with the current code at 100 to 20,000 postings.
+
+Assertions changed in Phase 4C: listed with their reasons in `docs/PHASE4C_FRESHNESS_AND_SALARY.md`, section 8, and commented in each test with the old value.
+
 ## Safety built into the backend tests
 
 `backend/conftest.py` makes every test safe to run on a machine that

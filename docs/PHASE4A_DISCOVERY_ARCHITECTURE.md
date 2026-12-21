@@ -348,6 +348,12 @@ Reproduce:
 
 ## 11. Remaining limitations (carried into Phase 4B and later)
 
+**Update (Phase 4C):**
+- The currency/period assumption and the "no freshness tracking" gap are resolved.
+- Every provider's stated salary is kept in the source record, and `posting_facts` no longer says USD.
+- The orchestrator records every planned search and which searches returned each posting.
+- See `docs/PHASE4C_FRESHNESS_AND_SALARY.md`.
+
 - **Duplicates:**
   - across sources: only the exact rules (link, title/company/location, provider id), which is Phase 4B;
   - against saved jobs: still title/company/location or link (no provider-id lookup, and no unique index).
@@ -387,3 +393,18 @@ Phase 4B can build on what 4A provides:
 What 4B needs first:
 - a frozen, hand-labelled duplicate set and a written decision rule;
 - the decision on whether merging hides or only groups postings (proposal section 5).
+
+## 13. Phase 4C additions (2026-12-20)
+
+- **`JobPosting`:** adds `posted_text`, `expires_text`, `stated_status` and `salary_text` (stated values as written).
+- **`source_record()`:** adds `salary_min`, `salary_max`, `salary_text`, `posted_text`, `expires_text` and `status`. The matching fingerprint still excludes the source record.
+- **`ProviderOutcome.searches`:** one record per planned search, each with:
+  - its signature;
+  - its status (`complete`, `failed` or `not_tried`);
+  - `exhaustive`, `received` and the time.
+- **`DiscoveryResult`:**
+  - `search_records()`;
+  - `summary()["search_records"]`, which stays on the server.
+- **Find & Save jobs** carry `_observed_in`, the signatures that returned them. The endpoint stores it and strips it from every response.
+- **Times:** the orchestrator's times come from `services/clock.py`.
+

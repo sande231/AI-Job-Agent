@@ -6,7 +6,7 @@
 |---|---|
 | 4A | **Implemented and approved**; pushed to `origin/phase2-ui-redesign` with 4B. See `docs/PHASE4A_DISCOVERY_ARCHITECTURE.md`, `docs/PROVIDER_INTEGRATION_GUIDE.md` and `docs/PHASE4_FUTURE_PROVIDERS.md`. |
 | 4B | **Implemented and accepted** (2026-12-20), pushed (`c6ae6de`). Held-out precision 0.992, recall 0.760: the recall target of 0.85 was not met; automatic grouping stays enabled by the owner's decision. Merging only groups postings, never hides or deletes them. Decisions: `docs/PHASE4B_DUPLICATE_DETECTION.md`, section 14. |
-| 4C | **In progress** (authorized 2026-12-20): freshness, availability, expiration information and accurate salary handling. |
+| 4C | **Implemented, waiting for review** (2026-12-20): freshness from the source's stated dates, availability (closed only on explicit evidence; "may be closed" only after repeated complete searches), per-source stated salary. See `docs/PHASE4C_FRESHNESS_AND_SALARY.md`. A link check was not built: nothing visits job links. |
 | 4D-4F | **Not started.** Each step needs the owner's approval first. |
 
 The scope, the sources and every outside connection still need approval.

@@ -1,8 +1,11 @@
 # AI Job Agent — Project Handoff
 
-> **Status (2026-12-20): Phase 4C is in progress** (freshness,
-> availability, expiration information and salary accuracy), authorized
-> after the owner accepted Phase 4B. Phase 4D has NOT started.
+> **Status (2026-12-21): Phase 4C is implemented and waiting for the
+> owner's review** (freshness, availability, expiration information and
+> stated salary). The commits are local and NOT pushed. Phase 4D has NOT
+> started.
+> See the "Phase 4C" section at the end, `docs/PHASE4C_FRESHNESS_AND_SALARY.md`
+> and `~/AI-Job-Agent-review/PHASE4C_FINAL_REPORT.txt`.
 
 > Earlier status (2026-12-20): **Phase 4B is complete and accepted** by
 > the owner, and pushed with Phase 4A to `origin/phase2-ui-redesign`
@@ -4217,3 +4220,95 @@ Owner decisions at acceptance:
    stored in Phase 4C** (the Phase 4A gap in section 13).
 
 Phase 4C was then authorized (next section).
+
+## Phase 4C (2026-12-20): job freshness, availability and stated salary
+
+**Implemented; waiting for the owner's review.** The commits are local
+on `phase2-ui-redesign-sanitized` and are not pushed. Phase 4D has not
+started.
+
+**Full description:** `docs/PHASE4C_FRESHNESS_AND_SALARY.md`. The policy
+is `backend/evaluation/ground_truth/phase4c_freshness_policy.md`, frozen
+before any code.
+
+**What it does:**
+- **Age:** from the posting date the source states, never from the date
+  this app found the job.
+  - Cards say "Posted ...". A posting more than 30 UTC calendar days old
+    gets an "Older posting" chip.
+- **Availability, per source:**
+  - **Closed** only on a stated closing date that has passed (a
+    date-only date passes at noon UTC the next day), or on a stated
+    closed status.
+  - **May be closed** only after:
+    - more than 14 days unseen;
+    - 2 or more exhaustive, complete searches with the same signature,
+      on 2 UTC days, that no longer return it;
+    - no closing date ahead.
+  - **Recently observed:** seen in a search within 14 days.
+  - **Unknown** otherwise.
+  - These never change availability: failed, partial, rate-limited,
+    not-tried or limited searches, searches with different filters,
+    runs that end in an error, and previews.
+- **Opportunities (4B groups):** closed only when every source is. The
+  source behind the statement is named. Each source keeps its own dates.
+- **Salary:**
+  - every provider's stated amounts are kept, with their wording (the 4A
+    gap);
+  - "$" keeps its sign with no currency;
+  - no ">= 1,000 = per year" and no "k = per year";
+  - "per day" is read;
+  - nothing is converted;
+  - a salary difference across sources is named (periods, currencies,
+    amounts, terms stated by one source only).
+- **Nothing visits a job link, nothing runs in the background, and no
+  AI is used.**
+
+**Storage (additive):**
+- tables `discovery_searches` and `posting_observations`, written by
+  Find & Save in one transaction;
+- no column added, nothing backfilled. Old saved jobs have no "last
+  seen" until a search returns them again.
+
+**Clock:** every Phase 4C time comes from `services/clock.py`, so tests
+can set it.
+
+**Discover:**
+- one chip per card, only for older / may be closed / closed;
+- a "Dates and availability" section in the details;
+- each source's dates and salary in the sources list;
+- Posting date and Availability filters (off by default, with counts and
+  chips);
+- a time stated with a zone is shown in the reader's time zone, and a
+  date alone exactly as written.
+
+**Commits:**
+- `63af4cb`: 4B closure decisions;
+- `5137a3d`: freeze;
+- `b56474a`: backend;
+- `d4edccb`: Discover;
+- `24983a1`: shorter list rows and the benchmark;
+- `0c56ac7`: time zones in the UI;
+- `d4d0468`: each source's date said once;
+- the docs commit after these.
+
+**Checks:**
+- backend 2185 passed (the Phase 4B end was 2150);
+- frontend 533 passed (523);
+- lint clean; build without a size warning;
+- all 12 historical evaluations reproduce;
+- the Phase 4C matrix gives 53/53 scenarios and 65/65 checks, and the
+  212 variants (run once) 212/212, with zero false closures, invented
+  dates or invented salary terms;
+- real database unchanged (`ef8938cc34fe9533`).
+
+**Browser review:** offline, 6 widths, with before/after against 4B: 306
+of 306 checks and 113 page audits passed. Output:
+`~/AI-Job-Agent-review/phase4c-screenshots-2026-12-20-2329/`.
+
+**Benchmark:** `docs/PHASE4C_FRESHNESS_AND_SALARY.md`, section 9. The
+list response is 17% larger (warm list 5-16% slower), because each row
+carries its freshness. Other paths are within noise.
+
+**Decisions for the owner:** see the final report,
+`~/AI-Job-Agent-review/PHASE4C_FINAL_REPORT.txt`.
