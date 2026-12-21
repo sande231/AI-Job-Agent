@@ -473,32 +473,40 @@ test("page memory remembers values and restores scroll once the page is tall", (
 // ---------------------------------------------------------------- components
 
 test("list row shows the essentials, not the full breakdown", async () => {
-  const JobListItem = await compileComponent(here("components/discover/JobListItem.jsx"));
-  const now = new Date("2026-12-15T12:00:00Z");
-  const html = renderToHtml(JobListItem, { job: jobs()[0], selected: true, onSelect: noop, now });
+  // Phase 4C.1: "N days ago" counts the reader's calendar days, so this check is pinned to the zone its times were written for (UTC); phase4c1.test.js covers six zones.
+  const zone = process.env.TZ;
+  process.env.TZ = "UTC";
+  try {
+    const JobListItem = await compileComponent(here("components/discover/JobListItem.jsx"));
+    const now = new Date("2026-12-15T12:00:00Z");
+    const html = renderToHtml(JobListItem, { job: jobs()[0], selected: true, onSelect: noop, now });
 
-  assert.match(html, /aria-current="true"/);
-  assert.match(html, /Backend Platform Intern/);
-  assert.match(html, /Example Cloud/);
-  // Phase 4C: the age is the source's posting date, so it says "Posted" (was "5 days ago").
-  assert.match(html, /Baltimore, MD · Hybrid · Internship · Posted 5 days ago/);
-  assert.match(html, /84%/);
-  assert.match(html, /Discovered/);
-  // Phase 3F (item 9): technologies are quiet text, not badges.
-  assert.match(html, /<span class="sr-only">Technologies: <\/span>[^<]*/);
-  assert.equal((html.match(/job-row-tech"[^>]*>.*?<\/span>([^<]*)/)?.[1] || "").split(" · ").length, 3, "at most three skills");
-  assert.doesNotMatch(html, /job-row-tag"/);
-  assert.doesNotMatch(html, /Technical Skills|Score Breakdown/);
-  assert.doesNotMatch(html, /<img/, "initials only - no external logos");
+    assert.match(html, /aria-current="true"/);
+    assert.match(html, /Backend Platform Intern/);
+    assert.match(html, /Example Cloud/);
+    // Phase 4C: the age is the source's posting date, so it says "Posted" (was "5 days ago").
+    assert.match(html, /Baltimore, MD · Hybrid · Internship · Posted 5 days ago/);
+    assert.match(html, /84%/);
+    assert.match(html, /Discovered/);
+    // Phase 3F (item 9): technologies are quiet text, not badges.
+    assert.match(html, /<span class="sr-only">Technologies: <\/span>[^<]*/);
+    assert.equal((html.match(/job-row-tech"[^>]*>.*?<\/span>([^<]*)/)?.[1] || "").split(" · ").length, 3, "at most three skills");
+    assert.doesNotMatch(html, /job-row-tag"/);
+    assert.doesNotMatch(html, /Technical Skills|Score Breakdown/);
+    assert.doesNotMatch(html, /<img/, "initials only - no external logos");
 
-  const conflict = renderToHtml(JobListItem, { job: jobs()[2], selected: false, onSelect: noop, now });
-  assert.match(conflict, /Conflicts: Work arrangement/);
+    const conflict = renderToHtml(JobListItem, { job: jobs()[2], selected: false, onSelect: noop, now });
+    assert.match(conflict, /Conflicts: Work arrangement/);
 
-  const blank = renderToHtml(JobListItem, { job: jobs()[4], selected: false, onSelect: noop, now });
-  assert.match(blank, /Untitled position/);
-  assert.match(blank, /Company not provided/);
-  assert.match(blank, /Location not provided/);
-  assert.match(blank, /Not analyzed/);
+    const blank = renderToHtml(JobListItem, { job: jobs()[4], selected: false, onSelect: noop, now });
+    assert.match(blank, /Untitled position/);
+    assert.match(blank, /Company not provided/);
+    assert.match(blank, /Location not provided/);
+    assert.match(blank, /Not analyzed/);
+  } finally {
+    if (zone === undefined) delete process.env.TZ;
+    else process.env.TZ = zone;
+  }
 });
 
 test("skipped row shows its reason", async () => {

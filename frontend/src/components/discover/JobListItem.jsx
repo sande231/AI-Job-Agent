@@ -1,7 +1,7 @@
 import { AlertTriangle, CalendarClock, Copy, EyeOff, Filter, History, Info, Layers } from "lucide-react";
 
-import { cardFreshness, isSavedTab, postingAge, stateCategory } from "../../discovery";
-import { FRESHNESS_CHIPS, formatStated } from "../../freshness";
+import { cardFreshness, isSavedTab, stateCategory } from "../../discovery";
+import { FRESHNESS_CHIPS, postedPhrase } from "../../freshness";
 import { possibleText, sourcesText } from "../../duplicates";
 import { EXPERIENCE_CONFIRM_TEXT, excludedText, filteredText, matchSummaryText } from "../../localMatch";
 import StatusBadge from "../ui/StatusBadge";
@@ -34,10 +34,11 @@ function JobListItem({ job, selected, onSelect, onKeyDown, now }) {
   // a card shows a chip only for older, may-be-closed or closed jobs.
   const fresh = cardFreshness(job);
   const chip = fresh && !job.sample ? FRESHNESS_CHIPS[fresh.state] : null;
-  const ageText = postingAge(job.postedAt, now);
-  const age = fresh?.state === "older_posting" && job.freshness?.posted
-    ? `Posted ${formatStated(job.freshness.posted)}`
-    : ageText ? `Posted ${ageText.charAt(0).toLowerCase()}${ageText.slice(1)}` : "";
+  // Phase 4C.1: the same posting date as the chip and the filters (for
+  // several sources, the earliest any source states, naming that source),
+  // counted in the calendar the date is shown in; the date alone when the
+  // count would contradict the UTC rule behind the chip.
+  const age = postedPhrase(job.posting, now);
   const facts = [job.location || "Location not provided", ...job.extraArrangements, job.employment, age].filter(Boolean);
   const match = job.match;
   // Phase 3G: a local match shows the skills of yours that matched

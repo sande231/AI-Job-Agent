@@ -1,17 +1,19 @@
 import { useId } from "react";
 import { CalendarClock } from "lucide-react";
 
-import { availabilitySentence, freshnessRows, opportunitySentence } from "../../freshness";
+import { REPOST_NOTE, availabilitySentence, foundBeforePosted, freshnessRows, opportunitySentence } from "../../freshness";
 
 const TONES = { closed: "danger", possibly_closed: "warning", recently_observed: "success", unknown: "neutral" };
 
 // Phase 4C: the dates the source states and the dates this app recorded,
 // labelled apart, and one sentence saying what availability is based on.
 // Shown once, in the details (a card shows at most one short chip).
-function FreshnessDetails({ freshness, opportunity, sample = false }) {
+function FreshnessDetails({ freshness, opportunity, sample = false, now = new Date() }) {
   const titleId = useId();
   if (!freshness) return null;
-  const rows = freshnessRows(freshness, { sample });
+  const rows = freshnessRows(freshness, { sample, opportunity });
+  // Phase 4C.1: first found on an earlier day than the date the source now states.
+  const reposted = !sample && foundBeforePosted(freshness);
   const across = sample ? "" : opportunitySentence(opportunity);
   const tone = sample ? "neutral" : TONES[freshness.availability] || "neutral";
 
@@ -21,8 +23,9 @@ function FreshnessDetails({ freshness, opportunity, sample = false }) {
         <CalendarClock size={16} aria-hidden="true" />
         Dates and availability
       </h3>
-      <p className={`jd-freshness-status tone-${tone}`}>{availabilitySentence(freshness, { sample })}</p>
+      <p className={`jd-freshness-status tone-${tone}`}>{availabilitySentence(freshness, { sample, now })}</p>
       {across && <p className="jd-freshness-note">{across}</p>}
+      {reposted && <p className="jd-freshness-note">{REPOST_NOTE}</p>}
       <dl className="jd-freshness-dates">
         {rows.map((row) => (
           <div key={row.key} className="jd-freshness-row">

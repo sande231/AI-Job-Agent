@@ -20,11 +20,9 @@ import {
 
 import { analysisCaption, analysisNotice, checkNotes, eligibilityTopic } from "../../analysis";
 import {
-  formatDate,
   isSavedTab,
   salaryParts,
   matchCategory,
-  postingAge,
   sourceText,
   stateCategory,
   toListJob,
@@ -34,7 +32,7 @@ import Button from "../ui/Button";
 import { SkeletonBlock } from "../ui/LoadingSkeleton";
 import StatusBadge from "../ui/StatusBadge";
 import { postingRequirements, requirementsSummary } from "../../requirements";
-import { formatStated } from "../../freshness";
+import { formatStated, relativePosted } from "../../freshness";
 import { PHONE_QUERY, useMediaQuery } from "../../useMediaQuery";
 import AIInsights from "./AIInsights";
 import CompanyMark from "./CompanyMark";
@@ -154,7 +152,9 @@ function JobDetailsPanel({
   const category = isSaved ? stateCategory(item.state, item.score) : matchCategory(item.score);
   const complete = item.analysis === "complete";
   const salary = salaryParts(item.salary);
-  const age = postingAge(item.postedAt);
+  // Phase 4C.1: the same posting date and count as the job's card.
+  const postedNow = new Date();
+  const age = item.posting ? relativePosted(item.posting.value, item.posting.age, postedNow) : "";
   // Only in a single job's details response (GET /discovered-jobs/{id}).
   const requirements = postingRequirements(job?.requirements);
   // Phase 3E: the local match (no AI). The AI is optional and shown
@@ -203,11 +203,12 @@ function JobDetailsPanel({
                 {salary.amount} (stated by employer{salary.missing ? `; ${salary.missing} not stated` : ""})
               </Meta>
             )}
-            {item.postedAt && (
+            {item.posting && (
               <Meta icon={CalendarDays}>
-                Posted {item.freshness?.posted ? formatStated(item.freshness.posted) : formatDate(item.postedAt)}
+                Posted {formatStated(item.posting.value)}
                 {/* Phase 3G.1: phones show the date only (the age made this line wrap twice). */}
                 {age && !phone ? ` · ${age}` : ""}
+                {item.posting.otherSource && item.posting.source ? ` (earliest source: ${item.posting.source})` : ""}
               </Meta>
             )}
             {job?.source && <Meta icon={Info}>Source: {sourceText(job, item.tab)}</Meta>}
@@ -262,7 +263,7 @@ function JobDetailsPanel({
 
       {/* Phase 4C: the source's dates, this app's dates and availability. */}
       {isSaved && item.freshness && (!phone || !match || part === "overview") && (
-        <FreshnessDetails freshness={item.freshness} opportunity={item.opportunityFreshness} sample={item.sample} />
+        <FreshnessDetails freshness={item.freshness} opportunity={item.opportunityFreshness} sample={item.sample} now={postedNow} />
       )}
 
       {/* Phase 4B: the job's other sources and possible duplicates. */}

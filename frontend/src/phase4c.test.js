@@ -159,19 +159,27 @@ test("4C: a card follows its opportunity, not only its own source", () => {
 // ---------------------------------------------------------------- components
 
 test("4C: a card shows one chip only for older, may-be-closed and closed jobs, and says Posted", async () => {
-  const Row = await compileComponent(here("components/discover/JobListItem.jsx"));
-  const now = new Date("2026-12-20T12:00:00Z");
-  const render = (job) => text(renderToHtml(Row, { job: toListJob(job, "recommended"), selected: false, onSelect() {}, onKeyDown() {}, now }));
-  const seen = render(JOBS[0]);
-  assert.match(seen, /Posted 10 days ago/);
-  assert.doesNotMatch(seen, /Older posting|May be closed|Closed|Availability/);
-  const older = render(JOBS[1]);
-  assert.match(older, /Older posting/);
-  assert.match(older, /Posted Oct 1, 2026/);
-  assert.doesNotMatch(older, /Over a month ago/);
-  assert.match(render(JOBS[2]), /May be closed/);
-  assert.match(render(JOBS[3]), /Closed/);
-  assert.doesNotMatch(render(JOBS[4]), /unknown|Posted/i);   // nothing repeated for unknown availability
+  // Phase 4C.1: "N days ago" counts the reader's calendar days, so this check is pinned to the zone its times were written for (UTC); phase4c1.test.js covers six zones.
+  const zone = process.env.TZ;
+  process.env.TZ = "UTC";
+  try {
+    const Row = await compileComponent(here("components/discover/JobListItem.jsx"));
+    const now = new Date("2026-12-20T12:00:00Z");
+    const render = (job) => text(renderToHtml(Row, { job: toListJob(job, "recommended"), selected: false, onSelect() {}, onKeyDown() {}, now }));
+    const seen = render(JOBS[0]);
+    assert.match(seen, /Posted 10 days ago/);
+    assert.doesNotMatch(seen, /Older posting|May be closed|Closed|Availability/);
+    const older = render(JOBS[1]);
+    assert.match(older, /Older posting/);
+    assert.match(older, /Posted Oct 1, 2026/);
+    assert.doesNotMatch(older, /Over a month ago/);
+    assert.match(render(JOBS[2]), /May be closed/);
+    assert.match(render(JOBS[3]), /Closed/);
+    assert.doesNotMatch(render(JOBS[4]), /unknown|Posted/i);   // nothing repeated for unknown availability
+  } finally {
+    if (zone === undefined) delete process.env.TZ;
+    else process.env.TZ = zone;
+  }
 });
 
 test("4C: the details section labels dates apart and has accessible structure", async () => {

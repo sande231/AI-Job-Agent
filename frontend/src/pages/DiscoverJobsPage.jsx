@@ -126,7 +126,16 @@ function DiscoverJobsPage({ onNavigate = () => {}, onOpenInterviewPrep }) {
   // narrow screens (where the page summary is hidden).
   const [moved, setMoved] = useState({ key: "", text: "" });
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const [now] = useState(() => new Date());
+  // Phase 4C.1: cards count posting days from today; "today" moves at the
+  // reader's midnight (one timer, no network), so a page left open overnight
+  // agrees with the details again.
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const next = new Date(now);
+    next.setHours(24, 0, 1, 0);
+    const timer = setTimeout(() => setNow(new Date()), Math.max(1000, next.getTime() - Date.now()));
+    return () => clearTimeout(timer);
+  }, [now]);
 
   const listRef = useRef(null);
   const detailRef = useRef(null);

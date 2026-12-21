@@ -91,6 +91,11 @@ export function freshnessOf(raw) {
   };
 }
 
+function earliestOf(value) {
+  const posted = value && typeof value === "object" ? stated(value) : null;
+  return posted ? { ...posted, jobId: Number.isInteger(value.job_id) ? value.job_id : null } : null;
+}
+
 export function opportunityFreshnessOf(raw) {
   const value = raw?.opportunity_freshness;
   if (!value || typeof value !== "object" || !AVAILABILITY.has(value.availability)) return null;
@@ -102,7 +107,8 @@ export function opportunityFreshnessOf(raw) {
     supportedBySource: text(value.supported_by_source),
     sources: Number.isInteger(value.sources) ? value.sources : 1,
     byAvailability: value.by_availability && typeof value.by_availability === "object" ? value.by_availability : {},
-    earliestPosted: value.earliest_posted ? { date: calendarDate(value.earliest_posted.date), source: text(value.earliest_posted.source) } : null,
+    // Phase 4C.1: shown in the same calendar as every other stated date.
+    earliestPosted: earliestOf(value.earliest_posted),
   };
 }
 
@@ -127,6 +133,82 @@ export function formatStated(value, locale = "en-US") {
   return value.moment ? formatSeenDate(value.moment, locale) : formatStatedDate(value.date, locale);
 }
 
+// ---------------------------------------------------------------- Phase 4C.1: calendar days
+
+const DAY_MS = 86400000;
+export const OLDER_POSTING_DAYS = 30;
+export const RECENT_OBSERVATION_DAYS = 14;
+
+// A day number for the reader's calendar day of a moment (daylight saving
+// changes nothing: only the year, month and day are used).
+function localDayNumber(date) {
+  return Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / DAY_MS;
+}
+
+// The calendar day a stated date is shown on: a moment's day in the
+// reader's time zone, otherwise the date exactly as written.
+function shownDayNumber(value) {
+  if (value?.moment) return localDayNumber(value.moment);
+  return value?.date instanceof Date && !Number.isNaN(value.date.getTime()) ? Math.round(value.date.getTime() / DAY_MS) : null;
+}
+
+// Whole calendar days from a stated date to today, both in the calendar the
+// date is shown in. Null when there is no date.
+export function calendarDaysSince(value, now = new Date()) {
+  const day = shownDayNumber(value);
+  return day === null ? null : localDayNumber(now) - day;
+}
+
+// "today", "1 day ago", "12 days ago" - or "" when only the date should be
+// shown: in the future, more than 30 days, or when the reader's calendar
+// would contradict the frozen UTC rule ("age", in UTC calendar days) on
+// either side of the 30-day line. Without an age (a job saved before
+// Phase 4C) only the reader's calendar is used.
+export function relativePosted(value, age, now = new Date()) {
+  const days = calendarDaysSince(value, now);
+  if (days === null || days < 0 || days > OLDER_POSTING_DAYS) return "";
+  if (age && age !== "recent") return "";
+  if (days === 0) return "today";
+  return days === 1 ? "1 day ago" : `${days} days ago`;
+}
+
+// The posting date a card and the details header show: for a job with
+// several sources, the earliest date any source states (the date its chip
+// and the posting-date filters use), naming that source when it is not the
+// one shown; otherwise the posting's own.
+export function postingDateOf({ id = null, freshness = null, opportunity = null, legacy = null } = {}) {
+  const earliest = opportunity && opportunity.sources > 1 ? opportunity.earliestPosted : null;
+  if (earliest) {
+    return { value: earliest, source: earliest.source, otherSource: earliest.jobId !== null && earliest.jobId !== id, age: opportunity.age };
+  }
+  if (freshness?.posted) {
+    return { value: freshness.posted, source: freshness.posted.source, otherSource: false, age: (opportunity || freshness).age };
+  }
+  if (legacy instanceof Date && !Number.isNaN(legacy.getTime())) {
+    return { value: { date: legacy, moment: legacy, source: "" }, source: "", otherSource: false, age: null };
+  }
+  return null;
+}
+
+// "Posted 12 days ago", "Posted Oct 1, 2026 (earliest source: Board B)".
+export function postedPhrase(posting, now = new Date()) {
+  if (!posting) return "";
+  const when = relativePosted(posting.value, posting.age, now) || formatStated(posting.value);
+  if (!when) return "";
+  return `Posted ${when}${posting.otherSource && posting.source ? ` (earliest source: ${posting.source})` : ""}`;
+}
+
+export const REPOST_NOTE =
+  "This job was first found before its current posting date. The source may have updated or reposted it.";
+
+// First found on an earlier calendar day than the date the source now
+// states (both in the calendar they are shown in). Not proof of a repost.
+export function foundBeforePosted(fresh) {
+  if (!fresh?.firstSeen || !fresh?.posted) return false;
+  const posted = shownDayNumber(fresh.posted);
+  return posted !== null && localDayNumber(fresh.firstSeen) < posted;
+}
+
 const by = (source) => (source ? ` (stated by ${source})` : " (stated by the source)");
 
 function list(items) {
@@ -135,7 +217,7 @@ function list(items) {
 }
 
 // One sentence: what availability is based on. Never a promise that a job is open.
-export function availabilitySentence(fresh, { sample = false } = {}) {
+export function availabilitySentence(fresh, { sample = false, now = new Date() } = {}) {
   if (sample) return "Sample job: availability does not apply.";
   if (!fresh) return "";
   const e = fresh.evidence;
@@ -156,8 +238,11 @@ export function availabilitySentence(fresh, { sample = false } = {}) {
   if (fresh.availability === "recently_observed") {
     return `Seen in a search on ${formatSeenDate(fresh.lastSeen)}${fresh.source ? ` (${fresh.source})` : ""}.`;
   }
+  // Phase 4C.1: "over 14 days ago" only when the reader's calendar agrees
+  // with the rule (it counts elapsed time); otherwise the date alone.
+  const seenDaysAgo = fresh.lastSeen ? localDayNumber(now) - localDayNumber(fresh.lastSeen) : null;
   return fresh.lastSeen
-    ? `Availability unknown: last seen in a search on ${formatSeenDate(fresh.lastSeen)}, over 14 days ago.`
+    ? `Availability unknown: last seen in a search on ${formatSeenDate(fresh.lastSeen)}${seenDaysAgo > RECENT_OBSERVATION_DAYS ? ", over 14 days ago" : ""}.`
     : "Availability unknown: this app has not seen it in a search since it began recording searches.";
 }
 
@@ -180,18 +265,25 @@ export function opportunitySentence(opportunity) {
 }
 
 // Rows for the details: the source's dates and this app's dates, labelled apart.
-export function freshnessRows(fresh, { sample = false } = {}) {
+export function freshnessRows(fresh, { sample = false, opportunity = null } = {}) {
   if (!fresh) return [];
   const posted = fresh.posted
     ? `${formatStated(fresh.posted)}${by(fresh.posted.source)}${fresh.posted.inFuture ? " - a date in the future, shown as stated" : ""}`
     : "Not stated by the source";
+  // Phase 4C.1: a job with several sources shows the earliest date any
+  // source states (what its card, chip and filters use) and the shown
+  // source's own date, labelled apart.
+  const earliest = !sample && opportunity && opportunity.sources > 1 ? opportunity.earliestPosted : null;
+  const dated = earliest
+    ? [
+        { key: "earliest", label: "Earliest posting date (all sources)", value: `${formatStated(earliest)}${by(earliest.source)}` },
+        { key: "posted", label: "This source's posting date", value: posted },
+      ]
+    : [{ key: "posted", label: "Posted", value: posted }];
   const closes = fresh.closes
     ? `${formatStated(fresh.closes)}${by(fresh.closes.source)}${fresh.closes.passed ? " - passed" : ""}`
     : "Not stated by the source";
-  const rows = [
-    { key: "posted", label: "Posted", value: posted },
-    { key: "closes", label: "Closing date", value: closes },
-  ];
+  const rows = [...dated, { key: "closes", label: "Closing date", value: closes }];
   if (!sample) {
     rows.push(
       { key: "first", label: "First found by this app", value: fresh.firstSeen ? formatSeenDate(fresh.firstSeen) : "Not recorded (saved before this app recorded it)" },

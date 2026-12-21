@@ -4,7 +4,7 @@
 // file calls the backend, and nothing guesses: a fact the posting does
 // not state stays null and is shown as unknown.
 
-import { AVAILABILITY_FILTERS, POSTING_DATE_FILTERS, freshnessOf, opportunityFreshnessOf } from "./freshness.js";
+import { AVAILABILITY_FILTERS, POSTING_DATE_FILTERS, freshnessOf, opportunityFreshnessOf, postingDateOf } from "./freshness.js";
 import { duplicateInfo, runSummaryText } from "./duplicates.js";
 import { LABEL_ORDER, MATCH_LABELS, localMatchOf, localTabFor } from "./localMatch.js";
 import { fitItems } from "./preferences.js";
@@ -205,6 +205,7 @@ export function toListJob(raw, tab, index = 0) {
   const saved = isSavedTab(tab);
   const state = saved ? analysisState(raw) : null;
   const checks = raw?.analysis_checks && typeof raw.analysis_checks === "object" ? raw.analysis_checks : null;
+  const posting = postingOf(raw, facts);
 
   return {
     key: keyFor(raw, tab, index),
@@ -241,8 +242,11 @@ export function toListJob(raw, tab, index = 0) {
       (value) => ARRANGEMENTS.includes(value) && !text(raw?.location).toLowerCase().includes(value.toLowerCase())
     ),
     employment: EMPLOYMENT_TYPES.includes(facts.employment_type) ? facts.employment_type : null,
-    // Phase 4C: the date the source states (any provider), else the older reading.
-    postedAt: freshnessOf(raw)?.posted?.date || validDate(facts.posted_at),
+    // Phase 4C.1: the posting date a card shows (for several sources, the
+    // earliest any source states - what its chip and filters use), with
+    // postedAt (sorting) on the same date.
+    posting,
+    postedAt: posting ? posting.value.moment || posting.value.date : null,
     freshness: freshnessOf(raw),
     opportunityFreshness: opportunityFreshnessOf(raw),
     salary: facts.salary && typeof facts.salary === "object" ? facts.salary : null,
@@ -268,6 +272,10 @@ export function toListJob(raw, tab, index = 0) {
     sources: tab === "live" || tab === "skipped" ? 1 : duplicateInfo(raw).sources,
     possibleDuplicates: tab === "live" || tab === "skipped" ? 0 : duplicateInfo(raw).possible,
   };
+}
+
+function postingOf(raw, facts) {
+  return postingDateOf({ id: raw?.id ?? null, freshness: freshnessOf(raw), opportunity: opportunityFreshnessOf(raw), legacy: validDate(facts.posted_at) });
 }
 
 // Phase 4C: a card stands for its opportunity, so its freshness is the
