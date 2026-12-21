@@ -481,6 +481,20 @@ Assertions changed in Phase 4B (none weakened; each change is an intended behavi
 
 Assertions changed in Phase 4C: listed with their reasons in `docs/PHASE4C_FRESHNESS_AND_SALARY.md`, section 8, and commented in each test with the old value.
 
+## Phase 4C.1 tests (date consistency and grouped posting accuracy)
+
+- **`backend/test_phase4c1_dates.py` (2 tests):** an opportunity's earliest stated posting date keeps the date as its source wrote it (text and precision); a posting alone has no separate earliest date. The age rule is unchanged.
+- **`frontend/src/phase4c1.test.js` (9 tests).** Every time-zone test loops over UTC, America/New_York, America/Los_Angeles, Asia/Kathmandu, Pacific/Pago_Pago and Pacific/Kiritimati (Node applies a new `TZ` at once):
+  - a grouped job's card, chip, filters and "Newest" sort use the same earliest date, naming its source; when the shown source has it, no source is named;
+  - the details list the earliest date, the shown source's date, and this app's dates apart; the header says what the card says;
+  - card and header agree for the same posting in every zone; the count equals the calendar days in that zone (computed in the test with `Intl`, apart from the code);
+  - date-only values never move; the New York case from the review reads "Dec 6, 2026 · 14 days ago";
+  - midnight, daylight saving, month, leap-year and year boundaries;
+  - the 30-day line in both directions, and the 14-day line ("over 14 days ago" only when the reader's calendar agrees);
+  - the first-found note: its exact wording, and when it is and is not shown.
+- **Run the whole frontend suite in each zone:** `TZ=Pacific/Kiritimati npm test` (and so on). `documents.test.js` fails at UTC-11 and UTC+14 (known since Phase 4B; to be fixed in Phase 4D).
+- Two earlier card checks (`discover.test.js` "list row shows the essentials", `phase4c.test.js` "a card shows one chip") now run with `TZ=UTC`, the zone their times were written for. No assertion changed.
+
 ## Safety built into the backend tests
 
 `backend/conftest.py` makes every test safe to run on a machine that

@@ -1,11 +1,15 @@
 # AI Job Agent — Project Handoff
 
-> **Status (2026-12-21): Phase 4C is implemented and waiting for the
-> owner's review** (freshness, availability, expiration information and
-> stated salary). The commits are local and NOT pushed. Phase 4D has NOT
-> started.
-> See the "Phase 4C" section at the end, `docs/PHASE4C_FRESHNESS_AND_SALARY.md`
-> and `~/AI-Job-Agent-review/PHASE4C_FINAL_REPORT.txt`.
+> **Status (2026-12-21): Phase 4C is accepted by the owner, with the
+> Phase 4C.1 corrections** (date consistency and grouped posting
+> accuracy). The owner authorized pushing both together after
+> verification. Phase 4D has NOT started.
+> See the "Phase 4C" and "Phase 4C.1" sections at the end,
+> `docs/PHASE4C_FRESHNESS_AND_SALARY.md` (section 11 for 4C.1) and
+> `~/AI-Job-Agent-review/PHASE4C_FINAL_REPORT.txt`.
+
+> Earlier status (2026-12-21): Phase 4C implemented and waiting for the
+> owner's review.
 
 > Earlier status (2026-12-20): **Phase 4B is complete and accepted** by
 > the owner, and pushed with Phase 4A to `origin/phase2-ui-redesign`
@@ -4312,3 +4316,42 @@ carries its freshness. Other paths are within noise.
 
 **Decisions for the owner:** see the final report,
 `~/AI-Job-Agent-review/PHASE4C_FINAL_REPORT.txt`.
+
+## Phase 4C.1 (2026-12-21): date consistency and grouped posting accuracy
+
+**Why:** the owner's review of Phase 4C found two display errors.
+1. A grouped job's card and details showed the shown source's posting
+   date, while its chip and filters used the earliest date across
+   sources.
+2. "N days ago" was counted in UTC beside a date shown in the reader's
+   time zone.
+
+**What changed:** see `docs/PHASE4C_FRESHNESS_AND_SALARY.md`, section 11.
+- One posting date per job everywhere: for several sources, the earliest
+  any source states, naming that source.
+- The details list the earliest date, the shown source's date, and this
+  app's dates apart.
+- Day counts use the calendar the date is shown in. Only the date is
+  shown when the reader's calendar and the frozen UTC rule disagree
+  about the 30- or 14-day lines.
+- A short, non-committal note when a job was first found before its
+  current posting date.
+- The cards' "today" moves at the reader's midnight.
+- Backend: an additive `text` and `precision` on `earliest_posted`.
+
+**Unchanged:** the frozen policy, the thresholds, the UTC rules behind
+chips and filters, the Phase 4C matrix and every historical evaluation.
+
+**Owner decisions recorded at the Phase 4C review (2026-12-21):**
+1. A compact saved-job list representation is approved for future
+   implementation. Full freshness evidence stays in the details; the
+   contract amendment is to be documented and the gain benchmarked,
+   without weakening the frozen evaluation.
+2. The 14- and 30-day thresholds are kept.
+3. The original Phase 3C.1 salary labels stay frozen. A separate,
+   versioned salary evaluation for explicitly stated terms is approved.
+4. Observation pruning is deferred to Phase 4F.
+5. The time-zone-dependent `documents.test.js` is to be fixed in
+   Phase 4D.
+6. A safe GitHub push is approved after verification (Phase 4C together
+   with 4C.1).

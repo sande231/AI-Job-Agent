@@ -1,7 +1,9 @@
 # Phase 4C: job freshness, availability and stated salary
 
-Status: implemented on `phase2-ui-redesign-sanitized` (local commits,
-not pushed), waiting for the owner's review. Phase 4D has not started.
+Status: accepted by the owner (2026-12-21) after review, with the
+Phase 4C.1 corrections in section 11 (date consistency and grouped
+posting accuracy). Both are on `phase2-ui-redesign-sanitized`. Phase 4D
+has not started.
 
 Phase 4C answers three questions for every saved job, using only what a
 source states and what this app observed in its own searches:
@@ -187,7 +189,11 @@ Matching and ranking do not use salary. Their results are unchanged
   - nothing for unknown availability, so no warning repeats on every
     card;
   - the age reads "Posted …" (the source's date). An older posting shows
-    its date beside the chip.
+    its date beside the chip;
+  - Phase 4C.1: for a job with several sources, the date is the earliest
+    any source states (the date its chip and filters use), naming that
+    source when it is not the one shown. "N days ago" counts calendar days
+    in the calendar the date is shown in (section 11).
 - **Details, "Dates and availability":**
   - the posting and closing dates "stated by" the source. A time written
     with its zone is shown in the reader's time zone; a date alone, or a
@@ -272,6 +278,8 @@ period.
 | `test_phase3e_api.py`, `test_phase3g_display.py` | fixtures built at a fixed clock (2026-12-01 12:00 UTC, their reference month) | ages depend on the date |
 | frontend `phase3c1.test.js` | "$115,000 – $135,000 per year (currency not stated)" | "$" alone |
 | frontend `discover.test.js` | "Posted 5 days ago" | the age is the source's posting date |
+| frontend `discover.test.js` "list row shows the essentials", `phase4c.test.js` "a card shows one chip" (Phase 4C.1) | run with the time zone set to UTC; no assertion changed | their times were written for UTC, and "N days ago" now counts the reader's calendar days |
+| `test_phase4c_freshness.py` (Phase 4C.1) | none changed | `earliest_posted` gained two keys; the test reads `job_id` only |
 
 No test was removed, and no threshold or label was changed.
 
@@ -355,3 +363,134 @@ left for Phase 4F with pagination.
 - **This is not an independent evaluation:** one author wrote the
   policy, the matrix and the code.
 - **No real-device or screen-reader testing** was performed.
+
+## 11. Phase 4C.1: date consistency and grouped posting accuracy
+
+The owner's review found two genuine errors in how Discover showed
+posting dates. Both were display errors: the frozen policy, its
+thresholds, the stored dates and every evaluation result are unchanged.
+
+### What was wrong
+
+1. **Grouped jobs used two different dates.** The chip and the filters
+   used the opportunity's earliest stated date (correct: the frozen
+   rule). The card's "Posted …" and the details used the shown source's
+   own date. One job read "Posted Dec 9, 2026 · Older posting" and was
+   listed under "Posted over 30 days ago", while the details never
+   mentioned the Nov 11 date that made it older.
+2. **The count and the date were in different calendars.** Since the
+   Phase 4C time-zone fix, a stated time with its zone is shown in the
+   reader's time zone, but "N days ago" was still counted from the UTC
+   date. In New York at noon, a posting stated at 02:00 UTC on Dec 7 read
+   "Posted Dec 6, 2026 · 13 days ago"; Dec 6 to Dec 20 is 14 days.
+
+### What changed (Discover only)
+
+- **One posting date per job.** For several sources it is the earliest
+  any source states; otherwise the posting's own. Used by the card, the
+  details header, the chip, the filters and the "Newest" sort. When it
+  comes from a source other than the one shown, that source is named:
+  - the details header: "Posted Nov 11, 2026 (earliest source: Board B)";
+  - the card: "Posted Nov 11, 2026" on its facts line, and "Available
+    through 2 sources · earliest date from Board B" on its sources line.
+    The facts line is limited to two lines, which would cut the name off.
+- **Details, "Dates and availability", for several sources:**
+  - "Earliest posting date (all sources)", stated by …;
+  - "This source's posting date", stated by …;
+  - "First found by this app" and "Last seen in a search", as before.
+
+  Each source's own dates are kept and still listed in the sources list.
+- **Calendar days.** "N days ago" is the number of calendar days from the
+  date as shown to today, both in the same calendar: the reader's for a
+  stated time with its zone, the date as written for a date alone (never
+  moved between time zones). Daylight saving changes nothing, because
+  only calendar dates are compared.
+- **No conflicting count.** The UTC rule decides the chip and the
+  filters. Whenever the reader's calendar and the UTC rule fall on
+  different sides of the 30-day line, in either direction, only the date
+  is shown, without "N days ago". This also applies beyond 30 days, and
+  to a date in the future. Likewise, "over 14 days ago" in the
+  availability sentence is said only when the reader's calendar agrees.
+- **First found before the posting date.** When this app first found a
+  job on an earlier day than the date its source now states, the details
+  say: "This job was first found before its current posting date. The
+  source may have updated or reposted it." Nothing claims a repost.
+  - For a date alone, the day must be earlier both in UTC and in the
+    reader's calendar, since such a date has no zone.
+  - Sample jobs never show the note.
+- **Today moves at midnight.** The cards' "today" is refreshed at the
+  reader's midnight by one timer, with no network request.
+- **Backend (additive):** the opportunity's `earliest_posted` also
+  carries the date as its source wrote it (`text`, `precision`), so the
+  page can show it in the same calendar as every other stated date. The
+  date, source, job id and age are unchanged.
+
+### What did not change
+
+- The frozen policy (rules version 4c.1), the 14- and 30-day thresholds,
+  and the UTC age and availability rules behind the chips and filters.
+- The Phase 4C matrix (53/53 scenarios, 65/65 checks), the salary file,
+  and all 12 historical evaluations reproduce exactly.
+- Each source's stated dates; no date was changed or invented.
+
+### Tests
+
+- `backend/test_phase4c1_dates.py` (2 tests): the earliest date keeps
+  its written text and precision; a single posting has none.
+- `frontend/src/phase4c1.test.js` (9 tests). Every time-zone test runs
+  in UTC, America/New_York, America/Los_Angeles, Asia/Kathmandu,
+  Pacific/Pago_Pago and Pacific/Kiritimati. They cover:
+  - grouped card, chip, filters, sort and details;
+  - card and header agreement;
+  - date-only values;
+  - midnight, daylight saving (Nov 1, 2026 and Mar 14, 2027), month,
+    leap-year (Feb 29, 2028) and year boundaries;
+  - the 14- and 30-day lines in both directions;
+  - the first-found note.
+- The whole frontend suite was run in each of the six zones. The only
+  failure is the known `documents.test.js` one at UTC-11 and UTC+14,
+  left for Phase 4D.
+
+### Screenshot data (the second observation)
+
+The Phase 4C screenshots showed jobs "first found" weeks before their
+posting date. That came from the synthetic fixtures, not the app: the
+fake providers returned postings dated in December in runs whose clock
+was set to November. The Phase 4C.1 harness instead:
+- places every date relative to the run;
+- lets a provider return a posting only once its stated date has come;
+- adds one explicit repost scenario (first found 40 days ago with a date
+  42 days ago; today the source states 2 days ago).
+
+Only that scenario is first found before its posting date.
+
+### Browser review
+
+Offline, in headless Chrome, at 6 widths (1440, 1024, 820, 390, 320
+and 200% zoom). Time zones were emulated on desktop in all six zones
+above, and on phone in Pago Pago. Before and after were taken against
+a `git archive` copy of the Phase 4C commit on the same seeded data.
+
+- **Checks:** 485 of 485 passed, and 190 page audits found no issue.
+  No outbound connection was made.
+- **Counts:** in every zone, the count shown equals the reader's
+  calendar days, computed in the check apart from the app.
+- **Midnight:** a card moved from "6 days ago" to "7 days ago" at the
+  reader's midnight without a reload. The only request meanwhile was the
+  app's existing 30-second connection check to its own backend.
+- **Not checked:** at 320 px the card's facts line is limited to two
+  lines, which hides the posting date on long cards, as it did in
+  Phase 4C. The details show it.
+
+Output: `~/AI-Job-Agent-review/phase4c1-screenshots-2026-12-21-0106/`.
+
+### Limitations
+
+- The details panel reads the clock when it is drawn; only the cards
+  have the midnight timer. Opening the details again after midnight
+  shows the new count.
+- A date written without a zone cannot be placed in any one calendar. It
+  is shown and counted as written, and the first-found note for it needs
+  an earlier day in both UTC and the reader's calendar.
+- The app's existing 30-second connection check to its own backend
+  continues as before; the midnight refresh adds no request.
