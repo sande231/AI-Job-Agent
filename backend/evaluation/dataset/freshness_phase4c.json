@@ -1,0 +1,4492 @@
+{
+ "version": "4c-matrix-1",
+ "policy": "evaluation/ground_truth/phase4c_freshness_policy.md",
+ "about": "Phase 4C frozen test matrix (synthetic, deterministic clock). Written before any Phase 4C rule; the same author wrote the policy, the matrix and the code - a specification test, not an independent evaluation.",
+ "scenarios": [
+  {
+   "id": "F01",
+   "area": "new_and_old",
+   "title": "A new posting, posted two days before it was found",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-12-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "j1",
+          "title": "Data Analyst Intern J1",
+          "company": "Example Analytics 1",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j1.",
+          "url": "https://jobs.example.com/postings/j1",
+          "posted": "2026-11-29T09:00:00Z"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-01T16:00:00Z",
+     "jobs": {
+      "board_a:j1": {
+       "availability": "recently_observed",
+       "age": "recent",
+       "state": "recently_observed",
+       "posted_date": "2026-11-29",
+       "posted_precision": "datetime",
+       "first_seen_at": "2026-12-01T15:00:00Z",
+       "last_seen_at": "2026-12-01T15:00:00Z",
+       "evidence_kind": "observed"
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "F02",
+   "area": "new_and_old",
+   "title": "An old posting found today is an older posting, not a new one",
+   "note": "The discovery date is never used as the posting date.",
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-12-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "j2",
+          "title": "Data Analyst Intern J2",
+          "company": "Example Analytics 2",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j2.",
+          "url": "https://jobs.example.com/postings/j2",
+          "posted": "2026-10-01T09:00:00Z"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-01T16:00:00Z",
+     "jobs": {
+      "board_a:j2": {
+       "availability": "recently_observed",
+       "age": "older",
+       "state": "older_posting",
+       "posted_date": "2026-10-01",
+       "first_seen_at": "2026-12-01T15:00:00Z"
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "F03",
+   "area": "missing_dates",
+   "title": "No posting date stated",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-12-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "j3",
+          "title": "Data Analyst Intern J3",
+          "company": "Example Analytics 3",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j3.",
+          "url": "https://jobs.example.com/postings/j3"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-01T16:00:00Z",
+     "jobs": {
+      "board_a:j3": {
+       "availability": "recently_observed",
+       "age": "unknown",
+       "state": "recently_observed",
+       "posted_date": null,
+       "posted_precision": null,
+       "closes_date": null
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-21T16:00:00Z",
+     "jobs": {
+      "board_a:j3": {
+       "availability": "unknown",
+       "age": "unknown",
+       "state": "unknown",
+       "last_seen_at": "2026-12-01T15:00:00Z",
+       "posted_date": null
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "F04",
+   "area": "expiration",
+   "title": "A closing date with a time and offset passes at that moment",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-12-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "j4",
+          "title": "Data Analyst Intern J4",
+          "company": "Example Analytics 4",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j4.",
+          "url": "https://jobs.example.com/postings/j4",
+          "posted": "2026-11-25T09:00:00Z",
+          "closes": "2026-12-05T17:00:00-05:00"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-05T21:59:00Z",
+     "jobs": {
+      "board_a:j4": {
+       "availability": "recently_observed",
+       "state": "recently_observed",
+       "closes_date": "2026-12-05",
+       "closes_precision": "datetime"
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-05T22:00:01Z",
+     "jobs": {
+      "board_a:j4": {
+       "availability": "closed",
+       "state": "closed",
+       "evidence_kind": "closing_date"
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "F05",
+   "area": "expiration",
+   "title": "A closing date in the future is shown, not treated as closed",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-12-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "j5",
+          "title": "Data Analyst Intern J5",
+          "company": "Example Analytics 5",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j5.",
+          "url": "https://jobs.example.com/postings/j5",
+          "closes": "2027-01-15"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-20T16:00:00Z",
+     "jobs": {
+      "board_a:j5": {
+       "availability": "unknown",
+       "state": "unknown",
+       "closes_date": "2027-01-15",
+       "closes_precision": "date"
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "F06",
+   "area": "time_zones",
+   "title": "A date-only closing date passes once that date has ended everywhere",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-12-09T12:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "j6",
+          "title": "Data Analyst Intern J6",
+          "company": "Example Analytics 6",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j6.",
+          "url": "https://jobs.example.com/postings/j6",
+          "closes": "2026-12-10"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-10T23:59:00Z",
+     "jobs": {
+      "board_a:j6": {
+       "availability": "recently_observed",
+       "state": "recently_observed"
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-11T11:59:00Z",
+     "jobs": {
+      "board_a:j6": {
+       "availability": "recently_observed",
+       "state": "recently_observed"
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-11T12:00:00Z",
+     "jobs": {
+      "board_a:j6": {
+       "availability": "closed",
+       "state": "closed",
+       "evidence_kind": "closing_date"
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "F07",
+   "area": "expiration",
+   "title": "The source states the posting is closed, while still listing it",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-12-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "j7",
+          "title": "Data Analyst Intern J7",
+          "company": "Example Analytics 7",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j7.",
+          "url": "https://jobs.example.com/postings/j7",
+          "status": "open"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "find_and_save",
+     "at": "2026-12-03T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "j7",
+          "title": "Data Analyst Intern J7",
+          "company": "Example Analytics 7",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j7.",
+          "url": "https://jobs.example.com/postings/j7",
+          "status": "closed"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-03T16:00:00Z",
+     "jobs": {
+      "board_a:j7": {
+       "availability": "closed",
+       "state": "closed",
+       "evidence_kind": "provider_status",
+       "last_seen_at": "2026-12-03T15:00:00Z"
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "F08",
+   "area": "reappearing",
+   "title": "Possibly closed, then returned again",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "j8",
+          "title": "Data Analyst Intern J8",
+          "company": "Example Analytics 8",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j8.",
+          "url": "https://jobs.example.com/postings/j8"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-20T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": []
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-21T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": []
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-11-22T16:00:00Z",
+     "jobs": {
+      "board_a:j8": {
+       "availability": "possibly_closed",
+       "state": "possibly_closed",
+       "evidence_kind": "absent",
+       "last_seen_at": "2026-11-01T15:00:00Z"
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    },
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-25T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "j8",
+          "title": "Data Analyst Intern J8",
+          "company": "Example Analytics 8",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j8.",
+          "url": "https://jobs.example.com/postings/j8"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-11-25T16:00:00Z",
+     "jobs": {
+      "board_a:j8": {
+       "availability": "recently_observed",
+       "state": "recently_observed",
+       "age": "unknown",
+       "last_seen_at": "2026-11-25T15:00:00Z",
+       "evidence_kind": "observed",
+       "first_seen_at": "2026-11-01T15:00:00Z"
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "F09",
+   "area": "limited_results",
+   "title": "Missing from limited results is never evidence",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": {
+         "jobs": [
+          {
+           "id": "j9",
+           "title": "Data Analyst Intern J9",
+           "company": "Example Analytics 9",
+           "location": "Baltimore, MD",
+           "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j9.",
+           "url": "https://jobs.example.com/postings/j9"
+          }
+         ],
+         "has_more": true
+        }
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 1
+    },
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-10T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": {
+         "jobs": [
+          {
+           "id": "k9",
+           "title": "Operations Analyst Intern",
+           "company": "Example Logistics",
+           "location": "Baltimore, MD",
+           "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference k9.",
+           "url": "https://jobs.example.com/postings/k9"
+          }
+         ],
+         "has_more": true
+        }
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 1
+    },
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-15T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": {
+         "jobs": [
+          {
+           "id": "k9",
+           "title": "Operations Analyst Intern",
+           "company": "Example Logistics",
+           "location": "Baltimore, MD",
+           "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference k9.",
+           "url": "https://jobs.example.com/postings/k9"
+          }
+         ],
+         "has_more": true
+        }
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 1
+    },
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-20T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": {
+         "jobs": [
+          {
+           "id": "k9",
+           "title": "Operations Analyst Intern",
+           "company": "Example Logistics",
+           "location": "Baltimore, MD",
+           "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference k9.",
+           "url": "https://jobs.example.com/postings/k9"
+          }
+         ],
+         "has_more": true
+        }
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 1
+    },
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-25T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": {
+         "jobs": [
+          {
+           "id": "k9",
+           "title": "Operations Analyst Intern",
+           "company": "Example Logistics",
+           "location": "Baltimore, MD",
+           "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference k9.",
+           "url": "https://jobs.example.com/postings/k9"
+          }
+         ],
+         "has_more": true
+        }
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 1
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-01T16:00:00Z",
+     "jobs": {
+      "board_a:j9": {
+       "availability": "unknown",
+       "state": "unknown",
+       "last_seen_at": "2026-11-01T15:00:00Z"
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "F10",
+   "area": "possibly_closed",
+   "title": "Absent from two exhaustive searches on two days",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "j10",
+          "title": "Data Analyst Intern J10",
+          "company": "Example Analytics 10",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j10.",
+          "url": "https://jobs.example.com/postings/j10",
+          "posted": "2026-10-30T09:00:00Z"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-16T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": []
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-17T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": []
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-11-18T16:00:00Z",
+     "jobs": {
+      "board_a:j10": {
+       "availability": "possibly_closed",
+       "state": "possibly_closed",
+       "evidence_kind": "absent",
+       "age": "recent"
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "F11",
+   "area": "possibly_closed",
+   "title": "Two exhaustive misses on the same UTC day are not enough",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "j11",
+          "title": "Data Analyst Intern J11",
+          "company": "Example Analytics 0",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j11.",
+          "url": "https://jobs.example.com/postings/j11"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-16T10:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": []
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-16T18:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": []
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-11-20T16:00:00Z",
+     "jobs": {
+      "board_a:j11": {
+       "availability": "unknown",
+       "state": "unknown"
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "F12",
+   "area": "possibly_closed",
+   "title": "One exhaustive miss is not enough",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "j12",
+          "title": "Data Analyst Intern J12",
+          "company": "Example Analytics 1",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j12.",
+          "url": "https://jobs.example.com/postings/j12"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-20T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": []
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-11-21T16:00:00Z",
+     "jobs": {
+      "board_a:j12": {
+       "availability": "unknown",
+       "state": "unknown"
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "F13",
+   "area": "possibly_closed",
+   "title": "Misses count only once 14 days have passed since it was seen",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-10T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "j13",
+          "title": "Data Analyst Intern J13",
+          "company": "Example Analytics 2",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j13.",
+          "url": "https://jobs.example.com/postings/j13"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-15T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": []
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-16T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": []
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-11-17T16:00:00Z",
+     "jobs": {
+      "board_a:j13": {
+       "availability": "recently_observed",
+       "state": "recently_observed"
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    },
+    {
+     "kind": "check",
+     "at": "2026-11-24T15:00:00Z",
+     "jobs": {
+      "board_a:j13": {
+       "availability": "recently_observed",
+       "state": "recently_observed"
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    },
+    {
+     "kind": "check",
+     "at": "2026-11-24T15:00:01Z",
+     "jobs": {
+      "board_a:j13": {
+       "availability": "possibly_closed",
+       "state": "possibly_closed"
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "F14",
+   "area": "failed_searches",
+   "title": "Failed, timed-out and rate-limited searches change nothing",
+   "note": "The run at 15:01 is within the provider's Retry-After wait: nothing is sent, the search is not tried.",
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "j14",
+          "title": "Data Analyst Intern J14",
+          "company": "Example Analytics 3",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j14.",
+          "url": "https://jobs.example.com/postings/j14"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-16T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": {
+         "fail": "unavailable"
+        }
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-17T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": {
+         "fail": "timeout"
+        }
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-18T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": {
+         "fail": "rate_limited",
+         "retry_after": 300
+        }
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-18T15:01:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": []
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-11-20T16:00:00Z",
+     "jobs": {
+      "board_a:j14": {
+       "availability": "unknown",
+       "state": "unknown",
+       "last_seen_at": "2026-11-01T15:00:00Z"
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "F15",
+   "area": "partial_runs",
+   "title": "In a partial run, only the searches that completed count",
+   "note": "Partial runs (some postings saved): j15a's own search completed (exhaustive) twice; j15b's failed.",
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "j15a",
+          "title": "Data Analyst Intern J15A",
+          "company": "Example Analytics 4",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j15a.",
+          "url": "https://jobs.example.com/postings/j15a"
+         }
+        ],
+        "engineer": [
+         {
+          "id": "j15b",
+          "title": "Data Analyst Intern J15B",
+          "company": "Example Analytics 4",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j15b.",
+          "url": "https://jobs.example.com/postings/j15b"
+         }
+        ],
+        "clerk": [
+         {
+          "id": "k15",
+          "title": "Records Clerk Intern",
+          "company": "Example County Office",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference k15.",
+          "url": "https://jobs.example.com/postings/k15"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "clerk",
+       "where": null,
+       "filters": {}
+      },
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      },
+      {
+       "keyword": "engineer",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-16T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [],
+        "engineer": {
+         "fail": "unavailable"
+        },
+        "clerk": [
+         {
+          "id": "k15",
+          "title": "Records Clerk Intern",
+          "company": "Example County Office",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference k15.",
+          "url": "https://jobs.example.com/postings/k15"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "clerk",
+       "where": null,
+       "filters": {}
+      },
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      },
+      {
+       "keyword": "engineer",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-17T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [],
+        "engineer": {
+         "fail": "timeout"
+        },
+        "clerk": [
+         {
+          "id": "k15",
+          "title": "Records Clerk Intern",
+          "company": "Example County Office",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference k15.",
+          "url": "https://jobs.example.com/postings/k15"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "clerk",
+       "where": null,
+       "filters": {}
+      },
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      },
+      {
+       "keyword": "engineer",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-11-20T16:00:00Z",
+     "jobs": {
+      "board_a:j15a": {
+       "availability": "possibly_closed",
+       "state": "possibly_closed",
+       "evidence_kind": "absent"
+      },
+      "board_a:j15b": {
+       "availability": "unknown",
+       "state": "unknown"
+      },
+      "board_a:k15": {
+       "availability": "recently_observed"
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "F33",
+   "area": "failed_searches",
+   "title": "A run that ends in an error records nothing",
+   "note": "Both later runs return no posting and a failure: the page shows an error, so nothing is recorded.",
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "j33",
+          "title": "Data Analyst Intern J33",
+          "company": "Example Analytics 0",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j33.",
+          "url": "https://jobs.example.com/postings/j33"
+         }
+        ],
+        "engineer": []
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      },
+      {
+       "keyword": "engineer",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-16T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [],
+        "engineer": {
+         "fail": "unavailable"
+        }
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      },
+      {
+       "keyword": "engineer",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-17T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [],
+        "engineer": {
+         "fail": "timeout"
+        }
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      },
+      {
+       "keyword": "engineer",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-11-20T16:00:00Z",
+     "jobs": {
+      "board_a:j33": {
+       "availability": "unknown",
+       "state": "unknown"
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "F16",
+   "area": "changed_preferences",
+   "title": "Searches with other words are not evidence",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "data analyst": [
+         {
+          "id": "j16",
+          "title": "Data Analyst Intern J16",
+          "company": "Example Analytics 5",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j16.",
+          "url": "https://jobs.example.com/postings/j16"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "data analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-16T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "software intern": []
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "software intern",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-17T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "software intern": []
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "software intern",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-11-20T16:00:00Z",
+     "jobs": {
+      "board_a:j16": {
+       "availability": "unknown",
+       "state": "unknown"
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "F17",
+   "area": "changed_preferences",
+   "title": "Searches with other filters or another place are not evidence",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst@Baltimore, MD": [
+         {
+          "id": "j17",
+          "title": "Data Analyst Intern J17",
+          "company": "Example Analytics 6",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j17.",
+          "url": "https://jobs.example.com/postings/j17"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": "Baltimore, MD",
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-16T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst@Baltimore, MD": []
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": "Baltimore, MD",
+       "filters": {
+        "full_time": "1"
+       }
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-17T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst@Towson, MD": []
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": "Towson, MD",
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-11-20T16:00:00Z",
+     "jobs": {
+      "board_a:j17": {
+       "availability": "unknown",
+       "state": "unknown"
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "F18",
+   "area": "time_zones",
+   "title": "A posting time with an offset is dated in UTC",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-12-31T08:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "j18",
+          "title": "Data Analyst Intern J18",
+          "company": "Example Analytics 7",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j18.",
+          "url": "https://jobs.example.com/postings/j18",
+          "posted": "2026-11-30T23:30:00-08:00"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-31T09:00:00Z",
+     "jobs": {
+      "board_a:j18": {
+       "posted_date": "2026-12-01",
+       "posted_precision": "datetime",
+       "age": "recent",
+       "state": "recently_observed"
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    },
+    {
+     "kind": "check",
+     "at": "2027-01-01T08:00:00Z",
+     "jobs": {
+      "board_a:j18": {
+       "age": "older",
+       "state": "older_posting"
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "F19",
+   "area": "time_zones",
+   "title": "A posting time without an offset is dated as stated",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-12-20T14:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "j19",
+          "title": "Data Analyst Intern J19",
+          "company": "Example Analytics 8",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j19.",
+          "url": "https://jobs.example.com/postings/j19",
+          "posted": "2026-11-20T10:00:00"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-20T15:00:00Z",
+     "jobs": {
+      "board_a:j19": {
+       "posted_date": "2026-11-20",
+       "posted_precision": "no_time_zone",
+       "age": "recent"
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-21T00:30:00Z",
+     "jobs": {
+      "board_a:j19": {
+       "age": "older",
+       "state": "older_posting"
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "F20",
+   "area": "time_zones",
+   "title": "A date-only posting date",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-12-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "j20",
+          "title": "Data Analyst Intern J20",
+          "company": "Example Analytics 9",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j20.",
+          "url": "https://jobs.example.com/postings/j20",
+          "posted": "2026-11-01"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-01T16:00:00Z",
+     "jobs": {
+      "board_a:j20": {
+       "posted_date": "2026-11-01",
+       "posted_precision": "date",
+       "age": "recent"
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-02T00:00:01Z",
+     "jobs": {
+      "board_a:j20": {
+       "age": "older",
+       "state": "older_posting"
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "F21",
+   "area": "missing_dates",
+   "title": "A posting date in the future is not used for age",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-12-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "j21",
+          "title": "Data Analyst Intern J21",
+          "company": "Example Analytics 10",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j21.",
+          "url": "https://jobs.example.com/postings/j21",
+          "posted": "2026-12-25T00:00:00Z"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-01T16:00:00Z",
+     "jobs": {
+      "board_a:j21": {
+       "posted_date": "2026-12-25",
+       "age": "unknown",
+       "state": "recently_observed"
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "F22",
+   "area": "missing_dates",
+   "title": "A posting date that is not a date is unknown",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-12-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "j22",
+          "title": "Data Analyst Intern J22",
+          "company": "Example Analytics 0",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j22.",
+          "url": "https://jobs.example.com/postings/j22",
+          "posted": "next week"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-01T16:00:00Z",
+     "jobs": {
+      "board_a:j22": {
+       "posted_date": null,
+       "posted_precision": null,
+       "age": "unknown"
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "F23",
+   "area": "conflicting_sources",
+   "title": "One closed source does not close the opportunity",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-10T15:00:00Z",
+     "providers": [
+      {
+       "id": "feed_e",
+       "name": "Employer Feed",
+       "source_type": "employer_feed",
+       "results": {
+        "analyst": [
+         {
+          "id": "j23e",
+          "title": "Business Analyst Intern J23",
+          "company": "Example Freight J23",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j23e.",
+          "url": "https://jobs.example.com/postings/j23e",
+          "requisition": "R-J23",
+          "closes": "2026-11-20T00:00:00Z"
+         }
+        ]
+       }
+      },
+      {
+       "id": "board_b",
+       "name": "Board B",
+       "source_type": "public_board",
+       "results": {
+        "analyst": [
+         {
+          "id": "j23b",
+          "title": "Business Analyst Intern J23",
+          "company": "Example Freight J23",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j23b.",
+          "url": "https://board.example.com/view/j23",
+          "requisition": "R-J23"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-25T15:00:00Z",
+     "providers": [
+      {
+       "id": "feed_e",
+       "name": "Employer Feed",
+       "source_type": "employer_feed",
+       "results": {
+        "analyst": [
+         {
+          "id": "j23e",
+          "title": "Business Analyst Intern J23",
+          "company": "Example Freight J23",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j23e.",
+          "url": "https://jobs.example.com/postings/j23e",
+          "requisition": "R-J23",
+          "closes": "2026-11-20T00:00:00Z"
+         }
+        ]
+       }
+      },
+      {
+       "id": "board_b",
+       "name": "Board B",
+       "source_type": "public_board",
+       "results": {
+        "analyst": [
+         {
+          "id": "j23b",
+          "title": "Business Analyst Intern J23",
+          "company": "Example Freight J23",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j23b.",
+          "url": "https://board.example.com/view/j23",
+          "requisition": "R-J23"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-11-25T16:00:00Z",
+     "jobs": {
+      "feed_e:j23e": {
+       "availability": "closed",
+       "state": "closed",
+       "evidence_kind": "closing_date",
+       "last_seen_at": "2026-11-25T15:00:00Z"
+      },
+      "board_b:j23b": {
+       "availability": "recently_observed",
+       "state": "recently_observed"
+      }
+     },
+     "opportunities": [
+      {
+       "ref": "feed_e:j23e",
+       "members": [
+        "board_b:j23b",
+        "feed_e:j23e"
+       ],
+       "availability": "recently_observed",
+       "state": "recently_observed",
+       "supported_by": "board_b:j23b"
+      }
+     ],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "F24",
+   "area": "conflicting_sources",
+   "title": "Every source closed: the opportunity is closed",
+   "note": "Supported by the source whose closing date is the latest (Board B, Nov 22).",
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-10T15:00:00Z",
+     "providers": [
+      {
+       "id": "feed_e",
+       "name": "Employer Feed",
+       "source_type": "employer_feed",
+       "results": {
+        "analyst": [
+         {
+          "id": "j24e",
+          "title": "Business Analyst Intern J24",
+          "company": "Example Freight J24",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j24e.",
+          "url": "https://jobs.example.com/postings/j24e",
+          "requisition": "R-J24",
+          "closes": "2026-11-20T00:00:00Z"
+         }
+        ]
+       }
+      },
+      {
+       "id": "board_b",
+       "name": "Board B",
+       "source_type": "public_board",
+       "results": {
+        "analyst": [
+         {
+          "id": "j24b",
+          "title": "Business Analyst Intern J24",
+          "company": "Example Freight J24",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j24b.",
+          "url": "https://board.example.com/view/j24",
+          "requisition": "R-J24",
+          "closes": "2026-11-22"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-11-25T16:00:00Z",
+     "jobs": {
+      "feed_e:j24e": {
+       "availability": "closed"
+      },
+      "board_b:j24b": {
+       "availability": "closed"
+      }
+     },
+     "opportunities": [
+      {
+       "ref": "board_b:j24b",
+       "members": [
+        "board_b:j24b",
+        "feed_e:j24e"
+       ],
+       "availability": "closed",
+       "state": "closed",
+       "supported_by": "board_b:j24b"
+      }
+     ],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "F25",
+   "area": "conflicting_sources",
+   "title": "One possibly closed and one unknown: unknown",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "feed_e",
+       "name": "Employer Feed",
+       "source_type": "employer_feed",
+       "results": {
+        "analyst": [
+         {
+          "id": "j25e",
+          "title": "Business Analyst Intern J25",
+          "company": "Example Freight J25",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j25e.",
+          "url": "https://jobs.example.com/postings/j25e",
+          "requisition": "R-J25"
+         }
+        ]
+       }
+      },
+      {
+       "id": "board_b",
+       "name": "Board B",
+       "source_type": "public_board",
+       "results": {
+        "analyst": {
+         "jobs": [
+          {
+           "id": "j25b",
+           "title": "Business Analyst Intern J25",
+           "company": "Example Freight J25",
+           "location": "Baltimore, MD",
+           "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j25b.",
+           "url": "https://board.example.com/view/j25",
+           "requisition": "R-J25"
+          }
+         ],
+         "has_more": true
+        }
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-16T15:00:00Z",
+     "providers": [
+      {
+       "id": "feed_e",
+       "name": "Employer Feed",
+       "source_type": "employer_feed",
+       "results": {
+        "analyst": []
+       }
+      },
+      {
+       "id": "board_b",
+       "name": "Board B",
+       "source_type": "public_board",
+       "results": {
+        "analyst": {
+         "jobs": [
+          {
+           "id": "k25",
+           "title": "Marketing Intern",
+           "company": "Example Media",
+           "location": "Baltimore, MD",
+           "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference k25.",
+           "url": "https://jobs.example.com/postings/k25"
+          }
+         ],
+         "has_more": true
+        }
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-17T15:00:00Z",
+     "providers": [
+      {
+       "id": "feed_e",
+       "name": "Employer Feed",
+       "source_type": "employer_feed",
+       "results": {
+        "analyst": []
+       }
+      },
+      {
+       "id": "board_b",
+       "name": "Board B",
+       "source_type": "public_board",
+       "results": {
+        "analyst": {
+         "jobs": [
+          {
+           "id": "k25",
+           "title": "Marketing Intern",
+           "company": "Example Media",
+           "location": "Baltimore, MD",
+           "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference k25.",
+           "url": "https://jobs.example.com/postings/k25"
+          }
+         ],
+         "has_more": true
+        }
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-11-20T16:00:00Z",
+     "jobs": {
+      "feed_e:j25e": {
+       "availability": "possibly_closed"
+      },
+      "board_b:j25b": {
+       "availability": "unknown"
+      }
+     },
+     "opportunities": [
+      {
+       "ref": "feed_e:j25e",
+       "members": [
+        "board_b:j25b",
+        "feed_e:j25e"
+       ],
+       "availability": "unknown",
+       "state": "unknown"
+      }
+     ],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "F26",
+   "area": "conflicting_sources",
+   "title": "Every source possibly closed: possibly closed",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "feed_e",
+       "name": "Employer Feed",
+       "source_type": "employer_feed",
+       "results": {
+        "analyst": [
+         {
+          "id": "j26e",
+          "title": "Business Analyst Intern J26",
+          "company": "Example Freight J26",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j26e.",
+          "url": "https://jobs.example.com/postings/j26e",
+          "requisition": "R-J26"
+         }
+        ]
+       }
+      },
+      {
+       "id": "board_b",
+       "name": "Board B",
+       "source_type": "public_board",
+       "results": {
+        "analyst": [
+         {
+          "id": "j26b",
+          "title": "Business Analyst Intern J26",
+          "company": "Example Freight J26",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j26b.",
+          "url": "https://board.example.com/view/j26",
+          "requisition": "R-J26"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-16T15:00:00Z",
+     "providers": [
+      {
+       "id": "feed_e",
+       "name": "Employer Feed",
+       "source_type": "employer_feed",
+       "results": {
+        "analyst": []
+       }
+      },
+      {
+       "id": "board_b",
+       "name": "Board B",
+       "source_type": "public_board",
+       "results": {
+        "analyst": []
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-17T15:00:00Z",
+     "providers": [
+      {
+       "id": "feed_e",
+       "name": "Employer Feed",
+       "source_type": "employer_feed",
+       "results": {
+        "analyst": []
+       }
+      },
+      {
+       "id": "board_b",
+       "name": "Board B",
+       "source_type": "public_board",
+       "results": {
+        "analyst": []
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-11-20T16:00:00Z",
+     "jobs": {
+      "feed_e:j26e": {
+       "availability": "possibly_closed"
+      },
+      "board_b:j26b": {
+       "availability": "possibly_closed"
+      }
+     },
+     "opportunities": [
+      {
+       "ref": "feed_e:j26e",
+       "members": [
+        "board_b:j26b",
+        "feed_e:j26e"
+       ],
+       "availability": "possibly_closed",
+       "state": "possibly_closed"
+      }
+     ],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "F27",
+   "area": "grouping",
+   "title": "The person's grouping decides which sources an opportunity has",
+   "note": "The opportunity's age comes from its earliest stated posting date; separating restores each source's own.",
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-12-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "j27a",
+          "title": "Research Analyst Intern",
+          "company": "Example Health 27",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j27a.",
+          "url": "https://jobs.example.com/postings/j27a",
+          "posted": "2026-09-15T09:00:00Z"
+         }
+        ]
+       }
+      },
+      {
+       "id": "board_b",
+       "name": "Board B",
+       "source_type": "public_board",
+       "results": {
+        "analyst": [
+         {
+          "id": "j27b",
+          "title": "Research Analyst Intern",
+          "company": "Example Health 27",
+          "location": "Baltimore, MD",
+          "description": "Short listing: research analyst internship in Baltimore. Apply on our site.",
+          "url": "https://board.example.com/view/j27b"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "group",
+     "refs": [
+      "board_a:j27a",
+      "board_b:j27b"
+     ]
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-01T16:00:00Z",
+     "jobs": {
+      "board_a:j27a": {
+       "age": "older"
+      },
+      "board_b:j27b": {
+       "age": "unknown"
+      }
+     },
+     "opportunities": [
+      {
+       "ref": "board_b:j27b",
+       "members": [
+        "board_a:j27a",
+        "board_b:j27b"
+       ],
+       "availability": "recently_observed",
+       "age": "older",
+       "state": "older_posting"
+      }
+     ],
+     "applications": {}
+    },
+    {
+     "kind": "separate",
+     "ref": "board_b:j27b"
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-01T16:00:00Z",
+     "jobs": {
+      "board_b:j27b": {
+       "age": "unknown",
+       "state": "recently_observed"
+      }
+     },
+     "opportunities": [
+      {
+       "ref": "board_b:j27b",
+       "members": [
+        "board_b:j27b"
+       ],
+       "age": "unknown",
+       "state": "recently_observed"
+      }
+     ],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "F28",
+   "area": "applications",
+   "title": "Freshness never changes an application",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "j28",
+          "title": "Data Analyst Intern J28",
+          "company": "Example Analytics 6",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j28.",
+          "url": "https://jobs.example.com/postings/j28",
+          "closes": "2026-11-30"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "apply",
+     "ref": "board_a:j28"
+    },
+    {
+     "kind": "status",
+     "ref": "board_a:j28",
+     "status": "Preparing"
+    },
+    {
+     "kind": "notes",
+     "ref": "board_a:j28",
+     "notes": "Ask about the start date."
+    },
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-16T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": []
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-17T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": []
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-05T16:00:00Z",
+     "jobs": {
+      "board_a:j28": {
+       "availability": "closed",
+       "state": "closed"
+      }
+     },
+     "opportunities": [],
+     "applications": {
+      "board_a:j28": {
+       "status": "Preparing",
+       "notes": "Ask about the start date."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "F29",
+   "area": "preview",
+   "title": "A preview search records nothing",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-11-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "j29",
+          "title": "Data Analyst Intern J29",
+          "company": "Example Analytics 7",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j29.",
+          "url": "https://jobs.example.com/postings/j29"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "preview",
+     "at": "2026-11-25T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "j29",
+          "title": "Data Analyst Intern J29",
+          "company": "Example Analytics 7",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j29.",
+          "url": "https://jobs.example.com/postings/j29"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 10
+    },
+    {
+     "kind": "check",
+     "at": "2026-11-26T16:00:00Z",
+     "jobs": {
+      "board_a:j29": {
+       "availability": "unknown",
+       "state": "unknown",
+       "last_seen_at": "2026-11-01T15:00:00Z"
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "F30",
+   "area": "sample",
+   "title": "Sample jobs are never observed by a live search",
+   "note": null,
+   "steps": [
+    {
+     "kind": "sample",
+     "at": "2026-11-01T15:00:00Z"
+    },
+    {
+     "kind": "check",
+     "at": "2026-11-01T16:00:00Z",
+     "jobs": {
+      "sample:sample-1": {
+       "availability": "unknown",
+       "state": "unknown",
+       "first_seen_at": null,
+       "last_seen_at": null
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "F31",
+   "area": "migration",
+   "title": "A Phase 4B row: first discovered from its own record, last seen unknown",
+   "note": null,
+   "steps": [
+    {
+     "kind": "legacy_row",
+     "ref": "board_a:j31",
+     "row": {
+      "title": "Data Analyst Intern J31",
+      "company": "Example Analytics 31",
+      "location": "Baltimore, MD",
+      "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus.",
+      "job_url": "https://jobs.example.com/postings/j31",
+      "source": "Board A",
+      "search_details": {
+       "keyword": "analyst",
+       "where": null,
+       "source_record": {
+        "provider": "board_a",
+        "kind": "test",
+        "provider_job_id": "j31",
+        "source_type": "aggregator",
+        "posted_at": "2026-09-28T00:00:00Z",
+        "retrieved_at": "2026-10-01T12:00:00Z"
+       }
+      }
+     }
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-01T16:00:00Z",
+     "jobs": {
+      "board_a:j31": {
+       "availability": "unknown",
+       "state": "older_posting",
+       "age": "older",
+       "posted_date": "2026-09-28",
+       "first_seen_at": "2026-10-01T12:00:00Z",
+       "last_seen_at": null
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    },
+    {
+     "kind": "find_and_save",
+     "at": "2026-12-01T17:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "j31",
+          "title": "Data Analyst Intern J31",
+          "company": "Example Analytics 31",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference j31.",
+          "url": "https://jobs.example.com/postings/j31",
+          "posted": "2026-09-28T00:00:00Z"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-01T18:00:00Z",
+     "jobs": {
+      "board_a:j31": {
+       "availability": "recently_observed",
+       "state": "older_posting",
+       "first_seen_at": "2026-10-01T12:00:00Z",
+       "last_seen_at": "2026-12-01T17:00:00Z"
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "F32",
+   "area": "migration",
+   "title": "A row from before Phase 4A: only its own stored values",
+   "note": null,
+   "steps": [
+    {
+     "kind": "legacy_row",
+     "ref": "adzuna:j32",
+     "row": {
+      "title": "Data Analyst Intern J32",
+      "company": "Example Analytics 32",
+      "location": "Towson, MD",
+      "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus.",
+      "job_url": "https://jobs.example.com/postings/j32",
+      "source": "Adzuna",
+      "search_details": {
+       "keyword": "analyst",
+       "where": null,
+       "created": "2026-11-20T08:00:00Z",
+       "salary_min": 50000,
+       "salary_max": 60000
+      }
+     }
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-01T16:00:00Z",
+     "jobs": {
+      "adzuna:j32": {
+       "availability": "unknown",
+       "state": "unknown",
+       "age": "recent",
+       "posted_date": "2026-11-20",
+       "first_seen_at": null,
+       "last_seen_at": null,
+       "salary": [
+        {
+         "origin": "provider",
+         "min": 50000,
+         "max": 60000,
+         "currency": null,
+         "period": null
+        }
+       ]
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "S01",
+   "area": "salary",
+   "title": "Stated annual salary in US dollars (a provider other than Adzuna)",
+   "note": "Fixes the Phase 4A gap: the amounts are stored.",
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-12-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "s1",
+          "title": "Data Analyst Intern S1",
+          "company": "Example Analytics 1",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference s1.",
+          "url": "https://jobs.example.com/postings/s1",
+          "salary_min": 52000,
+          "salary_max": 61000,
+          "currency": "USD",
+          "period": "year"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-01T16:00:00Z",
+     "jobs": {
+      "board_a:s1": {
+       "salary": [
+        {
+         "origin": "provider",
+         "min": 52000,
+         "max": 61000,
+         "currency": "USD",
+         "period": "year",
+         "symbol": null
+        }
+       ]
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "area": "salary",
+   "title": "Amounts with no currency or period",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-12-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "s2",
+          "title": "Data Analyst Intern S2",
+          "company": "Example Analytics 2",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference s2.",
+          "url": "https://jobs.example.com/postings/s2",
+          "salary_min": 52000,
+          "salary_max": 61000
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-01T16:00:00Z",
+     "jobs": {
+      "board_a:s2": {
+       "salary": [
+        {
+         "origin": "provider",
+         "min": 52000,
+         "max": 61000,
+         "currency": null,
+         "period": null,
+         "symbol": null
+        }
+       ]
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "area": "salary",
+   "title": "Hourly pay is kept hourly",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-12-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "s3",
+          "title": "Data Analyst Intern S3",
+          "company": "Example Analytics 3",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference s3.",
+          "url": "https://jobs.example.com/postings/s3",
+          "salary_min": 25,
+          "salary_max": 25,
+          "currency": "USD",
+          "period": "hourly"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-01T16:00:00Z",
+     "jobs": {
+      "board_a:s3": {
+       "salary": [
+        {
+         "origin": "provider",
+         "min": 25,
+         "max": 25,
+         "currency": "USD",
+         "period": "hour",
+         "symbol": null
+        }
+       ]
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "area": "salary",
+   "title": "Daily pay",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-12-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "s4",
+          "title": "Data Analyst Intern S4",
+          "company": "Example Analytics 4",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference s4.",
+          "url": "https://jobs.example.com/postings/s4",
+          "salary_min": 180,
+          "salary_max": 220,
+          "currency": "usd",
+          "period": "DAY"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-01T16:00:00Z",
+     "jobs": {
+      "board_a:s4": {
+       "salary": [
+        {
+         "origin": "provider",
+         "min": 180,
+         "max": 220,
+         "currency": "USD",
+         "period": "day",
+         "symbol": null
+        }
+       ]
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "S05",
+   "area": "salary",
+   "title": "Weekly pay",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-12-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "s5",
+          "title": "Data Analyst Intern S5",
+          "company": "Example Analytics 5",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference s5.",
+          "url": "https://jobs.example.com/postings/s5",
+          "salary_min": 900,
+          "salary_max": 900,
+          "currency": "CAD",
+          "period": "per week"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-01T16:00:00Z",
+     "jobs": {
+      "board_a:s5": {
+       "salary": [
+        {
+         "origin": "provider",
+         "min": 900,
+         "max": 900,
+         "currency": "CAD",
+         "period": "week",
+         "symbol": null
+        }
+       ]
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "S06",
+   "area": "salary",
+   "title": "Monthly pay",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-12-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "s6",
+          "title": "Data Analyst Intern S6",
+          "company": "Example Analytics 6",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference s6.",
+          "url": "https://jobs.example.com/postings/s6",
+          "salary_min": 4000,
+          "salary_max": 4500,
+          "currency": "EUR",
+          "period": "monthly"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-01T16:00:00Z",
+     "jobs": {
+      "board_a:s6": {
+       "salary": [
+        {
+         "origin": "provider",
+         "min": 4000,
+         "max": 4500,
+         "currency": "EUR",
+         "period": "month",
+         "symbol": null
+        }
+       ]
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "S07",
+   "area": "salary",
+   "title": "A period the rules do not know stays unknown, with its wording",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-12-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "s7",
+          "title": "Data Analyst Intern S7",
+          "company": "Example Analytics 7",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference s7.",
+          "url": "https://jobs.example.com/postings/s7",
+          "salary_min": 2000,
+          "salary_max": 2000,
+          "period": "per project",
+          "salary_text": "2,000 per project"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-01T16:00:00Z",
+     "jobs": {
+      "board_a:s7": {
+       "salary": [
+        {
+         "origin": "provider",
+         "min": 2000,
+         "max": 2000,
+         "currency": null,
+         "period": null,
+         "symbol": null,
+         "text": "2,000 per project"
+        }
+       ]
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "S08",
+   "area": "salary",
+   "title": "A symbol is not a currency code",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-12-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "s8",
+          "title": "Data Analyst Intern S8",
+          "company": "Example Analytics 8",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference s8.",
+          "url": "https://jobs.example.com/postings/s8",
+          "salary_min": 40000,
+          "salary_max": 45000,
+          "currency": "$"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-01T16:00:00Z",
+     "jobs": {
+      "board_a:s8": {
+       "salary": [
+        {
+         "origin": "provider",
+         "min": 40000,
+         "max": 45000,
+         "currency": null,
+         "period": null,
+         "symbol": "$"
+        }
+       ]
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "S09",
+   "area": "salary",
+   "title": "Description: a dollar range with no period (no longer read as annual)",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-12-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "s9",
+          "title": "Data Analyst Intern S9",
+          "company": "Example Analytics 9",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Salary: $85,000 - $95,000.",
+          "url": "https://jobs.example.com/postings/s9"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-01T16:00:00Z",
+     "jobs": {
+      "board_a:s9": {
+       "salary": [
+        {
+         "origin": "description",
+         "min": 85000,
+         "max": 95000,
+         "currency": null,
+         "period": null,
+         "symbol": "$"
+        }
+       ]
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "S10",
+   "area": "salary",
+   "title": "Description: hourly",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-12-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "s10",
+          "title": "Data Analyst Intern S10",
+          "company": "Example Analytics 10",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Pay: $25 per hour.",
+          "url": "https://jobs.example.com/postings/s10"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-01T16:00:00Z",
+     "jobs": {
+      "board_a:s10": {
+       "salary": [
+        {
+         "origin": "description",
+         "min": 25,
+         "max": 25,
+         "currency": null,
+         "period": "hour",
+         "symbol": "$"
+        }
+       ]
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "S11",
+   "area": "salary",
+   "title": "Description: US dollars per year, both stated",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-12-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "s11",
+          "title": "Data Analyst Intern S11",
+          "company": "Example Analytics 0",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Compensation: USD 60,000 per year.",
+          "url": "https://jobs.example.com/postings/s11"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-01T16:00:00Z",
+     "jobs": {
+      "board_a:s11": {
+       "salary": [
+        {
+         "origin": "description",
+         "min": 60000,
+         "max": 60000,
+         "currency": "USD",
+         "period": "year",
+         "symbol": null
+        }
+       ]
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "S12",
+   "area": "salary",
+   "title": "Description: euros per year",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-12-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "s12",
+          "title": "Data Analyst Intern S12",
+          "company": "Example Analytics 1",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Salary: €45,000 per year.",
+          "url": "https://jobs.example.com/postings/s12"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-01T16:00:00Z",
+     "jobs": {
+      "board_a:s12": {
+       "salary": [
+        {
+         "origin": "description",
+         "min": 45000,
+         "max": 45000,
+         "currency": "EUR",
+         "period": "year",
+         "symbol": "€"
+        }
+       ]
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "S13",
+   "area": "salary",
+   "title": "Description: thousands say nothing about the period",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-12-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "s13",
+          "title": "Data Analyst Intern S13",
+          "company": "Example Analytics 2",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Salary range: $50k-$60k.",
+          "url": "https://jobs.example.com/postings/s13"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-01T16:00:00Z",
+     "jobs": {
+      "board_a:s13": {
+       "salary": [
+        {
+         "origin": "description",
+         "min": 50000,
+         "max": 60000,
+         "currency": null,
+         "period": null,
+         "symbol": "$"
+        }
+       ]
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "S14",
+   "area": "salary",
+   "title": "Description: a stipend with no period is a total",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-12-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "s14",
+          "title": "Data Analyst Intern S14",
+          "company": "Example Analytics 3",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. A stipend of $3,000 is provided.",
+          "url": "https://jobs.example.com/postings/s14"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-01T16:00:00Z",
+     "jobs": {
+      "board_a:s14": {
+       "salary": [
+        {
+         "origin": "description",
+         "min": 3000,
+         "max": 3000,
+         "currency": null,
+         "period": "total",
+         "symbol": "$",
+         "kind": "stipend"
+        }
+       ]
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "S15",
+   "area": "salary",
+   "title": "A stated salary and a salary in the text are both kept",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-12-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "board_a",
+       "name": "Board A",
+       "source_type": "aggregator",
+       "results": {
+        "analyst": [
+         {
+          "id": "s15",
+          "title": "Data Analyst Intern S15",
+          "company": "Example Analytics 4",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Pay: $30 per hour.",
+          "url": "https://jobs.example.com/postings/s15",
+          "salary_min": 30,
+          "salary_max": 30,
+          "currency": "USD",
+          "period": "hour"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-01T16:00:00Z",
+     "jobs": {
+      "board_a:s15": {
+       "salary": [
+        {
+         "origin": "provider",
+         "min": 30,
+         "max": 30,
+         "currency": "USD",
+         "period": "hour",
+         "symbol": null
+        },
+        {
+         "origin": "description",
+         "min": 30,
+         "max": 30,
+         "currency": null,
+         "period": "hour",
+         "symbol": "$"
+        }
+       ]
+      }
+     },
+     "opportunities": [],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "S16",
+   "area": "salary_conflicts",
+   "title": "Different payment periods are both kept, never converted",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-12-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "feed_e",
+       "name": "Employer Feed",
+       "source_type": "employer_feed",
+       "results": {
+        "analyst": [
+         {
+          "id": "s16e",
+          "title": "Pricing Analyst Intern S16",
+          "company": "Example Retail S16",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference s16e.",
+          "url": "https://jobs.example.com/postings/s16e",
+          "requisition": "R-S16",
+          "salary_min": 52000,
+          "salary_max": 61000,
+          "currency": "USD",
+          "period": "year"
+         }
+        ]
+       }
+      },
+      {
+       "id": "board_b",
+       "name": "Board B",
+       "source_type": "public_board",
+       "results": {
+        "analyst": [
+         {
+          "id": "s16b",
+          "title": "Pricing Analyst Intern S16",
+          "company": "Example Retail S16",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference s16b.",
+          "url": "https://board.example.com/view/s16",
+          "requisition": "R-S16",
+          "salary_min": 25,
+          "salary_max": 25,
+          "currency": "USD",
+          "period": "hour"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-01T16:00:00Z",
+     "jobs": {},
+     "opportunities": [
+      {
+       "ref": "feed_e:s16e",
+       "members": [
+        "board_b:s16b",
+        "feed_e:s16e"
+       ],
+       "salary_sources": 2,
+       "salary_conflict": "periods_differ"
+      }
+     ],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "S17",
+   "area": "salary_conflicts",
+   "title": "Different amounts, same terms",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-12-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "feed_e",
+       "name": "Employer Feed",
+       "source_type": "employer_feed",
+       "results": {
+        "analyst": [
+         {
+          "id": "s17e",
+          "title": "Pricing Analyst Intern S17",
+          "company": "Example Retail S17",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference s17e.",
+          "url": "https://jobs.example.com/postings/s17e",
+          "requisition": "R-S17",
+          "salary_min": 52000,
+          "salary_max": 61000,
+          "currency": "USD",
+          "period": "year"
+         }
+        ]
+       }
+      },
+      {
+       "id": "board_b",
+       "name": "Board B",
+       "source_type": "public_board",
+       "results": {
+        "analyst": [
+         {
+          "id": "s17b",
+          "title": "Pricing Analyst Intern S17",
+          "company": "Example Retail S17",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference s17b.",
+          "url": "https://board.example.com/view/s17",
+          "requisition": "R-S17",
+          "salary_min": 55000,
+          "salary_max": 70000,
+          "currency": "USD",
+          "period": "year"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-01T16:00:00Z",
+     "jobs": {},
+     "opportunities": [
+      {
+       "ref": "feed_e:s17e",
+       "members": [
+        "board_b:s17b",
+        "feed_e:s17e"
+       ],
+       "salary_sources": 2,
+       "salary_conflict": "amounts_differ"
+      }
+     ],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "S18",
+   "area": "salary_conflicts",
+   "title": "Different currencies",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-12-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "feed_e",
+       "name": "Employer Feed",
+       "source_type": "employer_feed",
+       "results": {
+        "analyst": [
+         {
+          "id": "s18e",
+          "title": "Pricing Analyst Intern S18",
+          "company": "Example Retail S18",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference s18e.",
+          "url": "https://jobs.example.com/postings/s18e",
+          "requisition": "R-S18",
+          "salary_min": 52000,
+          "salary_max": 61000,
+          "currency": "USD",
+          "period": "year"
+         }
+        ]
+       }
+      },
+      {
+       "id": "board_b",
+       "name": "Board B",
+       "source_type": "public_board",
+       "results": {
+        "analyst": [
+         {
+          "id": "s18b",
+          "title": "Pricing Analyst Intern S18",
+          "company": "Example Retail S18",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference s18b.",
+          "url": "https://board.example.com/view/s18",
+          "requisition": "R-S18",
+          "salary_min": 52000,
+          "salary_max": 61000,
+          "currency": "CAD",
+          "period": "year"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-01T16:00:00Z",
+     "jobs": {},
+     "opportunities": [
+      {
+       "ref": "feed_e:s18e",
+       "members": [
+        "board_b:s18b",
+        "feed_e:s18e"
+       ],
+       "salary_sources": 2,
+       "salary_conflict": "currencies_differ"
+      }
+     ],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "S19",
+   "area": "salary_conflicts",
+   "title": "The same salary from both sources is no conflict",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-12-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "feed_e",
+       "name": "Employer Feed",
+       "source_type": "employer_feed",
+       "results": {
+        "analyst": [
+         {
+          "id": "s19e",
+          "title": "Pricing Analyst Intern S19",
+          "company": "Example Retail S19",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference s19e.",
+          "url": "https://jobs.example.com/postings/s19e",
+          "requisition": "R-S19",
+          "salary_min": 52000,
+          "salary_max": 61000,
+          "currency": "USD",
+          "period": "year"
+         }
+        ]
+       }
+      },
+      {
+       "id": "board_b",
+       "name": "Board B",
+       "source_type": "public_board",
+       "results": {
+        "analyst": [
+         {
+          "id": "s19b",
+          "title": "Pricing Analyst Intern S19",
+          "company": "Example Retail S19",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference s19b.",
+          "url": "https://board.example.com/view/s19",
+          "requisition": "R-S19",
+          "salary_min": 52000,
+          "salary_max": 61000,
+          "currency": "USD",
+          "period": "year"
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-01T16:00:00Z",
+     "jobs": {},
+     "opportunities": [
+      {
+       "ref": "feed_e:s19e",
+       "members": [
+        "board_b:s19b",
+        "feed_e:s19e"
+       ],
+       "salary_sources": 2,
+       "salary_conflict": null
+      }
+     ],
+     "applications": {}
+    }
+   ]
+  },
+  {
+   "id": "S20",
+   "area": "salary_conflicts",
+   "title": "Terms stated by one source only are a difference, not a guess",
+   "note": null,
+   "steps": [
+    {
+     "kind": "find_and_save",
+     "at": "2026-12-01T15:00:00Z",
+     "providers": [
+      {
+       "id": "feed_e",
+       "name": "Employer Feed",
+       "source_type": "employer_feed",
+       "results": {
+        "analyst": [
+         {
+          "id": "s20e",
+          "title": "Pricing Analyst Intern S20",
+          "company": "Example Retail S20",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference s20e.",
+          "url": "https://jobs.example.com/postings/s20e",
+          "requisition": "R-S20",
+          "salary_min": 52000,
+          "salary_max": 61000,
+          "currency": "USD",
+          "period": "year"
+         }
+        ]
+       }
+      },
+      {
+       "id": "board_b",
+       "name": "Board B",
+       "source_type": "public_board",
+       "results": {
+        "analyst": [
+         {
+          "id": "s20b",
+          "title": "Pricing Analyst Intern S20",
+          "company": "Example Retail S20",
+          "location": "Baltimore, MD",
+          "description": "You will analyze operational data with SQL and Python, build weekly dashboards in Tableau, write clear summaries for the planning team, check data quality, document each data source, and present one improvement project at the end of the term. Comfort with spreadsheets, SQL joins and basic statistics is expected; experience with Git is a plus. Reference s20b.",
+          "url": "https://board.example.com/view/s20",
+          "requisition": "R-S20",
+          "salary_min": 52000,
+          "salary_max": 61000
+         }
+        ]
+       }
+      }
+     ],
+     "searches": [
+      {
+       "keyword": "analyst",
+       "where": null,
+       "filters": {}
+      }
+     ],
+     "page_size": 5
+    },
+    {
+     "kind": "check",
+     "at": "2026-12-01T16:00:00Z",
+     "jobs": {},
+     "opportunities": [
+      {
+       "ref": "feed_e:s20e",
+       "members": [
+        "board_b:s20b",
+        "feed_e:s20e"
+       ],
+       "salary_sources": 2,
+       "salary_conflict": "terms_not_stated_by_every_source"
+      }
+     ],
+     "applications": {}
+    }
+   ]
+  }
+ ]
+}

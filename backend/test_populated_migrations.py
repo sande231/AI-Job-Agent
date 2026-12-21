@@ -47,8 +47,9 @@ def test_all_historical_schemas_are_present():
     # 11_6dde660.sql: the end of Phase 3E (Phase 3F adds career_insights
     # and the preference_modes profile column). 12_4ed9540.sql: the end of
     # Phase 4A, the last schema before the Phase 4B identity columns and
-    # duplicate decision tables.
-    assert len(SCHEMAS) == 12
+    # duplicate decision tables. 13_c6ae6de.sql: the end of Phase 4B, the
+    # last schema before the Phase 4C freshness columns and tables.
+    assert len(SCHEMAS) == 13
 
 
 def _columns(connection, table):
@@ -361,6 +362,16 @@ def test_populated_legacy_database_upgrades_without_losing_anything(
     connection = sqlite3.connect(path)
     connection.executescript(schema.read_text())
     seed_legacy_database(connection, profile_kind)
+    connection.commit()
+    if "identity_version" in _columns(connection, "discovered_jobs"):
+        # A Phase 4B database never holds a saved job without its identity
+        # columns: that version's start-up fills them. The seeded rows are
+        # given them the same way (the Phase 4B identity rules, unchanged
+        # since), so "before" is the database exactly as 4B left it.
+        connection.close()
+        from database.database import migrate_discovered_job_identity
+        migrate_discovered_job_identity()
+        connection = sqlite3.connect(path)
     before = snapshot(connection)
     connection.close()
 

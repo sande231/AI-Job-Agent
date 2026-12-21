@@ -1,0 +1,1229 @@
+{
+ "_about": "Phase 3C.1 rules on the Phase 3C.1 data. The first held-out run, before any fix, is results/phase3c1_heldout_first_run.json; the unchanged Phase 3C code is results/phase3c1_before_changes.json.",
+ "dev": {
+  "split": "dev",
+  "extractor_version": "3c1.2",
+  "skill_cases": {
+   "normalization": {
+    "cases": 50,
+    "cases_correct": 50,
+    "canonical": "92/92",
+    "alias": "13/13",
+    "must_not_detect": "3/3",
+    "extra_detections": 0,
+    "versions": "7/7",
+    "ambiguous_flagged": "0/0",
+    "errors": []
+   },
+   "ambiguous": {
+    "cases": 25,
+    "cases_correct": 25,
+    "canonical": "6/6",
+    "alias": "0/0",
+    "must_not_detect": "26/26",
+    "extra_detections": 0,
+    "versions": "0/0",
+    "ambiguous_flagged": "1/1",
+    "errors": []
+   }
+  },
+  "jobs": {
+   "count": 20,
+   "skills": {
+    "required": {
+     "tp": 35,
+     "fp": 3,
+     "fn": 0,
+     "precision": 0.921,
+     "recall": 1.0,
+     "f1": 0.959,
+     "errors": [
+      {
+       "case": "D06",
+       "missing": [],
+       "extra": [
+        "Computer Networking",
+        "Help Desk"
+       ]
+      },
+      {
+       "case": "D20",
+       "missing": [],
+       "extra": [
+        "Accounts Payable"
+       ]
+      }
+     ]
+    },
+    "preferred": {
+     "tp": 17,
+     "fp": 2,
+     "fn": 0,
+     "precision": 0.895,
+     "recall": 1.0,
+     "f1": 0.944,
+     "errors": [
+      {
+       "case": "D06",
+       "missing": [],
+       "extra": [
+        "CompTIA A+"
+       ]
+      },
+      {
+       "case": "D17",
+       "missing": [],
+       "extra": [
+        "HubSpot"
+       ]
+      }
+     ]
+    },
+    "responsibility": {
+     "tp": 26,
+     "fp": 1,
+     "fn": 0,
+     "precision": 0.963,
+     "recall": 1.0,
+     "f1": 0.981,
+     "errors": [
+      {
+       "case": "D06",
+       "missing": [],
+       "extra": [
+        "Windows"
+       ]
+      }
+     ]
+    },
+    "company": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "not_required": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "informational": {
+     "tp": 5,
+     "fp": 1,
+     "fn": 0,
+     "precision": 0.833,
+     "recall": 1.0,
+     "f1": 0.909,
+     "errors": [
+      {
+       "case": "D15",
+       "missing": [],
+       "extra": [
+        "Computer Networking"
+       ]
+      }
+     ]
+    },
+    "any_class": {
+     "tp": 86,
+     "fp": 7,
+     "fn": 0,
+     "precision": 0.925,
+     "recall": 1.0,
+     "f1": 0.961
+    }
+   },
+   "fields": {
+    "compensation": {
+     "positive": "17/17",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "3/3"
+    },
+    "conflicts": {
+     "positive": "2/2",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "18/18"
+    },
+    "education": {
+     "positive": "0/0",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "11/11"
+    },
+    "education.level": {
+     "positive": "9/9",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "0/0"
+    },
+    "education.majors": {
+     "positive": "7/7",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "2/2"
+    },
+    "education.min_gpa": {
+     "positive": "1/1",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "8/8"
+    },
+    "education.required": {
+     "positive": "9/9",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "0/0"
+    },
+    "education.returning_student": {
+     "positive": "2/2",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "7/7"
+    },
+    "education.status": {
+     "positive": "4/4",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "5/5"
+    },
+    "eligibility.citizenship_required": {
+     "positive": "2/2",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "18/18"
+    },
+    "eligibility.clearance": {
+     "positive": "1/1",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "19/19"
+    },
+    "eligibility.cpt_opt": {
+     "positive": "2/2",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "18/18"
+    },
+    "eligibility.enrollment_required": {
+     "positive": "4/4",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "16/16"
+    },
+    "eligibility.export_control": {
+     "positive": "1/1",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "19/19"
+    },
+    "eligibility.no_future_sponsorship": {
+     "positive": "1/1",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "19/19"
+    },
+    "eligibility.permanent_residents_accepted": {
+     "positive": "1/1",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "19/19"
+    },
+    "eligibility.sponsorship": {
+     "positive": "5/5",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "15/15"
+    },
+    "eligibility.work_authorization_required": {
+     "positive": "2/2",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "18/18"
+    },
+    "employment_types": {
+     "positive": "17/17",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "3/3"
+    },
+    "experience.internship_experience": {
+     "positive": "0/0",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "20/20"
+    },
+    "experience.level": {
+     "positive": "1/1",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "19/19"
+    },
+    "experience.max_years": {
+     "positive": "2/2",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "18/18"
+    },
+    "experience.min_years": {
+     "positive": "9/9",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "11/11"
+    },
+    "experience.optional": {
+     "positive": "1/1",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "19/19"
+    },
+    "experience.specific": {
+     "positive": "3/3",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "15/17",
+     "errors": [
+      {
+       "case": "D06",
+       "expected": {},
+       "got": {
+        "Help Desk": 1
+       }
+      },
+      {
+       "case": "D20",
+       "expected": {},
+       "got": {
+        "Accounts Payable": 1
+       }
+      }
+     ]
+    },
+    "graduation_window": {
+     "positive": "1/1",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "19/19"
+    },
+    "groups": {
+     "positive": "7/7",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "12/13",
+     "errors": [
+      {
+       "case": "D17",
+       "expected": [],
+       "got": [
+        {
+         "type": "any",
+         "class": "preferred",
+         "items": [
+          "Salesforce",
+          "HubSpot"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "ignored.instructions_to_ai": {
+     "positive": "1/1",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "19/19"
+    },
+    "ignored.keyword_list": {
+     "positive": "1/1",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "19/19"
+    },
+    "location.office_days": {
+     "positive": "2/2",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "18/18"
+    },
+    "location.relocation": {
+     "positive": "1/1",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "19/19"
+    },
+    "location.restrictions": {
+     "positive": "6/6",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "14/14"
+    },
+    "location.travel": {
+     "positive": "2/2",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "18/18"
+    },
+    "work_arrangements": {
+     "positive": "19/19",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "1/1"
+    }
+   },
+   "evidence_exact": "232/232"
+  },
+  "snippets": {
+   "alternatives": {
+    "cases_fully_correct": "10/10",
+    "skills": {
+     "required": {
+      "tp": 20,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "preferred": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     }
+    },
+    "fields": {
+     "education.level": {
+      "positive": "1/1",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "education.majors": {
+      "positive": "1/1",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "education.required": {
+      "positive": "1/1",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "groups": {
+      "positive": "9/9",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "1/1"
+     }
+    },
+    "evidence_exact": "33/33"
+   },
+   "eligibility": {
+    "cases_fully_correct": "10/10",
+    "skills": {},
+    "fields": {
+     "eligibility.citizenship_required": {
+      "positive": "2/2",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "2/2"
+     },
+     "eligibility.clearance": {
+      "positive": "1/1",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "eligibility.cpt_opt": {
+      "positive": "1/1",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "eligibility.enrollment_required": {
+      "positive": "1/1",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "eligibility.export_control": {
+      "positive": "1/1",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "eligibility.no_future_sponsorship": {
+      "positive": "2/2",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "eligibility.permanent_residents_accepted": {
+      "positive": "1/1",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "eligibility.sponsorship": {
+      "positive": "3/3",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "2/2"
+     },
+     "eligibility.work_authorization_required": {
+      "positive": "2/2",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "1/1"
+     }
+    },
+    "evidence_exact": "11/11"
+   },
+   "experience_education": {
+    "cases_fully_correct": "10/10",
+    "skills": {},
+    "fields": {
+     "education.level": {
+      "positive": "3/3",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "education.majors": {
+      "positive": "2/2",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "education.min_gpa": {
+      "positive": "1/1",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "education.required": {
+      "positive": "2/2",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "education.returning_student": {
+      "positive": "1/1",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "education.status": {
+      "positive": "2/2",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "eligibility.enrollment_required": {
+      "positive": "2/2",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "experience.level": {
+      "positive": "1/1",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "experience.max_years": {
+      "positive": "1/1",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "1/1"
+     },
+     "experience.min_years": {
+      "positive": "6/6",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "1/1"
+     },
+     "experience.optional": {
+      "positive": "1/1",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "experience.specific": {
+      "positive": "2/2",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     }
+    },
+    "evidence_exact": "20/20"
+   },
+   "negation": {
+    "cases_fully_correct": "10/10",
+    "skills": {
+     "required": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "preferred": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "company": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "not_required": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     }
+    },
+    "fields": {
+     "conflicts": {
+      "positive": "3/3",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "eligibility.sponsorship": {
+      "positive": "1/1",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "experience.level": {
+      "positive": "1/1",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "experience.min_years": {
+      "positive": "1/1",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "ignored.keyword_list": {
+      "positive": "1/1",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     }
+    },
+    "evidence_exact": "26/26"
+   },
+   "salary": {
+    "cases_fully_correct": "10/10",
+    "skills": {},
+    "fields": {
+     "compensation": {
+      "positive": "10/10",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     }
+    },
+    "evidence_exact": "19/19"
+   }
+  }
+ },
+ "heldout": {
+  "split": "heldout",
+  "extractor_version": "3c1.2",
+  "skill_cases": {
+   "normalization": {
+    "cases": 50,
+    "cases_correct": 49,
+    "canonical": "74/74",
+    "alias": "13/13",
+    "must_not_detect": "1/1",
+    "extra_detections": 1,
+    "versions": "7/7",
+    "ambiguous_flagged": "0/0",
+    "errors": [
+     {
+      "case": "N063",
+      "problems": [
+       "extra Okta"
+      ]
+     }
+    ]
+   },
+   "ambiguous": {
+    "cases": 25,
+    "cases_correct": 25,
+    "canonical": "20/20",
+    "alias": "1/1",
+    "must_not_detect": "14/14",
+    "extra_detections": 0,
+    "versions": "0/0",
+    "ambiguous_flagged": "1/1",
+    "errors": []
+   }
+  },
+  "jobs": {
+   "count": 20,
+   "skills": {
+    "required": {
+     "tp": 22,
+     "fp": 1,
+     "fn": 0,
+     "precision": 0.957,
+     "recall": 1.0,
+     "f1": 0.978,
+     "errors": [
+      {
+       "case": "K16",
+       "missing": [],
+       "extra": [
+        "Business Analysis"
+       ]
+      }
+     ]
+    },
+    "preferred": {
+     "tp": 13,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "responsibility": {
+     "tp": 23,
+     "fp": 1,
+     "fn": 0,
+     "precision": 0.958,
+     "recall": 1.0,
+     "f1": 0.979,
+     "errors": [
+      {
+       "case": "K13",
+       "missing": [],
+       "extra": [
+        "Zendesk"
+       ]
+      }
+     ]
+    },
+    "company": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "not_required": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "informational": {
+     "tp": 2,
+     "fp": 1,
+     "fn": 0,
+     "precision": 0.667,
+     "recall": 1.0,
+     "f1": 0.8,
+     "errors": [
+      {
+       "case": "K13",
+       "missing": [],
+       "extra": [
+        "Customer Service"
+       ]
+      }
+     ]
+    },
+    "any_class": {
+     "tp": 62,
+     "fp": 3,
+     "fn": 0,
+     "precision": 0.954,
+     "recall": 1.0,
+     "f1": 0.976
+    }
+   },
+   "fields": {
+    "compensation": {
+     "positive": "17/17",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "3/3"
+    },
+    "conflicts": {
+     "positive": "2/2",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "18/18"
+    },
+    "education": {
+     "positive": "0/0",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "15/15"
+    },
+    "education.level": {
+     "positive": "5/5",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "0/0"
+    },
+    "education.majors": {
+     "positive": "3/3",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "2/2"
+    },
+    "education.min_gpa": {
+     "positive": "1/1",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "4/4"
+    },
+    "education.required": {
+     "positive": "5/5",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "0/0"
+    },
+    "education.returning_student": {
+     "positive": "1/1",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "4/4"
+    },
+    "education.status": {
+     "positive": "3/3",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "2/2"
+    },
+    "eligibility.citizenship_required": {
+     "positive": "1/1",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "19/19"
+    },
+    "eligibility.clearance": {
+     "positive": "1/1",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "19/19"
+    },
+    "eligibility.cpt_opt": {
+     "positive": "1/1",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "19/19"
+    },
+    "eligibility.enrollment_required": {
+     "positive": "4/4",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "16/16"
+    },
+    "eligibility.export_control": {
+     "positive": "0/0",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "20/20"
+    },
+    "eligibility.no_future_sponsorship": {
+     "positive": "1/1",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "19/19"
+    },
+    "eligibility.permanent_residents_accepted": {
+     "positive": "0/0",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "20/20"
+    },
+    "eligibility.sponsorship": {
+     "positive": "4/4",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "16/16"
+    },
+    "eligibility.work_authorization_required": {
+     "positive": "3/3",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "17/17"
+    },
+    "employment_types": {
+     "positive": "12/12",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "8/8"
+    },
+    "experience.internship_experience": {
+     "positive": "0/0",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "20/20"
+    },
+    "experience.level": {
+     "positive": "3/3",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "17/17"
+    },
+    "experience.max_years": {
+     "positive": "1/1",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "19/19"
+    },
+    "experience.min_years": {
+     "positive": "9/9",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "11/11"
+    },
+    "experience.optional": {
+     "positive": "2/2",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "18/18"
+    },
+    "experience.specific": {
+     "positive": "4/4",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "15/16",
+     "errors": [
+      {
+       "case": "K16",
+       "expected": {},
+       "got": {
+        "Business Analysis": 2
+       }
+      }
+     ]
+    },
+    "graduation_window": {
+     "positive": "1/1",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "19/19"
+    },
+    "groups": {
+     "positive": "5/5",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "15/15"
+    },
+    "ignored.instructions_to_ai": {
+     "positive": "0/0",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "20/20"
+    },
+    "ignored.keyword_list": {
+     "positive": "1/1",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "19/19"
+    },
+    "location.office_days": {
+     "positive": "3/3",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "17/17"
+    },
+    "location.relocation": {
+     "positive": "1/1",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "19/19"
+    },
+    "location.restrictions": {
+     "positive": "6/6",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "14/14"
+    },
+    "location.travel": {
+     "positive": "2/2",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "18/18"
+    },
+    "work_arrangements": {
+     "positive": "19/19",
+     "wrong": 0,
+     "missed": 0,
+     "absent": "1/1"
+    }
+   },
+   "evidence_exact": "195/195"
+  },
+  "snippets": {
+   "alternatives": {
+    "cases_fully_correct": "10/10",
+    "skills": {
+     "required": {
+      "tp": 19,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "preferred": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     }
+    },
+    "fields": {
+     "groups": {
+      "positive": "9/9",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "1/1"
+     }
+    },
+    "evidence_exact": "33/33"
+   },
+   "eligibility": {
+    "cases_fully_correct": "10/10",
+    "skills": {},
+    "fields": {
+     "eligibility.citizenship_required": {
+      "positive": "1/1",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "eligibility.clearance": {
+      "positive": "1/1",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "eligibility.cpt_opt": {
+      "positive": "2/2",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "eligibility.enrollment_required": {
+      "positive": "1/1",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "eligibility.export_control": {
+      "positive": "1/1",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "eligibility.sponsorship": {
+      "positive": "3/3",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "2/2"
+     },
+     "eligibility.work_authorization_required": {
+      "positive": "1/1",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     }
+    },
+    "evidence_exact": "10/10"
+   },
+   "experience_education": {
+    "cases_fully_correct": "10/10",
+    "skills": {},
+    "fields": {
+     "education.level": {
+      "positive": "3/3",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "education.majors": {
+      "positive": "1/1",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "education.min_gpa": {
+      "positive": "1/1",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "education.required": {
+      "positive": "2/2",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "education.status": {
+      "positive": "1/1",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "experience.internship_experience": {
+      "positive": "2/2",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "experience.level": {
+      "positive": "1/1",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "experience.max_years": {
+      "positive": "1/1",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "experience.min_years": {
+      "positive": "4/4",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "2/2"
+     },
+     "experience.optional": {
+      "positive": "1/1",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "experience.specific": {
+      "positive": "1/1",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "groups": {
+      "positive": "1/1",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     }
+    },
+    "evidence_exact": "14/14"
+   },
+   "negation": {
+    "cases_fully_correct": "10/10",
+    "skills": {
+     "required": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "preferred": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "not_required": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     }
+    },
+    "fields": {
+     "conflicts": {
+      "positive": "3/3",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "eligibility.sponsorship": {
+      "positive": "1/1",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "experience.min_years": {
+      "positive": "1/1",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "experience.optional": {
+      "positive": "1/1",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     },
+     "ignored.instructions_to_ai": {
+      "positive": "1/1",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "0/0"
+     }
+    },
+    "evidence_exact": "24/24"
+   },
+   "salary": {
+    "cases_fully_correct": "10/10",
+    "skills": {},
+    "fields": {
+     "compensation": {
+      "positive": "9/9",
+      "wrong": 0,
+      "missed": 0,
+      "absent": "1/1"
+     }
+    },
+    "evidence_exact": "19/19"
+   }
+  }
+ }
+}
