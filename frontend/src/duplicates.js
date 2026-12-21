@@ -51,11 +51,13 @@ export const SOURCE_TYPE_NOTE = {
   "Added by you": "Added by you",
 };
 
-export function sourceFacts(entry) {
+// posted: false when the source's dates are shown on their own line
+// (Phase 4C: the stated date, never shifted by the reader's time zone).
+export function sourceFacts(entry, { posted = true } = {}) {
   const facts = [];
   if (entry?.source_type) facts.push(entry.source_type);
   if (entry?.location) facts.push(entry.location);
-  if (entry?.posted_at) {
+  if (posted && entry?.posted_at) {
     const date = new Date(entry.posted_at);
     if (!Number.isNaN(date.getTime())) {
       facts.push(`Posted ${date.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}`);

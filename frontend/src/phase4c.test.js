@@ -19,7 +19,7 @@ import {
 } from "./freshness.js";
 import { payText } from "./requirements.js";
 import { SALARY_CONFLICT_TEXT } from "./salary.js";
-import { compileComponent, renderToHtml } from "./testing/compileComponent.js";
+import { compileComponent, compileModule, renderToHtml } from "./testing/compileComponent.js";
 
 const here = (path) => fileURLToPath(new URL(path, import.meta.url));
 const read = (path) => readFileSync(here(path), "utf8");
@@ -209,6 +209,16 @@ test("4C: salaries are shown as each source states them and a difference is name
     },
   };
   const plain = text(renderToHtml(Sources, { jobId: 1, duplicates, salary, sourceFreshness: {}, onChanged() {} }));
+  // A source's posting date is said once: on its dates line when it has one.
+  const { SourceItem } = await compileModule(here("components/discover/DuplicateSources.jsx"));
+  const entry = { id: 1, source: "Employer Feed", representative: true, posted_at: "2026-12-10T00:00:00Z", location: "Baltimore, MD" };
+  const dated = text(renderToHtml(SourceItem, {
+    entry, freshness: fresh("recently_observed", { posted: { date: "2026-12-10", precision: "date", text: "2026-12-10", source: "Employer Feed" } }),
+  }));
+  assert.equal((dated.match(/Posted /g) || []).length, 1, dated);
+  assert.match(dated, /Posted Dec 10, 2026/);
+  // Without Phase 4C facts (an older response), the Phase 4B line keeps its date.
+  assert.equal((text(renderToHtml(SourceItem, { entry })).match(/Posted /g) || []).length, 1);
   assert.match(plain, new RegExp(SALARY_CONFLICT_TEXT.periods_differ.replace(/[.()]/g, "\\$&")));
   assert.doesNotMatch(plain, /per year.*per hour.*=|converted to|annualized/i);
   for (const value of Object.values(SALARY_CONFLICT_TEXT)) assert.doesNotMatch(value, /\d+\s?%|confidence/i);

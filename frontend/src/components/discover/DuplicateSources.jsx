@@ -27,7 +27,7 @@ function SourceItem({ entry, children, shownBadge = true, freshness = null, pay 
         {entry.application && <span className="dup-badge is-application">In Applications ({entry.application.status})</span>}
       </div>
       {entry.title && <p className="dup-source-title">{entry.title}</p>}
-      <p className="dup-source-facts">{sourceFacts(entry).join(" · ")}</p>
+      <p className="dup-source-facts">{sourceFacts(entry, { posted: !dates }).join(" · ")}</p>
       {dates && <p className="dup-source-dates">{dates}</p>}
       {pay.length > 0 && (
         <p className="dup-source-pay">
@@ -218,4 +218,5 @@ function DuplicateSources({ jobId, duplicates, onChanged, done: doneFromPage, so
   );
 }
 
+export { SourceItem }; // for tests
 export default DuplicateSources;
