@@ -4,6 +4,9 @@ import { ExternalLink, Layers, Undo2 } from "lucide-react";
 import { apiRequest, getErrorMessage } from "../../api";
 import { DONE_TEXT, SOURCE_TYPE_NOTE, confirmation, safeLink, sourceFacts, sourcesText } from "../../duplicates";
 import { countLabel } from "../../text";
+import { freshnessOf, sourceFreshnessLine } from "../../freshness";
+import { payText } from "../../requirements";
+import { SALARY_CONFLICT_TEXT } from "../../salary";
 import Button from "../ui/Button";
 import ConfirmDialog from "../ui/ConfirmDialog";
 
@@ -12,8 +15,10 @@ import ConfirmDialog from "../ui/ConfirmDialog";
 // undone. Links are opened by the person only (never fetched by the app).
 // shownBadge: false for a possible duplicate - it belongs to another job, so
 // "Shown for this job" would mislead.
-function SourceItem({ entry, children, shownBadge = true }) {
+function SourceItem({ entry, children, shownBadge = true, freshness = null, pay = [] }) {
   const link = safeLink(entry.job_url);
+  // Phase 4C: this source's own dates and availability, and the salary it states.
+  const dates = sourceFreshnessLine(freshnessOf({ freshness }));
   return (
     <li className="dup-source">
       <div className="dup-source-head">
@@ -23,6 +28,13 @@ function SourceItem({ entry, children, shownBadge = true }) {
       </div>
       {entry.title && <p className="dup-source-title">{entry.title}</p>}
       <p className="dup-source-facts">{sourceFacts(entry).join(" · ")}</p>
+      {dates && <p className="dup-source-dates">{dates}</p>}
+      {pay.length > 0 && (
+        <p className="dup-source-pay">
+          <span className="sr-only">Salary stated by this source: </span>
+          {pay.join("; ")}
+        </p>
+      )}
       {SOURCE_TYPE_NOTE[entry.source_type] && entry.source_type === "Sample data" && (
         <p className="dup-source-why">{SOURCE_TYPE_NOTE[entry.source_type]}</p>
       )}
@@ -48,7 +60,7 @@ function SourceItem({ entry, children, shownBadge = true }) {
 // "done" (the last decision's message and its undoable action) comes from
 // the page when it is given: the details are reloaded after a decision, and
 // the message with its Undo grouping must survive that reload.
-function DuplicateSources({ jobId, duplicates, onChanged, done: doneFromPage }) {
+function DuplicateSources({ jobId, duplicates, onChanged, done: doneFromPage, sourceFreshness = null, salary = null }) {
   const [open, setOpen] = useState(false);
   const [pending, setPending] = useState(null); // { kind, body, title }
   const [busy, setBusy] = useState(false);
@@ -109,6 +121,15 @@ function DuplicateSources({ jobId, duplicates, onChanged, done: doneFromPage }) 
   };
 
   const ask_text = pending ? confirmation(pending.kind, { sources: sources.length, title: pending.title }) : null;
+  // Phase 4C: each source's salary as it states it; a difference is named, never resolved.
+  const statements = Array.isArray(salary?.opportunity?.statements) ? salary.opportunity.statements : [];
+  const payOf = (id) =>
+    statements
+      .filter((statement) => statement?.job_id === id)
+      .map((statement) => `${payText(statement)}${statement.origin === "description" ? " (in the posting text)" : ""}`)
+      .filter(Boolean);
+  const conflictText = sources.length > 1 ? SALARY_CONFLICT_TEXT[salary?.opportunity?.conflict] || "" : "";
+  const freshnessFor = (id) => (sourceFreshness && typeof sourceFreshness === "object" ? sourceFreshness[String(id)] : null);
 
   return (
     <div className="dup-sources">
@@ -125,6 +146,7 @@ function DuplicateSources({ jobId, duplicates, onChanged, done: doneFromPage }) 
               {open ? "Hide sources" : "View all sources"}
             </button>
           </p>
+          {conflictText && <p className="dup-note dup-salary-note">{conflictText}</p>}
           {inApplications && (
             <p className="dup-note">
               This job is in Applications (application #{inApplications.id}, {inApplications.status}) - one application for all of its
@@ -134,7 +156,7 @@ function DuplicateSources({ jobId, duplicates, onChanged, done: doneFromPage }) 
           {open && (
             <ul id={listId} className="dup-source-list" aria-label="Sources of this job">
               {sources.map((entry) => (
-                <SourceItem key={entry.id} entry={entry}>
+                <SourceItem key={entry.id} entry={entry} freshness={freshnessFor(entry.id)} pay={payOf(entry.id)}>
                   {!entry.representative && (
                     <Button size="sm" variant="ghost" onClick={() => ask("representative", { job_id: entry.id })} disabled={busy}>
                       Show this posting

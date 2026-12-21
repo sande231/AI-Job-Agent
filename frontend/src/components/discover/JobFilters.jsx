@@ -119,6 +119,22 @@ function JobFilters({ filters, options, onChange }) {
         onChange={(employment) => set({ employment })}
       />
 
+      {/* Phase 4C: off by default - every saved job stays listed. */}
+      <CheckGroup
+        legend="Posting date"
+        hint="The date the source states, not the date this app found the job."
+        options={options.postingDates || []}
+        values={filters.postingDates || []}
+        onChange={(postingDates) => set({ postingDates })}
+      />
+      <CheckGroup
+        legend="Availability"
+        hint="From the source's closing date or status and this app's own searches. Links are never checked automatically."
+        options={options.availability || []}
+        values={filters.availability || []}
+        onChange={(availability) => set({ availability })}
+      />
+
       {options.hasScores && (
         <label className="filter-group">
           <span className="filter-legend">Minimum AI score (from an AI analysis)</span>

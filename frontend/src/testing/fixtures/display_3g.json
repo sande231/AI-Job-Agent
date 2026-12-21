@@ -1174,6 +1174,27 @@
     "unknown": 1
    }
   },
+  "source_freshness": {
+   "1": {
+    "availability": "unknown",
+    "age": "recent",
+    "state": "unknown",
+    "posted": {
+     "date": "2026-11-10",
+     "precision": "datetime",
+     "text": "2026-11-10T09:00:00Z",
+     "source": "Synthetic",
+     "in_future": false
+    },
+    "closes": null,
+    "status": null,
+    "first_seen_at": null,
+    "last_seen_at": null,
+    "evidence": null,
+    "source": "Synthetic",
+    "rules_version": "4c.1"
+   }
+  },
   "salary": {
    "statements": [],
    "opportunity": {

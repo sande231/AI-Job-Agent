@@ -1,6 +1,7 @@
-import { AlertTriangle, Copy, EyeOff, Filter, History, Info, Layers } from "lucide-react";
+import { AlertTriangle, CalendarClock, Copy, EyeOff, Filter, History, Info, Layers } from "lucide-react";
 
-import { isSavedTab, postingAge, stateCategory } from "../../discovery";
+import { cardFreshness, isSavedTab, postingAge, stateCategory } from "../../discovery";
+import { FRESHNESS_CHIPS, formatStatedDate } from "../../freshness";
 import { possibleText, sourcesText } from "../../duplicates";
 import { EXPERIENCE_CONFIRM_TEXT, excludedText, filteredText, matchSummaryText } from "../../localMatch";
 import StatusBadge from "../ui/StatusBadge";
@@ -28,7 +29,15 @@ const SKIP_LABELS = {
 // readers.
 function JobListItem({ job, selected, onSelect, onKeyDown, now }) {
   const category = stateCategory(job.state, job.score);
-  const age = postingAge(job.postedAt, now);
+  // Phase 4C: the age is the source's posting date ("Posted ..."), never the
+  // date this app found it. An older posting shows its date and one chip;
+  // a card shows a chip only for older, may-be-closed or closed jobs.
+  const fresh = cardFreshness(job);
+  const chip = fresh && !job.sample ? FRESHNESS_CHIPS[fresh.state] : null;
+  const ageText = postingAge(job.postedAt, now);
+  const age = fresh?.state === "older_posting" && job.freshness?.posted
+    ? `Posted ${formatStatedDate(job.freshness.posted.date)}`
+    : ageText ? `Posted ${ageText.charAt(0).toLowerCase()}${ageText.slice(1)}` : "";
   const facts = [job.location || "Location not provided", ...job.extraArrangements, job.employment, age].filter(Boolean);
   const match = job.match;
   // Phase 3G: a local match shows the skills of yours that matched
@@ -59,6 +68,11 @@ function JobListItem({ job, selected, onSelect, onKeyDown, now }) {
           <span className="job-row-title">{job.title || "Untitled position"}</span>
           <span className="job-row-company">{job.company || "Company not provided"}</span>
           <span className="job-row-facts">{facts.join(" · ")}</span>
+          {chip && (
+            <span className={`job-row-freshness tone-${chip.tone}`}>
+              <CalendarClock size={13} aria-hidden="true" /> {chip.label}
+            </span>
+          )}
           {job.sources > 1 && (
             <span className="job-row-sources">
               <Layers size={13} aria-hidden="true" /> {sourcesText(job.sources)}

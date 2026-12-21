@@ -34,11 +34,13 @@ import Button from "../ui/Button";
 import { SkeletonBlock } from "../ui/LoadingSkeleton";
 import StatusBadge from "../ui/StatusBadge";
 import { postingRequirements, requirementsSummary } from "../../requirements";
+import { formatStatedDate } from "../../freshness";
 import { PHONE_QUERY, useMediaQuery } from "../../useMediaQuery";
 import AIInsights from "./AIInsights";
 import CompanyMark from "./CompanyMark";
 import Section from "./DetailSection";
 import DuplicateSources from "./DuplicateSources";
+import FreshnessDetails from "./FreshnessDetails";
 import JobActions from "./JobActions";
 import JobDescription from "./JobDescription";
 import LocalGuidance from "./LocalGuidance";
@@ -203,7 +205,7 @@ function JobDetailsPanel({
             )}
             {item.postedAt && (
               <Meta icon={CalendarDays}>
-                Posted {formatDate(item.postedAt)}
+                Posted {item.freshness?.posted ? formatStatedDate(item.freshness.posted.date) : formatDate(item.postedAt)}
                 {/* Phase 3G.1: phones show the date only (the age made this line wrap twice). */}
                 {age && !phone ? ` · ${age}` : ""}
               </Meta>
@@ -258,11 +260,18 @@ function JobDetailsPanel({
         </p>
       )}
 
+      {/* Phase 4C: the source's dates, this app's dates and availability. */}
+      {isSaved && item.freshness && (!phone || !match || part === "overview") && (
+        <FreshnessDetails freshness={item.freshness} opportunity={item.opportunityFreshness} sample={item.sample} />
+      )}
+
       {/* Phase 4B: the job's other sources and possible duplicates. */}
       {isSaved && job?.duplicates && (!phone || !match || part === "overview") && (
         <DuplicateSources
           jobId={item.id}
           duplicates={job.duplicates}
+          sourceFreshness={job.source_freshness}
+          salary={job.salary}
           onChanged={onDuplicatesChanged}
           done={onDuplicatesChanged ? (duplicateDone?.jobId === item.id ? duplicateDone : null) : undefined}
         />

@@ -2134,6 +2134,8 @@ def get_discovered_job(job_id: int):
     fresh, opportunity_fresh = freshness_rules.freshness_for(members, opportunities.members)
     described["freshness"] = fresh.get(job_id)
     described["opportunity_freshness"] = opportunity_fresh.get(job_id)
+    # Every source's own dates and availability (for the sources list).
+    described["source_freshness"] = {str(member_id): value for member_id, value in fresh.items()}
     described["salary"] = salary_rules.salary_view(next(row for row in members if row["id"] == job_id), members)
 
     return {

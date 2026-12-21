@@ -4,6 +4,7 @@
 // file calls the backend, and nothing guesses: a fact the posting does
 // not state stays null and is shown as unknown.
 
+import { AVAILABILITY_FILTERS, POSTING_DATE_FILTERS, freshnessOf, opportunityFreshnessOf } from "./freshness.js";
 import { duplicateInfo, runSummaryText } from "./duplicates.js";
 import { LABEL_ORDER, MATCH_LABELS, localMatchOf, localTabFor } from "./localMatch.js";
 import { fitItems } from "./preferences.js";
@@ -73,6 +74,9 @@ export const DEFAULT_FILTERS = Object.freeze({
   levels: [],
   needsReview: false,
   excluded: "any", // any | hide | only
+  // Phase 4C: none chosen = every job (old, undated and possibly closed ones included).
+  postingDates: [], // recent | older | unknown
+  availability: [], // recently_observed | possibly_closed | closed | unknown
 });
 
 const SORTS = {
@@ -237,7 +241,10 @@ export function toListJob(raw, tab, index = 0) {
       (value) => ARRANGEMENTS.includes(value) && !text(raw?.location).toLowerCase().includes(value.toLowerCase())
     ),
     employment: EMPLOYMENT_TYPES.includes(facts.employment_type) ? facts.employment_type : null,
-    postedAt: validDate(facts.posted_at),
+    // Phase 4C: the date the source states (any provider), else the older reading.
+    postedAt: freshnessOf(raw)?.posted?.date || validDate(facts.posted_at),
+    freshness: freshnessOf(raw),
+    opportunityFreshness: opportunityFreshnessOf(raw),
     salary: facts.salary && typeof facts.salary === "object" ? facts.salary : null,
     partialDescription: facts.description_is_partial === true,
     matchingSkills: matching,
@@ -261,6 +268,12 @@ export function toListJob(raw, tab, index = 0) {
     sources: tab === "live" || tab === "skipped" ? 1 : duplicateInfo(raw).sources,
     possibleDuplicates: tab === "live" || tab === "skipped" ? 0 : duplicateInfo(raw).possible,
   };
+}
+
+// Phase 4C: a card stands for its opportunity, so its freshness is the
+// opportunity's (from every source); a posting alone is its own.
+export function cardFreshness(job) {
+  return job?.opportunityFreshness || job?.freshness || null;
 }
 
 export function toListJobs(rawJobs, tab) {
@@ -303,6 +316,13 @@ export function filterOptions(jobs) {
     hasScores: list.some((job) => job.score !== null),
     hasFit: list.some((job) => job.fit.length > 0),
     skills: byFrequency(list.flatMap((job) => job.skills)).slice(0, 30).map((entry) => entry.name),
+    // Phase 4C: only saved jobs have freshness; choices with no job are left out.
+    postingDates: POSTING_DATE_FILTERS.map(([value, label]) => ({
+      value, label, count: list.filter((job) => cardFreshness(job)?.age === value).length,
+    })).filter((option) => option.count > 0),
+    availability: AVAILABILITY_FILTERS.map(([value, label]) => ({
+      value, label, count: list.filter((job) => cardFreshness(job)?.availability === value).length,
+    })).filter((option) => option.count > 0),
   };
 }
 
@@ -335,6 +355,8 @@ export function filterJobs(jobs, filters = DEFAULT_FILTERS) {
     if (f.excluded === "only" && !(job.match?.excluded || job.match?.filtered)) return false;
     if (f.preference === "all-match" && (job.fit.length === 0 || job.fit.some((item) => item.status !== "match"))) return false;
     if (f.skills.length && !f.skills.every((skill) => job.skills.some((name) => sameText(name, skill)))) return false;
+    if (f.postingDates.length && !f.postingDates.includes(cardFreshness(job)?.age)) return false;
+    if (f.availability.length && !f.availability.includes(cardFreshness(job)?.availability)) return false;
     return true;
   });
 }
@@ -364,6 +386,12 @@ export function activeFilterChips(filters = DEFAULT_FILTERS) {
   if (f.preference === "conflicts") chips.push({ key: "pref", label: "Preference conflicts", clear: (c) => ({ ...c, preference: "any" }) });
   if (f.preference === "all-match") chips.push({ key: "pref", label: "Matches all preferences", clear: (c) => ({ ...c, preference: "any" }) });
   for (const value of f.skills) chips.push({ key: `skill-${value}`, label: `Skill: ${value}`, clear: without("skills", value) });
+  for (const [value, label] of POSTING_DATE_FILTERS) {
+    if (f.postingDates.includes(value)) chips.push({ key: `posted-${value}`, label, clear: without("postingDates", value) });
+  }
+  for (const [value, label] of AVAILABILITY_FILTERS) {
+    if (f.availability.includes(value)) chips.push({ key: `avail-${value}`, label, clear: without("availability", value) });
+  }
 
   return chips;
 }

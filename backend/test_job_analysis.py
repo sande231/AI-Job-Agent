@@ -408,7 +408,7 @@ def test_saved_analysis_is_returned_complete_and_current(
     # details also the sources); the short facts must agree.
     # Phase 4C: both carry the same "freshness" and "opportunity_freshness";
     # only the details carry "salary" (every source's statements).
-    details_only = ("requirements", "local_match", "application", "duplicates", "salary")
+    details_only = ("requirements", "local_match", "application", "duplicates", "salary", "source_freshness")
     assert [{k: v for k, v in item.items() if k not in ("local_match", "duplicates")} for item in listed] == [
         {key: value for key, value in job.items() if key not in details_only}]
     assert listed[0]["duplicates"].items() <= job["duplicates"].items()
@@ -432,7 +432,7 @@ def test_discovery_response_matches_what_was_saved(
     # Phase 4C: and its freshness and per-source salary (Discover only).
     assert {k: v for k, v in saved.items() if k != "local_match"} == \
         {k: v for k, v in shown.items() if k not in ("local_match", "application", "duplicates", "freshness",
-                                                       "opportunity_freshness", "salary")}
+                                                       "opportunity_freshness", "salary", "source_freshness")}
     assert shown["duplicates"]["sources"] == 1
     assert shown["application"] is None  # nothing saved to Applications yet
     assert saved["local_match"]["label"] == shown["local_match"]["label"]
@@ -677,7 +677,8 @@ def test_analysis_stays_available_after_moving_to_applications(
         if key not in ("status", "application")
     } == {
         key: value for key, value in discovered.items()
-        if key not in ("status", "application", "duplicates", "freshness", "opportunity_freshness", "salary")
+        if key not in ("status", "application", "duplicates", "freshness", "opportunity_freshness", "salary",
+                       "source_freshness")
     }
     # Phase 3F: read before saving there was no application; now there is.
     assert discovered["application"] is None
@@ -806,7 +807,8 @@ print(json.dumps({{
     assert data["job"]["job"] == expected
     # Phase 4B: "duplicates" (the job's sources) is shown in Discover only.
     assert data["application"]["job"] == {k: v for k, v in expected.items()
-                                          if k not in ("duplicates", "freshness", "opportunity_freshness", "salary")}
+                                          if k not in ("duplicates", "freshness", "opportunity_freshness", "salary",
+                                                       "source_freshness")}
     assert data["job"]["job"]["duplicates"]["application_in_opportunity"]["id"] == application_id
     assert data["job"]["job"]["analysis_outdated"] is False
 

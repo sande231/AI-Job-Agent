@@ -3029,3 +3029,106 @@
   font-variant-numeric: tabular-nums;
   font-weight: 600;
 }
+
+/* ---------- Phase 4C: freshness and availability ---------- */
+
+.job-row-freshness {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.job-row-freshness.tone-neutral {
+  color: var(--color-text-secondary);
+}
+
+.job-row-freshness.tone-warning {
+  color: var(--color-warning-strong);
+}
+
+.job-row-freshness.tone-danger {
+  color: var(--color-error-text);
+}
+
+.jd-freshness {
+  display: grid;
+  gap: var(--space-1);
+  margin: var(--space-1-5) 0;
+  padding: var(--space-1-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-card);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.jd-freshness-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.jd-freshness-status {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+
+.jd-freshness-status.tone-warning {
+  color: var(--color-warning-strong);
+}
+
+.jd-freshness-status.tone-danger {
+  color: var(--color-error-text);
+}
+
+.jd-freshness-status.tone-success {
+  color: var(--color-success-strong);
+}
+
+.jd-freshness-note {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+
+.jd-freshness-dates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 4px var(--space-2);
+  margin: 0;
+}
+
+.jd-freshness-row {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.jd-freshness-row dt {
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.jd-freshness-row dd {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--text-sm);
+}
+
+.dup-source-dates,
+.dup-source-pay {
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+}
+
+.dup-salary-note {
+  color: var(--color-warning-strong);
+}

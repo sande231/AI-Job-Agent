@@ -480,7 +480,8 @@ test("list row shows the essentials, not the full breakdown", async () => {
   assert.match(html, /aria-current="true"/);
   assert.match(html, /Backend Platform Intern/);
   assert.match(html, /Example Cloud/);
-  assert.match(html, /Baltimore, MD · Hybrid · Internship · 5 days ago/);
+  // Phase 4C: the age is the source's posting date, so it says "Posted" (was "5 days ago").
+  assert.match(html, /Baltimore, MD · Hybrid · Internship · Posted 5 days ago/);
   assert.match(html, /84%/);
   assert.match(html, /Discovered/);
   // Phase 3F (item 9): technologies are quiet text, not badges.
