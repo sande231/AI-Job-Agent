@@ -220,8 +220,7 @@
    "first_seen_at": null,
    "last_seen_at": null,
    "evidence": null,
-   "source": "Synthetic",
-   "rules_version": "4c.1"
+   "source": "Synthetic"
   },
   "opportunity_freshness": {
    "availability": "unknown",
@@ -229,15 +228,7 @@
    "state": "unknown",
    "supported_by": null,
    "supported_by_source": null,
-   "earliest_posted": {
-    "date": "2026-11-10",
-    "job_id": 1,
-    "source": "Synthetic"
-   },
-   "sources": 1,
-   "by_availability": {
-    "unknown": 1
-   }
+   "sources": 1
   }
  },
  "details": {
@@ -1155,8 +1146,7 @@
    "first_seen_at": null,
    "last_seen_at": null,
    "evidence": null,
-   "source": "Synthetic",
-   "rules_version": "4c.1"
+   "source": "Synthetic"
   },
   "opportunity_freshness": {
    "availability": "unknown",
@@ -1164,15 +1154,7 @@
    "state": "unknown",
    "supported_by": null,
    "supported_by_source": null,
-   "earliest_posted": {
-    "date": "2026-11-10",
-    "job_id": 1,
-    "source": "Synthetic"
-   },
-   "sources": 1,
-   "by_availability": {
-    "unknown": 1
-   }
+   "sources": 1
   },
   "source_freshness": {
    "1": {
@@ -1191,8 +1173,7 @@
     "first_seen_at": null,
     "last_seen_at": null,
     "evidence": null,
-    "source": "Synthetic",
-    "rules_version": "4c.1"
+    "source": "Synthetic"
    }
   },
   "salary": {

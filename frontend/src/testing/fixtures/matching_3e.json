@@ -223,8 +223,7 @@
      "first_seen_at": null,
      "last_seen_at": null,
      "evidence": null,
-     "source": "Synthetic",
-     "rules_version": "4c.1"
+     "source": "Synthetic"
     },
     "opportunity_freshness": {
      "availability": "unknown",
@@ -232,15 +231,7 @@
      "state": "unknown",
      "supported_by": null,
      "supported_by_source": null,
-     "earliest_posted": {
-      "date": "2026-11-27",
-      "job_id": 8,
-      "source": "Synthetic"
-     },
-     "sources": 1,
-     "by_availability": {
-      "unknown": 1
-     }
+     "sources": 1
     }
    },
    {
@@ -468,8 +459,7 @@
      "first_seen_at": null,
      "last_seen_at": null,
      "evidence": null,
-     "source": "Synthetic",
-     "rules_version": "4c.1"
+     "source": "Synthetic"
     },
     "opportunity_freshness": {
      "availability": "unknown",
@@ -477,15 +467,7 @@
      "state": "unknown",
      "supported_by": null,
      "supported_by_source": null,
-     "earliest_posted": {
-      "date": "2026-11-26",
-      "job_id": 7,
-      "source": "Synthetic"
-     },
-     "sources": 1,
-     "by_availability": {
-      "unknown": 1
-     }
+     "sources": 1
     }
    },
    {
@@ -693,8 +675,7 @@
      "first_seen_at": null,
      "last_seen_at": null,
      "evidence": null,
-     "source": "Synthetic",
-     "rules_version": "4c.1"
+     "source": "Synthetic"
     },
     "opportunity_freshness": {
      "availability": "unknown",
@@ -702,15 +683,7 @@
      "state": "unknown",
      "supported_by": null,
      "supported_by_source": null,
-     "earliest_posted": {
-      "date": "2026-11-25",
-      "job_id": 6,
-      "source": "Synthetic"
-     },
-     "sources": 1,
-     "by_availability": {
-      "unknown": 1
-     }
+     "sources": 1
     }
    },
    {
@@ -941,8 +914,7 @@
      "first_seen_at": null,
      "last_seen_at": null,
      "evidence": null,
-     "source": "Synthetic",
-     "rules_version": "4c.1"
+     "source": "Synthetic"
     },
     "opportunity_freshness": {
      "availability": "unknown",
@@ -950,15 +922,7 @@
      "state": "unknown",
      "supported_by": null,
      "supported_by_source": null,
-     "earliest_posted": {
-      "date": "2026-11-24",
-      "job_id": 5,
-      "source": "Synthetic"
-     },
-     "sources": 1,
-     "by_availability": {
-      "unknown": 1
-     }
+     "sources": 1
     }
    },
    {
@@ -1188,8 +1152,7 @@
      "first_seen_at": null,
      "last_seen_at": null,
      "evidence": null,
-     "source": "Synthetic",
-     "rules_version": "4c.1"
+     "source": "Synthetic"
     },
     "opportunity_freshness": {
      "availability": "unknown",
@@ -1197,15 +1160,7 @@
      "state": "unknown",
      "supported_by": null,
      "supported_by_source": null,
-     "earliest_posted": {
-      "date": "2026-11-23",
-      "job_id": 4,
-      "source": "Synthetic"
-     },
-     "sources": 1,
-     "by_availability": {
-      "unknown": 1
-     }
+     "sources": 1
     }
    },
    {
@@ -1434,8 +1389,7 @@
      "first_seen_at": null,
      "last_seen_at": null,
      "evidence": null,
-     "source": "Synthetic",
-     "rules_version": "4c.1"
+     "source": "Synthetic"
     },
     "opportunity_freshness": {
      "availability": "unknown",
@@ -1443,15 +1397,7 @@
      "state": "unknown",
      "supported_by": null,
      "supported_by_source": null,
-     "earliest_posted": {
-      "date": "2026-11-22",
-      "job_id": 3,
-      "source": "Synthetic"
-     },
-     "sources": 1,
-     "by_availability": {
-      "unknown": 1
-     }
+     "sources": 1
     }
    },
    {
@@ -1673,8 +1619,7 @@
      "first_seen_at": null,
      "last_seen_at": null,
      "evidence": null,
-     "source": "Synthetic",
-     "rules_version": "4c.1"
+     "source": "Synthetic"
     },
     "opportunity_freshness": {
      "availability": "unknown",
@@ -1682,15 +1627,7 @@
      "state": "unknown",
      "supported_by": null,
      "supported_by_source": null,
-     "earliest_posted": {
-      "date": "2026-11-21",
-      "job_id": 2,
-      "source": "Synthetic"
-     },
-     "sources": 1,
-     "by_availability": {
-      "unknown": 1
-     }
+     "sources": 1
     }
    },
    {
@@ -1911,8 +1848,7 @@
      "first_seen_at": null,
      "last_seen_at": null,
      "evidence": null,
-     "source": "Synthetic",
-     "rules_version": "4c.1"
+     "source": "Synthetic"
     },
     "opportunity_freshness": {
      "availability": "unknown",
@@ -1920,15 +1856,7 @@
      "state": "unknown",
      "supported_by": null,
      "supported_by_source": null,
-     "earliest_posted": {
-      "date": "2026-11-20",
-      "job_id": 1,
-      "source": "Synthetic"
-     },
-     "sources": 1,
-     "by_availability": {
-      "unknown": 1
-     }
+     "sources": 1
     }
    }
   ],
@@ -1940,6 +1868,7 @@
    "opportunities_to_review": 0,
    "automatic_grouping": true
   },
+  "freshness_rules": "4c.1",
   "matching": {
    "rules_version": "3g.3",
    "policy_version": "3f.1",

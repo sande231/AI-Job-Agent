@@ -2089,6 +2089,7 @@ def get_discovered_jobs():
         "total_jobs": len(jobs),
         "jobs": jobs,
         "duplicate_summary": opportunities.summary(),
+        "freshness_rules": freshness_rules.RULES_VERSION,
         "matching": matching_info(),
     }
 

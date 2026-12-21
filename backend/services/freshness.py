@@ -217,7 +217,6 @@ def classify(facts, searches, now):
         "last_seen_at": iso(last_seen),
         "evidence": evidence,
         "source": source,
-        "rules_version": RULES_VERSION,
     }
 
 
@@ -263,6 +262,12 @@ def opportunity(members, per_job, now):
         supported_by = min(by[availability],
                            key=lambda j: (-_moment_key((states[j]["evidence"] or {}).get("at")).timestamp(), j))
 
+    if len(states) == 1:
+        # A posting alone: its own facts (kept short - every list row carries this).
+        (job_id, own), = states.items()
+        return {"availability": own["availability"], "age": own["age"], "state": own["state"],
+                "supported_by": job_id if own["availability"] != UNKNOWN else None,
+                "supported_by_source": own["source"] if own["availability"] != UNKNOWN else None, "sources": 1}
     dated = [(date.fromisoformat(f["posted"]["date"]), job_id) for job_id, f in states.items()
              if f["posted"] and f["age"] != UNKNOWN]
     earliest = min(dated) if dated else None
