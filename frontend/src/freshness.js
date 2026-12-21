@@ -191,11 +191,12 @@ export function postingDateOf({ id = null, freshness = null, opportunity = null,
 }
 
 // "Posted 12 days ago", "Posted Oct 1, 2026 (earliest source: Board B)".
-export function postedPhrase(posting, now = new Date()) {
+// source: false leaves the source out (a card names it on its sources line).
+export function postedPhrase(posting, now = new Date(), { source = true } = {}) {
   if (!posting) return "";
   const when = relativePosted(posting.value, posting.age, now) || formatStated(posting.value);
   if (!when) return "";
-  return `Posted ${when}${posting.otherSource && posting.source ? ` (earliest source: ${posting.source})` : ""}`;
+  return `Posted ${when}${source && posting.otherSource && posting.source ? ` (earliest source: ${posting.source})` : ""}`;
 }
 
 export const REPOST_NOTE =

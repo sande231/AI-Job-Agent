@@ -101,7 +101,9 @@ test("4C.1: a grouped job's card, chip and filters use the same earliest date, n
   const now = new Date("2026-12-21T17:00:00Z");
   const card = text(renderToHtml(Row, { job, selected: false, onSelect() {}, onKeyDown() {}, now }));
   assert.match(card, /Older posting/);
-  assert.match(card, /Posted Oct 1, 2026 \(earliest source: Board B\)/);
+  // The date on the facts line; its source on the sources line (never cut off by the two-line facts line).
+  assert.match(card, /Posted Oct 1, 2026 Older posting/);
+  assert.match(card, /Available through 2 sources · earliest date from Board B/);
   assert.doesNotMatch(card, /Dec 1, 2026|Posted \d+ days ago/);   // was "Posted Dec 1, 2026" beside "Older posting"
   assert.equal(cardFreshness(job).age, "older");
   assert.deepEqual(filterJobs([job], { postingDates: ["older"] }).map((j) => j.id), [1]);

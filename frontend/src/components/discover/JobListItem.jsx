@@ -38,7 +38,10 @@ function JobListItem({ job, selected, onSelect, onKeyDown, now }) {
   // several sources, the earliest any source states, naming that source),
   // counted in the calendar the date is shown in; the date alone when the
   // count would contradict the UTC rule behind the chip.
-  const age = postedPhrase(job.posting, now);
+  // The source is named on the (unclamped) sources line, so the two-line
+  // facts line never cuts it off.
+  const named = Boolean(job.posting?.otherSource && job.posting.source && job.sources > 1);
+  const age = postedPhrase(job.posting, now, { source: !named });
   const facts = [job.location || "Location not provided", ...job.extraArrangements, job.employment, age].filter(Boolean);
   const match = job.match;
   // Phase 3G: a local match shows the skills of yours that matched
@@ -77,6 +80,7 @@ function JobListItem({ job, selected, onSelect, onKeyDown, now }) {
           {job.sources > 1 && (
             <span className="job-row-sources">
               <Layers size={13} aria-hidden="true" /> {sourcesText(job.sources)}
+              {named ? ` · earliest date from ${job.posting.source}` : ""}
             </span>
           )}
           {job.possibleDuplicates > 0 && (
