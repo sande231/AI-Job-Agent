@@ -10,6 +10,7 @@ import JobDetailsPanel, { JobDetailsSkeleton } from "../components/discover/JobD
 import JobList from "../components/discover/JobList";
 import SavedJobDetails from "../components/discover/SavedJobDetails";
 import Button from "../components/ui/Button";
+import ConfirmDialog from "../components/ui/ConfirmDialog";
 import EmptyState from "../components/ui/EmptyState";
 import { SkeletonBlock } from "../components/ui/LoadingSkeleton";
 import {
@@ -42,8 +43,23 @@ import { countLabel } from "../text";
 const JobTrendsDrawer = lazy(() => import("../components/discover/JobTrendsDrawer"));
 // Phase 4B: the duplicate review loads only when opened.
 const DuplicateReviewDrawer = lazy(() => import("../components/discover/DuplicateReviewDrawer"));
-// Phase 4D: Manage sources loads only when opened.
-const ManageSourcesDrawer = lazy(() => import("../components/discover/ManageSourcesDrawer"));
+// Phase 4D: Manage sources loads only when opened. If its code cannot be
+// loaded (offline), a small closable message says so instead of the page
+// failing; the next opening tries again.
+function SourcesUnavailable({ onClose }) {
+  return (
+    <ConfirmDialog
+      open
+      title="Manage sources could not open"
+      message="This part of the page could not be loaded. Check your connection and try again. Nothing was changed."
+      cancelLabel="Close"
+      onCancel={onClose}
+    />
+  );
+}
+const loadSourcesDrawer = () =>
+  import("../components/discover/ManageSourcesDrawer").catch(() => ({ default: SourcesUnavailable }));
+const ManageSourcesDrawer = lazy(loadSourcesDrawer);
 // Phase 4D: the compact list (one row per job, the fields a card needs);
 // a job's full details load when it is opened, as before.
 const LIST_PATH = "/discovered-jobs?view=compact";
@@ -120,6 +136,8 @@ function DiscoverJobsPage({ onNavigate = () => {}, onOpenInterviewPrep }) {
   const [recommended, setRecommended] = useState({ status: "loading", jobs: [], error: "", duplicates: null, visibility: null });
   const [reviewOpen, setReviewOpen] = useState(false);
   const [sourcesOpen, setSourcesOpen] = useState(false);
+  // A new lazy component after a failed load, so opening again retries.
+  const [SourcesDrawer, setSourcesDrawer] = useState(() => ManageSourcesDrawer);
   const [detailVersion, setDetailVersion] = useState(0);
   // The last duplicate decision taken in the details ({ jobId, text, actionId }):
   // kept here so its message and Undo grouping survive the reload that follows.
@@ -741,9 +759,12 @@ function DiscoverJobsPage({ onNavigate = () => {}, onOpenInterviewPrep }) {
       )}
       {sourcesOpen && (
         <Suspense fallback={null}>
-          <ManageSourcesDrawer
+          <SourcesDrawer
             open={sourcesOpen}
-            onClose={() => setSourcesOpen(false)}
+            onClose={() => {
+              setSourcesOpen(false);
+              setSourcesDrawer(() => lazy(loadSourcesDrawer));
+            }}
             onChanged={() => {
               loadRecommended();
               setDetailVersion((value) => value + 1);

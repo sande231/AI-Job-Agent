@@ -64,9 +64,12 @@ function ConfirmDialog({
           <Button variant="ghost" onClick={onCancel} disabled={busy} data-autofocus>
             {cancelLabel}
           </Button>
-          <Button variant={tone === "danger" ? "danger" : "primary"} onClick={onConfirm} disabled={busy || confirmDisabled}>
-            {busy ? "Saving..." : confirmLabel}
-          </Button>
+          {/* Phase 4D: without onConfirm it is a message with one Close button. */}
+          {onConfirm && (
+            <Button variant={tone === "danger" ? "danger" : "primary"} onClick={onConfirm} disabled={busy || confirmDisabled}>
+              {busy ? "Saving..." : confirmLabel}
+            </Button>
+          )}
         </div>
       </div>
     </div>
