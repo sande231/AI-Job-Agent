@@ -49,7 +49,10 @@ def test_all_historical_schemas_are_present():
     # Phase 4A, the last schema before the Phase 4B identity columns and
     # duplicate decision tables. 13_c6ae6de.sql: the end of Phase 4B, the
     # last schema before the Phase 4C freshness columns and tables.
-    assert len(SCHEMAS) == 13
+    # 14_c3bc26c.sql (Phase 4D): the end of Phase 4C.1, the last schema
+    # before the Phase 4D source settings and provider run tables.
+    # (Was: == 13, before the Phase 4C.1 schema was recorded.)
+    assert len(SCHEMAS) == 14
 
 
 def _columns(connection, table):

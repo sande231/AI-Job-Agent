@@ -126,7 +126,10 @@ def test_evaluation_data_has_no_personal_details():
         assert not email.search(text), path.name
         assert not phone.search(text), path.name
         hosts = {host for host in links.findall(text)}
-        if path.name.startswith(("duplicates_phase4b", "phase4b_", "freshness_phase4c", "phase4c_")):
+        # Phase 4D: the source reliability matrix and its results simulate
+        # several providers too (was: the 4B and 4C files only).
+        if path.name.startswith(("duplicates_phase4b", "phase4b_", "freshness_phase4c", "phase4c_",
+                                 "reliability_phase4d", "phase4d_")):
             assert all(reserved.match(host) for host in hosts), (path.name, hosts)
         else:
             assert hosts <= {"jobs.example.com"}, path.name
