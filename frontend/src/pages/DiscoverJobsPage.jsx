@@ -1,5 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { AlertCircle, Copy, Filter, ListFilter, Radar, SearchX, Sparkles, SkipForward } from "lucide-react";
+import { AlertCircle, Copy, Eye, EyeOff, Filter, ListFilter, Radar, SearchX, Sparkles, SkipForward } from "lucide-react";
 
 import { apiRequest, getErrorMessage, isHttpStatus } from "../api";
 import DiscoverySummary from "../components/discover/DiscoverySummary";
@@ -32,7 +32,9 @@ import {
 import { getDiscoveryState, saveDiscoveryState } from "../discoveryStore";
 import { oneCardPerOpportunity, reviewCount } from "../duplicates";
 import { isFilteredOut } from "../localMatch";
+import { hiddenNote } from "../sources";
 import { WIDE_QUERY, useMediaQuery } from "../useMediaQuery";
+import { useToday } from "../useToday";
 import { planSummary } from "../preferences";
 import { countLabel } from "../text";
 
@@ -40,6 +42,11 @@ import { countLabel } from "../text";
 const JobTrendsDrawer = lazy(() => import("../components/discover/JobTrendsDrawer"));
 // Phase 4B: the duplicate review loads only when opened.
 const DuplicateReviewDrawer = lazy(() => import("../components/discover/DuplicateReviewDrawer"));
+// Phase 4D: Manage sources loads only when opened.
+const ManageSourcesDrawer = lazy(() => import("../components/discover/ManageSourcesDrawer"));
+// Phase 4D: the compact list (one row per job, the fields a card needs);
+// a job's full details load when it is opened, as before.
+const LIST_PATH = "/discovered-jobs?view=compact";
 
 const SAVED_STATUSES = [...RECOMMENDED_STATUSES, ...OTHER_SAVED_STATUSES];
 
@@ -51,9 +58,10 @@ const SAVED_STATUSES = [...RECOMMENDED_STATUSES, ...OTHER_SAVED_STATUSES];
 // Phase 4B: one card per opportunity - the posting shown for it; its
 // other sources stay saved and are listed in the job's details.
 function savedJobs(result) {
+  const compact = result.list_contract === "compact-1";
   return oneCardPerOpportunity(result.jobs || [])
     .filter((job) => SAVED_STATUSES.includes(job.status))
-    .map((job) => ({ ...job, _tab: savedTabForJob(job) }));
+    .map((job) => ({ ...job, _tab: savedTabForJob(job), _compact: compact }));
 }
 const TAB_LABELS = { recommended: "Recommended jobs", other: "Other saved jobs", live: "Live results", skipped: "Skipped jobs" };
 const TAB_NAMES = Object.fromEntries(TABS.map((entry) => [entry.id, entry.label]));
@@ -109,8 +117,9 @@ function DiscoverJobsPage({ onNavigate = () => {}, onOpenInterviewPrep }) {
   const [sortByTab, setSortByTab] = useState(initial.sort);
   const [selectedByTab, setSelectedByTab] = useState(initial.selected);
   const [mobileView, setMobileView] = useState(initial.mobileView);
-  const [recommended, setRecommended] = useState({ status: "loading", jobs: [], error: "", duplicates: null });
+  const [recommended, setRecommended] = useState({ status: "loading", jobs: [], error: "", duplicates: null, visibility: null });
   const [reviewOpen, setReviewOpen] = useState(false);
+  const [sourcesOpen, setSourcesOpen] = useState(false);
   const [detailVersion, setDetailVersion] = useState(0);
   // The last duplicate decision taken in the details ({ jobId, text, actionId }):
   // kept here so its message and Undo grouping survive the reload that follows.
@@ -126,16 +135,11 @@ function DiscoverJobsPage({ onNavigate = () => {}, onOpenInterviewPrep }) {
   // narrow screens (where the page summary is hidden).
   const [moved, setMoved] = useState({ key: "", text: "" });
   const [filtersOpen, setFiltersOpen] = useState(false);
-  // Phase 4C.1: cards count posting days from today; "today" moves at the
-  // reader's midnight (one timer, no network), so a page left open overnight
-  // agrees with the details again.
-  const [now, setNow] = useState(() => new Date());
-  useEffect(() => {
-    const next = new Date(now);
-    next.setHours(24, 0, 1, 0);
-    const timer = setTimeout(() => setNow(new Date()), Math.max(1000, next.getTime() - Date.now()));
-    return () => clearTimeout(timer);
-  }, [now]);
+  // Phase 4C.1: cards count posting days from today. Phase 4D: one shared
+  // "today" for the cards and the open details (useToday.js): it moves at
+  // the reader's midnight or the UTC midnight, and when the page is seen
+  // again after sleep or a background tab. One timer, no network.
+  const now = useToday();
 
   const listRef = useRef(null);
   const detailRef = useRef(null);
@@ -147,9 +151,9 @@ function DiscoverJobsPage({ onNavigate = () => {}, onOpenInterviewPrep }) {
 
   const loadRecommended = useCallback(async () => {
     try {
-      const result = await apiRequest("/discovered-jobs");
+      const result = await apiRequest(LIST_PATH);
       const jobs = savedJobs(result);
-      setRecommended({ status: "ready", jobs, error: "", duplicates: result.duplicate_summary || null });
+      setRecommended({ status: "ready", jobs, error: "", duplicates: result.duplicate_summary || null, visibility: result.visibility || null });
       return jobs;
     } catch (error) {
       setRecommended((current) => ({ ...current, status: "error", error: getErrorMessage(error) }));
@@ -160,10 +164,16 @@ function DiscoverJobsPage({ onNavigate = () => {}, onOpenInterviewPrep }) {
   useEffect(() => {
     let cancelled = false;
 
-    apiRequest("/discovered-jobs")
+    apiRequest(LIST_PATH)
       .then((result) => {
         if (!cancelled) {
-          setRecommended({ status: "ready", jobs: savedJobs(result), error: "", duplicates: result.duplicate_summary || null });
+          setRecommended({
+            status: "ready",
+            jobs: savedJobs(result),
+            error: "",
+            duplicates: result.duplicate_summary || null,
+            visibility: result.visibility || null,
+          });
         }
       })
       .catch((error) => {
@@ -341,7 +351,12 @@ function DiscoverJobsPage({ onNavigate = () => {}, onOpenInterviewPrep }) {
 
     setRecommended((current) => ({
       ...current,
-      jobs: current.jobs.map((job) => (job.id === updated.id ? { ...job, ...updated, _tab: to || job._tab } : job)),
+      // Phase 4D: a compact row becomes a full one once its details are read.
+      jobs: current.jobs.map((job) =>
+        job.id === updated.id
+          ? { ...job, ...updated, _tab: to || job._tab, _compact: Boolean(job._compact) && !("description" in updated) }
+          : job,
+      ),
     }));
 
     // A changed local match can move a job between the saved tabs (an AI
@@ -416,6 +431,18 @@ function DiscoverJobsPage({ onNavigate = () => {}, onOpenInterviewPrep }) {
     }
   };
 
+  // Phase 4D: the way back when every source is hidden.
+  const restoreAllSources = async () => {
+    try {
+      await apiRequest("/sources/restore-all", { method: "POST" });
+      setNotice("Every source is shown again.");
+      await loadRecommended();
+      setDetailVersion((value) => value + 1);
+    } catch (error) {
+      setNotice(`Could not show the sources again: ${getErrorMessage(error)}`);
+    }
+  };
+
   const discoverAndAnalyze = async () => {
     setBusy("discover");
     setRunError({ message: "", retry: null });
@@ -455,6 +482,25 @@ function DiscoverJobsPage({ onNavigate = () => {}, onOpenInterviewPrep }) {
           <Button variant="primary" onClick={loadRecommended}>
             Try Again
           </Button>
+        }
+      />
+    );
+  } else if (isSavedTab(tab) && recommended.visibility?.all_hidden) {
+    // Phase 4D: every source is hidden - say so, and how to undo it.
+    listContent = (
+      <EmptyState
+        icon={EyeOff}
+        title="Every source is hidden"
+        description="Your saved jobs are all kept, but each comes from a source you hid. Applications are not affected."
+        action={
+          <span className="empty-actions">
+            <Button variant="primary" icon={Eye} onClick={restoreAllSources}>
+              Show all sources
+            </Button>
+            <Button variant="secondary" onClick={() => setSourcesOpen(true)}>
+              Manage sources
+            </Button>
+          </span>
         }
       />
     );
@@ -567,6 +613,7 @@ function DiscoverJobsPage({ onNavigate = () => {}, onOpenInterviewPrep }) {
   const showWorkspace = !(isSavedTab(tab) && recommended.status !== "ready") && all.length > 0;
   const filteredOutCount = lists.other.filter((job) => isFilteredOut(job.match)).length;
   const toReview = recommended.status === "ready" ? reviewCount(recommended.duplicates) : 0;
+  const hiddenText = recommended.status === "ready" ? hiddenNote(recommended.visibility) : "";
 
   return (
     <div className={`discover-page is-${mobileView}`}>
@@ -574,6 +621,7 @@ function DiscoverJobsPage({ onNavigate = () => {}, onOpenInterviewPrep }) {
         preferences={preferences}
         onEditPreferences={() => onNavigate("profile")}
         onOpenTrends={() => setTrendsOpen(true)}
+        onOpenSources={() => setSourcesOpen(true)}
         onPreview={previewLiveJobs}
         onDiscover={discoverAndAnalyze}
         previewing={busy === "preview"}
@@ -602,6 +650,17 @@ function DiscoverJobsPage({ onNavigate = () => {}, onOpenInterviewPrep }) {
                 </Button>
                 <Button size="sm" variant="ghost" onClick={() => onNavigate("profile")}>
                   Change preferences
+                </Button>
+              </span>
+            </div>
+          )}
+          {isSavedTab(tab) && hiddenText && !recommended.visibility?.all_hidden && (
+            <div className="filtered-out-note sources-hidden-note" role="note">
+              <EyeOff size={15} aria-hidden="true" />
+              <span>{hiddenText}</span>
+              <span className="filtered-out-actions">
+                <Button size="sm" variant="ghost" onClick={() => setSourcesOpen(true)}>
+                  Manage sources
                 </Button>
               </span>
             </div>
@@ -673,6 +732,18 @@ function DiscoverJobsPage({ onNavigate = () => {}, onOpenInterviewPrep }) {
           <DuplicateReviewDrawer
             open={reviewOpen}
             onClose={() => setReviewOpen(false)}
+            onChanged={() => {
+              loadRecommended();
+              setDetailVersion((value) => value + 1);
+            }}
+          />
+        </Suspense>
+      )}
+      {sourcesOpen && (
+        <Suspense fallback={null}>
+          <ManageSourcesDrawer
+            open={sourcesOpen}
+            onClose={() => setSourcesOpen(false)}
             onChanged={() => {
               loadRecommended();
               setDetailVersion((value) => value + 1);

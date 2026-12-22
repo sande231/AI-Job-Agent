@@ -149,5 +149,11 @@ export function runSummaryText(run) {
     ["Found through several sources in this search", n(postings.sources_found_together)],
     ["New jobs saved", n(postings.new_jobs)],
   ];
-  return { headline, rows, partialMessage: typeof run.partial_message === "string" ? run.partial_message : "" };
+  return {
+    headline,
+    rows,
+    partialMessage: typeof run.partial_message === "string" ? run.partial_message : "",
+    // Phase 4D: new postings of a hidden source (saved, not shown).
+    hiddenSaved: n(run.hidden?.saved_postings),
+  };
 }

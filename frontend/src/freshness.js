@@ -251,6 +251,16 @@ export function availabilitySentence(fresh, { sample = false, now = new Date() }
     : "Availability unknown: this app has not seen it in a search since it began recording searches.";
 }
 
+// Phase 4D: a long availability explanation as its first sentence and the
+// rest (shown when the reader asks). Nothing is dropped: lead + rest is the
+// whole sentence.
+export function availabilityParts(sentence) {
+  const text = typeof sentence === "string" ? sentence : "";
+  const cut = text.search(/\.\s+(?=[A-Z])/);
+  if (cut < 0) return { lead: text, rest: "" };
+  return { lead: text.slice(0, cut + 1), rest: text.slice(cut + 1).trim() };
+}
+
 // The opportunity across its sources (only shown when there are several).
 export function opportunitySentence(opportunity) {
   if (!opportunity || opportunity.sources < 2) return "";

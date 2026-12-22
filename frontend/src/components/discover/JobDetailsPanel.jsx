@@ -34,6 +34,7 @@ import StatusBadge from "../ui/StatusBadge";
 import { postingRequirements, requirementsSummary } from "../../requirements";
 import { formatStated, relativePosted } from "../../freshness";
 import { PHONE_QUERY, useMediaQuery } from "../../useMediaQuery";
+import { useToday } from "../../useToday";
 import AIInsights from "./AIInsights";
 import CompanyMark from "./CompanyMark";
 import Section from "./DetailSection";
@@ -153,7 +154,9 @@ function JobDetailsPanel({
   const complete = item.analysis === "complete";
   const salary = salaryParts(item.salary);
   // Phase 4C.1: the same posting date and count as the job's card.
-  const postedNow = new Date();
+  // Phase 4D: and the same "today", which moves at midnight while the
+  // details stay open (useToday.js).
+  const postedNow = useToday();
   const age = item.posting ? relativePosted(item.posting.value, item.posting.age, postedNow) : "";
   // Only in a single job's details response (GET /discovered-jobs/{id}).
   const requirements = postingRequirements(job?.requirements);

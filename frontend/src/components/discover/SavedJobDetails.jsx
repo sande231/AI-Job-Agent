@@ -31,7 +31,9 @@ function SavedJobDetails({
 
   // Wait for the job's details, not for a title: a posting may have an
   // empty title, and it must still open (shown as "Untitled position").
-  if (current?.title === undefined) {
+  // Phase 4D: a compact list row has only what its card needs; the details
+  // wait for the job's full record (one request, as before).
+  if (current?.title === undefined || (current?._compact && (state.loading || state.loadError))) {
     if (state.loadError) {
       return (
         <div className="jd">

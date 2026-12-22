@@ -1,7 +1,14 @@
-import { useId } from "react";
+import { useId, useState } from "react";
 import { CalendarClock } from "lucide-react";
 
-import { REPOST_NOTE, availabilitySentence, foundBeforePosted, freshnessRows, opportunitySentence } from "../../freshness";
+import {
+  REPOST_NOTE,
+  availabilityParts,
+  availabilitySentence,
+  foundBeforePosted,
+  freshnessRows,
+  opportunitySentence,
+} from "../../freshness";
 
 const TONES = { closed: "danger", possibly_closed: "warning", recently_observed: "success", unknown: "neutral" };
 
@@ -10,12 +17,18 @@ const TONES = { closed: "danger", possibly_closed: "warning", recently_observed:
 // Shown once, in the details (a card shows at most one short chip).
 function FreshnessDetails({ freshness, opportunity, sample = false, now = new Date() }) {
   const titleId = useId();
+  const moreId = useId();
+  const [more, setMore] = useState(false);
   if (!freshness) return null;
   const rows = freshnessRows(freshness, { sample, opportunity });
   // Phase 4C.1: first found on an earlier day than the date the source now states.
   const reposted = !sample && foundBeforePosted(freshness);
   const across = sample ? "" : opportunitySentence(opportunity);
   const tone = sample ? "neutral" : TONES[freshness.availability] || "neutral";
+  // Phase 4D: the first sentence always; the rest (more detail, the other
+  // sources, a possible repost) when asked for.
+  const status = availabilityParts(availabilitySentence(freshness, { sample, now }));
+  const extra = [status.rest, across, reposted ? REPOST_NOTE : ""].filter(Boolean);
 
   return (
     <section className="jd-freshness" aria-labelledby={titleId}>
@@ -23,9 +36,22 @@ function FreshnessDetails({ freshness, opportunity, sample = false, now = new Da
         <CalendarClock size={16} aria-hidden="true" />
         Dates and availability
       </h3>
-      <p className={`jd-freshness-status tone-${tone}`}>{availabilitySentence(freshness, { sample, now })}</p>
-      {across && <p className="jd-freshness-note">{across}</p>}
-      {reposted && <p className="jd-freshness-note">{REPOST_NOTE}</p>}
+      <p className={`jd-freshness-status tone-${tone}`}>{status.lead}</p>
+      {extra.length > 0 && (
+        <>
+          <button type="button" className="link-button jd-freshness-more" aria-expanded={more} aria-controls={moreId} onClick={() => setMore((v) => !v)}>
+            {more ? "Less about availability" : "More about availability"}
+          </button>
+          {/* Phase 4D: the rest of a long explanation, in the page but folded. */}
+          <div id={moreId} className="jd-freshness-extra" hidden={!more}>
+            {extra.map((text) => (
+              <p key={text} className="jd-freshness-note">
+                {text}
+              </p>
+            ))}
+          </div>
+        </>
+      )}
       <dl className="jd-freshness-dates">
         {rows.map((row) => (
           <div key={row.key} className="jd-freshness-row">

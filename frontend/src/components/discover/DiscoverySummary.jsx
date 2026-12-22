@@ -62,6 +62,12 @@ function RunSummary({ summary, planText, onDismiss }) {
           </p>
         )}
         {summary.run?.partialMessage && <p className="run-summary-detail run-summary-note">{summary.run.partialMessage}</p>}
+        {summary.run?.hiddenSaved > 0 && (
+          <p className="run-summary-detail run-summary-note">
+            {countLabel(summary.run.hiddenSaved, "saved posting is", "saved postings are")} from a source you hid, so{" "}
+            {summary.run.hiddenSaved === 1 ? "it is" : "they are"} not shown. Kept, not deleted.
+          </p>
+        )}
         <RunCounts run={summary.run} />
         {notes.map((note) => (
           <p key={note} className="run-summary-detail run-summary-note">
@@ -97,6 +103,7 @@ function DiscoverySummary({
   preferences,
   onEditPreferences,
   onOpenTrends,
+  onOpenSources,
   onPreview,
   onDiscover,
   previewing,
@@ -180,11 +187,18 @@ function DiscoverySummary({
           </div>
         </div>
       </div>
-      {onOpenTrends && (
+      {(onOpenTrends || onOpenSources) && (
         <div className="ds-trends">
-          <button type="button" className="link-button" onClick={onOpenTrends}>
-            What your saved jobs ask for
-          </button>
+          {onOpenTrends && (
+            <button type="button" className="link-button" onClick={onOpenTrends}>
+              What your saved jobs ask for
+            </button>
+          )}
+          {onOpenSources && (
+            <button type="button" className="link-button" onClick={onOpenSources} aria-haspopup="dialog">
+              Manage sources
+            </button>
+          )}
           <span className="ds-cost">Counted on this server · no AI</span>
         </div>
       )}
