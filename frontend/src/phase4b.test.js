@@ -160,7 +160,10 @@ test("4B: the review drawer and its controls are labelled", async () => {
 test("4B: Discover shows one card per opportunity, loads the review only when opened, and refreshes after a decision", () => {
   const page = read("pages/DiscoverJobsPage.jsx");
   assert.match(page, /oneCardPerOpportunity\(result\.jobs/);
-  assert.match(page, /lazy\(\(\) => import\("\.\.\/components\/discover\/DuplicateReviewDrawer"\)\)/);
+  // Phase 4D.1 (changed assertion): still loaded only when opened, now through
+  // lazyDrawer (DrawerLoader.jsx), which shows a message if it cannot load.
+  assert.match(page, /const loadReview = \(\) => import\("\.\.\/components\/discover\/DuplicateReviewDrawer"\)/);
+  assert.match(page, /lazyDrawer\(\.\.\.DRAWERS\[key\]\)/);
   assert.match(page, /Review possible duplicates/);
   assert.match(page, /onDuplicatesChanged=\{duplicatesChanged\}/);
   // Decisions are made only from a button and a confirmation (no request on load).

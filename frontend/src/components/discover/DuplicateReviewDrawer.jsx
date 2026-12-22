@@ -4,6 +4,7 @@ import { Undo2, X } from "lucide-react";
 import { apiRequest, getErrorMessage } from "../../api";
 import { DONE_TEXT, confirmation, safeLink, sourceFacts } from "../../duplicates";
 import { useDialogFocus } from "../../useDialogFocus";
+import { SLOW_TEXT, useSlow } from "../../useSlow";
 import Button from "../ui/Button";
 import ConfirmDialog from "../ui/ConfirmDialog";
 
@@ -83,6 +84,14 @@ function DuplicateReviewDrawer({ open, onClose, onChanged }) {
     };
   }, [open, version]);
 
+  const slow = useSlow(state.status === "loading");
+  // Phase 4D.1: reading the list again after a failed load. It only reads;
+  // a grouping or "different jobs" decision is never sent again.
+  const retry = () => {
+    setState({ status: "loading", items: [], total: 0, error: "" });
+    setVersion((v) => v + 1);
+  };
+
   if (!open) return null;
 
   const run = async () => {
@@ -151,10 +160,14 @@ function DuplicateReviewDrawer({ open, onClose, onChanged }) {
             </p>
           )}
           {state.status === "loading" && <p className="detail-muted" role="status">Loading...</p>}
+          {state.status === "loading" && slow && <p className="detail-muted drawer-slow">{SLOW_TEXT}</p>}
           {state.status === "error" && (
-            <p className="detail-notice tone-error" role="alert">
-              {state.error}
-            </p>
+            <div className="detail-notice tone-error" role="alert">
+              <p>Could not load the postings to review: {state.error}</p>
+              <Button size="sm" variant="secondary" onClick={retry}>
+                Try again
+              </Button>
+            </div>
           )}
           {state.status === "ready" && state.items.length === 0 && <p className="detail-muted">Nothing to review.</p>}
           {state.status === "ready" && state.items.length > 0 && (

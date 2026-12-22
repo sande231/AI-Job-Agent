@@ -66,12 +66,17 @@ export function salaryText(salary) {
   // is not shown as stated.
   const assumed = Array.isArray(salary.assumed) ? salary.assumed : [];
   const currency = assumed.includes("currency") ? null : salary.currency;
+  // Phase 4D.1: an amount read from the posting text with one end missing
+  // was written "up to ..." or "at least ..." (a job board's single amount
+  // says neither, so it is shown as given).
+  const bound = salary.source === "description" && (low === null) !== (high === null) ? (low === null ? "up to " : "at least ") : "";
   const range =
     low !== null && high !== null && low !== high
       ? `${money(low, currency, digits)} – ${money(high, currency, digits)}`
-      : money(low ?? high, currency, digits);
+      : bound + money(low ?? high, currency, digits);
   const shownPeriod = assumed.includes("period") ? null : salary.period;
-  const period = shownPeriod === "hour" ? " per hour" : shownPeriod === "year" ? " per year" : "";
+  // Phase 4D.1: every stated period (the posting text can state a month, a week, a day or a total).
+  const period = PERIODS[shownPeriod] || "";
   const missing = [!currency && "currency", assumed.includes("period") && "period"].filter(Boolean);
   return range + period + (missing.length ? ` (${missing.join(" and ")} not stated)` : "");
 }
@@ -269,11 +274,49 @@ function educationRow(education, add) {
 
 const PERIODS = { hour: " per hour", day: " per day", week: " per week", month: " per month", year: " per year", total: " in total" };
 
+// Phase 4D.1: what each kind of amount is called. Pay for this opening is
+// "salary", "stipend" or "one_time"; the rest is supplementary compensation,
+// shown apart and never as the job's pay.
+export const PAY_KINDS = Object.freeze(["salary", "stipend", "one_time"]);
+// Pay that is normally given for a period (a one-time payment is not).
+const PERIOD_NEEDED = new Set(["salary", "stipend"]);
+export const COMPENSATION_LABELS = Object.freeze({
+  commission: "Commission",
+  bonus: "Bonus",
+  signing_bonus: "Signing bonus",
+  incentive: "Performance incentive",
+  on_target: "On-target earnings",
+  education_assistance: "Education assistance",
+  relocation: "Relocation",
+  allowance: "Allowance",
+  premium: "Shift or overtime premium",
+});
+const KIND_WORDS = {
+  stipend: " stipend",
+  one_time: " one-time payment",
+  commission: " commission",
+  bonus: " bonus",
+  signing_bonus: " signing bonus",
+  incentive: " performance incentive",
+  on_target: " on-target earnings (not guaranteed)",
+  education_assistance: " education assistance",
+  relocation: " relocation assistance",
+  allowance: " allowance",
+  premium: " premium",
+};
+export const NOT_PAY_REASONS = Object.freeze({
+  other_role: "another role's or other employees' pay",
+  future_pay: "future pay (after a conversion, graduation or raise)",
+  comparison: "a comparison or an average",
+  tips: "an estimate of tips",
+});
+
 // One pay statement as the posting gives it. No conversion; a currency the
 // posting does not make clear is not guessed.
 export function payText(item) {
   if (!item || typeof item !== "object") return "";
   if (item.kind === "unpaid") return "Unpaid";
+  if (item.kind === "commission_only") return "Commission only: the posting states no base pay";
   const low = isNumber(item.min) ? item.min : null;
   const high = isNumber(item.max) ? item.max : null;
   if (low === null && high === null) return "";
@@ -285,11 +328,20 @@ export function payText(item) {
     item.currency
       ? money(value, item.currency, digits)
       : symbol + new Intl.NumberFormat("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
-  const range = low !== null && high !== null && low !== high ? `${format(low)} – ${format(high)}` : format(low ?? high);
-  const kind = item.kind === "stipend" ? " stipend" : "";
+  // Phase 4D.1: "up to" has no minimum and "at least" no maximum; neither is invented.
+  const range =
+    low !== null && high !== null
+      ? low !== high ? `${format(low)} – ${format(high)}` : format(low)
+      : low === null ? `up to ${format(high)}` : `at least ${format(low)}`;
+  const kind = KIND_WORDS[item.kind] || "";
   const where = text(item.location) ? `${text(item.location)}: ` : "";
-  const currency = item.currency ? "" : " (currency not stated)";
-  return `${where}${range}${kind}${PERIODS[item.period] || ""}${currency}`;
+  // Phase 4D.1: "dollars" written without a sign is kept (it does not say which dollar).
+  const word = !item.currency && !symbol && /\bdollars?\b/i.test(text(item.evidence?.quote)) ? " dollars" : "";
+  // A one-time payment is one amount already; "in total" would repeat it.
+  const period = item.kind === "one_time" && item.period === "total" ? "" : PERIODS[item.period] || "";
+  // Phase 4D.1: what the posting leaves unknown is said, never filled in.
+  const missing = [!item.currency && "currency", !item.period && PERIOD_NEEDED.has(item.kind) && "period"].filter(Boolean);
+  return `${where}${range}${word}${kind}${period}${missing.length ? ` (${missing.join(" and ")} not stated)` : ""}`;
 }
 
 // "the United States", "the Netherlands"; "Canada".
@@ -350,6 +402,18 @@ function understoodFacts(raw) {
   locationRows(raw.location, add);
   list(raw.compensation).forEach((item, index) => {
     add(`pay-${index}`, "Pay", payText(item), item.context || item.evidence, item.evidence ? "" : SOURCE_NOTES[item.source] || "");
+  });
+  // Phase 4D.1: supplementary compensation under its own name, never "Pay".
+  list(raw.supplementary_compensation).forEach((item, index) => {
+    add(`extra-${index}`, COMPENSATION_LABELS[item.kind] || "Other compensation", payText(item), item.context || item.evidence);
+  });
+  // Amounts that look like pay but are not this job's, said plainly.
+  list(raw.compensation_not_pay).forEach((item, index) => {
+    const amount = text(item.evidence?.quote);
+    const reason = NOT_PAY_REASONS[item.reason];
+    if (amount && reason) {
+      add(`not-pay-${index}`, "Not this job's pay", `${amount}: ${reason}`, item.context || item.evidence);
+    }
   });
   // A sentence that gave several facts is quoted once, at its first fact.
   return rows.map((row, index) =>

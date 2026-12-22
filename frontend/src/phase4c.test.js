@@ -197,7 +197,9 @@ test("4C: the details section labels dates apart and has accessible structure", 
 
 test("4C: salaries are shown as each source states them and a difference is named", async () => {
   assert.equal(payText({ kind: "salary", min: 25, max: 25, currency: "USD", period: "hour" }), "$25 per hour");
-  assert.equal(payText({ kind: "salary", min: 85000, max: 95000, currency: null, symbol: "$", period: null }), "$85,000 – $95,000 (currency not stated)");
+  // Phase 4D.1 (changed assertion): a pay amount with no stated period now says so
+  // (was "$85,000 – $95,000 (currency not stated)", silent about the period).
+  assert.equal(payText({ kind: "salary", min: 85000, max: 95000, currency: null, symbol: "$", period: null }), "$85,000 – $95,000 (currency and period not stated)");
   assert.equal(payText({ kind: "salary", min: 200, max: 200, currency: null, period: "day" }), "200 per day (currency not stated)");
   const Sources = await compileComponent(here("components/discover/DuplicateSources.jsx"));
   const duplicates = {

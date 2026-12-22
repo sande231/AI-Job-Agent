@@ -3,6 +3,7 @@ import { AlertTriangle, BarChart3, X } from "lucide-react";
 
 import { apiRequest, getErrorMessage } from "../../api";
 import { useDialogFocus } from "../../useDialogFocus";
+import { SLOW_TEXT, useSlow } from "../../useSlow";
 import Button from "../ui/Button";
 
 // Phase 3F local trends: what a chosen set of saved postings asks for,
@@ -152,6 +153,8 @@ function JobTrendsDrawer({ open, onClose, currentIds, currentLabel, careerAreas 
   const [area, setArea] = useState("");
   // The answer for one request; loading while it is for another one.
   const [result, setResult] = useState({ key: "", error: "", trends: null });
+  // Phase 4D.1: a failed count can be asked for again by the person (never automatically).
+  const [attempt, setAttempt] = useState(0);
   const idsKey = (currentIds || []).join(",");
   const ready = scope !== "career_area" || Boolean(area);
   const requestKey = ready ? JSON.stringify([scope, scope === "current" ? idsKey : "", scope === "career_area" ? area : ""]) : "";
@@ -169,13 +172,18 @@ function JobTrendsDrawer({ open, onClose, currentIds, currentLabel, careerAreas 
     return () => {
       active = false;
     };
-  }, [open, requestKey]);
+  }, [open, requestKey, attempt]);
 
   const current = result.key === requestKey ? result : null;
   const state = {
     loading: Boolean(requestKey) && !current,
     error: current?.error || "",
     trends: current?.trends || null,
+  };
+  const slow = useSlow(state.loading);
+  const retry = () => {
+    setResult({ key: "", error: "", trends: null });
+    setAttempt((value) => value + 1);
   };
 
   if (!open) return null;
@@ -224,10 +232,14 @@ function JobTrendsDrawer({ open, onClose, currentIds, currentLabel, careerAreas 
           )}
           <div aria-live="polite" aria-busy={state.loading}>
             {state.loading && <p className="detail-muted">Counting...</p>}
+            {state.loading && slow && <p className="detail-muted drawer-slow">{SLOW_TEXT}</p>}
             {state.error && (
-              <p className="detail-notice tone-error" role="alert">
-                {state.error}
-              </p>
+              <div className="detail-notice tone-error" role="alert">
+                <p>Could not count these postings: {state.error}</p>
+                <Button size="sm" variant="secondary" onClick={retry}>
+                  Try again
+                </Button>
+              </div>
             )}
             {!state.loading && !state.error && <TrendsContent trends={state.trends} />}
           </div>

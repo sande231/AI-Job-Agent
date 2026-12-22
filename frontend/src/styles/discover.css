@@ -374,12 +374,22 @@
   display: flex;
   align-items: center;
   gap: var(--space-1);
+  /* Phase 4D.1: never wider than the list panel (it overhung at 320px). */
+  min-width: 0;
+  max-width: 100%;
+  margin-left: auto;
 }
 
 .sort-label {
   color: var(--color-text-muted);
   font-size: var(--text-xs);
   font-weight: 600;
+}
+
+.sort-field select {
+  min-width: 0;
+  max-width: 100%;
+  text-overflow: ellipsis;
 }
 
 .sort-field select,
@@ -402,7 +412,9 @@
 }
 
 .toolbar-row.is-status {
-  flex-wrap: nowrap;
+  /* Phase 4D.1: wraps when the count and the sort do not fit on one line
+     (was nowrap, so the sort box overhung the panel at 320px). */
+  flex-wrap: wrap;
   justify-content: space-between;
 }
 
@@ -418,6 +430,7 @@
 }
 
 .results-count {
+  min-width: 0;
   color: var(--color-text-secondary);
   font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
@@ -3140,6 +3153,18 @@
    title about 100px). The card's column is laid out in the card's own
    grid; wider screens are unchanged. */
 @media (max-width: 479px) {
+  /* Phase 4D.1: on phones the sort has its own full-width line under the
+     job count, so its longest label fits inside the list panel. */
+  .toolbar-row.is-status .sort-field {
+    flex: 1 1 100%;
+    margin-left: 0;
+  }
+
+  .toolbar-row.is-status .sort-field select {
+    flex: 1 1 0;
+    width: 100%;
+  }
+
   /* No row gap: the company mark spans 30 rows, and a gap would repeat on
      each empty one (a blank band at the card's foot). The items keep their
      3px spacing as margins instead. */

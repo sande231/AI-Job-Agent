@@ -170,7 +170,9 @@ test("4D: a source card offers no link, and every section can be opened by keybo
   assert.match(code, /role="dialog"/);
   assert.match(code, /aria-modal="true"/);
   assert.match(code, /useDialogFocus\(open, panelRef, onClose\)/, "Escape closes it and focus returns");
-  assert.match(read("./pages/DiscoverJobsPage.jsx"), /const ManageSourcesDrawer = lazy\(/, "loaded only when opened");
+  // Phase 4D.1 (changed assertion): still loaded only when opened, now through
+  // lazyDrawer (DrawerLoader.jsx) like the other Discover drawers.
+  assert.match(read("./pages/DiscoverJobsPage.jsx"), /const loadSources = \(\) => import\("\.\.\/components\/discover\/ManageSourcesDrawer"\)/, "loaded only when opened");
 });
 
 // ---------------------------------------------------------------- one shared today

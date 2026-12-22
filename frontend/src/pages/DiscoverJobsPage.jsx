@@ -1,16 +1,17 @@
-import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AlertCircle, Copy, Eye, EyeOff, Filter, ListFilter, Radar, SearchX, Sparkles, SkipForward } from "lucide-react";
 
 import { apiRequest, getErrorMessage, isHttpStatus } from "../api";
 import DiscoverySummary from "../components/discover/DiscoverySummary";
 import DiscoveryTabs from "../components/discover/DiscoveryTabs";
 import DiscoveryToolbar from "../components/discover/DiscoveryToolbar";
+import { DrawerBoundary } from "../components/discover/DrawerLoader";
+import { lazyDrawer } from "../components/discover/drawerLoad";
 import FilterDrawer from "../components/discover/FilterDrawer";
 import JobDetailsPanel, { JobDetailsSkeleton } from "../components/discover/JobDetailsPanel";
 import JobList from "../components/discover/JobList";
 import SavedJobDetails from "../components/discover/SavedJobDetails";
 import Button from "../components/ui/Button";
-import ConfirmDialog from "../components/ui/ConfirmDialog";
 import EmptyState from "../components/ui/EmptyState";
 import { SkeletonBlock } from "../components/ui/LoadingSkeleton";
 import {
@@ -39,27 +40,21 @@ import { useToday } from "../useToday";
 import { planSummary } from "../preferences";
 import { countLabel } from "../text";
 
-// Phase 3F: local trends load only when opened.
-const JobTrendsDrawer = lazy(() => import("../components/discover/JobTrendsDrawer"));
-// Phase 4B: the duplicate review loads only when opened.
-const DuplicateReviewDrawer = lazy(() => import("../components/discover/DuplicateReviewDrawer"));
-// Phase 4D: Manage sources loads only when opened. If its code cannot be
-// loaded (offline), a small closable message says so instead of the page
-// failing; the next opening tries again.
-function SourcesUnavailable({ onClose }) {
-  return (
-    <ConfirmDialog
-      open
-      title="Manage sources could not open"
-      message="This part of the page could not be loaded. Check your connection and try again. Nothing was changed."
-      cancelLabel="Close"
-      onCancel={onClose}
-    />
-  );
-}
-const loadSourcesDrawer = () =>
-  import("../components/discover/ManageSourcesDrawer").catch(() => ({ default: SourcesUnavailable }));
-const ManageSourcesDrawer = lazy(loadSourcesDrawer);
+// The drawers load their code only when opened: local trends (Phase 3F),
+// the duplicate review (Phase 4B) and Manage sources (Phase 4D). Phase 4D.1:
+// each one that cannot load (offline) or fails while showing says so in a
+// small dialog with Close and Try again; the page keeps working
+// (DrawerLoader.jsx).
+const loadTrends = () => import("../components/discover/JobTrendsDrawer");
+const loadReview = () => import("../components/discover/DuplicateReviewDrawer");
+const loadSources = () => import("../components/discover/ManageSourcesDrawer");
+const DRAWERS = {
+  trends: [loadTrends, "Trends"],
+  review: [loadReview, "Duplicate review"],
+  sources: [loadSources, "Manage sources"],
+};
+const newDrawers = (keys = Object.keys(DRAWERS)) =>
+  Object.fromEntries(keys.map((key) => [key, lazyDrawer(...DRAWERS[key])]));
 // Phase 4D: the compact list (one row per job, the fields a card needs);
 // a job's full details load when it is opened, as before.
 const LIST_PATH = "/discovered-jobs?view=compact";
@@ -136,8 +131,10 @@ function DiscoverJobsPage({ onNavigate = () => {}, onOpenInterviewPrep }) {
   const [recommended, setRecommended] = useState({ status: "loading", jobs: [], error: "", duplicates: null, visibility: null });
   const [reviewOpen, setReviewOpen] = useState(false);
   const [sourcesOpen, setSourcesOpen] = useState(false);
-  // A new lazy component after a failed load, so opening again retries.
-  const [SourcesDrawer, setSourcesDrawer] = useState(() => ManageSourcesDrawer);
+  // A new lazy component on retry or on closing, so a failed load is tried again.
+  const [drawers, setDrawers] = useState(() => newDrawers());
+  const reloadDrawer = useCallback((key) => setDrawers((current) => ({ ...current, ...newDrawers([key]) })), []);
+  const { trends: TrendsDrawer, review: ReviewDrawer, sources: SourcesDrawer } = drawers;
   const [detailVersion, setDetailVersion] = useState(0);
   // The last duplicate decision taken in the details ({ jobId, text, actionId }):
   // kept here so its message and Undo grouping survive the reload that follows.
@@ -746,42 +743,78 @@ function DiscoverJobsPage({ onNavigate = () => {}, onOpenInterviewPrep }) {
         shown={visible.length}
       />
       {reviewOpen && (
-        <Suspense fallback={null}>
-          <DuplicateReviewDrawer
-            open={reviewOpen}
-            onClose={() => setReviewOpen(false)}
-            onChanged={() => {
-              loadRecommended();
-              setDetailVersion((value) => value + 1);
-            }}
-          />
-        </Suspense>
+        <DrawerBoundary
+          name="Duplicate review"
+          onClose={() => {
+            setReviewOpen(false);
+            reloadDrawer("review");
+          }}
+          onRetry={() => reloadDrawer("review")}
+        >
+          <Suspense fallback={null}>
+            <ReviewDrawer
+              open={reviewOpen}
+              onClose={() => {
+                setReviewOpen(false);
+                reloadDrawer("review");
+              }}
+              onRetry={() => reloadDrawer("review")}
+              onChanged={() => {
+                loadRecommended();
+                setDetailVersion((value) => value + 1);
+              }}
+            />
+          </Suspense>
+        </DrawerBoundary>
       )}
       {sourcesOpen && (
-        <Suspense fallback={null}>
-          <SourcesDrawer
-            open={sourcesOpen}
-            onClose={() => {
-              setSourcesOpen(false);
-              setSourcesDrawer(() => lazy(loadSourcesDrawer));
-            }}
-            onChanged={() => {
-              loadRecommended();
-              setDetailVersion((value) => value + 1);
-            }}
-          />
-        </Suspense>
+        <DrawerBoundary
+          name="Manage sources"
+          onClose={() => {
+            setSourcesOpen(false);
+            reloadDrawer("sources");
+          }}
+          onRetry={() => reloadDrawer("sources")}
+        >
+          <Suspense fallback={null}>
+            <SourcesDrawer
+              open={sourcesOpen}
+              onClose={() => {
+                setSourcesOpen(false);
+                reloadDrawer("sources");
+              }}
+              onRetry={() => reloadDrawer("sources")}
+              onChanged={() => {
+                loadRecommended();
+                setDetailVersion((value) => value + 1);
+              }}
+            />
+          </Suspense>
+        </DrawerBoundary>
       )}
       {trendsOpen && (
-        <Suspense fallback={null}>
-          <JobTrendsDrawer
-            open={trendsOpen}
-            onClose={() => setTrendsOpen(false)}
-            currentIds={isSavedTab(tab) ? visible.map((job) => job.id).filter((id) => id !== null && id !== undefined) : []}
-            currentLabel={isSavedTab(tab) ? `The jobs listed now (${TAB_NAMES[tab]})` : "The jobs listed now (saved tabs only)"}
-            careerAreas={filterOptions(recommended.jobs.length ? toListJobs(recommended.jobs, "recommended") : []).careerAreas.map((entry) => entry.value)}
-          />
-        </Suspense>
+        <DrawerBoundary
+          name="Trends"
+          onClose={() => {
+            setTrendsOpen(false);
+            reloadDrawer("trends");
+          }}
+          onRetry={() => reloadDrawer("trends")}
+        >
+          <Suspense fallback={null}>
+            <TrendsDrawer
+              open={trendsOpen}
+              onClose={() => {
+                setTrendsOpen(false);
+                reloadDrawer("trends");
+              }}
+              onRetry={() => reloadDrawer("trends")}
+              currentIds={isSavedTab(tab) ? visible.map((job) => job.id).filter((id) => id !== null && id !== undefined) : []}
+              currentLabel={isSavedTab(tab) ? `The jobs listed now (${TAB_NAMES[tab]})` : "The jobs listed now (saved tabs only)"}
+              careerAreas={filterOptions(recommended.jobs.length ? toListJobs(recommended.jobs, "recommended") : []).careerAreas.map((entry) => entry.value)}
+            />
+          </Suspense>
+        </DrawerBoundary>
       )}
     </div>
   );

@@ -1,8 +1,9 @@
 // Phase 4D: what the Manage sources drawer says about each job source.
 // Facts are counts with their units (rules 4d.1 on the server), never a
 // score, a percentage or a ranking. A fact the app has no record of is
-// "Not recorded", never zero. No link is ever visited, so none is called
-// broken. Nothing here calls the server.
+// "Not recorded", never zero. No link is ever visited, so link availability
+// is "Not checked" (Phase 4D.1; never "working" or "broken"). Nothing here
+// calls the server.
 
 import { countLabel } from "./text.js";
 import { formatTimestamp } from "./materials.js";
@@ -62,13 +63,16 @@ export const SECTIONS = [
     id: "links",
     title: "Links",
     rows: [
-      ["Web address given", "postings.links.valid", ["posting", "postings"], "links.not_checked", "A complete web address. Not checked: this app never visits job links, so it cannot say whether one still works."],
+      // Phase 4D.1: "complete", never "valid" or "working": the link is not checked.
+      ["Complete web address", "postings.links.valid", ["posting", "postings"], "links.not_checked", "A complete http or https address. Whether it still works is not checked: this app does not automatically visit job links."],
       ["No link", "postings.links.missing", ["posting", "postings"], "links.missing", "No link to the posting or an application was saved (for example, a job you added without one)."],
       ["Not a complete web address", "postings.links.invalid", ["posting", "postings"], "links.invalid", "The link is not a complete http or https address."],
       ["Not offered as a link", "postings.links.unsafe", ["posting", "postings"], "links.unsafe", "The link is not a web address (such as \"javascript:\") or contains a user name or password, so it is never shown as a link."],
       ["Application link from the source", "postings.links.application_link", ["posting", "postings"], null, "The source gave a separate link for applying."],
     ],
-    note: "Confirmed broken: none. This app never visits job links, so no link is ever called broken.",
+    // Phase 4D.1: was "Confirmed broken: none.", which could be read as "every link works".
+    availability: "Not checked",
+    note: "This app does not automatically visit job links, so it cannot say whether any link still works. Open a link to check it yourself.",
   },
   {
     id: "repeats",

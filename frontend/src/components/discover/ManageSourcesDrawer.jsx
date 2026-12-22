@@ -15,6 +15,7 @@ import {
   when,
 } from "../../sources";
 import { useDialogFocus } from "../../useDialogFocus";
+import { SLOW_TEXT, useSlow } from "../../useSlow";
 import Button from "../ui/Button";
 import ConfirmDialog from "../ui/ConfirmDialog";
 import Disclosure from "../ui/Disclosure";
@@ -74,9 +75,19 @@ function Evidence({ sourceKey, fact }) {
   );
 }
 
-function FactRows({ source, rows, withEvidence = true }) {
+function FactRows({ source, rows, withEvidence = true, availability = null, availabilityNote = "" }) {
   return (
     <dl className="source-facts">
+      {/* Phase 4D.1: links are never visited, so their availability is "Not checked" (never "none broken"). */}
+      {availability && (
+        <div className="source-fact source-fact-availability">
+          <dt>Link availability</dt>
+          <dd>
+            <span className="source-fact-value">{availability}</span>
+            {availabilityNote && <span className="source-fact-why">{availabilityNote}</span>}
+          </dd>
+        </div>
+      )}
       {rows.map(([label, path, unit, evidence, explanation]) => {
         const value = factAt(source, path);
         return (
@@ -154,8 +165,9 @@ function SourceCard({ source, busy, onAsk }) {
       </div>
       {SECTIONS.map((section) => (
         <Disclosure key={section.id} title={section.title} headingLevel={4} className="source-section">
-          <FactRows source={source} rows={section.rows} />
-          {section.note && <p className="detail-muted source-section-note">{section.note}</p>}
+          <FactRows source={source} rows={section.rows} availability={section.availability}
+            availabilityNote={section.availability ? section.note : ""} />
+          {section.note && !section.availability && <p className="detail-muted source-section-note">{section.note}</p>}
         </Disclosure>
       ))}
       <Disclosure title="Searches" headingLevel={4} className="source-section">
@@ -179,6 +191,7 @@ function ManageSourcesDrawer({ open, onClose, onChanged }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [done, setDone] = useState("");
+  const slow = useSlow(state.status === "loading");
 
   useEffect(() => {
     if (!open) return undefined;
@@ -254,10 +267,19 @@ function ManageSourcesDrawer({ open, onClose, onChanged }) {
               Loading sources...
             </p>
           )}
+          {state.status === "loading" && slow && <p className="detail-muted drawer-slow">{SLOW_TEXT}</p>}
           {state.status === "error" && (
             <div className="detail-notice tone-error" role="alert">
               <p>Could not load your sources: {state.error}</p>
-              <Button size="sm" variant="secondary" onClick={() => setVersion((v) => v + 1)}>
+              <Button
+                size="sm"
+                variant="secondary"
+                onClick={() => {
+                  // Phase 4D.1: reads again only; a hide or restore is never sent again.
+                  setState({ status: "loading", data: null, error: "" });
+                  setVersion((v) => v + 1);
+                }}
+              >
                 Try again
               </Button>
             </div>
