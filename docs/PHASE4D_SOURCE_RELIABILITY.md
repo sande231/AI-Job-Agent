@@ -29,7 +29,7 @@ against the unchanged reader.
 ## 1. Start state and baseline
 
 - **Branch and commits:** `phase2-ui-redesign-sanitized` at c3bc26c, tracking `origin/phase2-ui-redesign`; `main` at 55ef9ab; clean tree; noreply author address.
-- **Backup:** `~/AI-Job-Agent-backups/AI-Job-Agent-all-branches.20261221-234345.before-phase4d.bundle`. Before any change it was verified ("is okay"), restore-tested in a mirror clone, checked with fsck (no errors), and compared: every branch tip and every branch's tracked files matched. All 29 earlier backups are kept.
+- **Backup:** `~/AI-Job-Agent-backups/AI-Job-Agent-all-branches.20261221-234345.before-phase4d.bundle`. Before any change it was verified ("is okay"), restore-tested in a mirror clone, checked with fsck (no errors), and compared: every branch tip and every branch's tracked files matched. Every earlier backup is kept.
 - **Baseline:**
   - backend 2187 passed;
   - frontend 542, passing in UTC, New York, Los Angeles and Kathmandu, and 541/542 in Pago Pago and Kiritimati (`documents.test.js`, section 9);
