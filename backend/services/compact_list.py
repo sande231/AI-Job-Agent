@@ -34,7 +34,7 @@ COVERAGE_KEYS = ("basis", "text", "preferred_text", "review_text")
 REQUIRED_KEYS = ("total", "covered", "verified", "review")
 
 FRESHNESS_KEYS = ("availability", "age", "state", "source")
-STATED_KEYS = ("date", "precision", "text", "source")
+STATED_KEYS = ("date", "precision", "text", "source", "in_future", "passed")
 OPPORTUNITY_KEYS = ("availability", "age", "state", "sources")
 EARLIEST_KEYS = ("date", "precision", "text", "source", "job_id")
 DUPLICATE_KEYS = ("opportunity_id", "representative", "sources", "possible_duplicates", "grouped_by_you")
