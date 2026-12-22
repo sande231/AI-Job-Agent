@@ -1,0 +1,382 @@
+{
+ "matrix": "dataset/reliability_phase4d.json",
+ "scenarios": 33,
+ "scenarios_passed": 33,
+ "checks": 609,
+ "checks_passed": 609,
+ "by_area": {
+  "age_and_observation": {
+   "scenarios": 1,
+   "passed": 1
+  },
+  "all_hidden": {
+   "scenarios": 1,
+   "passed": 1
+  },
+  "applications_hidden_source": {
+   "scenarios": 1,
+   "passed": 1
+  },
+  "conflicting_availability": {
+   "scenarios": 1,
+   "passed": 1
+  },
+  "cross_provider_groups": {
+   "scenarios": 1,
+   "passed": 1
+  },
+  "duplicate_source_records": {
+   "scenarios": 1,
+   "passed": 1
+  },
+  "empty_source": {
+   "scenarios": 1,
+   "passed": 1
+  },
+  "explicitly_closed": {
+   "scenarios": 1,
+   "passed": 1
+  },
+  "failed_searches": {
+   "scenarios": 1,
+   "passed": 1
+  },
+  "genuine_reposts": {
+   "scenarios": 1,
+   "passed": 1
+  },
+  "grouped_hidden_source": {
+   "scenarios": 1,
+   "passed": 1
+  },
+  "hidden_sources": {
+   "scenarios": 1,
+   "passed": 1
+  },
+  "hidden_still_searched": {
+   "scenarios": 1,
+   "passed": 1
+  },
+  "incomplete_descriptions": {
+   "scenarios": 1,
+   "passed": 1
+  },
+  "invalid_links": {
+   "scenarios": 1,
+   "passed": 1
+  },
+  "migration_restart": {
+   "scenarios": 1,
+   "passed": 1
+  },
+  "missing_descriptions": {
+   "scenarios": 1,
+   "passed": 1
+  },
+  "missing_history": {
+   "scenarios": 1,
+   "passed": 1
+  },
+  "missing_links": {
+   "scenarios": 1,
+   "passed": 1
+  },
+  "multiple_sources": {
+   "scenarios": 1,
+   "passed": 1
+  },
+  "no_requests": {
+   "scenarios": 1,
+   "passed": 1
+  },
+  "one_source": {
+   "scenarios": 1,
+   "passed": 1
+  },
+  "partial_searches": {
+   "scenarios": 1,
+   "passed": 1
+  },
+  "possible_reposts": {
+   "scenarios": 1,
+   "passed": 1
+  },
+  "possibly_closed": {
+   "scenarios": 1,
+   "passed": 1
+  },
+  "posting_warnings": {
+   "scenarios": 1,
+   "passed": 1
+  },
+  "rate_limited": {
+   "scenarios": 1,
+   "passed": 1
+  },
+  "repeated_searches": {
+   "scenarios": 1,
+   "passed": 1
+  },
+  "restored_sources": {
+   "scenarios": 1,
+   "passed": 1
+  },
+  "sample_vs_live": {
+   "scenarios": 1,
+   "passed": 1
+  },
+  "separate_requisitions": {
+   "scenarios": 1,
+   "passed": 1
+  },
+  "unchecked_links": {
+   "scenarios": 1,
+   "passed": 1
+  },
+  "visible_ranking": {
+   "scenarios": 1,
+   "passed": 1
+  }
+ },
+ "acceptance": {
+  "broken_claims": 0,
+  "lost_rows": 0,
+  "requests_on_read": 0,
+  "application_changes": 0,
+  "rank_changes": 0,
+  "hidden_leaks": 0
+ },
+ "results": [
+  {
+   "id": "R01",
+   "area": "one_source",
+   "checks": 53,
+   "checks_passed": 53,
+   "problems": []
+  },
+  {
+   "id": "R02",
+   "area": "multiple_sources",
+   "checks": 21,
+   "checks_passed": 21,
+   "problems": []
+  },
+  {
+   "id": "R03",
+   "area": "empty_source",
+   "checks": 23,
+   "checks_passed": 23,
+   "problems": []
+  },
+  {
+   "id": "R04",
+   "area": "missing_descriptions",
+   "checks": 15,
+   "checks_passed": 15,
+   "problems": []
+  },
+  {
+   "id": "R05",
+   "area": "incomplete_descriptions",
+   "checks": 12,
+   "checks_passed": 12,
+   "problems": []
+  },
+  {
+   "id": "R06",
+   "area": "invalid_links",
+   "checks": 31,
+   "checks_passed": 31,
+   "problems": []
+  },
+  {
+   "id": "R07",
+   "area": "missing_links",
+   "checks": 12,
+   "checks_passed": 12,
+   "problems": []
+  },
+  {
+   "id": "R08",
+   "area": "unchecked_links",
+   "checks": 11,
+   "checks_passed": 11,
+   "problems": []
+  },
+  {
+   "id": "R09",
+   "area": "repeated_searches",
+   "checks": 23,
+   "checks_passed": 23,
+   "problems": []
+  },
+  {
+   "id": "R10",
+   "area": "genuine_reposts",
+   "checks": 20,
+   "checks_passed": 20,
+   "problems": []
+  },
+  {
+   "id": "R11",
+   "area": "possible_reposts",
+   "checks": 14,
+   "checks_passed": 14,
+   "problems": []
+  },
+  {
+   "id": "R12",
+   "area": "duplicate_source_records",
+   "checks": 14,
+   "checks_passed": 14,
+   "problems": []
+  },
+  {
+   "id": "R13",
+   "area": "cross_provider_groups",
+   "checks": 19,
+   "checks_passed": 19,
+   "problems": []
+  },
+  {
+   "id": "R14",
+   "area": "separate_requisitions",
+   "checks": 13,
+   "checks_passed": 13,
+   "problems": []
+  },
+  {
+   "id": "R15",
+   "area": "hidden_sources",
+   "checks": 29,
+   "checks_passed": 29,
+   "problems": []
+  },
+  {
+   "id": "R16",
+   "area": "restored_sources",
+   "checks": 19,
+   "checks_passed": 19,
+   "problems": []
+  },
+  {
+   "id": "R17",
+   "area": "all_hidden",
+   "checks": 30,
+   "checks_passed": 30,
+   "problems": []
+  },
+  {
+   "id": "R18",
+   "area": "applications_hidden_source",
+   "checks": 15,
+   "checks_passed": 15,
+   "problems": []
+  },
+  {
+   "id": "R19",
+   "area": "grouped_hidden_source",
+   "checks": 21,
+   "checks_passed": 21,
+   "problems": []
+  },
+  {
+   "id": "R20",
+   "area": "failed_searches",
+   "checks": 20,
+   "checks_passed": 20,
+   "problems": []
+  },
+  {
+   "id": "R21",
+   "area": "partial_searches",
+   "checks": 18,
+   "checks_passed": 18,
+   "problems": []
+  },
+  {
+   "id": "R22",
+   "area": "rate_limited",
+   "checks": 18,
+   "checks_passed": 18,
+   "problems": []
+  },
+  {
+   "id": "R23",
+   "area": "missing_history",
+   "checks": 26,
+   "checks_passed": 26,
+   "problems": []
+  },
+  {
+   "id": "R24",
+   "area": "sample_vs_live",
+   "checks": 19,
+   "checks_passed": 19,
+   "problems": []
+  },
+  {
+   "id": "R25",
+   "area": "posting_warnings",
+   "checks": 17,
+   "checks_passed": 17,
+   "problems": []
+  },
+  {
+   "id": "R26",
+   "area": "conflicting_availability",
+   "checks": 12,
+   "checks_passed": 12,
+   "problems": []
+  },
+  {
+   "id": "R27",
+   "area": "migration_restart",
+   "checks": 18,
+   "checks_passed": 18,
+   "problems": []
+  },
+  {
+   "id": "R28",
+   "area": "age_and_observation",
+   "checks": 10,
+   "checks_passed": 10,
+   "problems": []
+  },
+  {
+   "id": "R29",
+   "area": "possibly_closed",
+   "checks": 12,
+   "checks_passed": 12,
+   "problems": []
+  },
+  {
+   "id": "R30",
+   "area": "explicitly_closed",
+   "checks": 9,
+   "checks_passed": 9,
+   "problems": []
+  },
+  {
+   "id": "R31",
+   "area": "hidden_still_searched",
+   "checks": 16,
+   "checks_passed": 16,
+   "problems": []
+  },
+  {
+   "id": "R32",
+   "area": "no_requests",
+   "checks": 14,
+   "checks_passed": 14,
+   "problems": []
+  },
+  {
+   "id": "R33",
+   "area": "visible_ranking",
+   "checks": 5,
+   "checks_passed": 5,
+   "problems": []
+  }
+ ]
+}

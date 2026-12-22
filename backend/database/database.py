@@ -1336,6 +1336,10 @@ def create_discovered_jobs_table():
     from database.freshness import create_freshness_tables
     create_freshness_tables()
 
+    # Phase 4D: source visibility settings and provider run outcomes (additive).
+    from database.source_settings import create_source_tables
+    create_source_tables()
+
 
 # ---------------------------------------------------------------------------
 # Phase 4B: identity columns (indexed duplicate lookups) and the person's

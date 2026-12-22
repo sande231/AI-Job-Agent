@@ -104,6 +104,11 @@ from services import freshness as freshness_rules
 from services import salary as salary_rules
 from services.discovery.orchestrator import OBSERVED_IN
 from database import freshness as freshness_db
+# Phase 4D: source reliability facts, source visibility and the compact list.
+from database import source_settings as sources_db
+from services import compact_list
+from services import source_reliability
+from services.source_visibility import Visibility, source_key_of
 from services.ats_detector import detect_ats_platform
 from services.apply_adapters import get_adapter_for_url
 
@@ -2053,45 +2058,66 @@ def save_discovered_job(job: DiscoveredJob):
 
 
 @app.get("/discovered-jobs")
-def get_discovered_jobs():
+def get_discovered_jobs(view: str = None):
     """
     Saved jobs with their saved AI analysis (if any) and, from Phase 3E,
     a local match for each (label, counts, order). Never calls the AI.
     The evidence and requirement-by-requirement explanation are only in
     GET /discovered-jobs/{id}.
+
+    Phase 4D: postings from sources the person hid are left out (display
+    only; see services/source_visibility.py). "view=compact" gives one
+    compact row per opportunity (services/compact_list.py); without it the
+    full list is unchanged.
     """
-    saved = get_discovered_jobs_from_db()
+    if view not in (None, "", "full", "compact"):
+        raise BadRequestError("Unknown list view. Use view=compact or leave it out.", code="unknown_list_view")
+    compact = view == "compact"
+    saved_all = get_discovered_jobs_from_db()
     context = current_analysis_context()
-    matches = local_matches(saved)
-    jobs = [
-        with_local_match(describe_job(job, **context), matches)
-        for job in saved
-    ]
+    # Ranks over every saved posting, as before: hiding a source never
+    # changes a visible posting's rank.
+    matches = local_matches(saved_all)
 
     # Phase 4B: every saved posting is still listed (each keeps its own
     # analysis and match); "duplicates" says which opportunity it belongs
     # to, so the page shows one card per opportunity. Grouping never
     # changes a match or the order of matches.
-    opportunities = duplicates.current_opportunities(saved)
+    opportunities = duplicates.current_opportunities(saved_all)
+    visibility = Visibility(opportunities, sources_db.hidden_sources())
+    saved = visibility.visible_jobs(saved_all)
+    if compact:
+        saved = [job for job in saved if visibility.representative(job["id"]) == job["id"]]
+    jobs = [
+        with_local_match(describe_job(job, **context), matches)
+        for job in saved
+    ]
     for job in jobs:
-        job["duplicates"] = opportunities.info(job["id"])
+        job["duplicates"] = visibility.info(job["id"])
 
     # Phase 4C: each posting's freshness (its own source's dates and
-    # availability) and its opportunity's (from every source, naming the
-    # one behind the statement). Worked out now; nothing is fetched.
-    fresh, opportunity_fresh = freshness_rules.freshness_for(saved, opportunities.members)
+    # availability) and its opportunity's (from every visible source,
+    # naming the one behind the statement). Worked out now; nothing is fetched.
+    fresh_of = visibility.visible_jobs(saved_all) if compact else saved
+    fresh, opportunity_fresh = freshness_rules.freshness_for(fresh_of, visibility.members)
     for job in jobs:
         job["freshness"] = fresh.get(job["id"])
         job["opportunity_freshness"] = opportunity_fresh.get(job["id"])
 
-    return {
+    hidden_postings = visibility.hidden_postings()
+    response = {
         "message": "Discovered jobs retrieved successfully",
         "total_jobs": len(jobs),
-        "jobs": jobs,
-        "duplicate_summary": opportunities.summary(),
+        "jobs": [compact_list.compact_row(job) for job in jobs] if compact else jobs,
+        "duplicate_summary": visibility.summary(),
         "freshness_rules": freshness_rules.RULES_VERSION,
         "matching": matching_info(),
+        "list_contract": compact_list.LIST_CONTRACTS["compact" if compact else "full"],
+        "visibility": {"hidden_sources": len(visibility.hidden),
+                       "hidden_postings": hidden_postings,
+                       "all_hidden": bool(saved_all) and hidden_postings == len(saved_all)},
     }
+    return response
 
 
 def application_link(job_id, guidance=None):
@@ -2125,14 +2151,19 @@ def get_discovered_job(job_id: int):
     # Phase 4B: the other sources of this opportunity and possible
     # duplicates, with plain reasons. The match above is this posting's own.
     opportunities = duplicates.current_opportunities()
-    described["duplicates"] = duplicates.duplicate_detail(opportunities, job_id)
+    # Phase 4D: a hidden source's postings are left out of the details of
+    # another posting (only how many there are is said); a posting of a
+    # hidden source itself can still be opened (for example from Applications).
+    visibility = Visibility(opportunities, sources_db.hidden_sources())
+    described["duplicates"] = visibility.detail(duplicates.duplicate_detail(opportunities, job_id), job_id)
 
     # Phase 4C: freshness as in the list, and the salary every source of
     # the opportunity states (kept apart; a difference is named).
-    members = [row for row in (get_discovered_job_by_id(member) for member in opportunities.members(job_id)) if row]
+    shown_members = [m for m in opportunities.members(job_id) if m == job_id or visibility.visible(m)]
+    members = [row for row in (get_discovered_job_by_id(member) for member in shown_members) if row]
     if not any(row["id"] == job_id for row in members):
         members.append(get_discovered_job_by_id(job_id))
-    fresh, opportunity_fresh = freshness_rules.freshness_for(members, opportunities.members)
+    fresh, opportunity_fresh = freshness_rules.freshness_for(members, lambda _: [row["id"] for row in members])
     described["freshness"] = fresh.get(job_id)
     described["opportunity_freshness"] = opportunity_fresh.get(job_id)
     # Every source's own dates and availability (for the sources list).
@@ -2160,7 +2191,9 @@ def _require_jobs(job_ids):
 def duplicates_review():
     """Opportunities that may be the same job, for the person to decide."""
     opportunities = duplicates.current_opportunities()
-    return {"review": duplicates.review_queue(opportunities), "summary": opportunities.summary()}
+    # Phase 4D: possible duplicates of hidden sources are not shown.
+    visibility = Visibility(opportunities, sources_db.hidden_sources())
+    return {"review": visibility.review_queue(), "summary": visibility.summary()}
 
 
 @app.get("/duplicates/actions")
@@ -2233,16 +2266,88 @@ def duplicates_undo(action_id: int):
 
 
 
+# ---------------------------------------------------------------------------
+# Phase 4D: source reliability facts and source visibility. Local only:
+# reading, hiding and restoring never contact a provider, visit a link or
+# call the AI. Hiding is display only (services/source_visibility.py).
+# ---------------------------------------------------------------------------
+
+def _sources_now():
+    saved = get_discovered_jobs_from_db()
+    return saved, duplicates.current_opportunities(saved), sources_db.hidden_sources()
+
+
+def _require_listed_source(source_key, saved, hidden):
+    if source_key not in source_reliability.listed_keys(saved, hidden):
+        raise NotFoundError("No saved posting or search comes from this source.", code="source_not_found")
+
+
+@app.get("/sources")
+def get_sources():
+    """Every source with its facts (counts, never a score) and whether it is hidden."""
+    saved, opportunities, hidden = _sources_now()
+    return source_reliability.sources_view(saved, opportunities, hidden)
+
+
+@app.get("/sources/{source_key}/evidence")
+def get_source_evidence(source_key: str, fact: str, limit: int = 25):
+    """The saved postings behind one count (links are described, never offered)."""
+    if fact not in source_reliability.POSTING_FACTS and fact != "availability.closed_explicitly":
+        raise BadRequestError("Unknown fact.", code="unknown_source_fact")
+    saved, opportunities, hidden = _sources_now()
+    _require_listed_source(source_key, saved, hidden)
+    return source_reliability.evidence_view(saved, opportunities, hidden, source_key, fact,
+                                            limit=max(1, min(int(limit), 100)))
+
+
+def _visibility_answer(source_key, changed, message):
+    saved, opportunities, hidden = _sources_now()
+    view = source_reliability.sources_view(saved, opportunities, hidden)
+    source = next((entry for entry in view["sources"] if entry["key"] == source_key), None)
+    return {"message": message, "changed": changed, "source": source, "all_hidden": view["all_hidden"],
+            "hidden_postings": view["hidden_postings"]}
+
+
+@app.post("/sources/{source_key}/hide")
+def hide_source(source_key: str):
+    """Hide a source's postings from Discover, the Dashboard and trends.
+    Nothing is deleted; Applications are not affected; searches go on."""
+    saved, _, hidden = _sources_now()
+    _require_listed_source(source_key, saved, hidden)
+    changed = sources_db.set_hidden(source_key, True)
+    return _visibility_answer(source_key, changed, "Source hidden. Nothing was deleted. You can restore it.")
+
+
+@app.post("/sources/{source_key}/restore")
+def restore_source(source_key: str):
+    saved, _, hidden = _sources_now()
+    _require_listed_source(source_key, saved, hidden)
+    changed = sources_db.set_hidden(source_key, False)
+    return _visibility_answer(source_key, changed, "Source restored.")
+
+
+@app.post("/sources/restore-all")
+def restore_all_sources():
+    restored = sources_db.restore_all()
+    saved, opportunities, hidden = _sources_now()
+    view = source_reliability.sources_view(saved, opportunities, hidden)
+    return {"message": "Every source is shown again.", "restored": restored, "all_hidden": view["all_hidden"],
+            "hidden_postings": view["hidden_postings"]}
+
+
 @app.post("/job-trends")
 def job_trends_for(body: TrendsRequest):
     """
     Phase 3F local trends: what a chosen set of saved postings asks for.
     Read-only and free (POST only because the id list can be long).
     """
-    saved = get_discovered_jobs_from_db()
+    every_saved = get_discovered_jobs_from_db()
+    # Phase 4D: hidden sources are left out, except for the Applications scope.
+    visibility = Visibility(duplicates.current_opportunities(every_saved), sources_db.hidden_sources())
+    saved = visibility.visible_jobs(every_saved)
     if body.scope == "applications":
         linked = {a.get("discovered_job_id") for a in get_applications_from_db() if a.get("discovered_job_id")}
-        jobs, label = [j for j in saved if j["id"] in linked], "your saved applications"
+        jobs, label = [j for j in every_saved if j["id"] in linked], "your saved applications"
     elif body.scope in ("current", "selected"):
         wanted = set(body.ids or [])
         jobs = [j for j in saved if j["id"] in wanted]
@@ -2261,7 +2366,7 @@ def job_trends_for(body: TrendsRequest):
     candidate = local[0]
     # Phase 3G: where each counted posting is shown, so the count can be
     # compared with the visible lists (filtered-out and moved jobs count too).
-    matches = local_matches(saved, local) if jobs else {}
+    matches = local_matches(every_saved, local) if jobs else {}
 
     def place_of(job):
         match = matches.get(job["id"])
@@ -2271,14 +2376,16 @@ def job_trends_for(body: TrendsRequest):
             return "filtered"
         return "recommended" if match and local_recommended(match) else "other"
 
-    # Phase 4B: the sources of one confirmed opportunity count once.
-    opportunities = duplicates.current_opportunities(saved) if jobs else None
-
+    # Phase 4B: the sources of one confirmed opportunity count once
+    # (Phase 4D: through a visible posting when one exists).
     def opportunity_of(job):
-        return opportunities.representative(job["id"]), opportunities.representative(job["id"]) == job["id"]
+        shown = visibility.representative(job["id"])
+        if shown is None:   # every source hidden (Applications scope): the Phase 4B representative
+            shown = visibility.opportunities.representative(job["id"])
+        return shown, shown == job["id"]
 
     return {"trends": job_trends.trends(jobs, None if candidate.get("empty") else candidate, label, place_of,
-                                        opportunity_of if opportunities else None),
+                                        opportunity_of if jobs else None),
             "matching": matching_info()}
 
 
@@ -3235,11 +3342,19 @@ def live_discover_and_save_jobs():
     report = {}
 
     with one_live_search():
-        jobs = search_multiple_internship_categories(
-            results_per_category=1,
-            plan=plan,
-            report=report,
-        )
+        try:
+            jobs = search_multiple_internship_categories(
+                results_per_category=1,
+                plan=plan,
+                report=report,
+            )
+        except Exception:
+            # Phase 4D: a run that ended in an error is still part of each
+            # source's search history (its provider outcomes only; Phase 4C
+            # records no search and no observation for it).
+            if report.get("provider_runs"):
+                sources_db.record_provider_runs(report["provider_runs"], ended_in_error=True)
+            raise
 
     saved_ids = []
     skipped_jobs = []
@@ -3293,9 +3408,14 @@ def live_discover_and_save_jobs():
     # evidence. Only here: a run that ended in an error never reaches this
     # line, and a preview never records anything.
     freshness_db.record_run(report.get("search_records") or [], observations, app_clock.utc_iso())
+    # Phase 4D: each provider's outcome, for the source's search history.
+    sources_db.record_provider_runs(report.get("provider_runs") or [])
 
     saved_jobs = saved_with_local_matches(saved_ids, context)
     summary = discovery_run_summary(report, len(jobs), saved_ids, skipped_jobs)
+    # Phase 4D: new postings of a hidden source are saved but stay hidden; say how many.
+    hidden = sources_db.hidden_sources()
+    summary["hidden"] = {"saved_postings": sum(1 for job in saved_jobs if source_key_of(job) in hidden)}
 
     # Shown in the "Already saved" list: same read-only facts as live
     # results (no AI involved).
@@ -4239,7 +4359,7 @@ def generate_thank_you_endpoint(round_id: int, confirm: bool = False, consent: O
 def get_dashboard():
     summary = get_application_summary()
     upcoming_interviews = get_upcoming_interviews()
-    discovered_jobs = get_discovered_jobs_from_db()
+    all_discovered = get_discovered_jobs_from_db()
     applications = get_applications_from_db()
 
     # Phase 3E: top jobs by the same local match and order Discover
@@ -4248,14 +4368,18 @@ def get_dashboard():
     # strict preference) and not already in Applications. A saved AI score
     # is still shown, labelled as such.
     context = current_analysis_context()
-    matches = local_matches(discovered_jobs)
+    matches = local_matches(all_discovered)
     # Phase 4B: one opportunity counts once (its representative posting),
     # and an opportunity already in Applications through any of its
     # sources is not an open job. Ranks are unchanged.
-    opportunities = duplicates.current_opportunities(discovered_jobs)
-    moved_groups = {opportunities.group_id(job["id"]) for job in discovered_jobs
+    opportunities = duplicates.current_opportunities(all_discovered)
+    moved_groups = {opportunities.group_id(job["id"]) for job in all_discovered
                     if job["status"] in MOVED_DISCOVERED_STATUSES}
-    open_jobs = duplicates.one_per_opportunity(opportunities, [
+    # Phase 4D: postings of hidden sources are not counted or shown here
+    # (applications always are).
+    visibility = Visibility(opportunities, sources_db.hidden_sources())
+    discovered_jobs = visibility.visible_jobs(all_discovered)
+    open_jobs = visibility.one_per_opportunity([
         job for job in discovered_jobs
         if job["status"] not in MOVED_DISCOVERED_STATUSES and opportunities.group_id(job["id"]) not in moved_groups])
     recommended = sorted(
@@ -4305,5 +4429,5 @@ def get_dashboard():
         "recent_applications": recent_applications,
         "review_jobs_count": len(review_jobs),
         "offers_count": len(offers),
-        "duplicate_summary": opportunities.summary(),
+        "duplicate_summary": visibility.summary(),
     }

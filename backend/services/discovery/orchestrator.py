@@ -116,6 +116,13 @@ class ProviderOutcome:
     more_available: bool = False  # the provider had more pages than the budget allowed
     retry_after_seconds: int = None  # Phase 4B: the provider asked to wait this long
     searches: list = field(default_factory=list)  # Phase 4C: one record per planned search (server only)
+    started_at: str = None       # Phase 4D: when this provider's part of the run started (server only)
+    without_link: int = 0        # Phase 4D: results dropped for a missing or unsafe link (server only)
+
+    def server_record(self):
+        """Phase 4D: the outcome kept on the server for the source's search history (never sent)."""
+        return {**self.public(), "started_at": self.started_at, "without_link": self.without_link,
+                "search_outcomes": [{"status": s["status"], "searched_at": s["searched_at"]} for s in self.searches]}
 
     def public(self):
         """What the browser may see (no credential, URL or provider error text)."""
@@ -164,6 +171,8 @@ class DiscoveryResult:
     def summary(self):
         return {
             "search_records": self.search_records(),
+            # Phase 4D: each provider's outcome for its search history (server only, never sent).
+            "provider_runs": [o.server_record() for o in self.outcomes],
             "providers": [o.public() for o in self.outcomes],
             "partial": self.partial,
             "unusable_postings": self.unusable,
@@ -214,6 +223,7 @@ def _run_provider(provider, queries, page_size, deadline, cancel, clock, now, re
     planned = list(queries[:limits.max_searches])
     size = max(1, min(page_size, limits.max_results_per_search, provider.max_page_size))
     started = now()
+    outcome.started_at = started
 
     def record(query, status, exhaustive=False, received=0):
         outcome.searches.append({
@@ -347,6 +357,7 @@ def run_discovery(providers, queries, page_size, *, budget=None, cancel=None, cl
         runs = [one(provider) for provider in providers]
 
     result = DiscoveryResult(outcomes=[outcome for _, outcome in runs])
+    outcome_of = {outcome.provider: outcome for outcome in result.outcomes}
     seen = {}
 
     for found, _ in runs:
@@ -356,6 +367,8 @@ def run_discovery(providers, queries, page_size, *, budget=None, cancel=None, cl
                 url = normalized_job_url(job.get("job_url"))
                 if not url and not keep_unlinked:
                     result.unlinked_removed += 1
+                    if posting.provider in outcome_of:
+                        outcome_of[posting.provider].without_link += 1
                     continue
                 keys = same_posting_keys(posting, job)
                 repeated = keys & seen.keys()

@@ -1875,6 +1875,12 @@
    "catalog_version": "7c667806791d",
    "local_only": true,
    "uses_ai": false
+  },
+  "list_contract": "full-1",
+  "visibility": {
+   "hidden_sources": 0,
+   "hidden_postings": 0,
+   "all_hidden": false
   }
  },
  "details": {
