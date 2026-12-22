@@ -492,8 +492,47 @@ Assertions changed in Phase 4C: listed with their reasons in `docs/PHASE4C_FRESH
   - midnight, daylight saving, month, leap-year and year boundaries;
   - the 30-day line in both directions, and the 14-day line ("over 14 days ago" only when the reader's calendar agrees);
   - the first-found note: its exact wording, and when it is and is not shown.
-- **Run the whole frontend suite in each zone:** `TZ=Pacific/Kiritimati npm test` (and so on). `documents.test.js` fails at UTC-11 and UTC+14 (known since Phase 4B; to be fixed in Phase 4D).
+- **Run the whole frontend suite in each zone:** `TZ=Pacific/Kiritimati npm test` (and so on). `documents.test.js` failed at UTC-11 and UTC+14 (known since Phase 4B; fixed in Phase 4D).
 - Two earlier card checks (`discover.test.js` "list row shows the essentials", `phase4c.test.js` "a card shows one chip") now run with `TZ=UTC`, the zone their times were written for. No assertion changed.
+
+## Phase 4D tests (source facts, hidden sources, the compact list, salary)
+
+- **Frozen first** (commit 4afbe32, before any rule):
+  - the policy `evaluation/ground_truth/phase4d_reliability_policy.md` (rules 4d.1);
+  - the matrix (33 scenarios) from `evaluation/make_reliability_phase4d.py`, and the runner `evaluation/phase4d_reliability.py`;
+  - the Phase 4C.1 schema `14_c3bc26c.sql`. Hashes in `test_phase4d_evaluation.py`.
+- **Salary labels frozen before any run** (commit 55b8ca2):
+  - the guide `ground_truth/phase4d_salary_label_guide.md` (labels 4d.1);
+  - dev and held-out cases from `evaluation/make_salary_phase4d.py`. Hashes in `test_phase4d_salary_labels.py`.
+- **`backend/test_phase4d_sources.py` (32 tests):**
+  - links judged by their form and never called broken;
+  - a posting found again is not new; unknown stays unknown;
+  - a run ending in an error is a failed run (Phase 4C still records no search or observation);
+  - run records hold no provider text; reading facts and evidence contacts no provider;
+  - hiding changes only the setting, and restoring brings everything back;
+  - nothing of a hidden source on cards, the Dashboard or details; ranks unchanged; applications whole;
+  - every source hidden, and restore-all; the run summary's hidden count; unknown sources refused;
+  - concurrent hides and restores; a restart; the Phase 4C.1 upgrade;
+  - the compact list is the full list's cards with fewer fields;
+  - six forbidden behaviours put in on purpose, each of which the frozen matrix must catch (found-again counted as new, a missing link called broken, hiding that deletes, a hidden source still shown, applications hidden, unknown shown as zero);
+  - the frontend fixture `phase4d_lists.json` is this backend's own output.
+- **`backend/test_phase4d_salary_labels.py` (5 tests):** frozen hashes; the generator reproduces both sets and covers every area; dev and held-out share no wording; no label takes a currency from "$"; the results file reproduces and lists every failed case.
+- **`frontend/src/phase4d.test.js` (13 tests):**
+  - the compact and full lists give the same cards, filter options and sort orders, and the same card HTML in six zones;
+  - details wait for the full record of a compact row;
+  - hidden sources: nothing on cards, the note, and the way back when every source is hidden;
+  - facts as counts with units ("Not recorded" for unknown; no score words); the hide explanation;
+  - the drawer offers no link, is a modal dialog with focus handling, and loads only when opened;
+  - one shared today: the next local or UTC midnight in six zones (DST, leap day, year end); one timer for all readers; a page shown again checks the day; no timer while nothing reads it;
+  - the folded availability explanation; narrow-card CSS, with the desktop grid unchanged.
+- **`frontend/src/documents.test.js`:** the library's update time is now checked in all six zones, each with its own expected date and time. It failed before at UTC-11 and UTC+14 because the test expected the UTC day everywhere. The page was right.
+- **Evaluations** (from an empty temporary folder, `JOB_AGENT_TESTING=1 PYTHONPATH=<backend>`): `-m evaluation.phase4d_reliability --check` and `-m evaluation.phase4d_salary --check`.
+- **Benchmarks:**
+  - `backend/evaluation/benchmark_phase4d.py` compares a `git archive` copy of c3bc26c with the current code at 100 to 20,000 postings;
+  - `backend/evaluation/benchmark_phase4d_frontend.mjs` measures parsing, deriving, filtering, sorting and rendering of the full and compact lists in Node.
+- **Run the frontend suite in each zone:** `TZ=Pacific/Kiritimati npm test` (and so on). All six pass with no failure since Phase 4D.
+
+Assertions changed in Phase 4D are listed with their reasons in `docs/PHASE4D_SOURCE_RELIABILITY.md`.
 
 ## Safety built into the backend tests
 

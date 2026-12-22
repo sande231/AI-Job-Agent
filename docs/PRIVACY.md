@@ -343,6 +343,17 @@ See `docs/PHASE4A_DISCOVERY_ARCHITECTURE.md`, section 8.
 - **Logs:** no search words, signatures or posting text are logged by Phase 4C code.
 - **Salary:** each source's stated salary is shown as stated. Nothing about the person (expected pay, for example) is used or stored.
 
+## Source facts and hidden sources (Phase 4D)
+
+- **Local records only:**
+  - `provider_runs` keeps, per provider per Find & Save run, its time, outcome, failure kind and counts. No search words, no posting text, no link, no provider error text and nothing about the person;
+  - `source_settings` keeps which sources the person hid. Nothing else.
+- **Reading facts contacts no one:** GET /sources and its evidence are worked out from saved rows and records. No job source is contacted, no link is visited and no AI is called (tested; the matrix counts provider calls and HTTP requests on every read).
+- **Links are described, never offered:** the evidence lists a posting's title, company and what was found ("The link contains a user name or password. It is not offered as a link."). A link is never repeated there, so a password or script in one is never shown.
+- **No judgement of people or employers:** counts with units only. No score, no percentage, no ranking, no fraud claim. A warning is about a posting's text.
+- **Hidden sources:** hiding changes only what Discover Jobs, the Dashboard and trends show. A card never names a hidden source or shows its link, date or salary. Details say how many hidden sources a job has, never which. Applications always stay whole.
+- **The compact list sends less:** one row per job with the fields a card needs. Descriptions and stored search details now reach the browser only for a job that is opened.
+
 ## How Phase 2G checked this
 
 Checked with synthetic data, a fake AI and outbound network blocked:

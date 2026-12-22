@@ -1,12 +1,15 @@
 # AI Job Agent — Project Handoff
 
-> **Status (2026-12-21): Phase 4C is accepted by the owner, with the
-> Phase 4C.1 corrections** (date consistency and grouped posting
-> accuracy). The owner authorized pushing both together after
-> verification. Phase 4D has NOT started.
-> See the "Phase 4C" and "Phase 4C.1" sections at the end,
-> `docs/PHASE4C_FRESHNESS_AND_SALARY.md` (section 11 for 4C.1) and
-> `~/AI-Job-Agent-review/PHASE4C_FINAL_REPORT.txt`.
+> **Status (2026-12-22): Phase 4D is implemented and waiting for the
+> owner's review** (source facts, hidden sources, a compact list for
+> Discover, narrow cards, one shared "today", a versioned salary
+> evaluation). It is local only: nothing has been pushed or merged.
+> Phase 4E has NOT started. See the "Phase 4D" section at the end,
+> `docs/PHASE4D_SOURCE_RELIABILITY.md` and
+> `~/AI-Job-Agent-review/PHASE4D_FINAL_REPORT.txt`.
+
+> Earlier status (2026-12-21): Phase 4C is accepted by the owner, with the
+> Phase 4C.1 corrections, and pushed (`c3bc26c`).
 
 > Earlier status (2026-12-21): Phase 4C implemented and waiting for the
 > owner's review.
@@ -4355,3 +4358,40 @@ chips and filters, the Phase 4C matrix and every historical evaluation.
    Phase 4D.
 6. A safe GitHub push is approved after verification (Phase 4C together
    with 4C.1).
+
+## Phase 4D (2026-12-22): source reliability, user controls, performance
+
+**Status:** implemented and waiting for the owner's review; local
+commits only. Details, results and decisions:
+`docs/PHASE4D_SOURCE_RELIABILITY.md`.
+
+**What changed:**
+- **Manage sources** (Discover, beside the trends link): each source's
+  facts as counts with units: saved postings, jobs, excerpts, links,
+  repeats, possible reposts, posting warnings, dates and availability,
+  and searches. There is no score, percentage or ranking. Anything
+  unknown says "Not recorded". No link is visited, so none is called
+  broken. Opening it reads only `GET /sources`.
+- **Hide and show again**, per source, explained before it happens:
+  - display only: the source's postings leave Discover, the Dashboard and trends;
+  - nothing is deleted, Applications stay whole, and Find & Save still searches the source;
+  - a job with another visible source stays visible;
+  - "Show all sources" restores everything.
+- **New tables:** `source_settings` and `provider_runs` (additive).
+- **Compact list:** Discover reads `GET /discovered-jobs?view=compact`
+  (contract `compact-1`). The full list (`full-1`) is unchanged.
+- **Narrow cards** (below 480 px): the match label sits under the title.
+- **`useToday.js`:** one "today" for the cards and the open details. It
+  moves at midnight and after sleep or a hidden tab.
+- **Availability explanations:** folded after the first sentence.
+- **`documents.test.js`** passes in all six time zones.
+- **A versioned salary evaluation** (labels 4d.1, dev and held-out). The
+  reader is unchanged; its errors are listed for a later decision.
+
+**Unchanged:** Phase 3 D4 ranking, every frozen policy and label set,
+every historical evaluation, the Phase 4C list contract and runner, and
+the privacy safeguards.
+
+**Not done (later phases):** pagination, pruning and caching (4F);
+new providers (4E).
+

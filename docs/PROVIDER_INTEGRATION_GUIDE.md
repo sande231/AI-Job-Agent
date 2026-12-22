@@ -83,6 +83,12 @@ Rules for each method:
   - Fill `salary_min`, `salary_max`, `salary_currency` and `salary_period` only when the provider states them, plus `salary_text` for its wording. Never infer a currency from "$" or a period from an amount, and never convert.
   - Set `supports_pagination` and report `has_more` truthfully. A search counts as exhaustive (and can support "may be closed") only when the provider says no more pages exist, fewer results came back than were asked for, and nothing was cut.
 
+- **Phase 4D, source facts:**
+  - The orchestrator records each provider's part of a Find & Save run (`provider_runs`): its start time, outcome, failure kind and counts. Report failures through `ProviderFailure` kinds only. A provider's error text is never stored or shown.
+  - `source_type` also names the source's type in Manage sources ("Job board", "Employer's job system", "Public job board").
+  - Facts about a source are counts of what it sent (short excerpts, missing or unusable links, repeats, search outcomes). They are kept apart from what the postings say. Nothing scores a provider, and nothing checks a link: never add a live link check.
+  - A new provider appears in Manage sources once a run searched it or a posting from it is saved. The person can hide it there; hiding never stops it being searched.
+
 ## 3. Budgets
 
 Set `ProviderLimits`:

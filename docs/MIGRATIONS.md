@@ -268,6 +268,21 @@ the end of Phase 3E. For every schema the test checks that:
   - `test_phase4c_freshness.py` upgrades a populated Phase 4B database three times. Rows and applications are unchanged, and no observation or search is invented;
   - the 4C matrix's migration scenarios start from the Phase 4B schema.
 
+## Phase 4D: source settings and provider run outcomes (additive)
+
+- **No change to existing tables:** no column is added to `discovered_jobs`, `discovery_searches` or `posting_observations`, and no existing row is changed.
+- **New tables** (`database/source_settings.py`, created from `create_discovered_jobs_table()` after the Phase 4C tables):
+  - `source_settings`: one row per source the person hid or restored (`source_key` primary key = the provider id, e.g. `adzuna`, or `manual`; `hidden` 0/1; `updated_at`). Display only;
+  - `provider_runs`: one row per provider per Find & Save run, including a run that ended in an error (`started_at`, the same time as that run's Phase 4C search records; `recorded_at`; `provider`, `provider_name`; `status` complete/partial/failed; `failure` kind; `ended_in_error`; counts of requests, results received, usable, unusable and without a link; searches planned, complete, failed, not tried);
+  - index `idx_provider_runs_provider` (provider, started_at).
+- **Nothing is backfilled.** A run from before Phase 4D is known only from its Phase 4C search records: it is counted as a run whose outcome was not recorded, and its requests and results stay unknown (`null`), never zero.
+- **Idempotent:** `CREATE ... IF NOT EXISTS`; repeated starts change nothing. Hide and restore use `BEGIN IMMEDIATE` and an upsert, so two at once leave one row per source.
+- **Nothing is deleted by hiding:** hiding writes only `source_settings`. Removing a saved posting does not touch either table (they do not refer to postings).
+- **Tests:**
+  - `test_populated_migrations.py` adds the Phase 4C.1 schema (`14_c3bc26c.sql`, 14 schemas);
+  - `test_phase4d_sources.py` upgrades a populated Phase 4C.1 database three times (every row kept, the new tables empty, a legacy run counted as "outcome not recorded"), checks a restart keeps a hidden source hidden, and runs hides and restores from six threads at once;
+  - the 4D matrix's migration scenario (R23) starts from the Phase 4C.1 schema.
+
 ## Rules for new migrations
 
 - Add; don't change or remove. Never drop or rename a column that an
