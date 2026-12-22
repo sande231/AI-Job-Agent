@@ -273,6 +273,8 @@ test("4D: on narrow screens the label sits below the title, and desktop is uncha
   const css = read("./styles/discover.css");
   const narrow = css.slice(css.indexOf("@media (max-width: 479px)"));
   assert.match(narrow, /\.job-row-main \{\s*display: contents;/);
+  // The mark spans 30 rows: a row gap would leave a blank band under the card's text.
+  assert.match(narrow, /\.job-row \{\s*grid-template-columns: auto minmax\(0, 1fr\);\s*row-gap: 0;/);
   assert.match(narrow, /\.job-row-main > \.job-row-title \{\s*order: 1;/);
   assert.match(narrow, /\.job-row-side \{\s*order: 2;/);
   assert.match(narrow, /font-size: var\(--text-xs\)/, "no smaller than 12px");

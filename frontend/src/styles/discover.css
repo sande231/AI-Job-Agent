@@ -3140,9 +3140,18 @@
    title about 100px). The card's column is laid out in the card's own
    grid; wider screens are unchanged. */
 @media (max-width: 479px) {
+  /* No row gap: the company mark spans 30 rows, and a gap would repeat on
+     each empty one (a blank band at the card's foot). The items keep their
+     3px spacing as margins instead. */
   .job-row {
     grid-template-columns: auto minmax(0, 1fr);
-    row-gap: 3px;
+    row-gap: 0;
+  }
+
+  .job-row-main > :not(.job-row-title),
+  .job-row-side,
+  .job-row-foot {
+    margin-top: 3px;
   }
 
   .job-row > .company-mark {
