@@ -138,7 +138,12 @@ test("4D.1: every Discover drawer is loaded only when opened, guarded, and never
   assert.doesNotMatch(page, /\blazy\(\(\) => import/, "no drawer bypasses lazyDrawer");
   assert.equal((page.match(/<DrawerBoundary\b/g) || []).length, 3);
   // Closing or Try again makes a fresh lazy drawer (the next opening loads again).
-  assert.equal((page.match(/reloadDrawer\("(trends|review|sources)"\)/g) || []).length, 12);
+  assert.equal((page.match(/onRetry=\{\(\) => reloadDrawer\("(trends|review|sources)"\)\}/g) || []).length, 6);
+  assert.equal((page.match(/onClose=\{\(\) => closeDrawer\(set(Trends|Review|Sources)Open, "(trends|review|sources)"\)\}/g) || []).length, 6);
+  // Focus returns to the button that opened it, even after Try again replaced the message.
+  assert.match(page, /drawerOpener\.current = document\.activeElement;/);
+  assert.match(page, /if \(lost && opener\?\.isConnected\) opener\.focus\(\);/);
+  assert.equal((page.match(/openDrawer\(set(Trends|Review|Sources)Open\)/g) || []).length, 5);
   const loader = read("./components/discover/DrawerLoader.jsx") + read("./components/discover/drawerLoad.jsx");
   for (const code of [loader, read("./useSlow.js")]) {
     assert.doesNotMatch(code, /setInterval|apiRequest|fetch\(/, "nothing retries or sends on its own");

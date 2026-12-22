@@ -134,6 +134,23 @@ function DiscoverJobsPage({ onNavigate = () => {}, onOpenInterviewPrep }) {
   // A new lazy component on retry or on closing, so a failed load is tried again.
   const [drawers, setDrawers] = useState(() => newDrawers());
   const reloadDrawer = useCallback((key) => setDrawers((current) => ({ ...current, ...newDrawers([key]) })), []);
+  // Phase 4D.1: the button that opened a drawer gets focus back when it
+  // closes, even after "Try again" replaced the message the drawer showed
+  // (that message's own focus return would point at a removed button).
+  const drawerOpener = useRef(null);
+  const openDrawer = (setOpen) => {
+    drawerOpener.current = document.activeElement;
+    setOpen(true);
+  };
+  const closeDrawer = (setOpen, key) => {
+    setOpen(false);
+    reloadDrawer(key);
+    requestAnimationFrame(() => {
+      const opener = drawerOpener.current;
+      const lost = !document.activeElement || document.activeElement === document.body;
+      if (lost && opener?.isConnected) opener.focus();
+    });
+  };
   const { trends: TrendsDrawer, review: ReviewDrawer, sources: SourcesDrawer } = drawers;
   const [detailVersion, setDetailVersion] = useState(0);
   // The last duplicate decision taken in the details ({ jobId, text, actionId }):
@@ -512,7 +529,7 @@ function DiscoverJobsPage({ onNavigate = () => {}, onOpenInterviewPrep }) {
             <Button variant="primary" icon={Eye} onClick={restoreAllSources}>
               Show all sources
             </Button>
-            <Button variant="secondary" onClick={() => setSourcesOpen(true)}>
+            <Button variant="secondary" onClick={() => openDrawer(setSourcesOpen)}>
               Manage sources
             </Button>
           </span>
@@ -635,8 +652,8 @@ function DiscoverJobsPage({ onNavigate = () => {}, onOpenInterviewPrep }) {
       <DiscoverySummary
         preferences={preferences}
         onEditPreferences={() => onNavigate("profile")}
-        onOpenTrends={() => setTrendsOpen(true)}
-        onOpenSources={() => setSourcesOpen(true)}
+        onOpenTrends={() => openDrawer(setTrendsOpen)}
+        onOpenSources={() => openDrawer(setSourcesOpen)}
         onPreview={previewLiveJobs}
         onDiscover={discoverAndAnalyze}
         previewing={busy === "preview"}
@@ -674,7 +691,7 @@ function DiscoverJobsPage({ onNavigate = () => {}, onOpenInterviewPrep }) {
               <EyeOff size={15} aria-hidden="true" />
               <span>{hiddenText}</span>
               <span className="filtered-out-actions">
-                <Button size="sm" variant="ghost" onClick={() => setSourcesOpen(true)}>
+                <Button size="sm" variant="ghost" onClick={() => openDrawer(setSourcesOpen)}>
                   Manage sources
                 </Button>
               </span>
@@ -687,7 +704,7 @@ function DiscoverJobsPage({ onNavigate = () => {}, onOpenInterviewPrep }) {
                 {countLabel(toReview, "saved job has", "saved jobs have")} possible duplicates - not grouped until you decide.
               </span>
               <span className="filtered-out-actions">
-                <Button size="sm" variant="ghost" onClick={() => setReviewOpen(true)}>
+                <Button size="sm" variant="ghost" onClick={() => openDrawer(setReviewOpen)}>
                   Review possible duplicates
                 </Button>
               </span>
@@ -745,19 +762,13 @@ function DiscoverJobsPage({ onNavigate = () => {}, onOpenInterviewPrep }) {
       {reviewOpen && (
         <DrawerBoundary
           name="Duplicate review"
-          onClose={() => {
-            setReviewOpen(false);
-            reloadDrawer("review");
-          }}
+          onClose={() => closeDrawer(setReviewOpen, "review")}
           onRetry={() => reloadDrawer("review")}
         >
           <Suspense fallback={null}>
             <ReviewDrawer
               open={reviewOpen}
-              onClose={() => {
-                setReviewOpen(false);
-                reloadDrawer("review");
-              }}
+              onClose={() => closeDrawer(setReviewOpen, "review")}
               onRetry={() => reloadDrawer("review")}
               onChanged={() => {
                 loadRecommended();
@@ -770,19 +781,13 @@ function DiscoverJobsPage({ onNavigate = () => {}, onOpenInterviewPrep }) {
       {sourcesOpen && (
         <DrawerBoundary
           name="Manage sources"
-          onClose={() => {
-            setSourcesOpen(false);
-            reloadDrawer("sources");
-          }}
+          onClose={() => closeDrawer(setSourcesOpen, "sources")}
           onRetry={() => reloadDrawer("sources")}
         >
           <Suspense fallback={null}>
             <SourcesDrawer
               open={sourcesOpen}
-              onClose={() => {
-                setSourcesOpen(false);
-                reloadDrawer("sources");
-              }}
+              onClose={() => closeDrawer(setSourcesOpen, "sources")}
               onRetry={() => reloadDrawer("sources")}
               onChanged={() => {
                 loadRecommended();
@@ -795,19 +800,13 @@ function DiscoverJobsPage({ onNavigate = () => {}, onOpenInterviewPrep }) {
       {trendsOpen && (
         <DrawerBoundary
           name="Trends"
-          onClose={() => {
-            setTrendsOpen(false);
-            reloadDrawer("trends");
-          }}
+          onClose={() => closeDrawer(setTrendsOpen, "trends")}
           onRetry={() => reloadDrawer("trends")}
         >
           <Suspense fallback={null}>
             <TrendsDrawer
               open={trendsOpen}
-              onClose={() => {
-                setTrendsOpen(false);
-                reloadDrawer("trends");
-              }}
+              onClose={() => closeDrawer(setTrendsOpen, "trends")}
               onRetry={() => reloadDrawer("trends")}
               currentIds={isSavedTab(tab) ? visible.map((job) => job.id).filter((id) => id !== null && id !== undefined) : []}
               currentLabel={isSavedTab(tab) ? `The jobs listed now (${TAB_NAMES[tab]})` : "The jobs listed now (saved tabs only)"}
