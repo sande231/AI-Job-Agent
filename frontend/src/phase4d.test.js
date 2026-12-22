@@ -276,5 +276,7 @@ test("4D: on narrow screens the label sits below the title, and desktop is uncha
   assert.match(narrow, /\.job-row-main > \.job-row-title \{\s*order: 1;/);
   assert.match(narrow, /\.job-row-side \{\s*order: 2;/);
   assert.match(narrow, /font-size: var\(--text-xs\)/, "no smaller than 12px");
+  // The card's 11px lines (skills, tags, status, empty label) are 12px on a phone.
+  assert.match(narrow, /\.job-row \.job-row-tech,\s*\.job-row \.job-row-tag,\s*\.job-row \.job-row-status,\s*\.job-row \.match-pill\.is-empty \{\s*font-size: var\(--text-xs\);/);
   assert.match(css, /\.job-row \{\s*position: relative;\s*display: grid;\s*grid-template-columns: auto minmax\(0, 1fr\) auto;/, "desktop grid as before");
 });

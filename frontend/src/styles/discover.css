@@ -3178,6 +3178,14 @@
     font-size: var(--text-xs);
   }
 
+  /* No card text under 12px on a phone (11px on wider screens, unchanged). */
+  .job-row .job-row-tech,
+  .job-row .job-row-tag,
+  .job-row .job-row-status,
+  .job-row .match-pill.is-empty {
+    font-size: var(--text-xs);
+  }
+
   .job-row-foot {
     grid-column: 2;
     order: 4;
