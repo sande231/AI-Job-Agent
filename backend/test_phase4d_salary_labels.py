@@ -1,0 +1,48 @@
+"""
+Phase 4D: the salary evaluation's guide and labels are frozen before any
+case is run (labels version 4d.1). A changed file fails here.
+"""
+
+import hashlib
+import json
+from pathlib import Path
+
+from evaluation import make_salary_phase4d as make
+
+HERE = Path(__file__).parent / "evaluation"
+FROZEN = {
+    "ground_truth/phase4d_salary_label_guide.md": "4427907f15a4e72f9d0ab43e1bbc79b16126b18129c5f4a3343d1452513dcfc3",
+    "dataset/salary_phase4d_dev.json": "4abd966960cf927c1c20027dc349ba2cefcd78841d75042c2759e9aadd08a12a",
+    "dataset/salary_phase4d_heldout.json": "6b20315e74fd6994df71577be0a3e0524cac0001951abcefd6d2348a7b892ee8",
+}
+
+
+def test_the_guide_and_labels_are_frozen():
+    for path, digest in FROZEN.items():
+        assert hashlib.sha256((HERE / path).read_bytes()).hexdigest() == digest, path
+
+
+def test_the_generator_reproduces_both_sets_and_covers_every_area():
+    built = make.build()
+    for name, path in make.OUT.items():
+        assert json.loads(path.read_text(encoding="utf-8")) == json.loads(json.dumps(built[name]))
+        covered = {area for case in built[name]["cases"] for area in case["areas"]}
+        assert covered == set(make.AREAS)
+
+
+def test_dev_and_heldout_share_no_wording():
+    def texts(name):
+        cases = make.build()[name]["cases"]
+        return {case.get("description") for case in cases} | {m["description"] for case in cases
+                                                               for m in case.get("members", [])}
+    shared = (texts("dev") & texts("heldout")) - {make.member("")["description"], None}
+    assert shared == set()
+
+
+def test_labels_never_infer_a_currency_from_a_dollar_sign():
+    for name in ("dev", "heldout"):
+        for case in make.build()[name]["cases"]:
+            for label in case.get("labels", []):
+                pay = case["description"] if label["origin"] == "description" else ""
+                if label["origin"] == "description" and label["currency"] == "USD":
+                    assert "USD" in pay or "US$" in pay, case["id"]
