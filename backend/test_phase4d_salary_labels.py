@@ -46,3 +46,14 @@ def test_labels_never_infer_a_currency_from_a_dollar_sign():
                 pay = case["description"] if label["origin"] == "description" else ""
                 if label["origin"] == "description" and label["currency"] == "USD":
                     assert "USD" in pay or "US$" in pay, case["id"]
+
+
+def test_the_results_file_is_this_readers_result():
+    """Results reproduce (the reader is unchanged in Phase 4D; failed cases stay listed)."""
+    from evaluation import phase4d_salary
+    report = phase4d_salary.evaluate()
+    saved = json.loads(phase4d_salary.RESULTS.read_text(encoding="utf-8"))
+    assert report == saved
+    for name in ("dev", "heldout"):
+        failed = [case["id"] for case in report["cases"][name] if not case["correct"]]
+        assert sorted({d["case"] for d in report["disagreements"][name]}) == sorted(failed)
