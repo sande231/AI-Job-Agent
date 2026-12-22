@@ -1,0 +1,2405 @@
+{
+ "labels_version": "4d1.1",
+ "set": "heldout",
+ "cases": [
+  {
+   "id": "H001",
+   "areas": [
+    "code_after",
+    "hourly",
+    "career_transition"
+   ],
+   "title": "Pharmacy Technician (Career Changers Welcome)",
+   "location": "Tampa, FL",
+   "description": "Fill prescriptions under a pharmacist's supervision, manage inventory and help customers at the counter. Technicians are paid 24 USD hourly. Retail and customer-service experience counts.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 24,
+     "max": 24,
+     "currency": "USD",
+     "period": "hour",
+     "span": "24 USD hourly"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H002",
+   "areas": [
+    "range_dash",
+    "hourly",
+    "tips",
+    "ambiguous_dollar",
+    "base_salary"
+   ],
+   "title": "Line Cook",
+   "location": "New Orleans, LA",
+   "description": "Prep ingredients, work the grill station and keep the line stocked during dinner service. Wage: $17-$19 per hour + shared tips. Food handler certification is required within thirty days.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 17,
+     "max": 19,
+     "currency": null,
+     "period": "hour",
+     "span": "$17-$19 per hour"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H003",
+   "areas": [
+    "range_to",
+    "annual"
+   ],
+   "title": "Paralegal",
+   "location": "Philadelphia, PA",
+   "description": "Draft documents, manage case files and coordinate filings with the court. Annual compensation for this role ranges from $56,000 to $63,000. A paralegal certificate is preferred.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 56000,
+     "max": 63000,
+     "currency": null,
+     "period": "year",
+     "span": "$56,000 to $63,000"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H004",
+   "areas": [
+    "code_before",
+    "monthly",
+    "international",
+    "internship"
+   ],
+   "title": "Civil Engineering Intern",
+   "location": "Calgary, Canada",
+   "description": "Help engineers with site visits, quantity take-offs and drawings for road projects. The internship pays CAD 3,000 monthly. Students in an accredited engineering program may apply.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 3000,
+     "max": 3000,
+     "currency": "CAD",
+     "period": "month",
+     "span": "CAD 3,000 monthly"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H005",
+   "areas": [
+    "code_before",
+    "hourly",
+    "international"
+   ],
+   "title": "Social Media Assistant",
+   "location": "Dublin, Ireland",
+   "description": "Schedule posts, reply to comments and report weekly on engagement. Rate: EUR 15 per hour. Fluency in English is required; Irish is a bonus.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 15,
+     "max": 15,
+     "currency": "EUR",
+     "period": "hour",
+     "span": "EUR 15 per hour"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H006",
+   "areas": [
+    "hourly",
+    "decimals"
+   ],
+   "title": "Bank Teller",
+   "location": "Charlotte, NC",
+   "description": "Process deposits and withdrawals, balance your drawer and help customers open accounts. Tellers earn $18.40 hourly. Cash-handling experience is preferred.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 18.4,
+     "max": 18.4,
+     "currency": null,
+     "period": "hour",
+     "span": "$18.40 hourly"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H007",
+   "areas": [
+    "unambiguous_symbol",
+    "weekly"
+   ],
+   "title": "Game QA Tester",
+   "location": "Montreal, Canada",
+   "description": "Play pre-release builds, reproduce bugs and write clear reports for developers. Testers are paid £450 weekly. French and English are both used on the team.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 450,
+     "max": 450,
+     "currency": "GBP",
+     "period": "week",
+     "span": "£450 weekly"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H008",
+   "areas": [
+    "range_dash",
+    "decimals",
+    "hourly"
+   ],
+   "title": "Veterinary Assistant",
+   "location": "Boise, ID",
+   "description": "Restrain animals for exams, clean kennels and help the clinic run smoothly. Pay range: $16.00 - $18.50/hr. Comfort with animals of every size is a must.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 16,
+     "max": 18.5,
+     "currency": null,
+     "period": "hour",
+     "span": "$16.00 - $18.50/hr"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H009",
+   "areas": [
+    "daily"
+   ],
+   "title": "Construction Laborer",
+   "location": "Houston, TX",
+   "description": "Set up job sites, move materials and support carpenters and concrete crews. Day rate of $240. OSHA safety training is provided.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 240,
+     "max": 240,
+     "currency": null,
+     "period": "day",
+     "span": "$240"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H010",
+   "areas": [
+    "range_dash",
+    "hourly",
+    "signing_bonus",
+    "several_statements"
+   ],
+   "title": "Dental Hygienist",
+   "location": "Sacramento, CA",
+   "description": "Clean teeth, take X-rays and teach patients good oral-health habits. Hygienists earn $45–$52 per hour plus a $5,000 sign-on bonus. A state hygiene license is required.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 45,
+     "max": 52,
+     "currency": null,
+     "period": "hour",
+     "span": "$45–$52 per hour"
+    },
+    {
+     "origin": "description",
+     "kind": "signing_bonus",
+     "min": 5000,
+     "max": 5000,
+     "currency": null,
+     "period": null,
+     "span": "$5,000"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H011",
+   "areas": [
+    "monthly",
+    "internship"
+   ],
+   "title": "Product Management Intern",
+   "location": "San Francisco, CA",
+   "description": "Write product specs, talk to users and help a team ship a feature by the end of summer. Interns receive a monthly salary of $8,000. Rising seniors are preferred.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 8000,
+     "max": 8000,
+     "currency": null,
+     "period": "month",
+     "span": "$8,000"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H012",
+   "areas": [
+    "unpaid"
+   ],
+   "title": "Library Assistant",
+   "location": "Madison, WI",
+   "description": "Check materials in and out, shelve books and help patrons find resources. This is a volunteer position; no pay is offered. Evening and weekend shifts are part of the schedule.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "H013",
+   "areas": [
+    "range_dash",
+    "hourly",
+    "allowance",
+    "unlisted_period",
+    "several_statements"
+   ],
+   "title": "Automotive Technician",
+   "location": "Kansas City, MO",
+   "description": "Diagnose and repair vehicles, perform maintenance and explain repairs to customers. Technicians earn $28–$40 per hour based on certifications, plus a $250 tool allowance each quarter. Bring your own basic hand tools.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 28,
+     "max": 40,
+     "currency": null,
+     "period": "hour",
+     "span": "$28–$40 per hour"
+    },
+    {
+     "origin": "description",
+     "kind": "allowance",
+     "min": 250,
+     "max": 250,
+     "currency": null,
+     "period": null,
+     "span": "$250"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H014",
+   "areas": [
+    "unlisted_period",
+    "decimals"
+   ],
+   "title": "Spanish Translator (Contract)",
+   "location": "Remote",
+   "description": "Translate marketing and support content and review machine translations for accuracy. We pay $0.12 per word. Native-level Spanish is required.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 0.12,
+     "max": 0.12,
+     "currency": null,
+     "period": null,
+     "span": "$0.12 per word"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H015",
+   "areas": [
+    "annual",
+    "thousands"
+   ],
+   "title": "Event Coordinator",
+   "location": "Nashville, TN",
+   "description": "Book venues, manage vendors and run check-in on event days. Salary of $47,500 per annum. Some late nights are expected during festival season.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 47500,
+     "max": 47500,
+     "currency": null,
+     "period": "year",
+     "span": "$47,500 per annum"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H016",
+   "areas": [
+    "hourly",
+    "unrelated_numbers"
+   ],
+   "title": "Bookkeeper (Career Changers Welcome)",
+   "location": "Cleveland, OH",
+   "description": "Record transactions, run payroll and prepare monthly reports for small-business clients. Part-time, $27 an hour, about 20 hours a week. Training on our accounting software is provided.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 27,
+     "max": 27,
+     "currency": null,
+     "period": "hour",
+     "span": "$27 an hour"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H017",
+   "areas": [
+    "unambiguous_symbol",
+    "range_dash",
+    "annual",
+    "international"
+   ],
+   "title": "Graduate Software Engineer",
+   "location": "Dublin, Ireland",
+   "description": "Join a product squad, pair with senior engineers and ship code in your first month. €42,000 – €48,000 per year. A computing degree or equivalent experience is required.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 42000,
+     "max": 48000,
+     "currency": "EUR",
+     "period": "year",
+     "span": "€42,000 – €48,000 per year"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H018",
+   "areas": [
+    "relocation",
+    "unambiguous_symbol",
+    "international"
+   ],
+   "title": "Graduate Software Engineer",
+   "location": "Dublin, Ireland",
+   "description": "Join a product squad, pair with senior engineers and ship code in your first month. Graduates also receive a €3,000 relocation package. A computing degree or equivalent experience is required.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "relocation",
+     "min": 3000,
+     "max": 3000,
+     "currency": "EUR",
+     "period": null,
+     "span": "€3,000"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H019",
+   "areas": [
+    "code_before",
+    "stipend",
+    "monthly",
+    "international"
+   ],
+   "title": "Data Science Intern",
+   "location": "Mumbai, India",
+   "description": "Clean datasets, build simple models and present results to the analytics lead. Monthly stipend: INR 35,000. Students from any quantitative program may apply.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "stipend",
+     "min": 35000,
+     "max": 35000,
+     "currency": "INR",
+     "period": "month",
+     "span": "INR 35,000"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H020",
+   "areas": [
+    "unambiguous_symbol",
+    "stipend",
+    "range_to",
+    "monthly",
+    "international"
+   ],
+   "title": "Data Science Intern",
+   "location": "Mumbai, India",
+   "description": "Clean datasets, build simple models and present results to the analytics lead. Stipend ₹20,000 to ₹30,000 per month based on college year. Students from any quantitative program may apply.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "stipend",
+     "min": 20000,
+     "max": 30000,
+     "currency": "INR",
+     "period": "month",
+     "span": "₹20,000 to ₹30,000 per month"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H021",
+   "areas": [
+    "unambiguous_symbol",
+    "missing_period",
+    "international"
+   ],
+   "title": "Assistant Accountant",
+   "location": "Melbourne, Australia",
+   "description": "Process invoices, reconcile bank accounts and help prepare BAS lodgements. Package: A$72,000 plus 11.5% superannuation. Applicants must have Australian work rights.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 72000,
+     "max": 72000,
+     "currency": "AUD",
+     "period": null,
+     "span": "A$72,000"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H022",
+   "areas": [
+    "code_before",
+    "decimals",
+    "hourly",
+    "international"
+   ],
+   "title": "Assistant Accountant",
+   "location": "Melbourne, Australia",
+   "description": "Process invoices, reconcile bank accounts and help prepare BAS lodgements. AUD 38.50 per hour for casual staff. Applicants must have Australian work rights.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 38.5,
+     "max": 38.5,
+     "currency": "AUD",
+     "period": "hour",
+     "span": "AUD 38.50 per hour"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H023",
+   "areas": [
+    "code_after",
+    "decimals",
+    "hourly",
+    "international"
+   ],
+   "title": "Summer Student - Parks",
+   "location": "Vancouver, Canada",
+   "description": "Maintain trails, run visitor programs and record wildlife sightings. Summer students earn $19.50/hour CAD. Must be returning to full-time studies in the fall.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 19.5,
+     "max": 19.5,
+     "currency": "CAD",
+     "period": "hour",
+     "span": "$19.50/hour CAD"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H024",
+   "areas": [
+    "unambiguous_symbol",
+    "decimals",
+    "hourly",
+    "international",
+    "internship"
+   ],
+   "title": "Marketing Intern",
+   "location": "Paris, France",
+   "description": "Support product launches, translate campaign content and analyze campaign results. Interns receive €4.35 per hour, the legal minimum for internships in France. An internship agreement with your school is required.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 4.35,
+     "max": 4.35,
+     "currency": "EUR",
+     "period": "hour",
+     "span": "€4.35 per hour"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H025",
+   "areas": [
+    "unambiguous_symbol",
+    "monthly",
+    "international"
+   ],
+   "title": "Customer Service Representative",
+   "location": "Manila, Philippines",
+   "description": "Handle inbound calls for a retail client, resolve issues and record each case. Salary: ₱25,000 monthly. Night shifts follow the client's time zone.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 25000,
+     "max": 25000,
+     "currency": "PHP",
+     "period": "month",
+     "span": "₱25,000 monthly"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H026",
+   "areas": [
+    "code_before",
+    "monthly",
+    "international"
+   ],
+   "title": "Software Developer",
+   "location": "Lagos, Nigeria",
+   "description": "Build payment features, write tests and take part in code reviews. Monthly pay: NGN 450,000. Experience with a modern web framework is required.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 450000,
+     "max": 450000,
+     "currency": "NGN",
+     "period": "month",
+     "span": "NGN 450,000"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H027",
+   "areas": [
+    "unambiguous_symbol",
+    "decimals",
+    "hourly",
+    "international"
+   ],
+   "title": "Retail Assistant",
+   "location": "Auckland, New Zealand",
+   "description": "Serve customers, restock shelves and run the till. NZ$24.50 an hour. Weekend work is required.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 24.5,
+     "max": 24.5,
+     "currency": "NZD",
+     "period": "hour",
+     "span": "NZ$24.50 an hour"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H028",
+   "areas": [
+    "code_before",
+    "monthly",
+    "international",
+    "unrelated_numbers"
+   ],
+   "title": "Research Assistant",
+   "location": "Zurich, Switzerland",
+   "description": "Support a robotics lab with experiments, data collection and literature reviews. CHF 4,200 per month for a 100% position. Good English is required; German is helpful.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 4200,
+     "max": 4200,
+     "currency": "CHF",
+     "period": "month",
+     "span": "CHF 4,200 per month"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H029",
+   "areas": [
+    "ambiguous_other_sign",
+    "monthly",
+    "international"
+   ],
+   "title": "English Teacher",
+   "location": "Tokyo, Japan",
+   "description": "Teach conversational English to adult learners in small groups. Monthly salary of ¥280,000. A bachelor's degree in any subject is required for the visa.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 280000,
+     "max": 280000,
+     "currency": null,
+     "period": "month",
+     "span": "¥280,000"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H030",
+   "areas": [
+    "code_before",
+    "annual",
+    "international"
+   ],
+   "title": "English Teacher",
+   "location": "Tokyo, Japan",
+   "description": "Teach conversational English to adult learners in small groups. Salary: JPY 3,600,000 per year. A bachelor's degree in any subject is required for the visa.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 3600000,
+     "max": 3600000,
+     "currency": "JPY",
+     "period": "year",
+     "span": "JPY 3,600,000 per year"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H031",
+   "areas": [
+    "currency_word",
+    "range_between",
+    "hourly",
+    "career_transition"
+   ],
+   "title": "Pharmacy Technician (Career Changers Welcome)",
+   "location": "Tampa, FL",
+   "description": "Fill prescriptions under a pharmacist's supervision, manage inventory and help customers at the counter. Between 20 and 23 dollars per hour depending on certification. Retail and customer-service experience counts.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 20,
+     "max": 23,
+     "currency": null,
+     "period": "hour",
+     "span": "20 and 23 dollars per hour"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H032",
+   "areas": [
+    "currency_word",
+    "range_to",
+    "hourly"
+   ],
+   "title": "Line Cook",
+   "location": "New Orleans, LA",
+   "description": "Prep ingredients, work the grill station and keep the line stocked during dinner service. Pays 19 to 22 dollars an hour. Food handler certification is required within thirty days.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 19,
+     "max": 22,
+     "currency": null,
+     "period": "hour",
+     "span": "19 to 22 dollars an hour"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H033",
+   "areas": [
+    "one_time",
+    "total"
+   ],
+   "title": "Paralegal",
+   "location": "Philadelphia, PA",
+   "description": "Draft documents, manage case files and coordinate filings with the court. A one-time payment of $1,500 is made after 90 days. A paralegal certificate is preferred.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "one_time",
+     "min": 1500,
+     "max": 1500,
+     "currency": null,
+     "period": "total",
+     "span": "$1,500"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H034",
+   "areas": [
+    "one_time",
+    "total"
+   ],
+   "title": "Event Coordinator",
+   "location": "Nashville, TN",
+   "description": "Book venues, manage vendors and run check-in on event days. Contractors receive a $3,000 lump sum for the festival season. Some late nights are expected during festival season.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "one_time",
+     "min": 3000,
+     "max": 3000,
+     "currency": null,
+     "period": "total",
+     "span": "$3,000"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H035",
+   "areas": [
+    "one_time",
+    "unambiguous_symbol",
+    "total",
+    "international"
+   ],
+   "title": "Social Media Assistant",
+   "location": "Dublin, Ireland",
+   "description": "Schedule posts, reply to comments and report weekly on engagement. €2,500 one-time payment upon completion. Fluency in English is required; Irish is a bonus.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "one_time",
+     "min": 2500,
+     "max": 2500,
+     "currency": "EUR",
+     "period": "total",
+     "span": "€2,500"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H036",
+   "areas": [
+    "no_currency_sign",
+    "k_suffix",
+    "annual",
+    "internship"
+   ],
+   "title": "Civil Engineering Intern",
+   "location": "Calgary, Canada",
+   "description": "Help engineers with site visits, quantity take-offs and drawings for road projects. Salary: 62k per year. Students in an accredited engineering program may apply.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 62000,
+     "max": 62000,
+     "currency": null,
+     "period": "year",
+     "span": "62k per year"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H037",
+   "areas": [
+    "other_employees"
+   ],
+   "title": "Game QA Tester",
+   "location": "Montreal, Canada",
+   "description": "Play pre-release builds, reproduce bugs and write clear reports for developers. Our senior producers make $130,000 a year. French and English are both used on the team.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "H038",
+   "areas": [
+    "future_pay",
+    "internship"
+   ],
+   "title": "Product Management Intern",
+   "location": "San Francisco, CA",
+   "description": "Write product specs, talk to users and help a team ship a feature by the end of summer. Interns who convert to full-time product managers start at $140,000. Rising seniors are preferred.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "H039",
+   "areas": [
+    "other_role",
+    "up_to"
+   ],
+   "title": "Bank Teller",
+   "location": "Charlotte, NC",
+   "description": "Process deposits and withdrawals, balance your drawer and help customers open accounts. Branch managers in our network earn up to $90,000 annually. Cash-handling experience is preferred.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "H040",
+   "areas": [
+    "comparison"
+   ],
+   "title": "Dental Hygienist",
+   "location": "Sacramento, CA",
+   "description": "Clean teeth, take X-rays and teach patients good oral-health habits. We pay 10% above the regional average hygienist wage of $44 per hour. A state hygiene license is required.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "H041",
+   "areas": [
+    "budget"
+   ],
+   "title": "Construction Laborer",
+   "location": "Houston, TX",
+   "description": "Set up job sites, move materials and support carpenters and concrete crews. Projects range from $2 million to $15 million in contract value. OSHA safety training is provided.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "H042",
+   "areas": [
+    "revenue"
+   ],
+   "title": "Bookkeeper (Career Changers Welcome)",
+   "location": "Cleveland, OH",
+   "description": "Record transactions, run payroll and prepare monthly reports for small-business clients. You will reconcile accounts for clients with up to $5M in annual revenue. Training on our accounting software is provided.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "H043",
+   "areas": [
+    "funding",
+    "international"
+   ],
+   "title": "Software Developer",
+   "location": "Lagos, Nigeria",
+   "description": "Build payment features, write tests and take part in code reviews. The startup closed a $12 million seed round. Experience with a modern web framework is required.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "H044",
+   "areas": [
+    "education_assistance",
+    "up_to",
+    "annual"
+   ],
+   "title": "Automotive Technician",
+   "location": "Kansas City, MO",
+   "description": "Diagnose and repair vehicles, perform maintenance and explain repairs to customers. We cover ASE certification fees up to $600 per year. Bring your own basic hand tools.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "education_assistance",
+     "min": null,
+     "max": 600,
+     "currency": null,
+     "period": "year",
+     "span": "$600 per year"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H045",
+   "areas": [
+    "allowance",
+    "total",
+    "internship"
+   ],
+   "title": "Product Management Intern",
+   "location": "San Francisco, CA",
+   "description": "Write product specs, talk to users and help a team ship a feature by the end of summer. Interns get a $1,500 housing stipend for the summer. Rising seniors are preferred.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "allowance",
+     "min": 1500,
+     "max": 1500,
+     "currency": null,
+     "period": "total",
+     "span": "$1,500"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H046",
+   "areas": [
+    "education_assistance",
+    "up_to",
+    "annual"
+   ],
+   "title": "Library Assistant",
+   "location": "Madison, WI",
+   "description": "Check materials in and out, shelve books and help patrons find resources. Tuition assistance up to $4,000 per year for MLIS coursework. Evening and weekend shifts are part of the schedule.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "education_assistance",
+     "min": null,
+     "max": 4000,
+     "currency": null,
+     "period": "year",
+     "span": "$4,000 per year"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H047",
+   "areas": [
+    "commission"
+   ],
+   "title": "Spanish Translator (Contract)",
+   "location": "Remote",
+   "description": "Translate marketing and support content and review machine translations for accuracy. Commission: 5% of project fees. Native-level Spanish is required.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "H048",
+   "areas": [
+    "commission_only"
+   ],
+   "title": "Event Coordinator",
+   "location": "Nashville, TN",
+   "description": "Book venues, manage vendors and run check-in on event days. Earn uncapped commission; this role has no base pay. Some late nights are expected during festival season.",
+   "labels": [],
+   "commission_only": true
+  },
+  {
+   "id": "H049",
+   "areas": [
+    "commission_only",
+    "commission",
+    "unambiguous_symbol",
+    "unlisted_period",
+    "international"
+   ],
+   "title": "Customer Service Representative",
+   "location": "Manila, Philippines",
+   "description": "Handle inbound calls for a retail client, resolve issues and record each case. Straight commission: ₱500 per closed account. Night shifts follow the client's time zone.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "commission",
+     "min": 500,
+     "max": 500,
+     "currency": "PHP",
+     "period": null,
+     "span": "₱500 per closed account"
+    }
+   ],
+   "commission_only": true
+  },
+  {
+   "id": "H050",
+   "areas": [
+    "bonus"
+   ],
+   "title": "Bank Teller",
+   "location": "Charlotte, NC",
+   "description": "Process deposits and withdrawals, balance your drawer and help customers open accounts. Referral bonus of $250 for each new customer account opened. Cash-handling experience is preferred.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "bonus",
+     "min": 250,
+     "max": 250,
+     "currency": null,
+     "period": null,
+     "span": "$250"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H051",
+   "areas": [
+    "allowance",
+    "daily"
+   ],
+   "title": "Game QA Tester",
+   "location": "Montreal, Canada",
+   "description": "Play pre-release builds, reproduce bugs and write clear reports for developers. Crunch periods include a $100 per day meal allowance. French and English are both used on the team.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "allowance",
+     "min": 100,
+     "max": 100,
+     "currency": null,
+     "period": "day",
+     "span": "$100 per day"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H052",
+   "areas": [
+    "allowance",
+    "annual"
+   ],
+   "title": "Veterinary Assistant",
+   "location": "Boise, ID",
+   "description": "Restrain animals for exams, clean kennels and help the clinic run smoothly. Uniforms provided plus a $200 annual scrubs allowance. Comfort with animals of every size is a must.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "allowance",
+     "min": 200,
+     "max": 200,
+     "currency": null,
+     "period": "year",
+     "span": "$200 annual"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H053",
+   "areas": [
+    "other_role"
+   ],
+   "title": "Pharmacy Technician (Career Changers Welcome)",
+   "location": "Tampa, FL",
+   "description": "Fill prescriptions under a pharmacist's supervision, manage inventory and help customers at the counter. Pharmacists at this location earn $68 per hour. Retail and customer-service experience counts.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "H054",
+   "areas": [
+    "revenue"
+   ],
+   "title": "Line Cook",
+   "location": "New Orleans, LA",
+   "description": "Prep ingredients, work the grill station and keep the line stocked during dinner service. Our executive chef trained at a restaurant with $4M in annual sales. Food handler certification is required within thirty days.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "H055",
+   "areas": [
+    "budget"
+   ],
+   "title": "Civil Engineering Intern",
+   "location": "Calgary, Canada",
+   "description": "Help engineers with site visits, quantity take-offs and drawings for road projects. Your work supports a $40 million bridge replacement budget. Students in an accredited engineering program may apply.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "H056",
+   "areas": [
+    "budget",
+    "internship"
+   ],
+   "title": "Social Media Assistant",
+   "location": "Dublin, Ireland",
+   "description": "Schedule posts, reply to comments and report weekly on engagement. Interns manage a €2,000 monthly ad spend for our campaigns. Fluency in English is required; Irish is a bonus.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "H057",
+   "areas": [
+    "incentive",
+    "up_to",
+    "annual"
+   ],
+   "title": "Dental Hygienist",
+   "location": "Sacramento, CA",
+   "description": "Clean teeth, take X-rays and teach patients good oral-health habits. Annual performance incentive of up to $3,000. A state hygiene license is required.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "incentive",
+     "min": null,
+     "max": 3000,
+     "currency": null,
+     "period": "year",
+     "span": "$3,000"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H058",
+   "areas": [
+    "incentive",
+    "monthly"
+   ],
+   "title": "Construction Laborer",
+   "location": "Houston, TX",
+   "description": "Set up job sites, move materials and support carpenters and concrete crews. Safety incentive: $50 per month without incidents. OSHA safety training is provided.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "incentive",
+     "min": 50,
+     "max": 50,
+     "currency": null,
+     "period": "month",
+     "span": "$50 per month"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H059",
+   "areas": [
+    "bonus"
+   ],
+   "title": "Paralegal",
+   "location": "Philadelphia, PA",
+   "description": "Draft documents, manage case files and coordinate filings with the court. Year-end bonus of $2,000. A paralegal certificate is preferred.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "bonus",
+     "min": 2000,
+     "max": 2000,
+     "currency": null,
+     "period": null,
+     "span": "$2,000"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H060",
+   "areas": [
+    "signing_bonus",
+    "up_to"
+   ],
+   "title": "Automotive Technician",
+   "location": "Kansas City, MO",
+   "description": "Diagnose and repair vehicles, perform maintenance and explain repairs to customers. Sign-on bonus up to $4,000. Bring your own basic hand tools.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "signing_bonus",
+     "min": null,
+     "max": 4000,
+     "currency": null,
+     "period": null,
+     "span": "$4,000"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H061",
+   "areas": [
+    "on_target",
+    "several_statements"
+   ],
+   "title": "Event Coordinator",
+   "location": "Nashville, TN",
+   "description": "Book venues, manage vendors and run check-in on event days. OTE $70,000 with a $45,000 base. Some late nights are expected during festival season.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "on_target",
+     "min": 70000,
+     "max": 70000,
+     "currency": null,
+     "period": null,
+     "span": "$70,000"
+    },
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 45000,
+     "max": 45000,
+     "currency": null,
+     "period": null,
+     "span": "$45,000"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H062",
+   "areas": [
+    "code_after",
+    "decimals",
+    "hourly"
+   ],
+   "title": "Bookkeeper (Career Changers Welcome)",
+   "location": "Cleveland, OH",
+   "description": "Record transactions, run payroll and prepare monthly reports for small-business clients. Pay: 27.50 USD/hr. Training on our accounting software is provided.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 27.5,
+     "max": 27.5,
+     "currency": "USD",
+     "period": "hour",
+     "span": "27.50 USD/hr"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H063",
+   "areas": [
+    "unambiguous_symbol",
+    "range_dash",
+    "monthly",
+    "international"
+   ],
+   "title": "Software Developer",
+   "location": "Lagos, Nigeria",
+   "description": "Build payment features, write tests and take part in code reviews. ₦300,000 – ₦400,000 monthly. Experience with a modern web framework is required.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 300000,
+     "max": 400000,
+     "currency": "NGN",
+     "period": "month",
+     "span": "₦300,000 – ₦400,000 monthly"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H064",
+   "areas": [
+    "code_before",
+    "annual",
+    "international"
+   ],
+   "title": "Research Assistant",
+   "location": "Zurich, Switzerland",
+   "description": "Support a robotics lab with experiments, data collection and literature reviews. Annual gross salary CHF 85,000. Good English is required; German is helpful.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 85000,
+     "max": 85000,
+     "currency": "CHF",
+     "period": "year",
+     "span": "CHF 85,000"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H065",
+   "areas": [
+    "unambiguous_symbol",
+    "up_to",
+    "missing_period",
+    "international"
+   ],
+   "title": "Graduate Software Engineer",
+   "location": "Dublin, Ireland",
+   "description": "Join a product squad, pair with senior engineers and ship code in your first month. Salary up to €55,000. A computing degree or equivalent experience is required.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": null,
+     "max": 55000,
+     "currency": "EUR",
+     "period": null,
+     "span": "€55,000"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H066",
+   "areas": [
+    "unambiguous_symbol",
+    "at_least",
+    "hourly",
+    "international"
+   ],
+   "title": "Retail Assistant",
+   "location": "Auckland, New Zealand",
+   "description": "Serve customers, restock shelves and run the till. From NZ$25 per hour. Weekend work is required.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 25,
+     "max": null,
+     "currency": "NZD",
+     "period": "hour",
+     "span": "NZ$25 per hour"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H067",
+   "areas": [
+    "at_least",
+    "hourly"
+   ],
+   "title": "Summer Student - Parks",
+   "location": "Vancouver, Canada",
+   "description": "Maintain trails, run visitor programs and record wildlife sightings. Minimum $20 an hour. Must be returning to full-time studies in the fall.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 20,
+     "max": null,
+     "currency": null,
+     "period": "hour",
+     "span": "$20 an hour"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H068",
+   "areas": [
+    "unambiguous_symbol",
+    "monthly",
+    "international",
+    "internship"
+   ],
+   "title": "Marketing Intern",
+   "location": "Paris, France",
+   "description": "Support product launches, translate campaign content and analyze campaign results. Interns are paid €1,100 gross per month. An internship agreement with your school is required.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 1100,
+     "max": 1100,
+     "currency": "EUR",
+     "period": "month",
+     "span": "€1,100 gross per month"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H069",
+   "areas": [
+    "several_jobs",
+    "unlisted_period",
+    "decimals"
+   ],
+   "title": "Spanish Translator (Contract)",
+   "location": "Remote",
+   "description": "We are recruiting two contractors: a Spanish translator at $0.10 per word and a French translator at $0.14 per word. Native-level fluency is required for both.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 0.1,
+     "max": 0.1,
+     "currency": null,
+     "period": null,
+     "span": "$0.10 per word"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H070",
+   "areas": [
+    "several_jobs",
+    "hourly"
+   ],
+   "title": "Game QA Tester",
+   "location": "Montreal, Canada",
+   "description": "Play pre-release builds and report bugs clearly. Openings: QA Tester ($20/hr) and QA Lead ($35/hr). French and English are both used on the team.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 20,
+     "max": 20,
+     "currency": null,
+     "period": "hour",
+     "span": "$20/hr"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H071",
+   "areas": [
+    "location_split",
+    "several_statements",
+    "hourly",
+    "decimals"
+   ],
+   "title": "Library Assistant",
+   "location": "Madison, WI",
+   "description": "Check materials in and out, shelve books and help patrons find resources. Pay is $17.25 per hour at the Main Branch and $16.50 per hour at the East Branch. Evening and weekend shifts are part of the schedule.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 17.25,
+     "max": 17.25,
+     "currency": null,
+     "period": "hour",
+     "span": "$17.25 per hour"
+    },
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 16.5,
+     "max": 16.5,
+     "currency": null,
+     "period": "hour",
+     "span": "$16.50 per hour"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H072",
+   "areas": [
+    "future_pay",
+    "hourly"
+   ],
+   "title": "Veterinary Assistant",
+   "location": "Boise, ID",
+   "description": "Restrain animals for exams, clean kennels and help the clinic run smoothly. Assistants start at $17 an hour; after certification, the rate increases to $19 an hour. Comfort with animals of every size is a must.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 17,
+     "max": 17,
+     "currency": null,
+     "period": "hour",
+     "span": "$17 an hour"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H073",
+   "areas": [
+    "career_transition",
+    "hourly"
+   ],
+   "title": "Pharmacy Technician (Career Changers Welcome)",
+   "location": "Tampa, FL",
+   "description": "Fill prescriptions under a pharmacist's supervision, manage inventory and help customers at the counter. Retail workers changing careers are paid $18 per hour while completing certification. Retail and customer-service experience counts.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 18,
+     "max": 18,
+     "currency": null,
+     "period": "hour",
+     "span": "$18 per hour"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H074",
+   "areas": [
+    "career_transition",
+    "comparison"
+   ],
+   "title": "Bookkeeper (Career Changers Welcome)",
+   "location": "Cleveland, OH",
+   "description": "Record transactions, run payroll and prepare monthly reports for small-business clients. Former cashiers often double their previous $25,000 income in this role. Training on our accounting software is provided.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "H075",
+   "areas": [
+    "benefit_value"
+   ],
+   "title": "Bank Teller",
+   "location": "Charlotte, NC",
+   "description": "Process deposits and withdrawals, balance your drawer and help customers open accounts. Employees enjoy health coverage valued at $7,000 per year. Cash-handling experience is preferred.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "H076",
+   "areas": [
+    "allowance",
+    "weekly"
+   ],
+   "title": "Line Cook",
+   "location": "New Orleans, LA",
+   "description": "Prep ingredients, work the grill station and keep the line stocked during dinner service. Free staff meals and a $40 weekly grocery allowance. Food handler certification is required within thirty days.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "allowance",
+     "min": 40,
+     "max": 40,
+     "currency": null,
+     "period": "week",
+     "span": "$40 weekly"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H077",
+   "areas": [
+    "relocation",
+    "up_to"
+   ],
+   "title": "Automotive Technician",
+   "location": "Kansas City, MO",
+   "description": "Diagnose and repair vehicles, perform maintenance and explain repairs to customers. Relocation reimbursement up to $2,500. Bring your own basic hand tools.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "relocation",
+     "min": null,
+     "max": 2500,
+     "currency": null,
+     "period": null,
+     "span": "$2,500"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H078",
+   "areas": [
+    "unrelated_numbers"
+   ],
+   "title": "Dental Hygienist",
+   "location": "Sacramento, CA",
+   "description": "Clean teeth, take X-rays and teach patients good oral-health habits. We offer a 401(k) with 4% match. A state hygiene license is required.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "H079",
+   "areas": [
+    "unrelated_numbers"
+   ],
+   "title": "Event Coordinator",
+   "location": "Nashville, TN",
+   "description": "Book venues, manage vendors and run check-in on event days. Event tickets are valued at $150 each. Some late nights are expected during festival season.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "H080",
+   "areas": [
+    "missing_period",
+    "single"
+   ],
+   "title": "Social Media Assistant",
+   "location": "Dublin, Ireland",
+   "description": "Schedule posts, reply to comments and report weekly on engagement. Starting salary: $41,000. Fluency in English is required; Irish is a bonus.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 41000,
+     "max": 41000,
+     "currency": null,
+     "period": null,
+     "span": "$41,000"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H081",
+   "areas": [
+    "hourly"
+   ],
+   "title": "Civil Engineering Intern",
+   "location": "Calgary, Canada",
+   "description": "Help engineers with site visits, quantity take-offs and drawings for road projects. Wage: $26/hr; overtime at 1.5x. Students in an accredited engineering program may apply.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 26,
+     "max": 26,
+     "currency": null,
+     "period": "hour",
+     "span": "$26/hr"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H082",
+   "areas": [
+    "billing_rate"
+   ],
+   "title": "Paralegal",
+   "location": "Philadelphia, PA",
+   "description": "Draft documents, manage case files and coordinate filings with the court. The firm bills clients $350 per hour for paralegal time. A paralegal certificate is preferred.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "H083",
+   "areas": [
+    "hourly",
+    "allowance",
+    "several_statements",
+    "internship"
+   ],
+   "title": "Product Management Intern",
+   "location": "San Francisco, CA",
+   "description": "Write product specs, talk to users and help a team ship a feature by the end of summer. Interns are paid $55 an hour, plus a $1,000 laptop allowance. Rising seniors are preferred.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 55,
+     "max": 55,
+     "currency": null,
+     "period": "hour",
+     "span": "$55 an hour"
+    },
+    {
+     "origin": "description",
+     "kind": "allowance",
+     "min": 1000,
+     "max": 1000,
+     "currency": null,
+     "period": null,
+     "span": "$1,000"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H084",
+   "areas": [
+    "weekly"
+   ],
+   "title": "Construction Laborer",
+   "location": "Houston, TX",
+   "description": "Set up job sites, move materials and support carpenters and concrete crews. Laborers: $1,200 weekly. OSHA safety training is provided.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 1200,
+     "max": 1200,
+     "currency": null,
+     "period": "week",
+     "span": "$1,200 weekly"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H085",
+   "areas": [
+    "code_before",
+    "lakh",
+    "annual",
+    "international"
+   ],
+   "title": "Data Science Intern",
+   "location": "Mumbai, India",
+   "description": "Clean datasets, build simple models and present results to the analytics lead. CTC of INR 12 lakh per annum. Students from any quantitative program may apply.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 1200000,
+     "max": 1200000,
+     "currency": "INR",
+     "period": "year",
+     "span": "INR 12 lakh per annum"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H086",
+   "areas": [
+    "unrelated_numbers",
+    "international"
+   ],
+   "title": "Customer Service Representative",
+   "location": "Manila, Philippines",
+   "description": "Handle inbound calls for a retail client, resolve issues and record each case. Night differential of 10% applies. Night shifts follow the client's time zone.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "H087",
+   "areas": [
+    "budget",
+    "international"
+   ],
+   "title": "Research Assistant",
+   "location": "Zurich, Switzerland",
+   "description": "Support a robotics lab with experiments, data collection and literature reviews. The lab's annual research budget is CHF 2 million. Good English is required; German is helpful.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "H088",
+   "areas": [
+    "ambiguous_other_sign",
+    "allowance",
+    "monthly",
+    "international"
+   ],
+   "title": "English Teacher",
+   "location": "Tokyo, Japan",
+   "description": "Teach conversational English to adult learners in small groups. Teachers receive a ¥30,000 monthly housing allowance. A bachelor's degree in any subject is required for the visa.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "allowance",
+     "min": 30000,
+     "max": 30000,
+     "currency": null,
+     "period": "month",
+     "span": "¥30,000 monthly"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H089",
+   "areas": [
+    "unambiguous_symbol",
+    "education_assistance",
+    "up_to",
+    "annual",
+    "international"
+   ],
+   "title": "Assistant Accountant",
+   "location": "Melbourne, Australia",
+   "description": "Process invoices, reconcile bank accounts and help prepare BAS lodgements. Study support of up to A$3,000 per year for CPA modules. Applicants must have Australian work rights.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "education_assistance",
+     "min": null,
+     "max": 3000,
+     "currency": "AUD",
+     "period": "year",
+     "span": "A$3,000 per year"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H090",
+   "areas": [
+    "allowance",
+    "missing_period",
+    "international"
+   ],
+   "title": "Summer Student - Parks",
+   "location": "Vancouver, Canada",
+   "description": "Maintain trails, run visitor programs and record wildlife sightings. Students receive a $400 travel allowance for field work. Must be returning to full-time studies in the fall.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "allowance",
+     "min": 400,
+     "max": 400,
+     "currency": null,
+     "period": null,
+     "span": "$400"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H091",
+   "areas": [
+    "future_pay",
+    "international"
+   ],
+   "title": "Graduate Software Engineer",
+   "location": "Dublin, Ireland",
+   "description": "Join a product squad, pair with senior engineers and ship code in your first month. Our graduates progress to €70,000 within three years. A computing degree or equivalent experience is required.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "H092",
+   "areas": [
+    "relocation",
+    "unambiguous_symbol",
+    "international"
+   ],
+   "title": "Software Developer",
+   "location": "Lagos, Nigeria",
+   "description": "Build payment features, write tests and take part in code reviews. Relocation support of ₦500,000 for candidates moving to Lagos. Experience with a modern web framework is required.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "relocation",
+     "min": 500000,
+     "max": 500000,
+     "currency": "NGN",
+     "period": null,
+     "span": "₦500,000"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H093",
+   "areas": [
+    "provider_fields",
+    "code_before",
+    "hourly",
+    "international"
+   ],
+   "title": "Civil Engineering Intern",
+   "location": "Calgary, Canada",
+   "description": "Help engineers with site visits, quantity take-offs and drawings for road projects. Students in an accredited engineering program may apply.",
+   "labels": [
+    {
+     "origin": "provider",
+     "kind": "salary",
+     "min": 30,
+     "max": 34,
+     "currency": "CAD",
+     "period": "hour",
+     "span": null
+    }
+   ],
+   "commission_only": false,
+   "provider": {
+    "salary_min": 30,
+    "salary_max": 34,
+    "salary_currency": "CAD",
+    "salary_period": "hour"
+   }
+  },
+  {
+   "id": "H094",
+   "areas": [
+    "provider_fields",
+    "missing_period"
+   ],
+   "title": "Paralegal",
+   "location": "Philadelphia, PA",
+   "description": "Draft documents, manage case files and coordinate filings with the court. A paralegal certificate is preferred.",
+   "labels": [
+    {
+     "origin": "provider",
+     "kind": "salary",
+     "min": 52000,
+     "max": 60000,
+     "currency": null,
+     "period": null,
+     "span": null
+    }
+   ],
+   "commission_only": false,
+   "provider": {
+    "salary_min": 52000,
+    "salary_max": 60000
+   }
+  },
+  {
+   "id": "H095",
+   "areas": [
+    "provider_and_text",
+    "hourly"
+   ],
+   "title": "Bank Teller",
+   "location": "Charlotte, NC",
+   "description": "Process deposits and withdrawals, balance your drawer and help customers open accounts. The hourly wage is $21. Cash-handling experience is preferred.",
+   "labels": [
+    {
+     "origin": "provider",
+     "kind": "salary",
+     "min": 21,
+     "max": 21,
+     "currency": "USD",
+     "period": "hour",
+     "span": null
+    },
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 21,
+     "max": 21,
+     "currency": null,
+     "period": "hour",
+     "span": "$21"
+    }
+   ],
+   "commission_only": false,
+   "provider": {
+    "salary_min": 21,
+    "salary_max": 21,
+    "salary_currency": "USD",
+    "salary_period": "hour"
+   }
+  },
+  {
+   "id": "H096",
+   "areas": [
+    "provider_fields",
+    "unambiguous_symbol",
+    "annual",
+    "international"
+   ],
+   "title": "Social Media Assistant",
+   "location": "Dublin, Ireland",
+   "description": "Schedule posts, reply to comments and report weekly on engagement. Fluency in English is required; Irish is a bonus.",
+   "labels": [
+    {
+     "origin": "provider",
+     "kind": "salary",
+     "min": 24000,
+     "max": 26000,
+     "currency": "GBP",
+     "period": "year",
+     "span": null
+    }
+   ],
+   "commission_only": false,
+   "provider": {
+    "salary_min": 24000,
+    "salary_max": 26000,
+    "salary_currency": "£",
+    "salary_period": "year"
+   }
+  },
+  {
+   "id": "H097",
+   "areas": [
+    "competitive_pay"
+   ],
+   "title": "Paralegal",
+   "location": "Philadelphia, PA",
+   "description": "Draft documents, manage case files and coordinate filings with the court. Compensation is competitive and based on experience. A paralegal certificate is preferred.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "H098",
+   "areas": [
+    "competitive_pay",
+    "internship"
+   ],
+   "title": "Product Management Intern",
+   "location": "San Francisco, CA",
+   "description": "Write product specs, talk to users and help a team ship a feature by the end of summer. Paid internship; pay details shared during interviews. Rising seniors are preferred.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "H099",
+   "areas": [
+    "unrelated_numbers"
+   ],
+   "title": "Veterinary Assistant",
+   "location": "Boise, ID",
+   "description": "Restrain animals for exams, clean kennels and help the clinic run smoothly. Our clinic sees 60 patients a day and has 4.8 stars from 900 reviews. Comfort with animals of every size is a must.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "H100",
+   "areas": [
+    "several_statements",
+    "hourly"
+   ],
+   "title": "Game QA Tester",
+   "location": "Montreal, Canada",
+   "description": "Play pre-release builds, reproduce bugs and write clear reports for developers. Weekend shifts are paid at $24 an hour instead of $20 an hour. French and English are both used on the team.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 24,
+     "max": 24,
+     "currency": null,
+     "period": "hour",
+     "span": "$24 an hour"
+    },
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 20,
+     "max": 20,
+     "currency": null,
+     "period": "hour",
+     "span": "$20 an hour"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H101",
+   "areas": [
+    "tips",
+    "other_employees"
+   ],
+   "title": "Line Cook",
+   "location": "New Orleans, LA",
+   "description": "Prep ingredients, work the grill station and keep the line stocked during dinner service. Kitchen staff earn about $3 per hour in tips. Food handler certification is required within thirty days.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "H102",
+   "areas": [
+    "currency_word",
+    "hourly"
+   ],
+   "title": "Library Assistant",
+   "location": "Madison, WI",
+   "description": "Check materials in and out, shelve books and help patrons find resources. Hourly pay: 16 dollars. Evening and weekend shifts are part of the schedule.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 16,
+     "max": 16,
+     "currency": null,
+     "period": "hour",
+     "span": "16 dollars"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H103",
+   "areas": [
+    "unambiguous_symbol",
+    "monthly"
+   ],
+   "title": "Social Media Assistant",
+   "location": "Dublin, Ireland",
+   "description": "Schedule posts, reply to comments and report weekly on engagement. The role pays US$2,800 a month. Fluency in English is required; Irish is a bonus.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 2800,
+     "max": 2800,
+     "currency": "USD",
+     "period": "month",
+     "span": "US$2,800 a month"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H104",
+   "areas": [
+    "bonus"
+   ],
+   "title": "Event Coordinator",
+   "location": "Nashville, TN",
+   "description": "Book venues, manage vendors and run check-in on event days. We pay a $750 bonus after each completed festival. Some late nights are expected during festival season.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "bonus",
+     "min": 750,
+     "max": 750,
+     "currency": null,
+     "period": null,
+     "span": "$750"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H105",
+   "areas": [
+    "range_dash",
+    "decimals",
+    "hourly",
+    "incentive",
+    "up_to",
+    "unlisted_period",
+    "several_statements"
+   ],
+   "title": "Bank Teller",
+   "location": "Charlotte, NC",
+   "description": "Process deposits and withdrawals, balance your drawer and help customers open accounts. Pay: $19.00 – $21.00 per hour; quarterly incentive up to $400. Cash-handling experience is preferred.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 19,
+     "max": 21,
+     "currency": null,
+     "period": "hour",
+     "span": "$19.00 – $21.00 per hour"
+    },
+    {
+     "origin": "description",
+     "kind": "incentive",
+     "min": null,
+     "max": 400,
+     "currency": null,
+     "period": null,
+     "span": "$400"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H106",
+   "areas": [
+    "unambiguous_symbol",
+    "indian_grouping",
+    "annual",
+    "international"
+   ],
+   "title": "Data Science Intern",
+   "location": "Mumbai, India",
+   "description": "Clean datasets, build simple models and present results to the analytics lead. Fixed pay: ₹4,80,000 per annum. Students from any quantitative program may apply.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 480000,
+     "max": 480000,
+     "currency": "INR",
+     "period": "year",
+     "span": "₹4,80,000 per annum"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H107",
+   "areas": [
+    "scholarship_other"
+   ],
+   "title": "Library Assistant",
+   "location": "Madison, WI",
+   "description": "Check materials in and out, shelve books and help patrons find resources. The library funds $1,000 scholarships for graduating seniors in the county. Evening and weekend shifts are part of the schedule.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "H108",
+   "areas": [
+    "quota"
+   ],
+   "title": "Event Coordinator",
+   "location": "Nashville, TN",
+   "description": "Book venues, manage vendors and run check-in on event days. Coordinators are expected to sell $200,000 in sponsorships each year. Some late nights are expected during festival season.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "H109",
+   "areas": [
+    "training_cost",
+    "benefit_value"
+   ],
+   "title": "Veterinary Assistant",
+   "location": "Boise, ID",
+   "description": "Restrain animals for exams, clean kennels and help the clinic run smoothly. Your certification course, a $1,200 value, is free for new hires. Comfort with animals of every size is a must.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "H110",
+   "areas": [
+    "period_of_other_amount",
+    "total",
+    "base_salary"
+   ],
+   "title": "Construction Laborer",
+   "location": "Houston, TX",
+   "description": "Set up job sites, move materials and support carpenters and concrete crews. Pay: $30,000 for the season, paid every week. OSHA safety training is provided.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 30000,
+     "max": 30000,
+     "currency": null,
+     "period": "total",
+     "span": "$30,000"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "HM1",
+   "areas": [
+    "multi_source",
+    "weekly",
+    "monthly"
+   ],
+   "title": "Line Cook",
+   "location": "New Orleans, LA",
+   "members": [
+    {
+     "description": "Prep ingredients, work the grill station and keep the line stocked during dinner service. Wage: $700 a week. Food handler certification is required within thirty days."
+    },
+    {
+     "description": "Prep ingredients, work the grill station and keep the line stocked during dinner service. Wage: $3,000 a month. Food handler certification is required within thirty days."
+    }
+   ],
+   "expected_conflict": "periods_differ"
+  },
+  {
+   "id": "HM2",
+   "areas": [
+    "multi_source",
+    "code_before",
+    "unambiguous_symbol"
+   ],
+   "title": "Assistant Accountant",
+   "location": "Melbourne, Australia",
+   "members": [
+    {
+     "description": "Process invoices, reconcile bank accounts and help prepare BAS lodgements. Salary: AUD 70,000 per year. Applicants must have Australian work rights."
+    },
+    {
+     "description": "Process invoices, reconcile bank accounts and help prepare BAS lodgements. Salary: NZ$70,000 per year. Applicants must have Australian work rights."
+    }
+   ],
+   "expected_conflict": "currencies_differ"
+  },
+  {
+   "id": "HM3",
+   "areas": [
+    "multi_source",
+    "hourly"
+   ],
+   "title": "Bank Teller",
+   "location": "Charlotte, NC",
+   "members": [
+    {
+     "description": "Process deposits and withdrawals, balance your drawer and help customers open accounts. Tellers earn $18 hourly. Cash-handling experience is preferred."
+    },
+    {
+     "description": "Process deposits and withdrawals, balance your drawer and help customers open accounts. Tellers earn $19 hourly. Cash-handling experience is preferred."
+    }
+   ],
+   "expected_conflict": "amounts_differ"
+  },
+  {
+   "id": "HM4",
+   "areas": [
+    "multi_source",
+    "unambiguous_symbol",
+    "missing_period"
+   ],
+   "title": "Social Media Assistant",
+   "location": "Dublin, Ireland",
+   "members": [
+    {
+     "description": "Schedule posts, reply to comments and report weekly on engagement. Salary: €30,000 per year. Fluency in English is required; Irish is a bonus."
+    },
+    {
+     "description": "Schedule posts, reply to comments and report weekly on engagement. Salary: €30,000. Fluency in English is required; Irish is a bonus."
+    }
+   ],
+   "expected_conflict": "terms_not_stated_by_every_source"
+  },
+  {
+   "id": "HM5",
+   "areas": [
+    "multi_source",
+    "monthly"
+   ],
+   "title": "Product Management Intern",
+   "location": "San Francisco, CA",
+   "members": [
+    {
+     "description": "Write product specs, talk to users and help a team ship a feature by the end of summer. Interns receive $8,000 per month. Rising seniors are preferred."
+    },
+    {
+     "description": "Write product specs, talk to users and help a team ship a feature by the end of summer. Pay: $8,000 per month. Rising seniors are preferred."
+    }
+   ],
+   "expected_conflict": null
+  },
+  {
+   "id": "HM6",
+   "areas": [
+    "multi_source",
+    "allowance",
+    "monthly"
+   ],
+   "title": "Data Science Intern",
+   "location": "Mumbai, India",
+   "members": [
+    {
+     "description": "Clean datasets, build simple models and present results to the analytics lead. A ₹5,000 monthly travel allowance is provided. Stipend: ₹30,000 per month. Students from any quantitative program may apply."
+    },
+    {
+     "description": "Clean datasets, build simple models and present results to the analytics lead. Stipend: ₹30,000 per month. Students from any quantitative program may apply."
+    }
+   ],
+   "expected_conflict": null
+  }
+ ]
+}

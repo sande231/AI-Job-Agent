@@ -1,0 +1,1505 @@
+{
+ "labels_version": "4d1.1",
+ "set": "regression",
+ "false_claims": [
+  "D14",
+  "D18",
+  "H18",
+  "H29"
+ ],
+ "note": "Phase 4D cases already seen; regression examples, not a held-out set.",
+ "cases": [
+  {
+   "id": "D01",
+   "areas": [
+    "single_amount",
+    "usd_code",
+    "hourly"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. The internship pays 22 USD per hour. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 22,
+     "max": 22,
+     "currency": "USD",
+     "period": "hour",
+     "span": "22 USD per hour"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D02",
+   "areas": [
+    "range",
+    "ambiguous_dollar",
+    "hourly",
+    "missing_currency"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Pay: $20 - $25 per hour. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 20,
+     "max": 25,
+     "currency": null,
+     "period": "hour",
+     "span": "$20 - $25 per hour"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D03",
+   "areas": [
+    "range",
+    "thousands_k",
+    "annual",
+    "ambiguous_dollar"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Salary range: $50k-$60k annually. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 50000,
+     "max": 60000,
+     "currency": null,
+     "period": "year",
+     "span": "$50k-$60k annually"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D04",
+   "areas": [
+    "cad",
+    "hourly",
+    "single_amount"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Compensation is C$24/hr for this Toronto-based role. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 24,
+     "max": 24,
+     "currency": "CAD",
+     "period": "hour",
+     "span": "C$24/hr"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D05",
+   "areas": [
+    "eur",
+    "monthly"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Interns receive €1,200 per month. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 1200,
+     "max": 1200,
+     "currency": "EUR",
+     "period": "month",
+     "span": "€1,200 per month"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D06",
+   "areas": [
+    "gbp",
+    "annual"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. The salary is £21,000 a year. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 21000,
+     "max": 21000,
+     "currency": "GBP",
+     "period": "year",
+     "span": "£21,000 a year"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D07",
+   "areas": [
+    "other_currency",
+    "hourly"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Pay is A$30 per hour. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 30,
+     "max": 30,
+     "currency": "AUD",
+     "period": "hour",
+     "span": "A$30 per hour"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D08",
+   "areas": [
+    "other_currency",
+    "stipend",
+    "monthly"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Stipend: INR 25,000 per month. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "stipend",
+     "min": 25000,
+     "max": 25000,
+     "currency": "INR",
+     "period": "month",
+     "span": "INR 25,000 per month"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D09",
+   "areas": [
+    "ambiguous_dollar",
+    "missing_period",
+    "single_amount"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. The position pays $3,500. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 3500,
+     "max": 3500,
+     "currency": null,
+     "period": null,
+     "span": "$3,500"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D10",
+   "areas": [
+    "stipend",
+    "stipend_total",
+    "ambiguous_dollar"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Interns receive a $4,000 stipend for the summer. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "stipend",
+     "min": 4000,
+     "max": 4000,
+     "currency": null,
+     "period": "total",
+     "span": "$4,000"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D11",
+   "areas": [
+    "daily",
+    "ambiguous_dollar"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. We pay $150 per day for the duration of the project. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 150,
+     "max": 150,
+     "currency": null,
+     "period": "day",
+     "span": "$150 per day"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D12",
+   "areas": [
+    "weekly",
+    "ambiguous_dollar"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Compensation: $800 weekly. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 800,
+     "max": 800,
+     "currency": null,
+     "period": "week",
+     "span": "$800 weekly"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D13",
+   "areas": [
+    "bonus",
+    "hourly"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Pay is $21/hr, plus a $1,000 signing bonus after the first month. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 21,
+     "max": 21,
+     "currency": null,
+     "period": "hour",
+     "span": "$21/hr"
+    },
+    {
+     "origin": "description",
+     "kind": "signing_bonus",
+     "min": 1000,
+     "max": 1000,
+     "currency": null,
+     "period": null,
+     "span": "$1,000"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D14",
+   "areas": [
+    "commission",
+    "no_compensation"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. This is a commission-only sales internship; top performers earn up to $2,000 a month in commission. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "commission",
+     "min": null,
+     "max": 2000,
+     "currency": null,
+     "period": "month",
+     "span": "$2,000 a month"
+    }
+   ],
+   "commission_only": true
+  },
+  {
+   "id": "D15",
+   "areas": [
+    "unrelated_numbers",
+    "no_compensation"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Join a team of 40 engineers at a company with $5M in funding and 100+ clients. Requires 2 years of Python. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "D16",
+   "areas": [
+    "unpaid",
+    "no_compensation"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. This is an unpaid internship offered for academic credit. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "D17",
+   "areas": [
+    "competitive_pay",
+    "no_compensation"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. We offer competitive pay and a paid internship experience. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "D18",
+   "areas": [
+    "other_job_salary",
+    "no_compensation"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Our senior engineers earn $150,000 a year; this internship is a chance to learn from them. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "D19",
+   "areas": [
+    "provider_fields",
+    "usd_code",
+    "annual"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "provider",
+     "kind": "salary",
+     "min": 45000,
+     "max": 55000,
+     "currency": "USD",
+     "period": "year",
+     "span": null
+    }
+   ],
+   "commission_only": false,
+   "provider": {
+    "salary_min": 45000,
+    "salary_max": 55000,
+    "salary_currency": "USD",
+    "salary_period": "year"
+   }
+  },
+  {
+   "id": "D20",
+   "areas": [
+    "provider_fields",
+    "ambiguous_dollar",
+    "missing_period"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "provider",
+     "kind": "salary",
+     "min": 18,
+     "max": 18,
+     "currency": null,
+     "period": null,
+     "span": null
+    }
+   ],
+   "commission_only": false,
+   "provider": {
+    "salary_min": 18,
+    "salary_max": 18,
+    "salary_currency": "$"
+   }
+  },
+  {
+   "id": "D21",
+   "areas": [
+    "provider_and_text",
+    "hourly",
+    "range"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Pay: $20 to $24 an hour. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "provider",
+     "kind": "salary",
+     "min": 20,
+     "max": 24,
+     "currency": "USD",
+     "period": "hour",
+     "span": null
+    },
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 20,
+     "max": 24,
+     "currency": null,
+     "period": "hour",
+     "span": "$20 to $24 an hour"
+    }
+   ],
+   "commission_only": false,
+   "provider": {
+    "salary_min": 20,
+    "salary_max": 24,
+    "salary_currency": "USD",
+    "salary_period": "hour"
+   }
+  },
+  {
+   "id": "D22",
+   "areas": [
+    "two_statements",
+    "hourly"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Pay is $25/hr in New York and $22/hr in Austin. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 25,
+     "max": 25,
+     "currency": null,
+     "period": "hour",
+     "span": "$25/hr"
+    },
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 22,
+     "max": 22,
+     "currency": null,
+     "period": "hour",
+     "span": "$22/hr"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D23",
+   "areas": [
+    "cents",
+    "hourly"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Starting pay is $18.50 per hour. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 18.5,
+     "max": 18.5,
+     "currency": null,
+     "period": "hour",
+     "span": "$18.50 per hour"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D24",
+   "areas": [
+    "range",
+    "hourly",
+    "missing_currency"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Hourly rate from 19 to 23 dollars. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 19,
+     "max": 23,
+     "currency": null,
+     "period": "hour",
+     "span": "19 to 23 dollars"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D25",
+   "areas": [
+    "gbp",
+    "annual"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Remuneration: GBP 28,000 per annum. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 28000,
+     "max": 28000,
+     "currency": "GBP",
+     "period": "year",
+     "span": "GBP 28,000 per annum"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D26",
+   "areas": [
+    "unrelated_numbers",
+    "no_compensation"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Work 20 hours per week; 401(k) match after 90 days. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "D27",
+   "areas": [
+    "stipend",
+    "monthly",
+    "ambiguous_dollar"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. A monthly stipend of $1,500 is provided. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "stipend",
+     "min": 1500,
+     "max": 1500,
+     "currency": null,
+     "period": "month",
+     "span": "$1,500"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D28",
+   "areas": [
+    "lump_sum",
+    "eur"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Interns receive a one-time payment of €2,000. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "one_time",
+     "min": 2000,
+     "max": 2000,
+     "currency": "EUR",
+     "period": "total",
+     "span": "€2,000"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D29",
+   "areas": [
+    "benefit_amount",
+    "no_compensation"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Relocation assistance of up to $3,000 is available. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "relocation",
+     "min": null,
+     "max": 3000,
+     "currency": null,
+     "period": null,
+     "span": "$3,000"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D30",
+   "areas": [
+    "competitive_pay",
+    "unrelated_numbers",
+    "no_compensation"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Pay is based on experience. A GPA of 3.0 or higher is preferred. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "DC1",
+   "areas": [
+    "conflict"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "members": [
+    {
+     "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Pay is $25 per hour. Apply with your resume and a short note about a project you enjoyed."
+    },
+    {
+     "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Apply with your resume and a short note about a project you enjoyed.",
+     "provider": {
+      "salary_min": 52000,
+      "salary_max": 52000,
+      "salary_currency": "USD",
+      "salary_period": "year"
+     }
+    }
+   ],
+   "expected_conflict": "periods_differ"
+  },
+  {
+   "id": "DC2",
+   "areas": [
+    "conflict"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "members": [
+    {
+     "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Pay is €30 per hour. Apply with your resume and a short note about a project you enjoyed."
+    },
+    {
+     "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Pay is £30 per hour. Apply with your resume and a short note about a project you enjoyed."
+    }
+   ],
+   "expected_conflict": "currencies_differ"
+  },
+  {
+   "id": "DC3",
+   "areas": [
+    "conflict"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "members": [
+    {
+     "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Pay is $20/hr. Apply with your resume and a short note about a project you enjoyed."
+    },
+    {
+     "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Pay is $22/hr. Apply with your resume and a short note about a project you enjoyed."
+    }
+   ],
+   "expected_conflict": "amounts_differ"
+  },
+  {
+   "id": "DC4",
+   "areas": [
+    "conflict"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "members": [
+    {
+     "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Pay is $20 per hour. Apply with your resume and a short note about a project you enjoyed."
+    },
+    {
+     "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Pay is $20. Apply with your resume and a short note about a project you enjoyed."
+    }
+   ],
+   "expected_conflict": "terms_not_stated_by_every_source"
+  },
+  {
+   "id": "DC5",
+   "areas": [
+    "conflict"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "members": [
+    {
+     "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Pay is $20/hr. Apply with your resume and a short note about a project you enjoyed."
+    },
+    {
+     "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. We look forward to meeting you. Apply with your resume and a short note about a project you enjoyed."
+    }
+   ],
+   "expected_conflict": null
+  },
+  {
+   "id": "H01",
+   "areas": [
+    "usd_code",
+    "hourly",
+    "single_amount"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Hourly wage: 24 USD. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 24,
+     "max": 24,
+     "currency": "USD",
+     "period": "hour",
+     "span": "24 USD"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H02",
+   "areas": [
+    "range",
+    "hourly",
+    "ambiguous_dollar"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Compensation ranges from $18 to $21 an hour. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 18,
+     "max": 21,
+     "currency": null,
+     "period": "hour",
+     "span": "$18 to $21 an hour"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H03",
+   "areas": [
+    "range",
+    "annual",
+    "ambiguous_dollar"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Base salary of $72,000 - $80,000 per year. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 72000,
+     "max": 80000,
+     "currency": null,
+     "period": "year",
+     "span": "$72,000 - $80,000 per year"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H04",
+   "areas": [
+    "cad",
+    "monthly"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Interns are paid CAD 3,000 monthly. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 3000,
+     "max": 3000,
+     "currency": "CAD",
+     "period": "month",
+     "span": "CAD 3,000 monthly"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H05",
+   "areas": [
+    "eur",
+    "hourly"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. The role pays EUR 15 hourly. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 15,
+     "max": 15,
+     "currency": "EUR",
+     "period": "hour",
+     "span": "EUR 15 hourly"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H06",
+   "areas": [
+    "gbp",
+    "weekly"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. The placement pays £450 per week. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 450,
+     "max": 450,
+     "currency": "GBP",
+     "period": "week",
+     "span": "£450 per week"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H07",
+   "areas": [
+    "other_currency",
+    "annual"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Salary: AUD 65,000 annually. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 65000,
+     "max": 65000,
+     "currency": "AUD",
+     "period": "year",
+     "span": "AUD 65,000 annually"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H08",
+   "areas": [
+    "other_currency",
+    "stipend",
+    "monthly"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Interns get a ₹40,000 per month stipend. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "stipend",
+     "min": 40000,
+     "max": 40000,
+     "currency": "INR",
+     "period": "month",
+     "span": "₹40,000 per month"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H09",
+   "areas": [
+    "thousands_k",
+    "ambiguous_dollar",
+    "annual"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Expected pay: $45K/yr. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 45000,
+     "max": 45000,
+     "currency": null,
+     "period": "year",
+     "span": "$45K/yr"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H10",
+   "areas": [
+    "stipend",
+    "stipend_total"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Selected fellows receive a $6,000 stipend for the 10-week program. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "stipend",
+     "min": 6000,
+     "max": 6000,
+     "currency": null,
+     "period": "total",
+     "span": "$6,000"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H11",
+   "areas": [
+    "daily",
+    "ambiguous_dollar"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Day rate: $200 per day. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 200,
+     "max": 200,
+     "currency": null,
+     "period": "day",
+     "span": "$200 per day"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H12",
+   "areas": [
+    "monthly",
+    "ambiguous_dollar"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. The internship pays $2,400 a month. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 2400,
+     "max": 2400,
+     "currency": null,
+     "period": "month",
+     "span": "$2,400 a month"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H13",
+   "areas": [
+    "commission",
+    "hourly"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Base pay of $17 per hour plus commission on every sale. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 17,
+     "max": 17,
+     "currency": null,
+     "period": "hour",
+     "span": "$17 per hour"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H14",
+   "areas": [
+    "bonus",
+    "no_compensation"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Eligible for a performance bonus of up to $500. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "incentive",
+     "min": null,
+     "max": 500,
+     "currency": null,
+     "period": null,
+     "span": "$500"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H15",
+   "areas": [
+    "unrelated_numbers",
+    "no_compensation"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Our 250-person company serves 3,000 customers in 12 countries. Apply by 2026-01-15 through the careers page. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "H16",
+   "areas": [
+    "unpaid",
+    "no_compensation"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. No compensation is provided; this is a volunteer position. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "H17",
+   "areas": [
+    "competitive_pay",
+    "no_compensation"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Pay commensurate with experience. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "H18",
+   "areas": [
+    "other_job_salary",
+    "no_compensation"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Full-time analysts here start at $85,000 a year after graduation. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "H19",
+   "areas": [
+    "provider_fields",
+    "gbp",
+    "monthly"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "provider",
+     "kind": "salary",
+     "min": 1800,
+     "max": 2000,
+     "currency": "GBP",
+     "period": "month",
+     "span": null
+    }
+   ],
+   "commission_only": false,
+   "provider": {
+    "salary_min": 1800,
+    "salary_max": 2000,
+    "salary_currency": "GBP",
+    "salary_period": "month"
+   }
+  },
+  {
+   "id": "H20",
+   "areas": [
+    "provider_fields",
+    "cad",
+    "missing_period"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "provider",
+     "kind": "salary",
+     "min": 22,
+     "max": 26,
+     "currency": "CAD",
+     "period": null,
+     "span": null
+    }
+   ],
+   "commission_only": false,
+   "provider": {
+    "salary_min": 22,
+    "salary_max": 26,
+    "salary_currency": "CAD"
+   }
+  },
+  {
+   "id": "H21",
+   "areas": [
+    "provider_and_text",
+    "hourly",
+    "range"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Pay: $28-$30 per hour. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "provider",
+     "kind": "salary",
+     "min": 30,
+     "max": 30,
+     "currency": "USD",
+     "period": "hour",
+     "span": null
+    },
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 28,
+     "max": 30,
+     "currency": null,
+     "period": "hour",
+     "span": "$28-$30 per hour"
+    }
+   ],
+   "commission_only": false,
+   "provider": {
+    "salary_min": 30,
+    "salary_max": 30,
+    "salary_currency": "USD",
+    "salary_period": "hour"
+   }
+  },
+  {
+   "id": "H22",
+   "areas": [
+    "two_statements",
+    "hourly"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Undergraduate interns earn $20/hr; graduate interns earn $26/hr. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 20,
+     "max": 20,
+     "currency": null,
+     "period": "hour",
+     "span": "$20/hr"
+    },
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 26,
+     "max": 26,
+     "currency": null,
+     "period": "hour",
+     "span": "$26/hr"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H23",
+   "areas": [
+    "cents",
+    "eur",
+    "hourly"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. The rate is €12.75 per hour. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 12.75,
+     "max": 12.75,
+     "currency": "EUR",
+     "period": "hour",
+     "span": "€12.75 per hour"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H24",
+   "areas": [
+    "range",
+    "hourly",
+    "missing_currency"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. You will earn between 15 and 18 dollars an hour. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 15,
+     "max": 18,
+     "currency": null,
+     "period": "hour",
+     "span": "15 and 18 dollars an hour"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H25",
+   "areas": [
+    "usd_code",
+    "monthly"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Interns are paid US$3,200 per month. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 3200,
+     "max": 3200,
+     "currency": "USD",
+     "period": "month",
+     "span": "US$3,200 per month"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H26",
+   "areas": [
+    "unrelated_numbers",
+    "no_compensation"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Requires a 3.2 GPA and 15-20 hours per week. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "H27",
+   "areas": [
+    "stipend",
+    "gbp",
+    "monthly"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. A stipend of £2,500 per month is provided. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "stipend",
+     "min": 2500,
+     "max": 2500,
+     "currency": "GBP",
+     "period": "month",
+     "span": "£2,500 per month"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H28",
+   "areas": [
+    "lump_sum",
+    "ambiguous_dollar"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. You will receive a lump sum of $5,000 at the end of the internship. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "one_time",
+     "min": 5000,
+     "max": 5000,
+     "currency": null,
+     "period": "total",
+     "span": "$5,000"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H29",
+   "areas": [
+    "benefit_amount",
+    "no_compensation"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Tuition reimbursement up to $5,250 per year. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "education_assistance",
+     "min": null,
+     "max": 5250,
+     "currency": null,
+     "period": "year",
+     "span": "$5,250 per year"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "H30",
+   "areas": [
+    "competitive_pay",
+    "no_compensation"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Paid internship. Salary to be discussed. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "HC1",
+   "areas": [
+    "conflict"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "members": [
+    {
+     "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Pay is £2,000 per month. Apply with your resume and a short note about a project you enjoyed."
+    },
+    {
+     "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Pay is £24,000 per year. Apply with your resume and a short note about a project you enjoyed."
+    }
+   ],
+   "expected_conflict": "periods_differ"
+  },
+  {
+   "id": "HC2",
+   "areas": [
+    "conflict"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "members": [
+    {
+     "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Apply with your resume and a short note about a project you enjoyed.",
+     "provider": {
+      "salary_min": 25,
+      "salary_max": 25,
+      "salary_currency": "USD",
+      "salary_period": "hour"
+     }
+    },
+    {
+     "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Pay is C$25 per hour. Apply with your resume and a short note about a project you enjoyed."
+    }
+   ],
+   "expected_conflict": "currencies_differ"
+  },
+  {
+   "id": "HC3",
+   "areas": [
+    "conflict"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "members": [
+    {
+     "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Pay is €1,000 a month. Apply with your resume and a short note about a project you enjoyed."
+    },
+    {
+     "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Pay is €1,100 a month. Apply with your resume and a short note about a project you enjoyed."
+    }
+   ],
+   "expected_conflict": "amounts_differ"
+  },
+  {
+   "id": "HC4",
+   "areas": [
+    "conflict"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "members": [
+    {
+     "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Pay is $22 an hour. Apply with your resume and a short note about a project you enjoyed."
+    },
+    {
+     "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Apply with your resume and a short note about a project you enjoyed.",
+     "provider": {
+      "salary_min": 22,
+      "salary_max": 22,
+      "salary_currency": "USD"
+     }
+    }
+   ],
+   "expected_conflict": "terms_not_stated_by_every_source"
+  },
+  {
+   "id": "HC5",
+   "areas": [
+    "conflict"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "members": [
+    {
+     "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Compensation: $22/hr. Apply with your resume and a short note about a project you enjoyed."
+    },
+    {
+     "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. You will be paid $22 per hour. Apply with your resume and a short note about a project you enjoyed."
+    }
+   ],
+   "expected_conflict": null
+  }
+ ]
+}

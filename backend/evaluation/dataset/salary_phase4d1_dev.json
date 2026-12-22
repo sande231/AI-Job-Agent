@@ -1,0 +1,2483 @@
+{
+ "labels_version": "4d1.1",
+ "set": "dev",
+ "cases": [
+  {
+   "id": "D001",
+   "areas": [
+    "code_after",
+    "hourly",
+    "single",
+    "base_salary",
+    "internship"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "Help the analytics team clean data, build dashboards and present findings to the people who use them. The internship pays 22 USD per hour. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 22,
+     "max": 22,
+     "currency": "USD",
+     "period": "hour",
+     "span": "22 USD per hour"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D002",
+   "areas": [
+    "ambiguous_dollar",
+    "hourly",
+    "decimals",
+    "tips"
+   ],
+   "title": "Barista",
+   "location": "Portland, OR",
+   "description": "Prepare espresso drinks, keep the bar clean and welcome regulars by name during morning rush. Starting wage: $16.75 an hour plus tips. Weekend availability is required.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 16.75,
+     "max": 16.75,
+     "currency": null,
+     "period": "hour",
+     "span": "$16.75 an hour"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D003",
+   "areas": [
+    "range_dash",
+    "hourly",
+    "ambiguous_dollar"
+   ],
+   "title": "Warehouse Associate",
+   "location": "Columbus, OH",
+   "description": "Pick, pack and ship orders, operate pallet jacks safely and keep inventory counts accurate. Pay is $19–$21/hr depending on shift. Steel-toe boots are required on the floor.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 19,
+     "max": 21,
+     "currency": null,
+     "period": "hour",
+     "span": "$19–$21/hr"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D004",
+   "areas": [
+    "range_to",
+    "hourly",
+    "base_salary"
+   ],
+   "title": "Registered Nurse - Night Shift",
+   "location": "Phoenix, AZ",
+   "description": "Care for patients on a busy medical-surgical unit, coordinate with physicians and educate families. Night-shift nurses on this unit are paid $48 to $56 per hour. An active RN license is required.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 48,
+     "max": 56,
+     "currency": null,
+     "period": "hour",
+     "span": "$48 to $56 per hour"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D005",
+   "areas": [
+    "annual",
+    "thousands",
+    "single"
+   ],
+   "title": "Elementary School Teacher",
+   "location": "Raleigh, NC",
+   "description": "Plan lessons, teach a third-grade classroom and work with families to support every student. The annual salary for this position is $52,400. A state teaching license is required.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 52400,
+     "max": 52400,
+     "currency": null,
+     "period": "year",
+     "span": "$52,400"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D006",
+   "areas": [
+    "range_dash",
+    "annual",
+    "thousands"
+   ],
+   "title": "Software Engineer I",
+   "location": "Seattle, WA",
+   "description": "Build and test web services, review code with teammates and help keep the platform reliable. Base salary: $118,000 – $135,000 per year, plus equity. We welcome applicants from bootcamps and non-traditional backgrounds.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 118000,
+     "max": 135000,
+     "currency": null,
+     "period": "year",
+     "span": "$118,000 – $135,000 per year"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D007",
+   "areas": [
+    "commission_only",
+    "commission",
+    "monthly",
+    "range_to"
+   ],
+   "title": "Sales Development Representative",
+   "location": "Denver, CO",
+   "description": "Research prospects, book meetings for account executives and keep the CRM up to date. This role is commission only, with no base salary; commission is typically $3,000 to $5,000 a month. Strong communication skills matter more than a specific degree.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "commission",
+     "min": 3000,
+     "max": 5000,
+     "currency": null,
+     "period": "month",
+     "span": "$3,000 to $5,000 a month"
+    }
+   ],
+   "commission_only": true
+  },
+  {
+   "id": "D008",
+   "areas": [
+    "hourly",
+    "commission",
+    "base_salary"
+   ],
+   "title": "Sales Development Representative",
+   "location": "Denver, CO",
+   "description": "Research prospects, book meetings for account executives and keep the CRM up to date. Base pay is $18 per hour plus uncapped commission. Strong communication skills matter more than a specific degree.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 18,
+     "max": 18,
+     "currency": null,
+     "period": "hour",
+     "span": "$18 per hour"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D009",
+   "areas": [
+    "code_after",
+    "k_suffix",
+    "range_dash",
+    "annual"
+   ],
+   "title": "Marketing Coordinator",
+   "location": "Austin, TX",
+   "description": "Plan campaigns, write copy for email and social channels and report on what worked. Salary: 45k-52k USD annually. Send a portfolio or writing samples with your application.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 45000,
+     "max": 52000,
+     "currency": "USD",
+     "period": "year",
+     "span": "45k-52k USD annually"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D010",
+   "areas": [
+    "annual",
+    "signing_bonus",
+    "several_statements"
+   ],
+   "title": "Junior Accountant",
+   "location": "Chicago, IL",
+   "description": "Prepare journal entries, reconcile accounts and support the month-end close. We offer $58,000 a year and a $2,500 signing bonus. Progress toward a CPA is a plus.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 58000,
+     "max": 58000,
+     "currency": null,
+     "period": "year",
+     "span": "$58,000 a year"
+    },
+    {
+     "origin": "description",
+     "kind": "signing_bonus",
+     "min": 2500,
+     "max": 2500,
+     "currency": null,
+     "period": null,
+     "span": "$2,500"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D011",
+   "areas": [
+    "stipend",
+    "total",
+    "internship"
+   ],
+   "title": "UX Design Intern",
+   "location": "New York, NY",
+   "description": "Run usability sessions, sketch flows and turn research into prototypes the team can test. Interns receive a $6,000 stipend for the 12-week summer program. Include a link to your portfolio.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "stipend",
+     "min": 6000,
+     "max": 6000,
+     "currency": null,
+     "period": "total",
+     "span": "$6,000"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D012",
+   "areas": [
+    "future_pay",
+    "hourly",
+    "base_salary"
+   ],
+   "title": "Apprentice Electrician",
+   "location": "Omaha, NE",
+   "description": "Assist licensed electricians with wiring, conduit and panel installations on job sites. Apprentices start at $22 an hour and receive a raise to $26 an hour after the first year. A valid driver's license is required.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 22,
+     "max": 22,
+     "currency": null,
+     "period": "hour",
+     "span": "$22 an hour"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D013",
+   "areas": [
+    "stipend",
+    "monthly",
+    "unambiguous_symbol",
+    "thousands"
+   ],
+   "title": "Research Fellow",
+   "location": "Remote",
+   "description": "Run experiments, analyze results and co-author papers with the lab's principal investigators. The fellowship provides a stipend of €1,850 per month. Send a CV and a one-page research statement.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "stipend",
+     "min": 1850,
+     "max": 1850,
+     "currency": "EUR",
+     "period": "month",
+     "span": "€1,850 per month"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D014",
+   "areas": [
+    "hourly",
+    "incentive",
+    "up_to",
+    "unlisted_period",
+    "several_statements"
+   ],
+   "title": "Customer Support Specialist",
+   "location": "Remote (US)",
+   "description": "Answer customer questions by chat and email, log bugs and write help-center articles. Compensation: $20/hour. After 90 days, you are eligible for a quarterly performance bonus of up to $600. Shifts rotate every quarter.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 20,
+     "max": 20,
+     "currency": null,
+     "period": "hour",
+     "span": "$20/hour"
+    },
+    {
+     "origin": "description",
+     "kind": "incentive",
+     "min": null,
+     "max": 600,
+     "currency": null,
+     "period": null,
+     "span": "$600"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D015",
+   "areas": [
+    "daily",
+    "period_of_other_amount"
+   ],
+   "title": "Delivery Driver",
+   "location": "Atlanta, GA",
+   "description": "Deliver packages on an assigned route, load the van each morning and keep delivery records. Drivers earn $180 per day, paid weekly. A clean driving record is required.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 180,
+     "max": 180,
+     "currency": null,
+     "period": "day",
+     "span": "$180 per day"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D016",
+   "areas": [
+    "hourly",
+    "decimals",
+    "allowance",
+    "annual",
+    "several_statements"
+   ],
+   "title": "Laboratory Technician",
+   "location": "Boston, MA",
+   "description": "Prepare samples, run assays, calibrate instruments and keep careful lab notebooks. Pay rate: $24.50/hr. A uniform allowance of $150 per year is included. Experience with pipetting and sterile technique is preferred.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 24.5,
+     "max": 24.5,
+     "currency": null,
+     "period": "hour",
+     "span": "$24.50/hr"
+    },
+    {
+     "origin": "description",
+     "kind": "allowance",
+     "min": 150,
+     "max": 150,
+     "currency": null,
+     "period": "year",
+     "span": "$150 per year"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D017",
+   "areas": [
+    "other_employees"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "Help the analytics team clean data, build dashboards and present findings to the people who use them. Our data scientists earn $140,000 on average. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "D018",
+   "areas": [
+    "future_pay",
+    "internship"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "Help the analytics team clean data, build dashboards and present findings to the people who use them. Interns who receive a return offer start full-time at $95,000 a year. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "D019",
+   "areas": [
+    "comparison"
+   ],
+   "title": "Elementary School Teacher",
+   "location": "Raleigh, NC",
+   "description": "Plan lessons, teach a third-grade classroom and work with families to support every student. Teachers in our district earn more than the state average of $55,000. A state teaching license is required.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "D020",
+   "areas": [
+    "budget"
+   ],
+   "title": "Marketing Coordinator",
+   "location": "Austin, TX",
+   "description": "Plan campaigns, write copy for email and social channels and report on what worked. You will manage a $250,000 annual advertising budget. Send a portfolio or writing samples with your application.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "D021",
+   "areas": [
+    "quota"
+   ],
+   "title": "Sales Development Representative",
+   "location": "Denver, CO",
+   "description": "Research prospects, book meetings for account executives and keep the CRM up to date. Each representative carries a $600,000 annual sales quota. Strong communication skills matter more than a specific degree.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "D022",
+   "areas": [
+    "funding"
+   ],
+   "title": "Software Engineer I",
+   "location": "Seattle, WA",
+   "description": "Build and test web services, review code with teammates and help keep the platform reliable. We raised $40M in Series B funding last year. We welcome applicants from bootcamps and non-traditional backgrounds.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "D023",
+   "areas": [
+    "education_assistance",
+    "up_to",
+    "annual"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "Help the analytics team clean data, build dashboards and present findings to the people who use them. Tuition reimbursement of up to $5,250 per calendar year is available. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "education_assistance",
+     "min": null,
+     "max": 5250,
+     "currency": null,
+     "period": "year",
+     "span": "$5,250 per calendar year"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D024",
+   "areas": [
+    "relocation",
+    "up_to",
+    "missing_period"
+   ],
+   "title": "Registered Nurse - Night Shift",
+   "location": "Phoenix, AZ",
+   "description": "Care for patients on a busy medical-surgical unit, coordinate with physicians and educate families. Relocation assistance up to $7,500 for nurses moving from out of state. An active RN license is required.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "relocation",
+     "min": null,
+     "max": 7500,
+     "currency": null,
+     "period": null,
+     "span": "$7,500"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D025",
+   "areas": [
+    "allowance",
+    "missing_period"
+   ],
+   "title": "Software Engineer I",
+   "location": "Seattle, WA",
+   "description": "Build and test web services, review code with teammates and help keep the platform reliable. New hires receive a $1,000 home-office equipment allowance. We welcome applicants from bootcamps and non-traditional backgrounds.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "allowance",
+     "min": 1000,
+     "max": 1000,
+     "currency": null,
+     "period": null,
+     "span": "$1,000"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D026",
+   "areas": [
+    "allowance",
+    "monthly"
+   ],
+   "title": "Customer Support Specialist",
+   "location": "Remote (US)",
+   "description": "Answer customer questions by chat and email, log bugs and write help-center articles. We offer a $75 monthly internet stipend for remote staff. Shifts rotate every quarter.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "allowance",
+     "min": 75,
+     "max": 75,
+     "currency": null,
+     "period": "month",
+     "span": "$75 monthly"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D027",
+   "areas": [
+    "competitive_pay"
+   ],
+   "title": "Laboratory Technician",
+   "location": "Boston, MA",
+   "description": "Prepare samples, run assays, calibrate instruments and keep careful lab notebooks. Pay is commensurate with experience. Experience with pipetting and sterile technique is preferred.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "D028",
+   "areas": [
+    "unpaid",
+    "internship"
+   ],
+   "title": "UX Design Intern",
+   "location": "New York, NY",
+   "description": "Run usability sessions, sketch flows and turn research into prototypes the team can test. This is an unpaid internship for academic credit. Include a link to your portfolio.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "D029",
+   "areas": [
+    "code_before",
+    "stipend",
+    "monthly",
+    "international",
+    "thousands"
+   ],
+   "title": "Software Engineering Intern",
+   "location": "Bengaluru, India",
+   "description": "Work with a product team on Android features and write unit tests for your code. Stipend: INR 25,000 per month. Final-year students are preferred.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "stipend",
+     "min": 25000,
+     "max": 25000,
+     "currency": "INR",
+     "period": "month",
+     "span": "INR 25,000 per month"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D030",
+   "areas": [
+    "unambiguous_symbol",
+    "stipend",
+    "monthly",
+    "international"
+   ],
+   "title": "Software Engineering Intern",
+   "location": "Bengaluru, India",
+   "description": "Work with a product team on Android features and write unit tests for your code. The stipend is ₹40,000 a month. Final-year students are preferred.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "stipend",
+     "min": 40000,
+     "max": 40000,
+     "currency": "INR",
+     "period": "month",
+     "span": "₹40,000 a month"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D031",
+   "areas": [
+    "code_before",
+    "annual",
+    "international"
+   ],
+   "title": "Junior Data Engineer",
+   "location": "Sydney, Australia",
+   "description": "Build data pipelines, monitor jobs and document datasets for analysts. Salary: AUD 65,000 per annum plus superannuation. Applicants must have Australian work rights.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 65000,
+     "max": 65000,
+     "currency": "AUD",
+     "period": "year",
+     "span": "AUD 65,000 per annum"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D032",
+   "areas": [
+    "unambiguous_symbol",
+    "hourly",
+    "international"
+   ],
+   "title": "Junior Data Engineer",
+   "location": "Sydney, Australia",
+   "description": "Build data pipelines, monitor jobs and document datasets for analysts. Casual rate of A$30 per hour. Applicants must have Australian work rights.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 30,
+     "max": 30,
+     "currency": "AUD",
+     "period": "hour",
+     "span": "A$30 per hour"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D033",
+   "areas": [
+    "unambiguous_symbol",
+    "hourly",
+    "decimals",
+    "international"
+   ],
+   "title": "Co-op Student - Operations",
+   "location": "Toronto, Canada",
+   "description": "Support operations projects, update process documents and analyze service data. Co-op students are paid C$23.50 per hour. Open to students enrolled in a recognized co-op program.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 23.5,
+     "max": 23.5,
+     "currency": "CAD",
+     "period": "hour",
+     "span": "C$23.50 per hour"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D034",
+   "areas": [
+    "unambiguous_symbol",
+    "annual",
+    "international"
+   ],
+   "title": "Graduate Analyst",
+   "location": "London, UK",
+   "description": "Join our graduate scheme, rotate through three teams and build financial models. Starting salary £27,500 per annum. Applicants must have the right to work in the UK.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 27500,
+     "max": 27500,
+     "currency": "GBP",
+     "period": "year",
+     "span": "£27,500 per annum"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D035",
+   "areas": [
+    "unambiguous_symbol",
+    "monthly",
+    "international"
+   ],
+   "title": "Working Student - Software",
+   "location": "Berlin, Germany",
+   "description": "Support the platform team with tests, tooling and small features alongside your studies. Monthly pay: €1,800 gross. Enrolment at a German university is required.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 1800,
+     "max": 1800,
+     "currency": "EUR",
+     "period": "month",
+     "span": "€1,800"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D036",
+   "areas": [
+    "currency_word",
+    "range_to",
+    "hourly"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "Help the analytics team clean data, build dashboards and present findings to the people who use them. Hourly rate from 19 to 23 dollars. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 19,
+     "max": 23,
+     "currency": null,
+     "period": "hour",
+     "span": "19 to 23 dollars"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D037",
+   "areas": [
+    "currency_word",
+    "range_between",
+    "hourly",
+    "tips"
+   ],
+   "title": "Barista",
+   "location": "Portland, OR",
+   "description": "Prepare espresso drinks, keep the bar clean and welcome regulars by name during morning rush. You will earn between 15 and 18 dollars per hour, plus tips. Weekend availability is required.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 15,
+     "max": 18,
+     "currency": null,
+     "period": "hour",
+     "span": "15 and 18 dollars per hour"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D038",
+   "areas": [
+    "weekly",
+    "unrelated_numbers"
+   ],
+   "title": "Warehouse Associate",
+   "location": "Columbus, OH",
+   "description": "Pick, pack and ship orders, operate pallet jacks safely and keep inventory counts accurate. Weekly pay of $720 for a 40-hour week. Steel-toe boots are required on the floor.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 720,
+     "max": 720,
+     "currency": null,
+     "period": "week",
+     "span": "$720"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D039",
+   "areas": [
+    "unlisted_period"
+   ],
+   "title": "Delivery Driver",
+   "location": "Atlanta, GA",
+   "description": "Deliver packages on an assigned route, load the van each morning and keep delivery records. Pay: $1,600 every two weeks. A clean driving record is required.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 1600,
+     "max": 1600,
+     "currency": null,
+     "period": null,
+     "span": "$1,600"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D040",
+   "areas": [
+    "code_after",
+    "missing_period"
+   ],
+   "title": "Apprentice Electrician",
+   "location": "Omaha, NE",
+   "description": "Assist licensed electricians with wiring, conduit and panel installations on job sites. Apprentice wage: 21 USD. A valid driver's license is required.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 21,
+     "max": 21,
+     "currency": "USD",
+     "period": null,
+     "span": "21 USD"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D041",
+   "areas": [
+    "relocation",
+    "total"
+   ],
+   "title": "Research Fellow",
+   "location": "Remote",
+   "description": "Run experiments, analyze results and co-author papers with the lab's principal investigators. A one-time relocation payment of $2,000 is provided. Send a CV and a one-page research statement.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "relocation",
+     "min": 2000,
+     "max": 2000,
+     "currency": null,
+     "period": "total",
+     "span": "$2,000"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D042",
+   "areas": [
+    "one_time",
+    "unambiguous_symbol",
+    "total",
+    "internship"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "Help the analytics team clean data, build dashboards and present findings to the people who use them. Interns receive a one-time payment of €2,000 at the end of the program. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "one_time",
+     "min": 2000,
+     "max": 2000,
+     "currency": "EUR",
+     "period": "total",
+     "span": "€2,000"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D043",
+   "areas": [
+    "one_time",
+    "total"
+   ],
+   "title": "UX Design Intern",
+   "location": "New York, NY",
+   "description": "Run usability sessions, sketch flows and turn research into prototypes the team can test. Participants receive a $5,000 lump sum on completion. Include a link to your portfolio.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "one_time",
+     "min": 5000,
+     "max": 5000,
+     "currency": null,
+     "period": "total",
+     "span": "$5,000"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D044",
+   "areas": [
+    "hourly",
+    "bonus",
+    "annual",
+    "several_statements"
+   ],
+   "title": "Customer Support Specialist",
+   "location": "Remote (US)",
+   "description": "Answer customer questions by chat and email, log bugs and write help-center articles. Pay: $19/hr. Employees can earn an annual bonus of $1,200. Shifts rotate every quarter.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 19,
+     "max": 19,
+     "currency": null,
+     "period": "hour",
+     "span": "$19/hr"
+    },
+    {
+     "origin": "description",
+     "kind": "bonus",
+     "min": 1200,
+     "max": 1200,
+     "currency": null,
+     "period": "year",
+     "span": "$1,200"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D045",
+   "areas": [
+    "on_target",
+    "commission",
+    "several_statements"
+   ],
+   "title": "Sales Development Representative",
+   "location": "Denver, CO",
+   "description": "Research prospects, book meetings for account executives and keep the CRM up to date. On-target earnings of $85,000 ($55,000 base + $30,000 commission). Strong communication skills matter more than a specific degree.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "on_target",
+     "min": 85000,
+     "max": 85000,
+     "currency": null,
+     "period": null,
+     "span": "$85,000"
+    },
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 55000,
+     "max": 55000,
+     "currency": null,
+     "period": null,
+     "span": "$55,000"
+    },
+    {
+     "origin": "description",
+     "kind": "commission",
+     "min": 30000,
+     "max": 30000,
+     "currency": null,
+     "period": null,
+     "span": "$30,000"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D046",
+   "areas": [
+    "allowance",
+    "annual"
+   ],
+   "title": "Elementary School Teacher",
+   "location": "Raleigh, NC",
+   "description": "Plan lessons, teach a third-grade classroom and work with families to support every student. Teachers receive a $500 classroom supply allowance each year. A state teaching license is required.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "allowance",
+     "min": 500,
+     "max": 500,
+     "currency": null,
+     "period": "year",
+     "span": "$500"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D047",
+   "areas": [
+    "signing_bonus"
+   ],
+   "title": "Registered Nurse - Night Shift",
+   "location": "Phoenix, AZ",
+   "description": "Care for patients on a busy medical-surgical unit, coordinate with physicians and educate families. Sign-on bonus: $10,000 for experienced RNs. An active RN license is required.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "signing_bonus",
+     "min": 10000,
+     "max": 10000,
+     "currency": null,
+     "period": null,
+     "span": "$10,000"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D048",
+   "areas": [
+    "k_suffix",
+    "range_dash",
+    "missing_period"
+   ],
+   "title": "Laboratory Technician",
+   "location": "Boston, MA",
+   "description": "Prepare samples, run assays, calibrate instruments and keep careful lab notebooks. Salary range $48K–$55K. Experience with pipetting and sterile technique is preferred.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 48000,
+     "max": 55000,
+     "currency": null,
+     "period": null,
+     "span": "$48K–$55K"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D049",
+   "areas": [
+    "range_dash",
+    "hourly"
+   ],
+   "title": "Software Engineer I",
+   "location": "Seattle, WA",
+   "description": "Build and test web services, review code with teammates and help keep the platform reliable. Compensation: $60 – $75 per hour (contract). We welcome applicants from bootcamps and non-traditional backgrounds.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 60,
+     "max": 75,
+     "currency": null,
+     "period": "hour",
+     "span": "$60 – $75 per hour"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D050",
+   "areas": [
+    "several_jobs",
+    "annual",
+    "range_to"
+   ],
+   "title": "Junior Accountant",
+   "location": "Chicago, IL",
+   "description": "We are hiring a Junior Accountant and a Senior Accountant. The junior role pays $52,000 to $58,000 a year; the senior role pays $78,000 to $90,000 a year. Both roles support the month-end close.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 52000,
+     "max": 58000,
+     "currency": null,
+     "period": "year",
+     "span": "$52,000 to $58,000 a year"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D051",
+   "areas": [
+    "several_jobs",
+    "other_role"
+   ],
+   "title": "Marketing Coordinator",
+   "location": "Austin, TX",
+   "description": "Plan campaigns, write copy for email and social channels and report on what worked. Our Marketing Manager opening, posted separately, pays $95,000. Send a portfolio or writing samples with your application.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "D052",
+   "areas": [
+    "location_split",
+    "several_statements",
+    "hourly"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "Help the analytics team clean data, build dashboards and present findings to the people who use them. Pay is $25/hr in Chicago and $22/hr in Tampa. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 25,
+     "max": 25,
+     "currency": null,
+     "period": "hour",
+     "span": "$25/hr"
+    },
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 22,
+     "max": 22,
+     "currency": null,
+     "period": "hour",
+     "span": "$22/hr"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D053",
+   "areas": [
+    "provider_fields",
+    "code_before",
+    "annual"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "Help the analytics team clean data, build dashboards and present findings to the people who use them. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "provider",
+     "kind": "salary",
+     "min": 45000,
+     "max": 55000,
+     "currency": "USD",
+     "period": "year",
+     "span": null
+    }
+   ],
+   "commission_only": false,
+   "provider": {
+    "salary_min": 45000,
+    "salary_max": 55000,
+    "salary_currency": "USD",
+    "salary_period": "year"
+   }
+  },
+  {
+   "id": "D054",
+   "areas": [
+    "provider_fields",
+    "ambiguous_dollar",
+    "missing_period"
+   ],
+   "title": "Barista",
+   "location": "Portland, OR",
+   "description": "Prepare espresso drinks, keep the bar clean and welcome regulars by name during morning rush. Weekend availability is required.",
+   "labels": [
+    {
+     "origin": "provider",
+     "kind": "salary",
+     "min": 18,
+     "max": 18,
+     "currency": null,
+     "period": null,
+     "span": null
+    }
+   ],
+   "commission_only": false,
+   "provider": {
+    "salary_min": 18,
+    "salary_max": 18,
+    "salary_currency": "$"
+   }
+  },
+  {
+   "id": "D055",
+   "areas": [
+    "provider_and_text",
+    "hourly",
+    "range_to"
+   ],
+   "title": "Warehouse Associate",
+   "location": "Columbus, OH",
+   "description": "Pick, pack and ship orders, operate pallet jacks safely and keep inventory counts accurate. Pay: $20 to $24 an hour. Steel-toe boots are required on the floor.",
+   "labels": [
+    {
+     "origin": "provider",
+     "kind": "salary",
+     "min": 20,
+     "max": 24,
+     "currency": "USD",
+     "period": "hour",
+     "span": null
+    },
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 20,
+     "max": 24,
+     "currency": null,
+     "period": "hour",
+     "span": "$20 to $24 an hour"
+    }
+   ],
+   "commission_only": false,
+   "provider": {
+    "salary_min": 20,
+    "salary_max": 24,
+    "salary_currency": "USD",
+    "salary_period": "hour"
+   }
+  },
+  {
+   "id": "D056",
+   "areas": [
+    "provider_fields",
+    "international",
+    "missing_period"
+   ],
+   "title": "Junior Data Engineer",
+   "location": "Sydney, Australia",
+   "description": "Build data pipelines, monitor jobs and document datasets for analysts. Applicants must have Australian work rights.",
+   "labels": [
+    {
+     "origin": "provider",
+     "kind": "salary",
+     "min": 60000,
+     "max": 70000,
+     "currency": "AUD",
+     "period": null,
+     "span": null
+    }
+   ],
+   "commission_only": false,
+   "provider": {
+    "salary_min": 60000,
+    "salary_max": 70000,
+    "salary_currency": "AUD"
+   }
+  },
+  {
+   "id": "D057",
+   "areas": [
+    "career_transition",
+    "future_pay",
+    "hourly"
+   ],
+   "title": "HR Assistant (Career Changers Welcome)",
+   "location": "Minneapolis, MN",
+   "description": "Schedule interviews, onboard new hires and answer employee questions about policies. Career changers in the program are paid $21 per hour during the 16-week training, then $24 per hour once placed. Teachers, retail managers and veterans are encouraged to apply.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 21,
+     "max": 21,
+     "currency": null,
+     "period": "hour",
+     "span": "$21 per hour"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D058",
+   "areas": [
+    "career_transition",
+    "monthly"
+   ],
+   "title": "HR Assistant (Career Changers Welcome)",
+   "location": "Minneapolis, MN",
+   "description": "Schedule interviews, onboard new hires and answer employee questions about policies. Returnship participants receive $4,500 per month for the 12-week program. Teachers, retail managers and veterans are encouraged to apply.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 4500,
+     "max": 4500,
+     "currency": null,
+     "period": "month",
+     "span": "$4,500 per month"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D059",
+   "areas": [
+    "several_statements",
+    "hourly",
+    "decimals"
+   ],
+   "title": "Warehouse Associate",
+   "location": "Columbus, OH",
+   "description": "Pick, pack and ship orders, operate pallet jacks safely and keep inventory counts accurate. Earn $18.25 per hour, $19.75 per hour on weekends. Steel-toe boots are required on the floor.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 18.25,
+     "max": 18.25,
+     "currency": null,
+     "period": "hour",
+     "span": "$18.25 per hour"
+    },
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 19.75,
+     "max": 19.75,
+     "currency": null,
+     "period": "hour",
+     "span": "$19.75 per hour"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D060",
+   "areas": [
+    "tips",
+    "hourly"
+   ],
+   "title": "Barista",
+   "location": "Portland, OR",
+   "description": "Prepare espresso drinks, keep the bar clean and welcome regulars by name during morning rush. Tips average $4 per hour on top of base pay of $15 per hour. Weekend availability is required.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 15,
+     "max": 15,
+     "currency": null,
+     "period": "hour",
+     "span": "$15 per hour"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D061",
+   "areas": [
+    "monthly",
+    "unrelated_numbers",
+    "internship"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "Help the analytics team clean data, build dashboards and present findings to the people who use them. Interns work 20 hours per week; the position pays $3,500 per month. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 3500,
+     "max": 3500,
+     "currency": null,
+     "period": "month",
+     "span": "$3,500 per month"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D062",
+   "areas": [
+    "code_after",
+    "annual"
+   ],
+   "title": "Registered Nurse - Night Shift",
+   "location": "Phoenix, AZ",
+   "description": "Care for patients on a busy medical-surgical unit, coordinate with physicians and educate families. Annual salary: 98,000 USD. An active RN license is required.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 98000,
+     "max": 98000,
+     "currency": "USD",
+     "period": "year",
+     "span": "98,000 USD"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D063",
+   "areas": [
+    "code_before",
+    "range_dash",
+    "missing_period"
+   ],
+   "title": "Software Engineer I",
+   "location": "Seattle, WA",
+   "description": "Build and test web services, review code with teammates and help keep the platform reliable. Pay band: USD 130,000–150,000. We welcome applicants from bootcamps and non-traditional backgrounds.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 130000,
+     "max": 150000,
+     "currency": "USD",
+     "period": null,
+     "span": "USD 130,000–150,000"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D064",
+   "areas": [
+    "scholarship_other"
+   ],
+   "title": "Customer Support Specialist",
+   "location": "Remote (US)",
+   "description": "Answer customer questions by chat and email, log bugs and write help-center articles. Our foundation awards $10,000 scholarships to local high-school students each spring. Shifts rotate every quarter.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "D065",
+   "areas": [
+    "education_assistance",
+    "internship"
+   ],
+   "title": "UX Design Intern",
+   "location": "New York, NY",
+   "description": "Run usability sessions, sketch flows and turn research into prototypes the team can test. Each intern also receives a $2,500 scholarship toward next year's tuition. Include a link to your portfolio.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "education_assistance",
+     "min": 2500,
+     "max": 2500,
+     "currency": null,
+     "period": null,
+     "span": "$2,500"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D066",
+   "areas": [
+    "training_cost",
+    "benefit_value"
+   ],
+   "title": "Laboratory Technician",
+   "location": "Boston, MA",
+   "description": "Prepare samples, run assays, calibrate instruments and keep careful lab notebooks. Training valued at $8,000 is provided at no cost to you. Experience with pipetting and sterile technique is preferred.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "D067",
+   "areas": [
+    "education_assistance",
+    "up_to",
+    "annual"
+   ],
+   "title": "Apprentice Electrician",
+   "location": "Omaha, NE",
+   "description": "Assist licensed electricians with wiring, conduit and panel installations on job sites. We pay up to $1,500 a year toward your licensing exam and courses. A valid driver's license is required.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "education_assistance",
+     "min": null,
+     "max": 1500,
+     "currency": null,
+     "period": "year",
+     "span": "$1,500 a year"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D068",
+   "areas": [
+    "revenue"
+   ],
+   "title": "Software Engineer I",
+   "location": "Seattle, WA",
+   "description": "Build and test web services, review code with teammates and help keep the platform reliable. Company revenue grew to $3.2 billion in 2025. We welcome applicants from bootcamps and non-traditional backgrounds.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "D069",
+   "areas": [
+    "competitive_pay"
+   ],
+   "title": "Customer Support Specialist",
+   "location": "Remote (US)",
+   "description": "Answer customer questions by chat and email, log bugs and write help-center articles. We offer competitive pay and great benefits. Shifts rotate every quarter.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "D070",
+   "areas": [
+    "bonus"
+   ],
+   "title": "Junior Accountant",
+   "location": "Chicago, IL",
+   "description": "Prepare journal entries, reconcile accounts and support the month-end close. Salary depends on experience; CPA candidates receive a $5,000 bonus upon passing the exam. Progress toward a CPA is a plus.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "bonus",
+     "min": 5000,
+     "max": 5000,
+     "currency": null,
+     "period": null,
+     "span": "$5,000"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D071",
+   "areas": [
+    "daily"
+   ],
+   "title": "Delivery Driver",
+   "location": "Atlanta, GA",
+   "description": "Deliver packages on an assigned route, load the van each morning and keep delivery records. Daily rate: $210. A clean driving record is required.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 210,
+     "max": 210,
+     "currency": null,
+     "period": "day",
+     "span": "$210"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D072",
+   "areas": [
+    "stipend",
+    "total"
+   ],
+   "title": "Research Fellow",
+   "location": "Remote",
+   "description": "Run experiments, analyze results and co-author papers with the lab's principal investigators. The stipend is $32,000 for the academic year. Send a CV and a one-page research statement.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "stipend",
+     "min": 32000,
+     "max": 32000,
+     "currency": null,
+     "period": "total",
+     "span": "$32,000"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D073",
+   "areas": [
+    "hourly",
+    "single"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "Help the analytics team clean data, build dashboards and present findings to the people who use them. Pay starts at $20 an hour. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 20,
+     "max": 20,
+     "currency": null,
+     "period": "hour",
+     "span": "$20 an hour"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D074",
+   "areas": [
+    "at_least",
+    "hourly"
+   ],
+   "title": "Warehouse Associate",
+   "location": "Columbus, OH",
+   "description": "Pick, pack and ship orders, operate pallet jacks safely and keep inventory counts accurate. Earn at least $17 per hour. Steel-toe boots are required on the floor.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 17,
+     "max": null,
+     "currency": null,
+     "period": "hour",
+     "span": "$17 per hour"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D075",
+   "areas": [
+    "at_least",
+    "hourly"
+   ],
+   "title": "Customer Support Specialist",
+   "location": "Remote (US)",
+   "description": "Answer customer questions by chat and email, log bugs and write help-center articles. Pay: $22+/hr based on experience. Shifts rotate every quarter.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 22,
+     "max": null,
+     "currency": null,
+     "period": "hour",
+     "span": "$22+/hr"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D076",
+   "areas": [
+    "up_to",
+    "annual"
+   ],
+   "title": "Software Engineer I",
+   "location": "Seattle, WA",
+   "description": "Build and test web services, review code with teammates and help keep the platform reliable. Salary up to $140,000 per year. We welcome applicants from bootcamps and non-traditional backgrounds.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": null,
+     "max": 140000,
+     "currency": null,
+     "period": "year",
+     "span": "$140,000 per year"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D077",
+   "areas": [
+    "comparison"
+   ],
+   "title": "Marketing Coordinator",
+   "location": "Austin, TX",
+   "description": "Plan campaigns, write copy for email and social channels and report on what worked. The industry median for this role is $48,000; we pay above it. Send a portfolio or writing samples with your application.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "D078",
+   "areas": [
+    "commission_only"
+   ],
+   "title": "Sales Development Representative",
+   "location": "Denver, CO",
+   "description": "Research prospects, book meetings for account executives and keep the CRM up to date. This is a 100% commission role. Strong communication skills matter more than a specific degree.",
+   "labels": [],
+   "commission_only": true
+  },
+  {
+   "id": "D079",
+   "areas": [
+    "commission"
+   ],
+   "title": "Sales Development Representative",
+   "location": "Denver, CO",
+   "description": "Research prospects, book meetings for account executives and keep the CRM up to date. Commission-based position: earn 10% of every sale you close. Strong communication skills matter more than a specific degree.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "D080",
+   "areas": [
+    "education_assistance",
+    "up_to",
+    "annual"
+   ],
+   "title": "Registered Nurse - Night Shift",
+   "location": "Phoenix, AZ",
+   "description": "Care for patients on a busy medical-surgical unit, coordinate with physicians and educate families. We cover CEU courses up to $1,000 annually. An active RN license is required.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "education_assistance",
+     "min": null,
+     "max": 1000,
+     "currency": null,
+     "period": "year",
+     "span": "$1,000 annually"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D081",
+   "areas": [
+    "career_transition",
+    "annual"
+   ],
+   "title": "HR Assistant (Career Changers Welcome)",
+   "location": "Minneapolis, MN",
+   "description": "Schedule interviews, onboard new hires and answer employee questions about policies. Program participants earn $40,000 per year during the apprenticeship. Teachers, retail managers and veterans are encouraged to apply.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 40000,
+     "max": 40000,
+     "currency": null,
+     "period": "year",
+     "span": "$40,000 per year"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D082",
+   "areas": [
+    "hourly",
+    "decimals"
+   ],
+   "title": "Laboratory Technician",
+   "location": "Boston, MA",
+   "description": "Prepare samples, run assays, calibrate instruments and keep careful lab notebooks. $26.40 per hour, Monday to Friday. Experience with pipetting and sterile technique is preferred.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 26.4,
+     "max": 26.4,
+     "currency": null,
+     "period": "hour",
+     "span": "$26.40 per hour"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D083",
+   "areas": [
+    "unrelated_numbers"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "Help the analytics team clean data, build dashboards and present findings to the people who use them. Call 555-0100 or visit our office at 120 Main Street, Springfield 62704. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "D084",
+   "areas": [
+    "range_to",
+    "missing_period"
+   ],
+   "title": "Elementary School Teacher",
+   "location": "Raleigh, NC",
+   "description": "Plan lessons, teach a third-grade classroom and work with families to support every student. Salary schedule: $50,000 (BA) to $68,000 (MA, 10 years). A state teaching license is required.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 50000,
+     "max": 68000,
+     "currency": null,
+     "period": null,
+     "span": "$50,000 (BA) to $68,000"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D085",
+   "areas": [
+    "no_currency_sign",
+    "k_suffix",
+    "annual"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "Help the analytics team clean data, build dashboards and present findings to the people who use them. Target pay: 48K per year. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 48000,
+     "max": 48000,
+     "currency": null,
+     "period": "year",
+     "span": "48K per year"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D086",
+   "areas": [
+    "unambiguous_symbol",
+    "weekly",
+    "international"
+   ],
+   "title": "Graduate Analyst",
+   "location": "London, UK",
+   "description": "Join our graduate scheme, rotate through three teams and build financial models. £450 per week during the placement. Applicants must have the right to work in the UK.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 450,
+     "max": 450,
+     "currency": "GBP",
+     "period": "week",
+     "span": "£450 per week"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D087",
+   "areas": [
+    "unambiguous_symbol",
+    "signing_bonus",
+    "annual",
+    "several_statements",
+    "international"
+   ],
+   "title": "Graduate Analyst",
+   "location": "London, UK",
+   "description": "Join our graduate scheme, rotate through three teams and build financial models. The graduate scheme offers a £2,000 signing bonus and £30,000 a year. Applicants must have the right to work in the UK.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "signing_bonus",
+     "min": 2000,
+     "max": 2000,
+     "currency": "GBP",
+     "period": null,
+     "span": "£2,000"
+    },
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 30000,
+     "max": 30000,
+     "currency": "GBP",
+     "period": "year",
+     "span": "£30,000 a year"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D088",
+   "areas": [
+    "code_before",
+    "monthly",
+    "international"
+   ],
+   "title": "Working Student - Software",
+   "location": "Berlin, Germany",
+   "description": "Support the platform team with tests, tooling and small features alongside your studies. Monthly gross salary: EUR 2,100. Enrolment at a German university is required.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 2100,
+     "max": 2100,
+     "currency": "EUR",
+     "period": "month",
+     "span": "EUR 2,100"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D089",
+   "areas": [
+    "unambiguous_symbol",
+    "hourly",
+    "allowance",
+    "monthly",
+    "several_statements",
+    "international"
+   ],
+   "title": "Working Student - Software",
+   "location": "Berlin, Germany",
+   "description": "Support the platform team with tests, tooling and small features alongside your studies. Pay is €16 per hour plus a €50 monthly transport allowance. Enrolment at a German university is required.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 16,
+     "max": 16,
+     "currency": "EUR",
+     "period": "hour",
+     "span": "€16 per hour"
+    },
+    {
+     "origin": "description",
+     "kind": "allowance",
+     "min": 50,
+     "max": 50,
+     "currency": "EUR",
+     "period": "month",
+     "span": "€50 monthly"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D090",
+   "areas": [
+    "code_before",
+    "monthly",
+    "international"
+   ],
+   "title": "Product Analyst",
+   "location": "Singapore",
+   "description": "Analyze product usage, design experiments and share insights with product managers. Salary: SGD 4,200 per month. Experience with SQL is required.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 4200,
+     "max": 4200,
+     "currency": "SGD",
+     "period": "month",
+     "span": "SGD 4,200 per month"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D091",
+   "areas": [
+    "code_after",
+    "hourly",
+    "international"
+   ],
+   "title": "Co-op Student - Operations",
+   "location": "Toronto, Canada",
+   "description": "Support operations projects, update process documents and analyze service data. Pay: $25/hour CAD. Open to students enrolled in a recognized co-op program.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 25,
+     "max": 25,
+     "currency": "CAD",
+     "period": "hour",
+     "span": "$25/hour CAD"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D092",
+   "areas": [
+    "unambiguous_symbol",
+    "k_suffix",
+    "range_dash",
+    "missing_period",
+    "international"
+   ],
+   "title": "Junior Data Engineer",
+   "location": "Sydney, Australia",
+   "description": "Build data pipelines, monitor jobs and document datasets for analysts. AU$85k – AU$95k + super. Applicants must have Australian work rights.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 85000,
+     "max": 95000,
+     "currency": "AUD",
+     "period": null,
+     "span": "AU$85k – AU$95k"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D093",
+   "areas": [
+    "unambiguous_symbol",
+    "indian_grouping",
+    "annual",
+    "international"
+   ],
+   "title": "Software Engineering Intern",
+   "location": "Bengaluru, India",
+   "description": "Work with a product team on Android features and write unit tests for your code. CTC: ₹6,00,000 per annum. Final-year students are preferred.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 600000,
+     "max": 600000,
+     "currency": "INR",
+     "period": "year",
+     "span": "₹6,00,000 per annum"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D094",
+   "areas": [
+    "ambiguous_other_sign",
+    "stipend",
+    "monthly",
+    "international"
+   ],
+   "title": "Software Engineering Intern",
+   "location": "Bengaluru, India",
+   "description": "Work with a product team on Android features and write unit tests for your code. Stipend of Rs. 15,000 per month. Final-year students are preferred.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "stipend",
+     "min": 15000,
+     "max": 15000,
+     "currency": null,
+     "period": "month",
+     "span": "Rs. 15,000 per month"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D095",
+   "areas": [
+    "allowance",
+    "missing_period"
+   ],
+   "title": "Customer Support Specialist",
+   "location": "Remote (US)",
+   "description": "Answer customer questions by chat and email, log bugs and write help-center articles. We match 401(k) contributions up to 4% and offer $500 toward a new laptop. Shifts rotate every quarter.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "allowance",
+     "min": 500,
+     "max": 500,
+     "currency": null,
+     "period": null,
+     "span": "$500"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D096",
+   "areas": [
+    "range_dash",
+    "period_of_other_amount",
+    "missing_period"
+   ],
+   "title": "Software Engineer I",
+   "location": "Seattle, WA",
+   "description": "Build and test web services, review code with teammates and help keep the platform reliable. Base salary $150,000–$170,000 plus a 15% annual bonus target. We welcome applicants from bootcamps and non-traditional backgrounds.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 150000,
+     "max": 170000,
+     "currency": null,
+     "period": null,
+     "span": "$150,000–$170,000"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D097",
+   "areas": [
+    "career_transition",
+    "missing_period"
+   ],
+   "title": "HR Assistant (Career Changers Welcome)",
+   "location": "Minneapolis, MN",
+   "description": "Schedule interviews, onboard new hires and answer employee questions about policies. Former teachers moving into HR earn the same $46,000 starting salary as everyone in the cohort. Teachers, retail managers and veterans are encouraged to apply.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 46000,
+     "max": 46000,
+     "currency": null,
+     "period": null,
+     "span": "$46,000"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D098",
+   "areas": [
+    "unlisted_period"
+   ],
+   "title": "Marketing Coordinator",
+   "location": "Austin, TX",
+   "description": "Plan campaigns, write copy for email and social channels and report on what worked. Freelance writers on this project are paid $500 per article. Send a portfolio or writing samples with your application.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 500,
+     "max": 500,
+     "currency": null,
+     "period": null,
+     "span": "$500 per article"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D099",
+   "areas": [
+    "allowance",
+    "decimals",
+    "unlisted_period"
+   ],
+   "title": "Delivery Driver",
+   "location": "Atlanta, GA",
+   "description": "Deliver packages on an assigned route, load the van each morning and keep delivery records. Mileage reimbursement of $0.67 per mile. A clean driving record is required.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "allowance",
+     "min": 0.67,
+     "max": 0.67,
+     "currency": null,
+     "period": null,
+     "span": "$0.67 per mile"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D100",
+   "areas": [
+    "hourly",
+    "unrelated_numbers"
+   ],
+   "title": "Laboratory Technician",
+   "location": "Boston, MA",
+   "description": "Prepare samples, run assays, calibrate instruments and keep careful lab notebooks. Shift: 7am–3pm, $25 per hour, 3 openings. Experience with pipetting and sterile technique is preferred.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 25,
+     "max": 25,
+     "currency": null,
+     "period": "hour",
+     "span": "$25 per hour"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D101",
+   "areas": [
+    "education_assistance",
+    "up_to",
+    "unrelated_numbers"
+   ],
+   "title": "Data Analyst Intern",
+   "location": "Remote",
+   "description": "Help the analytics team clean data, build dashboards and present findings to the people who use them. Students typically graduate with $30,000 in loans; we repay up to $10,000 of student debt. Apply with your resume and a short note about a project you enjoyed.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "education_assistance",
+     "min": null,
+     "max": 10000,
+     "currency": null,
+     "period": null,
+     "span": "$10,000"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D102",
+   "areas": [
+    "other_employees"
+   ],
+   "title": "Elementary School Teacher",
+   "location": "Raleigh, NC",
+   "description": "Plan lessons, teach a third-grade classroom and work with families to support every student. Our principal earns $120,000. A state teaching license is required.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "D103",
+   "areas": [
+    "provider_and_text",
+    "hourly"
+   ],
+   "title": "Registered Nurse - Night Shift",
+   "location": "Phoenix, AZ",
+   "description": "Care for patients on a busy medical-surgical unit, coordinate with physicians and educate families. Pay: $44 to $52 per hour. An active RN license is required.",
+   "labels": [
+    {
+     "origin": "provider",
+     "kind": "salary",
+     "min": 40,
+     "max": 52,
+     "currency": null,
+     "period": "hour",
+     "span": null
+    },
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 44,
+     "max": 52,
+     "currency": null,
+     "period": "hour",
+     "span": "$44 to $52 per hour"
+    }
+   ],
+   "commission_only": false,
+   "provider": {
+    "salary_min": 40,
+    "salary_max": 52,
+    "salary_currency": "$",
+    "salary_period": "hour"
+   }
+  },
+  {
+   "id": "D104",
+   "areas": [
+    "bonus"
+   ],
+   "title": "Warehouse Associate",
+   "location": "Columbus, OH",
+   "description": "Pick, pack and ship orders, operate pallet jacks safely and keep inventory counts accurate. Holiday bonus: $300. Steel-toe boots are required on the floor.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "bonus",
+     "min": 300,
+     "max": 300,
+     "currency": null,
+     "period": null,
+     "span": "$300"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D105",
+   "areas": [
+    "code_after",
+    "range_dash",
+    "currency_word",
+    "hourly"
+   ],
+   "title": "Barista",
+   "location": "Portland, OR",
+   "description": "Prepare espresso drinks, keep the bar clean and welcome regulars by name during morning rush. Pay is 17 to 19 US dollars an hour. Weekend availability is required.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 17,
+     "max": 19,
+     "currency": "USD",
+     "period": "hour",
+     "span": "17 to 19 US dollars an hour"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "D106",
+   "areas": [
+    "billing_rate"
+   ],
+   "title": "Junior Accountant",
+   "location": "Chicago, IL",
+   "description": "Prepare journal entries, reconcile accounts and support the month-end close. Clients are billed $180 per hour for audit support. Progress toward a CPA is a plus.",
+   "labels": [],
+   "commission_only": false
+  },
+  {
+   "id": "D107",
+   "areas": [
+    "code_before",
+    "lakh",
+    "annual",
+    "decimals",
+    "international"
+   ],
+   "title": "Software Engineering Intern",
+   "location": "Bengaluru, India",
+   "description": "Work with a product team on Android features and write unit tests for your code. Annual CTC: INR 8.5 lakh. Final-year students are preferred.",
+   "labels": [
+    {
+     "origin": "description",
+     "kind": "salary",
+     "min": 850000,
+     "max": 850000,
+     "currency": "INR",
+     "period": "year",
+     "span": "INR 8.5 lakh"
+    }
+   ],
+   "commission_only": false
+  },
+  {
+   "id": "DM1",
+   "areas": [
+    "multi_source",
+    "hourly",
+    "annual"
+   ],
+   "title": "Warehouse Associate",
+   "location": "Columbus, OH",
+   "members": [
+    {
+     "description": "Pick, pack and ship orders, operate pallet jacks safely and keep inventory counts accurate. Pay is $20 per hour. Steel-toe boots are required on the floor."
+    },
+    {
+     "description": "Pick, pack and ship orders, operate pallet jacks safely and keep inventory counts accurate. Salary: $41,600 a year. Steel-toe boots are required on the floor."
+    }
+   ],
+   "expected_conflict": "periods_differ"
+  },
+  {
+   "id": "DM2",
+   "areas": [
+    "multi_source",
+    "unambiguous_symbol",
+    "code_before"
+   ],
+   "title": "Graduate Analyst",
+   "location": "London, UK",
+   "members": [
+    {
+     "description": "Join our graduate scheme, rotate through three teams and build financial models. Salary: £30,000 per year. Applicants must have the right to work in the UK."
+    },
+    {
+     "description": "Join our graduate scheme, rotate through three teams and build financial models. Salary: EUR 35,000 per year. Applicants must have the right to work in the UK."
+    }
+   ],
+   "expected_conflict": "currencies_differ"
+  },
+  {
+   "id": "DM3",
+   "areas": [
+    "multi_source",
+    "hourly"
+   ],
+   "title": "Barista",
+   "location": "Portland, OR",
+   "members": [
+    {
+     "description": "Prepare espresso drinks, keep the bar clean and welcome regulars by name during morning rush. Wage: $16 per hour. Weekend availability is required."
+    },
+    {
+     "description": "Prepare espresso drinks, keep the bar clean and welcome regulars by name during morning rush. Wage: $17 per hour. Weekend availability is required."
+    }
+   ],
+   "expected_conflict": "amounts_differ"
+  },
+  {
+   "id": "DM4",
+   "areas": [
+    "multi_source",
+    "code_after",
+    "ambiguous_dollar"
+   ],
+   "title": "Laboratory Technician",
+   "location": "Boston, MA",
+   "members": [
+    {
+     "description": "Prepare samples, run assays, calibrate instruments and keep careful lab notebooks. Pay: 25 USD per hour. Experience with pipetting and sterile technique is preferred."
+    },
+    {
+     "description": "Prepare samples, run assays, calibrate instruments and keep careful lab notebooks. Pay: $25 per hour. Experience with pipetting and sterile technique is preferred."
+    }
+   ],
+   "expected_conflict": "terms_not_stated_by_every_source"
+  },
+  {
+   "id": "DM5",
+   "areas": [
+    "multi_source",
+    "hourly"
+   ],
+   "title": "Delivery Driver",
+   "location": "Atlanta, GA",
+   "members": [
+    {
+     "description": "Deliver packages on an assigned route, load the van each morning and keep delivery records. Drivers earn $21 per hour. A clean driving record is required."
+    },
+    {
+     "description": "Deliver packages on an assigned route, load the van each morning and keep delivery records. Pay: $21 per hour. A clean driving record is required."
+    }
+   ],
+   "expected_conflict": null
+  },
+  {
+   "id": "DM6",
+   "areas": [
+    "multi_source",
+    "signing_bonus",
+    "hourly"
+   ],
+   "title": "Registered Nurse - Night Shift",
+   "location": "Phoenix, AZ",
+   "members": [
+    {
+     "description": "Care for patients on a busy medical-surgical unit, coordinate with physicians and educate families. A $5,000 sign-on bonus is offered. Pay is $50 per hour. An active RN license is required."
+    },
+    {
+     "description": "Care for patients on a busy medical-surgical unit, coordinate with physicians and educate families. Pay is $50 per hour. An active RN license is required."
+    }
+   ],
+   "expected_conflict": null
+  }
+ ]
+}
