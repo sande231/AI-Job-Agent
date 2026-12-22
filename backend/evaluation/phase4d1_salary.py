@@ -12,7 +12,11 @@ ground_truth/phase4d1_salary_policy.md) of the salary reader
   -> results/phase4d1_salary_before.json (run once, on the 4c.1 reader).
 - --heldout-once: the fresh held-out set, run ONE time after the reader is
   frozen; refuses to run again.
-- --check: every recorded set is reproduced exactly.
+- --after-freeze: dev and regression with the reader as changed after the
+  held-out run (rules 4d1.2) -> results/phase4d1_salary_after_freeze.json.
+  The held-out set is never run again.
+- --check: every recorded set is reproduced exactly (a file made with another
+  reader version says so: reproduce it with that version's code).
 
 Nothing is fetched; no AI; no database.
 """
@@ -29,6 +33,7 @@ SETS = {"dev": HERE / "dataset" / "salary_phase4d1_dev.json",
         "regression": HERE / "dataset" / "salary_phase4d1_regression.json"}
 RESULTS = HERE / "results" / "phase4d1_salary.json"
 BEFORE = HERE / "results" / "phase4d1_salary_before.json"
+AFTER_FREEZE = HERE / "results" / "phase4d1_salary_after_freeze.json"
 FIELDS = ("kind", "min", "max", "currency", "period")
 PAY_KINDS = ("salary", "stipend", "one_time")
 TARGETS = {"cases_fully_correct": 0.90, "statement_precision": 0.98, "statement_recall": 0.85,
@@ -272,6 +277,7 @@ def main(argv=None):
     group.add_argument("--check", action="store_true")
     group.add_argument("--before", action="store_true")
     group.add_argument("--heldout-once", action="store_true")
+    group.add_argument("--after-freeze", action="store_true")
     args = parser.parse_args(argv)
     if Path.cwd().resolve() == BACKEND.resolve():
         sys.exit("Run from an empty temporary folder, not from backend/.")
@@ -280,14 +286,13 @@ def main(argv=None):
 
     if args.check:
         ok = True
-        for path in (RESULTS, BEFORE):
+        for path in (RESULTS, BEFORE, AFTER_FREEZE):
             if not path.exists():
                 continue
             saved = json.loads(path.read_text(encoding="utf-8"))
-            if path == BEFORE:
-                if saved["reader_rules"] != reader_version():
-                    print(f"{path.name}: made with reader {saved['reader_rules']}; reproduce it with that version")
-                    continue
+            if saved["reader_rules"] != reader_version():
+                print(f"{path.name}: made with reader {saved['reader_rules']}; reproduce it with that version")
+                continue
             report = evaluate(list(saved["sets"]))
             if "heldout_run" in saved:
                 report["heldout_run"] = saved["heldout_run"]
@@ -301,6 +306,20 @@ def main(argv=None):
         for name, result in report["sets"].items():
             print(summary(name, result))
         BEFORE.write_text(dump(report), encoding="utf-8")
+        return 0
+
+    if args.after_freeze:
+        if recorded is None or "heldout_run" not in recorded:
+            sys.exit("Only for a reader changed after the held-out run.")
+        if recorded["heldout_run"]["reader_rules"] == reader_version():
+            sys.exit("The reader has not changed since the held-out run.")
+        report = evaluate(["dev", "regression"])
+        report["after_freeze"] = {
+            "frozen_reader": recorded["heldout_run"]["reader_rules"],
+            "note": "dev and regression only: the held-out set was run once, with the frozen reader, and is not run again"}
+        for name, result in report["sets"].items():
+            print(summary(name, result))
+        AFTER_FREEZE.write_text(dump(report), encoding="utf-8")
         return 0
 
     if args.heldout_once:

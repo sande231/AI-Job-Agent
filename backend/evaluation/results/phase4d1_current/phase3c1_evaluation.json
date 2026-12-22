@@ -2,7 +2,7 @@
  "_about": "Phase 3C.1 rules on the Phase 3C.1 data. The first held-out run, before any fix, is results/phase3c1_heldout_first_run.json; the unchanged Phase 3C code is results/phase3c1_before_changes.json.",
  "dev": {
   "split": "dev",
-  "extractor_version": "4d1.1",
+  "extractor_version": "4d1.2",
   "skill_cases": {
    "normalization": {
     "cases": 50,
@@ -1164,7 +1164,7 @@
  },
  "heldout": {
   "split": "heldout",
-  "extractor_version": "4d1.1",
+  "extractor_version": "4d1.2",
   "skill_cases": {
    "normalization": {
     "cases": 50,

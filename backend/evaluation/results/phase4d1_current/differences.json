@@ -7,7 +7,7 @@
     [
      "/dev/extractor_version",
      "4c.1",
-     "4d1.1"
+     "4d1.2"
     ],
     [
      "/dev/jobs/evidence_exact",
@@ -27,7 +27,7 @@
     [
      "/heldout/extractor_version",
      "4c.1",
-     "4d1.1"
+     "4d1.2"
     ],
     [
      "/heldout/jobs/evidence_exact",
@@ -500,7 +500,7 @@
     [
      "/reader",
      "rules 4c.1 (services/salary.py with the Phase 3C.1 posting reader)",
-     "rules 4d1.1 (services/salary.py with the Phase 3C.1 posting reader)"
+     "rules 4d1.2 (services/salary.py with the Phase 3C.1 posting reader)"
     ],
     [
      "/sets/dev/amount/correct",

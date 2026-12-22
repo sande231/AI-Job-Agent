@@ -29,7 +29,11 @@ in docs/PHASE4D1_SALARY_AND_RESILIENCE.md.
 
 import re
 
-RULES_VERSION = "4d1.1"
+# 4d1.1: frozen before the held-out run (see docs/PHASE4D1_SALARY_AND_RESILIENCE.md).
+# 4d1.2: after that run, one change found by a review example (not the held-out
+#        set): a generic word inside a phrase about a role ("senior engineers
+#        on this team") no longer makes that role's pay this job's.
+RULES_VERSION = "4d1.2"
 
 PAY_KINDS = ("salary", "stipend", "one_time")
 SUPPLEMENTARY_KINDS = ("commission", "bonus", "signing_bonus", "incentive", "on_target", "education_assistance",
@@ -177,6 +181,9 @@ _ROLE_NOUNS = (
 _GENERIC = re.compile(
     r"\b(?:you|employees?|staff|workers?|contractors?|participants?|candidates?|applicants?|hires?|members?|"
     r"people|everyone|team)\b", re.IGNORECASE)
+_GENERIC_PLACE = re.compile(
+    r"\b(?:on|of|in|at|from|with|across|within|among|for|to|join|joining|like)\s+"
+    r"(?:(?:the|this|our|a|an|your|its|their|my|that|every|each|other|all)\s+)?(?:\w+\s+)?$", re.IGNORECASE)
 _ROLE = re.compile(r"\b(?P<noun>" + _ROLE_NOUNS + r")(?:s|es)?\b", re.IGNORECASE)
 _DETERMINERS = {"our", "the", "a", "an", "this", "these", "those", "that", "all", "other", "each", "every", "any",
                 "its", "their", "your", "two", "three", "some", "both", "here", "of", "for", "in", "at", "who",
@@ -371,6 +378,9 @@ def _owner(before, title_words):
     if not roles:
         return None
     role = roles[-1]
+    # Rules 4d1.2: a generic word counts only as the one paid ("staff earn"),
+    # not inside a phrase about the role ("senior engineers on this team").
+    generic = [g for g in generic if not _GENERIC_PLACE.search(before[:g.start()])]
     if generic and generic[-1].start() > role.start():
         return None
     noun = _lemma(role.group("noun"))

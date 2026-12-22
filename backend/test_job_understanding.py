@@ -358,5 +358,6 @@ def test_every_reading_names_its_rules_version():
     from services.job_understanding import RULES_VERSION
 
     # Phase 4D.1 (changed assertion): whose pay an amount is (was 4c.1; before, 3c1.2).
-    assert RULES_VERSION == "4d1.1"
+    # 4d1.1 was frozen for the held-out run; 4d1.2 is one ownership fix after it.
+    assert RULES_VERSION == "4d1.2"
     assert read("Python required.")["rules_version"] == RULES_VERSION

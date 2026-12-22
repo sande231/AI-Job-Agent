@@ -1,6 +1,6 @@
 {
  "labels_version": "4d.1",
- "reader": "rules 4d1.1 (services/salary.py with the Phase 3C.1 posting reader)",
+ "reader": "rules 4d1.2 (services/salary.py with the Phase 3C.1 posting reader)",
  "guide": "ground_truth/phase4d_salary_label_guide.md",
  "sets": {
   "dev": {

@@ -55,7 +55,9 @@ from services.skill_catalog import skill_mentions
 #   4d1.1           Phase 4D.1: whose money an amount is (services/pay_reader.py):
 #                   pay for this opening, supplementary compensation kept
 #                   apart, and amounts that are not this job's pay.
-RULES_VERSION = "4d1.1"
+#   4d1.2           Phase 4D.1, after the held-out run: "senior engineers on
+#                   this team earn ..." is another role's pay (pay_reader.py).
+RULES_VERSION = "4d1.2"
 
 # Longer descriptions are read up to this many characters of text; the
 # result says so ("truncated"). Real postings are far shorter.
