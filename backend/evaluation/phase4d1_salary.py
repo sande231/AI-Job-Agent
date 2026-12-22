@@ -294,8 +294,9 @@ def main(argv=None):
                 print(f"{path.name}: made with reader {saved['reader_rules']}; reproduce it with that version")
                 continue
             report = evaluate(list(saved["sets"]))
-            if "heldout_run" in saved:
-                report["heldout_run"] = saved["heldout_run"]
+            for note in ("heldout_run", "after_freeze"):
+                if note in saved:
+                    report[note] = saved[note]
             same = dump(report) == path.read_text(encoding="utf-8")
             print(f"{path.name}: " + ("same" if same else "DIFFERENT"))
             ok = ok and same
