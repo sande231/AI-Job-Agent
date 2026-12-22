@@ -130,7 +130,10 @@ def score_conflict(case, measures, disagreements):
 
 
 def evaluate():
-    report = {"labels_version": None, "reader": "rules 4c.1 (services/salary.py with the Phase 3C.1 posting reader)",
+    from services.job_understanding import RULES_VERSION
+    # Phase 4D.1: the reader's own version (4c.1 when the results file was made).
+    report = {"labels_version": None,
+              "reader": f"rules {RULES_VERSION} (services/salary.py with the Phase 3C.1 posting reader)",
               "guide": "ground_truth/phase4d_salary_label_guide.md", "sets": {}, "disagreements": {}, "cases": {}}
     for name, path in SETS.items():
         data = json.loads(path.read_text(encoding="utf-8"))

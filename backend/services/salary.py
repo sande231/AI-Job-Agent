@@ -7,8 +7,12 @@ A statement is {"origin": "provider" (the source's salary fields) or
 "max", "currency" (an ISO code only when stated: a code, or the
 unambiguous signs EUR/GBP), "symbol" (the sign as written, e.g. "$",
 which several currencies use), "period" (hour/day/week/month/year,
-"total" for a one-off stipend, None when not stated), "text" (the
-source's own wording), "kind" (salary/stipend)}.
+"total" for one amount for the whole program, None when not stated),
+"text" (the source's own wording), "kind" (Phase 4D.1: pay for this
+opening - salary/stipend/one_time - or supplementary compensation -
+commission, bonus, signing_bonus, incentive, on_target,
+education_assistance, relocation, allowance), "span" (where the text's
+amount is)}.
 
 Hourly pay is never turned into annual pay, nor any period into another;
 no currency is converted. When the sources of one opportunity state
@@ -19,7 +23,10 @@ source's statement with its source and never picks one.
 from services.job_preferences import stated_period
 from services.job_understanding import understand_posting
 
-SYMBOL_CURRENCIES = {"€": "EUR", "£": "GBP", "US$": "USD", "C$": "CAD", "CA$": "CAD"}
+# Phase 4D.1: the same unambiguous signs as the text reader (services/pay_reader.py).
+SYMBOL_CURRENCIES = {"€": "EUR", "£": "GBP", "US$": "USD", "C$": "CAD", "CA$": "CAD", "A$": "AUD", "AU$": "AUD",
+                     "NZ$": "NZD", "S$": "SGD", "HK$": "HKD", "MX$": "MXN", "R$": "BRL", "₹": "INR", "₱": "PHP",
+                     "₦": "NGN", "₩": "KRW"}
 
 PERIODS_DIFFER = "periods_differ"
 CURRENCIES_DIFFER = "currencies_differ"
@@ -65,23 +72,43 @@ def provider_statement(job):
     }
 
 
-def description_statements(job):
-    """Pay read from the posting's own text (the Phase 3C.1 reader, rules 4c.1)."""
-    reading = understand_posting(job.get("title") or "", job.get("description") or "",
-                                 job.get("search_details") if isinstance(job.get("search_details"), dict) else {},
-                                 location=job.get("location"))
+PAY_KINDS = ("salary", "stipend", "one_time")
+
+
+def _reading(job):
+    return understand_posting(job.get("title") or "", job.get("description") or "",
+                              job.get("search_details") if isinstance(job.get("search_details"), dict) else {},
+                              location=job.get("location"))
+
+
+def description_statements(job, reading=None):
+    """
+    Pay read from the posting's own text (rules 4d1.1, services/pay_reader.py):
+    this opening's pay first ("salary", "stipend", "one_time"), then its
+    supplementary compensation (commission, bonuses, allowances...), each
+    with its kind. Another job's pay, future pay and comparisons are never
+    statements (Phase 4D.1; before, they could be read as this job's pay).
+    """
+    reading = reading or _reading(job)
     statements = []
-    for item in reading.get("compensation") or []:
-        if item.get("source") != "description" or item.get("kind") == "unpaid":
-            continue
+    items = [item for item in reading.get("compensation") or []
+             if item.get("source") == "description" and item.get("kind") in PAY_KINDS]
+    items += list(reading.get("supplementary_compensation") or [])
+    for item in items:
         evidence = item.get("evidence") or {}
         statements.append({
             "origin": "description", "job_id": job.get("id"), "source": job.get("source"),
             "min": item.get("min"), "max": item.get("max"), "currency": item.get("currency"),
             "symbol": item.get("symbol"), "period": item.get("period"), "text": evidence.get("quote"),
-            "kind": item.get("kind"), "place": item.get("location"),
+            "kind": item.get("kind"), "place": item.get("location"), "span": item.get("span"),
         })
     return statements
+
+
+def commission_only(job, reading=None):
+    """True when the posting says the role is paid by commission only (no base pay)."""
+    reading = reading or _reading(job)
+    return any(item.get("kind") == "commission_only" for item in reading.get("compensation") or [])
 
 
 def statements(job):
@@ -93,9 +120,15 @@ def statements(job):
 def conflict(by_source):
     """
     How the sources' salaries differ ({job id: [statements]}), comparing
-    each source's first statement; only stated terms are compared.
+    each source's first statement of pay for the job (Phase 4D.1: a bonus or
+    allowance is never compared with a salary); only stated terms are
+    compared.
     """
-    firsts = [items[0] for items in by_source.values() if items]
+    firsts = []
+    for items in by_source.values():
+        pay = [s for s in items if s.get("kind", "salary") in PAY_KINDS]
+        if pay:
+            firsts.append(pay[0])
     if len(firsts) < 2:
         return None
     periods = {s["period"] for s in firsts if s["period"]}

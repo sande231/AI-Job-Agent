@@ -153,16 +153,6 @@ _LOCATION_RESTRICTION = re.compile(
     re.IGNORECASE,
 )
 
-_MONEY = r"(?:\$|usd\s?|us\$)\s?(\d[\d,]*(?:\.\d+)?)\s*(k)?"
-_SALARY_RANGE = re.compile(
-    _MONEY + r"\s*(?:-|–|—|to)\s*(?:\$|usd\s?|us\$)?\s?(\d[\d,]*(?:\.\d+)?)\s*(k)?",
-    re.IGNORECASE,
-)
-_SALARY_SINGLE = re.compile(_MONEY + r"\s*(?:/|per|an|a)\s*(?:hour|hr|h\b|year|yr|annum)", re.IGNORECASE)
-_HOUR = re.compile(r"(?:/\s*h(?:ou)?r\b|per hour|an hour|hourly|/h\b)", re.IGNORECASE)
-_YEAR = re.compile(r"(?:/\s*y(?:ea)?r\b|per year|a year|annually|annual|per annum|yearly)", re.IGNORECASE)
-_PAY_CUE = re.compile(r"\b(?:salary|pay|paid|compensation|wage|rate|range|base|stipend|ote)\b", re.IGNORECASE)
-
 _NO_SPONSOR = re.compile(
     r"\b(?:unable to|not able to|cannot|can't|can not|will not|won't|do not|does not|don't|doesn't|not)\b"
     r"[^.]{0,40}\bsponsor"
@@ -347,40 +337,18 @@ def _location_restriction(usable):
     return None
 
 
-def _amount(value, thousands):
-    number = float(value.replace(",", ""))
-    if thousands:
-        number *= 1000
-    return int(number) if number == int(number) else round(number, 2)
-
-
-def _salary(usable, details):
-    for sentence in usable:
-        found = _SALARY_RANGE.search(sentence)
-        if found:
-            low = _amount(found.group(1), found.group(2) or found.group(4))
-            high = _amount(found.group(3), found.group(4))
-        else:
-            found = _SALARY_SINGLE.search(sentence)
-            if not found:
-                continue
-            low = high = _amount(found.group(1), found.group(2))
-        if not (_PAY_CUE.search(sentence) or _HOUR.search(sentence) or _YEAR.search(sentence)):
-            continue
-        # Phase 4C: only a stated period and a stated currency (rules 3c1.2
-        # read 1,000 or more as per year and "$" as US dollars, marked
-        # "assumed"; neither is guessed now).
-        if _HOUR.search(sentence):
-            period = "hour"
-        elif _YEAR.search(sentence):
-            period = "year"
-        else:
-            period = None
-        upper = sentence.upper()
-        currency = "USD" if "USD" in upper or "US$" in upper else None
-        return {"min": low, "max": high, "period": period, "currency": currency,
-                "symbol": "$" if currency is None and "$" in sentence else None, "source": "description",
-                "quote": _quote(sentence), "assumed": []}
+def _salary(understood, details):
+    # Phase 4D.1: the first pay for this opening that the posting reader found
+    # (rules 4d1.1), so this older "Pay" fact never shows a commission,
+    # another job's salary or a reimbursement as the job's pay (before, its
+    # own pattern read any "$... a year" sentence). Supplementary amounts are
+    # in "supplementary_compensation".
+    for item in understood["compensation"]:
+        if item.get("source") == "description" and item.get("kind") in ("salary", "stipend", "one_time"):
+            context = item.get("context") or item.get("evidence") or {}
+            return {"min": item["min"], "max": item["max"], "period": item["period"], "currency": item["currency"],
+                    "symbol": item.get("symbol"), "source": "description", "quote": _quote(context.get("quote") or ""),
+                    "assumed": []}
 
     low, high = details.get("salary_min"), details.get("salary_max")
     if isinstance(low, (int, float)) or isinstance(high, (int, float)):
@@ -477,7 +445,7 @@ def extract_requirements(title, description, search_details=None, location=None)
         "employment_type": _employment_type(title, usable, details),
         "work_arrangements": understood["location"]["arrangements"],
         "location_restriction": _location_restriction(usable),
-        "salary": _salary(usable, details),
+        "salary": _salary(understood, details),
         "eligibility": eligibility,
         "ignored": _legacy_ignored(understood),
         # Phase 3C.1
@@ -491,6 +459,9 @@ def extract_requirements(title, description, search_details=None, location=None)
         "employment_types": understood["employment_types"],
         "location": understood["location"],
         "compensation": understood["compensation"],
+        # Phase 4D.1
+        "supplementary_compensation": understood["supplementary_compensation"],
+        "compensation_not_pay": understood["compensation_not_pay"],
         "conflicts": understood["conflicts"],
     }
 

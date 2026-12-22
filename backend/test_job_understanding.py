@@ -216,7 +216,9 @@ def _pay(text, location="Baltimore, MD"):
     ("$20–$30/hour.", "Baltimore, MD", ("salary", 20, 30, "hour", None)),
     ("$70,000–$95,000 annually.", "Baltimore, MD", ("salary", 70000, 95000, "year", None)),
     ("Base salary $80k–$110k.", "Baltimore, MD", ("salary", 80000, 110000, None, None)),
-    ("This summer role includes an $8,000 stipend.", "Boston, MA", ("stipend", 8000, 8000, "total", None)),
+    # Phase 4D.1 (changed assertion): a stipend with no stated period has no
+    # period (rules 4d1.1 infer none; 4c.1 read it as "total").
+    ("This summer role includes an $8,000 stipend.", "Boston, MA", ("stipend", 8000, 8000, None, None)),
     ("Salary: £35,000 per year.", "London, UK", ("salary", 35000, 35000, "year", "GBP")),
     ("Compensation: €4,000 per month.", "Berlin, Germany", ("salary", 4000, 4000, "month", "EUR")),
     ("CAD 65,000 annually.", "Toronto, ON", ("salary", 65000, 65000, "year", "CAD")),
@@ -355,5 +357,6 @@ def test_lists_never_read_descriptions_and_details_do(client, monkeypatch, main_
 def test_every_reading_names_its_rules_version():
     from services.job_understanding import RULES_VERSION
 
-    assert RULES_VERSION == "4c.1"  # Phase 4C: pay read as stated only (was 3c1.2)
+    # Phase 4D.1 (changed assertion): whose pay an amount is (was 4c.1; before, 3c1.2).
+    assert RULES_VERSION == "4d1.1"
     assert read("Python required.")["rules_version"] == RULES_VERSION

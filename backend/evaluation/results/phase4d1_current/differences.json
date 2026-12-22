@@ -1,0 +1,643 @@
+{
+ "reader_rules": "4d1.1",
+ "files": {
+  "phase3c1_evaluation": {
+   "original": "results/phase3c1_evaluation.json",
+   "differences": [
+    [
+     "/dev/extractor_version",
+     "4c.1",
+     "4d1.1"
+    ],
+    [
+     "/dev/jobs/evidence_exact",
+     "232/232",
+     "234/234"
+    ],
+    [
+     "/dev/snippets/salary/evidence_exact",
+     "19/19",
+     "21/21"
+    ],
+    [
+     "/dev/snippets/salary/fields/compensation/errors[4]/got[0]/period",
+     "total",
+     null
+    ],
+    [
+     "/heldout/extractor_version",
+     "4c.1",
+     "4d1.1"
+    ],
+    [
+     "/heldout/jobs/evidence_exact",
+     "195/195",
+     "197/197"
+    ]
+   ]
+  },
+  "phase4c_freshness": {
+   "original": "results/phase4c_freshness.json",
+   "differences": [
+    [
+     "/by_area/salary/passed",
+     15,
+     14
+    ],
+    [
+     "/checks_passed",
+     65,
+     64
+    ],
+    [
+     "/results[46]/checks[0]/problems (length)",
+     0,
+     1
+    ],
+    [
+     "/results[46]/passed",
+     true,
+     false
+    ],
+    [
+     "/scenarios_passed",
+     53,
+     52
+    ]
+   ]
+  },
+  "phase4c_freshness_variants": {
+   "original": "results/phase4c_freshness_variants.json",
+   "differences": [
+    [
+     "/by_area/salary/passed",
+     60,
+     56
+    ],
+    [
+     "/checks_passed",
+     260,
+     256
+    ],
+    [
+     "/results[184]/checks[0]/problems (length)",
+     0,
+     1
+    ],
+    [
+     "/results[184]/passed",
+     true,
+     false
+    ],
+    [
+     "/results[185]/checks[0]/problems (length)",
+     0,
+     1
+    ],
+    [
+     "/results[185]/passed",
+     true,
+     false
+    ],
+    [
+     "/results[186]/checks[0]/problems (length)",
+     0,
+     1
+    ],
+    [
+     "/results[186]/passed",
+     true,
+     false
+    ],
+    [
+     "/results[187]/checks[0]/problems (length)",
+     0,
+     1
+    ],
+    [
+     "/results[187]/passed",
+     true,
+     false
+    ],
+    [
+     "/scenarios_passed",
+     212,
+     208
+    ]
+   ]
+  },
+  "phase4d_salary": {
+   "original": "results/phase4d_salary.json",
+   "differences": [
+    [
+     "/cases/dev[0]/correct",
+     false,
+     true
+    ],
+    [
+     "/cases/dev[0]/reading (length)",
+     0,
+     1
+    ],
+    [
+     "/cases/dev[6]/correct",
+     false,
+     true
+    ],
+    [
+     "/cases/dev[6]/reading[0]/currency",
+     null,
+     "AUD"
+    ],
+    [
+     "/cases/dev[7]/correct",
+     false,
+     true
+    ],
+    [
+     "/cases/dev[7]/reading (length)",
+     0,
+     1
+    ],
+    [
+     "/cases/dev[12]/correct",
+     true,
+     false
+    ],
+    [
+     "/cases/dev[12]/reading (length)",
+     1,
+     2
+    ],
+    [
+     "/cases/dev[13]/reading[0]/kind",
+     "salary",
+     "commission"
+    ],
+    [
+     "/cases/dev[13]/reading[0]/min",
+     2000,
+     null
+    ],
+    [
+     "/cases/dev[17]/correct",
+     false,
+     true
+    ],
+    [
+     "/cases/dev[17]/reading (length)",
+     1,
+     0
+    ],
+    [
+     "/cases/dev[23]/correct",
+     false,
+     true
+    ],
+    [
+     "/cases/dev[23]/reading (length)",
+     0,
+     1
+    ],
+    [
+     "/cases/dev[27]/reading (length)",
+     0,
+     1
+    ],
+    [
+     "/cases/dev[28]/correct",
+     true,
+     false
+    ],
+    [
+     "/cases/dev[28]/reading (length)",
+     0,
+     1
+    ],
+    [
+     "/cases/heldout[0]/correct",
+     false,
+     true
+    ],
+    [
+     "/cases/heldout[0]/reading (length)",
+     0,
+     1
+    ],
+    [
+     "/cases/heldout[6]/correct",
+     false,
+     true
+    ],
+    [
+     "/cases/heldout[6]/reading (length)",
+     0,
+     1
+    ],
+    [
+     "/cases/heldout[7]/correct",
+     false,
+     true
+    ],
+    [
+     "/cases/heldout[7]/reading (length)",
+     0,
+     1
+    ],
+    [
+     "/cases/heldout[13]/correct",
+     true,
+     false
+    ],
+    [
+     "/cases/heldout[13]/reading (length)",
+     0,
+     1
+    ],
+    [
+     "/cases/heldout[17]/correct",
+     false,
+     true
+    ],
+    [
+     "/cases/heldout[17]/reading (length)",
+     1,
+     0
+    ],
+    [
+     "/cases/heldout[23]/correct",
+     false,
+     true
+    ],
+    [
+     "/cases/heldout[23]/reading (length)",
+     0,
+     1
+    ],
+    [
+     "/cases/heldout[27]/reading (length)",
+     0,
+     1
+    ],
+    [
+     "/cases/heldout[28]/reading[0]/kind",
+     "salary",
+     "education_assistance"
+    ],
+    [
+     "/cases/heldout[28]/reading[0]/min",
+     5250,
+     null
+    ],
+    [
+     "/disagreements/dev (length)",
+     7,
+     4
+    ],
+    [
+     "/disagreements/dev[0]/case",
+     "D01",
+     "D13"
+    ],
+    [
+     "/disagreements/dev[0]/label",
+     {
+      "origin": "description",
+      "kind": "salary",
+      "min": 22,
+      "max": 22,
+      "currency": "USD",
+      "period": "hour"
+     },
+     null
+    ],
+    [
+     "/disagreements/dev[0]/reading",
+     null,
+     {
+      "origin": "description",
+      "kind": "signing_bonus",
+      "min": 1000,
+      "max": 1000,
+      "currency": null,
+      "period": null
+     }
+    ],
+    [
+     "/disagreements/dev[0]/where",
+     "description[0]",
+     "description[1]"
+    ],
+    [
+     "/disagreements/dev[1]/case",
+     "D07",
+     "D14"
+    ],
+    [
+     "/disagreements/dev[1]/field",
+     "currency",
+     "statement"
+    ],
+    [
+     "/disagreements/dev[1]/label",
+     "AUD",
+     null
+    ],
+    [
+     "/disagreements/dev[1]/reading",
+     null,
+     {
+      "origin": "description",
+      "kind": "commission",
+      "min": null,
+      "max": 2000,
+      "currency": null,
+      "period": "month"
+     }
+    ],
+    [
+     "/disagreements/dev[2]/case",
+     "D08",
+     "D28"
+    ],
+    [
+     "/disagreements/dev[2]/field",
+     "statement",
+     "kind"
+    ],
+    [
+     "/disagreements/dev[2]/label",
+     {
+      "origin": "description",
+      "kind": "stipend",
+      "min": 25000,
+      "max": 25000,
+      "currency": "INR",
+      "period": "month"
+     },
+     "salary"
+    ],
+    [
+     "/disagreements/dev[2]/reading",
+     null,
+     "one_time"
+    ],
+    [
+     "/disagreements/dev[3]/case",
+     "D14",
+     "D29"
+    ],
+    [
+     "/disagreements/dev[3]/reading/kind",
+     "salary",
+     "relocation"
+    ],
+    [
+     "/disagreements/dev[3]/reading/max",
+     2000,
+     3000
+    ],
+    [
+     "/disagreements/dev[3]/reading/min",
+     2000,
+     null
+    ],
+    [
+     "/disagreements/dev[3]/reading/period",
+     "month",
+     null
+    ],
+    [
+     "/disagreements/heldout (length)",
+     7,
+     3
+    ],
+    [
+     "/disagreements/heldout[0]/case",
+     "H01",
+     "H14"
+    ],
+    [
+     "/disagreements/heldout[0]/label",
+     {
+      "origin": "description",
+      "kind": "salary",
+      "min": 24,
+      "max": 24,
+      "currency": "USD",
+      "period": "hour"
+     },
+     null
+    ],
+    [
+     "/disagreements/heldout[0]/reading",
+     null,
+     {
+      "origin": "description",
+      "kind": "incentive",
+      "min": null,
+      "max": 500,
+      "currency": null,
+      "period": null
+     }
+    ],
+    [
+     "/disagreements/heldout[1]/case",
+     "H07",
+     "H28"
+    ],
+    [
+     "/disagreements/heldout[1]/field",
+     "statement",
+     "kind"
+    ],
+    [
+     "/disagreements/heldout[1]/label",
+     {
+      "origin": "description",
+      "kind": "salary",
+      "min": 65000,
+      "max": 65000,
+      "currency": "AUD",
+      "period": "year"
+     },
+     "salary"
+    ],
+    [
+     "/disagreements/heldout[1]/reading",
+     null,
+     "one_time"
+    ],
+    [
+     "/disagreements/heldout[2]/case",
+     "H08",
+     "H29"
+    ],
+    [
+     "/disagreements/heldout[2]/label",
+     {
+      "origin": "description",
+      "kind": "stipend",
+      "min": 40000,
+      "max": 40000,
+      "currency": "INR",
+      "period": "month"
+     },
+     null
+    ],
+    [
+     "/disagreements/heldout[2]/reading",
+     null,
+     {
+      "origin": "description",
+      "kind": "education_assistance",
+      "min": null,
+      "max": 5250,
+      "currency": null,
+      "period": "year"
+     }
+    ],
+    [
+     "/reader",
+     "rules 4c.1 (services/salary.py with the Phase 3C.1 posting reader)",
+     "rules 4d1.1 (services/salary.py with the Phase 3C.1 posting reader)"
+    ],
+    [
+     "/sets/dev/amount/correct",
+     20,
+     24
+    ],
+    [
+     "/sets/dev/amount/of",
+     20,
+     24
+    ],
+    [
+     "/sets/dev/cases_fully_correct",
+     28,
+     31
+    ],
+    [
+     "/sets/dev/currency/correct",
+     19,
+     24
+    ],
+    [
+     "/sets/dev/currency/missed",
+     1,
+     0
+    ],
+    [
+     "/sets/dev/currency/of",
+     20,
+     24
+    ],
+    [
+     "/sets/dev/kind/correct",
+     20,
+     23
+    ],
+    [
+     "/sets/dev/kind/of",
+     20,
+     24
+    ],
+    [
+     "/sets/dev/period/correct",
+     20,
+     24
+    ],
+    [
+     "/sets/dev/period/of",
+     20,
+     24
+    ],
+    [
+     "/sets/dev/statements/matched",
+     20,
+     24
+    ],
+    [
+     "/sets/dev/statements/missed",
+     4,
+     0
+    ],
+    [
+     "/sets/dev/statements/read",
+     22,
+     27
+    ],
+    [
+     "/sets/dev/statements/unsupported",
+     2,
+     3
+    ],
+    [
+     "/sets/dev/unsupported_inferences_total",
+     2,
+     3
+    ],
+    [
+     "/sets/heldout/amount/correct",
+     19,
+     24
+    ],
+    [
+     "/sets/heldout/amount/of",
+     19,
+     24
+    ],
+    [
+     "/sets/heldout/cases_fully_correct",
+     28,
+     32
+    ],
+    [
+     "/sets/heldout/currency/correct",
+     19,
+     24
+    ],
+    [
+     "/sets/heldout/currency/of",
+     19,
+     24
+    ],
+    [
+     "/sets/heldout/kind/correct",
+     19,
+     23
+    ],
+    [
+     "/sets/heldout/kind/of",
+     19,
+     24
+    ],
+    [
+     "/sets/heldout/period/correct",
+     19,
+     24
+    ],
+    [
+     "/sets/heldout/period/of",
+     19,
+     24
+    ],
+    [
+     "/sets/heldout/statements/matched",
+     19,
+     24
+    ],
+    [
+     "/sets/heldout/statements/missed",
+     5,
+     0
+    ],
+    [
+     "/sets/heldout/statements/read",
+     21,
+     26
+    ]
+   ]
+  }
+ }
+}

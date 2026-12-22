@@ -52,7 +52,14 @@ def test_the_results_file_is_this_readers_result():
     """Results reproduce (the reader is unchanged in Phase 4D; failed cases stay listed)."""
     from evaluation import phase4d_salary
     report = phase4d_salary.evaluate()
-    saved = json.loads(phase4d_salary.RESULTS.read_text(encoding="utf-8"))
+    # Phase 4D.1 (changed assertion): the Phase 4D results (reader 4c.1) are
+    # kept byte for byte and reproduce with that version (commit 9a4c9a7);
+    # the corrected reader's results on the same frozen labels are recorded
+    # apart in results/phase4d1_current/phase4d_salary.json.
+    assert hashlib.sha256(phase4d_salary.RESULTS.read_bytes()).hexdigest() == \
+        "4cd5c6bba74a5a5ea1420105fde7d8fdc08e1423c9405607f95882c535b66687"
+    saved = json.loads((phase4d_salary.RESULTS.parent / "phase4d1_current" / "phase4d_salary.json")
+                       .read_text(encoding="utf-8"))
     assert report == saved
     for name in ("dev", "heldout"):
         failed = [case["id"] for case in report["cases"][name] if not case["correct"]]

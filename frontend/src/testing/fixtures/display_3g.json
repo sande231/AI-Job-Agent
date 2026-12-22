@@ -297,7 +297,7 @@
    "description_is_partial": false
   },
   "requirements": {
-   "version": "4c.1",
+   "version": "4d1.1",
    "skills": {
     "required": [
      {
@@ -369,7 +369,7 @@
     "statements": []
    },
    "ignored": [],
-   "rules_version": "4c.1",
+   "rules_version": "4d1.1",
    "truncated": false,
    "skill_classes": {
     "required": [
@@ -556,6 +556,8 @@
     ]
    },
    "compensation": [],
+   "supplementary_compensation": [],
+   "compensation_not_pay": [],
    "conflicts": []
   },
   "local_match": {

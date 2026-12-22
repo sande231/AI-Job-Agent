@@ -41,6 +41,7 @@ import bisect
 import html
 import re
 
+from services import pay_reader
 from services.posting_checks import INSTRUCTION_PATTERNS
 from services.skill_catalog import skill_mentions
 
@@ -49,7 +50,12 @@ from services.skill_catalog import skill_mentions
 #   3c1.1  b97f520  first Phase 3C.1 rules.
 #   3c1.2           later fixes (from c6bc58d), ruled-out remote, per-fact
 #                   location evidence, group headings.
-RULES_VERSION = "4c.1"
+#   4c.1            Phase 4C: pay as stated only (no USD from "$", no period
+#                   from the size of an amount).
+#   4d1.1           Phase 4D.1: whose money an amount is (services/pay_reader.py):
+#                   pay for this opening, supplementary compensation kept
+#                   apart, and amounts that are not this job's pay.
+RULES_VERSION = "4d1.1"
 
 # Longer descriptions are read up to this many characters of text; the
 # result says so ("truncated"). Real postings are far shorter.
@@ -671,52 +677,7 @@ _US_CONTEXT = re.compile(
 
 # ================================================================= compensation
 
-_CURRENCY_BEFORE = r"(US\$|USD\s?|C\$|CA\$|CAD\s?|£|GBP\s?|€|EUR\s?|\$)"
-_AMOUNT = r"(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*([kK])?"
-_MONEY = re.compile(
-    _CURRENCY_BEFORE + r"\s?" + _AMOUNT
-    + r"(?:\s*(?:-|–|—|to)\s*" + _CURRENCY_BEFORE + r"?\s?" + _AMOUNT + r")?"
-    + r"(?:\s*(USD|CAD|GBP|EUR)\b)?"
-)
-_BARE_RANGE_UNIT = re.compile(r"^\s*(?:per|an|a|/)\s*(?:hour|hr)\b", re.IGNORECASE)
-_NOT_PAY_AFTER = re.compile(
-    r"^\s*(?:(?:end-of-season|end of season|signing|sign-on|annual|performance|referral|retention|relocation)\s+)?"
-    r"(?:million|billion|bn\b|mm\b|m\b|b\b|bonus|learning budget|budget|in revenue|revenue|in transactions|"
-    r"in funding|funding|valuation|reimbursement|allowance|signing bonus|sign-on bonus|worth)",
-    re.IGNORECASE,
-)
-_NOT_PAY_BEFORE = re.compile(
-    r"(?:raised|revenue|worth up to|worth|budget of|bonus of|valued at|reported|serves|funding of|invested)\s*$",
-    re.IGNORECASE,
-)
-_PAY_CUE = re.compile(
-    r"\b(?:salary|salaries|pay|paid|compensation|wage|rate|range|base|stipend|earn|earns|ote|hourly|annually|"
-    r"per (?:hour|year|month|week|annum))\b",
-    re.IGNORECASE,
-)
-_PERIODS = [
-    ("hour", re.compile(r"(?:/\s*h(?:ou)?r\b|\bper\s+h(?:ou)?r\b|\ban\s+h(?:ou)?r\b|\bhourly\b|/h\b)", re.IGNORECASE)),
-    ("day", re.compile(r"(?:/\s*day\b|\bper\s+day\b|\ba\s+day\b|\bdaily\b)", re.IGNORECASE)),  # Phase 4C
-    ("week", re.compile(r"(?:/\s*w(?:ee)?k\b|\bper\s+week\b|\ba\s+week\b|\bweekly\b)", re.IGNORECASE)),
-    ("month", re.compile(r"(?:/\s*mo(?:nth)?\b|\bper\s+month\b|\ba\s+month\b|\bmonthly\b)", re.IGNORECASE)),
-    ("year", re.compile(r"(?:/\s*y(?:ea)?r\b|\bper\s+year\b|\ba\s+year\b|\bannually\b|\bannual\b|\bper\s+annum\b|\byearly\b)", re.IGNORECASE)),
-]
-_UNPAID = re.compile(
-    r"\bunpaid\b(?!\s+(?:leave|time off|holidays?|overtime))|\bvolunteer (?:position|role|internship|opportunity)\b|"
-    r"\bno (?:pay|compensation)\b",
-    re.IGNORECASE,
-)
-_CURRENCY_CODES = {
-    "$": None, "US$": "USD", "USD": "USD", "C$": "CAD", "CA$": "CAD", "CAD": "CAD",
-    "£": "GBP", "GBP": "GBP", "€": "EUR", "EUR": "EUR",
-}
-
-
-def _amount(value, thousands):
-    number = float(value.replace(",", ""))
-    if thousands:
-        number *= 1000
-    return int(number) if number == int(number) else round(number, 2)
+# Phase 4D.1: amounts of money are read in services/pay_reader.py (rules 4d1.1).
 
 
 # ================================================================= eligibility
@@ -1301,68 +1262,58 @@ def _read_location(posting, conflicts):
     }
 
 
-def _read_compensation(posting, details):
-    # Phase 4C: only what the text states. "$" alone is kept as the symbol
-    # (several currencies use it), never read as US dollars; an amount of
-    # 1,000 or more, or "k", says nothing about the period. Before Phase 4C
-    # (rules 3c1.2) "$" in a US posting was read as USD and such amounts
-    # as per year, marked "assumed".
-    items = []
+def _read_compensation(posting, details, title=""):
+    """
+    (pay, supplementary, not_pay). Phase 4D.1 (rules 4d1.1, services/pay_reader.py):
+    - pay: this opening's own pay only ("salary", "stipend", "one_time"), plus
+      the "unpaid" and "commission_only" markers; the job board's amounts
+      when the text states none.
+    - supplementary: commission, bonuses, incentives, on-target earnings,
+      education assistance, relocation and allowances, kept apart and never
+      shown as the job's pay (before 4D.1 a commission, another job's salary
+      or a reimbursement could be read as pay, or bonuses were dropped).
+    - not_pay: amounts that look like pay but are not this job's (another
+      role's, future, comparisons, tips), each with its reason.
+    Phase 4C still holds: "$" alone is no currency and no period is
+    inferred from the size of an amount.
+    """
+    pay, supplementary, not_pay = [], [], []
+    readings = pay_reader.read_amounts(posting.text, posting.sentences, title)
+    by_sentence = {}
+    for reading in readings:
+        by_sentence.setdefault(reading["sentence"][0], []).append(reading)
 
     for start, end, line in posting.sentences:
         sentence = posting.text[start:end]
-        if _UNPAID.search(sentence) and not _MONEY.search(sentence):
-            items.append({"kind": "unpaid", "min": None, "max": None, "period": None, "currency": None, "location": None,
-                          "source": "description", "evidence": _ev(posting.text, start, end, line, "unpaid")})
+        here = by_sentence.get(start, [])
+        if pay_reader.commission_only(sentence):
+            pay.append({"kind": "commission_only", "min": None, "max": None, "period": None, "currency": None,
+                        "location": None, "source": "description",
+                        "evidence": _ev(posting.text, start, end, line, "commission_only")})
+        if pay_reader.unpaid(sentence) and not here:
+            pay.append({"kind": "unpaid", "min": None, "max": None, "period": None, "currency": None, "location": None,
+                        "source": "description", "evidence": _ev(posting.text, start, end, line, "unpaid")})
             continue
-        found = []
-        for match in _MONEY.finditer(sentence):
-            before, after = sentence[:match.start()], sentence[match.end():]
-            if _NOT_PAY_AFTER.match(after) or _NOT_PAY_BEFORE.search(before):
+        for reading in here:
+            evidence = _ev(posting.text, reading["start"], reading["end"], line, "pay_amount")
+            context = _ev(posting.text, start, end, line, "pay_sentence")
+            if reading["reason"]:
+                if reading["reason"] != "unrelated":
+                    not_pay.append({"reason": reading["reason"], "source": "description", "evidence": evidence,
+                                    "context": context})
                 continue
-            if line.section == "benefits" and not _PAY_CUE.search(sentence):
-                continue
-            if not (_PAY_CUE.search(sentence) or any(p.search(after[:30]) for _, p in _PERIODS)
-                    or len(sentence.split()) <= 6):
-                continue
-            found.append(match)
-        for match in found:
-            cur1, low, k1, cur2, high, k2, suffix = match.groups()
-            minimum = _amount(low, k1 or (k2 if high and not k1 else None))
-            maximum = _amount(high, k2) if high else minimum
-            symbol = (cur1 or "").strip()
-            currency = _CURRENCY_CODES.get(symbol)
-            if suffix:
-                currency = suffix.upper()
-            window_after = sentence[match.end():match.end() + 40]
-            window_before = sentence[max(0, match.start() - 40):match.start()]
-            period = next((name for name, pattern in _PERIODS if pattern.search(window_after)), None)
-            if period is None:
-                period = next((name for name, pattern in _PERIODS if pattern.search(window_before)), None)
-            kind = "stipend" if re.search(r"\bstipend\b", sentence, re.IGNORECASE) else "salary"
-            if period is None and kind == "stipend":
-                period = "total"   # a stipend with no period is one amount
-            place = None
-            if len(found) >= 2:
-                label = re.search(r"([A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2})\s*:?\s*$", sentence[:match.start()])
-                place = label.group(1) if label else None
-            quote_start = start + match.start()
-            quote_end = start + match.end()
-            tail = re.match(r"\s*(?:per|an|a|/)\s*\w+|\s*(?:annually|hourly|monthly|weekly)", sentence[match.end():])
-            if tail:
-                quote_end += tail.end()
-            items.append({
-                "kind": kind, "min": minimum, "max": maximum, "period": period, "currency": currency,
-                "symbol": symbol if symbol and not symbol.isalpha() else None,
-                "location": place, "source": "description", "assumed": [],
-                "evidence": _ev(posting.text, quote_start, quote_end, line, "pay_amount"),
-                "context": _ev(posting.text, start, end, line, "pay_sentence"),
-            })
+            item = {
+                "kind": reading["kind"], "min": reading["min"], "max": reading["max"], "period": reading["period"],
+                "currency": reading["currency"], "symbol": reading["symbol"], "location": reading["place"],
+                "source": "description", "assumed": [], "span": [reading["start"], reading["end"]],
+                "evidence": evidence, "context": context,
+            }
+            (pay if reading["kind"] in pay_reader.PAY_KINDS else supplementary).append(item)
 
-    if not any(item["kind"] != "unpaid" for item in items):
+    if not any(item["kind"] in pay_reader.PAY_KINDS for item in pay):
         low, high = details.get("salary_min"), details.get("salary_max")
         if isinstance(low, (int, float)) or isinstance(high, (int, float)):
-            items.append({
+            pay.append({
                 "kind": "salary", "min": low if low is not None else high, "max": high if high is not None else low,
                 # Phase 4C: the job board states neither currency nor period,
                 # so neither is given (before: US dollars, and per year above
@@ -1370,7 +1321,7 @@ def _read_compensation(posting, details):
                 "period": None, "currency": None, "symbol": None, "location": None, "source": "job_board",
                 "evidence": None, "assumed": [],
             })
-    return items
+    return pay, supplementary, not_pay
 
 
 def _read_eligibility(posting, conflicts):
@@ -1452,6 +1403,8 @@ def understand_posting(title, description, search_details=None, location=None, p
     for group in alternatives:
         del group["_span"]
 
+    compensation, supplementary, not_pay = _read_compensation(posting, details, title)
+
     # A skill inside an "or" group that is required elsewhere on its own is
     # simply required; the group stays as the posting wrote it.
     return {
@@ -1467,7 +1420,9 @@ def understand_posting(title, description, search_details=None, location=None, p
         "graduation_window": _read_graduation(posting),
         "employment_types": _read_employment(posting, details, conflicts),
         "location": _read_location(posting, conflicts),
-        "compensation": _read_compensation(posting, details),
+        "compensation": compensation,
+        "supplementary_compensation": supplementary,
+        "compensation_not_pay": not_pay,
         "eligibility": _read_eligibility(posting, conflicts),
         "conflicts": conflicts,
         "ignored": posting.ignored,

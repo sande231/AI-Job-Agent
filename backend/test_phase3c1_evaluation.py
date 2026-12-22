@@ -117,10 +117,17 @@ def test_phase3c1_recorded_runs_are_unchanged():
 
 
 def test_phase3c1_results_are_reproduced_exactly():
-    saved = json.loads(phase3c1.RESULTS_PATH.read_text(encoding="utf-8"))
-    assert phase3c1.current() == saved, (
-        "Phase 3C.1 results changed. If intended, regenerate with `venv/bin/python -m evaluation.phase3c1` "
-        "and explain the difference in docs/PHASE3C1_JOB_UNDERSTANDING.md."
+    # Phase 4D.1 (changed assertion): the original results (rules 4c.1) are
+    # kept byte for byte and reproduce with that version (commit 9a4c9a7);
+    # the corrected salary reader's results are recorded apart, with every
+    # difference, in results/phase4d1_current/ (evaluation/phase4d1_history.py).
+    original = phase3c1.RESULTS_PATH.read_bytes()
+    assert hashlib.sha256(original).hexdigest() == "88ad6231eb11ea804dd69699b9afdadcf8f9f376fd6b7ae490cc55fb72d48de8"
+    current = json.loads((phase3c1.RESULTS_PATH.parent / "phase4d1_current" / "phase3c1_evaluation.json")
+                         .read_text(encoding="utf-8"))
+    assert phase3c1.current() == current, (
+        "Phase 3C.1 results changed. If intended, regenerate with `evaluation.phase4d1_history` "
+        "and explain the difference in docs/PHASE4D1_SALARY_AND_RESILIENCE.md."
     )
 
 
