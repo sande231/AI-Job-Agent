@@ -441,3 +441,9 @@ from the new policy: supplementary amounts are kept as kinds, and
 - The ownership rules are word lists. An unusual way of naming another
   role may still be missed. When ownership is unclear, the amount is left
   out rather than attributed to this job.
+- **Found in the review, not changed: the experience level has the same
+  ownership problem.** In the D18 example ("Our senior engineers earn
+  $150,000 a year" in a Data Analyst Intern posting), the details show
+  "Level: Senior". Phase 4D does the same (`experience.level = senior` at
+  `9a4c9a7`). The level feeds matching, and this phase must not change
+  ranking, so it is left for the owner to decide.
