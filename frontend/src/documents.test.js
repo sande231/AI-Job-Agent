@@ -64,7 +64,29 @@ test("document library: metadata, statuses, outdated warning, private answers ne
   const html = renderToHtml(Section, { application: APP, materials: materials([ANSWER, LETTER]), editable: true, onOpenSection: noop });
   assert.ok(html.indexOf("Cover letter") < html.indexOf("Why do you want this position?"), "cover letter first");
   assert.match(html, /Version 3 of 3/);
-  assert.match(html, /Updated Dec 16, 2026/);
+  // Phase 4D: the update time (2026-12-16T10:00:00+00:00) is shown in the
+  // reader's zone, so its day is that zone's day. The test expected the UTC
+  // day everywhere and failed in Pago Pago (Dec 15) and Kiritimati (Dec 17);
+  // the page was right. Each zone's expected text is written out here.
+  const UPDATED = {
+    UTC: /Updated Dec 16, 2026, 10:00\sAM/,
+    "America/New_York": /Updated Dec 16, 2026, 5:00\sAM/,
+    "America/Los_Angeles": /Updated Dec 16, 2026, 2:00\sAM/,
+    "Asia/Kathmandu": /Updated Dec 16, 2026, 3:45\sPM/,
+    "Pacific/Pago_Pago": /Updated Dec 15, 2026, 11:00\sPM/,
+    "Pacific/Kiritimati": /Updated Dec 17, 2026, 12:00\sAM/,
+  };
+  const zone = process.env.TZ;
+  try {
+    for (const [name, expected] of Object.entries(UPDATED)) {
+      process.env.TZ = name;
+      const shown = renderToHtml(Section, { application: APP, materials: materials([ANSWER, LETTER]), editable: true, onOpenSection: noop });
+      assert.match(shown, expected, name);
+    }
+  } finally {
+    if (zone === undefined) delete process.env.TZ;
+    else process.env.TZ = zone;
+  }
   assert.match(html, />Draft</);
   assert.match(html, />Reviewed</);
   assert.match(html, /May need review/);
