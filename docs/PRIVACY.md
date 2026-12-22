@@ -354,6 +354,16 @@ See `docs/PHASE4A_DISCOVERY_ARCHITECTURE.md`, section 8.
 - **Hidden sources:** hiding changes only what Discover Jobs, the Dashboard and trends show. A card never names a hidden source or shows its link, date or salary. Details say how many hidden sources a job has, never which. Applications always stay whole.
 - **The compact list sends less:** one row per job with the fields a card needs. Descriptions and stored search details now reach the browser only for a job that is opened.
 
+## Salary reading, links and drawers (Phase 4D.1)
+
+- **Pay is read on this server from the saved posting text.** Nothing is sent
+  anywhere and no AI is called. The readings are not stored.
+- **Links:** this app does not automatically visit job links. Manage sources
+  says "Link availability: Not checked" and never implies that a link works.
+- **Drawers that fail to load:** a message with Close and Try again. Nothing
+  is sent on its own, and Try again only reads again; no change is sent twice.
+  Nothing is reported anywhere when a drawer fails.
+
 ## How Phase 2G checked this
 
 Checked with synthetic data, a fake AI and outbound network blocked:

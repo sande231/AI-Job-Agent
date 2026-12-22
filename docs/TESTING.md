@@ -534,6 +534,46 @@ Assertions changed in Phase 4C: listed with their reasons in `docs/PHASE4C_FRESH
 
 Assertions changed in Phase 4D are listed with their reasons in `docs/PHASE4D_SOURCE_RELIABILITY.md`.
 
+## Phase 4D.1 tests (salary accuracy, offline drawers, interface corrections)
+
+- **Frozen first** (commit e8d2ef2, before the reader changed): the policy
+  `evaluation/ground_truth/phase4d1_salary_policy.md` (labels 4d1.1), the dev,
+  held-out and regression sets from `evaluation/make_salary_phase4d1.py`, the
+  runner `evaluation/phase4d1_salary.py` and the old reader's results. Hashes in
+  `test_phase4d1_salary_evaluation.py` (5 tests).
+- **`backend/test_phase4d1_salary.py` (81 tests):** pay, supplementary and
+  not-this-job's amounts; the stated formats; no currency from "$", no period
+  from size, nothing converted; the four Phase 4D false claims; commission
+  only; ownership, including "on this team" (rules 4d1.2); evidence quotes the
+  posting exactly; the sources' comparison and the older Pay fact use pay
+  only; the frontend fixture `phase4d1_pay.json` is this backend's own output.
+- **`backend/test_phase4d1_visibility.py` (6 tests):** hiding a source keeps
+  applications, documents, interviews, grouping decisions, observations,
+  source facts and matching evidence; removes it from the lists, dashboard
+  summaries and trends; keeps a shared opportunity reachable; still searches
+  it; "Show all" restores every view; full-1 and compact-1 agree.
+- **`frontend/src/phase4d1.test.js` (9 tests):** the pay rows for ten
+  backend-made examples; "up to", "at least", one-time and unknowns; "Link
+  availability: Not checked" and separate link counts; a drawer whose code
+  cannot load shows Close and Try again (all three drawers); the error
+  boundary; lazy loading, no automatic retries, retries that only read,
+  focus handling; stale answers ignored; the 320 px sort CSS.
+- **Evaluations** (from an empty temporary folder):
+  - `-m evaluation.phase4d1_salary --check` (a file made with another reader
+    version says so);
+  - `--after-freeze` records dev and regression for a reader changed after
+    the held-out run (the held-out set is never run twice);
+  - `-m evaluation.phase4d1_history --check` reproduces the current behaviour
+    of the four older evaluations that 4D.1 changes (results in
+    `results/phase4d1_current/`). Their original files reproduce with their own
+    code: `git archive 9a4c9a7`, then `--check`.
+- **Benchmark:** `backend/evaluation/benchmark_phase4d1.py` compares a
+  `git archive` copy of 9a4c9a7 with the current code at 100 to 20,000
+  postings, including the salary reading.
+
+Assertions changed in Phase 4D.1 are listed in
+`docs/PHASE4D1_SALARY_AND_RESILIENCE.md`, section 10.
+
 ## Safety built into the backend tests
 
 `backend/conftest.py` makes every test safe to run on a machine that

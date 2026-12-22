@@ -1,5 +1,11 @@
 # Phase 4D: source reliability, transparency, user controls and performance
 
+> **Phase 4D.1 (2026-12-22):** the owner accepted Phase 4D with corrections.
+> The salary reader, the link wording, the drawers' offline protection and
+> the 320 px sort were corrected in Phase 4D.1. See
+> `docs/PHASE4D1_SALARY_AND_RESILIENCE.md`. The text below describes Phase
+> 4D as reviewed.
+
 Status: implemented, tested and documented on `phase2-ui-redesign-sanitized`.
 Waiting for the owner's review. Nothing has been pushed or merged, and
 Phase 4E has not started.
@@ -72,7 +78,7 @@ test, not an independent evaluation.
 | Jobs also listed by another source | job | those groups with a posting of another source | all time |
 | Full description / short excerpt / no description | posting | its saved postings | all time |
 | Web address / no link / not a complete address / not offered as a link / application link | posting | its saved postings | all time |
-| Confirmed broken | always 0 | - | this app never visits a link |
+| Confirmed broken | always 0 | - | this app never visits a link (Phase 4D.1: no longer shown; the drawer says "Link availability: Not checked") |
 | Not checked | posting | postings with any link | - |
 | Same job again from this source / also from another / possible duplicates | posting | its saved postings | current groups |
 | Posted again with a later date (confirmed) | posting | grouped postings of the same source where a sibling states an earlier date (the later one counts) | current groups |

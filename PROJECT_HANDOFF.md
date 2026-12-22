@@ -1,12 +1,16 @@
 # AI Job Agent — Project Handoff
 
-> **Status (2026-12-22): Phase 4D is implemented and waiting for the
-> owner's review** (source facts, hidden sources, a compact list for
-> Discover, narrow cards, one shared "today", a versioned salary
-> evaluation). It is local only: nothing has been pushed or merged.
-> Phase 4E has NOT started. See the "Phase 4D" section at the end,
-> `docs/PHASE4D_SOURCE_RELIABILITY.md` and
-> `~/AI-Job-Agent-review/PHASE4D_FINAL_REPORT.txt`.
+> **Status (2026-12-22): Phase 4D.1 is implemented and waiting for the
+> owner's review.** Phase 4D was accepted with corrections; 4D.1 makes
+> them: a salary reader that tells this job's pay apart, "Link
+> availability: Not checked", drawers that survive a failed load, and the
+> 320 px sort fix. Phase 4E has NOT started. See the "Phase 4D.1" section
+> at the end, `docs/PHASE4D1_SALARY_AND_RESILIENCE.md` and
+> `~/AI-Job-Agent-review/PHASE4D1_FINAL_REPORT.txt` (it also records
+> whether the conditional push of 4D and 4D.1 was made).
+
+> Earlier status (2026-12-22): Phase 4D implemented and waiting for the
+> owner's review; accepted with corrections the same day.
 
 > Earlier status (2026-12-21): Phase 4C is accepted by the owner, with the
 > Phase 4C.1 corrections, and pushed (`c3bc26c`).
@@ -4395,3 +4399,65 @@ the privacy safeguards.
 **Not done (later phases):** pagination, pruning and caching (4F);
 new providers (4E).
 
+## Phase 4D.1 (2026-12-22): salary accuracy, offline resilience, interface corrections
+
+**Status:** implemented and waiting for the owner's review. Details,
+results and disclosures: `docs/PHASE4D1_SALARY_AND_RESILIENCE.md`.
+
+**The owner's Phase 4D decisions (2026-12-22):**
+1. **List contract:** `compact-1` is Discover's default list; `full-1` stays
+   for compatibility.
+2. **Salary:** correct the unsupported salary readings and read more stated
+   formats.
+3. **Visibility:** source visibility stays separate from provider searching.
+   Hiding a source never stops Find & Save searching it.
+4. **Offline protection:** add failed-load protection to the Trends and
+   Duplicate review drawers. Manage sources got it too.
+5. **Later work:** pagination, observation pruning and broader caching stay
+   in Phase 4F.
+6. **Push:** the GitHub push of 4D and 4D.1 is authorized only if every
+   acceptance criterion passes. It uses exactly
+   `git push origin refs/heads/phase2-ui-redesign-sanitized:refs/heads/phase2-ui-redesign`:
+   no force, no `--all` or `--mirror`, the original unsanitized branch
+   never, no merge into main.
+
+**What changed:**
+- **The salary reader** (`services/pay_reader.py`, rules 4d1.1, then
+  4d1.2). Every amount is one of:
+  - this opening's pay (salary, stipend, one-time);
+  - supplementary compensation (commission, bonuses, education assistance,
+    relocation, allowances, premiums), kept apart;
+  - not this job's pay (another role's, future pay, comparisons, tips).
+
+  The four Phase 4D false claims are gone. Results:
+  - dev 112/113, precision 1.0, recall 0.99;
+  - the held-out set, run once with the frozen 4d1.1 reader: 112/116,
+    precision 1.0, recall 0.978;
+  - 0 invented currencies or periods.
+
+  The evaluation is synthetic and written by the same author, so it is not
+  independent validation.
+- **The details** show supplementary amounts under their own names, "Not
+  this job's pay" with a reason, and "Commission only". Unknowns are said
+  ("currency not stated", "period not stated").
+- **Manage sources:** "Link availability: Not checked" replaces "Confirmed
+  broken: none".
+- **The three Discover drawers** show Close and Try again when their code
+  or data cannot load. Nothing retries on its own, and no change is ever
+  sent twice.
+- **Sort by** wraps inside the list panel at 320 px.
+
+**Owner-visible changes of behaviour:**
+- A stipend with no stated period no longer counts as a total (this
+  reverses Phase 4C's scenario S14).
+- A salary with no stated period says "(period not stated)".
+
+**Unchanged:**
+- Phase 3 D4 ranking and matching;
+- every frozen policy and label set;
+- every original result file (each reproduces with its own code);
+- the database schema;
+- the privacy safeguards.
+
+**Not done (later phases):** new providers (4E); pagination, pruning and
+caching (4F).

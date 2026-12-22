@@ -283,6 +283,13 @@ the end of Phase 3E. For every schema the test checks that:
   - `test_phase4d_sources.py` upgrades a populated Phase 4C.1 database three times (every row kept, the new tables empty, a legacy run counted as "outcome not recorded"), checks a restart keeps a hidden source hidden, and runs hides and restores from six threads at once;
   - the 4D matrix's migration scenario (R23) starts from the Phase 4C.1 schema.
 
+## Phase 4D.1: no schema change
+
+- No table, column or index was added or changed. Pay readings are worked
+  out when a posting is read and are not stored, so no backfill was needed.
+- The migration tests (`test_populated_migrations.py`, the Phase 4D upgrade
+  test) pass unchanged.
+
 ## Rules for new migrations
 
 - Add; don't change or remove. Never drop or rename a column that an
