@@ -245,9 +245,9 @@ The Phase 3C.1 labels are unchanged.
   - D28 "a one-time payment of €2,000" and H28 "a lump sum of $5,000": lump sums.
 - **Wrong currency:** D07 "A$30": read as no currency (should be AUD). This is a missed fact, not an invention.
 - **Unsupported (a statement where the guide has none):**
-  - D14 commission income ("up to $2,000 a month in commission");
-  - D18 and H18 another job's salary ("our senior engineers earn $150,000 a year");
-  - H29 tuition reimbursement.
+  - D14 commission income ("top performers earn up to $2,000 a month in commission");
+  - D18 and H18 another job's salary ("Our senior engineers earn $150,000 a year"; "Full-time analysts here start at $85,000 a year after graduation");
+  - H29 tuition reimbursement ("Tuition reimbursement up to $5,250 per year").
 
 These are the errors that matter most: a person could read them as this
 job's pay. They are reported here and left for a later, approved change
