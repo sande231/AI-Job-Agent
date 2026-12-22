@@ -164,3 +164,21 @@ venv/bin/python -m evaluation.benchmark_phase3e  # results/phase3e_benchmark.jso
   were unseen.
 - Same author for the data and the rules, so this is not an independent
   evaluation. See `docs/PHASE3E_EVALUATION.md`.
+
+## Phase 4D (`phase4d_reliability.py`, `phase4d_salary.py`, `benchmark_phase4d.py`)
+
+Source facts and hidden sources, and a separate, versioned salary
+evaluation. Synthetic data only, run from an empty temporary folder with
+`JOB_AGENT_TESTING=1 PYTHONPATH=<backend>`.
+
+- **Source reliability matrix:**
+  - `ground_truth/phase4d_reliability_policy.md` (rules 4d.1) and `dataset/reliability_phase4d.json` (33 scenarios, from `make_reliability_phase4d.py`) were frozen before any rule;
+  - `-m evaluation.phase4d_reliability` drives the app through its API with fake providers and checks every fact, the hidden-source effects and the acceptance counts (no broken-link claims, no lost rows, no requests on read, no changed applications or ranks, no hidden leaks) -> `results/phase4d_reliability.json`; `--check` reproduces it, `--only R15,R17` runs a few scenarios without writing.
+- **Salary (labels 4d.1):**
+  - `ground_truth/phase4d_salary_label_guide.md` and `dataset/salary_phase4d_{dev,heldout}.json` (35 cases each, from `make_salary_phase4d.py`) were frozen before any run;
+  - `-m evaluation.phase4d_salary` scores the unchanged 4c.1 reader: amount, currency and period apart, unsupported inferences counted separately, every disagreement listed -> `results/phase4d_salary.json`. The Phase 3C.1 labels are unchanged.
+- **Benchmarks:**
+  - `venv/bin/python -m evaluation.benchmark_phase4d OUT.json [--backend <c3bc26c copy>] [--dump DIR]` (from backend/, `JOB_AGENT_TESTING=1`);
+  - from frontend/, `node --expose-gc ../backend/evaluation/benchmark_phase4d_frontend.mjs DIR OUT.json [runs]` measures the page's own list code (parse, cards, filters, sorts, render) on the dumped full and compact lists;
+  - both, with the 4C.1 comparison, are in `results/phase4d_benchmark.json`.
+- Same author for the policy, the labels and the code, so this is not an independent evaluation. See `docs/PHASE4D_SOURCE_RELIABILITY.md`.
