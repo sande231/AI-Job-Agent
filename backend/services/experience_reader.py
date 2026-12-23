@@ -49,7 +49,10 @@ import re
 #   any years near "experience" counted, whoever they belonged to.
 # - 4d2.1: Phase 4D.2. Title first, then statements about the opening only.
 #   Other people's and the organisation's years are not the applicant's.
-RULES_VERSION = "4d2.1"
+# - 4d21.1: Phase 4D.2.1. A student position ("Student Assistant") is said
+#   as such (student_position); people with years who guide the applicant
+#   ("Mentors with 8 years of experience will guide you") are other people.
+RULES_VERSION = "4d21.1"
 
 LEVEL_NUMBER = {"intern": 0, "apprentice": 0, "new_grad": 1, "entry": 1, "junior": 1, "mid": 2, "senior": 3,
                 "staff": 4, "lead": 4, "manager": 5, "director": 5}
@@ -98,6 +101,21 @@ TITLE_LEVELS = [
         r"administrator|assistant) i\b", _I)),
     ("mid", 2, re.compile(r"\bii\b|\bmid[- ]level\b", _I)),
 ]
+
+# Phase 4D.2.1: a student position ("Student Assistant, IT Services") stays
+# at the intern level for matching, but is not an internship and is not
+# called one.
+_STUDENT_TITLE = re.compile(
+    r"\bstudent (?:worker|assistant|employee|technician|analyst|associate|developer)\b"
+    r"|\bgraduate (?:research |teaching )?assistant(?:ship)?\b|\bteaching assistant\b", _I)
+_INTERNSHIP_TITLE = re.compile(r"\bintern(?:ship)?s?\b|\bco-?op\b", _I)
+
+
+def student_position(title):
+    """True when the title names a student's position that is not an internship or co-op."""
+    title = title or ""
+    return bool(_STUDENT_TITLE.search(title)) and not _INTERNSHIP_TITLE.search(title)
+
 
 # Two level words joined as a range: the title does not decide.
 _LEVEL_WORD = r"(?:intern|entry(?:[- ]level)?|junior|jr\.?|mid(?:[- ]level)?|senior|sr\.?|staff|principal|lead)"
@@ -209,6 +227,12 @@ _ORGANISATION_SUBJECT = re.compile(
 _PEOPLE_WITH = re.compile(
     r"\b(?:from|shadow|alongside|beside|by|among|join|under)\s+(?:our\s+|the\s+)?(?:[\w-]+\s+){0,2}?(?:" + _PERSON + r")"
     r"\s+(?:who\s+(?:have|has|bring)\s+|with\s+)(?:over\s+|more than\s+|nearly\s+)?$", _I)
+# Phase 4D.2.1: "Mentors with 8 years of experience will guide you": people
+# with years who do something for the applicant.
+_PEOPLE_WITH_FIRST = re.compile(
+    r"^\s*(?:our\s+|the\s+)?(?:[\w-]+\s+){0,2}?(?:" + _PERSON + r")\s+with\s+(?:over\s+|more than\s+|nearly\s+)?$", _I)
+_DOES_FOR_YOU = re.compile(
+    r"^[^.;]*?\b(?:will|who will|can|to)\s+(?:guide|mentor|support|train|coach|help|teach|review|onboard|show|supervise)\b", _I)
 _FOUNDED = re.compile(r"\b(?:founded|established)\b", _I)
 _HISTORY_AFTER = re.compile(r"^\s*(?:of\s+)?(?:[\w-]+\s+)?(?:history|heritage|anniversary)\b", _I)
 _COMBINED_AFTER = re.compile(r"^\s*(?:of\s+)?combined\b", _I)
@@ -233,5 +257,7 @@ def years_owner(clause, start, end):
         if match and not _APPLICANT.search(match.group("tail")):
             return reason
     if _PEOPLE_WITH.search(before):
+        return "other_people"
+    if _PEOPLE_WITH_FIRST.search(before) and _DOES_FOR_YOU.search(after):
         return "other_people"
     return None

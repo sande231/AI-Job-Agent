@@ -66,7 +66,7 @@
    "description_is_partial": false
   },
   "local_match": {
-   "rules_version": "4d2.1",
+   "rules_version": "4d21.1",
    "catalog_version": "7c667806791d",
    "label": "good",
    "label_text": "Good alignment",
@@ -297,7 +297,7 @@
    "description_is_partial": false
   },
   "requirements": {
-   "version": "4d2.1",
+   "version": "4d21.1",
    "skills": {
     "required": [
      {
@@ -369,7 +369,7 @@
     "statements": []
    },
    "ignored": [],
-   "rules_version": "4d2.1",
+   "rules_version": "4d21.1",
    "truncated": false,
    "skill_classes": {
     "required": [
@@ -515,6 +515,7 @@
     "evidence": [],
     "level_source": "title",
     "level_status": "stated",
+    "level_kind": null,
     "preferred_min_years": null,
     "preferred_max_years": null,
     "no_experience_required": false,
@@ -567,7 +568,7 @@
    "conflicts": []
   },
   "local_match": {
-   "rules_version": "4d2.1",
+   "rules_version": "4d21.1",
    "catalog_version": "7c667806791d",
    "label": "good",
    "label_text": "Good alignment",

@@ -35,8 +35,10 @@ def match_level(title, description):
 
 
 def test_versions():
-    assert RULES_VERSION == experience_reader.RULES_VERSION == "4d2.1"
-    assert job_matching.MATCHING_RULES_VERSION == "4d2.1"
+    # Phase 4D.2.1 (changed assertion): was "4d2.1" for all three (alternative qualifications, student
+    # positions, mentors' years).
+    assert RULES_VERSION == experience_reader.RULES_VERSION == "4d21.1"
+    assert job_matching.MATCHING_RULES_VERSION == "4d21.1"
 
 
 # ---------------------------------------------------------------- the reported bug

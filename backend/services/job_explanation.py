@@ -156,6 +156,15 @@ def _qualification_sentence(match):
     # of years the posting asked for (and was checked against your dated
     # roles); with none asked, experience is not claimed as verified.
     years = experience.get("status") in ("meets", "above_range") and bool(experience.get("min_years"))
+    # Phase 4D.2.1: a degree-or-experience requirement is said with the path
+    # that met it ("Met through your comparable experience"), never as
+    # education when the experience met it.
+    alternative = next((e for e in education if e.get("kind") in ("alternative", "unclear")), None)
+    if alternative and alternative.get("status") in ("meets", "alternative"):
+        said = f"{alternative.get('requirement')} {alternative.get('outcome_text')}"
+        if years:
+            return "Your dated roles meet the years of experience the posting asks for. " + said
+        return said
     degree = any(e.get("status") == "meets" for e in education)
     if years and degree:
         return "Your dated roles and your education meet what the posting states."
@@ -477,7 +486,13 @@ def interview_topics(match, job, projects):
             questions.append(f"Are all of {unit['text']} needed, or some of them?")
     for item in match.get("education") or []:
         if item.get("status") == "alternative":
-            questions.append("Does the employer accept equivalent experience instead of the degree?")
+            # Phase 4D.2.1: the question names what is open, and never says the degree is required.
+            if item.get("kind") == "unclear":
+                questions.append("Which of the posting's degree and experience requirements does the employer need?")
+            elif item.get("kind") == "alternative":
+                questions.append("Would your background meet one of the posting's qualification paths (the degree or the experience)?")
+            else:
+                questions.append("Does the employer accept equivalent experience instead of the degree?")
     if (match.get("experience") or {}).get("status") in ("uncertain", "transferable"):
         questions.append("Would your other work count toward the years the posting asks for?")
     if match.get("eligibility"):

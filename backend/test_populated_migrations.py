@@ -493,7 +493,8 @@ def check_api_reads(client, before, profile_kind):
         assert body.get("matching_exclusions", []) == []
         for job in client.get("/discovered-jobs").json()["jobs"]:
             # Phase 4D.2 (changed assertion): was "3g.3" (matching rules 4d2.1: experience attribution).
-            assert job["local_match"]["rules_version"] == "4d2.1"
+            # Phase 4D.2.1 (changed assertion): was "4d2.1" (matching rules 4d21.1: alternative qualifications).
+            assert job["local_match"]["rules_version"] == "4d21.1"
         # Phase 3F: older profiles are flexible (never silently strict), and
         # no job is filtered out of the main list by an upgrade.
         assert set(body["preference_modes"].values()) <= {"prefer", "exclude"}

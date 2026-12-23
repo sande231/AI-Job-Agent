@@ -102,9 +102,16 @@ def test_phase3f_dev_results_are_reproduced_exactly():
 
     from evaluation import phase3f
 
-    assert json.loads(json.dumps(phase3f.dev_results())) == json.loads(phase3f.RESULTS_PATH.read_text(encoding="utf-8")), (
-        "Phase 3F results changed: rerun `venv/bin/python -m evaluation.phase3f` and explain it in "
-        "docs/PHASE3F_EVALUATION.md."
+    # Phase 4D.2.1 (changed assertion): the saved results (rules 4d2.1) are
+    # kept byte for byte and reproduce with that version (commit a199e85);
+    # the 4d21.1 results are recorded apart, with every difference, in
+    # results/phase4d21_current/ (evaluation/phase4d21_history.py).
+    assert hashlib.sha256(phase3f.RESULTS_PATH.read_bytes()).hexdigest() == \
+        "2e803aad0d828ee9d473201ab0b93ac23a4b4826cf8c67d6215af27f5cd475d5"
+    current = json.loads((phase3f.RESULTS_PATH.parent / "phase4d21_current" / "phase3f_dev.json").read_text(encoding="utf-8"))
+    assert json.loads(json.dumps(phase3f.dev_results())) == current, (
+        "Phase 3F results changed: rerun `evaluation.phase4d21_history` and explain it in "
+        "docs/PHASE4D2_EXPERIENCE_ATTRIBUTION.md."
     )
 
 

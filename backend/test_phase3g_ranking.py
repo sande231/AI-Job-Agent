@@ -60,7 +60,8 @@ def test_fc09_accounting_work_that_used_excel_counts_as_related_years_not_skill_
 
     # Phase 4D.2 (changed assertion): was "3g.3" (Phase 3G.2). 4d2.1 changes whose level and years matching
     # reads; the rest of this test (transferable years, the label) is unchanged and still holds.
-    assert job_matching.MATCHING_RULES_VERSION == "4d2.1"
+    # Phase 4D.2.1 (changed assertion): was "4d2.1"; 4d21.1 meets an alternative qualification through either path.
+    assert job_matching.MATCHING_RULES_VERSION == "4d21.1"
     match, _ = _match(_fc09(), _job("FJ22"))
     experience = match["experience"]
     assert experience["status"] == "transferable"
@@ -149,9 +150,16 @@ def test_teacher_moving_into_it_support_has_postings_with_compared_skills():
 def test_phase3g_dev_results_are_reproduced_exactly():
     from evaluation import phase3g
 
-    assert json.loads(json.dumps(phase3g.dev_results())) == json.loads(phase3g.RESULTS_PATH.read_text(encoding="utf-8")), (
-        "Phase 3G results changed: rerun `venv/bin/python -m evaluation.phase3g` and explain it in "
-        "docs/PHASE3G_EVALUATION.md."
+    # Phase 4D.2.1 (changed assertion): the saved results (rules 4d2.1) are
+    # kept byte for byte and reproduce with that version (commit a199e85);
+    # the 4d21.1 results are recorded apart, with every difference, in
+    # results/phase4d21_current/ (evaluation/phase4d21_history.py).
+    assert hashlib.sha256(phase3g.RESULTS_PATH.read_bytes()).hexdigest() == \
+        "3618ac649d324a71372d5f43f7cd2d1ac13b51ee2b963e290732699f776c6110"
+    current = json.loads((phase3g.RESULTS_PATH.parent / "phase4d21_current" / "phase3g_dev.json").read_text(encoding="utf-8"))
+    assert json.loads(json.dumps(phase3g.dev_results())) == current, (
+        "Phase 3G results changed: rerun `evaluation.phase4d21_history` and explain it in "
+        "docs/PHASE4D2_EXPERIENCE_ATTRIBUTION.md."
     )
 
 

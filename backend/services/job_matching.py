@@ -46,7 +46,10 @@ from services.skill_catalog import RELATED, SKILLS, SUPPORTS, canonical_skill, s
 # policy are unchanged; the facts they read changed (whose level, whose years:
 # services/experience_reader.py), so saved results and AI insights made with
 # 3g.3 are recomputed or shown as outdated.
-MATCHING_RULES_VERSION = "4d2.1"
+# 4d21.1 (Phase 4D.2.1): a degree-or-experience alternative is one
+# requirement met through either path (docs/PHASE4D2_EXPERIENCE_ATTRIBUTION.md);
+# the weights, formulas and ranking policy are unchanged.
+MATCHING_RULES_VERSION = "4d21.1"
 
 # The skill catalog's own content decides its version: any change to a
 # skill, alias, support arrow or family gives a new value.
@@ -568,6 +571,7 @@ def build_job(job):
         "level": level,
         "level_source": level_source,
         "years_scope": years_scope,
+        "alternatives": [g for g in reading["groups"] if g["type"] == "alternative"],
         "place": place,
         "location_text": job.get("location") or "",
         "company": job.get("company") or "",
@@ -990,8 +994,158 @@ def _month_text(value):
     return f"{('Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec')[month - 1]} {year}"
 
 
+# ---- Phase 4D.2.1: degree-or-experience alternatives (the written rule is in
+# docs/PHASE4D2_EXPERIENCE_ATTRIBUTION.md, Phase 4D.2.1). Each path is met,
+# not met (the evidence is complete and shows it is not) or unknown.
+_DEGREE_WORDS = {"associate": "associate degree", "bachelor": "bachelor's degree", "master": "master's degree",
+                 "phd": "PhD", "any": "degree"}
+_FIELD_ABBREVIATIONS = {"it": "information technology", "cs": "computer science", "is": "information systems"}
+_FIELD_DISPLAY = {"it": "IT", "cs": "CS"}
+_SMALL_WORDS = {"and", "of", "in", "or", "the", "for"}
+
+
+def _field_name(field):
+    if field in _FIELD_DISPLAY:
+        return _FIELD_DISPLAY[field]
+    return " ".join(w if w in _SMALL_WORDS else w[:1].upper() + w[1:] for w in field.split())
+
+
+def _same_field(mine, wanted):
+    mine = _FIELD_ABBREVIATIONS.get(mine, mine)
+    wanted = _FIELD_ABBREVIATIONS.get(wanted, wanted)
+    if mine == wanted or re.search(r"\b" + re.escape(wanted) + r"\b", mine) or re.search(r"\b" + re.escape(mine) + r"\b", wanted):
+        return True
+    return any(mine in family and wanted in family for family in _MAJOR_FAMILIES)
+
+
+def _option_words(option, detail):
+    if "degree" in option:
+        words = _DEGREE_WORDS.get(option["degree"], "degree")
+        fields = [f for f in (detail or {}).get("fields") or []]
+        if fields:
+            words += " in " + " or ".join(_field_name(f) for f in fields)
+        if "years" in option:
+            words += " with " + _years_words(option["years"], (detail or {}).get("kind"))
+        return words
+    if option.get("education") == "equivalent":
+        return "equivalent education"
+    if "years" in option:
+        return _years_words(option["years"], (detail or {}).get("kind"))
+    if option.get("experience") == "combination":
+        return "an equivalent combination of education and experience"
+    return "equivalent experience"
+
+
+def _years_words(years, kind):
+    number = f"{years:g} {'year' if years == 1 else 'years'}"
+    return f"{number} of {kind + ' ' if kind else ''}experience"
+
+
+def _alternative_words(group):
+    details = group.get("option_details") or [{} for _ in group["options"]]
+    paths = [_option_words(option, detail) for option, detail in zip(group["options"], details)]
+    text = " or ".join(paths)
+    return text[:1].upper() + text[1:] + "."
+
+
+def _degree_path(level, fields, candidate, job):
+    """met / not_met / unknown for an education option, from the profile's own records."""
+    need = 1 if level == "any" else _LEVEL_RANK.get(level, 2)
+    records_ = [r for r in candidate["education"] if r["level"] in _LEVEL_RANK]
+    if not records_:
+        return "unknown"
+    outcomes = []
+    for record in records_:
+        if _LEVEL_RANK[record["level"]] < need:
+            outcomes.append("not_met")
+        elif record["status"] == "in_progress" and job["level"] != 0:
+            outcomes.append("not_met")  # an expected degree is not a completed one
+        elif record["status"] not in ("completed", None, "in_progress"):
+            outcomes.append("not_met")
+        elif fields:
+            major = str(record.get("major") or "").lower().strip()
+            if not major:
+                outcomes.append("unknown")
+            else:
+                outcomes.append("met" if any(_same_field(major, f) for f in fields) else "not_met")
+        else:
+            outcomes.append("met")
+    return "met" if "met" in outcomes else "unknown" if "unknown" in outcomes else "not_met"
+
+
+def _years_path(years, detail, candidate, job):
+    """met / not_met / unknown for a years option: the Phase 3G.2 comparison of the years alone."""
+    text = (detail or {}).get("text") or ""
+    reading = dict(job["reading"])
+    reading["experience"] = {"min_years": years, "max_years": None, "specific": {},
+                             "evidence": [{"rule": "years_of_experience", "quote": text}]}
+    scope = _years_scope(reading)
+    if scope is None and (detail or {}).get("kind") == "professional":
+        scope = {"kind": "general", "areas": [], "text": text}
+    result = _experience(candidate, dict(job, reading=reading, years_scope=scope))
+    if result.get("status") in ("meets", "above_range") and not result.get("needs_confirmation"):
+        return "met"
+    return "not_met" if result.get("status") == "below" else "unknown"
+
+
+def _alternative_item(candidate, job, group):
+    soft = group.get("class") == "preferred"
+    if group.get("unclear"):
+        quote = (group.get("evidence") or {}).get("quote") or ""
+        return {"topic": "degree", "status": "alternative", "kind": "unclear", "requirement": quote,
+                "outcome_text": "The wording is unclear; this requirement needs confirmation from the employer.",
+                "text": f"The posting says: “{quote}” The wording is unclear; this requirement needs confirmation "
+                        "from the employer.", "path": None, "paths": []}
+    details = group.get("option_details") or [{} for _ in group["options"]]
+    fields = sorted({f for d in details for f in (d or {}).get("fields") or []})
+    paths = []
+    for option, detail in zip(group["options"], details):
+        parts = []
+        if "degree" in option:
+            parts.append(_degree_path(option["degree"], (detail or {}).get("fields") or fields, candidate, job))
+        if option.get("education") == "equivalent" or option.get("experience") in ("equivalent", "combination"):
+            parts.append("unknown")  # this app does not decide what counts as equivalent
+        if "years" in option:
+            parts.append(_years_path(option["years"], detail, candidate, job))
+        outcome = "not_met" if "not_met" in parts else "met" if parts and all(p == "met" for p in parts) else "unknown"
+        education_side = "degree" in option or "education" in option
+        experience_side = "years" in option or "experience" in option
+        kind = "combined" if education_side and experience_side else "degree" if education_side else "experience"
+        paths.append({"text": _option_words(option, detail), "kind": kind, "status": outcome})
+    requirement = _alternative_words(group)
+    met = [p for p in paths if p["status"] == "met"]
+    if met:
+        path = next(k for k in ("degree", "experience", "combined") if any(p["kind"] == k for p in met))
+        status = "meets"
+        outcome_text = {"degree": "Met through your qualifying degree.",
+                        "experience": "Met through your comparable experience.",
+                        "combined": "Met through your degree and experience together."}[path]
+    elif paths and all(p["status"] == "not_met" for p in paths):
+        path, status = None, "gap"
+        outcome_text = "Your profile does not show either qualification path."
+        if soft:
+            status = "preferred_only"
+            outcome_text += " The posting lists it as preferred, not required."
+    else:
+        path, status = None, "alternative"
+        outcome_text = "More information is needed to verify either qualification path."
+    return {"topic": "degree", "status": status, "kind": "alternative", "requirement": requirement,
+            "outcome_text": outcome_text, "text": f"{requirement} {outcome_text}", "path": path, "paths": paths}
+
+
 def _education(candidate, job):
     reading = job["reading"]
+    alternative = next((g for g in job.get("alternatives") or () if g.get("class") == "required"), None) \
+        or next(iter(job.get("alternatives") or ()), None)
+    edu_reading = reading.get("education") or {}
+    if alternative and edu_reading.get("status") != "pursuing":
+        items = [_alternative_item(candidate, job, alternative)]
+        majors = _major_fit(edu_reading.get("majors") or [], [r.get("major") for r in candidate["education"]]) \
+            if edu_reading.get("level") else None
+        if majors:
+            items.append({"topic": "field", **majors})
+        # The rest (GPA, graduation dates) as before.
+        return items + _education(candidate, dict(job, alternatives=(), reading=dict(reading, education=dict(edu_reading, level=None))))
     edu = reading.get("education") or {}
     items = []
     records_ = candidate["education"]
@@ -1191,6 +1345,9 @@ def _employment_pref(prefs, job):
         return _pref("aligned", f"The posting says {', '.join(sorted(wanted & set(stated)))}.")
     if "Internship" in wanted and intern:
         kind = next((s for s in stated if s in _INTERN_TYPES), "an internship")
+        if kind == "an internship" and job["reading"]["experience"].get("level_kind") == "student":
+            # Phase 4D.2.1: a student position ("Student Assistant") is not called an internship.
+            kind = "a student position"
         return _pref("aligned" if kind in ("Internship", "an internship") else "partial", f"The posting is {kind}.")
     if stated:
         return _pref("conflict", f"The posting says {', '.join(stated)}; you chose {', '.join(sorted(wanted))}.")
@@ -1633,7 +1790,9 @@ def _technical_label(req, career, gaps, insufficient, components, job, experienc
     # Phase 3G.2: Strong also needs the years the posting asks for to be
     # verified (not met only with related work or roles of unclear kind),
     # and a profile with enough to compare.
-    confirmed = not experience.get("needs_confirmation")
+    # Phase 4D.2.1: likewise a degree-or-experience requirement neither path
+    # of which could be verified ("More information is needed").
+    confirmed = not experience.get("needs_confirmation") and not any(item["status"] == "alternative" for item in education)
     if aligned and n >= 2 and all_covered and verified * 2 >= n and not gaps and settled and confirmed \
             and not contradictory and not thin:
         return "strong"

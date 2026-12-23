@@ -88,10 +88,16 @@ def _groups(result):
        "items": ["Python", {"type": "any", "items": ["React", "Angular"], "class": "required"}]}]),
     ("Required: Python, Java or C++ and SQL.",
      [{"type": "ambiguous", "items": ["Python", "Java", "C++", "SQL"], "class": "required"}]),
+    # Phase 4D.2.1 (changed assertion): the options are unchanged; each path
+    # now also keeps its own words ("option_details": the fields named, the
+    # kind of experience and the text), which matching and the page show.
     ("Bachelor's degree in Computer Science or equivalent experience.",
-     [{"type": "alternative", "class": "required", "options": [{"degree": "bachelor"}, {"experience": "equivalent"}]}]),
+     [{"type": "alternative", "class": "required", "options": [{"degree": "bachelor"}, {"experience": "equivalent"}],
+       "option_details": [{"text": "Bachelor's degree in Computer Science", "fields": ["computer science"]},
+                          {"text": "equivalent experience"}]}]),
     ("Three years of experience or a master's degree.",
-     [{"type": "alternative", "class": "required", "options": [{"years": 3}, {"degree": "master"}]}]),
+     [{"type": "alternative", "class": "required", "options": [{"years": 3}, {"degree": "master"}],
+       "option_details": [{"text": "Three years of experience", "kind": None}, {"text": "a master's degree", "fields": []}]}]),
 ])
 def test_logical_groups(text, groups):
     assert _groups(read(text)) == groups
@@ -360,5 +366,6 @@ def test_every_reading_names_its_rules_version():
     # Phase 4D.1 (changed assertion): whose pay an amount is (was 4c.1; before, 3c1.2).
     # Phase 4D.2 (changed assertion): was "4d1.2" (Phase 4D.1: 4d1.1 was frozen for the held-out run;
     # 4d1.2 is one ownership fix after it). 4d2.1: experience-level and years attribution.
-    assert RULES_VERSION == "4d2.1"
+    # Phase 4D.2.1 (changed assertion): was "4d2.1"; 4d21.1 reads degree-or-experience alternatives.
+    assert RULES_VERSION == "4d21.1"
     assert read("Python required.")["rules_version"] == RULES_VERSION

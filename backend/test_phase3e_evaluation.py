@@ -110,9 +110,21 @@ def test_phase3e_dev_results_are_reproduced_exactly():
 
     from evaluation import phase3e
 
-    assert json.loads(json.dumps(phase3e.dev_results())) == json.loads(phase3e.RESULTS_PATH.read_text(encoding="utf-8")), (
-        "Phase 3E results changed: rerun `venv/bin/python -m evaluation.phase3e` and explain it in "
-        "docs/PHASE3E_EVALUATION.md."
+    # Phase 4D.2.1 (changed assertion): the saved results (matching rules
+    # 4d2.1, identical to results/phase4d2_current/phase3e_dev.json) are kept
+    # byte for byte and reproduce with that version (commit a199e85). Rules
+    # 4d21.1 change two postings' degree-or-equivalent comparison for
+    # students with a degree in progress (JE09, JE52); the current results
+    # are recorded apart, with every difference, in results/phase4d21_current/
+    # (evaluation/phase4d21_history.py).
+    import hashlib
+
+    assert hashlib.sha256(phase3e.RESULTS_PATH.read_bytes()).hexdigest() == \
+        "0b135c20831baea3ca0539a5440465948fa597ca26a46edefa7e26d438ee077e"
+    current = json.loads((phase3e.RESULTS_PATH.parent / "phase4d21_current" / "phase3e_dev.json").read_text(encoding="utf-8"))
+    assert json.loads(json.dumps(phase3e.dev_results())) == current, (
+        "Phase 3E results changed: rerun `evaluation.phase4d21_history` and explain it in "
+        "docs/PHASE4D2_EXPERIENCE_ATTRIBUTION.md."
     )
     assert json.loads(json.dumps(phase3e.run_set3a())) == json.loads(phase3e.SET3A_PATH.read_text(encoding="utf-8"))
 

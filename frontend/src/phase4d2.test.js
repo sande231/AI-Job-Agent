@@ -19,8 +19,10 @@ const fact = (key, name) => postingRequirements(example(key).requirements).facts
 const matchRows = (key) => checkRows({ level_detail: example(key).level_detail, experience: example(key).experience_detail });
 
 test("the fixture is from the Phase 4D.2 backend", () => {
-  assert.equal(fixture.rules_version, "4d2.1");
-  assert.equal(fixture.matching_rules, "4d2.1");
+  // Phase 4D.2.1 (changed assertion): was "4d2.1" for both; the backend that
+  // writes the fixture now reads and matches alternative qualifications (4d21.1).
+  assert.equal(fixture.rules_version, "4d21.1");
+  assert.equal(fixture.matching_rules, "4d21.1");
 });
 
 test("the intern posting shows Internship from the title, never Senior", () => {

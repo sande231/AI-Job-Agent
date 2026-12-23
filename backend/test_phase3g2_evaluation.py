@@ -140,13 +140,21 @@ def test_phase3g2_dev_results_are_reproduced_exactly():
     import hashlib
 
     assert hashlib.sha256(phase3g2.RESULTS_PATH.read_bytes()).hexdigest() == "0774d5f86e8201ab76258d8f71b099b5b674f61de988b934380180ef9595751a"
-    current = json.loads(json.dumps(phase3g2.dev_results()))
-    assert current == json.loads((phase3g2.RESULTS_PATH.parent / "phase4d2_current" / "phase3g2_dev.json").read_text(encoding="utf-8"))
+    # Phase 4D.2.1 (changed assertion): the Phase 4D.2 record is kept byte for
+    # byte too, and still differs from the saved results only in the version
+    # (checked on the files); the 4d21.1 results are recorded apart, with
+    # every difference, in results/phase4d21_current/ (evaluation/phase4d21_history.py).
+    phase4d2_path = phase3g2.RESULTS_PATH.parent / "phase4d2_current" / "phase3g2_dev.json"
+    assert hashlib.sha256(phase4d2_path.read_bytes()).hexdigest() == "61e602add7d114725b5d05402da98ba3969e4b33d62a3ed1a07deb704e6af5f7"
+    phase4d2 = json.loads(phase4d2_path.read_text(encoding="utf-8"))
     saved = json.loads(phase3g2.RESULTS_PATH.read_text(encoding="utf-8"))
     assert saved["phase3g2_dev"]["engine"]["matching_rules"] == "3g.3"
-    assert current["phase3g2_dev"]["engine"]["matching_rules"] == "4d2.1"
+    assert phase4d2["phase3g2_dev"]["engine"]["matching_rules"] == "4d2.1"
     saved["phase3g2_dev"]["engine"]["matching_rules"] = "4d2.1"
-    assert current == saved, (
-        "Phase 3G.2 dev results changed: rerun `evaluation.phase4d2_history` and explain it in "
+    assert phase4d2 == saved
+    current = json.loads(json.dumps(phase3g2.dev_results()))
+    assert current["phase3g2_dev"]["engine"]["matching_rules"] == "4d21.1"
+    assert current == json.loads((phase3g2.RESULTS_PATH.parent / "phase4d21_current" / "phase3g2_dev.json").read_text(encoding="utf-8")), (
+        "Phase 3G.2 dev results changed: rerun `evaluation.phase4d21_history` and explain it in "
         "docs/PHASE4D2_EXPERIENCE_ATTRIBUTION.md (never after the held-out run to tune a rule)."
     )

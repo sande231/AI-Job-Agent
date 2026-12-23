@@ -129,10 +129,15 @@ def test_phase3c1_results_are_reproduced_exactly():
     # results/phase4d2_current/ (evaluation/phase4d2_history.py).
     phase4d1 = phase3c1.RESULTS_PATH.parent / "phase4d1_current" / "phase3c1_evaluation.json"
     assert hashlib.sha256(phase4d1.read_bytes()).hexdigest() == "b64fd33ad7512f0330fb778876c3c9207105f734ee3a3528b1a694ec560b5b3d"
-    current = json.loads((phase3c1.RESULTS_PATH.parent / "phase4d2_current" / "phase3c1_evaluation.json")
+    # Phase 4D.2.1 (changed assertion): the Phase 4D.2 record is kept byte for
+    # byte; the 4d21.1 results (the same except the recorded reader version)
+    # are in results/phase4d21_current/ (evaluation/phase4d21_history.py).
+    phase4d2 = phase3c1.RESULTS_PATH.parent / "phase4d2_current" / "phase3c1_evaluation.json"
+    assert hashlib.sha256(phase4d2.read_bytes()).hexdigest() == "759ec45ae4bd32dcf5623da6bf29afa4b0a12a97cf3558eb1f25ee484f395ff4"
+    current = json.loads((phase3c1.RESULTS_PATH.parent / "phase4d21_current" / "phase3c1_evaluation.json")
                          .read_text(encoding="utf-8"))
     assert phase3c1.current() == current, (
-        "Phase 3C.1 results changed. If intended, regenerate with `evaluation.phase4d2_history` "
+        "Phase 3C.1 results changed. If intended, regenerate with `evaluation.phase4d21_history` "
         "and explain the difference in docs/PHASE4D2_EXPERIENCE_ATTRIBUTION.md."
     )
 

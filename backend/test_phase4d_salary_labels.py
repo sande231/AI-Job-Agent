@@ -65,7 +65,13 @@ def test_the_results_file_is_this_readers_result():
     phase4d1 = phase4d_salary.RESULTS.parent / "phase4d1_current" / "phase4d_salary.json"
     assert hashlib.sha256(phase4d1.read_bytes()).hexdigest() == \
         "dde6122b629ee3715799bef20e2c7c8656f1011314966d1835a30a49d3818e8d"
-    saved = json.loads((phase4d_salary.RESULTS.parent / "phase4d2_current" / "phase4d_salary.json")
+    # Phase 4D.2.1 (changed assertion): the Phase 4D.2 record is kept byte for
+    # byte; the current one (results/phase4d21_current/) differs from it only
+    # in the posting reader's version named in "reader".
+    phase4d2 = phase4d_salary.RESULTS.parent / "phase4d2_current" / "phase4d_salary.json"
+    assert hashlib.sha256(phase4d2.read_bytes()).hexdigest() == \
+        "7f47f1f39e1ea44456ec64e4fb5de68cd9b83f4eb7d781f65252962c5c6382b2"
+    saved = json.loads((phase4d_salary.RESULTS.parent / "phase4d21_current" / "phase4d_salary.json")
                        .read_text(encoding="utf-8"))
     assert report == saved
     before = json.loads(phase4d1.read_text(encoding="utf-8"))
