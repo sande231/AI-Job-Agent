@@ -156,5 +156,5 @@ def test_phase3g2_dev_results_are_reproduced_exactly():
     assert current["phase3g2_dev"]["engine"]["matching_rules"] == "4d21.1"
     assert current == json.loads((phase3g2.RESULTS_PATH.parent / "phase4d21_current" / "phase3g2_dev.json").read_text(encoding="utf-8")), (
         "Phase 3G.2 dev results changed: rerun `evaluation.phase4d21_history` and explain it in "
-        "docs/PHASE4D2_EXPERIENCE_ATTRIBUTION.md (never after the held-out run to tune a rule)."
+        "docs/PHASE4D21_ALTERNATIVE_QUALIFICATIONS.md (never after the held-out run to tune a rule)."
     )

@@ -138,7 +138,7 @@ def test_phase3c1_results_are_reproduced_exactly():
                          .read_text(encoding="utf-8"))
     assert phase3c1.current() == current, (
         "Phase 3C.1 results changed. If intended, regenerate with `evaluation.phase4d21_history` "
-        "and explain the difference in docs/PHASE4D2_EXPERIENCE_ATTRIBUTION.md."
+        "and explain the difference in docs/PHASE4D21_ALTERNATIVE_QUALIFICATIONS.md."
     )
 
 

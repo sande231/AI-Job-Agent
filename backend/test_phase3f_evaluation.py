@@ -111,7 +111,7 @@ def test_phase3f_dev_results_are_reproduced_exactly():
     current = json.loads((phase3f.RESULTS_PATH.parent / "phase4d21_current" / "phase3f_dev.json").read_text(encoding="utf-8"))
     assert json.loads(json.dumps(phase3f.dev_results())) == current, (
         "Phase 3F results changed: rerun `evaluation.phase4d21_history` and explain it in "
-        "docs/PHASE4D2_EXPERIENCE_ATTRIBUTION.md."
+        "docs/PHASE4D21_ALTERNATIVE_QUALIFICATIONS.md."
     )
 
 

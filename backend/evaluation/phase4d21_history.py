@@ -6,7 +6,7 @@ change, recorded apart from them.
 The original results files and the Phase 4D.2 record
 (results/phase4d2_current/, rules 4d2.1) are never rewritten: each still
 reproduces exactly with the version that made it (Phase 4D.2, commit
-a199e85; see docs/PHASE4D2_EXPERIENCE_ATTRIBUTION.md, Phase 4D.2.1). This
+a199e85; see docs/PHASE4D21_ALTERNATIVE_QUALIFICATIONS.md, section 7). This
 writes the current results next to them, with every difference against the
 Phase 4D.2 record listed:
 

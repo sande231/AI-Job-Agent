@@ -47,7 +47,7 @@ from services.skill_catalog import RELATED, SKILLS, SUPPORTS, canonical_skill, s
 # services/experience_reader.py), so saved results and AI insights made with
 # 3g.3 are recomputed or shown as outdated.
 # 4d21.1 (Phase 4D.2.1): a degree-or-experience alternative is one
-# requirement met through either path (docs/PHASE4D2_EXPERIENCE_ATTRIBUTION.md);
+# requirement met through either path (docs/PHASE4D21_ALTERNATIVE_QUALIFICATIONS.md);
 # the weights, formulas and ranking policy are unchanged.
 MATCHING_RULES_VERSION = "4d21.1"
 
@@ -995,7 +995,7 @@ def _month_text(value):
 
 
 # ---- Phase 4D.2.1: degree-or-experience alternatives (the written rule is in
-# docs/PHASE4D2_EXPERIENCE_ATTRIBUTION.md, Phase 4D.2.1). Each path is met,
+# docs/PHASE4D21_ALTERNATIVE_QUALIFICATIONS.md, section 5). Each path is met,
 # not met (the evidence is complete and shows it is not) or unknown.
 _DEGREE_WORDS = {"associate": "associate degree", "bachelor": "bachelor's degree", "master": "master's degree",
                  "phd": "PhD", "any": "degree"}

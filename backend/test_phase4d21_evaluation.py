@@ -6,7 +6,7 @@ any reader or matching rule changes. These tests pin:
 - the separation of the held-out sets from every development run.
 
 A pinned file is never rewritten; a new result goes into a new file
-(docs/PHASE4D2_EXPERIENCE_ATTRIBUTION.md, Phase 4D.2.1 section).
+(docs/PHASE4D21_ALTERNATIVE_QUALIFICATIONS.md).
 """
 
 import hashlib

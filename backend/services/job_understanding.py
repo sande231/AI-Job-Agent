@@ -64,7 +64,7 @@ from services.skill_catalog import skill_mentions
 #                   academic standing). Other people's and the organisation's
 #                   years are not the applicant's. Preferred years and "no
 #                   experience required" are kept as their own facts.
-# - 4d21.1: Phase 4D.2.1 (docs/PHASE4D2_EXPERIENCE_ATTRIBUTION.md):
+# - 4d21.1: Phase 4D.2.1 (docs/PHASE4D21_ALTERNATIVE_QUALIFICATIONS.md):
 #                   degree-or-experience alternatives with a degree of no
 #                   level, substitution ("in lieu of a degree"), combined
 #                   paths, cumulative tails and unclear wording; "a year of"
@@ -906,7 +906,7 @@ def _read_skills(posting):
 
 
 # Phase 4D.2.1: degree-or-experience alternatives (the written rule is in
-# docs/PHASE4D2_EXPERIENCE_ATTRIBUTION.md, Phase 4D.2.1).
+# docs/PHASE4D21_ALTERNATIVE_QUALIFICATIONS.md, section 5).
 _ANY_DEGREE = re.compile(r"\bdegree\b", re.IGNORECASE)
 _SUBSTITUTE = re.compile(
     r"\b(?:in (?:lieu|place) of|instead of|without) (?:a |an |the )?(?P<what1>[^,.;]{0,40}?\b(?:degree|education)\b(?: requirement)?)"
