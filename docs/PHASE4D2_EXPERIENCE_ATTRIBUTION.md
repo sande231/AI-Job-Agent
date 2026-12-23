@@ -350,7 +350,7 @@ Compatibility:
 - **Pay readings identical** to the Phase 4D.1 reader on **935** synthetic postings: every evaluation dataset except the 4D.2 held-out set, which is checked by its runner's per-case salary hash.
   - The comparison covers `salary`, `compensation`, `supplementary_compensation` and `compensation_not_pay`.
   - The old tree was `git archive 0932d3d`.
-- **Phase 4D.1 salary evaluation:** dev and regression (70 cases) evaluated in memory are identical to `results/phase4d1_salary_after_freeze.json` apart from the posting reader's version.
+- **Phase 4D.1 salary evaluation:** dev (113 cases) and regression (70 cases) evaluated in memory are identical to `results/phase4d1_salary_after_freeze.json` apart from the posting reader's version.
   - False claims remaining: 0. The four Phase 4D false claims stay corrected.
   - The 4D.1 runner's `--after-freeze` mode was **not** run, because it would rewrite that frozen file.
 - **The 4D salary labels** (results/phase4d2_current/phase4d_salary.json) differ from the Phase 4D.1 record only in the reader version named in `reader`. The test checks this.
