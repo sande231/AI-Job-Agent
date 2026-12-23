@@ -574,6 +574,35 @@ Assertions changed in Phase 4D are listed with their reasons in `docs/PHASE4D_SO
 Assertions changed in Phase 4D.1 are listed in
 `docs/PHASE4D1_SALARY_AND_RESILIENCE.md`, section 10.
 
+## Phase 4D.2 tests (experience-level and years attribution)
+
+- **Frozen first** (commit 0932d3d, before any experience rule changed):
+  - the policy `evaluation/ground_truth/phase4d2_experience_policy.md`;
+  - the dev (111), held-out (111) and regression (29) sets, the ranking set (8 candidates × 36 postings) and its grades, from `evaluation/make_experience_phase4d2.py`;
+  - the runners `evaluation/phase4d2_experience.py` and `evaluation/phase4d2_ranking.py`;
+  - the 4D.1 reader's results.
+
+  Hashes are pinned in `test_phase4d2_evaluation.py` (8 tests), which also checks that the held-out set was run once and records its numbers, misses included.
+- **`backend/test_phase4d2_experience.py` (30 tests):**
+  - the bug, and mentions that are not this opening's level;
+  - genuine senior and management roles, words that are not levels, title ranges;
+  - title-versus-statement conflicts, department managers;
+  - whose years, required, preferred and none, alternative qualifications;
+  - the match texts, a recorded conflict included;
+  - the frontend fixture `phase4d2_experience.json` is this backend's own output.
+- **`frontend/src/phase4d2.test.js` (9 tests):** the requirements rows and match rows for the backend-made examples. The intern posting is never senior, and older responses read as before.
+- **Evaluations** (from an empty temporary folder):
+  - `-m evaluation.phase4d2_experience --check` (a file made with another reader version says so);
+  - `-m evaluation.phase4d2_ranking --check`;
+  - `-m evaluation.phase4d2_history --check` reproduces the current behaviour of the older evaluations that 4D.2 changes (results in `results/phase4d2_current/`, every difference listed).
+
+  Their original files reproduce with their own code: `git archive 0932d3d`, then `--check`.
+- **Never run** `evaluation.phase4d1_salary --after-freeze` again: it would rewrite a frozen file now that the posting reader's version has changed. The salary check is done in memory (see the Phase 4D.2 document, section 8).
+- **Benchmark:** `backend/evaluation/benchmark_phase4d2.py` compares a `git archive` copy of 0932d3d with the current code at 100 to 20,000 postings, including experience reading.
+
+Assertions changed in Phase 4D.2 (version strings only) are listed in
+`docs/PHASE4D2_EXPERIENCE_ATTRIBUTION.md`, section 11.
+
 ## Safety built into the backend tests
 
 `backend/conftest.py` makes every test safe to run on a machine that

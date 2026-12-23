@@ -364,6 +364,13 @@ See `docs/PHASE4A_DISCOVERY_ARCHITECTURE.md`, section 8.
   is sent on its own, and Try again only reads again; no change is sent twice.
   Nothing is reported anywhere when a drawer fails.
 
+## Experience reading (Phase 4D.2)
+
+- **Levels and years are read on this server from the saved posting text.**
+  Nothing is sent anywhere, no AI is called, and the readings are not stored.
+- Nothing about the person changed: the profile, the resume and the privacy
+  exclusions from matching are the same.
+
 ## How Phase 2G checked this
 
 Checked with synthetic data, a fake AI and outbound network blocked:

@@ -154,6 +154,15 @@ item is never used through such a link either.
   stated", with the reason.
 - **Level**: from the title ("Senior", "Intern") or the posting (new
   grad, entry level), compared with the saved experience level.
+  - Phase 4D.2 (matching rules 4d2.1): the title and posting levels come from
+    `services/experience_reader.py`. The posting's level counts only when a
+    sentence states it about the opening itself ("This is a senior role"),
+    never from other people ("Our senior engineers earn …"). A title range
+    ("Junior to Senior") is no level. A manager of a department ("Office
+    Manager") has no place on the scale, as before. Other people's and the
+    organisation's years are never years asked for. The scale and its use
+    are unchanged; the level text says where the level comes from. See
+    `docs/PHASE4D2_EXPERIENCE_ATTRIBUTION.md`.
   - Experienced people are never removed from internships. Without a
     chosen level, an internship gives them no conflict.
   - When the user has chosen a level, a job well below it is a

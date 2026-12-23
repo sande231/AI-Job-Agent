@@ -1,13 +1,17 @@
 # AI Job Agent — Project Handoff
 
-> **Status (2026-12-22): Phase 4D.1 is implemented and waiting for the
-> owner's review.** Phase 4D was accepted with corrections; 4D.1 makes
-> them: a salary reader that tells this job's pay apart, "Link
-> availability: Not checked", drawers that survive a failed load, and the
-> 320 px sort fix. Phase 4E has NOT started. See the "Phase 4D.1" section
-> at the end, `docs/PHASE4D1_SALARY_AND_RESILIENCE.md` and
-> `~/AI-Job-Agent-review/PHASE4D1_FINAL_REPORT.txt` (it also records
-> whether the conditional push of 4D and 4D.1 was made).
+> **Status (2026-12-23): Phase 4D.2 is implemented and waiting for the
+> owner's review (local commits only, not pushed).** It corrects whose
+> experience level and whose years of experience the posting reader gives
+> matching: "Our senior engineers earn $150,000 a year" no longer makes an
+> intern posting senior. The ranking engine is unchanged. Phase 4E has NOT
+> started. See the "Phase 4D.2" section at the end,
+> `docs/PHASE4D2_EXPERIENCE_ATTRIBUTION.md` and
+> `~/AI-Job-Agent-review/PHASE4D2_FINAL_REPORT.txt`.
+
+> Earlier status (2026-12-22): Phase 4D.1 implemented; Phase 4D and 4D.1
+> were reviewed, accepted and pushed (`origin/phase2-ui-redesign` at
+> `2a64a9c`).
 
 > Earlier status (2026-12-22): Phase 4D implemented and waiting for the
 > owner's review; accepted with corrections the same day.
@@ -4461,3 +4465,52 @@ results and disclosures: `docs/PHASE4D1_SALARY_AND_RESILIENCE.md`.
 
 **Not done (later phases):** new providers (4E); pagination, pruning and
 caching (4F).
+
+## Phase 4D.2 (2026-12-22/23): experience-level accuracy, requirement attribution, matching verification
+
+**Status:** implemented and waiting for the owner's review. Local commits on
+`phase2-ui-redesign-sanitized` only: nothing pushed, nothing merged, no
+history rewritten. Details, results and disclosures:
+`docs/PHASE4D2_EXPERIENCE_ATTRIBUTION.md`.
+
+**Why:** the Phase 4D.1 review found "Our senior engineers earn $150,000 a
+year" giving *Level: Senior* for a Data Analyst Intern posting. The old
+reader took the first level word of any sentence and read every number of
+years as the applicant's.
+
+**What changed:**
+- `services/experience_reader.py` (new):
+  - the job title's level (11 values, from intern to director; a range is no level);
+  - a level stated about the opening itself;
+  - whose years a sentence states.
+- Posting reader rules **4d2.1**:
+  - the title first, then a statement about the opening, then the employment type;
+  - conflicts recorded, not resolved;
+  - required, preferred and "no experience" apart;
+  - other people's and the organisation's years kept apart.
+- Matching rules **4d2.1**:
+  - the same level facts, and where the level comes from in the text;
+  - a level conflict the reader recorded is said in the match details, never resolved (text only);
+  - weights, formulas, preference rules and the ranking policy (3f.1, D4) unchanged.
+  - A department manager ("Office Manager") is shown as a manager but has no matching level, as in 4D.1. Giving it level 5 dropped RC07's nDCG@10 from 0.995 to 0.605. This is a post-freeze deviation from the policy, and it is disclosed.
+- "What the posting asks for" shows every level, "from the job title", "2 years preferred, not required", "No experience needed" and "Not clearly stated".
+
+**Results:**
+- held-out (111, run once with the frozen reader):
+  - level accuracy 0.972 on clear cases;
+  - required years precision 0.985, recall 1.0;
+  - 0 false seniority, 0 senior roles lost;
+  - **1 invented requirement (target 0, missed;** the original reader made the same error).
+- original reader on the same set:
+  - accuracy 0.491;
+  - 16 false seniority, 10 invented years, 20 senior roles lost.
+- Ranking:
+  - every historical set keeps every order, nDCG@10 and MRR;
+  - the 4D.2 set's mean nDCG@10 rose from 0.819 to 0.871.
+- Pay readings are identical to 4D.1 on 935 postings.
+- Performance against 4D.1: the posting reader +9% on experience-heavy texts (about 0.03 ms a posting); lists +2-3%; dashboard, details and trends +3-4%; Find & Save unchanged; sizes and memory unchanged.
+- Same-author synthetic data: not independent validation.
+
+**Rollback:** `git revert e2be15d d6e9b1a 60f0e09 4bc1766` (demonstrated in a clone at the final commit: the before results reproduce byte for byte, and every Phase 3-4D.1 evaluation gives its `2a64a9c` output).
+
+**Next:** the owner's review. No push, no merge, no Phase 4E until asked.
