@@ -1,0 +1,4148 @@
+{
+ "reader_rules": "4d1.2",
+ "labels": "4d2.1",
+ "sets": {
+  "heldout": {
+   "metrics": {
+    "cases": 111,
+    "level_accuracy_clear": 0.4907,
+    "level_accuracy_stated": 0.2769,
+    "level_coverage_stated": 0.4462,
+    "matching_level_agreement": 0.7067,
+    "required_years_precision": 0.7467,
+    "required_years_recall": 0.8615,
+    "required_max_years_correct": 1.0,
+    "preferred_years_recall": 0.0,
+    "no_experience_recall": 0.8571,
+    "false_seniority_targeted": 16,
+    "false_seniority_matching_targeted": 11,
+    "invented_required_years": 10,
+    "senior_lost_targeted": 20,
+    "other_peoples_years_used": 18
+   },
+   "counts": {
+    "clear": 108,
+    "clear_correct": 53,
+    "stated": 65,
+    "stated_correct": 18,
+    "stated_answered": 29,
+    "stated_null": 36,
+    "not_stated": 43,
+    "not_stated_false_level": 8,
+    "ambiguous": 3,
+    "conflicts_expected": 3,
+    "conflicts_found": 2,
+    "false_conflicts": 3,
+    "targeted_negative": 44,
+    "false_seniority": 16,
+    "false_seniority_matching": 11,
+    "targeted_positive": 27,
+    "senior_lost": 20,
+    "req_expected": 65,
+    "req_predicted": 75,
+    "req_correct": 56,
+    "req_invented": 10,
+    "req_wrong_value": 9,
+    "req_max_expected": 3,
+    "req_max_correct": 3,
+    "pref_expected": 8,
+    "pref_predicted": 0,
+    "pref_correct": 0,
+    "noexp_expected": 7,
+    "noexp_correct": 6,
+    "noexp_false": 3,
+    "not_applicant_numbers": 22,
+    "not_applicant_used": 18,
+    "matching_clear": 75,
+    "matching_correct": 53
+   },
+   "cases_with_problems": 73,
+   "rows": [
+    {
+     "id": "F001",
+     "title": "Summer Intern, Web Engineering",
+     "kinds": [
+      "internship",
+      "other_person",
+      "short"
+     ],
+     "expected": {
+      "level": "intern",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": "senior",
+      "level_conflicts": [],
+      "min_years": null,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 0,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level senior, expected intern",
+      "FALSE SENIORITY: senior"
+     ]
+    },
+    {
+     "id": "F002",
+     "title": "Analytics Internship",
+     "kinds": [
+      "internship",
+      "other_person",
+      "short"
+     ],
+     "expected": {
+      "level": "intern",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": null,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 0,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level None, expected intern"
+     ]
+    },
+    {
+     "id": "F003",
+     "title": "Security Operations Intern",
+     "kinds": [
+      "internship",
+      "reports_to",
+      "short"
+     ],
+     "expected": {
+      "level": "intern",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": null,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 0,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level None, expected intern"
+     ]
+    },
+    {
+     "id": "F004",
+     "title": "Audit Intern",
+     "kinds": [
+      "academic_standing",
+      "internship",
+      "salary_other",
+      "short"
+     ],
+     "expected": {
+      "level": "intern",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": null,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 0,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level None, expected intern"
+     ]
+    },
+    {
+     "id": "F005",
+     "title": "Brand Marketing Intern",
+     "kinds": [
+      "future_role",
+      "internship",
+      "short"
+     ],
+     "expected": {
+      "level": "intern",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": "senior",
+      "level_conflicts": [],
+      "min_years": null,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 0,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level senior, expected intern",
+      "FALSE SENIORITY: senior"
+     ]
+    },
+    {
+     "id": "F006",
+     "title": "Technical Support Intern",
+     "kinds": [
+      "internship",
+      "other_years",
+      "short"
+     ],
+     "expected": {
+      "level": "intern",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [
+       18
+      ],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [
+       "The posting is an internship but asks for 18+ years of experience."
+      ],
+      "min_years": 18,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 0,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level None, expected intern",
+      "conflict reported where none is expected",
+      "INVENTED required years 18",
+      "OTHER PEOPLE'S OR THE COMPANY'S YEARS USED: 18"
+     ]
+    },
+    {
+     "id": "F007",
+     "title": "Hospital Administration Intern",
+     "kinds": [
+      "academic_standing",
+      "internship",
+      "other_person",
+      "short"
+     ],
+     "expected": {
+      "level": "intern",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": "senior",
+      "level_conflicts": [],
+      "min_years": null,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 0,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level senior, expected intern",
+      "FALSE SENIORITY: senior"
+     ]
+    },
+    {
+     "id": "F008",
+     "title": "Co-op, Data Engineering",
+     "kinds": [
+      "internship",
+      "other_person",
+      "short"
+     ],
+     "expected": {
+      "level": "intern",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": null,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 0,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level None, expected intern"
+     ]
+    },
+    {
+     "id": "F009",
+     "title": "Student Worker, Front Office",
+     "kinds": [
+      "internship",
+      "other_person",
+      "short"
+     ],
+     "expected": {
+      "level": "intern",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": null,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": null,
+      "matching_level_source": null,
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level None, expected intern"
+     ]
+    },
+    {
+     "id": "F010",
+     "title": "Graduate Teaching Assistant, Computing",
+     "kinds": [
+      "internship",
+      "other_person",
+      "short"
+     ],
+     "expected": {
+      "level": "intern",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": "senior",
+      "level_conflicts": [],
+      "min_years": null,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 3,
+      "matching_level_source": "posting",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level senior, expected intern",
+      "FALSE SENIORITY: senior",
+      "matching level 3 from posting"
+     ]
+    },
+    {
+     "id": "F011",
+     "title": "Cyber Apprentice",
+     "kinds": [
+      "no_experience",
+      "other_person",
+      "short"
+     ],
+     "expected": {
+      "level": "apprentice",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": true,
+      "not_applicant_years": [],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": "senior",
+      "level_conflicts": [],
+      "min_years": null,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": true,
+      "matching_level": 0,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level senior, expected apprentice",
+      "FALSE SENIORITY: senior"
+     ]
+    },
+    {
+     "id": "F012",
+     "title": "Finance Apprenticeship",
+     "kinds": [
+      "short"
+     ],
+     "expected": {
+      "level": "apprentice",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": null
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": null,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 0,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level None, expected apprentice"
+     ]
+    },
+    {
+     "id": "F013",
+     "title": "Graduate Software Engineer",
+     "kinds": [
+      "other_person",
+      "short"
+     ],
+     "expected": {
+      "level": "new_grad",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": "senior",
+      "level_conflicts": [],
+      "min_years": null,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 3,
+      "matching_level_source": "posting",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level senior, expected new_grad",
+      "FALSE SENIORITY: senior",
+      "matching level 3 from posting"
+     ]
+    },
+    {
+     "id": "F014",
+     "title": "New Graduate Data Analyst",
+     "kinds": [
+      "other_years",
+      "short",
+      "text_level"
+     ],
+     "expected": {
+      "level": "new_grad",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [
+       9
+      ],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": "new_grad",
+      "level_conflicts": [
+       "The posting is for new graduates but asks for 9+ years of experience."
+      ],
+      "min_years": 9,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 1,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "conflict reported where none is expected",
+      "INVENTED required years 9",
+      "OTHER PEOPLE'S OR THE COMPANY'S YEARS USED: 9"
+     ]
+    },
+    {
+     "id": "F015",
+     "title": "Marketing Executive",
+     "kinds": [
+      "short",
+      "text_level",
+      "title_not_level"
+     ],
+     "expected": {
+      "level": "new_grad",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": null
+     },
+     "predicted": {
+      "level": "new_grad",
+      "level_conflicts": [],
+      "min_years": null,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 1,
+      "matching_level_source": "posting",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": []
+    },
+    {
+     "id": "F016",
+     "title": "Customer Care Advisor - Entry Level",
+     "kinds": [
+      "no_experience",
+      "other_person",
+      "short"
+     ],
+     "expected": {
+      "level": "entry",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": true,
+      "not_applicant_years": [],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": "entry",
+      "level_conflicts": [],
+      "min_years": null,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": true,
+      "matching_level": 1,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": []
+    },
+    {
+     "id": "F017",
+     "title": "Associate Data Analyst",
+     "kinds": [
+      "other_person",
+      "preferred_years",
+      "short"
+     ],
+     "expected": {
+      "level": "entry",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": {
+       "min": 1,
+       "max": null
+      },
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": null,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": true,
+      "matching_level": 1,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level None, expected entry",
+      "preferred years None, expected 1",
+      "'no experience required' read where it is not stated"
+     ]
+    },
+    {
+     "id": "F018",
+     "title": "Service Desk Analyst I",
+     "kinds": [
+      "other_years",
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": "entry",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 1,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [
+       18
+      ],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 18,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 1,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level None, expected entry",
+      "required years 18, expected 1",
+      "OTHER PEOPLE'S OR THE COMPANY'S YEARS USED: 18"
+     ]
+    },
+    {
+     "id": "F019",
+     "title": "Office Administrator",
+     "kinds": [
+      "org_history",
+      "short",
+      "text_level"
+     ],
+     "expected": {
+      "level": "entry",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [
+       30
+      ],
+      "targeted": null
+     },
+     "predicted": {
+      "level": "entry",
+      "level_conflicts": [],
+      "min_years": null,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 1,
+      "matching_level_source": "posting",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": []
+    },
+    {
+     "id": "F020",
+     "title": "Front Desk Coordinator",
+     "kinds": [
+      "org_history",
+      "short",
+      "text_level"
+     ],
+     "expected": {
+      "level": "entry",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [
+       22
+      ],
+      "targeted": null
+     },
+     "predicted": {
+      "level": "entry",
+      "level_conflicts": [
+       "The posting is entry-level but asks for 22+ years of experience."
+      ],
+      "min_years": 22,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 1,
+      "matching_level_source": "posting",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "conflict reported where none is expected",
+      "INVENTED required years 22",
+      "OTHER PEOPLE'S OR THE COMPANY'S YEARS USED: 22"
+     ]
+    },
+    {
+     "id": "F021",
+     "title": "Jr. Web Developer",
+     "kinds": [
+      "other_person",
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": "junior",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 1,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": "junior",
+      "level_conflicts": [],
+      "min_years": 1,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 1,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": []
+    },
+    {
+     "id": "F022",
+     "title": "Junior Copywriter",
+     "kinds": [
+      "other_person",
+      "salary_other",
+      "short"
+     ],
+     "expected": {
+      "level": "junior",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": "junior",
+      "level_conflicts": [],
+      "min_years": null,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 1,
+      "matching_level_source": "title",
+      "salary_hash": "aca006a7974da985"
+     },
+     "problems": []
+    },
+    {
+     "id": "F023",
+     "title": "Junior Penetration Tester",
+     "kinds": [
+      "other_years",
+      "short"
+     ],
+     "expected": {
+      "level": "junior",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [
+       40
+      ],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": "junior",
+      "level_conflicts": [],
+      "min_years": 40,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 1,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "INVENTED required years 40",
+      "OTHER PEOPLE'S OR THE COMPANY'S YEARS USED: 40"
+     ]
+    },
+    {
+     "id": "F024",
+     "title": "Data Analyst II",
+     "kinds": [
+      "required_years",
+      "responsibility",
+      "short"
+     ],
+     "expected": {
+      "level": "mid",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 3,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": null
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 3,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 2,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level None, expected mid"
+     ]
+    },
+    {
+     "id": "F025",
+     "title": "Backend Engineer",
+     "kinds": [
+      "required_years",
+      "short",
+      "text_level"
+     ],
+     "expected": {
+      "level": "mid",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 3,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": null
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 3,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 2,
+      "matching_level_source": "years",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level None, expected mid"
+     ]
+    },
+    {
+     "id": "F026",
+     "title": "Mid-Level SOC Analyst",
+     "kinds": [
+      "reports_to",
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": "mid",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 3,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": null
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 3,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 2,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level None, expected mid"
+     ]
+    },
+    {
+     "id": "F027",
+     "title": "Sr. Backend Developer",
+     "kinds": [
+      "genuine_senior",
+      "multi_person",
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": "senior",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 6,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "positive"
+     },
+     "predicted": {
+      "level": "junior",
+      "level_conflicts": [],
+      "min_years": 6,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 3,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level junior, expected senior",
+      "SENIOR LOST: junior"
+     ]
+    },
+    {
+     "id": "F028",
+     "title": "Senior Systems Administrator",
+     "kinds": [
+      "genuine_senior",
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": "senior",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 6,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "positive"
+     },
+     "predicted": {
+      "level": "senior",
+      "level_conflicts": [],
+      "min_years": 6,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 3,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": []
+    },
+    {
+     "id": "F029",
+     "title": "Campaign Strategist",
+     "kinds": [
+      "genuine_senior",
+      "required_years",
+      "short",
+      "text_level"
+     ],
+     "expected": {
+      "level": "senior",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 7,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "positive"
+     },
+     "predicted": {
+      "level": "senior",
+      "level_conflicts": [],
+      "min_years": 7,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 3,
+      "matching_level_source": "posting",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": []
+    },
+    {
+     "id": "F030",
+     "title": "Senior Support Engineer",
+     "kinds": [
+      "genuine_senior",
+      "reports_to",
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": "senior",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 5,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "positive"
+     },
+     "predicted": {
+      "level": "senior",
+      "level_conflicts": [],
+      "min_years": 5,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 3,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": []
+    },
+    {
+     "id": "F031",
+     "title": "Senior Revenue Cycle Analyst",
+     "kinds": [
+      "genuine_senior",
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": "senior",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 5,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "positive"
+     },
+     "predicted": {
+      "level": "senior",
+      "level_conflicts": [],
+      "min_years": 5,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 3,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": []
+    },
+    {
+     "id": "F032",
+     "title": "Principal Security Architect",
+     "kinds": [
+      "genuine_senior",
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": "staff",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 12,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "positive"
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 12,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 4,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level None, expected staff",
+      "SENIOR LOST: None"
+     ]
+    },
+    {
+     "id": "F033",
+     "title": "Staff Engineer, Infrastructure",
+     "kinds": [
+      "genuine_senior",
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": "staff",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 10,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "positive"
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 10,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 4,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level None, expected staff",
+      "SENIOR LOST: None"
+     ]
+    },
+    {
+     "id": "F034",
+     "title": "Tech Lead, Mobile",
+     "kinds": [
+      "genuine_senior",
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": "lead",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 7,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "positive"
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 7,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 4,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level None, expected lead",
+      "SENIOR LOST: None"
+     ]
+    },
+    {
+     "id": "F035",
+     "title": "Lead Accountant",
+     "kinds": [
+      "genuine_senior",
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": "lead",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 6,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "positive"
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 6,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 4,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level None, expected lead",
+      "SENIOR LOST: None"
+     ]
+    },
+    {
+     "id": "F036",
+     "title": "Manager, Data Engineering",
+     "kinds": [
+      "management",
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": "manager",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 9,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "positive"
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 9,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 5,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level None, expected manager",
+      "SENIOR LOST: None"
+     ]
+    },
+    {
+     "id": "F037",
+     "title": "Customer Service Manager",
+     "kinds": [
+      "management",
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": "manager",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 5,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "positive"
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 5,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 3,
+      "matching_level_source": "years",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level None, expected manager",
+      "SENIOR LOST: None"
+     ]
+    },
+    {
+     "id": "F038",
+     "title": "Finance Manager",
+     "kinds": [
+      "management",
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": "manager",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 7,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "positive"
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 7,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 3,
+      "matching_level_source": "years",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level None, expected manager",
+      "SENIOR LOST: None"
+     ]
+    },
+    {
+     "id": "F039",
+     "title": "Director of IT",
+     "kinds": [
+      "management",
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": "director",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 12,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "positive"
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 12,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 5,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level None, expected director",
+      "SENIOR LOST: None"
+     ]
+    },
+    {
+     "id": "F040",
+     "title": "Executive Director, Community Clinic",
+     "kinds": [
+      "management",
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": "director",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 10,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "positive"
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 10,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 5,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level None, expected director",
+      "SENIOR LOST: None"
+     ]
+    },
+    {
+     "id": "F041",
+     "title": "Chief Technology Officer",
+     "kinds": [
+      "management",
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": "director",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 15,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "positive"
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 15,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 5,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level None, expected director",
+      "SENIOR LOST: None"
+     ]
+    },
+    {
+     "id": "F042",
+     "title": "Web Developer",
+     "kinds": [
+      "other_person",
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 2,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": "senior",
+      "level_conflicts": [],
+      "min_years": 2,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 3,
+      "matching_level_source": "posting",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level senior where none is stated",
+      "FALSE SENIORITY: senior",
+      "matching level 3 from posting"
+     ]
+    },
+    {
+     "id": "F043",
+     "title": "Reporting Analyst",
+     "kinds": [
+      "reports_to",
+      "short"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": null,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": null,
+      "matching_level_source": null,
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": []
+    },
+    {
+     "id": "F044",
+     "title": "Threat Intelligence Analyst",
+     "kinds": [
+      "other_person",
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 2,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 2,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 2,
+      "matching_level_source": "years",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": []
+    },
+    {
+     "id": "F045",
+     "title": "Email Marketing Specialist",
+     "kinds": [
+      "preferred_years",
+      "salary_other",
+      "short"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": {
+       "min": 1,
+       "max": null
+      },
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": null,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": null,
+      "matching_level_source": null,
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "preferred years None, expected 1"
+     ]
+    },
+    {
+     "id": "F046",
+     "title": "Patient Services Coordinator",
+     "kinds": [
+      "other_person",
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 2,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": "senior",
+      "level_conflicts": [],
+      "min_years": 2,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 3,
+      "matching_level_source": "posting",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level senior where none is stated",
+      "FALSE SENIORITY: senior",
+      "matching level 3 from posting"
+     ]
+    },
+    {
+     "id": "F047",
+     "title": "Customer Care Advisor",
+     "kinds": [
+      "no_experience",
+      "other_person",
+      "short"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": true,
+      "not_applicant_years": [],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": "senior",
+      "level_conflicts": [],
+      "min_years": null,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": true,
+      "matching_level": 3,
+      "matching_level_source": "posting",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level senior where none is stated",
+      "FALSE SENIORITY: senior",
+      "matching level 3 from posting"
+     ]
+    },
+    {
+     "id": "F048",
+     "title": "Office Coordinator",
+     "kinds": [
+      "other_person",
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 2,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": "senior",
+      "level_conflicts": [],
+      "min_years": 2,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 3,
+      "matching_level_source": "posting",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level senior where none is stated",
+      "FALSE SENIORITY: senior",
+      "matching level 3 from posting"
+     ]
+    },
+    {
+     "id": "F049",
+     "title": "Desktop Support Analyst",
+     "kinds": [
+      "future_role",
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 1,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": "senior",
+      "level_conflicts": [],
+      "min_years": 1,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 3,
+      "matching_level_source": "posting",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level senior where none is stated",
+      "FALSE SENIORITY: senior",
+      "matching level 3 from posting"
+     ]
+    },
+    {
+     "id": "F050",
+     "title": "Billing Specialist",
+     "kinds": [
+      "required_years",
+      "responsibility",
+      "short"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 2,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 2,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 2,
+      "matching_level_source": "years",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": []
+    },
+    {
+     "id": "F051",
+     "title": "Insights Analyst",
+     "kinds": [
+      "other_person",
+      "salary_other",
+      "short"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": null,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": null,
+      "matching_level_source": null,
+      "salary_hash": "f974ab8d4b19af9c"
+     },
+     "problems": []
+    },
+    {
+     "id": "F052",
+     "title": "Mobile Developer",
+     "kinds": [
+      "required_years",
+      "responsibility",
+      "short"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 3,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 3,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 2,
+      "matching_level_source": "years",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": []
+    },
+    {
+     "id": "F053",
+     "title": "Program Manager, Partnerships",
+     "kinds": [
+      "required_years",
+      "short",
+      "title_not_level"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 4,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": null
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 4,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 2,
+      "matching_level_source": "years",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": []
+    },
+    {
+     "id": "F054",
+     "title": "Case Manager",
+     "kinds": [
+      "required_years",
+      "short",
+      "title_not_level"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 2,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": null
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 2,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 2,
+      "matching_level_source": "years",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": []
+    },
+    {
+     "id": "F055",
+     "title": "Senior Living Activities Coordinator",
+     "kinds": [
+      "required_years",
+      "short",
+      "title_not_level"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 1,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": "senior",
+      "level_conflicts": [],
+      "min_years": 1,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 3,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level senior where none is stated",
+      "FALSE SENIORITY: senior",
+      "matching level 3 from title"
+     ]
+    },
+    {
+     "id": "F056",
+     "title": "Lead Generation Coordinator",
+     "kinds": [
+      "required_years",
+      "short",
+      "title_not_level"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 1,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 1,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 4,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "matching level 4 from title"
+     ]
+    },
+    {
+     "id": "F057",
+     "title": "Staff Auditor",
+     "kinds": [
+      "required_years",
+      "short",
+      "title_not_level"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 1,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": null
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 1,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 4,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": []
+    },
+    {
+     "id": "F058",
+     "title": "Property Manager",
+     "kinds": [
+      "required_years",
+      "short",
+      "title_not_level"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 3,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": null
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 3,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 2,
+      "matching_level_source": "years",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": []
+    },
+    {
+     "id": "F059",
+     "title": "Clinic Administrator",
+     "kinds": [
+      "other_years",
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 3,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [
+       12
+      ],
+      "targeted": null
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 12,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 4,
+      "matching_level_source": "years",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "required years 12, expected 3",
+      "OTHER PEOPLE'S OR THE COMPANY'S YEARS USED: 12"
+     ]
+    },
+    {
+     "id": "F060",
+     "title": "Contact Centre Advisor",
+     "kinds": [
+      "org_history",
+      "short"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [
+       30
+      ],
+      "targeted": null
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": null,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": null,
+      "matching_level_source": null,
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": []
+    },
+    {
+     "id": "F061",
+     "title": "Incident Responder",
+     "kinds": [
+      "other_years",
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 2,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [
+       18
+      ],
+      "targeted": null
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 18,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 4,
+      "matching_level_source": "years",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "required years 18, expected 2",
+      "OTHER PEOPLE'S OR THE COMPANY'S YEARS USED: 18"
+     ]
+    },
+    {
+     "id": "F062",
+     "title": "Tax Associate",
+     "kinds": [
+      "other_years",
+      "short"
+     ],
+     "expected": {
+      "level": "entry",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [
+       40
+      ],
+      "targeted": null
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 40,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 1,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level None, expected entry",
+      "INVENTED required years 40",
+      "OTHER PEOPLE'S OR THE COMPANY'S YEARS USED: 40"
+     ]
+    },
+    {
+     "id": "F063",
+     "title": "Records Clerk",
+     "kinds": [
+      "org_history",
+      "short"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [
+       22
+      ],
+      "targeted": null
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 22,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 4,
+      "matching_level_source": "years",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "INVENTED required years 22",
+      "OTHER PEOPLE'S OR THE COMPANY'S YEARS USED: 22"
+     ]
+    },
+    {
+     "id": "F064",
+     "title": "Research Analyst",
+     "kinds": [
+      "other_years",
+      "short"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [
+       9
+      ],
+      "targeted": null
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 9,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 4,
+      "matching_level_source": "years",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "INVENTED required years 9",
+      "OTHER PEOPLE'S OR THE COMPANY'S YEARS USED: 9"
+     ]
+    },
+    {
+     "id": "F065",
+     "title": "Retail Marketing Coordinator",
+     "kinds": [
+      "multi_person",
+      "other_years",
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 1,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [
+       20
+      ],
+      "targeted": null
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 20,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 4,
+      "matching_level_source": "years",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "required years 20, expected 1",
+      "OTHER PEOPLE'S OR THE COMPANY'S YEARS USED: 20"
+     ]
+    },
+    {
+     "id": "F066",
+     "title": "Field Technician",
+     "kinds": [
+      "future_role",
+      "short"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": null,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": null,
+      "matching_level_source": null,
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": []
+    },
+    {
+     "id": "F067",
+     "title": "Python Developer",
+     "kinds": [
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 2,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": null
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 2,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 2,
+      "matching_level_source": "years",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": []
+    },
+    {
+     "id": "F068",
+     "title": "Detection Engineer",
+     "kinds": [
+      "preferred_years",
+      "short"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": {
+       "min": 3,
+       "max": null
+      },
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": null
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": null,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": true,
+      "matching_level": null,
+      "matching_level_source": null,
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "preferred years None, expected 3",
+      "'no experience required' read where it is not stated"
+     ]
+    },
+    {
+     "id": "F069",
+     "title": "Network Administrator",
+     "kinds": [
+      "preferred_years",
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 4,
+       "max": null
+      },
+      "preferred_years": {
+       "min": 1,
+       "max": null
+      },
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": null
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 4,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 2,
+      "matching_level_source": "years",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "preferred years None, expected 1"
+     ]
+    },
+    {
+     "id": "F070",
+     "title": "Machine Learning Engineer",
+     "kinds": [
+      "preferred_years",
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 5,
+       "max": null
+      },
+      "preferred_years": {
+       "min": 2,
+       "max": null
+      },
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": null
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 5,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 3,
+      "matching_level_source": "years",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "preferred years None, expected 2"
+     ]
+    },
+    {
+     "id": "F071",
+     "title": "Application Developer",
+     "kinds": [
+      "no_years",
+      "short"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": null
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": null,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": true,
+      "matching_level": null,
+      "matching_level_source": null,
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "'no experience required' read where it is not stated"
+     ]
+    },
+    {
+     "id": "F072",
+     "title": "Cloud Support Engineer",
+     "kinds": [
+      "alternative",
+      "short"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": null
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 3,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 2,
+      "matching_level_source": "years",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "INVENTED required years 3"
+     ]
+    },
+    {
+     "id": "F073",
+     "title": "Customer Care Advisor",
+     "kinds": [
+      "no_experience",
+      "short"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": true,
+      "not_applicant_years": [],
+      "targeted": null
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": null,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": true,
+      "matching_level": null,
+      "matching_level_source": null,
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": []
+    },
+    {
+     "id": "F074",
+     "title": "Medical Billing Coordinator",
+     "kinds": [
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 2,
+       "max": 4
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": null
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 2,
+      "max_years": 4,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 2,
+      "matching_level_source": "years",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": []
+    },
+    {
+     "id": "F075",
+     "title": "Bookkeeper",
+     "kinds": [
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 1,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": null
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 1,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 1,
+      "matching_level_source": "years",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": []
+    },
+    {
+     "id": "F076",
+     "title": "Entry-Level IT Technician",
+     "kinds": [
+      "conflict",
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": "entry",
+      "level_clear": true,
+      "level_conflict": true,
+      "required_years": {
+       "min": 4,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": null
+     },
+     "predicted": {
+      "level": "entry",
+      "level_conflicts": [
+       "The posting is entry-level but asks for 4+ years of experience."
+      ],
+      "min_years": 4,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 1,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": []
+    },
+    {
+     "id": "F077",
+     "title": "Lead Accountant, Payables",
+     "kinds": [
+      "conflict",
+      "short"
+     ],
+     "expected": {
+      "level": "lead",
+      "level_clear": true,
+      "level_conflict": true,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "positive"
+     },
+     "predicted": {
+      "level": "entry",
+      "level_conflicts": [],
+      "min_years": null,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 4,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level entry, expected lead",
+      "conflict not reported",
+      "SENIOR LOST: entry"
+     ]
+    },
+    {
+     "id": "F078",
+     "title": "Analytics Intern",
+     "kinds": [
+      "conflict",
+      "internship",
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": "intern",
+      "level_clear": true,
+      "level_conflict": true,
+      "required_years": {
+       "min": 4,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": null
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [
+       "The posting is an internship but asks for 4+ years of experience."
+      ],
+      "min_years": 4,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 0,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level None, expected intern"
+     ]
+    },
+    {
+     "id": "F079",
+     "title": "Site Reliability Engineer",
+     "kinds": [
+      "genuine_senior",
+      "required_years",
+      "short",
+      "text_level"
+     ],
+     "expected": {
+      "level": "senior",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 6,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "positive"
+     },
+     "predicted": {
+      "level": "senior",
+      "level_conflicts": [],
+      "min_years": 6,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 3,
+      "matching_level_source": "posting",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": []
+    },
+    {
+     "id": "F080",
+     "title": "Support Representative",
+     "kinds": [
+      "other_person",
+      "short",
+      "text_level"
+     ],
+     "expected": {
+      "level": "new_grad",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": "new_grad",
+      "level_conflicts": [],
+      "min_years": null,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 1,
+      "matching_level_source": "posting",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": []
+    },
+    {
+     "id": "F081",
+     "title": "Operations Analyst",
+     "kinds": [
+      "internship",
+      "other_years",
+      "short",
+      "text_level"
+     ],
+     "expected": {
+      "level": "intern",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [
+       9
+      ],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 9,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 0,
+      "matching_level_source": "posting",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level None, expected intern",
+      "INVENTED required years 9",
+      "OTHER PEOPLE'S OR THE COMPANY'S YEARS USED: 9"
+     ]
+    },
+    {
+     "id": "F082",
+     "title": "Accounts Receivable Analyst",
+     "kinds": [
+      "required_years",
+      "short",
+      "text_level"
+     ],
+     "expected": {
+      "level": "mid",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 3,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": null
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 3,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 2,
+      "matching_level_source": "years",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level None, expected mid"
+     ]
+    },
+    {
+     "id": "F083",
+     "title": "Security Engineer (Junior to Senior)",
+     "kinds": [
+      "ambiguous",
+      "short"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": false,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": null
+     },
+     "predicted": {
+      "level": "junior",
+      "level_conflicts": [],
+      "min_years": null,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 3,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": []
+    },
+    {
+     "id": "F084",
+     "title": "Marketing Specialist",
+     "kinds": [
+      "ambiguous",
+      "short"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": false,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": null
+     },
+     "predicted": {
+      "level": "junior",
+      "level_conflicts": [],
+      "min_years": null,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 1,
+      "matching_level_source": "posting",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": []
+    },
+    {
+     "id": "F085",
+     "title": "IT Specialist (Junior/Mid)",
+     "kinds": [
+      "ambiguous",
+      "short"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": false,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": null
+     },
+     "predicted": {
+      "level": "junior",
+      "level_conflicts": [],
+      "min_years": null,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 1,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": []
+    },
+    {
+     "id": "F086",
+     "title": "Senior Analytics Engineer",
+     "kinds": [
+      "genuine_senior",
+      "long",
+      "other_years",
+      "preferred_years",
+      "required_years"
+     ],
+     "expected": {
+      "level": "senior",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 5,
+       "max": null
+      },
+      "preferred_years": {
+       "min": 2,
+       "max": null
+      },
+      "no_experience_required": false,
+      "not_applicant_years": [
+       40
+      ],
+      "targeted": "positive"
+     },
+     "predicted": {
+      "level": "junior",
+      "level_conflicts": [],
+      "min_years": 40,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 3,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level junior, expected senior",
+      "SENIOR LOST: junior",
+      "required years 40, expected 5",
+      "preferred years None, expected 2",
+      "OTHER PEOPLE'S OR THE COMPANY'S YEARS USED: 40"
+     ]
+    },
+    {
+     "id": "F087",
+     "title": "Software Engineering Internship",
+     "kinds": [
+      "internship",
+      "long",
+      "org_history",
+      "other_person",
+      "salary_other"
+     ],
+     "expected": {
+      "level": "intern",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [
+       30
+      ],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": "senior",
+      "level_conflicts": [],
+      "min_years": null,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 0,
+      "matching_level_source": "title",
+      "salary_hash": "d6bc05dacedfbde0"
+     },
+     "problems": [
+      "level senior, expected intern",
+      "FALSE SENIORITY: senior"
+     ]
+    },
+    {
+     "id": "F088",
+     "title": "Service Desk Manager",
+     "kinds": [
+      "long",
+      "management",
+      "other_years",
+      "reports_to",
+      "required_years"
+     ],
+     "expected": {
+      "level": "manager",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 6,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [
+       18
+      ],
+      "targeted": "positive"
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 18,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 4,
+      "matching_level_source": "years",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level None, expected manager",
+      "SENIOR LOST: None",
+      "required years 18, expected 6",
+      "OTHER PEOPLE'S OR THE COMPANY'S YEARS USED: 18"
+     ]
+    },
+    {
+     "id": "F089",
+     "title": "Customer Care Advisor",
+     "kinds": [
+      "no_experience",
+      "org_history",
+      "other_person",
+      "short"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": true,
+      "not_applicant_years": [
+       22
+      ],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": "senior",
+      "level_conflicts": [],
+      "min_years": 22,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 3,
+      "matching_level_source": "posting",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level senior where none is stated",
+      "FALSE SENIORITY: senior",
+      "matching level 3 from posting",
+      "INVENTED required years 22",
+      "'no experience required' not read",
+      "OTHER PEOPLE'S OR THE COMPANY'S YEARS USED: 22"
+     ]
+    },
+    {
+     "id": "F090",
+     "title": "Security Analyst",
+     "kinds": [
+      "long",
+      "other_years",
+      "preferred_years",
+      "required_years"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 2,
+       "max": null
+      },
+      "preferred_years": {
+       "min": 1,
+       "max": null
+      },
+      "no_experience_required": false,
+      "not_applicant_years": [
+       18
+      ],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 18,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 4,
+      "matching_level_source": "years",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "required years 18, expected 2",
+      "preferred years None, expected 1",
+      "OTHER PEOPLE'S OR THE COMPANY'S YEARS USED: 18"
+     ]
+    },
+    {
+     "id": "F091",
+     "title": "Office Coordinator",
+     "kinds": [
+      "long",
+      "reports_to",
+      "required_years"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 2,
+       "max": 4
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 2,
+      "max_years": 4,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 2,
+      "matching_level_source": "years",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": []
+    },
+    {
+     "id": "F092",
+     "title": "Warehouse Manager",
+     "kinds": [
+      "management",
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": "manager",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 6,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "positive"
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 6,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 3,
+      "matching_level_source": "years",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level None, expected manager",
+      "SENIOR LOST: None"
+     ]
+    },
+    {
+     "id": "F093",
+     "title": "Data Science Internship",
+     "kinds": [
+      "academic_standing",
+      "future_role",
+      "internship",
+      "long",
+      "responsibility"
+     ],
+     "expected": {
+      "level": "intern",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": null,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 0,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level None, expected intern"
+     ]
+    },
+    {
+     "id": "F094",
+     "title": "Head of Growth",
+     "kinds": [
+      "management",
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": "director",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 10,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "positive"
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 10,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 5,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level None, expected director",
+      "SENIOR LOST: None"
+     ]
+    },
+    {
+     "id": "F095",
+     "title": "Practice Manager",
+     "kinds": [
+      "management",
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": "manager",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 5,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "positive"
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 5,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 3,
+      "matching_level_source": "years",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level None, expected manager",
+      "SENIOR LOST: None"
+     ]
+    },
+    {
+     "id": "F096",
+     "title": "Lead Support Specialist",
+     "kinds": [
+      "genuine_senior",
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": "lead",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 4,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "positive"
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 4,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 4,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level None, expected lead",
+      "SENIOR LOST: None"
+     ]
+    },
+    {
+     "id": "F097",
+     "title": "Senior Cloud Security Engineer",
+     "kinds": [
+      "genuine_senior",
+      "other_years",
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": "senior",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 7,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [
+       20
+      ],
+      "targeted": "positive"
+     },
+     "predicted": {
+      "level": "senior",
+      "level_conflicts": [],
+      "min_years": 20,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 3,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "required years 20, expected 7",
+      "OTHER PEOPLE'S OR THE COMPANY'S YEARS USED: 20"
+     ]
+    },
+    {
+     "id": "F098",
+     "title": "Associate Office Administrator",
+     "kinds": [
+      "no_experience",
+      "short"
+     ],
+     "expected": {
+      "level": "entry",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": true,
+      "not_applicant_years": [],
+      "targeted": null
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": null,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": true,
+      "matching_level": 1,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level None, expected entry"
+     ]
+    },
+    {
+     "id": "F099",
+     "title": "Systems Engineer II",
+     "kinds": [
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": "mid",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 3,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": null
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 3,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 2,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level None, expected mid"
+     ]
+    },
+    {
+     "id": "F100",
+     "title": "Payroll Administrator",
+     "kinds": [
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 2,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": null
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 2,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 2,
+      "matching_level_source": "years",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": []
+    },
+    {
+     "id": "F101",
+     "title": "Sr. Business Analyst",
+     "kinds": [
+      "genuine_senior",
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": "senior",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 6,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "positive"
+     },
+     "predicted": {
+      "level": "senior",
+      "level_conflicts": [],
+      "min_years": 6,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 3,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": []
+    },
+    {
+     "id": "F102",
+     "title": "QA Engineer",
+     "kinds": [
+      "other_person",
+      "other_years",
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 2,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [
+       20
+      ],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": "senior",
+      "level_conflicts": [],
+      "min_years": 20,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 3,
+      "matching_level_source": "posting",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level senior where none is stated",
+      "FALSE SENIORITY: senior",
+      "matching level 3 from posting",
+      "required years 20, expected 2",
+      "OTHER PEOPLE'S OR THE COMPANY'S YEARS USED: 20"
+     ]
+    },
+    {
+     "id": "F103",
+     "title": "Telecom Technician",
+     "kinds": [
+      "org_history",
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 2,
+       "max": 5
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [
+       30
+      ],
+      "targeted": null
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 2,
+      "max_years": 5,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 2,
+      "matching_level_source": "years",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": []
+    },
+    {
+     "id": "F104",
+     "title": "Content Manager",
+     "kinds": [
+      "required_years",
+      "short",
+      "title_not_level"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 3,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": null
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 3,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 2,
+      "matching_level_source": "years",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": []
+    },
+    {
+     "id": "F105",
+     "title": "Store Manager",
+     "kinds": [
+      "management",
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": "manager",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 4,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "positive"
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 4,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 2,
+      "matching_level_source": "years",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level None, expected manager",
+      "SENIOR LOST: None"
+     ]
+    },
+    {
+     "id": "F106",
+     "title": "Jr. Bookkeeper",
+     "kinds": [
+      "preferred_years",
+      "reports_to",
+      "short"
+     ],
+     "expected": {
+      "level": "junior",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": {
+       "min": 1,
+       "max": null
+      },
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": "junior",
+      "level_conflicts": [],
+      "min_years": null,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 1,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "preferred years None, expected 1"
+     ]
+    },
+    {
+     "id": "F107",
+     "title": "Associate Software Engineer",
+     "kinds": [
+      "no_experience",
+      "other_person",
+      "short"
+     ],
+     "expected": {
+      "level": "entry",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": null,
+      "preferred_years": null,
+      "no_experience_required": true,
+      "not_applicant_years": [],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": "senior",
+      "level_conflicts": [],
+      "min_years": null,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": true,
+      "matching_level": 1,
+      "matching_level_source": "title",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level senior, expected entry",
+      "FALSE SENIORITY: senior"
+     ]
+    },
+    {
+     "id": "F108",
+     "title": "Billing Office Manager",
+     "kinds": [
+      "management",
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": "manager",
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 5,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "positive"
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 5,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 3,
+      "matching_level_source": "years",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": [
+      "level None, expected manager",
+      "SENIOR LOST: None"
+     ]
+    },
+    {
+     "id": "F109",
+     "title": "Quantitative Analyst",
+     "kinds": [
+      "other_person",
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 3,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": "negative"
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 3,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 2,
+      "matching_level_source": "years",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": []
+    },
+    {
+     "id": "F110",
+     "title": "Shift Supervisor, Contact Centre",
+     "kinds": [
+      "required_years",
+      "short",
+      "title_not_level"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 2,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": null
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 2,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 2,
+      "matching_level_source": "years",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": []
+    },
+    {
+     "id": "F111",
+     "title": "GRC Analyst",
+     "kinds": [
+      "required_years",
+      "short"
+     ],
+     "expected": {
+      "level": null,
+      "level_clear": true,
+      "level_conflict": false,
+      "required_years": {
+       "min": 2,
+       "max": null
+      },
+      "preferred_years": null,
+      "no_experience_required": false,
+      "not_applicant_years": [],
+      "targeted": null
+     },
+     "predicted": {
+      "level": null,
+      "level_conflicts": [],
+      "min_years": 2,
+      "max_years": null,
+      "preferred_min_years": null,
+      "preferred_max_years": null,
+      "optional": null,
+      "matching_level": 2,
+      "matching_level_source": "years",
+      "salary_hash": "2c30f03559650319"
+     },
+     "problems": []
+    }
+   ],
+   "targets": {
+    "level_accuracy_clear": {
+     "value": 0.4907,
+     "target": 0.95,
+     "pass": false
+    },
+    "required_years_precision": {
+     "value": 0.7467,
+     "target": 0.98,
+     "pass": false
+    },
+    "required_years_recall": {
+     "value": 0.8615,
+     "target": 0.9,
+     "pass": false
+    },
+    "false_seniority_targeted": {
+     "value": 16,
+     "target": 0,
+     "pass": false
+    },
+    "invented_required_years": {
+     "value": 10,
+     "target": 0,
+     "pass": false
+    },
+    "senior_lost_targeted": {
+     "value": 20,
+     "target": 0,
+     "pass": false
+    }
+   }
+  }
+ },
+ "heldout_original": {
+  "note": "the reader as it was before Phase 4D.2, on the held-out set, run after the frozen reader's held-out run (nothing could be tuned on it)"
+ }
+}

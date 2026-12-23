@@ -25,6 +25,10 @@ PINNED = {
     # The Phase 4D.1 reader (rules 4d1.2), recorded before any experience rule changed.
     "results/phase4d2_experience_before.json": "0d58b7bf8af1f74d34fcef7a8155ade3c196962b408dc4998a76238bfd46c372",
     "results/phase4d2_ranking_before.json": "e89e53278d5bd1bc54ff0e756806192c226d95b1cbc5ad4ef8eb2aa36a9d6b93",
+    # The frozen reader (rules 4d2.1): dev, regression and the ONE held-out run.
+    "results/phase4d2_experience.json": "2291f664af415b07dc6ac891fc833f4e8a0b6506f5b09dbd1b4d9972f8aadfb0",
+    # The original reader on the held-out set, run after the frozen reader's held-out run.
+    "results/phase4d2_experience_heldout_original.json": "4b5e17e9b8311c32e391b81e8f408c32b7aeaabf7cf6c0f7550f8f7bedc2717a",
 }
 LEVELS = set(maker.MATCHING_LEVEL) | {None}
 
@@ -91,3 +95,17 @@ def test_the_before_results_show_the_original_reader():
     assert set(before["sets"]) == {"dev", "regression"}  # the held-out set is not run before the freeze
     rows = {r["id"]: r for r in before["sets"]["regression"]["rows"]}
     assert rows["R-4D2-BUG"]["predicted"]["level"] == "senior"  # the bug, as recorded
+
+
+def test_the_held_out_set_was_run_once_with_the_frozen_reader():
+    results = _load("results/phase4d2_experience.json")
+    assert results["reader_rules"] == "4d2.1"
+    assert results["heldout_run"]["runs"] == 1 and results["heldout_run"]["reader_rules"] == "4d2.1"
+    held = results["sets"]["heldout"]["metrics"]
+    # As recorded, misses included (docs/PHASE4D2_EXPERIENCE_ATTRIBUTION.md): one invented required
+    # years (F072, an alternative to a degree, also missed by the original reader) misses its target of 0.
+    assert held["level_accuracy_clear"] == 0.9722 and held["required_years_precision"] == 0.9848
+    assert held["required_years_recall"] == 1.0 and held["false_seniority_targeted"] == 0
+    assert held["invented_required_years"] == 1 and held["senior_lost_targeted"] == 0
+    original = _load("results/phase4d2_experience_heldout_original.json")
+    assert original["reader_rules"] == "4d1.2" and set(original["sets"]) == {"heldout"}
