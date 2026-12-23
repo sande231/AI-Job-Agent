@@ -1,0 +1,5761 @@
+{
+ "labels_version": "4d21.1",
+ "split": "dev",
+ "policy": "ground_truth/phase4d21_qualification_policy.md",
+ "cases": [
+  {
+   "id": "AD1-01",
+   "job": {
+    "id": "AD1",
+    "title": "Data Analyst",
+    "company": "Example Data Analyst Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad1",
+    "description_lines": [
+     "Requirements:",
+     "- A degree in Statistics, or 3 years of comparable data analysis experience.",
+     "- SQL",
+     "- Excel",
+     "- Tableau"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD1-01",
+    "kind": "degree_no_experience",
+    "facts": {
+     "education": {
+      "level": "bachelor",
+      "field": "Statistics",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": true,
+      "thin": false
+     },
+     "note": "qualifying degree, no work history"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD1-01",
+      "lines": [
+       "Data Analyst"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "B.S. Statistics, Example State University, Aug 2018 - May 2022"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "SQL, Excel, Tableau"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Data Analyst",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "SQL",
+      "Excel",
+      "Tableau"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "met",
+    "path": "degree"
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD1-02",
+   "job": {
+    "id": "AD1",
+    "title": "Data Analyst",
+    "company": "Example Data Analyst Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad1",
+    "description_lines": [
+     "Requirements:",
+     "- A degree in Statistics, or 3 years of comparable data analysis experience.",
+     "- SQL",
+     "- Excel",
+     "- Tableau"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD1-02",
+    "kind": "experience_no_degree",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 72,
+      "complete": true,
+      "thin": false
+     },
+     "note": "comparable experience, high school diploma only"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD1-02",
+      "lines": [
+       "Data Analyst"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Central High School, 2017"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Data Analyst, Example Works, Jan 2020 - Dec 2025",
+       "- Built SQL reports and Tableau dashboards"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "SQL, Excel, Tableau"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Data Analyst",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "SQL",
+      "Excel",
+      "Tableau"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "met",
+    "path": "experience"
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD1-03",
+   "job": {
+    "id": "AD1",
+    "title": "Data Analyst",
+    "company": "Example Data Analyst Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad1",
+    "description_lines": [
+     "Requirements:",
+     "- A degree in Statistics, or 3 years of comparable data analysis experience.",
+     "- SQL",
+     "- Excel",
+     "- Tableau"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD1-03",
+    "kind": "both",
+    "facts": {
+     "education": {
+      "level": "bachelor",
+      "field": "Statistics",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 72,
+      "complete": true,
+      "thin": false
+     },
+     "note": "degree and experience"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD1-03",
+      "lines": [
+       "Data Analyst"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "B.S. Statistics, Example State University, Aug 2018 - May 2022"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Data Analyst, Example Works, Jan 2020 - Dec 2025",
+       "- Built SQL reports and Tableau dashboards"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "SQL, Excel, Tableau"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Data Analyst",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "SQL",
+      "Excel",
+      "Tableau"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "met",
+    "path": "degree"
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD1-04",
+   "job": {
+    "id": "AD1",
+    "title": "Data Analyst",
+    "company": "Example Data Analyst Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad1",
+    "description_lines": [
+     "Requirements:",
+     "- A degree in Statistics, or 3 years of comparable data analysis experience.",
+     "- SQL",
+     "- Excel",
+     "- Tableau"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD1-04",
+    "kind": "neither_complete",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 12,
+      "complete": true,
+      "thin": false
+     },
+     "note": "high school diploma and too little experience, all dates exact"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD1-04",
+      "lines": [
+       "Data Analyst"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Central High School, 2017"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Data Analyst, Example Works, Jan 2025 - Dec 2025",
+       "- Built SQL reports and Tableau dashboards"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "SQL, Excel, Tableau"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Data Analyst",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "SQL",
+      "Excel",
+      "Tableau"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD1-05",
+   "job": {
+    "id": "AD1",
+    "title": "Data Analyst",
+    "company": "Example Data Analyst Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad1",
+    "description_lines": [
+     "Requirements:",
+     "- A degree in Statistics, or 3 years of comparable data analysis experience.",
+     "- SQL",
+     "- Excel",
+     "- Tableau"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD1-05",
+    "kind": "incomplete_education",
+    "facts": {
+     "education": null,
+     "experience": {
+      "verified_months": 12,
+      "complete": true,
+      "thin": false
+     },
+     "note": "no education given; too little experience"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD1-05",
+      "lines": [
+       "Data Analyst"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Data Analyst, Example Works, Jan 2025 - Dec 2025",
+       "- Built SQL reports and Tableau dashboards"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "SQL, Excel, Tableau"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Data Analyst",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "SQL",
+      "Excel",
+      "Tableau"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "needs_information",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD1-06",
+   "job": {
+    "id": "AD1",
+    "title": "Data Analyst",
+    "company": "Example Data Analyst Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad1",
+    "description_lines": [
+     "Requirements:",
+     "- A degree in Statistics, or 3 years of comparable data analysis experience.",
+     "- SQL",
+     "- Excel",
+     "- Tableau"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD1-06",
+    "kind": "incomplete_employment",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": false,
+      "thin": false
+     },
+     "note": "roles with years only (no months)"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD1-06",
+      "lines": [
+       "Data Analyst"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Central High School, 2017"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Data Analyst, Example Works, 2019 - 2024",
+       "- Built SQL reports and Tableau dashboards"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "SQL, Excel, Tableau"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Data Analyst",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "SQL",
+      "Excel",
+      "Tableau"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "needs_information",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD1-07",
+   "job": {
+    "id": "AD1",
+    "title": "Data Analyst",
+    "company": "Example Data Analyst Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad1",
+    "description_lines": [
+     "Requirements:",
+     "- A degree in Statistics, or 3 years of comparable data analysis experience.",
+     "- SQL",
+     "- Excel",
+     "- Tableau"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD1-07",
+    "kind": "degree_in_progress",
+    "facts": {
+     "education": {
+      "level": "bachelor",
+      "field": "Statistics",
+      "status": "in_progress"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": true,
+      "thin": false
+     },
+     "note": "degree in progress, no work history"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD1-07",
+      "lines": [
+       "Data Analyst"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "B.S. Statistics, Example State University, Aug 2024 - May 2027 (expected)"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "SQL, Excel, Tableau"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Data Analyst",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "SQL",
+      "Excel",
+      "Tableau"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD1-08",
+   "job": {
+    "id": "AD1",
+    "title": "Data Analyst",
+    "company": "Example Data Analyst Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad1",
+    "description_lines": [
+     "Requirements:",
+     "- A degree in Statistics, or 3 years of comparable data analysis experience.",
+     "- SQL",
+     "- Excel",
+     "- Tableau"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD1-08",
+    "kind": "different_discipline",
+    "facts": {
+     "education": {
+      "level": "bachelor",
+      "field": "Art History",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": true,
+      "thin": false
+     },
+     "note": "degree in an unrelated field, no work history"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD1-08",
+      "lines": [
+       "Data Analyst"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "B.S. Art History, Example State University, Aug 2018 - May 2022"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "SQL, Excel, Tableau"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Data Analyst",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "SQL",
+      "Excel",
+      "Tableau"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD1-09",
+   "job": {
+    "id": "AD1",
+    "title": "Data Analyst",
+    "company": "Example Data Analyst Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad1",
+    "description_lines": [
+     "Requirements:",
+     "- A degree in Statistics, or 3 years of comparable data analysis experience.",
+     "- SQL",
+     "- Excel",
+     "- Tableau"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD1-09",
+    "kind": "transferable",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": false,
+      "thin": false
+     },
+     "note": "a role in another area that used the posting's skills (transferable; the employer's call)"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD1-09",
+      "lines": [
+       "Data Analyst"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Central High School, 2017"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Accounting Clerk, Example Partners, Jan 2020 - Dec 2025",
+       "- Built Excel reports and SQL queries for month-end close"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "SQL, Excel, Tableau"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Data Analyst",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "SQL",
+      "Excel",
+      "Tableau"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "needs_information",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD1-10",
+   "job": {
+    "id": "AD1",
+    "title": "Data Analyst",
+    "company": "Example Data Analyst Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad1",
+    "description_lines": [
+     "Requirements:",
+     "- A degree in Statistics, or 3 years of comparable data analysis experience.",
+     "- SQL",
+     "- Excel",
+     "- Tableau"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD1-10",
+    "kind": "insufficient_duration",
+    "facts": {
+     "education": {
+      "level": "bachelor",
+      "field": "Art History",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 12,
+      "complete": true,
+      "thin": false
+     },
+     "note": "unrelated degree and too little verified experience"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD1-10",
+      "lines": [
+       "Data Analyst"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "B.S. Art History, Example State University, Aug 2018 - May 2022"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Data Analyst, Example Works, Jan 2025 - Dec 2025",
+       "- Built SQL reports and Tableau dashboards"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "SQL, Excel, Tableau"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Data Analyst",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "SQL",
+      "Excel",
+      "Tableau"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD2-01",
+   "job": {
+    "id": "AD2",
+    "title": "IT Support Specialist",
+    "company": "Example IT Support Specialist Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad2",
+    "description_lines": [
+     "Requirements:",
+     "- Associate degree in Information Technology or 2 years of IT support experience.",
+     "- Windows",
+     "- Active Directory",
+     "- Networking"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD2-01",
+    "kind": "degree_no_experience",
+    "facts": {
+     "education": {
+      "level": "associate",
+      "field": "Information Technology",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": true,
+      "thin": false
+     },
+     "note": "qualifying degree, no work history"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD2-01",
+      "lines": [
+       "IT Support Specialist"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "Associate of Science in Information Technology, Example Community College, Aug 2018 - May 2022"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Windows, Active Directory, Networking"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "IT Support Specialist",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Windows",
+      "Active Directory",
+      "Networking"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "met",
+    "path": "degree"
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD2-02",
+   "job": {
+    "id": "AD2",
+    "title": "IT Support Specialist",
+    "company": "Example IT Support Specialist Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad2",
+    "description_lines": [
+     "Requirements:",
+     "- Associate degree in Information Technology or 2 years of IT support experience.",
+     "- Windows",
+     "- Active Directory",
+     "- Networking"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD2-02",
+    "kind": "experience_no_degree",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 72,
+      "complete": true,
+      "thin": false
+     },
+     "note": "comparable experience, high school diploma only"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD2-02",
+      "lines": [
+       "IT Support Specialist"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Central High School, 2017"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "IT Support Specialist, Example Works, Jan 2020 - Dec 2025",
+       "- Resolved Windows and Active Directory tickets"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Windows, Active Directory, Networking"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "IT Support Specialist",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Windows",
+      "Active Directory",
+      "Networking"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "met",
+    "path": "experience"
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD2-03",
+   "job": {
+    "id": "AD2",
+    "title": "IT Support Specialist",
+    "company": "Example IT Support Specialist Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad2",
+    "description_lines": [
+     "Requirements:",
+     "- Associate degree in Information Technology or 2 years of IT support experience.",
+     "- Windows",
+     "- Active Directory",
+     "- Networking"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD2-03",
+    "kind": "both",
+    "facts": {
+     "education": {
+      "level": "associate",
+      "field": "Information Technology",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 72,
+      "complete": true,
+      "thin": false
+     },
+     "note": "degree and experience"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD2-03",
+      "lines": [
+       "IT Support Specialist"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "Associate of Science in Information Technology, Example Community College, Aug 2018 - May 2022"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "IT Support Specialist, Example Works, Jan 2020 - Dec 2025",
+       "- Resolved Windows and Active Directory tickets"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Windows, Active Directory, Networking"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "IT Support Specialist",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Windows",
+      "Active Directory",
+      "Networking"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "met",
+    "path": "degree"
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD2-04",
+   "job": {
+    "id": "AD2",
+    "title": "IT Support Specialist",
+    "company": "Example IT Support Specialist Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad2",
+    "description_lines": [
+     "Requirements:",
+     "- Associate degree in Information Technology or 2 years of IT support experience.",
+     "- Windows",
+     "- Active Directory",
+     "- Networking"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD2-04",
+    "kind": "neither_complete",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 12,
+      "complete": true,
+      "thin": false
+     },
+     "note": "high school diploma and too little experience, all dates exact"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD2-04",
+      "lines": [
+       "IT Support Specialist"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Central High School, 2017"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "IT Support Specialist, Example Works, Jan 2025 - Dec 2025",
+       "- Resolved Windows and Active Directory tickets"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Windows, Active Directory, Networking"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "IT Support Specialist",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Windows",
+      "Active Directory",
+      "Networking"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD2-05",
+   "job": {
+    "id": "AD2",
+    "title": "IT Support Specialist",
+    "company": "Example IT Support Specialist Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad2",
+    "description_lines": [
+     "Requirements:",
+     "- Associate degree in Information Technology or 2 years of IT support experience.",
+     "- Windows",
+     "- Active Directory",
+     "- Networking"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD2-05",
+    "kind": "incomplete_education",
+    "facts": {
+     "education": null,
+     "experience": {
+      "verified_months": 12,
+      "complete": true,
+      "thin": false
+     },
+     "note": "no education given; too little experience"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD2-05",
+      "lines": [
+       "IT Support Specialist"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "IT Support Specialist, Example Works, Jan 2025 - Dec 2025",
+       "- Resolved Windows and Active Directory tickets"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Windows, Active Directory, Networking"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "IT Support Specialist",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Windows",
+      "Active Directory",
+      "Networking"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "needs_information",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD2-06",
+   "job": {
+    "id": "AD2",
+    "title": "IT Support Specialist",
+    "company": "Example IT Support Specialist Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad2",
+    "description_lines": [
+     "Requirements:",
+     "- Associate degree in Information Technology or 2 years of IT support experience.",
+     "- Windows",
+     "- Active Directory",
+     "- Networking"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD2-06",
+    "kind": "incomplete_employment",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": false,
+      "thin": false
+     },
+     "note": "roles with years only (no months)"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD2-06",
+      "lines": [
+       "IT Support Specialist"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Central High School, 2017"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "IT Support Specialist, Example Works, 2019 - 2024",
+       "- Resolved Windows and Active Directory tickets"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Windows, Active Directory, Networking"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "IT Support Specialist",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Windows",
+      "Active Directory",
+      "Networking"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "needs_information",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD2-07",
+   "job": {
+    "id": "AD2",
+    "title": "IT Support Specialist",
+    "company": "Example IT Support Specialist Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad2",
+    "description_lines": [
+     "Requirements:",
+     "- Associate degree in Information Technology or 2 years of IT support experience.",
+     "- Windows",
+     "- Active Directory",
+     "- Networking"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD2-07",
+    "kind": "degree_in_progress",
+    "facts": {
+     "education": {
+      "level": "associate",
+      "field": "Information Technology",
+      "status": "in_progress"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": true,
+      "thin": false
+     },
+     "note": "degree in progress, no work history"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD2-07",
+      "lines": [
+       "IT Support Specialist"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "Associate of Science in Information Technology, Example Community College, Aug 2024 - May 2027 (expected)"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Windows, Active Directory, Networking"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "IT Support Specialist",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Windows",
+      "Active Directory",
+      "Networking"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD2-08",
+   "job": {
+    "id": "AD2",
+    "title": "IT Support Specialist",
+    "company": "Example IT Support Specialist Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad2",
+    "description_lines": [
+     "Requirements:",
+     "- Associate degree in Information Technology or 2 years of IT support experience.",
+     "- Windows",
+     "- Active Directory",
+     "- Networking"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD2-08",
+    "kind": "different_discipline",
+    "facts": {
+     "education": {
+      "level": "associate",
+      "field": "Music",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": true,
+      "thin": false
+     },
+     "note": "degree in an unrelated field, no work history"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD2-08",
+      "lines": [
+       "IT Support Specialist"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "Associate of Science in Music, Example Community College, Aug 2018 - May 2022"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Windows, Active Directory, Networking"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "IT Support Specialist",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Windows",
+      "Active Directory",
+      "Networking"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD2-09",
+   "job": {
+    "id": "AD2",
+    "title": "IT Support Specialist",
+    "company": "Example IT Support Specialist Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad2",
+    "description_lines": [
+     "Requirements:",
+     "- Associate degree in Information Technology or 2 years of IT support experience.",
+     "- Windows",
+     "- Active Directory",
+     "- Networking"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD2-09",
+    "kind": "transferable",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": false,
+      "thin": false
+     },
+     "note": "a role in another area that used the posting's skills (transferable; the employer's call)"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD2-09",
+      "lines": [
+       "IT Support Specialist"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Central High School, 2017"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Retail Sales Associate, Example Partners, Jan 2020 - Dec 2025",
+       "- Set up Windows laptops and managed Active Directory accounts for the store"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Windows, Active Directory, Networking"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "IT Support Specialist",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Windows",
+      "Active Directory",
+      "Networking"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "needs_information",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD2-10",
+   "job": {
+    "id": "AD2",
+    "title": "IT Support Specialist",
+    "company": "Example IT Support Specialist Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad2",
+    "description_lines": [
+     "Requirements:",
+     "- Associate degree in Information Technology or 2 years of IT support experience.",
+     "- Windows",
+     "- Active Directory",
+     "- Networking"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD2-10",
+    "kind": "insufficient_duration",
+    "facts": {
+     "education": {
+      "level": "associate",
+      "field": "Music",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 12,
+      "complete": true,
+      "thin": false
+     },
+     "note": "unrelated degree and too little verified experience"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD2-10",
+      "lines": [
+       "IT Support Specialist"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "Associate of Science in Music, Example Community College, Aug 2018 - May 2022"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "IT Support Specialist, Example Works, Jan 2025 - Dec 2025",
+       "- Resolved Windows and Active Directory tickets"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Windows, Active Directory, Networking"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "IT Support Specialist",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Windows",
+      "Active Directory",
+      "Networking"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD3-01",
+   "job": {
+    "id": "AD3",
+    "title": "Software Developer",
+    "company": "Example Software Developer Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad3",
+    "description_lines": [
+     "Requirements:",
+     "- A master's degree in Computer Science with 1 year of experience, or a bachelor's degree in Computer Science with 3 years of software development experience.",
+     "- Python",
+     "- JavaScript",
+     "- Git"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD3-01",
+    "kind": "degree_no_experience",
+    "facts": {
+     "education": {
+      "level": "bachelor",
+      "field": "Computer Science",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": true,
+      "thin": false
+     },
+     "note": "qualifying degree, no work history"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD3-01",
+      "lines": [
+       "Software Developer"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "B.S. Computer Science, Example State University, Aug 2018 - May 2022"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Python, JavaScript, Git"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Software Developer",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Python",
+      "JavaScript",
+      "Git"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD3-02",
+   "job": {
+    "id": "AD3",
+    "title": "Software Developer",
+    "company": "Example Software Developer Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad3",
+    "description_lines": [
+     "Requirements:",
+     "- A master's degree in Computer Science with 1 year of experience, or a bachelor's degree in Computer Science with 3 years of software development experience.",
+     "- Python",
+     "- JavaScript",
+     "- Git"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD3-02",
+    "kind": "experience_no_degree",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 72,
+      "complete": true,
+      "thin": false
+     },
+     "note": "comparable experience, high school diploma only"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD3-02",
+      "lines": [
+       "Software Developer"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Central High School, 2017"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Software Developer, Example Works, Jan 2020 - Dec 2025",
+       "- Built Python services and JavaScript front ends"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Python, JavaScript, Git"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Software Developer",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Python",
+      "JavaScript",
+      "Git"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD3-03",
+   "job": {
+    "id": "AD3",
+    "title": "Software Developer",
+    "company": "Example Software Developer Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad3",
+    "description_lines": [
+     "Requirements:",
+     "- A master's degree in Computer Science with 1 year of experience, or a bachelor's degree in Computer Science with 3 years of software development experience.",
+     "- Python",
+     "- JavaScript",
+     "- Git"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD3-03",
+    "kind": "both",
+    "facts": {
+     "education": {
+      "level": "bachelor",
+      "field": "Computer Science",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 72,
+      "complete": true,
+      "thin": false
+     },
+     "note": "degree and experience"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD3-03",
+      "lines": [
+       "Software Developer"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "B.S. Computer Science, Example State University, Aug 2018 - May 2022"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Software Developer, Example Works, Jan 2020 - Dec 2025",
+       "- Built Python services and JavaScript front ends"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Python, JavaScript, Git"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Software Developer",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Python",
+      "JavaScript",
+      "Git"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "met",
+    "path": "combined"
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD3-04",
+   "job": {
+    "id": "AD3",
+    "title": "Software Developer",
+    "company": "Example Software Developer Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad3",
+    "description_lines": [
+     "Requirements:",
+     "- A master's degree in Computer Science with 1 year of experience, or a bachelor's degree in Computer Science with 3 years of software development experience.",
+     "- Python",
+     "- JavaScript",
+     "- Git"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD3-04",
+    "kind": "neither_complete",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 12,
+      "complete": true,
+      "thin": false
+     },
+     "note": "high school diploma and too little experience, all dates exact"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD3-04",
+      "lines": [
+       "Software Developer"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Central High School, 2017"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Software Developer, Example Works, Jan 2025 - Dec 2025",
+       "- Built Python services and JavaScript front ends"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Python, JavaScript, Git"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Software Developer",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Python",
+      "JavaScript",
+      "Git"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD3-05",
+   "job": {
+    "id": "AD3",
+    "title": "Software Developer",
+    "company": "Example Software Developer Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad3",
+    "description_lines": [
+     "Requirements:",
+     "- A master's degree in Computer Science with 1 year of experience, or a bachelor's degree in Computer Science with 3 years of software development experience.",
+     "- Python",
+     "- JavaScript",
+     "- Git"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD3-05",
+    "kind": "incomplete_education",
+    "facts": {
+     "education": null,
+     "experience": {
+      "verified_months": 12,
+      "complete": true,
+      "thin": false
+     },
+     "note": "no education given; too little experience"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD3-05",
+      "lines": [
+       "Software Developer"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Software Developer, Example Works, Jan 2025 - Dec 2025",
+       "- Built Python services and JavaScript front ends"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Python, JavaScript, Git"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Software Developer",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Python",
+      "JavaScript",
+      "Git"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "needs_information",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD3-06",
+   "job": {
+    "id": "AD3",
+    "title": "Software Developer",
+    "company": "Example Software Developer Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad3",
+    "description_lines": [
+     "Requirements:",
+     "- A master's degree in Computer Science with 1 year of experience, or a bachelor's degree in Computer Science with 3 years of software development experience.",
+     "- Python",
+     "- JavaScript",
+     "- Git"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD3-06",
+    "kind": "incomplete_employment",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": false,
+      "thin": false
+     },
+     "note": "roles with years only (no months)"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD3-06",
+      "lines": [
+       "Software Developer"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Central High School, 2017"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Software Developer, Example Works, 2019 - 2024",
+       "- Built Python services and JavaScript front ends"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Python, JavaScript, Git"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Software Developer",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Python",
+      "JavaScript",
+      "Git"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD3-07",
+   "job": {
+    "id": "AD3",
+    "title": "Software Developer",
+    "company": "Example Software Developer Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad3",
+    "description_lines": [
+     "Requirements:",
+     "- A master's degree in Computer Science with 1 year of experience, or a bachelor's degree in Computer Science with 3 years of software development experience.",
+     "- Python",
+     "- JavaScript",
+     "- Git"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD3-07",
+    "kind": "degree_in_progress",
+    "facts": {
+     "education": {
+      "level": "bachelor",
+      "field": "Computer Science",
+      "status": "in_progress"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": true,
+      "thin": false
+     },
+     "note": "degree in progress, no work history"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD3-07",
+      "lines": [
+       "Software Developer"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "B.S. Computer Science, Example State University, Aug 2024 - May 2027 (expected)"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Python, JavaScript, Git"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Software Developer",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Python",
+      "JavaScript",
+      "Git"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD3-08",
+   "job": {
+    "id": "AD3",
+    "title": "Software Developer",
+    "company": "Example Software Developer Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad3",
+    "description_lines": [
+     "Requirements:",
+     "- A master's degree in Computer Science with 1 year of experience, or a bachelor's degree in Computer Science with 3 years of software development experience.",
+     "- Python",
+     "- JavaScript",
+     "- Git"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD3-08",
+    "kind": "different_discipline",
+    "facts": {
+     "education": {
+      "level": "bachelor",
+      "field": "History",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": true,
+      "thin": false
+     },
+     "note": "degree in an unrelated field, no work history"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD3-08",
+      "lines": [
+       "Software Developer"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "B.S. History, Example State University, Aug 2018 - May 2022"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Python, JavaScript, Git"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Software Developer",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Python",
+      "JavaScript",
+      "Git"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD3-09",
+   "job": {
+    "id": "AD3",
+    "title": "Software Developer",
+    "company": "Example Software Developer Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad3",
+    "description_lines": [
+     "Requirements:",
+     "- A master's degree in Computer Science with 1 year of experience, or a bachelor's degree in Computer Science with 3 years of software development experience.",
+     "- Python",
+     "- JavaScript",
+     "- Git"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD3-09",
+    "kind": "transferable",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": false,
+      "thin": false
+     },
+     "note": "a role in another area that used the posting's skills (transferable; the employer's call)"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD3-09",
+      "lines": [
+       "Software Developer"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Central High School, 2017"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Lab Technician, Example Partners, Jan 2020 - Dec 2025",
+       "- Wrote Python scripts and JavaScript tools to automate lab tests"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Python, JavaScript, Git"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Software Developer",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Python",
+      "JavaScript",
+      "Git"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD3-10",
+   "job": {
+    "id": "AD3",
+    "title": "Software Developer",
+    "company": "Example Software Developer Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad3",
+    "description_lines": [
+     "Requirements:",
+     "- A master's degree in Computer Science with 1 year of experience, or a bachelor's degree in Computer Science with 3 years of software development experience.",
+     "- Python",
+     "- JavaScript",
+     "- Git"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD3-10",
+    "kind": "insufficient_duration",
+    "facts": {
+     "education": {
+      "level": "bachelor",
+      "field": "History",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 12,
+      "complete": true,
+      "thin": false
+     },
+     "note": "unrelated degree and too little verified experience"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD3-10",
+      "lines": [
+       "Software Developer"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "B.S. History, Example State University, Aug 2018 - May 2022"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Software Developer, Example Works, Jan 2025 - Dec 2025",
+       "- Built Python services and JavaScript front ends"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Python, JavaScript, Git"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Software Developer",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Python",
+      "JavaScript",
+      "Git"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD4-01",
+   "job": {
+    "id": "AD4",
+    "title": "Staff Accountant",
+    "company": "Example Staff Accountant Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad4",
+    "description_lines": [
+     "Requirements:",
+     "- Bachelor's degree in Accounting and 2 years of accounting experience.",
+     "- Excel",
+     "- QuickBooks",
+     "- GAAP"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD4-01",
+    "kind": "degree_no_experience",
+    "facts": {
+     "education": {
+      "level": "bachelor",
+      "field": "Accounting",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": true,
+      "thin": false
+     },
+     "note": "qualifying degree, no work history"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD4-01",
+      "lines": [
+       "Staff Accountant"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "B.S. Accounting, Example State University, Aug 2018 - May 2022"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Excel, QuickBooks, GAAP"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Staff Accountant",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Excel",
+      "QuickBooks",
+      "GAAP"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "cumulative"
+  },
+  {
+   "id": "AD4-02",
+   "job": {
+    "id": "AD4",
+    "title": "Staff Accountant",
+    "company": "Example Staff Accountant Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad4",
+    "description_lines": [
+     "Requirements:",
+     "- Bachelor's degree in Accounting and 2 years of accounting experience.",
+     "- Excel",
+     "- QuickBooks",
+     "- GAAP"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD4-02",
+    "kind": "experience_no_degree",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 72,
+      "complete": true,
+      "thin": false
+     },
+     "note": "comparable experience, high school diploma only"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD4-02",
+      "lines": [
+       "Staff Accountant"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Central High School, 2017"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Staff Accountant, Example Works, Jan 2020 - Dec 2025",
+       "- Prepared journal entries under GAAP in QuickBooks"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Excel, QuickBooks, GAAP"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Staff Accountant",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Excel",
+      "QuickBooks",
+      "GAAP"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "cumulative"
+  },
+  {
+   "id": "AD4-03",
+   "job": {
+    "id": "AD4",
+    "title": "Staff Accountant",
+    "company": "Example Staff Accountant Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad4",
+    "description_lines": [
+     "Requirements:",
+     "- Bachelor's degree in Accounting and 2 years of accounting experience.",
+     "- Excel",
+     "- QuickBooks",
+     "- GAAP"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD4-03",
+    "kind": "both",
+    "facts": {
+     "education": {
+      "level": "bachelor",
+      "field": "Accounting",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 72,
+      "complete": true,
+      "thin": false
+     },
+     "note": "degree and experience"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD4-03",
+      "lines": [
+       "Staff Accountant"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "B.S. Accounting, Example State University, Aug 2018 - May 2022"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Staff Accountant, Example Works, Jan 2020 - Dec 2025",
+       "- Prepared journal entries under GAAP in QuickBooks"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Excel, QuickBooks, GAAP"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Staff Accountant",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Excel",
+      "QuickBooks",
+      "GAAP"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "met",
+    "path": null
+   },
+   "posting_structure": "cumulative"
+  },
+  {
+   "id": "AD4-04",
+   "job": {
+    "id": "AD4",
+    "title": "Staff Accountant",
+    "company": "Example Staff Accountant Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad4",
+    "description_lines": [
+     "Requirements:",
+     "- Bachelor's degree in Accounting and 2 years of accounting experience.",
+     "- Excel",
+     "- QuickBooks",
+     "- GAAP"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD4-04",
+    "kind": "neither_complete",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 12,
+      "complete": true,
+      "thin": false
+     },
+     "note": "high school diploma and too little experience, all dates exact"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD4-04",
+      "lines": [
+       "Staff Accountant"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Central High School, 2017"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Staff Accountant, Example Works, Jan 2025 - Dec 2025",
+       "- Prepared journal entries under GAAP in QuickBooks"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Excel, QuickBooks, GAAP"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Staff Accountant",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Excel",
+      "QuickBooks",
+      "GAAP"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "cumulative"
+  },
+  {
+   "id": "AD4-05",
+   "job": {
+    "id": "AD4",
+    "title": "Staff Accountant",
+    "company": "Example Staff Accountant Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad4",
+    "description_lines": [
+     "Requirements:",
+     "- Bachelor's degree in Accounting and 2 years of accounting experience.",
+     "- Excel",
+     "- QuickBooks",
+     "- GAAP"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD4-05",
+    "kind": "incomplete_education",
+    "facts": {
+     "education": null,
+     "experience": {
+      "verified_months": 12,
+      "complete": true,
+      "thin": false
+     },
+     "note": "no education given; too little experience"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD4-05",
+      "lines": [
+       "Staff Accountant"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Staff Accountant, Example Works, Jan 2025 - Dec 2025",
+       "- Prepared journal entries under GAAP in QuickBooks"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Excel, QuickBooks, GAAP"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Staff Accountant",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Excel",
+      "QuickBooks",
+      "GAAP"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "cumulative"
+  },
+  {
+   "id": "AD4-06",
+   "job": {
+    "id": "AD4",
+    "title": "Staff Accountant",
+    "company": "Example Staff Accountant Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad4",
+    "description_lines": [
+     "Requirements:",
+     "- Bachelor's degree in Accounting and 2 years of accounting experience.",
+     "- Excel",
+     "- QuickBooks",
+     "- GAAP"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD4-06",
+    "kind": "incomplete_employment",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": false,
+      "thin": false
+     },
+     "note": "roles with years only (no months)"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD4-06",
+      "lines": [
+       "Staff Accountant"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Central High School, 2017"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Staff Accountant, Example Works, 2019 - 2024",
+       "- Prepared journal entries under GAAP in QuickBooks"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Excel, QuickBooks, GAAP"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Staff Accountant",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Excel",
+      "QuickBooks",
+      "GAAP"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "cumulative"
+  },
+  {
+   "id": "AD4-07",
+   "job": {
+    "id": "AD4",
+    "title": "Staff Accountant",
+    "company": "Example Staff Accountant Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad4",
+    "description_lines": [
+     "Requirements:",
+     "- Bachelor's degree in Accounting and 2 years of accounting experience.",
+     "- Excel",
+     "- QuickBooks",
+     "- GAAP"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD4-07",
+    "kind": "degree_in_progress",
+    "facts": {
+     "education": {
+      "level": "bachelor",
+      "field": "Accounting",
+      "status": "in_progress"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": true,
+      "thin": false
+     },
+     "note": "degree in progress, no work history"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD4-07",
+      "lines": [
+       "Staff Accountant"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "B.S. Accounting, Example State University, Aug 2024 - May 2027 (expected)"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Excel, QuickBooks, GAAP"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Staff Accountant",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Excel",
+      "QuickBooks",
+      "GAAP"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "cumulative"
+  },
+  {
+   "id": "AD4-08",
+   "job": {
+    "id": "AD4",
+    "title": "Staff Accountant",
+    "company": "Example Staff Accountant Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad4",
+    "description_lines": [
+     "Requirements:",
+     "- Bachelor's degree in Accounting and 2 years of accounting experience.",
+     "- Excel",
+     "- QuickBooks",
+     "- GAAP"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD4-08",
+    "kind": "different_discipline",
+    "facts": {
+     "education": {
+      "level": "bachelor",
+      "field": "Theatre",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": true,
+      "thin": false
+     },
+     "note": "degree in an unrelated field, no work history"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD4-08",
+      "lines": [
+       "Staff Accountant"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "B.S. Theatre, Example State University, Aug 2018 - May 2022"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Excel, QuickBooks, GAAP"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Staff Accountant",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Excel",
+      "QuickBooks",
+      "GAAP"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "cumulative"
+  },
+  {
+   "id": "AD4-09",
+   "job": {
+    "id": "AD4",
+    "title": "Staff Accountant",
+    "company": "Example Staff Accountant Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad4",
+    "description_lines": [
+     "Requirements:",
+     "- Bachelor's degree in Accounting and 2 years of accounting experience.",
+     "- Excel",
+     "- QuickBooks",
+     "- GAAP"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD4-09",
+    "kind": "transferable",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": false,
+      "thin": false
+     },
+     "note": "a role in another area that used the posting's skills (transferable; the employer's call)"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD4-09",
+      "lines": [
+       "Staff Accountant"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Central High School, 2017"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Office Assistant, Example Partners, Jan 2020 - Dec 2025",
+       "- Kept QuickBooks records and Excel ledgers for the office"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Excel, QuickBooks, GAAP"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Staff Accountant",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Excel",
+      "QuickBooks",
+      "GAAP"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "cumulative"
+  },
+  {
+   "id": "AD4-10",
+   "job": {
+    "id": "AD4",
+    "title": "Staff Accountant",
+    "company": "Example Staff Accountant Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad4",
+    "description_lines": [
+     "Requirements:",
+     "- Bachelor's degree in Accounting and 2 years of accounting experience.",
+     "- Excel",
+     "- QuickBooks",
+     "- GAAP"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD4-10",
+    "kind": "insufficient_duration",
+    "facts": {
+     "education": {
+      "level": "bachelor",
+      "field": "Theatre",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 12,
+      "complete": true,
+      "thin": false
+     },
+     "note": "unrelated degree and too little verified experience"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD4-10",
+      "lines": [
+       "Staff Accountant"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "B.S. Theatre, Example State University, Aug 2018 - May 2022"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Staff Accountant, Example Works, Jan 2025 - Dec 2025",
+       "- Prepared journal entries under GAAP in QuickBooks"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Excel, QuickBooks, GAAP"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Staff Accountant",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Excel",
+      "QuickBooks",
+      "GAAP"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "cumulative"
+  },
+  {
+   "id": "AD5-01",
+   "job": {
+    "id": "AD5",
+    "title": "Marketing Coordinator",
+    "company": "Example Marketing Coordinator Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad5",
+    "description_lines": [
+     "Requirements:",
+     "- Bachelor's degree in Marketing or equivalent experience.",
+     "- SEO",
+     "- Google Analytics",
+     "- Copywriting"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD5-01",
+    "kind": "degree_no_experience",
+    "facts": {
+     "education": {
+      "level": "bachelor",
+      "field": "Marketing",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": true,
+      "thin": false
+     },
+     "note": "qualifying degree, no work history"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD5-01",
+      "lines": [
+       "Marketing Coordinator"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "B.A. Marketing, Example State University, Aug 2018 - May 2022"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "SEO, Google Analytics, Copywriting"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Marketing Coordinator",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "SEO",
+      "Google Analytics",
+      "Copywriting"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "met",
+    "path": "degree"
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD5-02",
+   "job": {
+    "id": "AD5",
+    "title": "Marketing Coordinator",
+    "company": "Example Marketing Coordinator Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad5",
+    "description_lines": [
+     "Requirements:",
+     "- Bachelor's degree in Marketing or equivalent experience.",
+     "- SEO",
+     "- Google Analytics",
+     "- Copywriting"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD5-02",
+    "kind": "experience_no_degree",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 72,
+      "complete": true,
+      "thin": false
+     },
+     "note": "comparable experience, high school diploma only"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD5-02",
+      "lines": [
+       "Marketing Coordinator"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Central High School, 2017"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Marketing Coordinator, Example Works, Jan 2020 - Dec 2025",
+       "- Ran SEO and Google Analytics reporting"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "SEO, Google Analytics, Copywriting"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Marketing Coordinator",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "SEO",
+      "Google Analytics",
+      "Copywriting"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "needs_information",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD5-03",
+   "job": {
+    "id": "AD5",
+    "title": "Marketing Coordinator",
+    "company": "Example Marketing Coordinator Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad5",
+    "description_lines": [
+     "Requirements:",
+     "- Bachelor's degree in Marketing or equivalent experience.",
+     "- SEO",
+     "- Google Analytics",
+     "- Copywriting"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD5-03",
+    "kind": "both",
+    "facts": {
+     "education": {
+      "level": "bachelor",
+      "field": "Marketing",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 72,
+      "complete": true,
+      "thin": false
+     },
+     "note": "degree and experience"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD5-03",
+      "lines": [
+       "Marketing Coordinator"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "B.A. Marketing, Example State University, Aug 2018 - May 2022"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Marketing Coordinator, Example Works, Jan 2020 - Dec 2025",
+       "- Ran SEO and Google Analytics reporting"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "SEO, Google Analytics, Copywriting"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Marketing Coordinator",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "SEO",
+      "Google Analytics",
+      "Copywriting"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "met",
+    "path": "degree"
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD5-04",
+   "job": {
+    "id": "AD5",
+    "title": "Marketing Coordinator",
+    "company": "Example Marketing Coordinator Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad5",
+    "description_lines": [
+     "Requirements:",
+     "- Bachelor's degree in Marketing or equivalent experience.",
+     "- SEO",
+     "- Google Analytics",
+     "- Copywriting"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD5-04",
+    "kind": "neither_complete",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 12,
+      "complete": true,
+      "thin": false
+     },
+     "note": "high school diploma and too little experience, all dates exact"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD5-04",
+      "lines": [
+       "Marketing Coordinator"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Central High School, 2017"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Marketing Coordinator, Example Works, Jan 2025 - Dec 2025",
+       "- Ran SEO and Google Analytics reporting"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "SEO, Google Analytics, Copywriting"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Marketing Coordinator",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "SEO",
+      "Google Analytics",
+      "Copywriting"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "needs_information",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD5-05",
+   "job": {
+    "id": "AD5",
+    "title": "Marketing Coordinator",
+    "company": "Example Marketing Coordinator Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad5",
+    "description_lines": [
+     "Requirements:",
+     "- Bachelor's degree in Marketing or equivalent experience.",
+     "- SEO",
+     "- Google Analytics",
+     "- Copywriting"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD5-05",
+    "kind": "incomplete_education",
+    "facts": {
+     "education": null,
+     "experience": {
+      "verified_months": 12,
+      "complete": true,
+      "thin": false
+     },
+     "note": "no education given; too little experience"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD5-05",
+      "lines": [
+       "Marketing Coordinator"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Marketing Coordinator, Example Works, Jan 2025 - Dec 2025",
+       "- Ran SEO and Google Analytics reporting"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "SEO, Google Analytics, Copywriting"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Marketing Coordinator",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "SEO",
+      "Google Analytics",
+      "Copywriting"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "needs_information",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD5-06",
+   "job": {
+    "id": "AD5",
+    "title": "Marketing Coordinator",
+    "company": "Example Marketing Coordinator Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad5",
+    "description_lines": [
+     "Requirements:",
+     "- Bachelor's degree in Marketing or equivalent experience.",
+     "- SEO",
+     "- Google Analytics",
+     "- Copywriting"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD5-06",
+    "kind": "incomplete_employment",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": false,
+      "thin": false
+     },
+     "note": "roles with years only (no months)"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD5-06",
+      "lines": [
+       "Marketing Coordinator"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Central High School, 2017"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Marketing Coordinator, Example Works, 2019 - 2024",
+       "- Ran SEO and Google Analytics reporting"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "SEO, Google Analytics, Copywriting"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Marketing Coordinator",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "SEO",
+      "Google Analytics",
+      "Copywriting"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "needs_information",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD5-07",
+   "job": {
+    "id": "AD5",
+    "title": "Marketing Coordinator",
+    "company": "Example Marketing Coordinator Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad5",
+    "description_lines": [
+     "Requirements:",
+     "- Bachelor's degree in Marketing or equivalent experience.",
+     "- SEO",
+     "- Google Analytics",
+     "- Copywriting"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD5-07",
+    "kind": "degree_in_progress",
+    "facts": {
+     "education": {
+      "level": "bachelor",
+      "field": "Marketing",
+      "status": "in_progress"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": true,
+      "thin": false
+     },
+     "note": "degree in progress, no work history"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD5-07",
+      "lines": [
+       "Marketing Coordinator"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "B.A. Marketing, Example State University, Aug 2024 - May 2027 (expected)"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "SEO, Google Analytics, Copywriting"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Marketing Coordinator",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "SEO",
+      "Google Analytics",
+      "Copywriting"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "needs_information",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD5-08",
+   "job": {
+    "id": "AD5",
+    "title": "Marketing Coordinator",
+    "company": "Example Marketing Coordinator Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad5",
+    "description_lines": [
+     "Requirements:",
+     "- Bachelor's degree in Marketing or equivalent experience.",
+     "- SEO",
+     "- Google Analytics",
+     "- Copywriting"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD5-08",
+    "kind": "different_discipline",
+    "facts": {
+     "education": {
+      "level": "bachelor",
+      "field": "Chemistry",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": true,
+      "thin": false
+     },
+     "note": "degree in an unrelated field, no work history"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD5-08",
+      "lines": [
+       "Marketing Coordinator"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "B.A. Chemistry, Example State University, Aug 2018 - May 2022"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "SEO, Google Analytics, Copywriting"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Marketing Coordinator",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "SEO",
+      "Google Analytics",
+      "Copywriting"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "needs_information",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD5-09",
+   "job": {
+    "id": "AD5",
+    "title": "Marketing Coordinator",
+    "company": "Example Marketing Coordinator Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad5",
+    "description_lines": [
+     "Requirements:",
+     "- Bachelor's degree in Marketing or equivalent experience.",
+     "- SEO",
+     "- Google Analytics",
+     "- Copywriting"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD5-09",
+    "kind": "transferable",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": false,
+      "thin": false
+     },
+     "note": "a role in another area that used the posting's skills (transferable; the employer's call)"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD5-09",
+      "lines": [
+       "Marketing Coordinator"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Central High School, 2017"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Sales Associate, Example Partners, Jan 2020 - Dec 2025",
+       "- Wrote product copy and tracked Google Analytics for the store website"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "SEO, Google Analytics, Copywriting"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Marketing Coordinator",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "SEO",
+      "Google Analytics",
+      "Copywriting"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "needs_information",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD5-10",
+   "job": {
+    "id": "AD5",
+    "title": "Marketing Coordinator",
+    "company": "Example Marketing Coordinator Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad5",
+    "description_lines": [
+     "Requirements:",
+     "- Bachelor's degree in Marketing or equivalent experience.",
+     "- SEO",
+     "- Google Analytics",
+     "- Copywriting"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD5-10",
+    "kind": "insufficient_duration",
+    "facts": {
+     "education": {
+      "level": "bachelor",
+      "field": "Chemistry",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 12,
+      "complete": true,
+      "thin": false
+     },
+     "note": "unrelated degree and too little verified experience"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD5-10",
+      "lines": [
+       "Marketing Coordinator"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "B.A. Chemistry, Example State University, Aug 2018 - May 2022"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Marketing Coordinator, Example Works, Jan 2025 - Dec 2025",
+       "- Ran SEO and Google Analytics reporting"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "SEO, Google Analytics, Copywriting"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Marketing Coordinator",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "SEO",
+      "Google Analytics",
+      "Copywriting"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "needs_information",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD6-01",
+   "job": {
+    "id": "AD6",
+    "title": "Operations Analyst",
+    "company": "Example Operations Analyst Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad6",
+    "description_lines": [
+     "Requirements:",
+     "- In lieu of a degree, four years of operations experience.",
+     "- Excel",
+     "- Process improvement",
+     "- Scheduling"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD6-01",
+    "kind": "degree_no_experience",
+    "facts": {
+     "education": {
+      "level": "bachelor",
+      "field": "Business Administration",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": true,
+      "thin": false
+     },
+     "note": "qualifying degree, no work history"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD6-01",
+      "lines": [
+       "Operations Analyst"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "B.S. Business Administration, Example State University, Aug 2018 - May 2022"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Excel, Process improvement, Scheduling"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Operations Analyst",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Excel",
+      "Process improvement",
+      "Scheduling"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "met",
+    "path": "degree"
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD6-02",
+   "job": {
+    "id": "AD6",
+    "title": "Operations Analyst",
+    "company": "Example Operations Analyst Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad6",
+    "description_lines": [
+     "Requirements:",
+     "- In lieu of a degree, four years of operations experience.",
+     "- Excel",
+     "- Process improvement",
+     "- Scheduling"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD6-02",
+    "kind": "experience_no_degree",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 72,
+      "complete": true,
+      "thin": false
+     },
+     "note": "comparable experience, high school diploma only"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD6-02",
+      "lines": [
+       "Operations Analyst"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Central High School, 2017"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Operations Analyst, Example Works, Jan 2020 - Dec 2025",
+       "- Improved scheduling processes with Excel models"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Excel, Process improvement, Scheduling"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Operations Analyst",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Excel",
+      "Process improvement",
+      "Scheduling"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "met",
+    "path": "experience"
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD6-03",
+   "job": {
+    "id": "AD6",
+    "title": "Operations Analyst",
+    "company": "Example Operations Analyst Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad6",
+    "description_lines": [
+     "Requirements:",
+     "- In lieu of a degree, four years of operations experience.",
+     "- Excel",
+     "- Process improvement",
+     "- Scheduling"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD6-03",
+    "kind": "both",
+    "facts": {
+     "education": {
+      "level": "bachelor",
+      "field": "Business Administration",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 72,
+      "complete": true,
+      "thin": false
+     },
+     "note": "degree and experience"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD6-03",
+      "lines": [
+       "Operations Analyst"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "B.S. Business Administration, Example State University, Aug 2018 - May 2022"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Operations Analyst, Example Works, Jan 2020 - Dec 2025",
+       "- Improved scheduling processes with Excel models"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Excel, Process improvement, Scheduling"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Operations Analyst",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Excel",
+      "Process improvement",
+      "Scheduling"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "met",
+    "path": "degree"
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD6-04",
+   "job": {
+    "id": "AD6",
+    "title": "Operations Analyst",
+    "company": "Example Operations Analyst Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad6",
+    "description_lines": [
+     "Requirements:",
+     "- In lieu of a degree, four years of operations experience.",
+     "- Excel",
+     "- Process improvement",
+     "- Scheduling"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD6-04",
+    "kind": "neither_complete",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 12,
+      "complete": true,
+      "thin": false
+     },
+     "note": "high school diploma and too little experience, all dates exact"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD6-04",
+      "lines": [
+       "Operations Analyst"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Central High School, 2017"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Operations Analyst, Example Works, Jan 2025 - Dec 2025",
+       "- Improved scheduling processes with Excel models"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Excel, Process improvement, Scheduling"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Operations Analyst",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Excel",
+      "Process improvement",
+      "Scheduling"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD6-05",
+   "job": {
+    "id": "AD6",
+    "title": "Operations Analyst",
+    "company": "Example Operations Analyst Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad6",
+    "description_lines": [
+     "Requirements:",
+     "- In lieu of a degree, four years of operations experience.",
+     "- Excel",
+     "- Process improvement",
+     "- Scheduling"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD6-05",
+    "kind": "incomplete_education",
+    "facts": {
+     "education": null,
+     "experience": {
+      "verified_months": 12,
+      "complete": true,
+      "thin": false
+     },
+     "note": "no education given; too little experience"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD6-05",
+      "lines": [
+       "Operations Analyst"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Operations Analyst, Example Works, Jan 2025 - Dec 2025",
+       "- Improved scheduling processes with Excel models"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Excel, Process improvement, Scheduling"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Operations Analyst",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Excel",
+      "Process improvement",
+      "Scheduling"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "needs_information",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD6-06",
+   "job": {
+    "id": "AD6",
+    "title": "Operations Analyst",
+    "company": "Example Operations Analyst Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad6",
+    "description_lines": [
+     "Requirements:",
+     "- In lieu of a degree, four years of operations experience.",
+     "- Excel",
+     "- Process improvement",
+     "- Scheduling"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD6-06",
+    "kind": "incomplete_employment",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": false,
+      "thin": false
+     },
+     "note": "roles with years only (no months)"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD6-06",
+      "lines": [
+       "Operations Analyst"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Central High School, 2017"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Operations Analyst, Example Works, 2019 - 2024",
+       "- Improved scheduling processes with Excel models"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Excel, Process improvement, Scheduling"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Operations Analyst",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Excel",
+      "Process improvement",
+      "Scheduling"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "needs_information",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD6-07",
+   "job": {
+    "id": "AD6",
+    "title": "Operations Analyst",
+    "company": "Example Operations Analyst Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad6",
+    "description_lines": [
+     "Requirements:",
+     "- In lieu of a degree, four years of operations experience.",
+     "- Excel",
+     "- Process improvement",
+     "- Scheduling"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD6-07",
+    "kind": "degree_in_progress",
+    "facts": {
+     "education": {
+      "level": "bachelor",
+      "field": "Business Administration",
+      "status": "in_progress"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": true,
+      "thin": false
+     },
+     "note": "degree in progress, no work history"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD6-07",
+      "lines": [
+       "Operations Analyst"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "B.S. Business Administration, Example State University, Aug 2024 - May 2027 (expected)"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Excel, Process improvement, Scheduling"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Operations Analyst",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Excel",
+      "Process improvement",
+      "Scheduling"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD6-08",
+   "job": {
+    "id": "AD6",
+    "title": "Operations Analyst",
+    "company": "Example Operations Analyst Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad6",
+    "description_lines": [
+     "Requirements:",
+     "- In lieu of a degree, four years of operations experience.",
+     "- Excel",
+     "- Process improvement",
+     "- Scheduling"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD6-08",
+    "kind": "different_discipline",
+    "facts": {
+     "education": {
+      "level": "bachelor",
+      "field": "Music",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": true,
+      "thin": false
+     },
+     "note": "degree in an unrelated field, no work history"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD6-08",
+      "lines": [
+       "Operations Analyst"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "B.S. Music, Example State University, Aug 2018 - May 2022"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Excel, Process improvement, Scheduling"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Operations Analyst",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Excel",
+      "Process improvement",
+      "Scheduling"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "met",
+    "path": "degree"
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD6-09",
+   "job": {
+    "id": "AD6",
+    "title": "Operations Analyst",
+    "company": "Example Operations Analyst Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad6",
+    "description_lines": [
+     "Requirements:",
+     "- In lieu of a degree, four years of operations experience.",
+     "- Excel",
+     "- Process improvement",
+     "- Scheduling"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD6-09",
+    "kind": "transferable",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": false,
+      "thin": false
+     },
+     "note": "a role in another area that used the posting's skills (transferable; the employer's call)"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD6-09",
+      "lines": [
+       "Operations Analyst"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Central High School, 2017"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Restaurant Shift Lead, Example Partners, Jan 2020 - Dec 2025",
+       "- Built Excel staff schedules and led process improvement for the kitchen"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Excel, Process improvement, Scheduling"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Operations Analyst",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Excel",
+      "Process improvement",
+      "Scheduling"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "needs_information",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AD6-10",
+   "job": {
+    "id": "AD6",
+    "title": "Operations Analyst",
+    "company": "Example Operations Analyst Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ad6",
+    "description_lines": [
+     "Requirements:",
+     "- In lieu of a degree, four years of operations experience.",
+     "- Excel",
+     "- Process improvement",
+     "- Scheduling"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AD6-10",
+    "kind": "insufficient_duration",
+    "facts": {
+     "education": {
+      "level": "bachelor",
+      "field": "Music",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 12,
+      "complete": true,
+      "thin": false
+     },
+     "note": "unrelated degree and too little verified experience"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AD6-10",
+      "lines": [
+       "Operations Analyst"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "B.S. Music, Example State University, Aug 2018 - May 2022"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Operations Analyst, Example Works, Jan 2025 - Dec 2025",
+       "- Improved scheduling processes with Excel models"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Excel, Process improvement, Scheduling"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Operations Analyst",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Excel",
+      "Process improvement",
+      "Scheduling"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "met",
+    "path": "degree"
+   },
+   "posting_structure": "alternative"
+  }
+ ]
+}

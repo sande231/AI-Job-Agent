@@ -1,0 +1,1501 @@
+{
+ "labels_version": "4d21.1",
+ "split": "heldout",
+ "policy": "ground_truth/phase4d21_qualification_policy.md",
+ "cases": [
+  {
+   "id": "QH001",
+   "area": "accounting",
+   "title": "Accounting Assistant",
+   "description": "Who we are: a regional organisation with a long record of community service.\nCandidates need either a B.S. in Accounting or five years of bookkeeping experience.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "either"
+   ]
+  },
+  {
+   "id": "QH002",
+   "area": "it",
+   "title": "IT Technician",
+   "description": "Who we are: a regional organisation with a long record of community service.\nApplicants without a degree may qualify with 4 years of IT experience.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "substitution"
+   ]
+  },
+  {
+   "id": "QH003",
+   "area": "operations",
+   "title": "Purchasing Agent",
+   "description": "Who we are: a regional organisation with a long record of community service.\nHold a bachelor's degree, or bring at least three years of comparable experience.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "verb_led"
+   ]
+  },
+  {
+   "id": "QH004",
+   "area": "health",
+   "title": "Medical Office Specialist",
+   "description": "Who we are: a regional organisation with a long record of community service.\nWe accept an associate's degree or 18 months of relevant experience.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 1.5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "months"
+   ]
+  },
+  {
+   "id": "QH005",
+   "area": "data",
+   "title": "Economic Analyst",
+   "description": "Who we are: a regional organisation with a long record of community service.\nYou have a degree in Economics or equivalent hands-on experience.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "experience": "equivalent"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "equivalent"
+   ]
+  },
+  {
+   "id": "QH006",
+   "area": "operations",
+   "title": "Facilities Coordinator",
+   "description": "Who we are: a regional organisation with a long record of community service.\nEquivalent experience will be considered instead of a degree.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "experience": "equivalent"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "equivalent",
+    "substitution"
+   ]
+  },
+  {
+   "id": "QH007",
+   "area": "finance",
+   "title": "Payroll Specialist",
+   "description": "Who we are: a regional organisation with a long record of community service.\n5 years of experience will be accepted instead of a bachelor's degree.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "substitution"
+   ]
+  },
+  {
+   "id": "QH008",
+   "area": "science",
+   "title": "Research Associate",
+   "description": "Who we are: a regional organisation with a long record of community service.\nEither a master's degree, or a bachelor's degree plus two years of research work.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      }
+     ],
+     [
+      {
+       "degree": "bachelor"
+      },
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "combined_path",
+    "either"
+   ]
+  },
+  {
+   "id": "QH009",
+   "area": "science",
+   "title": "Principal Investigator",
+   "description": "Who we are: a regional organisation with a long record of community service.\nA doctorate; alternatively, a master's degree and four years of industry experience.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "phd"
+      }
+     ],
+     [
+      {
+       "degree": "master"
+      },
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "alternatively",
+    "combined_path"
+   ]
+  },
+  {
+   "id": "QH010",
+   "area": "it",
+   "title": "Field Technician",
+   "description": "Who we are: a regional organisation with a long record of community service.\nA degree is expected for this role.\nThree years of hands-on work can replace the degree requirement.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "substitution"
+   ]
+  },
+  {
+   "id": "QH011",
+   "area": "engineering",
+   "title": "Electrical Technician",
+   "description": "Who we are: a regional organisation with a long record of community service.\nRequired: degree in Electrical Engineering OR 6 years of field experience.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 6
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "upper_or"
+   ]
+  },
+  {
+   "id": "QH012",
+   "area": "health",
+   "title": "Patient Care Coordinator",
+   "description": "Who we are: a regional organisation with a long record of community service.\nQualifications: Associate degree in Nursing, or two years of patient care experience.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "level_degree"
+   ]
+  },
+  {
+   "id": "QH013",
+   "area": "it",
+   "title": "Technical Support Analyst",
+   "description": "Who we are: a regional organisation with a long record of community service.\n4+ years in a technical support role, or a computer science degree.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "years": 4
+      }
+     ],
+     [
+      {
+       "degree": "any"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "years_first"
+   ]
+  },
+  {
+   "id": "QH014",
+   "area": "operations",
+   "title": "Operations Manager",
+   "description": "Who we are: a regional organisation with a long record of community service.\nAn MBA or 7 years of progressive management experience.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      }
+     ],
+     [
+      {
+       "years": 7
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "mba"
+   ]
+  },
+  {
+   "id": "QH015",
+   "area": "marketing",
+   "title": "Copywriter",
+   "description": "Who we are: a regional organisation with a long record of community service.\nA BA in Communications or three years writing for a newsroom.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "no_experience_word"
+   ]
+  },
+  {
+   "id": "QH016",
+   "area": "admin",
+   "title": "Executive Coordinator",
+   "description": "Who we are: a regional organisation with a long record of community service.\nPossess a four-year degree; four years of related work may be substituted for it.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "substitution"
+   ]
+  },
+  {
+   "id": "QH017",
+   "area": "admin",
+   "title": "Program Assistant",
+   "description": "Who we are: a regional organisation with a long record of community service.\nCollege degree OR equivalent combination of training and experience.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "experience": "combination"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "combination",
+    "upper_or"
+   ]
+  },
+  {
+   "id": "QH018",
+   "area": "data",
+   "title": "Quantitative Analyst",
+   "description": "Who we are: a regional organisation with a long record of community service.\nPaths to qualify: master's degree + 1 year of experience; bachelor's degree + 3 years of experience; or 6 years of experience.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      },
+      {
+       "years": 1
+      }
+     ],
+     [
+      {
+       "degree": "bachelor"
+      },
+      {
+       "years": 3
+      }
+     ],
+     [
+      {
+       "years": 6
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "combined_path",
+    "three_paths"
+   ]
+  },
+  {
+   "id": "QH019",
+   "area": "software",
+   "title": "Backend Developer",
+   "description": "Who we are: a regional organisation with a long record of community service.\nApplicants lacking a degree need 5 years of software experience.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "substitution"
+   ]
+  },
+  {
+   "id": "QH020",
+   "area": "support",
+   "title": "Service Desk Agent",
+   "description": "Who we are: a regional organisation with a long record of community service.\nNo degree? Two years of relevant experience also qualifies.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "question"
+   ]
+  },
+  {
+   "id": "QH021",
+   "area": "finance",
+   "title": "Treasury Analyst",
+   "description": "Who we are: a regional organisation with a long record of community service.\nA relevant degree (or 3 years' comparable experience) is required.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "parentheses"
+   ]
+  },
+  {
+   "id": "QH022",
+   "area": "software",
+   "title": "Application Developer",
+   "description": "Who we are: a regional organisation with a long record of community service.\nGraduates with a bachelor's degree or professionals with four years of experience are invited to apply.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "people_words"
+   ]
+  },
+  {
+   "id": "QH023",
+   "area": "it",
+   "title": "Systems Support Specialist",
+   "description": "Who we are: a regional organisation with a long record of community service.\nWe require a degree in IT; however, 3 years of help desk experience may be accepted in place of it.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "however",
+    "substitution"
+   ]
+  },
+  {
+   "id": "QH024",
+   "area": "it",
+   "title": "Infrastructure Technician",
+   "description": "Who we are: a regional organisation with a long record of community service.\nAssociate degree and 2 years of experience, or 4 years of experience.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      },
+      {
+       "years": 2
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "combined_path"
+   ]
+  },
+  {
+   "id": "QH025",
+   "area": "finance",
+   "title": "Payroll Accountant",
+   "description": "Who we are: a regional organisation with a long record of community service.\nYou must have a bachelor's degree and also three years of payroll experience.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years"
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QH026",
+   "area": "science",
+   "title": "Chemist",
+   "description": "Who we are: a regional organisation with a long record of community service.\nBoth a degree in Chemistry and 2 years of lab experience are required.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years"
+   },
+   "kinds": [
+    "both",
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QH027",
+   "area": "education",
+   "title": "Instructional Lead",
+   "description": "Who we are: a regional organisation with a long record of community service.\nA master's degree, plus at least 3 years of teaching experience.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years"
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QH028",
+   "area": "finance",
+   "title": "Internal Auditor",
+   "description": "Who we are: a regional organisation with a long record of community service.\nOn top of a bachelor's degree, you need 4 years of audit experience.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 4,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years"
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QH029",
+   "area": "science",
+   "title": "Field Researcher",
+   "description": "Who we are: a regional organisation with a long record of community service.\nWe look for a BS degree combined with 2 years of field work experience.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years"
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QH030",
+   "area": "operations",
+   "title": "Procurement Specialist",
+   "description": "Who we are: a regional organisation with a long record of community service.\nDegree required, and 5+ years of experience in procurement.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 5,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years"
+   },
+   "kinds": [
+    "cumulative",
+    "generic_degree"
+   ]
+  },
+  {
+   "id": "QH031",
+   "area": "operations",
+   "title": "Shift Supervisor",
+   "description": "Who we are: a regional organisation with a long record of community service.\nA bachelor's degree or equivalent qualification, as well as 3 years of supervisory experience.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years"
+   },
+   "kinds": [
+    "cumulative",
+    "education_choice"
+   ]
+  },
+  {
+   "id": "QH032",
+   "area": "science",
+   "title": "Lab Assistant",
+   "description": "Who we are: a regional organisation with a long record of community service.\nRequires an associate degree and some relevant experience.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": null
+   },
+   "kinds": [
+    "cumulative",
+    "no_years"
+   ]
+  },
+  {
+   "id": "QH033",
+   "area": "hr",
+   "title": "HR Specialist",
+   "description": "Who we are: a regional organisation with a long record of community service.\nBachelor's degree with a minimum of 2 years of experience in HR.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years"
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QH034",
+   "area": "media",
+   "title": "Staff Reporter",
+   "description": "Who we are: a regional organisation with a long record of community service.\nA degree in Journalism along with 1 year of reporting experience is required.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 1,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years"
+   },
+   "kinds": [
+    "cumulative",
+    "generic_degree"
+   ]
+  },
+  {
+   "id": "QH035",
+   "area": "it",
+   "title": "Systems Engineer",
+   "description": "Who we are: a regional organisation with a long record of community service.\nDegree and 3 years of experience or 6 years of experience.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "precedence",
+    "unclear"
+   ]
+  },
+  {
+   "id": "QH036",
+   "area": "it",
+   "title": "QA Engineer",
+   "description": "Who we are: a regional organisation with a long record of community service.\nBS and/or 4 years of experience in quality assurance.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "and_or",
+    "unclear"
+   ]
+  },
+  {
+   "id": "QH037",
+   "area": "admin",
+   "title": "Records Clerk",
+   "description": "Who we are: a regional organisation with a long record of community service.\nExperience may be substituted for education on a year-for-year basis.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "unclear",
+    "year_for_year"
+   ]
+  },
+  {
+   "id": "QH038",
+   "area": "it",
+   "title": "Computer Technician",
+   "description": "Who we are: a regional organisation with a long record of community service.\nAssociate's degree or 2 years experience and/or a technical certificate.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "and_or",
+    "unclear"
+   ]
+  },
+  {
+   "id": "QH039",
+   "area": "it",
+   "title": "Security Engineer",
+   "description": "Who we are: a regional organisation with a long record of community service.\nA degree, or relevant certifications and/or 3 years of experience.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "and_or",
+    "unclear"
+   ]
+  },
+  {
+   "id": "QH040",
+   "area": "data",
+   "title": "Reporting Assistant",
+   "description": "Who we are: a regional organisation with a long record of community service.\nHaving one year of Excel experience would be beneficial.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 1,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "QH041",
+   "area": "marketing",
+   "title": "Growth Marketer",
+   "description": "Who we are: a regional organisation with a long record of community service.\nBonus points for 2 years of startup experience.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 2,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "QH042",
+   "area": "nonprofit",
+   "title": "Grant Writer",
+   "description": "Who we are: a regional organisation with a long record of community service.\nIt would help to have 3 years of grant writing experience.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 3,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "QH043",
+   "area": "retail",
+   "title": "Customer Advisor",
+   "description": "Who we are: a regional organisation with a long record of community service.\nA year in a customer-facing role is a plus.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 1,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "a_year",
+    "preferred"
+   ]
+  },
+  {
+   "id": "QH044",
+   "area": "software",
+   "title": "QA Intern",
+   "description": "Who we are: a regional organisation with a long record of community service.\nPrior internship experience is welcome but not required.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "internship",
+    "preferred"
+   ]
+  },
+  {
+   "id": "QH045",
+   "area": "hospitality",
+   "title": "Host",
+   "description": "Who we are: a regional organisation with a long record of community service.\nSome experience is useful, though not required.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "optional",
+    "preferred"
+   ]
+  },
+  {
+   "id": "QH046",
+   "area": "software",
+   "title": "Frontend Developer",
+   "description": "Who we are: a regional organisation with a long record of community service.\nWe'd love to see 2+ years of React experience.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 2,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "QH047",
+   "area": "operations",
+   "title": "Logistics Planner",
+   "description": "Who we are: a regional organisation with a long record of community service.\nPreferred: 4 years of experience in logistics.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 4,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "QH048",
+   "area": "operations",
+   "title": "Team Assistant",
+   "description": "Who we are: a regional organisation with a long record of community service.\nThe average tenure on our team is 9 years.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "other_people"
+   ]
+  },
+  {
+   "id": "QH049",
+   "area": "sales",
+   "title": "Inside Sales Rep",
+   "description": "Who we are: a regional organisation with a long record of community service.\nWith 50 years in business, we know the region.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "organisation"
+   ]
+  },
+  {
+   "id": "QH050",
+   "area": "engineering",
+   "title": "Engineering Assistant",
+   "description": "Who we are: a regional organisation with a long record of community service.\nWork next to specialists who bring 20 years of experience.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "other_people"
+   ]
+  },
+  {
+   "id": "QH051",
+   "area": "marketing",
+   "title": "Brand Assistant",
+   "description": "Who we are: a regional organisation with a long record of community service.\nOur founders have 30 years of combined industry experience.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "other_people"
+   ]
+  },
+  {
+   "id": "QH052",
+   "area": "sales",
+   "title": "Territory Sales Rep",
+   "description": "Who we are: a regional organisation with a long record of community service.\nWe have been in operation for 12 years.\nYou need 3+ years of experience in sales.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years"
+   },
+   "kinds": [
+    "organisation",
+    "plain"
+   ]
+  },
+  {
+   "id": "QH053",
+   "area": "retail",
+   "title": "Assistant Store Manager",
+   "description": "Who we are: a regional organisation with a long record of community service.\nLearn from veterans with 15 years of experience; a degree or 2 years of retail experience is required.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "other_people"
+   ]
+  },
+  {
+   "id": "QH054",
+   "area": "it",
+   "title": "Cybersecurity Analyst",
+   "description": "Who we are: a regional organisation with a long record of community service.\nYou bring 4+ years of experience in cybersecurity.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 4,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": null
+   },
+   "kinds": [
+    "plain"
+   ]
+  },
+  {
+   "id": "QH055",
+   "area": "accounting",
+   "title": "Bookkeeping Specialist",
+   "description": "Who we are: a regional organisation with a long record of community service.\nMinimum of three years of bookkeeping experience.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": null
+   },
+   "kinds": [
+    "plain"
+   ]
+  },
+  {
+   "id": "QH056",
+   "area": "operations",
+   "title": "Warehouse Lead",
+   "description": "Who we are: a regional organisation with a long record of community service.\nWe need someone with at least 5 years of warehouse experience.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 5,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": null
+   },
+   "kinds": [
+    "plain"
+   ]
+  },
+  {
+   "id": "QH057",
+   "area": "admin",
+   "title": "Receptionist",
+   "description": "Who we are: a regional organisation with a long record of community service.\nRequired experience: 2 years.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": null
+   },
+   "kinds": [
+    "plain"
+   ]
+  },
+  {
+   "id": "QH058",
+   "area": "engineering",
+   "title": "Construction Manager",
+   "description": "Who we are: a regional organisation with a long record of community service.\nSeven or more years of experience in construction management.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 7,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": null
+   },
+   "kinds": [
+    "plain"
+   ]
+  },
+  {
+   "id": "QH059",
+   "area": "hospitality",
+   "title": "Hotel Supervisor",
+   "description": "Who we are: a regional organisation with a long record of community service.\nExperience required: 1-2 years in hospitality.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 1,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": null
+   },
+   "kinds": [
+    "plain",
+    "range"
+   ]
+  },
+  {
+   "id": "QH060",
+   "area": "legal",
+   "title": "Legal Assistant",
+   "description": "Who we are: a regional organisation with a long record of community service.\nCandidates must have worked at least 3 years as a paralegal.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": null
+   },
+   "kinds": [
+    "no_experience_word",
+    "plain"
+   ]
+  },
+  {
+   "id": "QH061",
+   "area": "software",
+   "title": "Engineering Manager",
+   "description": "Who we are: a regional organisation with a long record of community service.\nA minimum of 6 years' experience leading engineering teams.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 6,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": null
+   },
+   "kinds": [
+    "plain"
+   ]
+  },
+  {
+   "id": "QH062",
+   "area": "retail",
+   "title": "Stock Associate",
+   "description": "Who we are: a regional organisation with a long record of community service.\nPrevious experience is not needed.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "targeted": null
+   },
+   "kinds": [
+    "no_experience"
+   ]
+  },
+  {
+   "id": "QH063",
+   "area": "hospitality",
+   "title": "Kitchen Helper",
+   "description": "Who we are: a regional organisation with a long record of community service.\nTraining is provided; no background required.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "targeted": null
+   },
+   "kinds": [
+    "no_experience"
+   ]
+  },
+  {
+   "id": "QH064",
+   "area": "support",
+   "title": "Chat Support Trainee",
+   "description": "Who we are: a regional organisation with a long record of community service.\nZero experience? No problem.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "targeted": null
+   },
+   "kinds": [
+    "no_experience"
+   ]
+  }
+ ]
+}

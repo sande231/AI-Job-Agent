@@ -1,0 +1,5761 @@
+{
+ "labels_version": "4d21.1",
+ "split": "heldout",
+ "policy": "ground_truth/phase4d21_qualification_policy.md",
+ "cases": [
+  {
+   "id": "AH1-01",
+   "job": {
+    "id": "AH1",
+    "title": "Bookkeeper",
+    "company": "Example Bookkeeper Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah1",
+    "description_lines": [
+     "Qualifications:",
+     "- Candidates need either an associate degree in Accounting or two years of bookkeeping experience.",
+     "- Excel",
+     "- QuickBooks",
+     "- Payroll"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH1-01",
+    "kind": "degree_no_experience",
+    "facts": {
+     "education": {
+      "level": "associate",
+      "field": "Accounting",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": true,
+      "thin": false
+     },
+     "note": "qualifying degree, no work history"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH1-01",
+      "lines": [
+       "Bookkeeper"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "Associate of Science in Accounting, Example Community College, Sep 2017 - Jun 2021"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Excel, QuickBooks, Payroll"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Bookkeeper",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Excel",
+      "QuickBooks",
+      "Payroll"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "met",
+    "path": "degree"
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH1-02",
+   "job": {
+    "id": "AH1",
+    "title": "Bookkeeper",
+    "company": "Example Bookkeeper Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah1",
+    "description_lines": [
+     "Qualifications:",
+     "- Candidates need either an associate degree in Accounting or two years of bookkeeping experience.",
+     "- Excel",
+     "- QuickBooks",
+     "- Payroll"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH1-02",
+    "kind": "experience_no_degree",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 72,
+      "complete": true,
+      "thin": false
+     },
+     "note": "comparable experience, high school diploma only"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH1-02",
+      "lines": [
+       "Bookkeeper"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Valley High School, 2016"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Bookkeeper, Example Works, Mar 2019 - Feb 2025",
+       "- Ran payroll and reconciled QuickBooks accounts"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Excel, QuickBooks, Payroll"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Bookkeeper",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Excel",
+      "QuickBooks",
+      "Payroll"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "met",
+    "path": "experience"
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH1-03",
+   "job": {
+    "id": "AH1",
+    "title": "Bookkeeper",
+    "company": "Example Bookkeeper Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah1",
+    "description_lines": [
+     "Qualifications:",
+     "- Candidates need either an associate degree in Accounting or two years of bookkeeping experience.",
+     "- Excel",
+     "- QuickBooks",
+     "- Payroll"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH1-03",
+    "kind": "both",
+    "facts": {
+     "education": {
+      "level": "associate",
+      "field": "Accounting",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 72,
+      "complete": true,
+      "thin": false
+     },
+     "note": "degree and experience"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH1-03",
+      "lines": [
+       "Bookkeeper"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "Associate of Science in Accounting, Example Community College, Sep 2017 - Jun 2021"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Bookkeeper, Example Works, Mar 2019 - Feb 2025",
+       "- Ran payroll and reconciled QuickBooks accounts"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Excel, QuickBooks, Payroll"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Bookkeeper",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Excel",
+      "QuickBooks",
+      "Payroll"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "met",
+    "path": "degree"
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH1-04",
+   "job": {
+    "id": "AH1",
+    "title": "Bookkeeper",
+    "company": "Example Bookkeeper Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah1",
+    "description_lines": [
+     "Qualifications:",
+     "- Candidates need either an associate degree in Accounting or two years of bookkeeping experience.",
+     "- Excel",
+     "- QuickBooks",
+     "- Payroll"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH1-04",
+    "kind": "neither_complete",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 6,
+      "complete": true,
+      "thin": false
+     },
+     "note": "high school diploma and too little experience, all dates exact"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH1-04",
+      "lines": [
+       "Bookkeeper"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Valley High School, 2016"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Bookkeeper, Example Works, Jul 2025 - Dec 2025",
+       "- Ran payroll and reconciled QuickBooks accounts"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Excel, QuickBooks, Payroll"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Bookkeeper",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Excel",
+      "QuickBooks",
+      "Payroll"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH1-05",
+   "job": {
+    "id": "AH1",
+    "title": "Bookkeeper",
+    "company": "Example Bookkeeper Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah1",
+    "description_lines": [
+     "Qualifications:",
+     "- Candidates need either an associate degree in Accounting or two years of bookkeeping experience.",
+     "- Excel",
+     "- QuickBooks",
+     "- Payroll"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH1-05",
+    "kind": "incomplete_education",
+    "facts": {
+     "education": null,
+     "experience": {
+      "verified_months": 6,
+      "complete": true,
+      "thin": false
+     },
+     "note": "no education given; too little experience"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH1-05",
+      "lines": [
+       "Bookkeeper"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Bookkeeper, Example Works, Jul 2025 - Dec 2025",
+       "- Ran payroll and reconciled QuickBooks accounts"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Excel, QuickBooks, Payroll"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Bookkeeper",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Excel",
+      "QuickBooks",
+      "Payroll"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "needs_information",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH1-06",
+   "job": {
+    "id": "AH1",
+    "title": "Bookkeeper",
+    "company": "Example Bookkeeper Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah1",
+    "description_lines": [
+     "Qualifications:",
+     "- Candidates need either an associate degree in Accounting or two years of bookkeeping experience.",
+     "- Excel",
+     "- QuickBooks",
+     "- Payroll"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH1-06",
+    "kind": "incomplete_employment",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": false,
+      "thin": false
+     },
+     "note": "roles with years only (no months)"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH1-06",
+      "lines": [
+       "Bookkeeper"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Valley High School, 2016"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Bookkeeper, Example Works, 2018 - 2025",
+       "- Ran payroll and reconciled QuickBooks accounts"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Excel, QuickBooks, Payroll"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Bookkeeper",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Excel",
+      "QuickBooks",
+      "Payroll"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "needs_information",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH1-07",
+   "job": {
+    "id": "AH1",
+    "title": "Bookkeeper",
+    "company": "Example Bookkeeper Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah1",
+    "description_lines": [
+     "Qualifications:",
+     "- Candidates need either an associate degree in Accounting or two years of bookkeeping experience.",
+     "- Excel",
+     "- QuickBooks",
+     "- Payroll"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH1-07",
+    "kind": "degree_in_progress",
+    "facts": {
+     "education": {
+      "level": "associate",
+      "field": "Accounting",
+      "status": "in_progress"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": true,
+      "thin": false
+     },
+     "note": "degree in progress, no work history"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH1-07",
+      "lines": [
+       "Bookkeeper"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "Associate of Science in Accounting, Example Community College, Sep 2025 - Jun 2028 (expected)"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Excel, QuickBooks, Payroll"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Bookkeeper",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Excel",
+      "QuickBooks",
+      "Payroll"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH1-08",
+   "job": {
+    "id": "AH1",
+    "title": "Bookkeeper",
+    "company": "Example Bookkeeper Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah1",
+    "description_lines": [
+     "Qualifications:",
+     "- Candidates need either an associate degree in Accounting or two years of bookkeeping experience.",
+     "- Excel",
+     "- QuickBooks",
+     "- Payroll"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH1-08",
+    "kind": "different_discipline",
+    "facts": {
+     "education": {
+      "level": "associate",
+      "field": "Dance",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": true,
+      "thin": false
+     },
+     "note": "degree in an unrelated field, no work history"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH1-08",
+      "lines": [
+       "Bookkeeper"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "Associate of Science in Dance, Example Community College, Sep 2017 - Jun 2021"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Excel, QuickBooks, Payroll"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Bookkeeper",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Excel",
+      "QuickBooks",
+      "Payroll"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH1-09",
+   "job": {
+    "id": "AH1",
+    "title": "Bookkeeper",
+    "company": "Example Bookkeeper Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah1",
+    "description_lines": [
+     "Qualifications:",
+     "- Candidates need either an associate degree in Accounting or two years of bookkeeping experience.",
+     "- Excel",
+     "- QuickBooks",
+     "- Payroll"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH1-09",
+    "kind": "transferable",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": false,
+      "thin": false
+     },
+     "note": "a role in another area that used the posting's skills (transferable; the employer's call)"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH1-09",
+      "lines": [
+       "Bookkeeper"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Valley High School, 2016"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Front Desk Clerk, Example Partners, Mar 2019 - Feb 2025",
+       "- Processed payroll in QuickBooks and kept Excel cash logs"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Excel, QuickBooks, Payroll"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Bookkeeper",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Excel",
+      "QuickBooks",
+      "Payroll"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "needs_information",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH1-10",
+   "job": {
+    "id": "AH1",
+    "title": "Bookkeeper",
+    "company": "Example Bookkeeper Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah1",
+    "description_lines": [
+     "Qualifications:",
+     "- Candidates need either an associate degree in Accounting or two years of bookkeeping experience.",
+     "- Excel",
+     "- QuickBooks",
+     "- Payroll"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH1-10",
+    "kind": "insufficient_duration",
+    "facts": {
+     "education": {
+      "level": "associate",
+      "field": "Dance",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 6,
+      "complete": true,
+      "thin": false
+     },
+     "note": "unrelated degree and too little verified experience"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH1-10",
+      "lines": [
+       "Bookkeeper"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "Associate of Science in Dance, Example Community College, Sep 2017 - Jun 2021"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Bookkeeper, Example Works, Jul 2025 - Dec 2025",
+       "- Ran payroll and reconciled QuickBooks accounts"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Excel, QuickBooks, Payroll"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Bookkeeper",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Excel",
+      "QuickBooks",
+      "Payroll"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH2-01",
+   "job": {
+    "id": "AH2",
+    "title": "Network Technician",
+    "company": "Example Network Technician Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah2",
+    "description_lines": [
+     "Qualifications:",
+     "- Applicants without a degree may qualify with 3 years of network support experience.",
+     "- Networking",
+     "- Cisco",
+     "- Windows"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH2-01",
+    "kind": "degree_no_experience",
+    "facts": {
+     "education": {
+      "level": "associate",
+      "field": "Information Technology",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": true,
+      "thin": false
+     },
+     "note": "qualifying degree, no work history"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH2-01",
+      "lines": [
+       "Network Technician"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "Associate of Science in Information Technology, Example Community College, Sep 2017 - Jun 2021"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Networking, Cisco, Windows"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Network Technician",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Networking",
+      "Cisco",
+      "Windows"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "met",
+    "path": "degree"
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH2-02",
+   "job": {
+    "id": "AH2",
+    "title": "Network Technician",
+    "company": "Example Network Technician Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah2",
+    "description_lines": [
+     "Qualifications:",
+     "- Applicants without a degree may qualify with 3 years of network support experience.",
+     "- Networking",
+     "- Cisco",
+     "- Windows"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH2-02",
+    "kind": "experience_no_degree",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 72,
+      "complete": true,
+      "thin": false
+     },
+     "note": "comparable experience, high school diploma only"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH2-02",
+      "lines": [
+       "Network Technician"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Valley High School, 2016"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Network Technician, Example Works, Mar 2019 - Feb 2025",
+       "- Configured Cisco switches and Windows networking"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Networking, Cisco, Windows"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Network Technician",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Networking",
+      "Cisco",
+      "Windows"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "met",
+    "path": "experience"
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH2-03",
+   "job": {
+    "id": "AH2",
+    "title": "Network Technician",
+    "company": "Example Network Technician Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah2",
+    "description_lines": [
+     "Qualifications:",
+     "- Applicants without a degree may qualify with 3 years of network support experience.",
+     "- Networking",
+     "- Cisco",
+     "- Windows"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH2-03",
+    "kind": "both",
+    "facts": {
+     "education": {
+      "level": "associate",
+      "field": "Information Technology",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 72,
+      "complete": true,
+      "thin": false
+     },
+     "note": "degree and experience"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH2-03",
+      "lines": [
+       "Network Technician"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "Associate of Science in Information Technology, Example Community College, Sep 2017 - Jun 2021"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Network Technician, Example Works, Mar 2019 - Feb 2025",
+       "- Configured Cisco switches and Windows networking"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Networking, Cisco, Windows"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Network Technician",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Networking",
+      "Cisco",
+      "Windows"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "met",
+    "path": "degree"
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH2-04",
+   "job": {
+    "id": "AH2",
+    "title": "Network Technician",
+    "company": "Example Network Technician Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah2",
+    "description_lines": [
+     "Qualifications:",
+     "- Applicants without a degree may qualify with 3 years of network support experience.",
+     "- Networking",
+     "- Cisco",
+     "- Windows"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH2-04",
+    "kind": "neither_complete",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 6,
+      "complete": true,
+      "thin": false
+     },
+     "note": "high school diploma and too little experience, all dates exact"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH2-04",
+      "lines": [
+       "Network Technician"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Valley High School, 2016"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Network Technician, Example Works, Jul 2025 - Dec 2025",
+       "- Configured Cisco switches and Windows networking"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Networking, Cisco, Windows"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Network Technician",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Networking",
+      "Cisco",
+      "Windows"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH2-05",
+   "job": {
+    "id": "AH2",
+    "title": "Network Technician",
+    "company": "Example Network Technician Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah2",
+    "description_lines": [
+     "Qualifications:",
+     "- Applicants without a degree may qualify with 3 years of network support experience.",
+     "- Networking",
+     "- Cisco",
+     "- Windows"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH2-05",
+    "kind": "incomplete_education",
+    "facts": {
+     "education": null,
+     "experience": {
+      "verified_months": 6,
+      "complete": true,
+      "thin": false
+     },
+     "note": "no education given; too little experience"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH2-05",
+      "lines": [
+       "Network Technician"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Network Technician, Example Works, Jul 2025 - Dec 2025",
+       "- Configured Cisco switches and Windows networking"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Networking, Cisco, Windows"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Network Technician",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Networking",
+      "Cisco",
+      "Windows"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "needs_information",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH2-06",
+   "job": {
+    "id": "AH2",
+    "title": "Network Technician",
+    "company": "Example Network Technician Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah2",
+    "description_lines": [
+     "Qualifications:",
+     "- Applicants without a degree may qualify with 3 years of network support experience.",
+     "- Networking",
+     "- Cisco",
+     "- Windows"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH2-06",
+    "kind": "incomplete_employment",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": false,
+      "thin": false
+     },
+     "note": "roles with years only (no months)"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH2-06",
+      "lines": [
+       "Network Technician"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Valley High School, 2016"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Network Technician, Example Works, 2018 - 2025",
+       "- Configured Cisco switches and Windows networking"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Networking, Cisco, Windows"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Network Technician",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Networking",
+      "Cisco",
+      "Windows"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "needs_information",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH2-07",
+   "job": {
+    "id": "AH2",
+    "title": "Network Technician",
+    "company": "Example Network Technician Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah2",
+    "description_lines": [
+     "Qualifications:",
+     "- Applicants without a degree may qualify with 3 years of network support experience.",
+     "- Networking",
+     "- Cisco",
+     "- Windows"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH2-07",
+    "kind": "degree_in_progress",
+    "facts": {
+     "education": {
+      "level": "associate",
+      "field": "Information Technology",
+      "status": "in_progress"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": true,
+      "thin": false
+     },
+     "note": "degree in progress, no work history"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH2-07",
+      "lines": [
+       "Network Technician"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "Associate of Science in Information Technology, Example Community College, Sep 2025 - Jun 2028 (expected)"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Networking, Cisco, Windows"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Network Technician",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Networking",
+      "Cisco",
+      "Windows"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH2-08",
+   "job": {
+    "id": "AH2",
+    "title": "Network Technician",
+    "company": "Example Network Technician Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah2",
+    "description_lines": [
+     "Qualifications:",
+     "- Applicants without a degree may qualify with 3 years of network support experience.",
+     "- Networking",
+     "- Cisco",
+     "- Windows"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH2-08",
+    "kind": "different_discipline",
+    "facts": {
+     "education": {
+      "level": "associate",
+      "field": "Philosophy",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": true,
+      "thin": false
+     },
+     "note": "degree in an unrelated field, no work history"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH2-08",
+      "lines": [
+       "Network Technician"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "Associate of Science in Philosophy, Example Community College, Sep 2017 - Jun 2021"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Networking, Cisco, Windows"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Network Technician",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Networking",
+      "Cisco",
+      "Windows"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "met",
+    "path": "degree"
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH2-09",
+   "job": {
+    "id": "AH2",
+    "title": "Network Technician",
+    "company": "Example Network Technician Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah2",
+    "description_lines": [
+     "Qualifications:",
+     "- Applicants without a degree may qualify with 3 years of network support experience.",
+     "- Networking",
+     "- Cisco",
+     "- Windows"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH2-09",
+    "kind": "transferable",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": false,
+      "thin": false
+     },
+     "note": "a role in another area that used the posting's skills (transferable; the employer's call)"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH2-09",
+      "lines": [
+       "Network Technician"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Valley High School, 2016"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Warehouse Associate, Example Partners, Mar 2019 - Feb 2025",
+       "- Set up Cisco networking and Windows scanners for the warehouse"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Networking, Cisco, Windows"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Network Technician",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Networking",
+      "Cisco",
+      "Windows"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "needs_information",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH2-10",
+   "job": {
+    "id": "AH2",
+    "title": "Network Technician",
+    "company": "Example Network Technician Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah2",
+    "description_lines": [
+     "Qualifications:",
+     "- Applicants without a degree may qualify with 3 years of network support experience.",
+     "- Networking",
+     "- Cisco",
+     "- Windows"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH2-10",
+    "kind": "insufficient_duration",
+    "facts": {
+     "education": {
+      "level": "associate",
+      "field": "Philosophy",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 6,
+      "complete": true,
+      "thin": false
+     },
+     "note": "unrelated degree and too little verified experience"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH2-10",
+      "lines": [
+       "Network Technician"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "Associate of Science in Philosophy, Example Community College, Sep 2017 - Jun 2021"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Network Technician, Example Works, Jul 2025 - Dec 2025",
+       "- Configured Cisco switches and Windows networking"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Networking, Cisco, Windows"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Network Technician",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Networking",
+      "Cisco",
+      "Windows"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "met",
+    "path": "degree"
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH3-01",
+   "job": {
+    "id": "AH3",
+    "title": "Financial Analyst",
+    "company": "Example Financial Analyst Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah3",
+    "description_lines": [
+     "Qualifications:",
+     "- A bachelor's degree in Finance and 2 years of financial analysis experience are both required.",
+     "- Excel",
+     "- Financial modeling",
+     "- SQL"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH3-01",
+    "kind": "degree_no_experience",
+    "facts": {
+     "education": {
+      "level": "bachelor",
+      "field": "Finance",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": true,
+      "thin": false
+     },
+     "note": "qualifying degree, no work history"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH3-01",
+      "lines": [
+       "Financial Analyst"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "B.S. Finance, Example State University, Sep 2017 - Jun 2021"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Excel, Financial modeling, SQL"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Financial Analyst",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Excel",
+      "Financial modeling",
+      "SQL"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "cumulative"
+  },
+  {
+   "id": "AH3-02",
+   "job": {
+    "id": "AH3",
+    "title": "Financial Analyst",
+    "company": "Example Financial Analyst Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah3",
+    "description_lines": [
+     "Qualifications:",
+     "- A bachelor's degree in Finance and 2 years of financial analysis experience are both required.",
+     "- Excel",
+     "- Financial modeling",
+     "- SQL"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH3-02",
+    "kind": "experience_no_degree",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 72,
+      "complete": true,
+      "thin": false
+     },
+     "note": "comparable experience, high school diploma only"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH3-02",
+      "lines": [
+       "Financial Analyst"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Valley High School, 2016"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Financial Analyst, Example Works, Mar 2019 - Feb 2025",
+       "- Built financial models in Excel"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Excel, Financial modeling, SQL"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Financial Analyst",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Excel",
+      "Financial modeling",
+      "SQL"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "cumulative"
+  },
+  {
+   "id": "AH3-03",
+   "job": {
+    "id": "AH3",
+    "title": "Financial Analyst",
+    "company": "Example Financial Analyst Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah3",
+    "description_lines": [
+     "Qualifications:",
+     "- A bachelor's degree in Finance and 2 years of financial analysis experience are both required.",
+     "- Excel",
+     "- Financial modeling",
+     "- SQL"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH3-03",
+    "kind": "both",
+    "facts": {
+     "education": {
+      "level": "bachelor",
+      "field": "Finance",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 72,
+      "complete": true,
+      "thin": false
+     },
+     "note": "degree and experience"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH3-03",
+      "lines": [
+       "Financial Analyst"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "B.S. Finance, Example State University, Sep 2017 - Jun 2021"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Financial Analyst, Example Works, Mar 2019 - Feb 2025",
+       "- Built financial models in Excel"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Excel, Financial modeling, SQL"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Financial Analyst",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Excel",
+      "Financial modeling",
+      "SQL"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "met",
+    "path": null
+   },
+   "posting_structure": "cumulative"
+  },
+  {
+   "id": "AH3-04",
+   "job": {
+    "id": "AH3",
+    "title": "Financial Analyst",
+    "company": "Example Financial Analyst Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah3",
+    "description_lines": [
+     "Qualifications:",
+     "- A bachelor's degree in Finance and 2 years of financial analysis experience are both required.",
+     "- Excel",
+     "- Financial modeling",
+     "- SQL"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH3-04",
+    "kind": "neither_complete",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 6,
+      "complete": true,
+      "thin": false
+     },
+     "note": "high school diploma and too little experience, all dates exact"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH3-04",
+      "lines": [
+       "Financial Analyst"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Valley High School, 2016"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Financial Analyst, Example Works, Jul 2025 - Dec 2025",
+       "- Built financial models in Excel"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Excel, Financial modeling, SQL"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Financial Analyst",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Excel",
+      "Financial modeling",
+      "SQL"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "cumulative"
+  },
+  {
+   "id": "AH3-05",
+   "job": {
+    "id": "AH3",
+    "title": "Financial Analyst",
+    "company": "Example Financial Analyst Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah3",
+    "description_lines": [
+     "Qualifications:",
+     "- A bachelor's degree in Finance and 2 years of financial analysis experience are both required.",
+     "- Excel",
+     "- Financial modeling",
+     "- SQL"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH3-05",
+    "kind": "incomplete_education",
+    "facts": {
+     "education": null,
+     "experience": {
+      "verified_months": 6,
+      "complete": true,
+      "thin": false
+     },
+     "note": "no education given; too little experience"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH3-05",
+      "lines": [
+       "Financial Analyst"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Financial Analyst, Example Works, Jul 2025 - Dec 2025",
+       "- Built financial models in Excel"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Excel, Financial modeling, SQL"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Financial Analyst",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Excel",
+      "Financial modeling",
+      "SQL"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "cumulative"
+  },
+  {
+   "id": "AH3-06",
+   "job": {
+    "id": "AH3",
+    "title": "Financial Analyst",
+    "company": "Example Financial Analyst Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah3",
+    "description_lines": [
+     "Qualifications:",
+     "- A bachelor's degree in Finance and 2 years of financial analysis experience are both required.",
+     "- Excel",
+     "- Financial modeling",
+     "- SQL"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH3-06",
+    "kind": "incomplete_employment",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": false,
+      "thin": false
+     },
+     "note": "roles with years only (no months)"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH3-06",
+      "lines": [
+       "Financial Analyst"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Valley High School, 2016"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Financial Analyst, Example Works, 2018 - 2025",
+       "- Built financial models in Excel"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Excel, Financial modeling, SQL"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Financial Analyst",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Excel",
+      "Financial modeling",
+      "SQL"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "cumulative"
+  },
+  {
+   "id": "AH3-07",
+   "job": {
+    "id": "AH3",
+    "title": "Financial Analyst",
+    "company": "Example Financial Analyst Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah3",
+    "description_lines": [
+     "Qualifications:",
+     "- A bachelor's degree in Finance and 2 years of financial analysis experience are both required.",
+     "- Excel",
+     "- Financial modeling",
+     "- SQL"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH3-07",
+    "kind": "degree_in_progress",
+    "facts": {
+     "education": {
+      "level": "bachelor",
+      "field": "Finance",
+      "status": "in_progress"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": true,
+      "thin": false
+     },
+     "note": "degree in progress, no work history"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH3-07",
+      "lines": [
+       "Financial Analyst"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "B.S. Finance, Example State University, Sep 2025 - Jun 2028 (expected)"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Excel, Financial modeling, SQL"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Financial Analyst",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Excel",
+      "Financial modeling",
+      "SQL"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "cumulative"
+  },
+  {
+   "id": "AH3-08",
+   "job": {
+    "id": "AH3",
+    "title": "Financial Analyst",
+    "company": "Example Financial Analyst Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah3",
+    "description_lines": [
+     "Qualifications:",
+     "- A bachelor's degree in Finance and 2 years of financial analysis experience are both required.",
+     "- Excel",
+     "- Financial modeling",
+     "- SQL"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH3-08",
+    "kind": "different_discipline",
+    "facts": {
+     "education": {
+      "level": "bachelor",
+      "field": "Sculpture",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": true,
+      "thin": false
+     },
+     "note": "degree in an unrelated field, no work history"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH3-08",
+      "lines": [
+       "Financial Analyst"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "B.S. Sculpture, Example State University, Sep 2017 - Jun 2021"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Excel, Financial modeling, SQL"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Financial Analyst",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Excel",
+      "Financial modeling",
+      "SQL"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "cumulative"
+  },
+  {
+   "id": "AH3-09",
+   "job": {
+    "id": "AH3",
+    "title": "Financial Analyst",
+    "company": "Example Financial Analyst Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah3",
+    "description_lines": [
+     "Qualifications:",
+     "- A bachelor's degree in Finance and 2 years of financial analysis experience are both required.",
+     "- Excel",
+     "- Financial modeling",
+     "- SQL"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH3-09",
+    "kind": "transferable",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": false,
+      "thin": false
+     },
+     "note": "a role in another area that used the posting's skills (transferable; the employer's call)"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH3-09",
+      "lines": [
+       "Financial Analyst"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Valley High School, 2016"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Operations Coordinator, Example Partners, Mar 2019 - Feb 2025",
+       "- Built Excel financial models and SQL cost reports"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Excel, Financial modeling, SQL"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Financial Analyst",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Excel",
+      "Financial modeling",
+      "SQL"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "cumulative"
+  },
+  {
+   "id": "AH3-10",
+   "job": {
+    "id": "AH3",
+    "title": "Financial Analyst",
+    "company": "Example Financial Analyst Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah3",
+    "description_lines": [
+     "Qualifications:",
+     "- A bachelor's degree in Finance and 2 years of financial analysis experience are both required.",
+     "- Excel",
+     "- Financial modeling",
+     "- SQL"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH3-10",
+    "kind": "insufficient_duration",
+    "facts": {
+     "education": {
+      "level": "bachelor",
+      "field": "Sculpture",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 6,
+      "complete": true,
+      "thin": false
+     },
+     "note": "unrelated degree and too little verified experience"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH3-10",
+      "lines": [
+       "Financial Analyst"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "B.S. Sculpture, Example State University, Sep 2017 - Jun 2021"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Financial Analyst, Example Works, Jul 2025 - Dec 2025",
+       "- Built financial models in Excel"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Excel, Financial modeling, SQL"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Financial Analyst",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Excel",
+      "Financial modeling",
+      "SQL"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "cumulative"
+  },
+  {
+   "id": "AH4-01",
+   "job": {
+    "id": "AH4",
+    "title": "Data Engineer",
+    "company": "Example Data Engineer Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah4",
+    "description_lines": [
+     "Qualifications:",
+     "- Either a master's degree in Data Science, or a bachelor's degree in Data Science plus 2 years of data engineering experience.",
+     "- Python",
+     "- SQL",
+     "- Airflow"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH4-01",
+    "kind": "degree_no_experience",
+    "facts": {
+     "education": {
+      "level": "master",
+      "field": "Data Science",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": true,
+      "thin": false
+     },
+     "note": "qualifying degree, no work history"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH4-01",
+      "lines": [
+       "Data Engineer"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "M.S. Data Science, Example State University, Sep 2017 - Jun 2021"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Python, SQL, Airflow"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Data Engineer",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Python",
+      "SQL",
+      "Airflow"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "met",
+    "path": "degree"
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH4-02",
+   "job": {
+    "id": "AH4",
+    "title": "Data Engineer",
+    "company": "Example Data Engineer Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah4",
+    "description_lines": [
+     "Qualifications:",
+     "- Either a master's degree in Data Science, or a bachelor's degree in Data Science plus 2 years of data engineering experience.",
+     "- Python",
+     "- SQL",
+     "- Airflow"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH4-02",
+    "kind": "experience_no_degree",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 72,
+      "complete": true,
+      "thin": false
+     },
+     "note": "comparable experience, high school diploma only"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH4-02",
+      "lines": [
+       "Data Engineer"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Valley High School, 2016"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Data Engineer, Example Works, Mar 2019 - Feb 2025",
+       "- Built Airflow pipelines in Python and SQL"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Python, SQL, Airflow"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Data Engineer",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Python",
+      "SQL",
+      "Airflow"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH4-03",
+   "job": {
+    "id": "AH4",
+    "title": "Data Engineer",
+    "company": "Example Data Engineer Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah4",
+    "description_lines": [
+     "Qualifications:",
+     "- Either a master's degree in Data Science, or a bachelor's degree in Data Science plus 2 years of data engineering experience.",
+     "- Python",
+     "- SQL",
+     "- Airflow"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH4-03",
+    "kind": "both",
+    "facts": {
+     "education": {
+      "level": "master",
+      "field": "Data Science",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 72,
+      "complete": true,
+      "thin": false
+     },
+     "note": "degree and experience"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH4-03",
+      "lines": [
+       "Data Engineer"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "M.S. Data Science, Example State University, Sep 2017 - Jun 2021"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Data Engineer, Example Works, Mar 2019 - Feb 2025",
+       "- Built Airflow pipelines in Python and SQL"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Python, SQL, Airflow"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Data Engineer",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Python",
+      "SQL",
+      "Airflow"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "met",
+    "path": "degree"
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH4-04",
+   "job": {
+    "id": "AH4",
+    "title": "Data Engineer",
+    "company": "Example Data Engineer Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah4",
+    "description_lines": [
+     "Qualifications:",
+     "- Either a master's degree in Data Science, or a bachelor's degree in Data Science plus 2 years of data engineering experience.",
+     "- Python",
+     "- SQL",
+     "- Airflow"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH4-04",
+    "kind": "neither_complete",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 6,
+      "complete": true,
+      "thin": false
+     },
+     "note": "high school diploma and too little experience, all dates exact"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH4-04",
+      "lines": [
+       "Data Engineer"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Valley High School, 2016"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Data Engineer, Example Works, Jul 2025 - Dec 2025",
+       "- Built Airflow pipelines in Python and SQL"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Python, SQL, Airflow"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Data Engineer",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Python",
+      "SQL",
+      "Airflow"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH4-05",
+   "job": {
+    "id": "AH4",
+    "title": "Data Engineer",
+    "company": "Example Data Engineer Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah4",
+    "description_lines": [
+     "Qualifications:",
+     "- Either a master's degree in Data Science, or a bachelor's degree in Data Science plus 2 years of data engineering experience.",
+     "- Python",
+     "- SQL",
+     "- Airflow"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH4-05",
+    "kind": "incomplete_education",
+    "facts": {
+     "education": null,
+     "experience": {
+      "verified_months": 6,
+      "complete": true,
+      "thin": false
+     },
+     "note": "no education given; too little experience"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH4-05",
+      "lines": [
+       "Data Engineer"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Data Engineer, Example Works, Jul 2025 - Dec 2025",
+       "- Built Airflow pipelines in Python and SQL"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Python, SQL, Airflow"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Data Engineer",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Python",
+      "SQL",
+      "Airflow"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "needs_information",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH4-06",
+   "job": {
+    "id": "AH4",
+    "title": "Data Engineer",
+    "company": "Example Data Engineer Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah4",
+    "description_lines": [
+     "Qualifications:",
+     "- Either a master's degree in Data Science, or a bachelor's degree in Data Science plus 2 years of data engineering experience.",
+     "- Python",
+     "- SQL",
+     "- Airflow"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH4-06",
+    "kind": "incomplete_employment",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": false,
+      "thin": false
+     },
+     "note": "roles with years only (no months)"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH4-06",
+      "lines": [
+       "Data Engineer"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Valley High School, 2016"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Data Engineer, Example Works, 2018 - 2025",
+       "- Built Airflow pipelines in Python and SQL"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Python, SQL, Airflow"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Data Engineer",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Python",
+      "SQL",
+      "Airflow"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH4-07",
+   "job": {
+    "id": "AH4",
+    "title": "Data Engineer",
+    "company": "Example Data Engineer Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah4",
+    "description_lines": [
+     "Qualifications:",
+     "- Either a master's degree in Data Science, or a bachelor's degree in Data Science plus 2 years of data engineering experience.",
+     "- Python",
+     "- SQL",
+     "- Airflow"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH4-07",
+    "kind": "degree_in_progress",
+    "facts": {
+     "education": {
+      "level": "master",
+      "field": "Data Science",
+      "status": "in_progress"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": true,
+      "thin": false
+     },
+     "note": "degree in progress, no work history"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH4-07",
+      "lines": [
+       "Data Engineer"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "M.S. Data Science, Example State University, Sep 2025 - Jun 2028 (expected)"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Python, SQL, Airflow"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Data Engineer",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Python",
+      "SQL",
+      "Airflow"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH4-08",
+   "job": {
+    "id": "AH4",
+    "title": "Data Engineer",
+    "company": "Example Data Engineer Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah4",
+    "description_lines": [
+     "Qualifications:",
+     "- Either a master's degree in Data Science, or a bachelor's degree in Data Science plus 2 years of data engineering experience.",
+     "- Python",
+     "- SQL",
+     "- Airflow"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH4-08",
+    "kind": "different_discipline",
+    "facts": {
+     "education": {
+      "level": "master",
+      "field": "Literature",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": true,
+      "thin": false
+     },
+     "note": "degree in an unrelated field, no work history"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH4-08",
+      "lines": [
+       "Data Engineer"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "M.S. Literature, Example State University, Sep 2017 - Jun 2021"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Python, SQL, Airflow"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Data Engineer",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Python",
+      "SQL",
+      "Airflow"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH4-09",
+   "job": {
+    "id": "AH4",
+    "title": "Data Engineer",
+    "company": "Example Data Engineer Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah4",
+    "description_lines": [
+     "Qualifications:",
+     "- Either a master's degree in Data Science, or a bachelor's degree in Data Science plus 2 years of data engineering experience.",
+     "- Python",
+     "- SQL",
+     "- Airflow"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH4-09",
+    "kind": "transferable",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": false,
+      "thin": false
+     },
+     "note": "a role in another area that used the posting's skills (transferable; the employer's call)"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH4-09",
+      "lines": [
+       "Data Engineer"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Valley High School, 2016"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Research Assistant, Example Partners, Mar 2019 - Feb 2025",
+       "- Wrote Python and SQL pipelines in Airflow for a lab"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Python, SQL, Airflow"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Data Engineer",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Python",
+      "SQL",
+      "Airflow"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH4-10",
+   "job": {
+    "id": "AH4",
+    "title": "Data Engineer",
+    "company": "Example Data Engineer Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah4",
+    "description_lines": [
+     "Qualifications:",
+     "- Either a master's degree in Data Science, or a bachelor's degree in Data Science plus 2 years of data engineering experience.",
+     "- Python",
+     "- SQL",
+     "- Airflow"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH4-10",
+    "kind": "insufficient_duration",
+    "facts": {
+     "education": {
+      "level": "master",
+      "field": "Literature",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 6,
+      "complete": true,
+      "thin": false
+     },
+     "note": "unrelated degree and too little verified experience"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH4-10",
+      "lines": [
+       "Data Engineer"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "M.S. Literature, Example State University, Sep 2017 - Jun 2021"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Data Engineer, Example Works, Jul 2025 - Dec 2025",
+       "- Built Airflow pipelines in Python and SQL"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Python, SQL, Airflow"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Data Engineer",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Python",
+      "SQL",
+      "Airflow"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH5-01",
+   "job": {
+    "id": "AH5",
+    "title": "Help Desk Analyst",
+    "company": "Example Help Desk Analyst Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah5",
+    "description_lines": [
+     "Qualifications:",
+     "- Hold a degree in Information Technology, or bring at least two years of comparable help desk experience.",
+     "- Windows",
+     "- Active Directory",
+     "- Ticketing"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH5-01",
+    "kind": "degree_no_experience",
+    "facts": {
+     "education": {
+      "level": "bachelor",
+      "field": "Information Technology",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": true,
+      "thin": false
+     },
+     "note": "qualifying degree, no work history"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH5-01",
+      "lines": [
+       "Help Desk Analyst"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "B.S. Information Technology, Example State University, Sep 2017 - Jun 2021"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Windows, Active Directory, Ticketing"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Help Desk Analyst",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Windows",
+      "Active Directory",
+      "Ticketing"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "met",
+    "path": "degree"
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH5-02",
+   "job": {
+    "id": "AH5",
+    "title": "Help Desk Analyst",
+    "company": "Example Help Desk Analyst Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah5",
+    "description_lines": [
+     "Qualifications:",
+     "- Hold a degree in Information Technology, or bring at least two years of comparable help desk experience.",
+     "- Windows",
+     "- Active Directory",
+     "- Ticketing"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH5-02",
+    "kind": "experience_no_degree",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 72,
+      "complete": true,
+      "thin": false
+     },
+     "note": "comparable experience, high school diploma only"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH5-02",
+      "lines": [
+       "Help Desk Analyst"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Valley High School, 2016"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Help Desk Analyst, Example Works, Mar 2019 - Feb 2025",
+       "- Closed help desk tickets for Windows and Active Directory"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Windows, Active Directory, Ticketing"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Help Desk Analyst",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Windows",
+      "Active Directory",
+      "Ticketing"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "met",
+    "path": "experience"
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH5-03",
+   "job": {
+    "id": "AH5",
+    "title": "Help Desk Analyst",
+    "company": "Example Help Desk Analyst Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah5",
+    "description_lines": [
+     "Qualifications:",
+     "- Hold a degree in Information Technology, or bring at least two years of comparable help desk experience.",
+     "- Windows",
+     "- Active Directory",
+     "- Ticketing"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH5-03",
+    "kind": "both",
+    "facts": {
+     "education": {
+      "level": "bachelor",
+      "field": "Information Technology",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 72,
+      "complete": true,
+      "thin": false
+     },
+     "note": "degree and experience"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH5-03",
+      "lines": [
+       "Help Desk Analyst"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "B.S. Information Technology, Example State University, Sep 2017 - Jun 2021"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Help Desk Analyst, Example Works, Mar 2019 - Feb 2025",
+       "- Closed help desk tickets for Windows and Active Directory"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Windows, Active Directory, Ticketing"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Help Desk Analyst",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Windows",
+      "Active Directory",
+      "Ticketing"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "met",
+    "path": "degree"
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH5-04",
+   "job": {
+    "id": "AH5",
+    "title": "Help Desk Analyst",
+    "company": "Example Help Desk Analyst Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah5",
+    "description_lines": [
+     "Qualifications:",
+     "- Hold a degree in Information Technology, or bring at least two years of comparable help desk experience.",
+     "- Windows",
+     "- Active Directory",
+     "- Ticketing"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH5-04",
+    "kind": "neither_complete",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 6,
+      "complete": true,
+      "thin": false
+     },
+     "note": "high school diploma and too little experience, all dates exact"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH5-04",
+      "lines": [
+       "Help Desk Analyst"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Valley High School, 2016"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Help Desk Analyst, Example Works, Jul 2025 - Dec 2025",
+       "- Closed help desk tickets for Windows and Active Directory"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Windows, Active Directory, Ticketing"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Help Desk Analyst",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Windows",
+      "Active Directory",
+      "Ticketing"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH5-05",
+   "job": {
+    "id": "AH5",
+    "title": "Help Desk Analyst",
+    "company": "Example Help Desk Analyst Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah5",
+    "description_lines": [
+     "Qualifications:",
+     "- Hold a degree in Information Technology, or bring at least two years of comparable help desk experience.",
+     "- Windows",
+     "- Active Directory",
+     "- Ticketing"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH5-05",
+    "kind": "incomplete_education",
+    "facts": {
+     "education": null,
+     "experience": {
+      "verified_months": 6,
+      "complete": true,
+      "thin": false
+     },
+     "note": "no education given; too little experience"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH5-05",
+      "lines": [
+       "Help Desk Analyst"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Help Desk Analyst, Example Works, Jul 2025 - Dec 2025",
+       "- Closed help desk tickets for Windows and Active Directory"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Windows, Active Directory, Ticketing"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Help Desk Analyst",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Windows",
+      "Active Directory",
+      "Ticketing"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "needs_information",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH5-06",
+   "job": {
+    "id": "AH5",
+    "title": "Help Desk Analyst",
+    "company": "Example Help Desk Analyst Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah5",
+    "description_lines": [
+     "Qualifications:",
+     "- Hold a degree in Information Technology, or bring at least two years of comparable help desk experience.",
+     "- Windows",
+     "- Active Directory",
+     "- Ticketing"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH5-06",
+    "kind": "incomplete_employment",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": false,
+      "thin": false
+     },
+     "note": "roles with years only (no months)"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH5-06",
+      "lines": [
+       "Help Desk Analyst"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Valley High School, 2016"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Help Desk Analyst, Example Works, 2018 - 2025",
+       "- Closed help desk tickets for Windows and Active Directory"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Windows, Active Directory, Ticketing"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Help Desk Analyst",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Windows",
+      "Active Directory",
+      "Ticketing"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "needs_information",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH5-07",
+   "job": {
+    "id": "AH5",
+    "title": "Help Desk Analyst",
+    "company": "Example Help Desk Analyst Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah5",
+    "description_lines": [
+     "Qualifications:",
+     "- Hold a degree in Information Technology, or bring at least two years of comparable help desk experience.",
+     "- Windows",
+     "- Active Directory",
+     "- Ticketing"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH5-07",
+    "kind": "degree_in_progress",
+    "facts": {
+     "education": {
+      "level": "bachelor",
+      "field": "Information Technology",
+      "status": "in_progress"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": true,
+      "thin": false
+     },
+     "note": "degree in progress, no work history"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH5-07",
+      "lines": [
+       "Help Desk Analyst"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "B.S. Information Technology, Example State University, Sep 2025 - Jun 2028 (expected)"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Windows, Active Directory, Ticketing"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Help Desk Analyst",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Windows",
+      "Active Directory",
+      "Ticketing"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH5-08",
+   "job": {
+    "id": "AH5",
+    "title": "Help Desk Analyst",
+    "company": "Example Help Desk Analyst Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah5",
+    "description_lines": [
+     "Qualifications:",
+     "- Hold a degree in Information Technology, or bring at least two years of comparable help desk experience.",
+     "- Windows",
+     "- Active Directory",
+     "- Ticketing"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH5-08",
+    "kind": "different_discipline",
+    "facts": {
+     "education": {
+      "level": "bachelor",
+      "field": "Painting",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": true,
+      "thin": false
+     },
+     "note": "degree in an unrelated field, no work history"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH5-08",
+      "lines": [
+       "Help Desk Analyst"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "B.S. Painting, Example State University, Sep 2017 - Jun 2021"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Windows, Active Directory, Ticketing"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Help Desk Analyst",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Windows",
+      "Active Directory",
+      "Ticketing"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH5-09",
+   "job": {
+    "id": "AH5",
+    "title": "Help Desk Analyst",
+    "company": "Example Help Desk Analyst Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah5",
+    "description_lines": [
+     "Qualifications:",
+     "- Hold a degree in Information Technology, or bring at least two years of comparable help desk experience.",
+     "- Windows",
+     "- Active Directory",
+     "- Ticketing"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH5-09",
+    "kind": "transferable",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": false,
+      "thin": false
+     },
+     "note": "a role in another area that used the posting's skills (transferable; the employer's call)"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH5-09",
+      "lines": [
+       "Help Desk Analyst"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Valley High School, 2016"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Library Assistant, Example Partners, Mar 2019 - Feb 2025",
+       "- Handled Windows and Active Directory tickets for library staff"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Windows, Active Directory, Ticketing"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Help Desk Analyst",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Windows",
+      "Active Directory",
+      "Ticketing"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "needs_information",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH5-10",
+   "job": {
+    "id": "AH5",
+    "title": "Help Desk Analyst",
+    "company": "Example Help Desk Analyst Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah5",
+    "description_lines": [
+     "Qualifications:",
+     "- Hold a degree in Information Technology, or bring at least two years of comparable help desk experience.",
+     "- Windows",
+     "- Active Directory",
+     "- Ticketing"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH5-10",
+    "kind": "insufficient_duration",
+    "facts": {
+     "education": {
+      "level": "bachelor",
+      "field": "Painting",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 6,
+      "complete": true,
+      "thin": false
+     },
+     "note": "unrelated degree and too little verified experience"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH5-10",
+      "lines": [
+       "Help Desk Analyst"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "B.S. Painting, Example State University, Sep 2017 - Jun 2021"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Help Desk Analyst, Example Works, Jul 2025 - Dec 2025",
+       "- Closed help desk tickets for Windows and Active Directory"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "Windows, Active Directory, Ticketing"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Help Desk Analyst",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "Windows",
+      "Active Directory",
+      "Ticketing"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "not_met",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH6-01",
+   "job": {
+    "id": "AH6",
+    "title": "Marketing Specialist",
+    "company": "Example Marketing Specialist Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah6",
+    "description_lines": [
+     "Qualifications:",
+     "- College degree OR equivalent combination of training and experience.",
+     "- SEO",
+     "- Google Analytics",
+     "- Email marketing"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH6-01",
+    "kind": "degree_no_experience",
+    "facts": {
+     "education": {
+      "level": "bachelor",
+      "field": "Marketing",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": true,
+      "thin": false
+     },
+     "note": "qualifying degree, no work history"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH6-01",
+      "lines": [
+       "Marketing Specialist"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "B.A. Marketing, Example State University, Sep 2017 - Jun 2021"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "SEO, Google Analytics, Email marketing"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Marketing Specialist",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "SEO",
+      "Google Analytics",
+      "Email marketing"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "met",
+    "path": "degree"
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH6-02",
+   "job": {
+    "id": "AH6",
+    "title": "Marketing Specialist",
+    "company": "Example Marketing Specialist Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah6",
+    "description_lines": [
+     "Qualifications:",
+     "- College degree OR equivalent combination of training and experience.",
+     "- SEO",
+     "- Google Analytics",
+     "- Email marketing"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH6-02",
+    "kind": "experience_no_degree",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 72,
+      "complete": true,
+      "thin": false
+     },
+     "note": "comparable experience, high school diploma only"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH6-02",
+      "lines": [
+       "Marketing Specialist"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Valley High School, 2016"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Marketing Specialist, Example Works, Mar 2019 - Feb 2025",
+       "- Ran SEO and email marketing campaigns"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "SEO, Google Analytics, Email marketing"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Marketing Specialist",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "SEO",
+      "Google Analytics",
+      "Email marketing"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "needs_information",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH6-03",
+   "job": {
+    "id": "AH6",
+    "title": "Marketing Specialist",
+    "company": "Example Marketing Specialist Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah6",
+    "description_lines": [
+     "Qualifications:",
+     "- College degree OR equivalent combination of training and experience.",
+     "- SEO",
+     "- Google Analytics",
+     "- Email marketing"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH6-03",
+    "kind": "both",
+    "facts": {
+     "education": {
+      "level": "bachelor",
+      "field": "Marketing",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 72,
+      "complete": true,
+      "thin": false
+     },
+     "note": "degree and experience"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH6-03",
+      "lines": [
+       "Marketing Specialist"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "B.A. Marketing, Example State University, Sep 2017 - Jun 2021"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Marketing Specialist, Example Works, Mar 2019 - Feb 2025",
+       "- Ran SEO and email marketing campaigns"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "SEO, Google Analytics, Email marketing"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Marketing Specialist",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "SEO",
+      "Google Analytics",
+      "Email marketing"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "met",
+    "path": "degree"
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH6-04",
+   "job": {
+    "id": "AH6",
+    "title": "Marketing Specialist",
+    "company": "Example Marketing Specialist Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah6",
+    "description_lines": [
+     "Qualifications:",
+     "- College degree OR equivalent combination of training and experience.",
+     "- SEO",
+     "- Google Analytics",
+     "- Email marketing"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH6-04",
+    "kind": "neither_complete",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 6,
+      "complete": true,
+      "thin": false
+     },
+     "note": "high school diploma and too little experience, all dates exact"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH6-04",
+      "lines": [
+       "Marketing Specialist"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Valley High School, 2016"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Marketing Specialist, Example Works, Jul 2025 - Dec 2025",
+       "- Ran SEO and email marketing campaigns"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "SEO, Google Analytics, Email marketing"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Marketing Specialist",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "SEO",
+      "Google Analytics",
+      "Email marketing"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "needs_information",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH6-05",
+   "job": {
+    "id": "AH6",
+    "title": "Marketing Specialist",
+    "company": "Example Marketing Specialist Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah6",
+    "description_lines": [
+     "Qualifications:",
+     "- College degree OR equivalent combination of training and experience.",
+     "- SEO",
+     "- Google Analytics",
+     "- Email marketing"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH6-05",
+    "kind": "incomplete_education",
+    "facts": {
+     "education": null,
+     "experience": {
+      "verified_months": 6,
+      "complete": true,
+      "thin": false
+     },
+     "note": "no education given; too little experience"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH6-05",
+      "lines": [
+       "Marketing Specialist"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Marketing Specialist, Example Works, Jul 2025 - Dec 2025",
+       "- Ran SEO and email marketing campaigns"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "SEO, Google Analytics, Email marketing"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Marketing Specialist",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "SEO",
+      "Google Analytics",
+      "Email marketing"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "needs_information",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH6-06",
+   "job": {
+    "id": "AH6",
+    "title": "Marketing Specialist",
+    "company": "Example Marketing Specialist Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah6",
+    "description_lines": [
+     "Qualifications:",
+     "- College degree OR equivalent combination of training and experience.",
+     "- SEO",
+     "- Google Analytics",
+     "- Email marketing"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH6-06",
+    "kind": "incomplete_employment",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": false,
+      "thin": false
+     },
+     "note": "roles with years only (no months)"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH6-06",
+      "lines": [
+       "Marketing Specialist"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Valley High School, 2016"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Marketing Specialist, Example Works, 2018 - 2025",
+       "- Ran SEO and email marketing campaigns"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "SEO, Google Analytics, Email marketing"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Marketing Specialist",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "SEO",
+      "Google Analytics",
+      "Email marketing"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "needs_information",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH6-07",
+   "job": {
+    "id": "AH6",
+    "title": "Marketing Specialist",
+    "company": "Example Marketing Specialist Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah6",
+    "description_lines": [
+     "Qualifications:",
+     "- College degree OR equivalent combination of training and experience.",
+     "- SEO",
+     "- Google Analytics",
+     "- Email marketing"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH6-07",
+    "kind": "degree_in_progress",
+    "facts": {
+     "education": {
+      "level": "bachelor",
+      "field": "Marketing",
+      "status": "in_progress"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": true,
+      "thin": false
+     },
+     "note": "degree in progress, no work history"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH6-07",
+      "lines": [
+       "Marketing Specialist"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "B.A. Marketing, Example State University, Sep 2025 - Jun 2028 (expected)"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "SEO, Google Analytics, Email marketing"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Marketing Specialist",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "SEO",
+      "Google Analytics",
+      "Email marketing"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "needs_information",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH6-08",
+   "job": {
+    "id": "AH6",
+    "title": "Marketing Specialist",
+    "company": "Example Marketing Specialist Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah6",
+    "description_lines": [
+     "Qualifications:",
+     "- College degree OR equivalent combination of training and experience.",
+     "- SEO",
+     "- Google Analytics",
+     "- Email marketing"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH6-08",
+    "kind": "different_discipline",
+    "facts": {
+     "education": {
+      "level": "bachelor",
+      "field": "Biology",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": true,
+      "thin": false
+     },
+     "note": "degree in an unrelated field, no work history"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH6-08",
+      "lines": [
+       "Marketing Specialist"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "B.A. Biology, Example State University, Sep 2017 - Jun 2021"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "SEO, Google Analytics, Email marketing"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Marketing Specialist",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "SEO",
+      "Google Analytics",
+      "Email marketing"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "met",
+    "path": "degree"
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH6-09",
+   "job": {
+    "id": "AH6",
+    "title": "Marketing Specialist",
+    "company": "Example Marketing Specialist Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah6",
+    "description_lines": [
+     "Qualifications:",
+     "- College degree OR equivalent combination of training and experience.",
+     "- SEO",
+     "- Google Analytics",
+     "- Email marketing"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH6-09",
+    "kind": "transferable",
+    "facts": {
+     "education": {
+      "level": "high_school",
+      "field": null,
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 0,
+      "complete": false,
+      "thin": false
+     },
+     "note": "a role in another area that used the posting's skills (transferable; the employer's call)"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH6-09",
+      "lines": [
+       "Marketing Specialist"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "High School Diploma, Example Valley High School, 2016"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Event Coordinator, Example Partners, Mar 2019 - Feb 2025",
+       "- Ran email marketing and Google Analytics for events"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "SEO, Google Analytics, Email marketing"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Marketing Specialist",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "SEO",
+      "Google Analytics",
+      "Email marketing"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "needs_information",
+    "path": null
+   },
+   "posting_structure": "alternative"
+  },
+  {
+   "id": "AH6-10",
+   "job": {
+    "id": "AH6",
+    "title": "Marketing Specialist",
+    "company": "Example Marketing Specialist Co",
+    "location": "Baltimore, MD",
+    "source": "Synthetic",
+    "job_url": "https://jobs.example.com/ah6",
+    "description_lines": [
+     "Qualifications:",
+     "- College degree OR equivalent combination of training and experience.",
+     "- SEO",
+     "- Google Analytics",
+     "- Email marketing"
+    ],
+    "search_details": {
+     "created": "2026-11-20"
+    }
+   },
+   "candidate": {
+    "id": "AH6-10",
+    "kind": "insufficient_duration",
+    "facts": {
+     "education": {
+      "level": "bachelor",
+      "field": "Biology",
+      "status": "completed"
+     },
+     "experience": {
+      "verified_months": 6,
+      "complete": true,
+      "thin": false
+     },
+     "note": "unrelated degree and too little verified experience"
+    },
+    "resume_sections": [
+     {
+      "heading": "Synthetic Candidate AH6-10",
+      "lines": [
+       "Marketing Specialist"
+      ]
+     },
+     {
+      "heading": "Education",
+      "lines": [
+       "B.A. Biology, Example State University, Sep 2017 - Jun 2021"
+      ]
+     },
+     {
+      "heading": "Experience",
+      "lines": [
+       "Marketing Specialist, Example Works, Jul 2025 - Dec 2025",
+       "- Ran SEO and email marketing campaigns"
+      ]
+     },
+     {
+      "heading": "Skills",
+      "lines": [
+       "SEO, Google Analytics, Email marketing"
+      ]
+     }
+    ],
+    "profile": {
+     "headline": "Marketing Specialist",
+     "career_goal": "",
+     "education": "",
+     "expected_graduation": "",
+     "skills": [
+      "SEO",
+      "Google Analytics",
+      "Email marketing"
+     ],
+     "experience": [],
+     "projects": [],
+     "certifications": [],
+     "languages": [
+      "English"
+     ],
+     "preferred_job_titles": [],
+     "employment_types": [
+      "Full-time"
+     ],
+     "experience_level": "",
+     "preferred_locations": [],
+     "work_arrangements": [],
+     "preferred_industries": [],
+     "preferred_technologies": [],
+     "excluded_keywords": [],
+     "career_areas": [],
+     "preference_modes": {}
+    }
+   },
+   "expected": {
+    "outcome": "met",
+    "path": "degree"
+   },
+   "posting_structure": "alternative"
+  }
+ ]
+}

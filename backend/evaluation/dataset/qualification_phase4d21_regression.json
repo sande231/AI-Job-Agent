@@ -1,0 +1,485 @@
+{
+ "labels_version": "4d21.1",
+ "split": "regression",
+ "policy": "ground_truth/phase4d21_qualification_policy.md",
+ "cases": [
+  {
+   "id": "R-F072",
+   "area": "regression",
+   "title": "IT Support Analyst",
+   "description": "A degree in IT, or 3 years of comparable work experience.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "f072"
+   ]
+  },
+  {
+   "id": "R-ALT1",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "A bachelor's degree or three years of relevant experience.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative"
+   ]
+  },
+  {
+   "id": "R-ALT2",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "A degree in IT, or 3 years of comparable work experience.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative"
+   ]
+  },
+  {
+   "id": "R-ALT3",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "A degree in computer science or equivalent professional experience.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "experience": "equivalent"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative"
+   ]
+  },
+  {
+   "id": "R-ALT4",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "In lieu of a degree, four years of experience.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "substitution"
+   ]
+  },
+  {
+   "id": "R-ALT5",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "Two years of experience may substitute for the education requirement.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "substitution"
+   ]
+  },
+  {
+   "id": "R-ALT6",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "A master's degree with two years of experience, or a bachelor's degree with four years.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      },
+      {
+       "years": 2
+      }
+     ],
+     [
+      {
+       "degree": "bachelor"
+      },
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "combined_path"
+   ]
+  },
+  {
+   "id": "R-ALT7",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "An associate degree plus two years, or four years of related experience.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      },
+      {
+       "years": 2
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "combined_path"
+   ]
+  },
+  {
+   "id": "R-CUM1",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "Bachelor's degree AND three years of experience.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years"
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "R-CUM2",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "Bachelor's degree plus two years of experience.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years"
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "R-CUM3",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "Requires a degree and relevant experience.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": null
+   },
+   "kinds": [
+    "cumulative",
+    "no_years"
+   ]
+  },
+  {
+   "id": "R-CUM4",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "A degree or equivalent education, together with three years of professional experience.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years"
+   },
+   "kinds": [
+    "cumulative",
+    "education_choice"
+   ]
+  },
+  {
+   "id": "R-PREF1",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "A year of experience would be a plus.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 1,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "a_year",
+    "preferred"
+   ]
+  },
+  {
+   "id": "R-PREF2",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "One year of Python experience is preferred.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 1,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "R-PREF3",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "Previous internship experience is desirable.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "internship",
+    "preferred"
+   ]
+  },
+  {
+   "id": "R-PREF4",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "Experience is helpful but not required.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "optional",
+    "preferred"
+   ]
+  },
+  {
+   "id": "R-4D2-F072",
+   "area": "regression",
+   "title": "Cloud Support Engineer",
+   "description": "A degree in IT, or 3 years of comparable work experience.\nAWS basics.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "phase4d2_heldout_exposed"
+   ]
+  },
+  {
+   "id": "R-4D2-F045",
+   "area": "regression",
+   "title": "Email Marketing Specialist",
+   "description": "Build and test lifecycle emails.\nFor context, our principal consultants bill $200 an hour, and specialists support them.\nA year of email marketing experience would be a plus.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 1,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "phase4d2_heldout_exposed"
+   ]
+  },
+  {
+   "id": "R-4D2-F069",
+   "area": "regression",
+   "title": "Network Administrator",
+   "description": "Candidates need 4 or more years of experience in network administration.\nA year of firewall experience would be a plus.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 4,
+    "preferred_years": 1,
+    "optional": null,
+    "targeted": "keep_years"
+   },
+   "kinds": [
+    "phase4d2_heldout_exposed"
+   ]
+  },
+  {
+   "id": "R-4D2-F106",
+   "area": "regression",
+   "title": "Jr. Bookkeeper",
+   "description": "Work under a senior bookkeeper and the finance director.\nA year of bookkeeping experience would be a plus.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 1,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "phase4d2_heldout_exposed"
+   ]
+  }
+ ]
+}

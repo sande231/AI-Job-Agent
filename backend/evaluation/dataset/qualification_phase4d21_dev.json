@@ -1,0 +1,1491 @@
+{
+ "labels_version": "4d21.1",
+ "split": "dev",
+ "policy": "ground_truth/phase4d21_qualification_policy.md",
+ "cases": [
+  {
+   "id": "QD001",
+   "area": "data",
+   "title": "Systems Analyst",
+   "description": "About the role: you will join a small, friendly team.\nBachelor's degree in Information Systems or 4 years of relevant experience.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "level_degree"
+   ]
+  },
+  {
+   "id": "QD002",
+   "area": "accounting",
+   "title": "Bookkeeper",
+   "description": "About the role: you will join a small, friendly team.\nA degree in accounting, or 3 years of bookkeeping experience.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "generic_degree"
+   ]
+  },
+  {
+   "id": "QD003",
+   "area": "it",
+   "title": "Help Desk Technician",
+   "description": "About the role: you will join a small, friendly team.\nAssociate degree or 2 years of help desk experience.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "level_degree"
+   ]
+  },
+  {
+   "id": "QD004",
+   "area": "data",
+   "title": "Statistician",
+   "description": "About the role: you will join a small, friendly team.\nMaster's degree in Statistics or 5 years of analytics experience.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "level_degree"
+   ]
+  },
+  {
+   "id": "QD005",
+   "area": "marketing",
+   "title": "Marketing Associate",
+   "description": "About the role: you will join a small, friendly team.\nDegree in Marketing or equivalent experience.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "experience": "equivalent"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "equivalent",
+    "generic_degree"
+   ]
+  },
+  {
+   "id": "QD006",
+   "area": "operations",
+   "title": "Operations Coordinator",
+   "description": "About the role: you will join a small, friendly team.\nA college degree or equivalent work experience.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "experience": "equivalent"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "equivalent",
+    "generic_degree"
+   ]
+  },
+  {
+   "id": "QD007",
+   "area": "software",
+   "title": "Software Engineer",
+   "description": "About the role: you will join a small, friendly team.\nBachelor's degree or equivalent practical experience.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "experience": "equivalent"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "equivalent"
+   ]
+  },
+  {
+   "id": "QD008",
+   "area": "finance",
+   "title": "Financial Analyst",
+   "description": "About the role: you will join a small, friendly team.\nFour years of related experience or a bachelor's degree.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "years": 4
+      }
+     ],
+     [
+      {
+       "degree": "bachelor"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "years_first"
+   ]
+  },
+  {
+   "id": "QD009",
+   "area": "it",
+   "title": "Systems Administrator",
+   "description": "About the role: you will join a small, friendly team.\nSix years of IT experience, or an associate degree and two years of IT experience.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "years": 6
+      }
+     ],
+     [
+      {
+       "degree": "associate"
+      },
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "combined_path"
+   ]
+  },
+  {
+   "id": "QD010",
+   "area": "support",
+   "title": "Customer Support Lead",
+   "description": "About the role: you will join a small, friendly team.\nIn lieu of a degree, three years of customer support experience.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "substitution"
+   ]
+  },
+  {
+   "id": "QD011",
+   "area": "finance",
+   "title": "Finance Associate",
+   "description": "About the role: you will join a small, friendly team.\nIn lieu of a bachelor's degree, 4 years of experience in finance.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "substitution"
+   ]
+  },
+  {
+   "id": "QD012",
+   "area": "data",
+   "title": "Business Analyst",
+   "description": "About the role: you will join a small, friendly team.\nBachelor's degree required.\nThree years of experience may substitute for the degree.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "education_elsewhere",
+    "substitution"
+   ]
+  },
+  {
+   "id": "QD013",
+   "area": "hr",
+   "title": "HR Generalist",
+   "description": "About the role: you will join a small, friendly team.\nA degree is required.\nTwo years of relevant experience may substitute for the education requirement.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "substitution"
+   ]
+  },
+  {
+   "id": "QD014",
+   "area": "data",
+   "title": "Research Analyst",
+   "description": "About the role: you will join a small, friendly team.\nA master's degree and 1 year of experience, or a bachelor's degree and 3 years of experience.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      },
+      {
+       "years": 1
+      }
+     ],
+     [
+      {
+       "degree": "bachelor"
+      },
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "combined_path"
+   ]
+  },
+  {
+   "id": "QD015",
+   "area": "science",
+   "title": "Research Scientist",
+   "description": "About the role: you will join a small, friendly team.\nPhD, or a master's degree with three years of research experience.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "phd"
+      }
+     ],
+     [
+      {
+       "degree": "master"
+      },
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "combined_path"
+   ]
+  },
+  {
+   "id": "QD016",
+   "area": "it",
+   "title": "Desktop Support Technician",
+   "description": "About the role: you will join a small, friendly team.\nAn associate degree plus one year, or three years of related experience.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      },
+      {
+       "years": 1
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "combined_path"
+   ]
+  },
+  {
+   "id": "QD017",
+   "area": "engineering",
+   "title": "Mechanical Engineer",
+   "description": "About the role: you will join a small, friendly team.\nUniversity degree in Engineering or 5 years of hands-on engineering experience.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "generic_degree"
+   ]
+  },
+  {
+   "id": "QD018",
+   "area": "software",
+   "title": "Software Developer",
+   "description": "About the role: you will join a small, friendly team.\nBS in Computer Science or 4+ years of software development experience.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "level_degree"
+   ]
+  },
+  {
+   "id": "QD019",
+   "area": "admin",
+   "title": "Office Administrator",
+   "description": "About the role: you will join a small, friendly team.\nRequirements:\n- a bachelor's degree or two years of office experience\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "bullet"
+   ]
+  },
+  {
+   "id": "QD020",
+   "area": "health",
+   "title": "Clinical Coordinator",
+   "description": "About the role: you will join a small, friendly team.\nRequirements:\n- Degree in Nursing or 3 years of clinical experience\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "bullet",
+    "generic_degree"
+   ]
+  },
+  {
+   "id": "QD021",
+   "area": "operations",
+   "title": "Program Coordinator",
+   "description": "About the role: you will join a small, friendly team.\nBachelor's degree or an equivalent combination of education and experience.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "experience": "combination"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "combination"
+   ]
+  },
+  {
+   "id": "QD022",
+   "area": "sales",
+   "title": "Sales Coordinator",
+   "description": "About the role: you will join a small, friendly team.\nA bachelor's degree, or three years of experience in a similar role.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "level_degree"
+   ]
+  },
+  {
+   "id": "QD023",
+   "area": "data",
+   "title": "Data Scientist",
+   "description": "About the role: you will join a small, friendly team.\nAccepted: a degree in Data Science, or 4 years of data analysis experience.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "generic_degree"
+   ]
+  },
+  {
+   "id": "QD024",
+   "area": "it",
+   "title": "Network Administrator",
+   "description": "About the role: you will join a small, friendly team.\nEquivalent experience (4 years) may be accepted in place of a degree.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "substitution"
+   ]
+  },
+  {
+   "id": "QD025",
+   "area": "accounting",
+   "title": "Staff Accountant",
+   "description": "About the role: you will join a small, friendly team.\nBachelor's degree and 3 years of accounting experience.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years"
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QD026",
+   "area": "sales",
+   "title": "Account Executive",
+   "description": "About the role: you will join a small, friendly team.\nBachelor's degree plus 2 years of experience in sales.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years"
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QD027",
+   "area": "science",
+   "title": "Senior Researcher",
+   "description": "About the role: you will join a small, friendly team.\nMaster's degree with 4 years of research experience.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 4,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years"
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QD028",
+   "area": "finance",
+   "title": "Credit Analyst",
+   "description": "About the role: you will join a small, friendly team.\nA degree in Finance, along with 3 years of banking experience.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years"
+   },
+   "kinds": [
+    "cumulative",
+    "generic_degree"
+   ]
+  },
+  {
+   "id": "QD029",
+   "area": "operations",
+   "title": "Project Manager",
+   "description": "About the role: you will join a small, friendly team.\nRequires a bachelor's degree in addition to 5 years of project management experience.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 5,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years"
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QD030",
+   "area": "science",
+   "title": "Lab Technician",
+   "description": "About the role: you will join a small, friendly team.\nAssociate degree as well as 1 year of lab experience.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 1,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years"
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QD031",
+   "area": "operations",
+   "title": "Operations Analyst",
+   "description": "About the role: you will join a small, friendly team.\nBachelor's degree or equivalent, together with 2 years of professional experience.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years"
+   },
+   "kinds": [
+    "cumulative",
+    "education_choice"
+   ]
+  },
+  {
+   "id": "QD032",
+   "area": "operations",
+   "title": "Logistics Coordinator",
+   "description": "About the role: you will join a small, friendly team.\nRequires a degree and relevant experience.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": null
+   },
+   "kinds": [
+    "cumulative",
+    "no_years"
+   ]
+  },
+  {
+   "id": "QD033",
+   "area": "science",
+   "title": "Biology Technician",
+   "description": "About the role: you will join a small, friendly team.\nBS in Biology and 2+ years of laboratory experience required.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years"
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QD034",
+   "area": "it",
+   "title": "Network Engineer",
+   "description": "About the role: you will join a small, friendly team.\nA bachelor's degree in IT and at least 3 years of network administration experience.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years"
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QD035",
+   "area": "data",
+   "title": "Data Analyst",
+   "description": "About the role: you will join a small, friendly team.\nBachelor's degree and 2 years of experience or 5 years of experience.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "precedence",
+    "unclear"
+   ]
+  },
+  {
+   "id": "QD036",
+   "area": "it",
+   "title": "IT Specialist",
+   "description": "About the role: you will join a small, friendly team.\nDegree and/or 3 years of relevant experience.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "and_or",
+    "unclear"
+   ]
+  },
+  {
+   "id": "QD037",
+   "area": "it",
+   "title": "Security Analyst",
+   "description": "About the role: you will join a small, friendly team.\nBachelor's degree or 4 years of experience and/or certification.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "and_or",
+    "unclear"
+   ]
+  },
+  {
+   "id": "QD038",
+   "area": "admin",
+   "title": "Office Manager",
+   "description": "About the role: you will join a small, friendly team.\nAssociate degree, bachelor's degree and/or 2 years of experience.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "and_or",
+    "unclear"
+   ]
+  },
+  {
+   "id": "QD039",
+   "area": "it",
+   "title": "Cloud Engineer",
+   "description": "About the role: you will join a small, friendly team.\nA degree or 3 years of experience and a certification or 5 years of experience.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "nested",
+    "unclear"
+   ]
+  },
+  {
+   "id": "QD040",
+   "area": "support",
+   "title": "Support Specialist",
+   "description": "About the role: you will join a small, friendly team.\nTwo years of experience would be a plus.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 2,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "QD041",
+   "area": "retail",
+   "title": "Store Associate",
+   "description": "About the role: you will join a small, friendly team.\nA year of customer service experience would be nice to have.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 1,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "a_year",
+    "preferred"
+   ]
+  },
+  {
+   "id": "QD042",
+   "area": "data",
+   "title": "Junior Data Analyst",
+   "description": "About the role: you will join a small, friendly team.\nOne year of SQL experience is preferred.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 1,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "QD043",
+   "area": "software",
+   "title": "Software Engineering Intern",
+   "description": "About the role: you will join a small, friendly team.\nPrevious internship experience is a plus.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "internship",
+    "preferred"
+   ]
+  },
+  {
+   "id": "QD044",
+   "area": "hospitality",
+   "title": "Front Desk Agent",
+   "description": "About the role: you will join a small, friendly team.\nExperience is helpful but not required.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "optional",
+    "preferred"
+   ]
+  },
+  {
+   "id": "QD045",
+   "area": "marketing",
+   "title": "Marketing Specialist",
+   "description": "About the role: you will join a small, friendly team.\nIdeally 3 years of marketing experience.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 3,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "QD046",
+   "area": "data",
+   "title": "BI Analyst",
+   "description": "About the role: you will join a small, friendly team.\n3+ years of Tableau experience is an advantage.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 3,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "QD047",
+   "area": "accounting",
+   "title": "Accounts Clerk",
+   "description": "About the role: you will join a small, friendly team.\nPrior bookkeeping experience (1 year) is desirable.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 1,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "QD048",
+   "area": "data",
+   "title": "Analytics Associate",
+   "description": "About the role: you will join a small, friendly team.\nOur analysts average 12 years of experience.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "other_people"
+   ]
+  },
+  {
+   "id": "QD049",
+   "area": "operations",
+   "title": "Office Coordinator",
+   "description": "About the role: you will join a small, friendly team.\nFounded 30 years ago, we serve local businesses.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "organisation"
+   ]
+  },
+  {
+   "id": "QD050",
+   "area": "software",
+   "title": "Junior Developer",
+   "description": "About the role: you will join a small, friendly team.\nYou will learn from engineers with 10+ years of experience.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "other_people"
+   ]
+  },
+  {
+   "id": "QD051",
+   "area": "marketing",
+   "title": "Content Coordinator",
+   "description": "About the role: you will join a small, friendly team.\nOur team has 40 years of combined experience.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "other_people"
+   ]
+  },
+  {
+   "id": "QD052",
+   "area": "sales",
+   "title": "Sales Representative",
+   "description": "About the role: you will join a small, friendly team.\nThe company has 15 years of industry experience.\n2 years of experience required.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years"
+   },
+   "kinds": [
+    "organisation",
+    "plain"
+   ]
+  },
+  {
+   "id": "QD053",
+   "area": "data",
+   "title": "Reporting Analyst",
+   "description": "About the role: you will join a small, friendly team.\nMentors with 8 years of experience will guide you; a bachelor's degree or 2 years of relevant experience is required.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years"
+   },
+   "kinds": [
+    "alternative",
+    "other_people"
+   ]
+  },
+  {
+   "id": "QD054",
+   "area": "data",
+   "title": "SQL Analyst",
+   "description": "About the role: you will join a small, friendly team.\n3+ years of experience with SQL required.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": null
+   },
+   "kinds": [
+    "plain"
+   ]
+  },
+  {
+   "id": "QD055",
+   "area": "it",
+   "title": "IT Support Engineer",
+   "description": "About the role: you will join a small, friendly team.\nMinimum 5 years of experience in IT support.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 5,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": null
+   },
+   "kinds": [
+    "plain"
+   ]
+  },
+  {
+   "id": "QD056",
+   "area": "operations",
+   "title": "Operations Specialist",
+   "description": "About the role: you will join a small, friendly team.\nAt least 2 years of professional experience.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": null
+   },
+   "kinds": [
+    "plain"
+   ]
+  },
+  {
+   "id": "QD057",
+   "area": "operations",
+   "title": "Team Supervisor",
+   "description": "About the role: you will join a small, friendly team.\nRequires 4 years of experience managing teams.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 4,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": null
+   },
+   "kinds": [
+    "plain"
+   ]
+  },
+  {
+   "id": "QD058",
+   "area": "retail",
+   "title": "Retail Supervisor",
+   "description": "About the role: you will join a small, friendly team.\n1+ year of retail experience.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 1,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": null
+   },
+   "kinds": [
+    "plain"
+   ]
+  },
+  {
+   "id": "QD059",
+   "area": "software",
+   "title": "Senior Software Engineer",
+   "description": "About the role: you will join a small, friendly team.\nMust have 6+ years of software engineering experience.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 6,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": null
+   },
+   "kinds": [
+    "plain"
+   ]
+  },
+  {
+   "id": "QD060",
+   "area": "data",
+   "title": "Data Analyst II",
+   "description": "About the role: you will join a small, friendly team.\n2-4 years of experience in data analysis.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": null
+   },
+   "kinds": [
+    "plain",
+    "range"
+   ]
+  },
+  {
+   "id": "QD061",
+   "area": "accounting",
+   "title": "AP Specialist",
+   "description": "About the role: you will join a small, friendly team.\nExperience: 3 years in accounts payable.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": null
+   },
+   "kinds": [
+    "plain"
+   ]
+  },
+  {
+   "id": "QD062",
+   "area": "hospitality",
+   "title": "Barista",
+   "description": "About the role: you will join a small, friendly team.\nNo experience required; we train you.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "targeted": null
+   },
+   "kinds": [
+    "no_experience"
+   ]
+  },
+  {
+   "id": "QD063",
+   "area": "retail",
+   "title": "Cashier",
+   "description": "About the role: you will join a small, friendly team.\nNo prior experience necessary.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "targeted": null
+   },
+   "kinds": [
+    "no_experience"
+   ]
+  },
+  {
+   "id": "QD064",
+   "area": "support",
+   "title": "Call Center Associate",
+   "description": "About the role: you will join a small, friendly team.\nEntry-level role, no experience needed.\nBenefits include health coverage and paid time off.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "targeted": null
+   },
+   "kinds": [
+    "no_experience"
+   ]
+  }
+ ]
+}
