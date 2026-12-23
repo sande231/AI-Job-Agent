@@ -272,16 +272,21 @@ restored a 4D.1 behaviour that the first version had changed:
 | 3G dev / held-out | 7 / 5 | 0 / 0 | 0.962 / 0.865 unchanged | 1.0 / 1.0 unchanged |
 | 3G.1 dev / held-out | 18 / 12 | 0 / 0 | 0.882 / 0.885 unchanged | 0.963 / 0.917 unchanged |
 | 3G.2 dev / held-out | 10 / 8 | 0 / 0 | 0.891 / 0.890 unchanged | 0.8 / 0.917 unchanged |
-| **4D.2 ranking set** | 8 | 8 | **0.819 → 0.871** | **0.875 → 1.0** |
+| **4D.2 ranking set** | 8 | 7 (K07, no work history, unchanged) | **0.819 → 0.871** | **0.875 → 1.0** |
 
 No candidate fell by more than 0.100. The changes are all in the 4D.2 set.
 Each one is the correction the set was built to show:
-- **KS11/KD11/KI11** ("Our founders have 25 years …"): no longer 25 years required, so no longer a senior role;
+- **KS11/KD11/KI11** ("You will work alongside senior engineers … Our company has 25 years of industry experience"): no longer senior (it was level 3 from "senior engineers") and no longer 25 years required; the level is now unknown;
 - **KS12/KD12/KI12** ("Our senior engineers earn …"): no longer senior; the level is now unknown;
 - **KS06/KD06/KI06** ("Learn from professionals with 8+ years … 3+ years of professional experience"): 3 years required, not 8, so mid level rather than lead.
 
 The labels, conflicts and gaps change only for those postings (13 labels,
 33 conflict lists).
+
+Per candidate (nDCG@10 before → after):
+- K04, K05 and K06 (mid and senior) gain 0.134, 0.169 and 0.158. K05 and K06's MRR goes from 0.5 to 1.0: the false "senior" postings no longer come first for them.
+- K03 gains 0.013.
+- K01, K02 and K08 (intern and entry) lose 0.025, 0.007 and 0.026. The same six postings, now of unknown level, are no longer pushed down as senior. D4, unchanged, does not penalise an unknown level, so they now rank above openings at a stated entry level, which the frozen grades rate higher. This is the cost of a correct "unknown" in place of a wrong "senior". It is within the 0.100 limit, and the grades and D4 were not changed for it.
 
 **RC15, HC08 and RC11** keep the same order, nDCG@10 (0.826, 0.574, 0.854)
 and MRR. No job fact changed; only the level wording did ("Experience level
