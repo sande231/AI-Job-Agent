@@ -229,6 +229,40 @@ export function choiceText(group) {
   return "";
 }
 
+// Phase 4D.2: every level the posting reader gives (4D.1 gave the first
+// four). A value this list does not know shows nothing, as an unknown level.
+export const POSTING_LEVELS = {
+  intern: "Internship",
+  apprentice: "Apprenticeship",
+  new_grad: "New graduates",
+  entry: "Entry level",
+  junior: "Junior",
+  mid: "Mid level",
+  senior: "Senior",
+  staff: "Staff or principal",
+  lead: "Lead",
+  manager: "Manager",
+  director: "Director or executive",
+};
+
+// "2 years preferred, not required" when the posting prefers years but asks
+// for none.
+export function preferredText(experience) {
+  const low = experience?.preferred_min_years;
+  const high = experience?.preferred_max_years;
+  if (experience?.min_years != null || !durationText(low) || low <= 0) return "";
+  const span = durationText(high) && high > low && Number.isInteger(low) && Number.isInteger(high)
+    ? `${low}–${durationText(high)}` : durationText(low);
+  return `${span} preferred, not required`;
+}
+
+// Phase 4D.2: "no experience required" is its own field; an older response
+// without it used "optional" for the same thing.
+function noExperienceNeeded(experience) {
+  if (typeof experience.no_experience_required === "boolean") return experience.no_experience_required;
+  return experience.optional === true;
+}
+
 function experienceRows(experience, add) {
   if (!experience || typeof experience !== "object") return;
   const evidence = list(experience.evidence);
@@ -240,16 +274,25 @@ function experienceRows(experience, add) {
     value = `${low}–${durationText(high)}`;
   } else if (low === 0) value = "No minimum (0 years accepted)";
   else if (durationText(low)) value = `At least ${durationText(low)}`;
-  else if (experience.optional === true) value = "No experience needed";
+  else if (preferredText(experience)) value = preferredText(experience);
+  else if (noExperienceNeeded(experience)) value = "No experience needed";
   // Years asked for with particular skills, in the same row.
   const specific = experience.specific && typeof experience.specific === "object" ? experience.specific : {};
   const named = Object.entries(specific)
     .filter(([, years]) => durationText(years))
     .map(([area, years]) => `${area} ${durationText(years)}`);
   if (named.length) value = value ? `${value} (${named.join(", ")})` : named.join(", ");
-  add("years", "Experience", value, byRule("years_of_experience") || byRule("no_experience_needed"));
-  const LEVELS = { entry: "Entry level", new_grad: "New graduates", junior: "Junior", senior: "Senior" };
-  add("level", "Level", LEVELS[experience.level] || "", byRule("experience_level"));
+  add("years", "Experience", value,
+    byRule("years_of_experience") || (low == null && byRule("preferred_years")) || byRule("no_experience_needed"));
+  // Phase 4D.2: the level of this opening only (never another role's
+  // seniority), and where it was stated: a quote from the posting, or a note
+  // when the job title states it.
+  if (experience.level_status === "ambiguous") {
+    add("level", "Level", "Not clearly stated (the job title gives a range)", null, "from the job title");
+  } else {
+    add("level", "Level", POSTING_LEVELS[experience.level] || "", experience.level_source === "title" ? null : byRule("experience_level"),
+      experience.level_source === "title" ? "from the job title" : "");
+  }
   if (experience.internship_experience === "required" || experience.internship_experience === "preferred") {
     add("internship", "Internships", `Internship experience ${experience.internship_experience}`, byRule("internship_experience"));
   }
