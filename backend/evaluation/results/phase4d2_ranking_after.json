@@ -512,7 +512,7 @@
       "job_level": 1,
       "job_level_source": "title",
       "level_status": "stretch",
-      "level_text": "Entry level - one step above your level. Stated in the job title.",
+      "level_text": "Entry level - one step above your level. Stated in the job title. The posting is entry-level but asks for 5+ years of experience.",
       "experience_status": "unknown",
       "experience_text": "Java: the posting asks for 5+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted.",
       "min_years": 5
@@ -1272,7 +1272,7 @@
       "job_level": 1,
       "job_level_source": "title",
       "level_status": "stretch",
-      "level_text": "Entry level - one step above your level. Stated in the job title.",
+      "level_text": "Entry level - one step above your level. Stated in the job title. The posting is entry-level but asks for 5+ years of experience.",
       "experience_status": "unknown",
       "experience_text": "Java: the posting asks for 5+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted.",
       "min_years": 5
@@ -2007,7 +2007,7 @@
       "job_level": 1,
       "job_level_source": "title",
       "level_status": "aligned",
-      "level_text": "Entry level - matches your level. Stated in the job title.",
+      "level_text": "Entry level - matches your level. Stated in the job title. The posting is entry-level but asks for 5+ years of experience.",
       "experience_status": "unknown",
       "experience_text": "Java: the posting asks for 5+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted.",
       "min_years": 5
@@ -2716,7 +2716,7 @@
       "job_level": 1,
       "job_level_source": "title",
       "level_status": "aligned",
-      "level_text": "Entry level - matches your level. Stated in the job title.",
+      "level_text": "Entry level - matches your level. Stated in the job title. The posting is entry-level but asks for 5+ years of experience.",
       "experience_status": "unknown",
       "experience_text": "Java: the posting asks for 5+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted.",
       "min_years": 5
@@ -3478,7 +3478,7 @@
       "job_level": 1,
       "job_level_source": "title",
       "level_status": "well_below",
-      "level_text": "Entry level - well below your level. Stated in the job title.",
+      "level_text": "Entry level - well below your level. Stated in the job title. The posting is entry-level but asks for 5+ years of experience.",
       "experience_status": "unknown",
       "experience_text": "Java: the posting asks for 5+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted.",
       "min_years": 5
@@ -4267,7 +4267,7 @@
       "job_level": 1,
       "job_level_source": "title",
       "level_status": "below",
-      "level_text": "Entry level - one step below your level. Stated in the job title.",
+      "level_text": "Entry level - one step below your level. Stated in the job title. The posting is entry-level but asks for 5+ years of experience.",
       "experience_status": "unknown",
       "experience_text": "Java: the posting asks for 5+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted.",
       "min_years": 5
@@ -5005,7 +5005,7 @@
       "job_level": 1,
       "job_level_source": "title",
       "level_status": "stretch",
-      "level_text": "Entry level - one step above your level. Stated in the job title.",
+      "level_text": "Entry level - one step above your level. Stated in the job title. The posting is entry-level but asks for 5+ years of experience.",
       "experience_status": "unknown",
       "experience_text": "Java: the posting asks for 5+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted.",
       "min_years": 5
@@ -5714,7 +5714,7 @@
       "job_level": 1,
       "job_level_source": "title",
       "level_status": "aligned",
-      "level_text": "Entry level - matches your level. Stated in the job title.",
+      "level_text": "Entry level - matches your level. Stated in the job title. The posting is entry-level but asks for 5+ years of experience.",
       "experience_status": "unknown",
       "experience_text": "Java: the posting asks for 5+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted.",
       "min_years": 5
@@ -6443,7 +6443,7 @@
       "job_level": 1,
       "job_level_source": "title",
       "level_status": "below",
-      "level_text": "Entry level - one step below your level. Stated in the job title.",
+      "level_text": "Entry level - one step below your level. Stated in the job title. The posting is entry-level but asks for 5+ years of experience.",
       "experience_status": "unknown",
       "experience_text": "Java: the posting asks for 5+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted.",
       "min_years": 5
@@ -7674,7 +7674,7 @@
       "job_level": 1,
       "job_level_source": "posting",
       "level_status": "stretch",
-      "level_text": "Entry level - one step above your level. Stated in the posting.",
+      "level_text": "Entry level - one step above your level. Stated in the posting. The posting is entry-level but asks for 5+ years of experience.",
       "experience_status": "unknown",
       "experience_text": "Data Analysis: the posting asks for 5+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted.",
       "min_years": 5
@@ -8716,7 +8716,7 @@
       "job_level": 1,
       "job_level_source": "posting",
       "level_status": "stretch",
-      "level_text": "Entry level - one step above your level. Stated in the posting.",
+      "level_text": "Entry level - one step above your level. Stated in the posting. The posting is entry-level but asks for 5+ years of experience.",
       "experience_status": "unknown",
       "experience_text": "Data Analysis: the posting asks for 5+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted.",
       "min_years": 5
@@ -9635,7 +9635,7 @@
       "job_level": 1,
       "job_level_source": "posting",
       "level_status": "aligned",
-      "level_text": "Entry level - matches your level. Stated in the posting.",
+      "level_text": "Entry level - matches your level. Stated in the posting. The posting is entry-level but asks for 5+ years of experience.",
       "experience_status": "unknown",
       "experience_text": "Data Analysis: the posting asks for 5+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted.",
       "min_years": 5
@@ -10626,7 +10626,7 @@
       "job_level": 1,
       "job_level_source": "posting",
       "level_status": "well_below",
-      "level_text": "Entry level - well below your level. Stated in the posting.",
+      "level_text": "Entry level - well below your level. Stated in the posting. The posting is entry-level but asks for 5+ years of experience.",
       "experience_status": "unknown",
       "experience_text": "Data Analysis: the posting asks for 5+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted.",
       "min_years": 5
@@ -11571,7 +11571,7 @@
       "job_level": 1,
       "job_level_source": "posting",
       "level_status": "aligned",
-      "level_text": "Entry level - matches your level. Stated in the posting.",
+      "level_text": "Entry level - matches your level. Stated in the posting. The posting is entry-level but asks for 5+ years of experience.",
       "experience_status": "unknown",
       "experience_text": "Data Analysis: the posting asks for 5+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted.",
       "min_years": 5
@@ -12449,7 +12449,7 @@
       "job_level": 1,
       "job_level_source": "posting",
       "level_status": "aligned",
-      "level_text": "Entry level - matches your level. Stated in the posting.",
+      "level_text": "Entry level - matches your level. Stated in the posting. The posting is entry-level but asks for 5+ years of experience.",
       "experience_status": "unknown",
       "experience_text": "Data Analysis: the posting asks for 5+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted.",
       "min_years": 5
@@ -13343,7 +13343,7 @@
       "job_level": 1,
       "job_level_source": "posting",
       "level_status": "aligned",
-      "level_text": "Entry level - matches your level. Stated in the posting.",
+      "level_text": "Entry level - matches your level. Stated in the posting. The posting is entry-level but asks for 5+ years of experience.",
       "experience_status": "unknown",
       "experience_text": "Data Analysis: the posting asks for 5+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted.",
       "min_years": 5
@@ -14338,7 +14338,7 @@
       "job_level": 1,
       "job_level_source": "posting",
       "level_status": "aligned",
-      "level_text": "Entry level - matches your level. Stated in the posting.",
+      "level_text": "Entry level - matches your level. Stated in the posting. The posting is entry-level but asks for 5+ years of experience.",
       "experience_status": "unknown",
       "experience_text": "Data Analysis: the posting asks for 5+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted.",
       "min_years": 5
@@ -15110,7 +15110,7 @@
       "job_level": 1,
       "job_level_source": "posting",
       "level_status": "unknown",
-      "level_text": "Entry level. Stated in the posting. Add your experience level to compare.",
+      "level_text": "Entry level. Stated in the posting. The posting is entry-level but asks for 5+ years of experience. Add your experience level to compare.",
       "experience_status": "unknown",
       "experience_text": "Data Analysis: the posting asks for 5+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted.",
       "min_years": 5
@@ -16084,7 +16084,7 @@
       "job_level": 1,
       "job_level_source": "posting",
       "level_status": "aligned",
-      "level_text": "Entry level - matches your level. Stated in the posting.",
+      "level_text": "Entry level - matches your level. Stated in the posting. The posting is entry-level but asks for 5+ years of experience.",
       "experience_status": "unknown",
       "experience_text": "Data Analysis: the posting asks for 5+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted.",
       "min_years": 5
@@ -17018,7 +17018,7 @@
       "job_level": 1,
       "job_level_source": "posting",
       "level_status": "stretch",
-      "level_text": "Entry level - one step above your level. Stated in the posting.",
+      "level_text": "Entry level - one step above your level. Stated in the posting. The posting is entry-level but asks for 5+ years of experience.",
       "experience_status": "unknown",
       "experience_text": "Data Analysis: the posting asks for 5+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted.",
       "min_years": 5
@@ -17967,7 +17967,7 @@
       "job_level": 1,
       "job_level_source": "posting",
       "level_status": "below",
-      "level_text": "Entry level - one step below your level. Stated in the posting.",
+      "level_text": "Entry level - one step below your level. Stated in the posting. The posting is entry-level but asks for 5+ years of experience.",
       "experience_status": "unknown",
       "experience_text": "Data Analysis: the posting asks for 5+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted.",
       "min_years": 5
@@ -18893,7 +18893,7 @@
       "job_level": 1,
       "job_level_source": "posting",
       "level_status": "below",
-      "level_text": "Entry level - one step below your level. Stated in the posting.",
+      "level_text": "Entry level - one step below your level. Stated in the posting. The posting is entry-level but asks for 5+ years of experience.",
       "experience_status": "unknown",
       "experience_text": "Data Analysis: the posting asks for 5+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted.",
       "min_years": 5
@@ -19824,7 +19824,7 @@
       "job_level": 1,
       "job_level_source": "posting",
       "level_status": "stretch",
-      "level_text": "Entry level - one step above your level. Stated in the posting.",
+      "level_text": "Entry level - one step above your level. Stated in the posting. The posting is entry-level but asks for 5+ years of experience.",
       "experience_status": "unknown",
       "experience_text": "Data Analysis: the posting asks for 5+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted.",
       "min_years": 5

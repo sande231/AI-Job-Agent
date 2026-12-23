@@ -73,6 +73,8 @@ test("a level the posting states is quoted, and a conflict with the title is lis
   assert.equal(found.facts.find((row) => row.key === "level").value, "Junior");
   assert.equal(found.conflicts.length, 1);
   assert.match(JSON.stringify(found.conflicts), /The job title says/);
+  // The match details say the same conflict, without choosing for the reader.
+  assert.match(matchRows("conflict").find((row) => row.key === "level").text, /The job title says junior, but the posting says senior\./);
 });
 
 test("every posting level has a name, and an unknown one shows nothing", () => {

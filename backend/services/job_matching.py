@@ -929,6 +929,12 @@ def _level(candidate, job):
         return {"status": "unknown", "job": None, "text": unclear}
     words = LEVEL_WORDS.get(job_level, "")
     where = _LEVEL_SOURCE_TEXT.get(source, "")
+    # A conflict the posting reader recorded (the title and a statement, or the level and the years) is
+    # said as the posting says it, never resolved here.
+    conflict = next((item.get("detail") for item in job["reading"].get("conflicts") or []
+                     if item.get("kind") == "experience_level" and item.get("detail")), "")
+    if conflict:
+        where = f"{where} {conflict}".strip()
     if cand is None:
         return {"status": "unknown", "job": words, "source": source,
                 "text": f"{words}. {where} Add your experience level to compare.".replace("  ", " ")}

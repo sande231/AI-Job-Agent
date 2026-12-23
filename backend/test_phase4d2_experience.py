@@ -178,6 +178,17 @@ def test_the_match_level_says_where_the_level_comes_from():
         "Experience level not clearly stated: the job title gives a range."
 
 
+def test_a_level_conflict_is_said_in_the_match_never_resolved():
+    job = job_matching.build_job({"title": "Junior Developer", "description": "This is a senior position."})
+    level = job_matching._level(_candidate(1), job)
+    assert level["status"] == "aligned"  # the title's level is compared, as before
+    assert level["text"] == ("Entry level - matches your level. Stated in the job title. "
+                             "The job title says junior, but the posting says senior.")
+    job = job_matching.build_job({"title": "Data Analyst Intern", "description": "Requirements: 5+ years of experience with SQL."})
+    assert job_matching._level(_candidate(0), job)["text"].endswith(
+        "The posting is an internship but asks for 5+ years of experience.")
+
+
 def test_the_match_experience_text_for_preferred_years():
     job = job_matching.build_job({"title": "Data Analyst", "description": "2 years of experience preferred, not required."})
     result = job_matching._experience({"skills": {}, "timeline": []}, job)
@@ -239,6 +250,8 @@ def test_the_frontend_experience_fixture_is_this_backends_real_response(client, 
         FIXTURE_PATH.write_text(json.dumps(built, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     saved = json.loads(FIXTURE_PATH.read_text(encoding="utf-8"))
     assert built == saved, "Output changed: regenerate the frontend fixture with UPDATE_FIXTURES=1"
+    assert built["examples"]["conflict"]["level_detail"]["text"].endswith(
+        "The job title says junior, but the posting says senior.")
     # The bug, end to end: Internship from the title, never Senior.
     intern = built["examples"]["intern_bug"]
     assert intern["requirements"]["experience"]["level"] == "intern"
