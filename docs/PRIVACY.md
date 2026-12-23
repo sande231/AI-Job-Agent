@@ -371,6 +371,15 @@ See `docs/PHASE4A_DISCOVERY_ARCHITECTURE.md`, section 8.
 - Nothing about the person changed: the profile, the resume and the privacy
   exclusions from matching are the same.
 
+## Alternative qualifications (Phase 4D.2.1)
+
+- **Degree-or-experience alternatives are read and compared on this server**
+  from the saved posting text and the person's own profile. Nothing is sent
+  anywhere, no AI is called, and the results are not stored.
+- The comparison never claims a qualification the profile does not show:
+  "More information is needed to verify either qualification path" when
+  the evidence is incomplete, and equivalent experience is never decided.
+
 ## How Phase 2G checked this
 
 Checked with synthetic data, a fake AI and outbound network blocked:

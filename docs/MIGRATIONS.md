@@ -302,6 +302,19 @@ the end of Phase 3E. For every schema the test checks that:
 - The migration tests pass. One assertion checks the matching rules version
   of an upgraded database (now 4d2.1).
 
+## Phase 4D.2.1: no schema change
+
+- No table, column or index was added or changed. Alternative
+  qualifications and student positions are worked out when a posting is
+  read and are not stored.
+- Matching results are cached in memory only, keyed by
+  `MATCHING_RULES_VERSION` (now 4d21.1), so they are recomputed.
+- Saved AI insights made with matching rules 4d2.1 are shown as outdated
+  ("matching rules changed"), never regenerated or overwritten (the owner's
+  decision 3).
+- The migration tests pass. One assertion checks the matching rules version
+  of an upgraded database (now 4d21.1).
+
 ## Rules for new migrations
 
 - Add; don't change or remove. Never drop or rename a column that an

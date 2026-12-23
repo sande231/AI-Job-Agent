@@ -163,6 +163,17 @@ item is never used through such a link either.
     organisation's years are never years asked for. The scale and its use
     are unchanged; the level text says where the level comes from. See
     `docs/PHASE4D2_EXPERIENCE_ATTRIBUTION.md`.
+  - Phase 4D.2.1 (matching rules 4d21.1): a degree-or-experience alternative
+    ("A degree in IT, or 3 years of comparable work experience") is one
+    requirement. Each path is met, clearly not met or unknown, from the
+    person's own evidence; the requirement is met through either path and
+    counted once. It is a gap only when every path is clearly not met.
+    Otherwise more information is needed (never a gap, never "Unable to
+    verify"; Strong needs it settled, as for unverified years). An
+    unrelated degree or one in progress does not qualify (except for
+    internships), and equivalent experience is never decided. A student
+    position is said as such, never as an internship. See
+    `docs/PHASE4D21_ALTERNATIVE_QUALIFICATIONS.md`.
   - Experienced people are never removed from internships. Without a
     chosen level, an internship gives them no conflict.
   - When the user has chosen a level, a job well below it is a

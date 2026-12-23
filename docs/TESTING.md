@@ -696,3 +696,31 @@ Phase 3F screenshots and browser checks:
   browser: the server-rendered tests always render the desktop layout.
 
 Not done: testing on real phones or tablets, and with screen readers.
+
+## Phase 4D.2.1 tests (alternative qualifications)
+
+- **Frozen first** (commit e4e05f0, before any rule changed):
+  - the policy `evaluation/ground_truth/phase4d21_qualification_policy.md`;
+  - dev (64), regression (20) and held-out (64) postings, and 60 dev and 60 held-out applicant cases, from `evaluation/make_qualification_phase4d21.py`;
+  - the runners `evaluation/phase4d21_qualification.py` (the held-out files only with `--heldout-once` / `--heldout-original`) and `evaluation/phase4d21_ranking.py`;
+  - the Phase 4D.2 code's results.
+
+  Hashes are pinned in `test_phase4d21_evaluation.py` (9 tests), which also checks the held-out separation and records the held-out run as it was, misses included.
+- **`backend/test_phase4d21_qualification.py` (52 tests):**
+  - the brief's alternative and cumulative wordings, unclear wording, and "not every or";
+  - preferred years, mentors' years, student positions;
+  - matching F072 for every kind of candidate, equivalent experience, combined paths, internships;
+  - the preparation question and summary sentence;
+  - the frontend fixture `phase4d21_qualification.json` is this backend's own output.
+- **`frontend/src/phase4d21.test.js` (9 tests):** "Either / or", the match rows and the student label, on the backend's real fixture.
+- **Evaluations** (from an empty temporary folder):
+  - `-m evaluation.phase4d21_qualification --check`;
+  - `-m evaluation.phase4d21_ranking --check`;
+  - `-m evaluation.phase4d21_history --check` reproduces the current behaviour of the older evaluations (results in `results/phase4d21_current/`, every difference against the 4D.2 record listed).
+
+  The 4D.2 records reproduce with their own code: `git archive a199e85`, then `phase4d2_experience --check`, `phase4d2_ranking --check` and `phase4d2_history --check`.
+- **Never run** `phase4d21_qualification --heldout-once` again (it refuses), nor `phase4d2_experience --heldout-once` or `phase4d1_salary --after-freeze`.
+- **Benchmark:** `backend/evaluation/benchmark_phase4d21.py` compares a `git archive` copy of a199e85 with the current code at 100 to 20,000 postings, including qualification reading and matching.
+
+Assertions changed in Phase 4D.2.1 are listed in
+`docs/PHASE4D21_ALTERNATIVE_QUALIFICATIONS.md`, section 11.

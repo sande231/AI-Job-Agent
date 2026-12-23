@@ -470,3 +470,11 @@ The results files stay: they record what each version did.
 - **Same-author data.** The policy, labels, sets and reader are by the same author, so the results are not independent validation. Real postings will contain wording that none of these sets has.
 - **A post-freeze deviation:** department managers have no matching level. This keeps 4D.1's matching, against the frozen policy's mapping (section 6).
 - **A disclosure:** before the held-out run, a script that compared the reader's two years fields was run over every dataset file, the held-out file included. It printed the new reader's years values for about 28 held-out cases (values only, no scores or labels). No rule was changed because of it, and the held-out run itself was made once.
+
+## Phase 4D.2.1
+
+The owner accepted Phase 4D.2 subject to one correction: F072, the
+invented requirement above. Phase 4D.2.1 reads, matches and shows
+degree-or-experience alternatives (rules 4d21.1) and records the owner's
+nine decisions on this phase. This document and its results are unchanged.
+See `docs/PHASE4D21_ALTERNATIVE_QUALIFICATIONS.md`.

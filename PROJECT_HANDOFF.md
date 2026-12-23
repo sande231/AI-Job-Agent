@@ -1,6 +1,16 @@
 # AI Job Agent — Project Handoff
 
-> **Status (2026-12-23): Phase 4D.2 is implemented and waiting for the
+> **Status (2026-12-23): Phase 4D.2.1 is implemented, NOT pushed, and
+> waiting for the owner's decision.** It reads, matches and shows
+> degree-or-experience alternatives ("A degree in IT, or 3 years of
+> comparable work experience" is no longer 3 required years). Dev,
+> regression and the applicant sets are at target, but the fresh held-out
+> postings were not (clear-alternative accuracy 0.56 against 0.95), so the
+> authorized push was stopped. Phase 4E has NOT started. See the "Phase
+> 4D.2.1" section at the end, `docs/PHASE4D21_ALTERNATIVE_QUALIFICATIONS.md`
+> and `~/AI-Job-Agent-review/PHASE4D21_FINAL_REPORT.txt`.
+
+> Earlier status (2026-12-23): **Phase 4D.2 was implemented and waiting for the
 > owner's review (local commits only, not pushed).** It corrects whose
 > experience level and whose years of experience the posting reader gives
 > matching: "Our senior engineers earn $150,000 a year" no longer makes an
@@ -4514,3 +4524,58 @@ years as the applicant's.
 **Rollback:** `git revert e2be15d d6e9b1a 60f0e09 4bc1766` (demonstrated in a clone at the final commit: the before results reproduce byte for byte, and every Phase 3-4D.1 evaluation gives its `2a64a9c` output).
 
 **Next:** the owner's review. No push, no merge, no Phase 4E until asked.
+
+## Phase 4D.2.1 (2026-12-23): alternative qualification accuracy and Phase 4D closure
+
+**Status:** implemented, **not pushed**. The push was authorized only if
+every condition passed, and the held-out acceptance criterion failed.
+Phase 4D.2 (11 commits) and Phase 4D.2.1 remain local commits on
+`phase2-ui-redesign-sanitized`; nothing was merged and no history was
+rewritten. Details, results and disclosures:
+`docs/PHASE4D21_ALTERNATIVE_QUALIFICATIONS.md`.
+
+**The owner's decisions on the Phase 4D.2 review** (recorded in the
+document, section 2):
+1. the department-manager exception is kept, as a documented post-freeze change;
+2. degree-or-experience alternatives are corrected (this phase);
+3. the outdated-insight indicator is accepted, and saved insights are never regenerated automatically;
+4. D4's treatment of unknown levels is kept, and the small entry-level drops (K01, K02, K08) go to 4F;
+5. the 4D.2 held-out results and their disclosure stay, with a fresh validation set for 4D.2.1;
+6. the taxonomy changes over the 3C.1 labels are accepted, with the original labels kept and misses documented;
+7. the 4D.2 performance overhead is accepted;
+8. a fresh salary evaluation is deferred, and the salary regression coverage kept;
+9. a conditional push is authorized (not done: see Status).
+
+**What changed (rules 4d21.1 for the reader, the experience reader and matching):**
+- A degree with no level, substitution, combined paths, equivalent and combination paths are alternatives.
+- Cumulative requirements and their tails stay required.
+- "or a related field" is a field, not a path.
+- "and/or" and ungrouped wording are unclear: they need confirmation and give no years.
+- "a year of" is one year; "helps" is a preference for years; mentors' years are other people's.
+- Matching meets the requirement through either path, counted once:
+  - "Met through your qualifying degree." / "Met through your comparable experience.";
+  - a gap only when every path is clearly not met;
+  - otherwise "More information is needed to verify either qualification path." (never a gap; Strong needs it settled).
+- An unrelated degree or one in progress does not qualify; equivalent experience is never decided.
+- "Student position", never Internship, for a student assistant.
+- The weights, formulas and ranking policy (3f.1, D4) are unchanged.
+
+**Results:**
+- Dev (64) and regression (20): clear-alternative accuracy 1.0 (4D.2 code: 0.48 and 0.333), 0 invented years (12 and 5), required years precision and recall 1.0.
+- Applicants: dev 60/60 and held-out 60/60, 0 unsupported claims (4D.2 code: 0.633 and 0.65, with 7 and 4 unsupported claims).
+- **Held-out postings (64, run once): clear-alternative accuracy 0.56 (target 0.95), 14 invented years** (4D.2 code: 0.28, 21). These are wordings the rules do not know; nothing was tuned afterwards.
+- The 4D.2 sets are still at target; the exposed 4D.2 held-out set now reads F072, F045, F069 and F106 correctly.
+- Ranking over 112 candidates: no nDCG@10 drop above 0.100. The largest is CE17 −0.053, because JE64 now correctly asks for its 3 years. There were 5 label changes, and the named candidates are unchanged.
+
+**Performance against 4D.2:** lists, details, dashboard and trends +0-4%. The
+posting reader is +3-5%, matching on qualification postings +10% (0.04 ms a
+job), and Find & Save, sizes and memory are unchanged.
+
+**Rollback:** `git revert d8e70dd 2fcfbec 5821e1a`. This was demonstrated
+in a clone: the code is then identical to `a199e85`, and the 4D.2 records
+reproduce.
+
+**Next:** the owner's decision. The options are to accept with the
+limitation and push, or to authorize a generalisation step measured on a new
+validation set. No Phase 4E.
+
