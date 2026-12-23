@@ -331,7 +331,9 @@ export function checkRows(raw) {
     });
   }
   for (const [index, item] of list(raw?.education).entries()) {
-    rows.push({ key: `education-${index}`, name: EDUCATION_TOPICS[item?.topic] || "Education", status: item?.status, text: text(item?.text) });
+    // Phase 4D.2.1: a degree-or-experience requirement is one row, named for both paths.
+    const name = item?.kind === "alternative" || item?.kind === "unclear" ? "Degree or experience" : EDUCATION_TOPICS[item?.topic] || "Education";
+    rows.push({ key: `education-${index}`, name, status: item?.status, text: text(item?.text) });
   }
 
   return rows.filter((row) => row.text);

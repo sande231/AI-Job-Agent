@@ -202,12 +202,46 @@ export function durationText(years) {
   return `${years} ${years === 1 ? "year" : "years"}`;
 }
 
-function optionText(option) {
-  const parts = [];
-  if (DEGREE_NAMES[option.degree]) parts.push(DEGREE_NAMES[option.degree]);
-  if (isNumber(option.years)) parts.push(`${durationText(option.years)} of experience`);
-  if (option.experience === "equivalent") parts.push("equivalent experience");
-  return parts.join(" and ");
+// Phase 4D.2.1: each path of a degree-or-experience alternative in the
+// posting's own terms ("degree in IT", "3 years of comparable experience",
+// "master's degree with 2 years of experience"), as the matching text says it.
+const OPTION_DEGREES = {
+  associate: "associate degree",
+  bachelor: "bachelor's degree",
+  master: "master's degree",
+  phd: "PhD",
+  any: "degree",
+};
+const FIELD_NAMES = { it: "IT", cs: "CS" };
+const SMALL_WORDS = new Set(["and", "of", "in", "or", "the", "for"]);
+
+function fieldName(field) {
+  if (FIELD_NAMES[field]) return FIELD_NAMES[field];
+  return field
+    .split(" ")
+    .map((word) => (SMALL_WORDS.has(word) ? word : word.charAt(0).toUpperCase() + word.slice(1)))
+    .join(" ");
+}
+
+function yearsWords(years, kind) {
+  const duration = durationText(years);
+  return duration ? `${duration} of ${text(kind) ? `${text(kind)} ` : ""}experience` : "";
+}
+
+function optionText(option, detail = {}) {
+  if (!option || typeof option !== "object") return "";
+  const fields = Array.isArray(detail?.fields) ? detail.fields.map(text).filter(Boolean) : [];
+  if (OPTION_DEGREES[option.degree]) {
+    let words = OPTION_DEGREES[option.degree];
+    if (fields.length) words += ` in ${fields.map(fieldName).join(" or ")}`;
+    if (isNumber(option.years)) words += ` with ${yearsWords(option.years, detail?.kind)}`;
+    return words;
+  }
+  if (option.education === "equivalent") return "equivalent education";
+  if (isNumber(option.years)) return yearsWords(option.years, detail?.kind);
+  if (option.experience === "combination") return "an equivalent combination of education and experience";
+  if (option.experience === "equivalent") return "equivalent experience";
+  return "";
 }
 
 // "One of: React, Angular or Vue.js", "At least 2 of: ...", "Python and one
@@ -223,8 +257,14 @@ export function choiceText(group) {
   if (group.type === "all") return joinWords(items.map((part) => part.replace(/^One of /, "one of ")), "and");
   if (group.type === "ambiguous") return `${joinWords(items, "/")} (the posting's and/or wording is unclear)`;
   if (group.type === "alternative") {
-    const options = list(group.options).map(optionText).filter(Boolean);
-    return options.length >= 2 ? joinWords(options, "or") : "";
+    // Phase 4D.2.1: wording this app cannot read reliably keeps the posting's
+    // own text (quoted under it) and says it needs confirmation.
+    if (group.unclear === true) return "Degree or experience: the wording is unclear and needs confirmation from the employer";
+    const details = Array.isArray(group.option_details) ? group.option_details : [];
+    const options = list(group.options).map((option, index) => optionText(option, details[index])).filter(Boolean);
+    if (options.length < 2) return "";
+    const words = options.join(" or ");
+    return `${words.charAt(0).toUpperCase()}${words.slice(1)}.`;
   }
   return "";
 }
@@ -244,6 +284,8 @@ export const POSTING_LEVELS = {
   manager: "Manager",
   director: "Director or executive",
 };
+
+export const STUDENT_POSITION = "Student position";
 
 // "2 years preferred, not required" when the posting prefers years but asks
 // for none.
@@ -290,7 +332,9 @@ function experienceRows(experience, add) {
   if (experience.level_status === "ambiguous") {
     add("level", "Level", "Not clearly stated (the job title gives a range)", null, "from the job title");
   } else {
-    add("level", "Level", POSTING_LEVELS[experience.level] || "", experience.level_source === "title" ? null : byRule("experience_level"),
+    // Phase 4D.2.1: a student position ("Student Assistant") is not an internship.
+    const levelName = experience.level === "intern" && experience.level_kind === "student" ? STUDENT_POSITION : POSTING_LEVELS[experience.level];
+    add("level", "Level", levelName || "", experience.level_source === "title" ? null : byRule("experience_level"),
       experience.level_source === "title" ? "from the job title" : "");
   }
   if (experience.internship_experience === "required" || experience.internship_experience === "preferred") {
@@ -308,6 +352,7 @@ function educationRow(education, add) {
   if (education.required === "preferred") details.push("preferred");
   if (education.required === "or_equivalent_experience") details.push("or equivalent experience");
   if (education.required === "alternative") details.push("or another option under “Either / or”");
+  if (education.required === "unclear") details.push("the degree-or-experience wording is unclear (see “Either / or”)");
   if (isNumber(education.min_gpa)) details.push(`minimum GPA ${education.min_gpa}`);
   if (education.returning_student === true) details.push("must be returning to school");
   const head = name ? `${name}${majors.length ? ` in ${joinWords(majors)}` : ""}` : "";

@@ -49,7 +49,9 @@ test("3C.1 requirements: classes, choices, facts, eligibility and conflicts are 
   assert.deepEqual(found.other.map((item) => item.skill), ["AWS"]);
   // Phase 3G: a skill "or" group is one required qualification (shown with
   // the others); "Either / or" keeps the degree-or-experience alternative.
-  assert.deepEqual(found.choices.map((item) => item.value), ["Bachelor's degree or equivalent experience"]);
+  // Phase 4D.2.1 (changed assertion): was "Bachelor's degree or equivalent experience" (no full stop); a
+  // degree-or-experience alternative is now said as one sentence, as the brief writes it.
+  assert.deepEqual(found.choices.map((item) => item.value), ["Bachelor's degree or equivalent experience."]);
   assert.deepEqual(found.requiredQualifications.map((item) => item.value), ["Spark or Databricks", "Python", "SQL"]);
   assert.equal(requirementsSummary(found), "3 required (4 technologies) · 1 preferred · 1 unclear point");
   const facts = Object.fromEntries(found.facts.map((fact) => [fact.key, fact.value]));
@@ -106,7 +108,9 @@ test("3C.1 requirements: pay, durations and choices read naturally and never gue
     choiceText({ type: "all", items: ["Python", { type: "any", items: ["React", "Angular"] }] }),
     "Python and one of React or Angular"
   );
-  assert.equal(choiceText({ type: "alternative", options: [{ years: 3 }, { degree: "master" }] }), "3 years of experience or Master's degree");
+  // Phase 4D.2.1 (changed assertion): was "3 years of experience or Master's degree"; one sentence, with the
+  // degree in lower case after the first path ("Degree in IT or 3 years of comparable experience.").
+  assert.equal(choiceText({ type: "alternative", options: [{ years: 3 }, { degree: "master" }] }), "3 years of experience or master's degree.");
   assert.equal(choiceText({ type: "unknown" }), "");
 });
 
