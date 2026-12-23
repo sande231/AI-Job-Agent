@@ -168,8 +168,17 @@ _TEXT_PATTERNS.insert(0, ("new_grad", _statements(_TEXT_WORDS["new_grad"]) + [
     re.compile(r"^\s*" + _GRADUATES + r"\s+(?:are\s+)?(?:welcome|encouraged)\b", _I)]))
 
 
+# Every statement pattern above needs one of these words, so a sentence without any is skipped
+# (speed only: the same answers).
+_ANY_LEVEL_WORD = re.compile(
+    r"junior|senior|staff|principal|lead|manage|director|executive|entry|mid[- ]level|mid level|apprenticeship"
+    r"|new[- ]grad|recent", _I)
+
+
 def text_level(sentence):
     """(name, match) for a level the sentence states about the opening, or (None, None)."""
+    if not _ANY_LEVEL_WORD.search(sentence):
+        return None, None
     for name, patterns in _TEXT_PATTERNS:
         for pattern in patterns:
             match = pattern.search(sentence)
