@@ -82,7 +82,7 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "3g.3",
+     "rules_version": "4d2.1",
      "catalog_version": "7c667806791d",
      "label": "insufficient",
      "label_text": "Not enough information",
@@ -315,7 +315,7 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "3g.3",
+     "rules_version": "4d2.1",
      "catalog_version": "7c667806791d",
      "label": "limited",
      "label_text": "Limited alignment",
@@ -563,7 +563,7 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "3g.3",
+     "rules_version": "4d2.1",
      "catalog_version": "7c667806791d",
      "label": "limited",
      "label_text": "Limited alignment",
@@ -813,7 +813,7 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "3g.3",
+     "rules_version": "4d2.1",
      "catalog_version": "7c667806791d",
      "label": "limited",
      "label_text": "Limited alignment",
@@ -1053,7 +1053,7 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "3g.3",
+     "rules_version": "4d2.1",
      "catalog_version": "7c667806791d",
      "label": "limited",
      "label_text": "Limited alignment",
@@ -1240,7 +1240,7 @@
   },
   "freshness_rules": "4c.1",
   "matching": {
-   "rules_version": "3g.3",
+   "rules_version": "4d2.1",
    "policy_version": "3f.1",
    "catalog_version": "7c667806791d",
    "local_only": true,
@@ -1302,7 +1302,7 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "3g.3",
+     "rules_version": "4d2.1",
      "label": "insufficient",
      "label_text": "Not enough information",
      "technical_label": "insufficient",
@@ -1422,7 +1422,7 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "3g.3",
+     "rules_version": "4d2.1",
      "label": "limited",
      "label_text": "Limited alignment",
      "technical_label": "limited",
@@ -1550,7 +1550,7 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "3g.3",
+     "rules_version": "4d2.1",
      "label": "limited",
      "label_text": "Limited alignment",
      "technical_label": "limited",
@@ -1678,7 +1678,7 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "3g.3",
+     "rules_version": "4d2.1",
      "label": "limited",
      "label_text": "Limited alignment",
      "technical_label": "limited",
@@ -1779,7 +1779,7 @@
   },
   "freshness_rules": "4c.1",
   "matching": {
-   "rules_version": "3g.3",
+   "rules_version": "4d2.1",
    "policy_version": "3f.1",
    "catalog_version": "7c667806791d",
    "local_only": true,
@@ -2110,7 +2110,7 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "3g.3",
+     "rules_version": "4d2.1",
      "label": "insufficient",
      "label_text": "Not enough information",
      "technical_label": "insufficient",
@@ -2230,7 +2230,7 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "3g.3",
+     "rules_version": "4d2.1",
      "label": "limited",
      "label_text": "Limited alignment",
      "technical_label": "limited",
@@ -2358,7 +2358,7 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "3g.3",
+     "rules_version": "4d2.1",
      "label": "limited",
      "label_text": "Limited alignment",
      "technical_label": "limited",
@@ -2452,7 +2452,7 @@
   },
   "freshness_rules": "4c.1",
   "matching": {
-   "rules_version": "3g.3",
+   "rules_version": "4d2.1",
    "policy_version": "3f.1",
    "catalog_version": "7c667806791d",
    "local_only": true,

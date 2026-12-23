@@ -41,7 +41,7 @@ import bisect
 import html
 import re
 
-from services import pay_reader
+from services import experience_reader, pay_reader
 from services.posting_checks import INSTRUCTION_PATTERNS
 from services.skill_catalog import skill_mentions
 
@@ -57,7 +57,14 @@ from services.skill_catalog import skill_mentions
 #                   apart, and amounts that are not this job's pay.
 #   4d1.2           Phase 4D.1, after the held-out run: "senior engineers on
 #                   this team earn ..." is another role's pay (pay_reader.py).
-RULES_VERSION = "4d1.2"
+#   4d2.1           Phase 4D.2: whose level and whose years
+#                   (services/experience_reader.py). The level comes from the
+#                   title, then from statements about the opening only (never
+#                   from other people, reporting lines, future roles or
+#                   academic standing). Other people's and the organisation's
+#                   years are not the applicant's. Preferred years and "no
+#                   experience required" are kept as their own facts.
+RULES_VERSION = "4d2.1"
 
 # Longer descriptions are read up to this many characters of text; the
 # result says so ("truncated"). Real postings are far shorter.
@@ -491,17 +498,20 @@ _YEARS_CONTEXT = re.compile(
     re.IGNORECASE,
 )
 _INCLUDING = re.compile(r"\bincluding\s+" + _NUM + r"\s*\+?\s*(years?|yrs?|months?)\s+(?:of\s+|in\s+)?([a-z][a-z ]{2,40}?)(?=[.;,]|$)", re.IGNORECASE)
-_LEVELS = [
-    ("new_grad", re.compile(r"\bnew[- ]grads?\b|\bnew graduates?\b|\brecent (?:college )?grad(?:uate)?s?\b", re.IGNORECASE)),
-    ("entry", re.compile(r"\bentry[- ]level\b", re.IGNORECASE)),
-    ("junior", re.compile(r"\bjunior\b|\bjr\.?\s", re.IGNORECASE)),
-    ("senior", re.compile(r"\bsenior\b|\bsr\.?\s", re.IGNORECASE)),
-]
+# (Phase 3C.1-4D.1 read the level from the first of these words in the title or
+# in ANY sentence; Phase 4D.2 reads it in services/experience_reader.py.)
 _NO_EXPERIENCE = re.compile(
     r"\bno (?:prior |previous |professional |relevant )?(?:[\w-]+ )?experience (?:is )?(?:necessary|needed|required)\b"
     r"|\bno experience necessary\b|\bno prior experience\b"
     r"|\bexperience\b[^.;]{0,40}\bnot (?:required|necessary|needed)\b"
     r"|\bwe (?:will )?provide (?:full )?training\b",
+    re.IGNORECASE,
+)
+# "No experience required" as the posting states it (an offer of training alone is not that statement).
+_NO_EXPERIENCE_STATED = re.compile(
+    r"\bno (?:prior |previous |professional |relevant )?(?:[\w-]+ )?experience (?:is )?(?:necessary|needed|required)\b"
+    r"|\bno experience necessary\b|\bno prior experience\b"
+    r"|\bexperience\b[^.;]{0,40}\bnot (?:required|necessary|needed)\b",
     re.IGNORECASE,
 )
 _INTERNSHIP_EXPERIENCE = re.compile(r"\binternship(?:s| or co-?op| experience)\b|\bprior internships?\b", re.IGNORECASE)
@@ -925,13 +935,17 @@ def _alternatives(posting):
     return found
 
 
-def _read_experience(posting, alternatives, conflicts):
+def _read_experience(posting, alternatives, conflicts, employment=()):
     result = {
         "min_years": None, "max_years": None, "level": None, "specific": {}, "optional": None,
         "internship_experience": None, "evidence": [],
+        # Phase 4D.2
+        "level_source": None, "level_status": "not_stated", "preferred_min_years": None, "preferred_max_years": None,
+        "no_experience_required": False, "not_applicant": [],
     }
     alternative_spans = [group["_span"] for group in alternatives]
     best = None  # (min, max, evidence)
+    preferred_best = None
 
     for start, end, line in posting.sentences:
         if any(a <= start and end <= b for a, b in alternative_spans):
@@ -965,9 +979,17 @@ def _read_experience(posting, alternatives, conflicts):
                 high = _years_value(match.group(3), match.group(4)) if match.group(3) else None
                 if low is None:
                     continue
+                # Phase 4D.2: other people's experience and the organisation's history are not the applicant's.
+                owner = experience_reader.years_owner(clause, match.start(), match.end())
+                if owner:
+                    result["not_applicant"].append({"years": low, "reason": owner,
+                                                    "evidence": _ev(posting.text, clause_start, clause_end, line, "not_applicant_years")})
+                    continue
                 if preferred:
                     if result["optional"] is None and result["min_years"] is None:
                         result["optional"] = True
+                    if preferred_best is None or low > preferred_best[0]:
+                        preferred_best = (low, high, _ev(posting.text, clause_start, clause_end, line, "preferred_years"))
                     continue
                 evidence = _ev(posting.text, clause_start, clause_end, line, "years_of_experience")
                 result["evidence"].append(evidence)
@@ -992,31 +1014,84 @@ def _read_experience(posting, alternatives, conflicts):
             if not (posting.mentions_in(start, end) and "experience" in sentence.lower() and not re.search(r"\bno\b", sentence, re.IGNORECASE)):
                 result["optional"] = True
                 result["evidence"].append(_ev(posting.text, start, end, line, "no_experience_needed"))
+                if _NO_EXPERIENCE_STATED.search(sentence):
+                    result["no_experience_required"] = True
 
     if best is not None:
         result["min_years"], result["max_years"] = best[0], best[1]
         if result["optional"] and not _NO_EXPERIENCE.search(best[2]["quote"]):
             result["optional"] = None
+        if not _NO_EXPERIENCE_STATED.search(best[2]["quote"]):
+            result["no_experience_required"] = False
+    if preferred_best is not None:
+        result["preferred_min_years"], result["preferred_max_years"] = preferred_best[0], preferred_best[1]
+        result["evidence"].append(preferred_best[2])
 
-    for level, pattern in _LEVELS:
-        source = pattern.search(posting.title)
-        text_match = None if source else next(
-            ((s, e, line) for s, e, line in posting.sentences if pattern.search(posting.text[s:e])), None)
-        if source or text_match:
-            result["level"] = level
-            if text_match:
-                s, e, line = text_match
-                result["evidence"].append(_ev(posting.text, s, e, line, "experience_level"))
-            break
+    _read_level(posting, result, conflicts, employment)
 
-    if (result["level"] in ("entry", "new_grad") or _TITLE_INTERN.search(posting.title)) and (result["min_years"] or 0) >= 3:
+    low = result["min_years"] or 0
+    level = result["level"]
+    if (level in ("intern", "apprentice", "new_grad", "entry") and low >= 3) or (level == "junior" and low >= 5):
+        kind = {"intern": "an internship", "apprentice": "an apprenticeship", "new_grad": "for new graduates",
+                "entry": "entry-level", "junior": "a junior role"}[level]
         conflicts.append({
             "kind": "experience_level",
-            "detail": f"The posting is {'for new graduates' if result['level'] == 'new_grad' else 'entry-level' if result['level'] == 'entry' else 'an internship'} "
-                      f"but asks for {result['min_years']:g}+ years of experience.",
+            "detail": f"The posting is {kind} but asks for {result['min_years']:g}+ years of experience.",
             "evidence": [best[2]],
         })
     return result
+
+
+_LEVEL_WORDS = {"intern": "an internship", "apprentice": "an apprenticeship", "new_grad": "a new-graduate role",
+                "entry": "entry level", "junior": "junior", "mid": "mid level", "senior": "senior",
+                "staff": "staff or principal", "lead": "lead", "manager": "a management role",
+                "director": "a director or executive role"}
+
+
+def _read_level(posting, result, conflicts, employment):
+    """
+    Phase 4D.2: the opening's level (services/experience_reader.py). The job
+    title first; then a statement about the opening ("This is an entry-level
+    role", "We are hiring a senior ..."); then an internship, co-op or
+    apprenticeship the posting describes. Words about other people never
+    count. A title that names a range ("Junior to Senior") leaves the level
+    unknown. A title and a statement that disagree by two steps or more are
+    kept as a conflict; the title's level stays.
+    """
+    title_name, title_number = experience_reader.title_level(posting.title)
+    if title_number is None and title_name not in (None, "ambiguous"):
+        title_number = experience_reader.LEVEL_NUMBER[title_name]
+    stated = None
+    for s, e, line in posting.sentences:
+        name, _ = experience_reader.text_level(posting.text[s:e])
+        if name:
+            stated = (name, _ev(posting.text, s, e, line, "experience_level"))
+            break
+    if title_name == "ambiguous":
+        result["level_status"] = "ambiguous"
+        return
+    if title_name:
+        result.update(level=title_name, level_source="title", level_status="stated")
+        if stated and abs(experience_reader.LEVEL_NUMBER[stated[0]] - title_number) >= 2:
+            conflicts.append({
+                "kind": "experience_level",
+                "detail": f"The job title says {_LEVEL_WORDS[title_name]}, but the posting says {_LEVEL_WORDS[stated[0]]}.",
+                "evidence": [stated[1]],
+            })
+        return
+    if stated:
+        result.update(level=stated[0], level_source="posting", level_status="stated")
+        result["evidence"].append(stated[1])
+        return
+    for item in employment:
+        # (A research assistantship is a student's position only when the title says so: "Graduate Research Assistant".)
+        name = {"Internship": "intern", "Co-op": "intern", "Apprenticeship": "apprentice"}.get(item["value"])
+        if name:
+            result.update(level=name, level_source="posting" if item["source"] == "description" else "title",
+                          level_status="stated")
+            if item.get("evidence"):
+                result["evidence"].append(dict(item["evidence"], rule="experience_level"))
+            return
 
 
 def _read_education(posting, alternatives):
@@ -1400,7 +1475,11 @@ def understand_posting(title, description, search_details=None, location=None, p
     classes, groups, skill_conflicts = _read_skills(posting)
     conflicts.extend(skill_conflicts)
     alternatives = _alternatives(posting)
-    experience = _read_experience(posting, alternatives, conflicts)
+    # Phase 4D.2: the employment types are read first (an internship the posting describes is its level);
+    # their conflicts keep their place in the list.
+    employment_conflicts = []
+    employment = _read_employment(posting, details, employment_conflicts)
+    experience = _read_experience(posting, alternatives, conflicts, employment)
     education = _read_education(posting, alternatives)
     for group in alternatives:
         del group["_span"]
@@ -1420,7 +1499,7 @@ def understand_posting(title, description, search_details=None, location=None, p
         "experience": experience,
         "education": education,
         "graduation_window": _read_graduation(posting),
-        "employment_types": _read_employment(posting, details, conflicts),
+        "employment_types": conflicts.extend(employment_conflicts) or employment,
         "location": _read_location(posting, conflicts),
         "compensation": compensation,
         "supplementary_compensation": supplementary,

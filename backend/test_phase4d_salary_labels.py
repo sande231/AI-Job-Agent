@@ -58,9 +58,19 @@ def test_the_results_file_is_this_readers_result():
     # apart in results/phase4d1_current/phase4d_salary.json.
     assert hashlib.sha256(phase4d_salary.RESULTS.read_bytes()).hexdigest() == \
         "4cd5c6bba74a5a5ea1420105fde7d8fdc08e1423c9405607f95882c535b66687"
-    saved = json.loads((phase4d_salary.RESULTS.parent / "phase4d1_current" / "phase4d_salary.json")
+    # Phase 4D.2 (changed assertion): the Phase 4D.1 record is kept byte for
+    # byte; the current one (results/phase4d2_current/) differs from it only
+    # in the posting reader's version named in "reader" (the pay readings are
+    # the same).
+    phase4d1 = phase4d_salary.RESULTS.parent / "phase4d1_current" / "phase4d_salary.json"
+    assert hashlib.sha256(phase4d1.read_bytes()).hexdigest() == \
+        "dde6122b629ee3715799bef20e2c7c8656f1011314966d1835a30a49d3818e8d"
+    saved = json.loads((phase4d_salary.RESULTS.parent / "phase4d2_current" / "phase4d_salary.json")
                        .read_text(encoding="utf-8"))
     assert report == saved
+    before = json.loads(phase4d1.read_text(encoding="utf-8"))
+    assert {key: value for key, value in before.items() if key != "reader"} == \
+        {key: value for key, value in report.items() if key != "reader"}
     for name in ("dev", "heldout"):
         failed = [case["id"] for case in report["cases"][name] if not case["correct"]]
         assert sorted({d["case"] for d in report["disagreements"][name]}) == sorted(failed)

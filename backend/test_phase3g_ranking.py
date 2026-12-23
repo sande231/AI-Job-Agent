@@ -58,7 +58,9 @@ def test_results_made_with_rules_3f1_are_kept_unchanged():
 def test_fc09_accounting_work_that_used_excel_counts_as_related_years_not_skill_years():
     from services import job_matching
 
-    assert job_matching.MATCHING_RULES_VERSION == "3g.3"  # Phase 3G.2 (scheduling senses, experience, thin profiles)
+    # Phase 4D.2 (changed assertion): was "3g.3" (Phase 3G.2). 4d2.1 changes whose level and years matching
+    # reads; the rest of this test (transferable years, the label) is unchanged and still holds.
+    assert job_matching.MATCHING_RULES_VERSION == "4d2.1"
     match, _ = _match(_fc09(), _job("FJ22"))
     experience = match["experience"]
     assert experience["status"] == "transferable"

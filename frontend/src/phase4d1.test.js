@@ -28,7 +28,9 @@ function payRows(key) {
 // ---------------------------------------------------------------- pay
 
 test("4D.1: the four Phase 4D false claims are never shown as the job's pay", () => {
-  assert.equal(fixture.rules_version, "4d1.2");
+  // Phase 4D.2 (changed assertion): was "4d1.2". The posting reader is 4d2.1; its pay readings are the
+  // same (the pay reader stays 4d1.2), so every row below is unchanged.
+  assert.equal(fixture.rules_version, "4d2.1");
   assert.deepEqual(payRows("commission"), [
     ["Pay", "$18 per hour (currency not stated)"],
     ["Commission", "up to $2,000 commission per month (currency not stated)"],

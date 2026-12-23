@@ -36,8 +36,11 @@ def not_pay(text, title="Operations Assistant"):
 
 def test_the_rules_version_is_recorded():
     # 4d1.1 was frozen for the held-out run; 4d1.2 is one ownership fix after it.
-    assert RULES_VERSION == "4d1.2" == pay_reader.RULES_VERSION
-    assert read("Pay is $20 per hour.")["rules_version"] == "4d1.2"
+    # Phase 4D.2 (changed assertion): was RULES_VERSION == "4d1.2" == pay_reader.RULES_VERSION. The
+    # posting reader is now 4d2.1 (experience attribution); the pay reader is unchanged and stays 4d1.2.
+    assert pay_reader.RULES_VERSION == "4d1.2"
+    assert RULES_VERSION == "4d2.1"
+    assert read("Pay is $20 per hour.")["rules_version"] == "4d2.1"
 
 
 @pytest.mark.parametrize("text, title, kept", [

@@ -70,7 +70,7 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "3g.3",
+     "rules_version": "4d2.1",
      "catalog_version": "7c667806791d",
      "label": "review",
      "label_text": "Worth reviewing",
@@ -300,7 +300,7 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "3g.3",
+     "rules_version": "4d2.1",
      "catalog_version": "7c667806791d",
      "label": "strong",
      "label_text": "Strong alignment",
@@ -536,7 +536,7 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "3g.3",
+     "rules_version": "4d2.1",
      "catalog_version": "7c667806791d",
      "label": "insufficient",
      "label_text": "Not enough information",
@@ -754,7 +754,7 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "3g.3",
+     "rules_version": "4d2.1",
      "catalog_version": "7c667806791d",
      "label": "limited",
      "label_text": "Limited alignment",
@@ -991,7 +991,7 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "3g.3",
+     "rules_version": "4d2.1",
      "catalog_version": "7c667806791d",
      "label": "limited",
      "label_text": "Limited alignment",
@@ -1234,7 +1234,7 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "3g.3",
+     "rules_version": "4d2.1",
      "catalog_version": "7c667806791d",
      "label": "limited",
      "label_text": "Limited alignment",
@@ -1466,7 +1466,7 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "3g.3",
+     "rules_version": "4d2.1",
      "catalog_version": "7c667806791d",
      "label": "good",
      "label_text": "Good alignment",
@@ -1696,7 +1696,7 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "3g.3",
+     "rules_version": "4d2.1",
      "catalog_version": "7c667806791d",
      "label": "strong",
      "label_text": "Strong alignment",
@@ -1870,7 +1870,7 @@
   },
   "freshness_rules": "4c.1",
   "matching": {
-   "rules_version": "3g.3",
+   "rules_version": "4d2.1",
    "policy_version": "3f.1",
    "catalog_version": "7c667806791d",
    "local_only": true,
@@ -1885,7 +1885,7 @@
  },
  "details": {
   "8": {
-   "rules_version": "3g.3",
+   "rules_version": "4d2.1",
    "catalog_version": "7c667806791d",
    "label": "review",
    "label_text": "Worth reviewing",
@@ -2064,7 +2064,7 @@
     "job": "Internship or student",
     "source": "title",
     "candidate_source": "saved",
-    "text": "Internship or student - matches your level."
+    "text": "Internship or student - matches your level. Stated in the job title."
    },
    "education": [],
    "career_detail": {
@@ -2092,7 +2092,7 @@
     "experience_level": {
      "status": "aligned",
      "label": "Aligned",
-     "text": "Internship or student - matches your level."
+     "text": "Internship or student - matches your level. Stated in the job title."
     },
     "preferred_technologies": {
      "status": "conflict",
@@ -2299,7 +2299,7 @@
    }
   },
   "7": {
-   "rules_version": "3g.3",
+   "rules_version": "4d2.1",
    "catalog_version": "7c667806791d",
    "label": "strong",
    "label_text": "Strong alignment",
@@ -2521,7 +2521,7 @@
     "job": "Internship or student",
     "source": "title",
     "candidate_source": "saved",
-    "text": "Internship or student - matches your level."
+    "text": "Internship or student - matches your level. Stated in the job title."
    },
    "education": [
     {
@@ -2555,7 +2555,7 @@
     "experience_level": {
      "status": "aligned",
      "label": "Aligned",
-     "text": "Internship or student - matches your level."
+     "text": "Internship or student - matches your level. Stated in the job title."
     },
     "preferred_technologies": {
      "status": "aligned",
@@ -2785,7 +2785,7 @@
    }
   },
   "6": {
-   "rules_version": "3g.3",
+   "rules_version": "4d2.1",
    "catalog_version": "7c667806791d",
    "label": "insufficient",
    "label_text": "Not enough information",
@@ -2910,7 +2910,7 @@
     "job": "Internship or student",
     "source": "title",
     "candidate_source": "saved",
-    "text": "Internship or student - matches your level."
+    "text": "Internship or student - matches your level. Stated in the job title."
    },
    "education": [],
    "career_detail": {
@@ -2934,7 +2934,7 @@
     "experience_level": {
      "status": "aligned",
      "label": "Aligned",
-     "text": "Internship or student - matches your level."
+     "text": "Internship or student - matches your level. Stated in the job title."
     },
     "preferred_technologies": {
      "status": "unknown",
@@ -3040,7 +3040,7 @@
    }
   },
   "5": {
-   "rules_version": "3g.3",
+   "rules_version": "4d2.1",
    "catalog_version": "7c667806791d",
    "label": "limited",
    "label_text": "Limited alignment",
@@ -3208,7 +3208,7 @@
     "job": "Mid level",
     "source": "years",
     "candidate_source": "saved",
-    "text": "Mid level - well above your level."
+    "text": "Mid level - well above your level. Judged from the years of experience asked for."
    },
    "education": [],
    "career_detail": {
@@ -3235,7 +3235,7 @@
     "experience_level": {
      "status": "conflict",
      "label": "Conflict",
-     "text": "Mid level - well above your level."
+     "text": "Mid level - well above your level. Judged from the years of experience asked for."
     },
     "preferred_technologies": {
      "status": "conflict",
@@ -3297,7 +3297,7 @@
      "Gap: This is a mid level role; your level is lower.",
      "It is in a different career area (Accounting and Human resources) from the ones you chose.",
      "It is filtered out of your main list because it breaks your strict employment type preference (kept, not deleted).",
-     "It conflicts with your work arrangement and experience level preferences (The posting says Onsite; you chose Remote, Hybrid; Mid level - well above your level), so it is ranked 2 steps lower than its qualifications alone would place it."
+     "It conflicts with your work arrangement and experience level preferences (The posting says Onsite; you chose Remote, Hybrid; Mid level - well above your level. Judged from the years of experience asked for), so it is ranked 2 steps lower than its qualifications alone would place it."
     ],
     "recommended": false,
     "ranking_note": "Out of your main list (under Filtered out). It stays saved and can be opened.",
@@ -3331,7 +3331,7 @@
       {
        "field": "experience_level",
        "name": "experience level",
-       "text": "Mid level - well above your level.",
+       "text": "Mid level - well above your level. Judged from the years of experience asked for.",
        "strict": false
       },
       {
@@ -3419,7 +3419,7 @@
    }
   },
   "4": {
-   "rules_version": "3g.3",
+   "rules_version": "4d2.1",
    "catalog_version": "7c667806791d",
    "label": "limited",
    "label_text": "Limited alignment",
@@ -3603,7 +3603,7 @@
     "job": "Senior",
     "source": "title",
     "candidate_source": "saved",
-    "text": "Senior - well above your level."
+    "text": "Senior - well above your level. Stated in the job title."
    },
    "education": [
     {
@@ -3642,7 +3642,7 @@
     "experience_level": {
      "status": "conflict",
      "label": "Conflict",
-     "text": "Senior - well above your level."
+     "text": "Senior - well above your level. Stated in the job title."
     },
     "preferred_technologies": {
      "status": "conflict",
@@ -3694,7 +3694,7 @@
      "Gaps: The posting asks for 7+ years; your profile shows no work history. The posting asks for a bachelor's degree; yours is expected May 2028 (an expected degree is not a completed one).",
      "It is in one of your career areas (Software engineering).",
      "It is filtered out of your main list because it breaks your strict employment type preference (kept, not deleted).",
-     "It conflicts with your work arrangement, location and experience level preferences (The posting says Onsite; you chose Remote, Hybrid; Austin, TX is not one of your locations; Senior - well above your level), so it is ranked 3 steps lower than its qualifications alone would place it."
+     "It conflicts with your work arrangement, location and experience level preferences (The posting says Onsite; you chose Remote, Hybrid; Austin, TX is not one of your locations; Senior - well above your level. Stated in the job title), so it is ranked 3 steps lower than its qualifications alone would place it."
     ],
     "recommended": false,
     "ranking_note": "Out of your main list (under Filtered out). It stays saved and can be opened.",
@@ -3729,7 +3729,7 @@
       {
        "field": "experience_level",
        "name": "experience level",
-       "text": "Senior - well above your level.",
+       "text": "Senior - well above your level. Stated in the job title.",
        "strict": false
       },
       {
@@ -3836,7 +3836,7 @@
    }
   },
   "3": {
-   "rules_version": "3g.3",
+   "rules_version": "4d2.1",
    "catalog_version": "7c667806791d",
    "label": "limited",
    "label_text": "Limited alignment",
@@ -4058,7 +4058,7 @@
     "job": "Internship or student",
     "source": "title",
     "candidate_source": "saved",
-    "text": "Internship or student - matches your level."
+    "text": "Internship or student - matches your level. Stated in the job title."
    },
    "education": [],
    "career_detail": {
@@ -4084,7 +4084,7 @@
     "experience_level": {
      "status": "aligned",
      "label": "Aligned",
-     "text": "Internship or student - matches your level."
+     "text": "Internship or student - matches your level. Stated in the job title."
     },
     "preferred_technologies": {
      "status": "aligned",
@@ -4327,7 +4327,7 @@
    }
   },
   "2": {
-   "rules_version": "3g.3",
+   "rules_version": "4d2.1",
    "catalog_version": "7c667806791d",
    "label": "good",
    "label_text": "Good alignment",
@@ -4579,7 +4579,7 @@
     "job": "Internship or student",
     "source": "title",
     "candidate_source": "saved",
-    "text": "Internship or student - matches your level."
+    "text": "Internship or student - matches your level. Stated in the job title."
    },
    "education": [],
    "career_detail": {
@@ -4607,7 +4607,7 @@
     "experience_level": {
      "status": "aligned",
      "label": "Aligned",
-     "text": "Internship or student - matches your level."
+     "text": "Internship or student - matches your level. Stated in the job title."
     },
     "preferred_technologies": {
      "status": "aligned",
@@ -4835,7 +4835,7 @@
    }
   },
   "1": {
-   "rules_version": "3g.3",
+   "rules_version": "4d2.1",
    "catalog_version": "7c667806791d",
    "label": "strong",
    "label_text": "Strong alignment",
@@ -5050,7 +5050,7 @@
     "job": "Internship or student",
     "source": "title",
     "candidate_source": "saved",
-    "text": "Internship or student - matches your level."
+    "text": "Internship or student - matches your level. Stated in the job title."
    },
    "education": [
     {
@@ -5084,7 +5084,7 @@
     "experience_level": {
      "status": "aligned",
      "label": "Aligned",
-     "text": "Internship or student - matches your level."
+     "text": "Internship or student - matches your level. Stated in the job title."
     },
     "preferred_technologies": {
      "status": "aligned",
@@ -5374,7 +5374,7 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "3g.3",
+     "rules_version": "4d2.1",
      "catalog_version": "7c667806791d",
      "label": "strong",
      "label_text": "Strong alignment",
@@ -5567,7 +5567,7 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "3g.3",
+     "rules_version": "4d2.1",
      "catalog_version": "7c667806791d",
      "label": "good",
      "label_text": "Good alignment",
@@ -5761,7 +5761,7 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "3g.3",
+     "rules_version": "4d2.1",
      "catalog_version": "7c667806791d",
      "label": "strong",
      "label_text": "Strong alignment",
@@ -5908,7 +5908,7 @@
    "filtered": 2
   },
   "matching": {
-   "rules_version": "3g.3",
+   "rules_version": "4d2.1",
    "policy_version": "3f.1",
    "catalog_version": "7c667806791d",
    "local_only": true,

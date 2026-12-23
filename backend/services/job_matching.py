@@ -35,14 +35,18 @@ import threading
 from collections import OrderedDict
 from datetime import date
 
-from services import career_areas, locations, resume_dates
+from services import career_areas, experience_reader, locations, resume_dates
 from services import profile_records as records
 from services.candidate_evidence import candidate_evidence, evidence_item_id
 from services.job_requirements import extract_requirements
 from services.resume_understanding import DEMONSTRATED, RULES_VERSION as RESUME_RULES_VERSION, education_level
 from services.skill_catalog import RELATED, SKILLS, SUPPORTS, canonical_skill, skill_key, skill_relation
 
-MATCHING_RULES_VERSION = "3g.3"
+# 4d2.1 (Phase 4D.2): the weights, formulas, preference rules and ranking
+# policy are unchanged; the facts they read changed (whose level, whose years:
+# services/experience_reader.py), so saved results and AI insights made with
+# 3g.3 are recomputed or shown as outdated.
+MATCHING_RULES_VERSION = "4d2.1"
 
 # The skill catalog's own content decides its version: any change to a
 # skill, alias, support arrow or family gives a new value.
@@ -423,24 +427,29 @@ def skill_outcome(candidate, name):
 # Job side
 # ---------------------------------------------------------------------------
 
-_TITLE_LEVELS = [
-    (0, re.compile(r"\bintern(?:ship)?s?\b|\bco-?op\b|\bapprentice", re.IGNORECASE)),
-    (5, re.compile(r"\bdirector\b|\bhead of\b|\bvice president\b|\bvp\b|\bchief\b", re.IGNORECASE)),
-    (5, re.compile(r"\bengineering manager\b|\bmanager,? (?:engineering|software|security|data)\b|\bsecurity engineering manager\b", re.IGNORECASE)),
-    (4, re.compile(r"\bstaff\b(?!\s+accountant)|\bprincipal\b|\blead\b|\barchitect\b", re.IGNORECASE)),
-    (3, re.compile(r"\bsenior\b|\bsr\.?\b|\biii\b", re.IGNORECASE)),
-    (1, re.compile(r"\bnew grad(?:uate)?\b|\bjunior\b|\bjr\.?\b|\bentry[- ]level\b|\bassociate\b|\b(?:analyst|engineer|developer|technician) i\b", re.IGNORECASE)),
-    (2, re.compile(r"\bii\b|\bmid[- ]level\b", re.IGNORECASE)),
-]
-_POSTING_LEVELS = {"new_grad": 1, "entry": 1, "junior": 1, "senior": 3}
+# Phase 4D.2: the job title's level and the posting's level come from
+# services/experience_reader.py, which the posting reader uses too, so the
+# level shown and the level matched agree. The scale (LEVEL_WORDS) is
+# unchanged. Changes from the Phase 3E-4D.1 title patterns:
+# - added: student positions and graduate assistantships (0), graduate
+#   programmes (1); a manager of a department ("Office Manager") is shown as
+#   a manager but has no place on this scale (see experience_reader.py);
+# - no longer levels: "Senior Care/Living", "Lead Generation", "Staff
+#   Auditor/Nurse/Writer";
+# - a range ("Junior to Senior") is no level.
+# The posting's own level is now read only from statements about the opening,
+# never from other people ("Our senior engineers earn ...").
+_POSTING_LEVELS = experience_reader.LEVEL_NUMBER
 
 
 def _job_level(title, reading):
-    for value, pattern in _TITLE_LEVELS:
-        if pattern.search(title or ""):
-            return value, "title"
+    name, value = experience_reader.title_level(title)
+    if value is not None:
+        return value, "title"
+    # A level read from the posting's own words. (One read from the title without a place on the scale,
+    # such as "Office Manager", is not used: the rest of the title or the years decide, as before.)
     level = reading["experience"].get("level")
-    if level in _POSTING_LEVELS:
+    if level in _POSTING_LEVELS and reading["experience"].get("level_source") == "posting":
         return _POSTING_LEVELS[level], "posting"
     if any(e["value"] in ("Internship", "Co-op") for e in reading["employment_types"]):
         return 0, "posting"
@@ -725,7 +734,17 @@ def _experience(candidate, job):
     specific = exp.get("specific") or {}
     result = {"min_years": low, "max_years": high, "items": []}
     if exp.get("optional"):
-        result.update(status="not_required", text="The posting says experience is optional.")
+        # Phase 4D.2: the text says which kind of optional it is (the status is unchanged).
+        text = "The posting says experience is optional."
+        preferred = exp.get("preferred_min_years")
+        if isinstance(preferred, (int, float)):
+            top = exp.get("preferred_max_years")
+            span = f"{preferred:g}-{top:g} years" if isinstance(top, (int, float)) and top > preferred else \
+                f"{preferred:g} {'year' if preferred == 1 else 'years'}"
+            text = f"{span} of experience preferred, not required."
+        elif exp.get("no_experience_required"):
+            text = "The posting says no experience is required."
+        result.update(status="not_required", text=text, preferred_min_years=preferred)
         return result
     if specific:
         for skill, years in specific.items():
@@ -891,14 +910,28 @@ def _experience(candidate, job):
     return result
 
 
+# Phase 4D.2: where the job's level comes from, said with it (the status and
+# the comparison are unchanged).
+_LEVEL_SOURCE_TEXT = {
+    "title": "Stated in the job title.",
+    "posting": "Stated in the posting.",
+    "years": "Judged from the years of experience asked for.",
+}
+
+
 def _level(candidate, job):
     job_level, source = job["level"], job["level_source"]
     cand = candidate["level"]
     if job_level is None:
-        return {"status": "unknown", "job": None, "text": "The posting does not make its level clear."}
+        unclear = "Experience level not clearly stated."
+        if (job["reading"]["experience"].get("level_status")) == "ambiguous":
+            unclear = "Experience level not clearly stated: the job title gives a range."
+        return {"status": "unknown", "job": None, "text": unclear}
     words = LEVEL_WORDS.get(job_level, "")
+    where = _LEVEL_SOURCE_TEXT.get(source, "")
     if cand is None:
-        return {"status": "unknown", "job": words, "text": f"{words}. Add your experience level to compare."}
+        return {"status": "unknown", "job": words, "source": source,
+                "text": f"{words}. {where} Add your experience level to compare.".replace("  ", " ")}
     diff = job_level - cand
     if abs(diff) <= 0.5:
         status, text = "aligned", f"{words} - matches your level."
@@ -910,7 +943,8 @@ def _level(candidate, job):
         status, text = "below", f"{words} - one step below your level."
     else:
         status, text = "well_below", f"{words} - well below your level."
-    return {"status": status, "job": words, "source": source, "candidate_source": candidate["level_source"], "text": text}
+    return {"status": status, "job": words, "source": source, "candidate_source": candidate["level_source"],
+            "text": f"{text} {where}".strip()}
 
 
 _MAJOR_FAMILIES = [

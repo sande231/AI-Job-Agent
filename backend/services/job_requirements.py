@@ -47,6 +47,7 @@ the two never disagree.
 
 import re
 
+from services import experience_reader
 from services.job_preferences import INTERN_PATTERN
 from services.posting_checks import ELIGIBILITY_PATTERNS, sentences, suspicious_sentences
 from services.job_understanding import RULES_VERSION, posting_text, understand_posting
@@ -265,6 +266,10 @@ def _min_years(usable, preferred_sentences):
             if _quote(sentence) in preferred_sentences or _PREFERRED_CUE.search(rest[:40]):
                 continue
             if re.search(r"\bper\s*$|\ba\s*$", before[-6:]):
+                continue
+            # Phase 4D.2: other people's or the organisation's years ("Our analysts average 12 years of
+            # experience", "founded 20 years ago") are not asked of the applicant.
+            if experience_reader.years_owner(sentence, match.start(), match.end()):
                 continue
             return {"years": _number(match.group(1)), "quote": _quote(sentence)}
     return None

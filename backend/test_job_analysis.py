@@ -464,7 +464,9 @@ def test_sample_discovery_saves_every_new_job_without_ai(client, monkeypatch):
     for job in response["saved_jobs"]:
         assert job["analysis_status"] == "none"
         assert job["match_score"] is None
-        assert job["local_match"]["rules_version"] == "3g.3"  # Phase 3G.2 rules
+        # Phase 4D.2 (changed assertion): was "3g.3". The matching rules version moved to 4d2.1 because the
+        # facts matching reads (whose level, whose years) changed; weights and formulas did not.
+        assert job["local_match"]["rules_version"] == "4d2.1"
 
 
 # ---------------------------------------------------------

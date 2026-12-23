@@ -492,7 +492,8 @@ def check_api_reads(client, before, profile_kind):
         # and every saved job gets a local match (no AI, no new data needed).
         assert body.get("matching_exclusions", []) == []
         for job in client.get("/discovered-jobs").json()["jobs"]:
-            assert job["local_match"]["rules_version"] == "3g.3"  # Phase 3G.2 rules
+            # Phase 4D.2 (changed assertion): was "3g.3" (matching rules 4d2.1: experience attribution).
+            assert job["local_match"]["rules_version"] == "4d2.1"
         # Phase 3F: older profiles are flexible (never silently strict), and
         # no job is filtered out of the main list by an upgrade.
         assert set(body["preference_modes"].values()) <= {"prefer", "exclude"}

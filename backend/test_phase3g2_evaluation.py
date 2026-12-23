@@ -134,7 +134,19 @@ def test_phase3g2_dev_results_are_reproduced_exactly():
 
     from evaluation import phase3g2
 
-    assert json.loads(json.dumps(phase3g2.dev_results())) == json.loads(phase3g2.RESULTS_PATH.read_text(encoding="utf-8")), (
-        "Phase 3G.2 dev results changed: rerun `venv/bin/python -m evaluation.phase3g2` and explain it in "
-        "docs/PHASE3G2_EVALUATION.md (never after the held-out run to tune a rule)."
+    # Phase 4D.2 (changed assertion): the saved results (matching rules 3g.3)
+    # are kept byte for byte. With rules 4d2.1 they are the same except the
+    # recorded version (results/phase4d2_current/phase3g2_dev.json).
+    import hashlib
+
+    assert hashlib.sha256(phase3g2.RESULTS_PATH.read_bytes()).hexdigest() == "0774d5f86e8201ab76258d8f71b099b5b674f61de988b934380180ef9595751a"
+    current = json.loads(json.dumps(phase3g2.dev_results()))
+    assert current == json.loads((phase3g2.RESULTS_PATH.parent / "phase4d2_current" / "phase3g2_dev.json").read_text(encoding="utf-8"))
+    saved = json.loads(phase3g2.RESULTS_PATH.read_text(encoding="utf-8"))
+    assert saved["phase3g2_dev"]["engine"]["matching_rules"] == "3g.3"
+    assert current["phase3g2_dev"]["engine"]["matching_rules"] == "4d2.1"
+    saved["phase3g2_dev"]["engine"]["matching_rules"] = "4d2.1"
+    assert current == saved, (
+        "Phase 3G.2 dev results changed: rerun `evaluation.phase4d2_history` and explain it in "
+        "docs/PHASE4D2_EXPERIENCE_ATTRIBUTION.md (never after the held-out run to tune a rule)."
     )

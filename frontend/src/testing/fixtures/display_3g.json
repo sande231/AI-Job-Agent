@@ -66,7 +66,7 @@
    "description_is_partial": false
   },
   "local_match": {
-   "rules_version": "3g.3",
+   "rules_version": "4d2.1",
    "catalog_version": "7c667806791d",
    "label": "good",
    "label_text": "Good alignment",
@@ -297,7 +297,7 @@
    "description_is_partial": false
   },
   "requirements": {
-   "version": "4d1.2",
+   "version": "4d2.1",
    "skills": {
     "required": [
      {
@@ -369,7 +369,7 @@
     "statements": []
    },
    "ignored": [],
-   "rules_version": "4d1.2",
+   "rules_version": "4d2.1",
    "truncated": false,
    "skill_classes": {
     "required": [
@@ -508,11 +508,17 @@
    "experience": {
     "min_years": null,
     "max_years": null,
-    "level": null,
+    "level": "intern",
     "specific": {},
     "optional": null,
     "internship_experience": null,
-    "evidence": []
+    "evidence": [],
+    "level_source": "title",
+    "level_status": "stated",
+    "preferred_min_years": null,
+    "preferred_max_years": null,
+    "no_experience_required": false,
+    "not_applicant": []
    },
    "education": null,
    "employment_types": [
@@ -561,7 +567,7 @@
    "conflicts": []
   },
   "local_match": {
-   "rules_version": "3g.3",
+   "rules_version": "4d2.1",
    "catalog_version": "7c667806791d",
    "label": "good",
    "label_text": "Good alignment",
@@ -827,7 +833,7 @@
     "job": "Internship or student",
     "source": "title",
     "candidate_source": "resume",
-    "text": "Internship or student - matches your level."
+    "text": "Internship or student - matches your level. Stated in the job title."
    },
    "education": [],
    "career_detail": {
