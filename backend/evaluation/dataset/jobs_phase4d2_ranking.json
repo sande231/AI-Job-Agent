@@ -1,0 +1,875 @@
+{
+ "_about": "Phase 4D.2 ranking set (synthetic).",
+ "jobs": [
+  {
+   "id": "KS01",
+   "title": "Software Engineer Intern",
+   "company": "Example Software Works 01",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/ks01",
+   "description_lines": [
+    "A summer internship on our team.",
+    "You will work alongside senior engineers and present to the senior leadership team.",
+    "Requirements:",
+    "- Python",
+    "- JavaScript",
+    "- React"
+   ],
+   "search_details": {
+    "created": "2026-11-02"
+   },
+   "label": {
+    "area": "software",
+    "level": "intern",
+    "matching_level": 0
+   }
+  },
+  {
+   "id": "KS02",
+   "title": "Software Engineer Intern",
+   "company": "Example Software Works 02",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/ks02",
+   "description_lines": [
+    "A paid internship for students.",
+    "This role reports to the Director of Technology.",
+    "Requirements:",
+    "- Python",
+    "- JavaScript",
+    "- React"
+   ],
+   "search_details": {
+    "created": "2026-11-03"
+   },
+   "label": {
+    "area": "software",
+    "level": "intern",
+    "matching_level": 0
+   }
+  },
+  {
+   "id": "KS03",
+   "title": "Software Engineer",
+   "company": "Example Software Works 03",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/ks03",
+   "description_lines": [
+    "This is an entry-level position.",
+    "Our senior staff earn $140,000 a year and mentor every new hire.",
+    "Requirements:",
+    "- Python",
+    "- JavaScript",
+    "- React"
+   ],
+   "search_details": {
+    "created": "2026-11-04"
+   },
+   "label": {
+    "area": "software",
+    "level": "entry",
+    "matching_level": 1
+   }
+  },
+  {
+   "id": "KS04",
+   "title": "Associate Software Engineer",
+   "company": "Example Software Works 04",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/ks04",
+   "description_lines": [
+    "Join our team in your first role.",
+    "Report to the Director of Operations.",
+    "Requirements:",
+    "- Python",
+    "- JavaScript",
+    "- React"
+   ],
+   "search_details": {
+    "created": "2026-11-05"
+   },
+   "label": {
+    "area": "software",
+    "level": "entry",
+    "matching_level": 1
+   }
+  },
+  {
+   "id": "KS05",
+   "title": "Junior Software Engineer",
+   "company": "Example Software Works 05",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/ks05",
+   "description_lines": [
+    "Junior role reporting to a senior team member.",
+    "Requirements:",
+    "- Python",
+    "- JavaScript",
+    "- React",
+    "- 1+ years of professional experience"
+   ],
+   "search_details": {
+    "created": "2026-11-06"
+   },
+   "label": {
+    "area": "software",
+    "level": "junior",
+    "matching_level": 1
+   }
+  },
+  {
+   "id": "KS06",
+   "title": "Software Engineer",
+   "company": "Example Software Works 06",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/ks06",
+   "description_lines": [
+    "This is a mid-level role on a small team.",
+    "Learn from professionals with 8+ years of experience.",
+    "Requirements:",
+    "- Python",
+    "- JavaScript",
+    "- React",
+    "- 3+ years of professional experience"
+   ],
+   "search_details": {
+    "created": "2026-11-07"
+   },
+   "label": {
+    "area": "software",
+    "level": "mid",
+    "matching_level": 2
+   }
+  },
+  {
+   "id": "KS07",
+   "title": "Software Engineer II",
+   "company": "Example Software Works 07",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/ks07",
+   "description_lines": [
+    "Own projects end to end.",
+    "Requirements:",
+    "- Python",
+    "- JavaScript",
+    "- React",
+    "- 3+ years of professional experience"
+   ],
+   "search_details": {
+    "created": "2026-11-08"
+   },
+   "label": {
+    "area": "software",
+    "level": "mid",
+    "matching_level": 2
+   }
+  },
+  {
+   "id": "KS08",
+   "title": "Senior Software Engineer",
+   "company": "Example Software Works 08",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/ks08",
+   "description_lines": [
+    "Mentor junior colleagues and interns.",
+    "Requirements:",
+    "- Python",
+    "- JavaScript",
+    "- React",
+    "- 6+ years of professional experience"
+   ],
+   "search_details": {
+    "created": "2026-11-09"
+   },
+   "label": {
+    "area": "software",
+    "level": "senior",
+    "matching_level": 3
+   }
+  },
+  {
+   "id": "KS09",
+   "title": "Software Engineer",
+   "company": "Example Software Works 09",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/ks09",
+   "description_lines": [
+    "We are hiring a senior specialist to own this area.",
+    "Requires 6+ years of professional experience.",
+    "Requirements:",
+    "- Python",
+    "- JavaScript",
+    "- React"
+   ],
+   "search_details": {
+    "created": "2026-11-10"
+   },
+   "label": {
+    "area": "software",
+    "level": "senior",
+    "matching_level": 3
+   }
+  },
+  {
+   "id": "KS10",
+   "title": "Lead Software Engineer",
+   "company": "Example Software Works 10",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/ks10",
+   "description_lines": [
+    "Lead a team of four.",
+    "Requirements:",
+    "- Python",
+    "- JavaScript",
+    "- React",
+    "- 8+ years of professional experience"
+   ],
+   "search_details": {
+    "created": "2026-11-11"
+   },
+   "label": {
+    "area": "software",
+    "level": "lead",
+    "matching_level": 4
+   }
+  },
+  {
+   "id": "KS11",
+   "title": "Software Engineer",
+   "company": "Example Software Works 11",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/ks11",
+   "description_lines": [
+    "You will work alongside senior engineers on a growing team.",
+    "Our company has 25 years of industry experience.",
+    "Pair with senior analysts who review your work.",
+    "Requirements:",
+    "- Python",
+    "- JavaScript",
+    "- React"
+   ],
+   "search_details": {
+    "created": "2026-11-12"
+   },
+   "label": {
+    "area": "software",
+    "level": null,
+    "matching_level": null
+   }
+  },
+  {
+   "id": "KS12",
+   "title": "Software Engineer",
+   "company": "Example Software Works 12",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/ks12",
+   "description_lines": [
+    "Help the team clean data, build reports and fix issues.",
+    "Our senior engineers earn $150,000 a year; this role is a chance to learn from them.",
+    "Requirements:",
+    "- Python",
+    "- JavaScript",
+    "- React"
+   ],
+   "search_details": {
+    "created": "2026-11-13"
+   },
+   "label": {
+    "area": "software",
+    "level": null,
+    "matching_level": null
+   }
+  },
+  {
+   "id": "KD01",
+   "title": "Data Analyst Intern",
+   "company": "Example Data Works 01",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/kd01",
+   "description_lines": [
+    "A summer internship on our team.",
+    "You will work alongside senior engineers and present to the senior leadership team.",
+    "Requirements:",
+    "- SQL",
+    "- Python",
+    "- Excel"
+   ],
+   "search_details": {
+    "created": "2026-11-02"
+   },
+   "label": {
+    "area": "data",
+    "level": "intern",
+    "matching_level": 0
+   }
+  },
+  {
+   "id": "KD02",
+   "title": "Data Analyst Intern",
+   "company": "Example Data Works 02",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/kd02",
+   "description_lines": [
+    "A paid internship for students.",
+    "This role reports to the Director of Technology.",
+    "Requirements:",
+    "- SQL",
+    "- Python",
+    "- Excel"
+   ],
+   "search_details": {
+    "created": "2026-11-03"
+   },
+   "label": {
+    "area": "data",
+    "level": "intern",
+    "matching_level": 0
+   }
+  },
+  {
+   "id": "KD03",
+   "title": "Data Analyst",
+   "company": "Example Data Works 03",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/kd03",
+   "description_lines": [
+    "This is an entry-level position.",
+    "Our senior staff earn $140,000 a year and mentor every new hire.",
+    "Requirements:",
+    "- SQL",
+    "- Python",
+    "- Excel"
+   ],
+   "search_details": {
+    "created": "2026-11-04"
+   },
+   "label": {
+    "area": "data",
+    "level": "entry",
+    "matching_level": 1
+   }
+  },
+  {
+   "id": "KD04",
+   "title": "Associate Data Analyst",
+   "company": "Example Data Works 04",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/kd04",
+   "description_lines": [
+    "Join our team in your first role.",
+    "Report to the Director of Operations.",
+    "Requirements:",
+    "- SQL",
+    "- Python",
+    "- Excel"
+   ],
+   "search_details": {
+    "created": "2026-11-05"
+   },
+   "label": {
+    "area": "data",
+    "level": "entry",
+    "matching_level": 1
+   }
+  },
+  {
+   "id": "KD05",
+   "title": "Junior Data Analyst",
+   "company": "Example Data Works 05",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/kd05",
+   "description_lines": [
+    "Junior role reporting to a senior team member.",
+    "Requirements:",
+    "- SQL",
+    "- Python",
+    "- Excel",
+    "- 1+ years of professional experience"
+   ],
+   "search_details": {
+    "created": "2026-11-06"
+   },
+   "label": {
+    "area": "data",
+    "level": "junior",
+    "matching_level": 1
+   }
+  },
+  {
+   "id": "KD06",
+   "title": "Data Analyst",
+   "company": "Example Data Works 06",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/kd06",
+   "description_lines": [
+    "This is a mid-level role on a small team.",
+    "Learn from professionals with 8+ years of experience.",
+    "Requirements:",
+    "- SQL",
+    "- Python",
+    "- Excel",
+    "- 3+ years of professional experience"
+   ],
+   "search_details": {
+    "created": "2026-11-07"
+   },
+   "label": {
+    "area": "data",
+    "level": "mid",
+    "matching_level": 2
+   }
+  },
+  {
+   "id": "KD07",
+   "title": "Data Analyst II",
+   "company": "Example Data Works 07",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/kd07",
+   "description_lines": [
+    "Own projects end to end.",
+    "Requirements:",
+    "- SQL",
+    "- Python",
+    "- Excel",
+    "- 3+ years of professional experience"
+   ],
+   "search_details": {
+    "created": "2026-11-08"
+   },
+   "label": {
+    "area": "data",
+    "level": "mid",
+    "matching_level": 2
+   }
+  },
+  {
+   "id": "KD08",
+   "title": "Senior Data Analyst",
+   "company": "Example Data Works 08",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/kd08",
+   "description_lines": [
+    "Mentor junior colleagues and interns.",
+    "Requirements:",
+    "- SQL",
+    "- Python",
+    "- Excel",
+    "- 6+ years of professional experience"
+   ],
+   "search_details": {
+    "created": "2026-11-09"
+   },
+   "label": {
+    "area": "data",
+    "level": "senior",
+    "matching_level": 3
+   }
+  },
+  {
+   "id": "KD09",
+   "title": "Data Analyst",
+   "company": "Example Data Works 09",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/kd09",
+   "description_lines": [
+    "We are hiring a senior specialist to own this area.",
+    "Requires 6+ years of professional experience.",
+    "Requirements:",
+    "- SQL",
+    "- Python",
+    "- Excel"
+   ],
+   "search_details": {
+    "created": "2026-11-10"
+   },
+   "label": {
+    "area": "data",
+    "level": "senior",
+    "matching_level": 3
+   }
+  },
+  {
+   "id": "KD10",
+   "title": "Lead Data Analyst",
+   "company": "Example Data Works 10",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/kd10",
+   "description_lines": [
+    "Lead a team of four.",
+    "Requirements:",
+    "- SQL",
+    "- Python",
+    "- Excel",
+    "- 8+ years of professional experience"
+   ],
+   "search_details": {
+    "created": "2026-11-11"
+   },
+   "label": {
+    "area": "data",
+    "level": "lead",
+    "matching_level": 4
+   }
+  },
+  {
+   "id": "KD11",
+   "title": "Data Analyst",
+   "company": "Example Data Works 11",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/kd11",
+   "description_lines": [
+    "You will work alongside senior engineers on a growing team.",
+    "Our company has 25 years of industry experience.",
+    "Pair with senior analysts who review your work.",
+    "Requirements:",
+    "- SQL",
+    "- Python",
+    "- Excel"
+   ],
+   "search_details": {
+    "created": "2026-11-12"
+   },
+   "label": {
+    "area": "data",
+    "level": null,
+    "matching_level": null
+   }
+  },
+  {
+   "id": "KD12",
+   "title": "Data Analyst",
+   "company": "Example Data Works 12",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/kd12",
+   "description_lines": [
+    "Help the team clean data, build reports and fix issues.",
+    "Our senior engineers earn $150,000 a year; this role is a chance to learn from them.",
+    "Requirements:",
+    "- SQL",
+    "- Python",
+    "- Excel"
+   ],
+   "search_details": {
+    "created": "2026-11-13"
+   },
+   "label": {
+    "area": "data",
+    "level": null,
+    "matching_level": null
+   }
+  },
+  {
+   "id": "KI01",
+   "title": "IT Support Technician Intern",
+   "company": "Example It_Support Works 01",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/ki01",
+   "description_lines": [
+    "A summer internship on our team.",
+    "You will work alongside senior engineers and present to the senior leadership team.",
+    "Requirements:",
+    "- Windows",
+    "- Active Directory",
+    "- Troubleshooting"
+   ],
+   "search_details": {
+    "created": "2026-11-02"
+   },
+   "label": {
+    "area": "it_support",
+    "level": "intern",
+    "matching_level": 0
+   }
+  },
+  {
+   "id": "KI02",
+   "title": "IT Support Technician Intern",
+   "company": "Example It_Support Works 02",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/ki02",
+   "description_lines": [
+    "A paid internship for students.",
+    "This role reports to the Director of Technology.",
+    "Requirements:",
+    "- Windows",
+    "- Active Directory",
+    "- Troubleshooting"
+   ],
+   "search_details": {
+    "created": "2026-11-03"
+   },
+   "label": {
+    "area": "it_support",
+    "level": "intern",
+    "matching_level": 0
+   }
+  },
+  {
+   "id": "KI03",
+   "title": "IT Support Technician",
+   "company": "Example It_Support Works 03",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/ki03",
+   "description_lines": [
+    "This is an entry-level position.",
+    "Our senior staff earn $140,000 a year and mentor every new hire.",
+    "Requirements:",
+    "- Windows",
+    "- Active Directory",
+    "- Troubleshooting"
+   ],
+   "search_details": {
+    "created": "2026-11-04"
+   },
+   "label": {
+    "area": "it_support",
+    "level": "entry",
+    "matching_level": 1
+   }
+  },
+  {
+   "id": "KI04",
+   "title": "Associate IT Support Technician",
+   "company": "Example It_Support Works 04",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/ki04",
+   "description_lines": [
+    "Join our team in your first role.",
+    "Report to the Director of Operations.",
+    "Requirements:",
+    "- Windows",
+    "- Active Directory",
+    "- Troubleshooting"
+   ],
+   "search_details": {
+    "created": "2026-11-05"
+   },
+   "label": {
+    "area": "it_support",
+    "level": "entry",
+    "matching_level": 1
+   }
+  },
+  {
+   "id": "KI05",
+   "title": "Junior IT Support Technician",
+   "company": "Example It_Support Works 05",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/ki05",
+   "description_lines": [
+    "Junior role reporting to a senior team member.",
+    "Requirements:",
+    "- Windows",
+    "- Active Directory",
+    "- Troubleshooting",
+    "- 1+ years of professional experience"
+   ],
+   "search_details": {
+    "created": "2026-11-06"
+   },
+   "label": {
+    "area": "it_support",
+    "level": "junior",
+    "matching_level": 1
+   }
+  },
+  {
+   "id": "KI06",
+   "title": "IT Support Technician",
+   "company": "Example It_Support Works 06",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/ki06",
+   "description_lines": [
+    "This is a mid-level role on a small team.",
+    "Learn from professionals with 8+ years of experience.",
+    "Requirements:",
+    "- Windows",
+    "- Active Directory",
+    "- Troubleshooting",
+    "- 3+ years of professional experience"
+   ],
+   "search_details": {
+    "created": "2026-11-07"
+   },
+   "label": {
+    "area": "it_support",
+    "level": "mid",
+    "matching_level": 2
+   }
+  },
+  {
+   "id": "KI07",
+   "title": "IT Support Technician II",
+   "company": "Example It_Support Works 07",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/ki07",
+   "description_lines": [
+    "Own projects end to end.",
+    "Requirements:",
+    "- Windows",
+    "- Active Directory",
+    "- Troubleshooting",
+    "- 3+ years of professional experience"
+   ],
+   "search_details": {
+    "created": "2026-11-08"
+   },
+   "label": {
+    "area": "it_support",
+    "level": "mid",
+    "matching_level": 2
+   }
+  },
+  {
+   "id": "KI08",
+   "title": "Senior IT Support Technician",
+   "company": "Example It_Support Works 08",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/ki08",
+   "description_lines": [
+    "Mentor junior colleagues and interns.",
+    "Requirements:",
+    "- Windows",
+    "- Active Directory",
+    "- Troubleshooting",
+    "- 6+ years of professional experience"
+   ],
+   "search_details": {
+    "created": "2026-11-09"
+   },
+   "label": {
+    "area": "it_support",
+    "level": "senior",
+    "matching_level": 3
+   }
+  },
+  {
+   "id": "KI09",
+   "title": "IT Support Technician",
+   "company": "Example It_Support Works 09",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/ki09",
+   "description_lines": [
+    "We are hiring a senior specialist to own this area.",
+    "Requires 6+ years of professional experience.",
+    "Requirements:",
+    "- Windows",
+    "- Active Directory",
+    "- Troubleshooting"
+   ],
+   "search_details": {
+    "created": "2026-11-10"
+   },
+   "label": {
+    "area": "it_support",
+    "level": "senior",
+    "matching_level": 3
+   }
+  },
+  {
+   "id": "KI10",
+   "title": "Lead IT Support Technician",
+   "company": "Example It_Support Works 10",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/ki10",
+   "description_lines": [
+    "Lead a team of four.",
+    "Requirements:",
+    "- Windows",
+    "- Active Directory",
+    "- Troubleshooting",
+    "- 8+ years of professional experience"
+   ],
+   "search_details": {
+    "created": "2026-11-11"
+   },
+   "label": {
+    "area": "it_support",
+    "level": "lead",
+    "matching_level": 4
+   }
+  },
+  {
+   "id": "KI11",
+   "title": "IT Support Technician",
+   "company": "Example It_Support Works 11",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/ki11",
+   "description_lines": [
+    "You will work alongside senior engineers on a growing team.",
+    "Our company has 25 years of industry experience.",
+    "Pair with senior analysts who review your work.",
+    "Requirements:",
+    "- Windows",
+    "- Active Directory",
+    "- Troubleshooting"
+   ],
+   "search_details": {
+    "created": "2026-11-12"
+   },
+   "label": {
+    "area": "it_support",
+    "level": null,
+    "matching_level": null
+   }
+  },
+  {
+   "id": "KI12",
+   "title": "IT Support Technician",
+   "company": "Example It_Support Works 12",
+   "location": "Baltimore, MD",
+   "source": "Synthetic",
+   "job_url": "https://jobs.example.com/ki12",
+   "description_lines": [
+    "Help the team clean data, build reports and fix issues.",
+    "Our senior engineers earn $150,000 a year; this role is a chance to learn from them.",
+    "Requirements:",
+    "- Windows",
+    "- Active Directory",
+    "- Troubleshooting"
+   ],
+   "search_details": {
+    "created": "2026-11-13"
+   },
+   "label": {
+    "area": "it_support",
+    "level": null,
+    "matching_level": null
+   }
+  }
+ ]
+}

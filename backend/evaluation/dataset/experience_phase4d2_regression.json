@@ -1,0 +1,648 @@
+{
+ "labels_version": "4d2.1",
+ "set": "regression",
+ "about": "Examples already observed or given by the owner: regression only, never a held-out set.",
+ "cases": [
+  {
+   "id": "R-D18",
+   "area": "data",
+   "title": "Data Analyst Intern",
+   "description": "You will help the analytics team clean data, build reports and present findings to the people who use them. You will work with SQL and Python and learn from experienced mentors. Our senior engineers earn $150,000 a year; this internship is a chance to learn from them. Apply with your resume and a short note about a project you enjoyed.",
+   "source": "Phase 4D.1 salary set, case D18 (observed: read 'senior' from other people)",
+   "expected": {
+    "level": "intern",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "observed",
+    "other_person",
+    "salary_other"
+   ]
+  },
+  {
+   "id": "R-H017",
+   "area": "software",
+   "title": "Graduate Software Engineer",
+   "description": "Join a product squad, pair with senior engineers and ship code in your first month. €42,000 – €48,000 per year. A computing degree or equivalent experience is required.",
+   "source": "Phase 4D.1 salary set, case H017 (observed: read 'senior' from other people)",
+   "expected": {
+    "level": "new_grad",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "observed",
+    "other_person",
+    "other_person"
+   ]
+  },
+  {
+   "id": "R-H018",
+   "area": "software",
+   "title": "Graduate Software Engineer",
+   "description": "Join a product squad, pair with senior engineers and ship code in your first month. Graduates also receive a €3,000 relocation package. A computing degree or equivalent experience is required.",
+   "source": "Phase 4D.1 salary set, case H018 (observed: read 'senior' from other people)",
+   "expected": {
+    "level": "new_grad",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "observed",
+    "other_person",
+    "other_person"
+   ]
+  },
+  {
+   "id": "R-H065",
+   "area": "software",
+   "title": "Graduate Software Engineer",
+   "description": "Join a product squad, pair with senior engineers and ship code in your first month. Salary up to €55,000. A computing degree or equivalent experience is required.",
+   "source": "Phase 4D.1 salary set, case H065 (observed: read 'senior' from other people)",
+   "expected": {
+    "level": "new_grad",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "observed",
+    "other_person",
+    "other_person"
+   ]
+  },
+  {
+   "id": "R-H091",
+   "area": "software",
+   "title": "Graduate Software Engineer",
+   "description": "Join a product squad, pair with senior engineers and ship code in your first month. Our graduates progress to €70,000 within three years. A computing degree or equivalent experience is required.",
+   "source": "Phase 4D.1 salary set, case H091 (observed: read 'senior' from other people)",
+   "expected": {
+    "level": "new_grad",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "observed",
+    "other_person",
+    "other_person"
+   ]
+  },
+  {
+   "id": "R-H037",
+   "area": "software",
+   "title": "Game QA Tester",
+   "description": "Play pre-release builds, reproduce bugs and write clear reports for developers. Our senior producers make $130,000 a year. French and English are both used on the team.",
+   "source": "Phase 4D.1 salary set, case H037 (observed: read 'senior' from other people)",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "observed",
+    "other_person",
+    "salary_other"
+   ]
+  },
+  {
+   "id": "R-4D2-BUG",
+   "area": "data",
+   "title": "Data Analyst Intern",
+   "description": "You will help the analytics team clean data, build reports and present findings to people who use them. Work with SQL and Python and learn from experienced mentors. Our senior engineers earn $150,000 a year; this internship is a chance to learn from them.",
+   "expected": {
+    "level": "intern",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "internship",
+    "observed",
+    "other_person",
+    "salary_other",
+    "short"
+   ]
+  },
+  {
+   "id": "R-OWN01",
+   "area": "software",
+   "title": "Software Developer",
+   "description": "Build and test features for our web application.\nWork alongside senior engineers.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "other_person",
+    "owner_example",
+    "short"
+   ]
+  },
+  {
+   "id": "R-OWN02",
+   "area": "software",
+   "title": "Software Developer",
+   "description": "Build and test features for our web application.\nReport to the Director of Engineering.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "owner_example",
+    "reports_to",
+    "short"
+   ]
+  },
+  {
+   "id": "R-OWN03",
+   "area": "software",
+   "title": "Software Developer",
+   "description": "Build and test features for our web application.\nLearn from experienced developers.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "other_person",
+    "owner_example",
+    "short"
+   ]
+  },
+  {
+   "id": "R-OWN04",
+   "area": "software",
+   "title": "Software Developer",
+   "description": "Build and test features for our web application.\nInterns may become full-time engineers.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "future_role",
+    "owner_example",
+    "short"
+   ]
+  },
+  {
+   "id": "R-OWN05",
+   "area": "software",
+   "title": "Software Developer",
+   "description": "Build and test features for our web application.\nSenior students are encouraged to apply.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "academic_standing",
+    "owner_example",
+    "short"
+   ]
+  },
+  {
+   "id": "R-OWN06",
+   "area": "software",
+   "title": "Software Developer",
+   "description": "Build and test features for our web application.\nMust be a college junior or senior.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "academic_standing",
+    "owner_example",
+    "short"
+   ]
+  },
+  {
+   "id": "R-OWN07",
+   "area": "software",
+   "title": "Software Development Intern",
+   "description": "Build and test features for our web application.\nLead a small project as an intern.",
+   "expected": {
+    "level": "intern",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "owner_example",
+    "responsibility",
+    "short"
+   ]
+  },
+  {
+   "id": "R-OWN08",
+   "area": "software",
+   "title": "Software Developer",
+   "description": "Build and test features for our web application.\nOur engineers have 10 years of experience.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [
+     10
+    ],
+    "targeted": null
+   },
+   "kinds": [
+    "other_years",
+    "owner_example",
+    "short"
+   ]
+  },
+  {
+   "id": "R-OWN09",
+   "area": "software",
+   "title": "Software Developer",
+   "description": "Build and test features for our web application.\nOur company has 25 years of industry experience.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [
+     25
+    ],
+    "targeted": null
+   },
+   "kinds": [
+    "org_history",
+    "owner_example",
+    "short"
+   ]
+  },
+  {
+   "id": "R-OWN10",
+   "area": "software",
+   "title": "Software Developer",
+   "description": "Build and test features for our web application.\nWork with a manager who has 15 years of experience.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [
+     15
+    ],
+    "targeted": null
+   },
+   "kinds": [
+    "other_years",
+    "owner_example",
+    "short"
+   ]
+  },
+  {
+   "id": "R-OWN11",
+   "area": "software",
+   "title": "Software Developer",
+   "description": "Build and test features for our web application.\nThe team brings 50 years of combined experience.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [
+     50
+    ],
+    "targeted": null
+   },
+   "kinds": [
+    "other_years",
+    "owner_example",
+    "short"
+   ]
+  },
+  {
+   "id": "R-OWN12",
+   "area": "software",
+   "title": "Software Developer",
+   "description": "Build and test features for our web application.\nFounded 20 years ago.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [
+     20
+    ],
+    "targeted": null
+   },
+   "kinds": [
+    "org_history",
+    "owner_example",
+    "short"
+   ]
+  },
+  {
+   "id": "R-OWN13",
+   "area": "software",
+   "title": "Software Developer",
+   "description": "Build and test features for our web application.\nLearn from professionals with 8+ years of experience.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [
+     8
+    ],
+    "targeted": null
+   },
+   "kinds": [
+    "other_years",
+    "owner_example",
+    "short"
+   ]
+  },
+  {
+   "id": "R-OWN14",
+   "area": "software",
+   "title": "Senior Software Engineer",
+   "description": "Build our core services.\nSenior Software Engineer.",
+   "expected": {
+    "level": "senior",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "positive"
+   },
+   "kinds": [
+    "genuine_senior",
+    "owner_example",
+    "short"
+   ]
+  },
+  {
+   "id": "R-OWN15",
+   "area": "software",
+   "title": "Junior Developer",
+   "description": "Junior developer reporting to a senior developer.",
+   "expected": {
+    "level": "junior",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "owner_example",
+    "reports_to",
+    "short"
+   ]
+  },
+  {
+   "id": "R-OWN16",
+   "area": "software",
+   "title": "Software Developer",
+   "description": "Build and test features for our web application.\nApplicants must have 3 years of Python experience.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 3,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": null
+   },
+   "kinds": [
+    "owner_example",
+    "short",
+    "years"
+   ]
+  },
+  {
+   "id": "R-OWN17",
+   "area": "software",
+   "title": "Software Developer",
+   "description": "Build and test features for our web application.\nRequires 2+ years of professional experience.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 2,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": null
+   },
+   "kinds": [
+    "owner_example",
+    "short",
+    "years"
+   ]
+  },
+  {
+   "id": "R-OWN18",
+   "area": "software",
+   "title": "Software Developer",
+   "description": "Build and test features for our web application.\n1-2 years preferred.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": {
+     "min": 1,
+     "max": 2
+    },
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": null
+   },
+   "kinds": [
+    "owner_example",
+    "short",
+    "years"
+   ]
+  },
+  {
+   "id": "R-OWN19",
+   "area": "software",
+   "title": "Software Developer",
+   "description": "Build and test features for our web application.\nMinimum 5 years of relevant experience.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 5,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": null
+   },
+   "kinds": [
+    "owner_example",
+    "short",
+    "years"
+   ]
+  },
+  {
+   "id": "R-OWN20",
+   "area": "software",
+   "title": "Software Developer",
+   "description": "Build and test features for our web application.\nPrior internship experience preferred.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": null
+   },
+   "kinds": [
+    "owner_example",
+    "short",
+    "years"
+   ]
+  },
+  {
+   "id": "R-OWN21",
+   "area": "software",
+   "title": "Software Developer",
+   "description": "Build and test features for our web application.\nNo prior professional experience required.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": true,
+    "not_applicant_years": [],
+    "targeted": null
+   },
+   "kinds": [
+    "owner_example",
+    "short",
+    "years"
+   ]
+  },
+  {
+   "id": "R-OWN22",
+   "area": "software",
+   "title": "Software Developer",
+   "description": "Build and test features for our web application.\nCurrently pursuing a bachelor's degree.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": null
+   },
+   "kinds": [
+    "owner_example",
+    "short",
+    "years"
+   ]
+  }
+ ]
+}

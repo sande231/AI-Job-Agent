@@ -1,0 +1,2597 @@
+{
+ "labels_version": "4d2.1",
+ "set": "heldout",
+ "about": "Synthetic postings written by the same author as the reader (Phase 4D.2). Labels follow ground_truth/phase4d2_experience_policy.md, written before any experience rule changed. Run once, after the reader is frozen.",
+ "cases": [
+  {
+   "id": "F001",
+   "area": "software",
+   "title": "Summer Intern, Web Engineering",
+   "description": "Shadow the senior members of the web team during your first weeks.\nSome exposure to HTML, CSS and JavaScript from class or personal projects.",
+   "expected": {
+    "level": "intern",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "internship",
+    "other_person",
+    "short"
+   ]
+  },
+  {
+   "id": "F002",
+   "area": "data",
+   "title": "Analytics Internship",
+   "description": "A paid placement in our insights unit.\nSeasoned practitioners mentor every placement student.\nYou should know some SQL.",
+   "expected": {
+    "level": "intern",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "internship",
+    "other_person",
+    "short"
+   ]
+  },
+  {
+   "id": "F003",
+   "area": "cybersecurity",
+   "title": "Security Operations Intern",
+   "description": "You will report directly to our VP of Security.\nBasic scripting in Python or PowerShell.",
+   "expected": {
+    "level": "intern",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "internship",
+    "reports_to",
+    "short"
+   ]
+  },
+  {
+   "id": "F004",
+   "area": "accounting",
+   "title": "Audit Intern",
+   "description": "Join engagement teams during busy season.\nOpen to rising seniors and juniors in an accredited accounting programme.\nFor context, our principal consultants bill $200 an hour.",
+   "expected": {
+    "level": "intern",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "academic_standing",
+    "internship",
+    "salary_other",
+    "short"
+   ]
+  },
+  {
+   "id": "F005",
+   "area": "marketing",
+   "title": "Brand Marketing Intern",
+   "description": "Draft copy and help organise launch events.\nStrong performers can be considered for a permanent senior position later on.\nCanva or Adobe Express skills are useful.",
+   "expected": {
+    "level": "intern",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "future_role",
+    "internship",
+    "short"
+   ]
+  },
+  {
+   "id": "F006",
+   "area": "it_support",
+   "title": "Technical Support Intern",
+   "description": "Set up equipment and answer walk-up questions.\nYour supervisor has spent 18 years in enterprise support and will check in daily.\nPrevious internships are a bonus.",
+   "expected": {
+    "level": "intern",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [
+     18
+    ],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "internship",
+    "other_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F007",
+   "area": "healthcare_admin",
+   "title": "Hospital Administration Intern",
+   "description": "Rotate through admissions, billing and quality.\nHelp senior patients complete registration forms.\nFinal-year students and those in their senior year of college may apply.",
+   "expected": {
+    "level": "intern",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "academic_standing",
+    "internship",
+    "other_person",
+    "short"
+   ]
+  },
+  {
+   "id": "F008",
+   "area": "data",
+   "title": "Co-op, Data Engineering",
+   "description": "An eight-month co-op on our pipelines team.\nYou will sit with our lead engineer and the head of data.\nPython coursework expected.",
+   "expected": {
+    "level": "intern",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "internship",
+    "other_person",
+    "short"
+   ]
+  },
+  {
+   "id": "F009",
+   "area": "administrative",
+   "title": "Student Worker, Front Office",
+   "description": "Flexible hours for enrolled students.\nYou will brief executives and directors on visitor numbers each month.\nFriendly and organised.",
+   "expected": {
+    "level": "intern",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "internship",
+    "other_person",
+    "short"
+   ]
+  },
+  {
+   "id": "F010",
+   "area": "software",
+   "title": "Graduate Teaching Assistant, Computing",
+   "description": "Support lab sessions for first-year programming.\nWork under a senior lecturer and the programme director.\nEnrolled in a graduate degree in computing.",
+   "expected": {
+    "level": "intern",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "internship",
+    "other_person",
+    "short"
+   ]
+  },
+  {
+   "id": "F011",
+   "area": "cybersecurity",
+   "title": "Cyber Apprentice",
+   "description": "An 18-month apprenticeship with a recognised qualification.\nSenior analysts guide apprentices through real investigations.\nNo experience necessary; full training provided.",
+   "expected": {
+    "level": "apprentice",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": true,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "no_experience",
+    "other_person",
+    "short"
+   ]
+  },
+  {
+   "id": "F012",
+   "area": "accounting",
+   "title": "Finance Apprenticeship",
+   "description": "Study towards an accounting qualification while you work.\nApprentices spend one day a week at college.",
+   "expected": {
+    "level": "apprentice",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": null
+   },
+   "kinds": [
+    "short"
+   ]
+  },
+  {
+   "id": "F013",
+   "area": "software",
+   "title": "Graduate Software Engineer",
+   "description": "Our graduate intake starts in September.\nSenior engineers run a ten-week bootcamp for every new joiner.\nA computing degree awarded this year or last year.",
+   "expected": {
+    "level": "new_grad",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "other_person",
+    "short"
+   ]
+  },
+  {
+   "id": "F014",
+   "area": "data",
+   "title": "New Graduate Data Analyst",
+   "description": "Designed for new grads who finished their degree within the last year.\nYou'll shadow analysts with 9+ years of experience.\nExcel and some SQL.",
+   "expected": {
+    "level": "new_grad",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [
+     9
+    ],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "other_years",
+    "short",
+    "text_level"
+   ]
+  },
+  {
+   "id": "F015",
+   "area": "marketing",
+   "title": "Marketing Executive",
+   "description": "A first role for people who recently finished their degree; ideal for new graduates.\nHelp plan campaigns with our brand team.",
+   "expected": {
+    "level": "new_grad",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": null
+   },
+   "kinds": [
+    "short",
+    "text_level",
+    "title_not_level"
+   ]
+  },
+  {
+   "id": "F016",
+   "area": "customer_service",
+   "title": "Customer Care Advisor - Entry Level",
+   "description": "Answer customer calls about billing.\nOur floor supervisors and senior advisors are there on every shift.\nNo experience necessary; full training provided.",
+   "expected": {
+    "level": "entry",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": true,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "no_experience",
+    "other_person",
+    "short"
+   ]
+  },
+  {
+   "id": "F017",
+   "area": "data",
+   "title": "Associate Data Analyst",
+   "description": "Maintain weekly KPI reports.\nIdeally you have 1 year of experience with Power BI.\nYou will brief executives and directors on the results.",
+   "expected": {
+    "level": "entry",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": {
+     "min": 1,
+     "max": null
+    },
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "other_person",
+    "preferred_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F018",
+   "area": "it_support",
+   "title": "Service Desk Analyst I",
+   "description": "Handle first-line calls and tickets.\nCandidates need 1 or more years of experience in a customer-facing technical role.\nYour mentor has spent 18 years in IT service management.",
+   "expected": {
+    "level": "entry",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 1,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [
+     18
+    ],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "other_years",
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F019",
+   "area": "administrative",
+   "title": "Office Administrator",
+   "description": "Keep the office running smoothly for 20 staff.\nWe welcome applicants at the start of their careers; the role is entry level.\nWe have been serving clients for over 30 years.",
+   "expected": {
+    "level": "entry",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [
+     30
+    ],
+    "targeted": null
+   },
+   "kinds": [
+    "org_history",
+    "short",
+    "text_level"
+   ]
+  },
+  {
+   "id": "F020",
+   "area": "healthcare_admin",
+   "title": "Front Desk Coordinator",
+   "description": "Greet patients and manage the waiting room.\nThe coordinator position is an entry level opening in our family practice.\nEstablished in 2004, the practice has 22 years of history in the community.",
+   "expected": {
+    "level": "entry",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [
+     22
+    ],
+    "targeted": null
+   },
+   "kinds": [
+    "org_history",
+    "short",
+    "text_level"
+   ]
+  },
+  {
+   "id": "F021",
+   "area": "software",
+   "title": "Jr. Web Developer",
+   "description": "You'll be the junior member of a three-person team led by our tech lead.\nYou should bring at least 1 year of hands-on experience with PHP.",
+   "expected": {
+    "level": "junior",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 1,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "other_person",
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F022",
+   "area": "marketing",
+   "title": "Junior Copywriter",
+   "description": "Write product pages and emails.\nOur creative director earns over $150,000, and our juniors learn from her daily.\nA portfolio of writing samples.",
+   "expected": {
+    "level": "junior",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "other_person",
+    "salary_other",
+    "short"
+   ]
+  },
+  {
+   "id": "F023",
+   "area": "cybersecurity",
+   "title": "Junior Penetration Tester",
+   "description": "Run scoped tests under supervision.\nCollectively, our testers hold more than 40 years of experience.\nOSCP or equivalent study is welcome.",
+   "expected": {
+    "level": "junior",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [
+     40
+    ],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "other_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F024",
+   "area": "data",
+   "title": "Data Analyst II",
+   "description": "Own analytics for two product lines.\nCandidates need 3 or more years of experience in analytics.\nCoach interns on SQL style.",
+   "expected": {
+    "level": "mid",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 3,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": null
+   },
+   "kinds": [
+    "required_years",
+    "responsibility",
+    "short"
+   ]
+  },
+  {
+   "id": "F025",
+   "area": "software",
+   "title": "Backend Engineer",
+   "description": "We are hiring at the mid level for this opening.\nYou should bring at least 3 years of hands-on experience with Node.js.",
+   "expected": {
+    "level": "mid",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 3,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": null
+   },
+   "kinds": [
+    "required_years",
+    "short",
+    "text_level"
+   ]
+  },
+  {
+   "id": "F026",
+   "area": "cybersecurity",
+   "title": "Mid-Level SOC Analyst",
+   "description": "Investigate escalated alerts.\nRequired: 3+ years of experience in a security operations centre.\nYou will report directly to our Head of Detection.",
+   "expected": {
+    "level": "mid",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 3,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": null
+   },
+   "kinds": [
+    "reports_to",
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F027",
+   "area": "software",
+   "title": "Sr. Backend Developer",
+   "description": "Own the reliability of our order services.\nWork alongside junior developers and support their growth.\nRequired: 6+ years of experience building backend systems.",
+   "expected": {
+    "level": "senior",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 6,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "positive"
+   },
+   "kinds": [
+    "genuine_senior",
+    "multi_person",
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F028",
+   "area": "it_support",
+   "title": "Senior Systems Administrator",
+   "description": "Run our Linux estate and on-call rota.\nCandidates need 6 or more years of experience in systems administration.",
+   "expected": {
+    "level": "senior",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 6,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "positive"
+   },
+   "kinds": [
+    "genuine_senior",
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F029",
+   "area": "marketing",
+   "title": "Campaign Strategist",
+   "description": "This is a senior position with ownership of our paid media budget.\nRequired: 7+ years of experience in performance marketing.",
+   "expected": {
+    "level": "senior",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 7,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "positive"
+   },
+   "kinds": [
+    "genuine_senior",
+    "required_years",
+    "short",
+    "text_level"
+   ]
+  },
+  {
+   "id": "F030",
+   "area": "customer_service",
+   "title": "Senior Support Engineer",
+   "description": "Handle the hardest technical tickets and write runbooks.\nYou will report directly to our VP of Customer Experience.\nCandidates need 5 or more years of experience in technical support.",
+   "expected": {
+    "level": "senior",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 5,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "positive"
+   },
+   "kinds": [
+    "genuine_senior",
+    "reports_to",
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F031",
+   "area": "healthcare_admin",
+   "title": "Senior Revenue Cycle Analyst",
+   "description": "Analyse denials and payer trends.\nRequired: 5+ years of experience in revenue cycle analytics.",
+   "expected": {
+    "level": "senior",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 5,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "positive"
+   },
+   "kinds": [
+    "genuine_senior",
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F032",
+   "area": "cybersecurity",
+   "title": "Principal Security Architect",
+   "description": "Define security architecture standards for the group.\nRequired: 12+ years of experience in security engineering.",
+   "expected": {
+    "level": "staff",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 12,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "positive"
+   },
+   "kinds": [
+    "genuine_senior",
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F033",
+   "area": "software",
+   "title": "Staff Engineer, Infrastructure",
+   "description": "Shape our infrastructure roadmap across teams.\nCandidates need 10 or more years of experience in infrastructure.",
+   "expected": {
+    "level": "staff",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 10,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "positive"
+   },
+   "kinds": [
+    "genuine_senior",
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F034",
+   "area": "software",
+   "title": "Tech Lead, Mobile",
+   "description": "Guide a squad of five mobile developers.\nRequired: 7+ years of experience in mobile development.",
+   "expected": {
+    "level": "lead",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 7,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "positive"
+   },
+   "kinds": [
+    "genuine_senior",
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F035",
+   "area": "accounting",
+   "title": "Lead Accountant",
+   "description": "Lead the close process and review the work of two accountants.\nCandidates need 6 or more years of experience in accounting.",
+   "expected": {
+    "level": "lead",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 6,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "positive"
+   },
+   "kinds": [
+    "genuine_senior",
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F036",
+   "area": "data",
+   "title": "Manager, Data Engineering",
+   "description": "Grow and manage a team of six data engineers.\nRequired: 9+ years of experience in data engineering, including people management.",
+   "expected": {
+    "level": "manager",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 9,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "positive"
+   },
+   "kinds": [
+    "management",
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F037",
+   "area": "customer_service",
+   "title": "Customer Service Manager",
+   "description": "Run a contact centre team of 25 advisors.\nCandidates need 5 or more years of experience in customer service leadership.",
+   "expected": {
+    "level": "manager",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 5,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "positive"
+   },
+   "kinds": [
+    "management",
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F038",
+   "area": "accounting",
+   "title": "Finance Manager",
+   "description": "Own reporting and manage two analysts.\nRequired: 7+ years of experience in finance.",
+   "expected": {
+    "level": "manager",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 7,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "positive"
+   },
+   "kinds": [
+    "management",
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F039",
+   "area": "it_support",
+   "title": "Director of IT",
+   "description": "Lead technology strategy and a department of 15.\nRequired: 12+ years of experience in IT, including 5 in leadership.",
+   "expected": {
+    "level": "director",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 12,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "positive"
+   },
+   "kinds": [
+    "management",
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F040",
+   "area": "healthcare_admin",
+   "title": "Executive Director, Community Clinic",
+   "description": "Lead a nonprofit clinic network with a staff of 80.\nCandidates need 10 or more years of experience in healthcare leadership.",
+   "expected": {
+    "level": "director",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 10,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "positive"
+   },
+   "kinds": [
+    "management",
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F041",
+   "area": "software",
+   "title": "Chief Technology Officer",
+   "description": "Lead engineering, security and IT for the company.\nRequired: 15+ years of experience in software, including executive leadership.",
+   "expected": {
+    "level": "director",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 15,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "positive"
+   },
+   "kinds": [
+    "management",
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F042",
+   "area": "software",
+   "title": "Web Developer",
+   "description": "Shadow the senior members of the web team before taking your own tickets.\nYou should bring at least 2 years of hands-on experience with JavaScript.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 2,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "other_person",
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F043",
+   "area": "data",
+   "title": "Reporting Analyst",
+   "description": "You will report directly to our VP of Finance.\nAdvanced Excel.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "reports_to",
+    "short"
+   ]
+  },
+  {
+   "id": "F044",
+   "area": "cybersecurity",
+   "title": "Threat Intelligence Analyst",
+   "description": "Seasoned practitioners mentor every new hire in our intelligence cell.\nCandidates need 2 or more years of experience in threat intelligence.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 2,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "other_person",
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F045",
+   "area": "marketing",
+   "title": "Email Marketing Specialist",
+   "description": "Build and test lifecycle emails.\nFor context, our principal consultants bill $200 an hour, and specialists support them.\nA year of email marketing experience would be a plus.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": {
+     "min": 1,
+     "max": null
+    },
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "preferred_years",
+    "salary_other",
+    "short"
+   ]
+  },
+  {
+   "id": "F046",
+   "area": "healthcare_admin",
+   "title": "Patient Services Coordinator",
+   "description": "Help senior patients schedule follow-up visits.\nRequired: 2+ years of experience in patient services.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 2,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "other_person",
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F047",
+   "area": "customer_service",
+   "title": "Customer Care Advisor",
+   "description": "Our floor supervisors and senior advisors coach new joiners.\nNo experience necessary; full training provided.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": true,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "no_experience",
+    "other_person",
+    "short"
+   ]
+  },
+  {
+   "id": "F048",
+   "area": "administrative",
+   "title": "Office Coordinator",
+   "description": "You will brief executives and directors on the office calendar and support the senior management team.\nRequired: 2+ years of experience in office coordination.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 2,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "other_person",
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F049",
+   "area": "it_support",
+   "title": "Desktop Support Analyst",
+   "description": "Strong performers can be considered for a permanent senior position later on.\nCandidates need 1 or more years of experience in desktop support.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 1,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "future_role",
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F050",
+   "area": "accounting",
+   "title": "Billing Specialist",
+   "description": "You will manage the front desk schedule and lead the weekly supply order.\nRequired: 2+ years of experience in billing.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 2,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "required_years",
+    "responsibility",
+    "short"
+   ]
+  },
+  {
+   "id": "F051",
+   "area": "data",
+   "title": "Insights Analyst",
+   "description": "Our directors of analytics earn more than $180,000, and they review your work.\nSome SQL.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "other_person",
+    "salary_other",
+    "short"
+   ]
+  },
+  {
+   "id": "F052",
+   "area": "software",
+   "title": "Mobile Developer",
+   "description": "You will manage releases and lead the weekly bug triage.\nCandidates need 3 or more years of experience in iOS development.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 3,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "required_years",
+    "responsibility",
+    "short"
+   ]
+  },
+  {
+   "id": "F053",
+   "area": "management",
+   "title": "Program Manager, Partnerships",
+   "description": "Run partner programmes end to end.\nRequired: 4+ years of experience in partnerships.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 4,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": null
+   },
+   "kinds": [
+    "required_years",
+    "short",
+    "title_not_level"
+   ]
+  },
+  {
+   "id": "F054",
+   "area": "healthcare_admin",
+   "title": "Case Manager",
+   "description": "Coordinate care plans for patients after discharge.\nCandidates need 2 or more years of experience in case management.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 2,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": null
+   },
+   "kinds": [
+    "required_years",
+    "short",
+    "title_not_level"
+   ]
+  },
+  {
+   "id": "F055",
+   "area": "healthcare_admin",
+   "title": "Senior Living Activities Coordinator",
+   "description": "Plan activities for residents of our senior living community.\nRequired: 1+ years of experience in activities coordination.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 1,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "required_years",
+    "short",
+    "title_not_level"
+   ]
+  },
+  {
+   "id": "F056",
+   "area": "marketing",
+   "title": "Lead Generation Coordinator",
+   "description": "Qualify inbound leads and keep the CRM tidy.\nCandidates need 1 or more years of experience in sales support.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 1,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "required_years",
+    "short",
+    "title_not_level"
+   ]
+  },
+  {
+   "id": "F057",
+   "area": "accounting",
+   "title": "Staff Auditor",
+   "description": "Test controls on client engagements.\nRequired: 1+ years of experience in audit.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 1,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": null
+   },
+   "kinds": [
+    "required_years",
+    "short",
+    "title_not_level"
+   ]
+  },
+  {
+   "id": "F058",
+   "area": "management",
+   "title": "Property Manager",
+   "description": "Manage leases and maintenance for 200 units.\nCandidates need 3 or more years of experience in property management.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 3,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": null
+   },
+   "kinds": [
+    "required_years",
+    "short",
+    "title_not_level"
+   ]
+  },
+  {
+   "id": "F059",
+   "area": "healthcare_admin",
+   "title": "Clinic Administrator",
+   "description": "Our clinicians average 12 years in practice.\nRequired: 3+ years of experience in clinic administration.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 3,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [
+     12
+    ],
+    "targeted": null
+   },
+   "kinds": [
+    "other_years",
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F060",
+   "area": "customer_service",
+   "title": "Contact Centre Advisor",
+   "description": "We have been serving clients for over 30 years.\nFriendly and patient on the phone.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [
+     30
+    ],
+    "targeted": null
+   },
+   "kinds": [
+    "org_history",
+    "short"
+   ]
+  },
+  {
+   "id": "F061",
+   "area": "cybersecurity",
+   "title": "Incident Responder",
+   "description": "Your mentor has spent 18 years in cybersecurity.\nCandidates need 2 or more years of experience in incident response.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 2,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [
+     18
+    ],
+    "targeted": null
+   },
+   "kinds": [
+    "other_years",
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F062",
+   "area": "accounting",
+   "title": "Tax Associate",
+   "description": "Collectively, our accountants hold more than 40 years of experience.\nPrepare individual and business returns.",
+   "expected": {
+    "level": "entry",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [
+     40
+    ],
+    "targeted": null
+   },
+   "kinds": [
+    "other_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F063",
+   "area": "administrative",
+   "title": "Records Clerk",
+   "description": "Established in 2004, the firm has 22 years of history.\nFile, scan and index records.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [
+     22
+    ],
+    "targeted": null
+   },
+   "kinds": [
+    "org_history",
+    "short"
+   ]
+  },
+  {
+   "id": "F064",
+   "area": "data",
+   "title": "Research Analyst",
+   "description": "You'll shadow analysts with 9+ years of experience.\nExcel and survey tools.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [
+     9
+    ],
+    "targeted": null
+   },
+   "kinds": [
+    "other_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F065",
+   "area": "marketing",
+   "title": "Retail Marketing Coordinator",
+   "description": "Our founders bring 20 years of retail experience; you bring at least 1 year of marketing experience.\nOrganise in-store promotions.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 1,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [
+     20
+    ],
+    "targeted": null
+   },
+   "kinds": [
+    "multi_person",
+    "other_years",
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F066",
+   "area": "it_support",
+   "title": "Field Technician",
+   "description": "Within 3 years, many technicians move into team lead roles.\nValid driving licence required.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "future_role",
+    "short"
+   ]
+  },
+  {
+   "id": "F067",
+   "area": "software",
+   "title": "Python Developer",
+   "description": "You should bring at least 2 years of hands-on experience with SQL.\nDjango knowledge would be a plus.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 2,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": null
+   },
+   "kinds": [
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F068",
+   "area": "cybersecurity",
+   "title": "Detection Engineer",
+   "description": "Write detections for our SIEM.\nIdeally you have 3 years of experience with Splunk.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": {
+     "min": 3,
+     "max": null
+    },
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": null
+   },
+   "kinds": [
+    "preferred_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F069",
+   "area": "it_support",
+   "title": "Network Administrator",
+   "description": "Candidates need 4 or more years of experience in network administration.\nA year of firewall experience would be a plus.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 4,
+     "max": null
+    },
+    "preferred_years": {
+     "min": 1,
+     "max": null
+    },
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": null
+   },
+   "kinds": [
+    "preferred_years",
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F070",
+   "area": "data",
+   "title": "Machine Learning Engineer",
+   "description": "Required: 5+ years of experience in machine learning.\nDesired: 2 years of experience with MLOps tooling.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 5,
+     "max": null
+    },
+    "preferred_years": {
+     "min": 2,
+     "max": null
+    },
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": null
+   },
+   "kinds": [
+    "preferred_years",
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F071",
+   "area": "software",
+   "title": "Application Developer",
+   "description": "You are enrolled in a bachelor's programme in computer science.\nPrevious internships are a bonus.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": null
+   },
+   "kinds": [
+    "no_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F072",
+   "area": "it_support",
+   "title": "Cloud Support Engineer",
+   "description": "A degree in IT, or 3 years of comparable work experience.\nAWS basics.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": null
+   },
+   "kinds": [
+    "alternative",
+    "short"
+   ]
+  },
+  {
+   "id": "F073",
+   "area": "customer_service",
+   "title": "Customer Care Advisor",
+   "description": "No experience necessary; full training provided.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": true,
+    "not_applicant_years": [],
+    "targeted": null
+   },
+   "kinds": [
+    "no_experience",
+    "short"
+   ]
+  },
+  {
+   "id": "F074",
+   "area": "healthcare_admin",
+   "title": "Medical Billing Coordinator",
+   "description": "2 to 4 years of experience in medical billing.\nFamiliarity with Epic is a plus.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 2,
+     "max": 4
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": null
+   },
+   "kinds": [
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F075",
+   "area": "accounting",
+   "title": "Bookkeeper",
+   "description": "Experience: 1 year minimum in bookkeeping.\nQuickBooks.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 1,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": null
+   },
+   "kinds": [
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F076",
+   "area": "it_support",
+   "title": "Entry-Level IT Technician",
+   "description": "Minimum 4 years of experience in IT support.\nInstall and repair hardware.",
+   "expected": {
+    "level": "entry",
+    "level_clear": true,
+    "level_conflict": true,
+    "required_years": {
+     "min": 4,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": null
+   },
+   "kinds": [
+    "conflict",
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F077",
+   "area": "accounting",
+   "title": "Lead Accountant, Payables",
+   "description": "This is an entry-level opportunity for someone new to accounting.\nProcess invoices.",
+   "expected": {
+    "level": "lead",
+    "level_clear": true,
+    "level_conflict": true,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "positive"
+   },
+   "kinds": [
+    "conflict",
+    "short"
+   ]
+  },
+  {
+   "id": "F078",
+   "area": "data",
+   "title": "Analytics Intern",
+   "description": "Required: 4+ years of experience in data analysis.",
+   "expected": {
+    "level": "intern",
+    "level_clear": true,
+    "level_conflict": true,
+    "required_years": {
+     "min": 4,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": null
+   },
+   "kinds": [
+    "conflict",
+    "internship",
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F079",
+   "area": "software",
+   "title": "Site Reliability Engineer",
+   "description": "As a senior SRE, you will lead incident reviews.\nRequired: 6+ years of experience in operations or SRE.",
+   "expected": {
+    "level": "senior",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 6,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "positive"
+   },
+   "kinds": [
+    "genuine_senior",
+    "required_years",
+    "short",
+    "text_level"
+   ]
+  },
+  {
+   "id": "F080",
+   "area": "customer_service",
+   "title": "Support Representative",
+   "description": "Designed for new grads who want to start in customer-facing work.\nOur floor supervisors will train you.",
+   "expected": {
+    "level": "new_grad",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "other_person",
+    "short",
+    "text_level"
+   ]
+  },
+  {
+   "id": "F081",
+   "area": "data",
+   "title": "Operations Analyst",
+   "description": "The placement is a paid summer internship in our operations unit.\nYou'll shadow analysts with 9+ years of experience.",
+   "expected": {
+    "level": "intern",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [
+     9
+    ],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "internship",
+    "other_years",
+    "short",
+    "text_level"
+   ]
+  },
+  {
+   "id": "F082",
+   "area": "accounting",
+   "title": "Accounts Receivable Analyst",
+   "description": "We are hiring at the mid level for this opening on our receivables team.\nCandidates need 3 or more years of experience in receivables.",
+   "expected": {
+    "level": "mid",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 3,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": null
+   },
+   "kinds": [
+    "required_years",
+    "short",
+    "text_level"
+   ]
+  },
+  {
+   "id": "F083",
+   "area": "cybersecurity",
+   "title": "Security Engineer (Junior to Senior)",
+   "description": "We will match the level to your background.",
+   "expected": {
+    "level": null,
+    "level_clear": false,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": null
+   },
+   "kinds": [
+    "ambiguous",
+    "short"
+   ]
+  },
+  {
+   "id": "F084",
+   "area": "marketing",
+   "title": "Marketing Specialist",
+   "description": "Open to junior and senior applicants; the title will reflect experience.",
+   "expected": {
+    "level": null,
+    "level_clear": false,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": null
+   },
+   "kinds": [
+    "ambiguous",
+    "short"
+   ]
+  },
+  {
+   "id": "F085",
+   "area": "it_support",
+   "title": "IT Specialist (Junior/Mid)",
+   "description": "Support users and servers; we will place you at the right level.",
+   "expected": {
+    "level": null,
+    "level_clear": false,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": null
+   },
+   "kinds": [
+    "ambiguous",
+    "short"
+   ]
+  },
+  {
+   "id": "F086",
+   "area": "data",
+   "title": "Senior Analytics Engineer",
+   "description": "Who we are: Example Larkspur Collective is a cooperative of regional service businesses.\nOur staff work from a central hub and several satellite sites.\nPerks: medical and dental cover, a transit allowance and two volunteering days a year.\nWe hire on merit and encourage people of all backgrounds to apply.\nExpect a phone screen, a skills conversation and a meeting with the hiring panel.\nTell us if you need any adjustments during the process.\nWhat you'll do:\nModel data in dbt, review pull requests and support the junior analysts.\nCollectively, our analysts hold more than 40 years of experience.\nWhat you bring:\n- 5+ years of analytics engineering experience\n- dbt and SQL\nNice to have:\n- 2 years of experience with Airflow",
+   "expected": {
+    "level": "senior",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 5,
+     "max": null
+    },
+    "preferred_years": {
+     "min": 2,
+     "max": null
+    },
+    "no_experience_required": false,
+    "not_applicant_years": [
+     40
+    ],
+    "targeted": "positive"
+   },
+   "kinds": [
+    "genuine_senior",
+    "long",
+    "other_years",
+    "preferred_years",
+    "required_years"
+   ]
+  },
+  {
+   "id": "F087",
+   "area": "software",
+   "title": "Software Engineering Internship",
+   "description": "Who we are: Example Larkspur Collective is a cooperative of regional service businesses.\nOur staff work from a central hub and several satellite sites.\nPerks: medical and dental cover, a transit allowance and two volunteering days a year.\nWe hire on merit and encourage people of all backgrounds to apply.\nExpect a phone screen, a skills conversation and a meeting with the hiring panel.\nTell us if you need any adjustments during the process.\nThe placement:\nBuild a real feature with your squad.\nOur senior engineers make $160,000 a year, and you will pair with them every week.\nWe have been serving clients for over 30 years.\nWhat you bring:\n- Enrolled in a computing degree\n- Some Java, Python or C#",
+   "expected": {
+    "level": "intern",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [
+     30
+    ],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "internship",
+    "long",
+    "org_history",
+    "other_person",
+    "salary_other"
+   ]
+  },
+  {
+   "id": "F088",
+   "area": "it_support",
+   "title": "Service Desk Manager",
+   "description": "Who we are: Example Larkspur Collective is a cooperative of regional service businesses.\nOur staff work from a central hub and several satellite sites.\nPerks: medical and dental cover, a transit allowance and two volunteering days a year.\nWe hire on merit and encourage people of all backgrounds to apply.\nExpect a phone screen, a skills conversation and a meeting with the hiring panel.\nTell us if you need any adjustments during the process.\nThe job:\nLead a team of nine analysts and report to the Director of Technology.\nYour predecessor spent 18 years building this team.\nWhat you bring:\n- 6+ years of service desk experience\n- 2 years managing people",
+   "expected": {
+    "level": "manager",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 6,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [
+     18
+    ],
+    "targeted": "positive"
+   },
+   "kinds": [
+    "long",
+    "management",
+    "other_years",
+    "reports_to",
+    "required_years"
+   ]
+  },
+  {
+   "id": "F089",
+   "area": "customer_service",
+   "title": "Customer Care Advisor",
+   "description": "Who we are: Example Larkspur Collective is a cooperative of regional service businesses.\nOur staff work from a central hub and several satellite sites.\nPerks: medical and dental cover, a transit allowance and two volunteering days a year.\nWe hire on merit and encourage people of all backgrounds to apply.\nExpect a phone screen, a skills conversation and a meeting with the hiring panel.\nTell us if you need any adjustments during the process.\nThe job:\nHelp customers with orders, returns and account questions.\nOur floor supervisors and senior advisors coach every new advisor.\nEstablished in 2004, we have 22 years of history in home retail.\nNo experience necessary; full training provided.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": true,
+    "not_applicant_years": [
+     22
+    ],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "no_experience",
+    "org_history",
+    "other_person",
+    "short"
+   ]
+  },
+  {
+   "id": "F090",
+   "area": "cybersecurity",
+   "title": "Security Analyst",
+   "description": "Who we are: Example Larkspur Collective is a cooperative of regional service businesses.\nOur staff work from a central hub and several satellite sites.\nPerks: medical and dental cover, a transit allowance and two volunteering days a year.\nWe hire on merit and encourage people of all backgrounds to apply.\nExpect a phone screen, a skills conversation and a meeting with the hiring panel.\nTell us if you need any adjustments during the process.\nThe job:\nTriage alerts and tune detections.\nYour mentor has spent 18 years in cybersecurity.\nWhat you bring:\n- 2+ years of security operations experience\n- Network fundamentals\nNice to have:\n- 1 year of experience with Sentinel",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 2,
+     "max": null
+    },
+    "preferred_years": {
+     "min": 1,
+     "max": null
+    },
+    "no_experience_required": false,
+    "not_applicant_years": [
+     18
+    ],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "long",
+    "other_years",
+    "preferred_years",
+    "required_years"
+   ]
+  },
+  {
+   "id": "F091",
+   "area": "administrative",
+   "title": "Office Coordinator",
+   "description": "Who we are: Example Larkspur Collective is a cooperative of regional service businesses.\nOur staff work from a central hub and several satellite sites.\nPerks: medical and dental cover, a transit allowance and two volunteering days a year.\nWe hire on merit and encourage people of all backgrounds to apply.\nExpect a phone screen, a skills conversation and a meeting with the hiring panel.\nTell us if you need any adjustments during the process.\nThe job:\nRun the front desk, supplies and travel for a team of 40.\nYou will report directly to our VP of People.\nWhat you bring:\n- 2-4 years of office coordination experience\n- Google Workspace",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 2,
+     "max": 4
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "long",
+    "reports_to",
+    "required_years"
+   ]
+  },
+  {
+   "id": "F092",
+   "area": "management",
+   "title": "Warehouse Manager",
+   "description": "Who we are: Example Larkspur Collective is a cooperative of regional service businesses.\nOur staff work from a central hub and several satellite sites.\nPerks: medical and dental cover, a transit allowance and two volunteering days a year.\nWe hire on merit and encourage people of all backgrounds to apply.\nExpect a phone screen, a skills conversation and a meeting with the hiring panel.\nTell us if you need any adjustments during the process.\nThe job:\nManage shift supervisors and inventory accuracy across two sites.\nWhat you bring:\n- 6+ years of warehouse experience\n- 2 years managing supervisors",
+   "expected": {
+    "level": "manager",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 6,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "positive"
+   },
+   "kinds": [
+    "management",
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F093",
+   "area": "data",
+   "title": "Data Science Internship",
+   "description": "Who we are: Example Larkspur Collective is a cooperative of regional service businesses.\nOur staff work from a central hub and several satellite sites.\nPerks: medical and dental cover, a transit allowance and two volunteering days a year.\nWe hire on merit and encourage people of all backgrounds to apply.\nExpect a phone screen, a skills conversation and a meeting with the hiring panel.\nTell us if you need any adjustments during the process.\nThe placement:\nBuild a small model and present it to the team.\nYou will lead a short research project, supported by a principal data scientist.\nStrong performers can be considered for a permanent role after graduation.\nWhat you bring:\n- Open to rising seniors and juniors\n- Python and statistics coursework",
+   "expected": {
+    "level": "intern",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "academic_standing",
+    "future_role",
+    "internship",
+    "long",
+    "responsibility"
+   ]
+  },
+  {
+   "id": "F094",
+   "area": "marketing",
+   "title": "Head of Growth",
+   "description": "Lead acquisition and retention across channels.\nRequired: 10+ years of experience in growth marketing.",
+   "expected": {
+    "level": "director",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 10,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "positive"
+   },
+   "kinds": [
+    "management",
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F095",
+   "area": "healthcare_admin",
+   "title": "Practice Manager",
+   "description": "Manage reception, billing and scheduling staff.\nCandidates need 5 or more years of experience in practice management.",
+   "expected": {
+    "level": "manager",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 5,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "positive"
+   },
+   "kinds": [
+    "management",
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F096",
+   "area": "customer_service",
+   "title": "Lead Support Specialist",
+   "description": "Lead a pod of six specialists.\nRequired: 4+ years of experience in customer support.",
+   "expected": {
+    "level": "lead",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 4,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "positive"
+   },
+   "kinds": [
+    "genuine_senior",
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F097",
+   "area": "cybersecurity",
+   "title": "Senior Cloud Security Engineer",
+   "description": "Secure our multi-cloud estate.\nYour manager has spent 20 years in security.\nCandidates need 7 or more years of experience in security engineering.",
+   "expected": {
+    "level": "senior",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 7,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [
+     20
+    ],
+    "targeted": "positive"
+   },
+   "kinds": [
+    "genuine_senior",
+    "other_years",
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F098",
+   "area": "administrative",
+   "title": "Associate Office Administrator",
+   "description": "Support the office manager with daily tasks.\nNo experience necessary; full training provided.",
+   "expected": {
+    "level": "entry",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": true,
+    "not_applicant_years": [],
+    "targeted": null
+   },
+   "kinds": [
+    "no_experience",
+    "short"
+   ]
+  },
+  {
+   "id": "F099",
+   "area": "it_support",
+   "title": "Systems Engineer II",
+   "description": "Maintain our virtualisation platform.\nRequired: 3+ years of experience with VMware.",
+   "expected": {
+    "level": "mid",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 3,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": null
+   },
+   "kinds": [
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F100",
+   "area": "accounting",
+   "title": "Payroll Administrator",
+   "description": "Process payroll for 150 staff.\nRequired: 2+ years of experience in payroll.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 2,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": null
+   },
+   "kinds": [
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F101",
+   "area": "data",
+   "title": "Sr. Business Analyst",
+   "description": "Gather requirements and lead workshops.\nCandidates need 6 or more years of experience in business analysis.",
+   "expected": {
+    "level": "senior",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 6,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "positive"
+   },
+   "kinds": [
+    "genuine_senior",
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F102",
+   "area": "software",
+   "title": "QA Engineer",
+   "description": "Required: 2+ years of experience in software testing.\nYour manager has spent 20 years in quality engineering, and two senior testers review your plans.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 2,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [
+     20
+    ],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "other_person",
+    "other_years",
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F103",
+   "area": "it_support",
+   "title": "Telecom Technician",
+   "description": "2 to 5 years of experience in telecom installation.\nWe have been serving clients for over 30 years.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 2,
+     "max": 5
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [
+     30
+    ],
+    "targeted": null
+   },
+   "kinds": [
+    "org_history",
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F104",
+   "area": "marketing",
+   "title": "Content Manager",
+   "description": "Own the editorial calendar.\nRequired: 3+ years of experience in content marketing.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 3,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": null
+   },
+   "kinds": [
+    "required_years",
+    "short",
+    "title_not_level"
+   ]
+  },
+  {
+   "id": "F105",
+   "area": "management",
+   "title": "Store Manager",
+   "description": "Run a retail store and manage 18 associates.\nCandidates need 4 or more years of experience in retail management.",
+   "expected": {
+    "level": "manager",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 4,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "positive"
+   },
+   "kinds": [
+    "management",
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F106",
+   "area": "accounting",
+   "title": "Jr. Bookkeeper",
+   "description": "Work under a senior bookkeeper and the finance director.\nA year of bookkeeping experience would be a plus.",
+   "expected": {
+    "level": "junior",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": {
+     "min": 1,
+     "max": null
+    },
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "preferred_years",
+    "reports_to",
+    "short"
+   ]
+  },
+  {
+   "id": "F107",
+   "area": "software",
+   "title": "Associate Software Engineer",
+   "description": "Shadow the senior members of the platform team.\nNo experience necessary; full training provided.",
+   "expected": {
+    "level": "entry",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": null,
+    "preferred_years": null,
+    "no_experience_required": true,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "no_experience",
+    "other_person",
+    "short"
+   ]
+  },
+  {
+   "id": "F108",
+   "area": "healthcare_admin",
+   "title": "Billing Office Manager",
+   "description": "Manage a billing team of seven.\nRequired: 5+ years of experience in medical billing.",
+   "expected": {
+    "level": "manager",
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 5,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "positive"
+   },
+   "kinds": [
+    "management",
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F109",
+   "area": "data",
+   "title": "Quantitative Analyst",
+   "description": "Candidates need 3 or more years of experience in quantitative research.\nYou will brief executives and directors on model results.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 3,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": "negative"
+   },
+   "kinds": [
+    "other_person",
+    "required_years",
+    "short"
+   ]
+  },
+  {
+   "id": "F110",
+   "area": "customer_service",
+   "title": "Shift Supervisor, Contact Centre",
+   "description": "Supervise a shift of 12 advisors.\nRequired: 2+ years of experience in a contact centre.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 2,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": null
+   },
+   "kinds": [
+    "required_years",
+    "short",
+    "title_not_level"
+   ]
+  },
+  {
+   "id": "F111",
+   "area": "cybersecurity",
+   "title": "GRC Analyst",
+   "description": "Maintain policies and run control testing.\nRequired: 2+ years of experience in governance, risk or compliance.",
+   "expected": {
+    "level": null,
+    "level_clear": true,
+    "level_conflict": false,
+    "required_years": {
+     "min": 2,
+     "max": null
+    },
+    "preferred_years": null,
+    "no_experience_required": false,
+    "not_applicant_years": [],
+    "targeted": null
+   },
+   "kinds": [
+    "required_years",
+    "short"
+   ]
+  }
+ ]
+}

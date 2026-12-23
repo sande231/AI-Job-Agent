@@ -1,0 +1,491 @@
+{
+ "_about": "Phase 4D.2 ranking set candidates (synthetic).",
+ "split": "ranking",
+ "candidates": [
+  {
+   "id": "K01",
+   "group": "phase4d2",
+   "area": "software",
+   "target_level": 0,
+   "persona": "Computer science student looking for a software internship.",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate K01",
+     "lines": [
+      "Computer science student"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.S. Computer Science, Example State University, Aug 2024 - May 2028 (expected)"
+     ]
+    },
+    {
+     "heading": "Projects",
+     "lines": [
+      "Course scheduler - Python, React, SQL, Git"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Python, JavaScript, React, SQL, Git"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Computer science student",
+    "career_goal": "",
+    "education": "",
+    "expected_graduation": "",
+    "skills": [
+     "Python",
+     "JavaScript",
+     "React",
+     "SQL",
+     "Git"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Internship"
+    ],
+    "experience_level": "student",
+    "preferred_locations": [],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Software engineering"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "K02",
+   "group": "phase4d2",
+   "area": "data",
+   "target_level": 1,
+   "persona": "New graduate looking for a first data analyst role.",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate K02",
+     "lines": [
+      "Data analyst"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "B.S. Statistics, Example City College, Aug 2022 - May 2026"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Data Analyst Intern, Example Retail Co, Jun 2025 - Aug 2025",
+      "- Built Tableau dashboards from SQL queries"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "SQL, Python, Excel, Tableau, Statistics"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Data analyst (new graduate)",
+    "career_goal": "",
+    "education": "",
+    "expected_graduation": "",
+    "skills": [
+     "SQL",
+     "Python",
+     "Excel",
+     "Tableau",
+     "Statistics"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "entry",
+    "preferred_locations": [],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Data analysis"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "K03",
+   "group": "phase4d2",
+   "area": "it_support",
+   "target_level": 1,
+   "persona": "Teacher changing careers into IT support, with a CompTIA A+ certificate.",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate K03",
+     "lines": [
+      "IT support technician"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Teacher, Example Middle School, Aug 2017 - Jun 2025",
+      "- Managed classroom laptops and troubleshooting for 30 students"
+     ]
+    },
+    {
+     "heading": "Certifications",
+     "lines": [
+      "CompTIA A+"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Windows, Troubleshooting, Customer service, Active Directory"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "IT support (career change from teaching)",
+    "career_goal": "",
+    "education": "",
+    "expected_graduation": "",
+    "skills": [
+     "Windows",
+     "Troubleshooting",
+     "Customer service",
+     "Active Directory"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "entry",
+    "preferred_locations": [],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "IT support"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "K04",
+   "group": "phase4d2",
+   "area": "software",
+   "target_level": 2,
+   "persona": "Mid-level software engineer with four years of experience.",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate K04",
+     "lines": [
+      "Software engineer"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Software Engineer, Example Logistics, Jan 2022 - Present",
+      "- Built React and Python services backed by SQL"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Python, JavaScript, React, SQL, Git"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Software engineer",
+    "career_goal": "",
+    "education": "",
+    "expected_graduation": "",
+    "skills": [
+     "Python",
+     "JavaScript",
+     "React",
+     "SQL",
+     "Git"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "mid",
+    "preferred_locations": [],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Software engineering"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "K05",
+   "group": "phase4d2",
+   "area": "data",
+   "target_level": 3,
+   "persona": "Senior data analyst with nine years of experience.",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate K05",
+     "lines": [
+      "Senior data analyst"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Senior Data Analyst, Example Insurance, Jan 2017 - Present",
+      "- Led SQL, Python and Tableau reporting"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "SQL, Python, Excel, Tableau, Statistics"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Senior data analyst",
+    "career_goal": "",
+    "education": "",
+    "expected_graduation": "",
+    "skills": [
+     "SQL",
+     "Python",
+     "Excel",
+     "Tableau",
+     "Statistics"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "senior",
+    "preferred_locations": [],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Data analysis"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "K06",
+   "group": "phase4d2",
+   "area": "software",
+   "target_level": 3,
+   "persona": "Senior software engineer with ten years of experience.",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate K06",
+     "lines": [
+      "Senior software engineer"
+     ]
+    },
+    {
+     "heading": "Experience",
+     "lines": [
+      "Senior Software Engineer, Example Bank, Jan 2016 - Present",
+      "- Led Python and React services"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "Python, JavaScript, React, SQL, Git"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Senior software engineer",
+    "career_goal": "",
+    "education": "",
+    "expected_graduation": "",
+    "skills": [
+     "Python",
+     "JavaScript",
+     "React",
+     "SQL",
+     "Git"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Full-time"
+    ],
+    "experience_level": "senior",
+    "preferred_locations": [],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Software engineering"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "K07",
+   "group": "phase4d2",
+   "area": "data",
+   "target_level": null,
+   "persona": "Incomplete profile: skills only, no work history (experience stays unknown).",
+   "resume_sections": [],
+   "profile": {
+    "headline": "Data analysis",
+    "career_goal": "",
+    "education": "",
+    "expected_graduation": "",
+    "skills": [
+     "SQL",
+     "Excel",
+     "Tableau"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [],
+    "experience_level": "",
+    "preferred_locations": [],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Data analysis"
+    ],
+    "preference_modes": {}
+   }
+  },
+  {
+   "id": "K08",
+   "group": "phase4d2",
+   "area": "data",
+   "target_level": 0,
+   "persona": "International master's student looking for a data internship.",
+   "resume_sections": [
+    {
+     "heading": "Synthetic Candidate K08",
+     "lines": [
+      "Data analytics student"
+     ]
+    },
+    {
+     "heading": "Education",
+     "lines": [
+      "M.S. Business Analytics, Example University, Aug 2025 - May 2027 (expected)"
+     ]
+    },
+    {
+     "heading": "Projects",
+     "lines": [
+      "Sales forecasting - Python, SQL, Tableau"
+     ]
+    },
+    {
+     "heading": "Skills",
+     "lines": [
+      "SQL, Python, Excel, Tableau, Statistics"
+     ]
+    }
+   ],
+   "profile": {
+    "headline": "Data analytics student",
+    "career_goal": "",
+    "education": "",
+    "expected_graduation": "",
+    "skills": [
+     "SQL",
+     "Python",
+     "Excel",
+     "Tableau",
+     "Statistics"
+    ],
+    "experience": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [
+     "English"
+    ],
+    "preferred_job_titles": [],
+    "employment_types": [
+     "Internship"
+    ],
+    "experience_level": "student",
+    "preferred_locations": [],
+    "work_arrangements": [],
+    "preferred_industries": [],
+    "preferred_technologies": [],
+    "excluded_keywords": [],
+    "career_areas": [
+     "Data analysis"
+    ],
+    "preference_modes": {}
+   }
+  }
+ ]
+}
