@@ -31,6 +31,11 @@ PINNED = {
     # The Phase 4D.2 code (a199e85), recorded before any rule changed.
     "results/phase4d21_qualification_before.json": "30b792a715891defbfffbf361b84290046e97b0a2b7660d89595490a066f5f07",
     "results/phase4d21_ranking_before.json": "d3e0edbdb4baf7b0acafb256dd708bd76d06e3faf2866cc8f6df8942ee3365c3",
+    # The frozen rules (4d21.1) on dev, regression and the dev applicants, and the
+    # ranking comparison, recorded before the held-out sets were run.
+    "results/phase4d21_qualification.json": "4843d19eca68063e3188cf3a9912cd7a37bc537bb932538936b6484a360c45e9",
+    "results/phase4d21_ranking_after.json": "037f7286becdfe757b894f68101f96efd62944c06cdb56ba7f9f28060f9416f2",
+    "results/phase4d21_ranking_comparison.json": "ac41b0e74427fa2480f8b13a6fd5b0b778dae68dadbc987da43fc240179a3e1f",
 }
 
 
@@ -113,3 +118,16 @@ def test_the_before_results_are_the_phase4d2_code():
     assert f072["predicted"]["min_years"] == 3 and f072["predicted"]["structure"] == "other"
     ranking = _load("results/phase4d21_ranking_before.json")
     assert ranking["versions"]["matching_rules"] == "4d2.1"
+
+
+def test_the_frozen_rules_meet_the_development_targets():
+    frozen = _load("results/phase4d21_qualification.json")
+    assert frozen["versions"] == {"reader_rules": "4d21.1", "matching_rules": "4d21.1"}
+    assert all(all(checks.values()) for checks in frozen["targets"].values()), frozen["targets"]
+    regression = frozen["sets"]["postings_regression"]
+    assert regression["metrics"]["targeted_invented_years"] == 0
+    f072 = next(r for r in regression["rows"] if r["id"] == "R-F072")
+    assert f072["predicted"]["min_years"] is None and f072["predicted"]["structure"] == "alternative"
+    assert frozen["sets"]["applicants_dev"]["metrics"]["unsupported_claims"] == 0
+    comparison = _load("results/phase4d21_ranking_comparison.json")
+    assert comparison["totals"]["big_ndcg_drops"] == 0
