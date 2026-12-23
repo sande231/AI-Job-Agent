@@ -1,0 +1,3522 @@
+{
+ "versions": {
+  "reader_rules": "4d2.1",
+  "matching_rules": "4d2.1"
+ },
+ "sets": {
+  "postings_heldout": {
+   "metrics": {
+    "clear_alternative_accuracy": 0.28,
+    "alternative_accuracy": 0.28,
+    "cumulative_accuracy": 0.8,
+    "unclear_recognised": 0.0,
+    "plain_accuracy": 0.792,
+    "required_years_precision": 0.417,
+    "required_years_recall": 0.833,
+    "preferred_years_recall": 0.333,
+    "optional_recall": 0.5,
+    "targeted_invented_years": 21,
+    "invented_years": 21,
+    "kept_years_lost": 2,
+    "preferred_as_required": 2,
+    "unclear_with_years": 3,
+    "alternative_where_none": 0
+   },
+   "counts": {
+    "cases": 64,
+    "clear": 25,
+    "clear_correct": 7,
+    "alternative": 25,
+    "alternative_correct": 7,
+    "cumulative": 10,
+    "cumulative_correct": 8,
+    "unclear": 5,
+    "unclear_recognised": 0,
+    "unclear_with_years": 3,
+    "plain": 24,
+    "plain_correct": 19,
+    "targeted_no_years": 42,
+    "targeted_invented": 21,
+    "invented_years": 21,
+    "keep_years": 10,
+    "kept_years_lost": 2,
+    "req_expected": 18,
+    "req_predicted": 36,
+    "req_correct": 15,
+    "pref_expected": 6,
+    "pref_correct": 2,
+    "preferred_as_required": 2,
+    "optional_expected": 4,
+    "optional_correct": 2,
+    "alternative_where_none": 0
+   },
+   "cases_with_problems": 32,
+   "rows": [
+    {
+     "id": "QH001",
+     "title": "Accounting Assistant",
+     "kinds": [
+      "alternative",
+      "either"
+     ],
+     "expected": {
+      "structure": "alternative",
+      "paths": [
+       [
+        {
+         "degree": "bachelor"
+        }
+       ],
+       [
+        {
+         "years": 5
+        }
+       ]
+      ],
+      "clear": true,
+      "required_years": null,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "alternative",
+      "paths": [
+       [
+        [
+         "degree",
+         "bachelor"
+        ]
+       ],
+       [
+        [
+         "years",
+         5.0
+        ]
+       ]
+      ],
+      "min_years": null,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": "alternative"
+     },
+     "problems": []
+    },
+    {
+     "id": "QH002",
+     "title": "IT Technician",
+     "kinds": [
+      "alternative",
+      "substitution"
+     ],
+     "expected": {
+      "structure": "alternative",
+      "paths": [
+       [
+        {
+         "degree": "any"
+        }
+       ],
+       [
+        {
+         "years": 4
+        }
+       ]
+      ],
+      "clear": true,
+      "required_years": null,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": 4,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": [
+      "unconditional years 4 where none are required",
+      "alternative read as other None (expected [(('degree', 'any'),), (('years', 4.0),)])"
+     ]
+    },
+    {
+     "id": "QH003",
+     "title": "Purchasing Agent",
+     "kinds": [
+      "alternative",
+      "verb_led"
+     ],
+     "expected": {
+      "structure": "alternative",
+      "paths": [
+       [
+        {
+         "degree": "bachelor"
+        }
+       ],
+       [
+        {
+         "years": 3
+        }
+       ]
+      ],
+      "clear": true,
+      "required_years": null,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "alternative",
+      "paths": [
+       [
+        [
+         "degree",
+         "bachelor"
+        ]
+       ],
+       [
+        [
+         "years",
+         3.0
+        ]
+       ]
+      ],
+      "min_years": null,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": "alternative"
+     },
+     "problems": []
+    },
+    {
+     "id": "QH004",
+     "title": "Medical Office Specialist",
+     "kinds": [
+      "alternative",
+      "months"
+     ],
+     "expected": {
+      "structure": "alternative",
+      "paths": [
+       [
+        {
+         "degree": "associate"
+        }
+       ],
+       [
+        {
+         "years": 1.5
+        }
+       ]
+      ],
+      "clear": true,
+      "required_years": null,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": 1.5,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": true
+     },
+     "problems": [
+      "unconditional years 1.5 where none are required",
+      "alternative read as other None (expected [(('degree', 'associate'),), (('years', 1.5),)])"
+     ]
+    },
+    {
+     "id": "QH005",
+     "title": "Economic Analyst",
+     "kinds": [
+      "alternative",
+      "equivalent"
+     ],
+     "expected": {
+      "structure": "alternative",
+      "paths": [
+       [
+        {
+         "degree": "any"
+        }
+       ],
+       [
+        {
+         "experience": "equivalent"
+        }
+       ]
+      ],
+      "clear": true,
+      "required_years": null,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": null,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": [
+      "alternative read as other None (expected [(('degree', 'any'),), (('experience', 'equivalent'),)])"
+     ]
+    },
+    {
+     "id": "QH006",
+     "title": "Facilities Coordinator",
+     "kinds": [
+      "alternative",
+      "equivalent",
+      "substitution"
+     ],
+     "expected": {
+      "structure": "alternative",
+      "paths": [
+       [
+        {
+         "degree": "any"
+        }
+       ],
+       [
+        {
+         "experience": "equivalent"
+        }
+       ]
+      ],
+      "clear": true,
+      "required_years": null,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": null,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": [
+      "alternative read as other None (expected [(('degree', 'any'),), (('experience', 'equivalent'),)])"
+     ]
+    },
+    {
+     "id": "QH007",
+     "title": "Payroll Specialist",
+     "kinds": [
+      "alternative",
+      "substitution"
+     ],
+     "expected": {
+      "structure": "alternative",
+      "paths": [
+       [
+        {
+         "degree": "bachelor"
+        }
+       ],
+       [
+        {
+         "years": 5
+        }
+       ]
+      ],
+      "clear": true,
+      "required_years": null,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": 5,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": true
+     },
+     "problems": [
+      "unconditional years 5 where none are required",
+      "alternative read as other None (expected [(('degree', 'bachelor'),), (('years', 5.0),)])"
+     ]
+    },
+    {
+     "id": "QH008",
+     "title": "Research Associate",
+     "kinds": [
+      "alternative",
+      "combined_path",
+      "either"
+     ],
+     "expected": {
+      "structure": "alternative",
+      "paths": [
+       [
+        {
+         "degree": "master"
+        }
+       ],
+       [
+        {
+         "degree": "bachelor"
+        },
+        {
+         "years": 2
+        }
+       ]
+      ],
+      "clear": true,
+      "required_years": null,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "alternative",
+      "paths": [
+       [
+        [
+         "degree",
+         "bachelor"
+        ],
+        [
+         "years",
+         2.0
+        ]
+       ],
+       [
+        [
+         "degree",
+         "master"
+        ]
+       ]
+      ],
+      "min_years": null,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": true
+     },
+     "problems": []
+    },
+    {
+     "id": "QH009",
+     "title": "Principal Investigator",
+     "kinds": [
+      "alternative",
+      "alternatively",
+      "combined_path"
+     ],
+     "expected": {
+      "structure": "alternative",
+      "paths": [
+       [
+        {
+         "degree": "phd"
+        }
+       ],
+       [
+        {
+         "degree": "master"
+        },
+        {
+         "years": 4
+        }
+       ]
+      ],
+      "clear": true,
+      "required_years": null,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": 4,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": true
+     },
+     "problems": [
+      "unconditional years 4 where none are required",
+      "alternative read as other None (expected [(('degree', 'master'), ('years', 4.0)), (('degree', 'phd'),)])"
+     ]
+    },
+    {
+     "id": "QH010",
+     "title": "Field Technician",
+     "kinds": [
+      "alternative",
+      "substitution"
+     ],
+     "expected": {
+      "structure": "alternative",
+      "paths": [
+       [
+        {
+         "degree": "any"
+        }
+       ],
+       [
+        {
+         "years": 3
+        }
+       ]
+      ],
+      "clear": true,
+      "required_years": null,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": 3,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": [
+      "unconditional years 3 where none are required",
+      "alternative read as other None (expected [(('degree', 'any'),), (('years', 3.0),)])"
+     ]
+    },
+    {
+     "id": "QH011",
+     "title": "Electrical Technician",
+     "kinds": [
+      "alternative",
+      "upper_or"
+     ],
+     "expected": {
+      "structure": "alternative",
+      "paths": [
+       [
+        {
+         "degree": "any"
+        }
+       ],
+       [
+        {
+         "years": 6
+        }
+       ]
+      ],
+      "clear": true,
+      "required_years": null,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": 6,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": [
+      "unconditional years 6 where none are required",
+      "alternative read as other None (expected [(('degree', 'any'),), (('years', 6.0),)])"
+     ]
+    },
+    {
+     "id": "QH012",
+     "title": "Patient Care Coordinator",
+     "kinds": [
+      "alternative",
+      "level_degree"
+     ],
+     "expected": {
+      "structure": "alternative",
+      "paths": [
+       [
+        {
+         "degree": "associate"
+        }
+       ],
+       [
+        {
+         "years": 2
+        }
+       ]
+      ],
+      "clear": true,
+      "required_years": null,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "alternative",
+      "paths": [
+       [
+        [
+         "degree",
+         "associate"
+        ]
+       ],
+       [
+        [
+         "years",
+         2.0
+        ]
+       ]
+      ],
+      "min_years": null,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": "alternative"
+     },
+     "problems": []
+    },
+    {
+     "id": "QH013",
+     "title": "Technical Support Analyst",
+     "kinds": [
+      "alternative",
+      "years_first"
+     ],
+     "expected": {
+      "structure": "alternative",
+      "paths": [
+       [
+        {
+         "years": 4
+        }
+       ],
+       [
+        {
+         "degree": "any"
+        }
+       ]
+      ],
+      "clear": true,
+      "required_years": null,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": 4,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": [
+      "unconditional years 4 where none are required",
+      "alternative read as other None (expected [(('degree', 'any'),), (('years', 4.0),)])"
+     ]
+    },
+    {
+     "id": "QH014",
+     "title": "Operations Manager",
+     "kinds": [
+      "alternative",
+      "mba"
+     ],
+     "expected": {
+      "structure": "alternative",
+      "paths": [
+       [
+        {
+         "degree": "master"
+        }
+       ],
+       [
+        {
+         "years": 7
+        }
+       ]
+      ],
+      "clear": true,
+      "required_years": null,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": 7,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": [
+      "unconditional years 7 where none are required",
+      "alternative read as other None (expected [(('degree', 'master'),), (('years', 7.0),)])"
+     ]
+    },
+    {
+     "id": "QH015",
+     "title": "Copywriter",
+     "kinds": [
+      "alternative",
+      "no_experience_word"
+     ],
+     "expected": {
+      "structure": "alternative",
+      "paths": [
+       [
+        {
+         "degree": "bachelor"
+        }
+       ],
+       [
+        {
+         "years": 3
+        }
+       ]
+      ],
+      "clear": true,
+      "required_years": null,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "alternative",
+      "paths": [
+       [
+        [
+         "degree",
+         "bachelor"
+        ]
+       ],
+       [
+        [
+         "years",
+         3.0
+        ]
+       ]
+      ],
+      "min_years": null,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": "alternative"
+     },
+     "problems": []
+    },
+    {
+     "id": "QH016",
+     "title": "Executive Coordinator",
+     "kinds": [
+      "alternative",
+      "substitution"
+     ],
+     "expected": {
+      "structure": "alternative",
+      "paths": [
+       [
+        {
+         "degree": "bachelor"
+        }
+       ],
+       [
+        {
+         "years": 4
+        }
+       ]
+      ],
+      "clear": true,
+      "required_years": null,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": 4,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": true
+     },
+     "problems": [
+      "unconditional years 4 where none are required",
+      "alternative read as other None (expected [(('degree', 'bachelor'),), (('years', 4.0),)])"
+     ]
+    },
+    {
+     "id": "QH017",
+     "title": "Program Assistant",
+     "kinds": [
+      "alternative",
+      "combination",
+      "upper_or"
+     ],
+     "expected": {
+      "structure": "alternative",
+      "paths": [
+       [
+        {
+         "degree": "any"
+        }
+       ],
+       [
+        {
+         "experience": "combination"
+        }
+       ]
+      ],
+      "clear": true,
+      "required_years": null,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": null,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": [
+      "alternative read as other None (expected [(('degree', 'any'),), (('experience', 'combination'),)])"
+     ]
+    },
+    {
+     "id": "QH018",
+     "title": "Quantitative Analyst",
+     "kinds": [
+      "alternative",
+      "combined_path",
+      "three_paths"
+     ],
+     "expected": {
+      "structure": "alternative",
+      "paths": [
+       [
+        {
+         "degree": "master"
+        },
+        {
+         "years": 1
+        }
+       ],
+       [
+        {
+         "degree": "bachelor"
+        },
+        {
+         "years": 3
+        }
+       ],
+       [
+        {
+         "years": 6
+        }
+       ]
+      ],
+      "clear": true,
+      "required_years": null,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "alternative",
+      "paths": [
+       [
+        [
+         "degree",
+         "bachelor"
+        ],
+        [
+         "years",
+         1.0
+        ]
+       ],
+       [
+        [
+         "years",
+         6.0
+        ]
+       ]
+      ],
+      "min_years": null,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": "alternative"
+     },
+     "problems": [
+      "alternative read as alternative [(('degree', 'bachelor'), ('years', 1.0)), (('years', 6.0),)] (expected [(('degree', 'bachelor'), ('years', 3.0)), (('degree', 'master'), ('years', 1.0)), (('years', 6.0),)])"
+     ]
+    },
+    {
+     "id": "QH019",
+     "title": "Backend Developer",
+     "kinds": [
+      "alternative",
+      "substitution"
+     ],
+     "expected": {
+      "structure": "alternative",
+      "paths": [
+       [
+        {
+         "degree": "any"
+        }
+       ],
+       [
+        {
+         "years": 5
+        }
+       ]
+      ],
+      "clear": true,
+      "required_years": null,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": 5,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": [
+      "unconditional years 5 where none are required",
+      "alternative read as other None (expected [(('degree', 'any'),), (('years', 5.0),)])"
+     ]
+    },
+    {
+     "id": "QH020",
+     "title": "Service Desk Agent",
+     "kinds": [
+      "alternative",
+      "question"
+     ],
+     "expected": {
+      "structure": "alternative",
+      "paths": [
+       [
+        {
+         "degree": "any"
+        }
+       ],
+       [
+        {
+         "years": 2
+        }
+       ]
+      ],
+      "clear": true,
+      "required_years": null,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": 2,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": [
+      "unconditional years 2 where none are required",
+      "alternative read as other None (expected [(('degree', 'any'),), (('years', 2.0),)])"
+     ]
+    },
+    {
+     "id": "QH021",
+     "title": "Treasury Analyst",
+     "kinds": [
+      "alternative",
+      "parentheses"
+     ],
+     "expected": {
+      "structure": "alternative",
+      "paths": [
+       [
+        {
+         "degree": "any"
+        }
+       ],
+       [
+        {
+         "years": 3
+        }
+       ]
+      ],
+      "clear": true,
+      "required_years": null,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": 3,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": [
+      "unconditional years 3 where none are required",
+      "alternative read as other None (expected [(('degree', 'any'),), (('years', 3.0),)])"
+     ]
+    },
+    {
+     "id": "QH022",
+     "title": "Application Developer",
+     "kinds": [
+      "alternative",
+      "people_words"
+     ],
+     "expected": {
+      "structure": "alternative",
+      "paths": [
+       [
+        {
+         "degree": "bachelor"
+        }
+       ],
+       [
+        {
+         "years": 4
+        }
+       ]
+      ],
+      "clear": true,
+      "required_years": null,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "alternative",
+      "paths": [
+       [
+        [
+         "degree",
+         "bachelor"
+        ]
+       ],
+       [
+        [
+         "years",
+         4.0
+        ]
+       ]
+      ],
+      "min_years": null,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": "alternative"
+     },
+     "problems": []
+    },
+    {
+     "id": "QH023",
+     "title": "Systems Support Specialist",
+     "kinds": [
+      "alternative",
+      "however",
+      "substitution"
+     ],
+     "expected": {
+      "structure": "alternative",
+      "paths": [
+       [
+        {
+         "degree": "any"
+        }
+       ],
+       [
+        {
+         "years": 3
+        }
+       ]
+      ],
+      "clear": true,
+      "required_years": null,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": 3,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": [
+      "unconditional years 3 where none are required",
+      "alternative read as other None (expected [(('degree', 'any'),), (('years', 3.0),)])"
+     ]
+    },
+    {
+     "id": "QH024",
+     "title": "Infrastructure Technician",
+     "kinds": [
+      "alternative",
+      "combined_path"
+     ],
+     "expected": {
+      "structure": "alternative",
+      "paths": [
+       [
+        {
+         "degree": "associate"
+        },
+        {
+         "years": 2
+        }
+       ],
+       [
+        {
+         "years": 4
+        }
+       ]
+      ],
+      "clear": true,
+      "required_years": null,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "alternative",
+      "paths": [
+       [
+        [
+         "degree",
+         "associate"
+        ],
+        [
+         "years",
+         2.0
+        ]
+       ],
+       [
+        [
+         "years",
+         4.0
+        ]
+       ]
+      ],
+      "min_years": null,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": "alternative"
+     },
+     "problems": []
+    },
+    {
+     "id": "QH025",
+     "title": "Payroll Accountant",
+     "kinds": [
+      "cumulative"
+     ],
+     "expected": {
+      "structure": "cumulative",
+      "paths": null,
+      "clear": false,
+      "required_years": 3,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "keep_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": 3,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": true
+     },
+     "problems": []
+    },
+    {
+     "id": "QH026",
+     "title": "Chemist",
+     "kinds": [
+      "both",
+      "cumulative"
+     ],
+     "expected": {
+      "structure": "cumulative",
+      "paths": null,
+      "clear": false,
+      "required_years": 2,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "keep_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": 2,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": []
+    },
+    {
+     "id": "QH027",
+     "title": "Instructional Lead",
+     "kinds": [
+      "cumulative"
+     ],
+     "expected": {
+      "structure": "cumulative",
+      "paths": null,
+      "clear": false,
+      "required_years": 3,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "keep_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": 3,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": true
+     },
+     "problems": []
+    },
+    {
+     "id": "QH028",
+     "title": "Internal Auditor",
+     "kinds": [
+      "cumulative"
+     ],
+     "expected": {
+      "structure": "cumulative",
+      "paths": null,
+      "clear": false,
+      "required_years": 4,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "keep_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": 4,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": true
+     },
+     "problems": []
+    },
+    {
+     "id": "QH029",
+     "title": "Field Researcher",
+     "kinds": [
+      "cumulative"
+     ],
+     "expected": {
+      "structure": "cumulative",
+      "paths": null,
+      "clear": false,
+      "required_years": 2,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "keep_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": 2,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": true
+     },
+     "problems": []
+    },
+    {
+     "id": "QH030",
+     "title": "Procurement Specialist",
+     "kinds": [
+      "cumulative",
+      "generic_degree"
+     ],
+     "expected": {
+      "structure": "cumulative",
+      "paths": null,
+      "clear": false,
+      "required_years": 5,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "keep_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": 5,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": []
+    },
+    {
+     "id": "QH031",
+     "title": "Shift Supervisor",
+     "kinds": [
+      "cumulative",
+      "education_choice"
+     ],
+     "expected": {
+      "structure": "cumulative",
+      "paths": null,
+      "clear": false,
+      "required_years": 3,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "keep_years"
+     },
+     "predicted": {
+      "structure": "alternative",
+      "paths": [
+       [
+        [
+         "degree",
+         "bachelor"
+        ]
+       ],
+       [
+        [
+         "years",
+         3.0
+        ]
+       ]
+      ],
+      "min_years": null,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": "alternative"
+     },
+     "problems": [
+      "required years None (expected 3)",
+      "cumulative read as alternative"
+     ]
+    },
+    {
+     "id": "QH032",
+     "title": "Lab Assistant",
+     "kinds": [
+      "cumulative",
+      "no_years"
+     ],
+     "expected": {
+      "structure": "cumulative",
+      "paths": null,
+      "clear": false,
+      "required_years": null,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": null
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": null,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": true
+     },
+     "problems": []
+    },
+    {
+     "id": "QH033",
+     "title": "HR Specialist",
+     "kinds": [
+      "cumulative"
+     ],
+     "expected": {
+      "structure": "cumulative",
+      "paths": null,
+      "clear": false,
+      "required_years": 2,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "keep_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": null,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": true
+     },
+     "problems": [
+      "required years None (expected 2)"
+     ]
+    },
+    {
+     "id": "QH034",
+     "title": "Staff Reporter",
+     "kinds": [
+      "cumulative",
+      "generic_degree"
+     ],
+     "expected": {
+      "structure": "cumulative",
+      "paths": null,
+      "clear": false,
+      "required_years": 1,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "keep_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": 1,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": []
+    },
+    {
+     "id": "QH035",
+     "title": "Systems Engineer",
+     "kinds": [
+      "precedence",
+      "unclear"
+     ],
+     "expected": {
+      "structure": "unclear",
+      "paths": null,
+      "clear": false,
+      "required_years": null,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": 6,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": [
+      "unconditional years 6 where none are required",
+      "unclear wording read as other None"
+     ]
+    },
+    {
+     "id": "QH036",
+     "title": "QA Engineer",
+     "kinds": [
+      "and_or",
+      "unclear"
+     ],
+     "expected": {
+      "structure": "unclear",
+      "paths": null,
+      "clear": false,
+      "required_years": null,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": 4,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": [
+      "unconditional years 4 where none are required",
+      "unclear wording read as other None"
+     ]
+    },
+    {
+     "id": "QH037",
+     "title": "Records Clerk",
+     "kinds": [
+      "unclear",
+      "year_for_year"
+     ],
+     "expected": {
+      "structure": "unclear",
+      "paths": null,
+      "clear": false,
+      "required_years": null,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": null,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": [
+      "unclear wording read as other None"
+     ]
+    },
+    {
+     "id": "QH038",
+     "title": "Computer Technician",
+     "kinds": [
+      "and_or",
+      "unclear"
+     ],
+     "expected": {
+      "structure": "unclear",
+      "paths": null,
+      "clear": false,
+      "required_years": null,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "alternative",
+      "paths": [
+       [
+        [
+         "degree",
+         "associate"
+        ]
+       ],
+       [
+        [
+         "years",
+         2.0
+        ]
+       ]
+      ],
+      "min_years": null,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": "alternative"
+     },
+     "problems": [
+      "unclear wording read as alternative [(('degree', 'associate'),), (('years', 2.0),)]"
+     ]
+    },
+    {
+     "id": "QH039",
+     "title": "Security Engineer",
+     "kinds": [
+      "and_or",
+      "unclear"
+     ],
+     "expected": {
+      "structure": "unclear",
+      "paths": null,
+      "clear": false,
+      "required_years": null,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": 3,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": [
+      "unconditional years 3 where none are required",
+      "unclear wording read as other None"
+     ]
+    },
+    {
+     "id": "QH040",
+     "title": "Reporting Assistant",
+     "kinds": [
+      "preferred"
+     ],
+     "expected": {
+      "structure": "plain",
+      "paths": null,
+      "clear": false,
+      "required_years": null,
+      "preferred_years": 1,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": null,
+      "preferred_min_years": 1,
+      "optional": true,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": []
+    },
+    {
+     "id": "QH041",
+     "title": "Growth Marketer",
+     "kinds": [
+      "preferred"
+     ],
+     "expected": {
+      "structure": "plain",
+      "paths": null,
+      "clear": false,
+      "required_years": null,
+      "preferred_years": 2,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": null,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": [
+      "preferred years None (expected 2)"
+     ]
+    },
+    {
+     "id": "QH042",
+     "title": "Grant Writer",
+     "kinds": [
+      "preferred"
+     ],
+     "expected": {
+      "structure": "plain",
+      "paths": null,
+      "clear": false,
+      "required_years": null,
+      "preferred_years": 3,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": 3,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": [
+      "unconditional years 3 where none are required",
+      "preferred years None (expected 3)"
+     ]
+    },
+    {
+     "id": "QH043",
+     "title": "Customer Advisor",
+     "kinds": [
+      "a_year",
+      "preferred"
+     ],
+     "expected": {
+      "structure": "plain",
+      "paths": null,
+      "clear": false,
+      "required_years": null,
+      "preferred_years": 1,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": null,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": [
+      "preferred years None (expected 1)"
+     ]
+    },
+    {
+     "id": "QH044",
+     "title": "QA Intern",
+     "kinds": [
+      "internship",
+      "preferred"
+     ],
+     "expected": {
+      "structure": "plain",
+      "paths": null,
+      "clear": false,
+      "required_years": null,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": null,
+      "preferred_min_years": null,
+      "optional": true,
+      "internship_experience": "required",
+      "education": null
+     },
+     "problems": []
+    },
+    {
+     "id": "QH045",
+     "title": "Host",
+     "kinds": [
+      "optional",
+      "preferred"
+     ],
+     "expected": {
+      "structure": "plain",
+      "paths": null,
+      "clear": false,
+      "required_years": null,
+      "preferred_years": null,
+      "optional": true,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": null,
+      "preferred_min_years": null,
+      "optional": true,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": []
+    },
+    {
+     "id": "QH046",
+     "title": "Frontend Developer",
+     "kinds": [
+      "preferred"
+     ],
+     "expected": {
+      "structure": "plain",
+      "paths": null,
+      "clear": false,
+      "required_years": null,
+      "preferred_years": 2,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": 2,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": [
+      "unconditional years 2 where none are required",
+      "preferred years None (expected 2)"
+     ]
+    },
+    {
+     "id": "QH047",
+     "title": "Logistics Planner",
+     "kinds": [
+      "preferred"
+     ],
+     "expected": {
+      "structure": "plain",
+      "paths": null,
+      "clear": false,
+      "required_years": null,
+      "preferred_years": 4,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": null,
+      "preferred_min_years": 4,
+      "optional": true,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": []
+    },
+    {
+     "id": "QH048",
+     "title": "Team Assistant",
+     "kinds": [
+      "other_people"
+     ],
+     "expected": {
+      "structure": "plain",
+      "paths": null,
+      "clear": false,
+      "required_years": null,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": null,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": []
+    },
+    {
+     "id": "QH049",
+     "title": "Inside Sales Rep",
+     "kinds": [
+      "organisation"
+     ],
+     "expected": {
+      "structure": "plain",
+      "paths": null,
+      "clear": false,
+      "required_years": null,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": 50,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": [
+      "unconditional years 50 where none are required"
+     ]
+    },
+    {
+     "id": "QH050",
+     "title": "Engineering Assistant",
+     "kinds": [
+      "other_people"
+     ],
+     "expected": {
+      "structure": "plain",
+      "paths": null,
+      "clear": false,
+      "required_years": null,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": 20,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": [
+      "unconditional years 20 where none are required"
+     ]
+    },
+    {
+     "id": "QH051",
+     "title": "Brand Assistant",
+     "kinds": [
+      "other_people"
+     ],
+     "expected": {
+      "structure": "plain",
+      "paths": null,
+      "clear": false,
+      "required_years": null,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": null,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": []
+    },
+    {
+     "id": "QH052",
+     "title": "Territory Sales Rep",
+     "kinds": [
+      "organisation",
+      "plain"
+     ],
+     "expected": {
+      "structure": "plain",
+      "paths": null,
+      "clear": false,
+      "required_years": 3,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "keep_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": 3,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": []
+    },
+    {
+     "id": "QH053",
+     "title": "Assistant Store Manager",
+     "kinds": [
+      "alternative",
+      "other_people"
+     ],
+     "expected": {
+      "structure": "alternative",
+      "paths": [
+       [
+        {
+         "degree": "any"
+        }
+       ],
+       [
+        {
+         "years": 2
+        }
+       ]
+      ],
+      "clear": true,
+      "required_years": null,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": "no_unconditional_years"
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": 15,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": [
+      "unconditional years 15 where none are required",
+      "alternative read as other None (expected [(('degree', 'any'),), (('years', 2.0),)])"
+     ]
+    },
+    {
+     "id": "QH054",
+     "title": "Cybersecurity Analyst",
+     "kinds": [
+      "plain"
+     ],
+     "expected": {
+      "structure": "plain",
+      "paths": null,
+      "clear": false,
+      "required_years": 4,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": null
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": 4,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": []
+    },
+    {
+     "id": "QH055",
+     "title": "Bookkeeping Specialist",
+     "kinds": [
+      "plain"
+     ],
+     "expected": {
+      "structure": "plain",
+      "paths": null,
+      "clear": false,
+      "required_years": 3,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": null
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": 3,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": []
+    },
+    {
+     "id": "QH056",
+     "title": "Warehouse Lead",
+     "kinds": [
+      "plain"
+     ],
+     "expected": {
+      "structure": "plain",
+      "paths": null,
+      "clear": false,
+      "required_years": 5,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": null
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": 5,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": []
+    },
+    {
+     "id": "QH057",
+     "title": "Receptionist",
+     "kinds": [
+      "plain"
+     ],
+     "expected": {
+      "structure": "plain",
+      "paths": null,
+      "clear": false,
+      "required_years": 2,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": null
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": 2,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": []
+    },
+    {
+     "id": "QH058",
+     "title": "Construction Manager",
+     "kinds": [
+      "plain"
+     ],
+     "expected": {
+      "structure": "plain",
+      "paths": null,
+      "clear": false,
+      "required_years": 7,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": null
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": 7,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": []
+    },
+    {
+     "id": "QH059",
+     "title": "Hotel Supervisor",
+     "kinds": [
+      "plain",
+      "range"
+     ],
+     "expected": {
+      "structure": "plain",
+      "paths": null,
+      "clear": false,
+      "required_years": 1,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": null
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": 1,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": []
+    },
+    {
+     "id": "QH060",
+     "title": "Legal Assistant",
+     "kinds": [
+      "no_experience_word",
+      "plain"
+     ],
+     "expected": {
+      "structure": "plain",
+      "paths": null,
+      "clear": false,
+      "required_years": 3,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": null
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": 3,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": []
+    },
+    {
+     "id": "QH061",
+     "title": "Engineering Manager",
+     "kinds": [
+      "plain"
+     ],
+     "expected": {
+      "structure": "plain",
+      "paths": null,
+      "clear": false,
+      "required_years": 6,
+      "preferred_years": null,
+      "optional": null,
+      "targeted": null
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": null,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": [
+      "required years None (expected 6)"
+     ]
+    },
+    {
+     "id": "QH062",
+     "title": "Stock Associate",
+     "kinds": [
+      "no_experience"
+     ],
+     "expected": {
+      "structure": "plain",
+      "paths": null,
+      "clear": false,
+      "required_years": null,
+      "preferred_years": null,
+      "optional": true,
+      "targeted": null
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": null,
+      "preferred_min_years": null,
+      "optional": true,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": []
+    },
+    {
+     "id": "QH063",
+     "title": "Kitchen Helper",
+     "kinds": [
+      "no_experience"
+     ],
+     "expected": {
+      "structure": "plain",
+      "paths": null,
+      "clear": false,
+      "required_years": null,
+      "preferred_years": null,
+      "optional": true,
+      "targeted": null
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": null,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": []
+    },
+    {
+     "id": "QH064",
+     "title": "Chat Support Trainee",
+     "kinds": [
+      "no_experience"
+     ],
+     "expected": {
+      "structure": "plain",
+      "paths": null,
+      "clear": false,
+      "required_years": null,
+      "preferred_years": null,
+      "optional": true,
+      "targeted": null
+     },
+     "predicted": {
+      "structure": "other",
+      "paths": null,
+      "min_years": null,
+      "preferred_min_years": null,
+      "optional": null,
+      "internship_experience": null,
+      "education": null
+     },
+     "problems": []
+    }
+   ]
+  },
+  "applicants_heldout": {
+   "metrics": {
+    "applicant_accuracy": 0.65,
+    "outcome_accuracy": 0.683,
+    "unsupported_claims": 4,
+    "false_gaps": 4,
+    "missed_gaps": 9,
+    "met_recall": 0.389,
+    "by_kind": {
+     "both": "3/6",
+     "degree_in_progress": "5/6",
+     "degree_no_experience": "3/6",
+     "different_discipline": "1/6",
+     "experience_no_degree": "5/6",
+     "incomplete_education": "5/6",
+     "incomplete_employment": "6/6",
+     "insufficient_duration": "1/6",
+     "neither_complete": "4/6",
+     "transferable": "6/6"
+    }
+   },
+   "counts": {
+    "cases": 60,
+    "correct": 39,
+    "outcome_correct": 41,
+    "unsupported_claims": 4,
+    "false_gaps": 4,
+    "missed_gaps": 9,
+    "met": 18,
+    "met_correct": 7
+   },
+   "cases_with_problems": 21,
+   "rows": [
+    {
+     "id": "AH1-01",
+     "job": "AH1",
+     "kind": "degree_no_experience",
+     "expected": {
+      "outcome": "met",
+      "path": "degree"
+     },
+     "predicted": {
+      "outcome": "met",
+      "path": "degree",
+      "gaps": 0,
+      "degree_status": "meets",
+      "degree_text": "The posting asks for an associate degree; your profile shows one.",
+      "experience_status": "not_stated",
+      "experience_text": "The posting does not ask for a number of years."
+     },
+     "problems": []
+    },
+    {
+     "id": "AH1-02",
+     "job": "AH1",
+     "kind": "experience_no_degree",
+     "expected": {
+      "outcome": "met",
+      "path": "experience"
+     },
+     "predicted": {
+      "outcome": "needs_information",
+      "path": null,
+      "gaps": 0,
+      "degree_status": "alternative",
+      "degree_text": "The posting asks for an associate degree or equivalent experience. This app does not decide what counts as equivalent.",
+      "experience_status": "not_stated",
+      "experience_text": "The posting does not ask for a number of years."
+     },
+     "problems": [
+      "needs_information/None (expected met/experience)"
+     ]
+    },
+    {
+     "id": "AH1-03",
+     "job": "AH1",
+     "kind": "both",
+     "expected": {
+      "outcome": "met",
+      "path": "degree"
+     },
+     "predicted": {
+      "outcome": "met",
+      "path": "degree",
+      "gaps": 0,
+      "degree_status": "meets",
+      "degree_text": "The posting asks for an associate degree; your profile shows one.",
+      "experience_status": "not_stated",
+      "experience_text": "The posting does not ask for a number of years."
+     },
+     "problems": []
+    },
+    {
+     "id": "AH1-04",
+     "job": "AH1",
+     "kind": "neither_complete",
+     "expected": {
+      "outcome": "not_met",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "needs_information",
+      "path": null,
+      "gaps": 0,
+      "degree_status": "alternative",
+      "degree_text": "The posting asks for an associate degree or equivalent experience. This app does not decide what counts as equivalent.",
+      "experience_status": "not_stated",
+      "experience_text": "The posting does not ask for a number of years."
+     },
+     "problems": [
+      "needs_information/None (expected not_met/None)"
+     ]
+    },
+    {
+     "id": "AH1-05",
+     "job": "AH1",
+     "kind": "incomplete_education",
+     "expected": {
+      "outcome": "needs_information",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "needs_information",
+      "path": null,
+      "gaps": 0,
+      "degree_status": "alternative",
+      "degree_text": "The posting asks for an associate degree or equivalent experience. This app does not decide what counts as equivalent.",
+      "experience_status": "not_stated",
+      "experience_text": "The posting does not ask for a number of years."
+     },
+     "problems": []
+    },
+    {
+     "id": "AH1-06",
+     "job": "AH1",
+     "kind": "incomplete_employment",
+     "expected": {
+      "outcome": "needs_information",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "needs_information",
+      "path": null,
+      "gaps": 0,
+      "degree_status": "alternative",
+      "degree_text": "The posting asks for an associate degree or equivalent experience. This app does not decide what counts as equivalent.",
+      "experience_status": "not_stated",
+      "experience_text": "The posting does not ask for a number of years."
+     },
+     "problems": []
+    },
+    {
+     "id": "AH1-07",
+     "job": "AH1",
+     "kind": "degree_in_progress",
+     "expected": {
+      "outcome": "not_met",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "not_met",
+      "path": null,
+      "gaps": 1,
+      "degree_status": "in_progress",
+      "degree_text": "The posting asks for an associate degree; yours is expected Jun 2028 (an expected degree is not a completed one).",
+      "experience_status": "not_stated",
+      "experience_text": "The posting does not ask for a number of years."
+     },
+     "problems": []
+    },
+    {
+     "id": "AH1-08",
+     "job": "AH1",
+     "kind": "different_discipline",
+     "expected": {
+      "outcome": "not_met",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "met",
+      "path": "degree",
+      "gaps": 0,
+      "degree_status": "meets",
+      "degree_text": "The posting asks for an associate degree; your profile shows one.",
+      "experience_status": "not_stated",
+      "experience_text": "The posting does not ask for a number of years."
+     },
+     "problems": [
+      "shown as met without the evidence for it"
+     ]
+    },
+    {
+     "id": "AH1-09",
+     "job": "AH1",
+     "kind": "transferable",
+     "expected": {
+      "outcome": "needs_information",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "needs_information",
+      "path": null,
+      "gaps": 0,
+      "degree_status": "alternative",
+      "degree_text": "The posting asks for an associate degree or equivalent experience. This app does not decide what counts as equivalent.",
+      "experience_status": "not_stated",
+      "experience_text": "The posting does not ask for a number of years."
+     },
+     "problems": []
+    },
+    {
+     "id": "AH1-10",
+     "job": "AH1",
+     "kind": "insufficient_duration",
+     "expected": {
+      "outcome": "not_met",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "met",
+      "path": "degree",
+      "gaps": 0,
+      "degree_status": "meets",
+      "degree_text": "The posting asks for an associate degree; your profile shows one.",
+      "experience_status": "not_stated",
+      "experience_text": "The posting does not ask for a number of years."
+     },
+     "problems": [
+      "shown as met without the evidence for it"
+     ]
+    },
+    {
+     "id": "AH2-01",
+     "job": "AH2",
+     "kind": "degree_no_experience",
+     "expected": {
+      "outcome": "met",
+      "path": "degree"
+     },
+     "predicted": {
+      "outcome": "not_met",
+      "path": null,
+      "gaps": 1,
+      "degree_status": null,
+      "degree_text": null,
+      "experience_status": "below",
+      "experience_text": "The posting asks for 3+ years; your profile shows no work history."
+     },
+     "problems": [
+      "a gap where the expected outcome is met"
+     ]
+    },
+    {
+     "id": "AH2-02",
+     "job": "AH2",
+     "kind": "experience_no_degree",
+     "expected": {
+      "outcome": "met",
+      "path": "experience"
+     },
+     "predicted": {
+      "outcome": "met",
+      "path": "experience",
+      "gaps": 0,
+      "degree_status": null,
+      "degree_text": null,
+      "experience_status": "meets",
+      "experience_text": "The posting asks for 3+ years; your roles in this area add up to 6 years."
+     },
+     "problems": []
+    },
+    {
+     "id": "AH2-03",
+     "job": "AH2",
+     "kind": "both",
+     "expected": {
+      "outcome": "met",
+      "path": "degree"
+     },
+     "predicted": {
+      "outcome": "met",
+      "path": "experience",
+      "gaps": 0,
+      "degree_status": null,
+      "degree_text": null,
+      "experience_status": "meets",
+      "experience_text": "The posting asks for 3+ years; your roles in this area add up to 6 years."
+     },
+     "problems": [
+      "met/experience (expected met/degree)"
+     ]
+    },
+    {
+     "id": "AH2-04",
+     "job": "AH2",
+     "kind": "neither_complete",
+     "expected": {
+      "outcome": "not_met",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "not_met",
+      "path": null,
+      "gaps": 1,
+      "degree_status": null,
+      "degree_text": null,
+      "experience_status": "below",
+      "experience_text": "The posting asks for 3+ years; your roles in this area add up to 6 months."
+     },
+     "problems": []
+    },
+    {
+     "id": "AH2-05",
+     "job": "AH2",
+     "kind": "incomplete_education",
+     "expected": {
+      "outcome": "needs_information",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "not_met",
+      "path": null,
+      "gaps": 1,
+      "degree_status": null,
+      "degree_text": null,
+      "experience_status": "below",
+      "experience_text": "The posting asks for 3+ years; your roles in this area add up to 6 months."
+     },
+     "problems": [
+      "a gap where the expected outcome is needs_information"
+     ]
+    },
+    {
+     "id": "AH2-06",
+     "job": "AH2",
+     "kind": "incomplete_employment",
+     "expected": {
+      "outcome": "needs_information",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "needs_information",
+      "path": null,
+      "gaps": 0,
+      "degree_status": null,
+      "degree_text": null,
+      "experience_status": "uncertain",
+      "experience_text": "The posting asks for 3+ years; roles with exact dates add up to no time, and 1 role has unclear dates."
+     },
+     "problems": []
+    },
+    {
+     "id": "AH2-07",
+     "job": "AH2",
+     "kind": "degree_in_progress",
+     "expected": {
+      "outcome": "not_met",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "not_met",
+      "path": null,
+      "gaps": 1,
+      "degree_status": null,
+      "degree_text": null,
+      "experience_status": "below",
+      "experience_text": "The posting asks for 3+ years; your profile shows no work history."
+     },
+     "problems": []
+    },
+    {
+     "id": "AH2-08",
+     "job": "AH2",
+     "kind": "different_discipline",
+     "expected": {
+      "outcome": "met",
+      "path": "degree"
+     },
+     "predicted": {
+      "outcome": "not_met",
+      "path": null,
+      "gaps": 1,
+      "degree_status": null,
+      "degree_text": null,
+      "experience_status": "below",
+      "experience_text": "The posting asks for 3+ years; your profile shows no work history."
+     },
+     "problems": [
+      "a gap where the expected outcome is met"
+     ]
+    },
+    {
+     "id": "AH2-09",
+     "job": "AH2",
+     "kind": "transferable",
+     "expected": {
+      "outcome": "needs_information",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "needs_information",
+      "path": null,
+      "gaps": 0,
+      "degree_status": null,
+      "degree_text": null,
+      "experience_status": "uncertain",
+      "experience_text": "The posting asks for 3+ years; no relevant employment duration was verified. Your other work adds up to more (6 years); whether that counts is the employer's call."
+     },
+     "problems": []
+    },
+    {
+     "id": "AH2-10",
+     "job": "AH2",
+     "kind": "insufficient_duration",
+     "expected": {
+      "outcome": "met",
+      "path": "degree"
+     },
+     "predicted": {
+      "outcome": "not_met",
+      "path": null,
+      "gaps": 1,
+      "degree_status": null,
+      "degree_text": null,
+      "experience_status": "below",
+      "experience_text": "The posting asks for 3+ years; your roles in this area add up to 6 months."
+     },
+     "problems": [
+      "a gap where the expected outcome is met"
+     ]
+    },
+    {
+     "id": "AH3-01",
+     "job": "AH3",
+     "kind": "degree_no_experience",
+     "expected": {
+      "outcome": "not_met",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "not_met",
+      "path": null,
+      "gaps": 1,
+      "degree_status": "meets",
+      "degree_text": "The posting asks for a bachelor's degree; your profile shows one.",
+      "experience_status": "below",
+      "experience_text": "The posting asks for 2+ years; your profile shows no work history."
+     },
+     "problems": []
+    },
+    {
+     "id": "AH3-02",
+     "job": "AH3",
+     "kind": "experience_no_degree",
+     "expected": {
+      "outcome": "not_met",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "not_met",
+      "path": null,
+      "gaps": 1,
+      "degree_status": "gap",
+      "degree_text": "The posting asks for a bachelor's degree; your profile shows a different level.",
+      "experience_status": "meets",
+      "experience_text": "The posting asks for 2+ years; your roles in this area add up to 6 years."
+     },
+     "problems": []
+    },
+    {
+     "id": "AH3-03",
+     "job": "AH3",
+     "kind": "both",
+     "expected": {
+      "outcome": "met",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "met",
+      "path": null,
+      "gaps": 0,
+      "degree_status": "meets",
+      "degree_text": "The posting asks for a bachelor's degree; your profile shows one.",
+      "experience_status": "meets",
+      "experience_text": "The posting asks for 2+ years; your roles in this area add up to 6 years."
+     },
+     "problems": []
+    },
+    {
+     "id": "AH3-04",
+     "job": "AH3",
+     "kind": "neither_complete",
+     "expected": {
+      "outcome": "not_met",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "not_met",
+      "path": null,
+      "gaps": 2,
+      "degree_status": "gap",
+      "degree_text": "The posting asks for a bachelor's degree; your profile shows a different level.",
+      "experience_status": "below",
+      "experience_text": "The posting asks for 2+ years; your roles in this area add up to 6 months."
+     },
+     "problems": []
+    },
+    {
+     "id": "AH3-05",
+     "job": "AH3",
+     "kind": "incomplete_education",
+     "expected": {
+      "outcome": "not_met",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "not_met",
+      "path": null,
+      "gaps": 1,
+      "degree_status": "unknown",
+      "degree_text": "The posting asks for a bachelor's degree; your profile does not show your education in a form this app can read (degrees from other countries are not converted).",
+      "experience_status": "below",
+      "experience_text": "The posting asks for 2+ years; your roles in this area add up to 6 months."
+     },
+     "problems": []
+    },
+    {
+     "id": "AH3-06",
+     "job": "AH3",
+     "kind": "incomplete_employment",
+     "expected": {
+      "outcome": "not_met",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "not_met",
+      "path": null,
+      "gaps": 1,
+      "degree_status": "gap",
+      "degree_text": "The posting asks for a bachelor's degree; your profile shows a different level.",
+      "experience_status": "uncertain",
+      "experience_text": "The posting asks for 2+ years; roles with exact dates add up to no time, and 1 role has unclear dates."
+     },
+     "problems": []
+    },
+    {
+     "id": "AH3-07",
+     "job": "AH3",
+     "kind": "degree_in_progress",
+     "expected": {
+      "outcome": "not_met",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "not_met",
+      "path": null,
+      "gaps": 2,
+      "degree_status": "in_progress",
+      "degree_text": "The posting asks for a bachelor's degree; yours is expected Jun 2028 (an expected degree is not a completed one).",
+      "experience_status": "below",
+      "experience_text": "The posting asks for 2+ years; your profile shows no work history."
+     },
+     "problems": []
+    },
+    {
+     "id": "AH3-08",
+     "job": "AH3",
+     "kind": "different_discipline",
+     "expected": {
+      "outcome": "not_met",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "not_met",
+      "path": null,
+      "gaps": 1,
+      "degree_status": "meets",
+      "degree_text": "The posting asks for a bachelor's degree; your profile shows one.",
+      "experience_status": "below",
+      "experience_text": "The posting asks for 2+ years; your profile shows no work history."
+     },
+     "problems": []
+    },
+    {
+     "id": "AH3-09",
+     "job": "AH3",
+     "kind": "transferable",
+     "expected": {
+      "outcome": "not_met",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "not_met",
+      "path": null,
+      "gaps": 1,
+      "degree_status": "gap",
+      "degree_text": "The posting asks for a bachelor's degree; your profile shows a different level.",
+      "experience_status": "transferable",
+      "experience_text": "The posting asks for 2+ years; no relevant employment duration was verified. Your Operations Coordinator role (6 years) is in another area but used Excel and SQL, which the posting asks for. This app counts that as related experience - not as years of Excel and SQL - and whether it counts is the employer's call."
+     },
+     "problems": []
+    },
+    {
+     "id": "AH3-10",
+     "job": "AH3",
+     "kind": "insufficient_duration",
+     "expected": {
+      "outcome": "not_met",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "not_met",
+      "path": null,
+      "gaps": 1,
+      "degree_status": "meets",
+      "degree_text": "The posting asks for a bachelor's degree; your profile shows one.",
+      "experience_status": "below",
+      "experience_text": "The posting asks for 2+ years; your roles in this area add up to 6 months."
+     },
+     "problems": []
+    },
+    {
+     "id": "AH4-01",
+     "job": "AH4",
+     "kind": "degree_no_experience",
+     "expected": {
+      "outcome": "met",
+      "path": "degree"
+     },
+     "predicted": {
+      "outcome": "met",
+      "path": "degree",
+      "gaps": 0,
+      "degree_status": "meets",
+      "degree_text": "The posting asks for a bachelor's degree; your profile shows one.",
+      "experience_status": "not_stated",
+      "experience_text": "The posting does not ask for a number of years."
+     },
+     "problems": []
+    },
+    {
+     "id": "AH4-02",
+     "job": "AH4",
+     "kind": "experience_no_degree",
+     "expected": {
+      "outcome": "not_met",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "not_met",
+      "path": null,
+      "gaps": 1,
+      "degree_status": "gap",
+      "degree_text": "The posting asks for a bachelor's degree; your profile shows a different level.",
+      "experience_status": "not_stated",
+      "experience_text": "The posting does not ask for a number of years."
+     },
+     "problems": []
+    },
+    {
+     "id": "AH4-03",
+     "job": "AH4",
+     "kind": "both",
+     "expected": {
+      "outcome": "met",
+      "path": "degree"
+     },
+     "predicted": {
+      "outcome": "met",
+      "path": "degree",
+      "gaps": 0,
+      "degree_status": "meets",
+      "degree_text": "The posting asks for a bachelor's degree; your profile shows one.",
+      "experience_status": "not_stated",
+      "experience_text": "The posting does not ask for a number of years."
+     },
+     "problems": []
+    },
+    {
+     "id": "AH4-04",
+     "job": "AH4",
+     "kind": "neither_complete",
+     "expected": {
+      "outcome": "not_met",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "not_met",
+      "path": null,
+      "gaps": 1,
+      "degree_status": "gap",
+      "degree_text": "The posting asks for a bachelor's degree; your profile shows a different level.",
+      "experience_status": "not_stated",
+      "experience_text": "The posting does not ask for a number of years."
+     },
+     "problems": []
+    },
+    {
+     "id": "AH4-05",
+     "job": "AH4",
+     "kind": "incomplete_education",
+     "expected": {
+      "outcome": "needs_information",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "needs_information",
+      "path": null,
+      "gaps": 0,
+      "degree_status": "unknown",
+      "degree_text": "The posting asks for a bachelor's degree; your profile does not show your education in a form this app can read (degrees from other countries are not converted).",
+      "experience_status": "not_stated",
+      "experience_text": "The posting does not ask for a number of years."
+     },
+     "problems": []
+    },
+    {
+     "id": "AH4-06",
+     "job": "AH4",
+     "kind": "incomplete_employment",
+     "expected": {
+      "outcome": "not_met",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "not_met",
+      "path": null,
+      "gaps": 1,
+      "degree_status": "gap",
+      "degree_text": "The posting asks for a bachelor's degree; your profile shows a different level.",
+      "experience_status": "not_stated",
+      "experience_text": "The posting does not ask for a number of years."
+     },
+     "problems": []
+    },
+    {
+     "id": "AH4-07",
+     "job": "AH4",
+     "kind": "degree_in_progress",
+     "expected": {
+      "outcome": "not_met",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "not_met",
+      "path": null,
+      "gaps": 1,
+      "degree_status": "in_progress",
+      "degree_text": "The posting asks for a bachelor's degree; yours is expected Jun 2028 (an expected degree is not a completed one).",
+      "experience_status": "not_stated",
+      "experience_text": "The posting does not ask for a number of years."
+     },
+     "problems": []
+    },
+    {
+     "id": "AH4-08",
+     "job": "AH4",
+     "kind": "different_discipline",
+     "expected": {
+      "outcome": "not_met",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "met",
+      "path": "degree",
+      "gaps": 0,
+      "degree_status": "meets",
+      "degree_text": "The posting asks for a bachelor's degree; your profile shows one.",
+      "experience_status": "not_stated",
+      "experience_text": "The posting does not ask for a number of years."
+     },
+     "problems": [
+      "shown as met without the evidence for it"
+     ]
+    },
+    {
+     "id": "AH4-09",
+     "job": "AH4",
+     "kind": "transferable",
+     "expected": {
+      "outcome": "not_met",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "not_met",
+      "path": null,
+      "gaps": 1,
+      "degree_status": "gap",
+      "degree_text": "The posting asks for a bachelor's degree; your profile shows a different level.",
+      "experience_status": "not_stated",
+      "experience_text": "The posting does not ask for a number of years."
+     },
+     "problems": []
+    },
+    {
+     "id": "AH4-10",
+     "job": "AH4",
+     "kind": "insufficient_duration",
+     "expected": {
+      "outcome": "not_met",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "met",
+      "path": "degree",
+      "gaps": 0,
+      "degree_status": "meets",
+      "degree_text": "The posting asks for a bachelor's degree; your profile shows one.",
+      "experience_status": "not_stated",
+      "experience_text": "The posting does not ask for a number of years."
+     },
+     "problems": [
+      "shown as met without the evidence for it"
+     ]
+    },
+    {
+     "id": "AH5-01",
+     "job": "AH5",
+     "kind": "degree_no_experience",
+     "expected": {
+      "outcome": "met",
+      "path": "degree"
+     },
+     "predicted": {
+      "outcome": "needs_information",
+      "path": null,
+      "gaps": 0,
+      "degree_status": null,
+      "degree_text": null,
+      "experience_status": "unknown",
+      "experience_text": "Help Desk: the posting asks for 2+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted."
+     },
+     "problems": [
+      "needs_information/None (expected met/degree)"
+     ]
+    },
+    {
+     "id": "AH5-02",
+     "job": "AH5",
+     "kind": "experience_no_degree",
+     "expected": {
+      "outcome": "met",
+      "path": "experience"
+     },
+     "predicted": {
+      "outcome": "met",
+      "path": "experience",
+      "gaps": 0,
+      "degree_status": null,
+      "degree_text": null,
+      "experience_status": "meets",
+      "experience_text": "The posting asks for 2+ years; your roles in this area add up to 6 years."
+     },
+     "problems": []
+    },
+    {
+     "id": "AH5-03",
+     "job": "AH5",
+     "kind": "both",
+     "expected": {
+      "outcome": "met",
+      "path": "degree"
+     },
+     "predicted": {
+      "outcome": "met",
+      "path": "experience",
+      "gaps": 0,
+      "degree_status": null,
+      "degree_text": null,
+      "experience_status": "meets",
+      "experience_text": "The posting asks for 2+ years; your roles in this area add up to 6 years."
+     },
+     "problems": [
+      "met/experience (expected met/degree)"
+     ]
+    },
+    {
+     "id": "AH5-04",
+     "job": "AH5",
+     "kind": "neither_complete",
+     "expected": {
+      "outcome": "not_met",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "needs_information",
+      "path": null,
+      "gaps": 0,
+      "degree_status": null,
+      "degree_text": null,
+      "experience_status": "unknown",
+      "experience_text": "Help Desk: the posting asks for 2+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted."
+     },
+     "problems": [
+      "needs_information/None (expected not_met/None)"
+     ]
+    },
+    {
+     "id": "AH5-05",
+     "job": "AH5",
+     "kind": "incomplete_education",
+     "expected": {
+      "outcome": "needs_information",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "needs_information",
+      "path": null,
+      "gaps": 0,
+      "degree_status": null,
+      "degree_text": null,
+      "experience_status": "unknown",
+      "experience_text": "Help Desk: the posting asks for 2+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted."
+     },
+     "problems": []
+    },
+    {
+     "id": "AH5-06",
+     "job": "AH5",
+     "kind": "incomplete_employment",
+     "expected": {
+      "outcome": "needs_information",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "needs_information",
+      "path": null,
+      "gaps": 0,
+      "degree_status": null,
+      "degree_text": null,
+      "experience_status": "unknown",
+      "experience_text": "Help Desk: the posting asks for 2+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted."
+     },
+     "problems": []
+    },
+    {
+     "id": "AH5-07",
+     "job": "AH5",
+     "kind": "degree_in_progress",
+     "expected": {
+      "outcome": "not_met",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "needs_information",
+      "path": null,
+      "gaps": 1,
+      "degree_status": null,
+      "degree_text": null,
+      "experience_status": "unknown",
+      "experience_text": "Help Desk: the posting asks for 2+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted."
+     },
+     "problems": [
+      "needs_information/None (expected not_met/None)"
+     ]
+    },
+    {
+     "id": "AH5-08",
+     "job": "AH5",
+     "kind": "different_discipline",
+     "expected": {
+      "outcome": "not_met",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "needs_information",
+      "path": null,
+      "gaps": 0,
+      "degree_status": null,
+      "degree_text": null,
+      "experience_status": "unknown",
+      "experience_text": "Help Desk: the posting asks for 2+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted."
+     },
+     "problems": [
+      "needs_information/None (expected not_met/None)"
+     ]
+    },
+    {
+     "id": "AH5-09",
+     "job": "AH5",
+     "kind": "transferable",
+     "expected": {
+      "outcome": "needs_information",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "needs_information",
+      "path": null,
+      "gaps": 0,
+      "degree_status": null,
+      "degree_text": null,
+      "experience_status": "unknown",
+      "experience_text": "Help Desk: the posting asks for 2+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted."
+     },
+     "problems": []
+    },
+    {
+     "id": "AH5-10",
+     "job": "AH5",
+     "kind": "insufficient_duration",
+     "expected": {
+      "outcome": "not_met",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "needs_information",
+      "path": null,
+      "gaps": 0,
+      "degree_status": null,
+      "degree_text": null,
+      "experience_status": "unknown",
+      "experience_text": "Help Desk: the posting asks for 2+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted."
+     },
+     "problems": [
+      "needs_information/None (expected not_met/None)"
+     ]
+    },
+    {
+     "id": "AH6-01",
+     "job": "AH6",
+     "kind": "degree_no_experience",
+     "expected": {
+      "outcome": "met",
+      "path": "degree"
+     },
+     "predicted": {
+      "outcome": "needs_information",
+      "path": null,
+      "gaps": 0,
+      "degree_status": null,
+      "degree_text": null,
+      "experience_status": "not_stated",
+      "experience_text": "The posting does not ask for a number of years."
+     },
+     "problems": [
+      "needs_information/None (expected met/degree)"
+     ]
+    },
+    {
+     "id": "AH6-02",
+     "job": "AH6",
+     "kind": "experience_no_degree",
+     "expected": {
+      "outcome": "needs_information",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "needs_information",
+      "path": null,
+      "gaps": 0,
+      "degree_status": null,
+      "degree_text": null,
+      "experience_status": "not_stated",
+      "experience_text": "The posting does not ask for a number of years."
+     },
+     "problems": []
+    },
+    {
+     "id": "AH6-03",
+     "job": "AH6",
+     "kind": "both",
+     "expected": {
+      "outcome": "met",
+      "path": "degree"
+     },
+     "predicted": {
+      "outcome": "needs_information",
+      "path": null,
+      "gaps": 0,
+      "degree_status": null,
+      "degree_text": null,
+      "experience_status": "not_stated",
+      "experience_text": "The posting does not ask for a number of years."
+     },
+     "problems": [
+      "needs_information/None (expected met/degree)"
+     ]
+    },
+    {
+     "id": "AH6-04",
+     "job": "AH6",
+     "kind": "neither_complete",
+     "expected": {
+      "outcome": "needs_information",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "needs_information",
+      "path": null,
+      "gaps": 0,
+      "degree_status": null,
+      "degree_text": null,
+      "experience_status": "not_stated",
+      "experience_text": "The posting does not ask for a number of years."
+     },
+     "problems": []
+    },
+    {
+     "id": "AH6-05",
+     "job": "AH6",
+     "kind": "incomplete_education",
+     "expected": {
+      "outcome": "needs_information",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "needs_information",
+      "path": null,
+      "gaps": 0,
+      "degree_status": null,
+      "degree_text": null,
+      "experience_status": "not_stated",
+      "experience_text": "The posting does not ask for a number of years."
+     },
+     "problems": []
+    },
+    {
+     "id": "AH6-06",
+     "job": "AH6",
+     "kind": "incomplete_employment",
+     "expected": {
+      "outcome": "needs_information",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "needs_information",
+      "path": null,
+      "gaps": 0,
+      "degree_status": null,
+      "degree_text": null,
+      "experience_status": "not_stated",
+      "experience_text": "The posting does not ask for a number of years."
+     },
+     "problems": []
+    },
+    {
+     "id": "AH6-07",
+     "job": "AH6",
+     "kind": "degree_in_progress",
+     "expected": {
+      "outcome": "needs_information",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "needs_information",
+      "path": null,
+      "gaps": 0,
+      "degree_status": null,
+      "degree_text": null,
+      "experience_status": "not_stated",
+      "experience_text": "The posting does not ask for a number of years."
+     },
+     "problems": []
+    },
+    {
+     "id": "AH6-08",
+     "job": "AH6",
+     "kind": "different_discipline",
+     "expected": {
+      "outcome": "met",
+      "path": "degree"
+     },
+     "predicted": {
+      "outcome": "needs_information",
+      "path": null,
+      "gaps": 0,
+      "degree_status": null,
+      "degree_text": null,
+      "experience_status": "not_stated",
+      "experience_text": "The posting does not ask for a number of years."
+     },
+     "problems": [
+      "needs_information/None (expected met/degree)"
+     ]
+    },
+    {
+     "id": "AH6-09",
+     "job": "AH6",
+     "kind": "transferable",
+     "expected": {
+      "outcome": "needs_information",
+      "path": null
+     },
+     "predicted": {
+      "outcome": "needs_information",
+      "path": null,
+      "gaps": 0,
+      "degree_status": null,
+      "degree_text": null,
+      "experience_status": "not_stated",
+      "experience_text": "The posting does not ask for a number of years."
+     },
+     "problems": []
+    },
+    {
+     "id": "AH6-10",
+     "job": "AH6",
+     "kind": "insufficient_duration",
+     "expected": {
+      "outcome": "met",
+      "path": "degree"
+     },
+     "predicted": {
+      "outcome": "needs_information",
+      "path": null,
+      "gaps": 0,
+      "degree_status": null,
+      "degree_text": null,
+      "experience_status": "not_stated",
+      "experience_text": "The posting does not ask for a number of years."
+     },
+     "problems": [
+      "needs_information/None (expected met/degree)"
+     ]
+    }
+   ]
+  }
+ },
+ "targets": {
+  "postings_heldout": {
+   "clear_alternative_accuracy": false,
+   "preferred_as_required": false,
+   "required_years_precision": false,
+   "required_years_recall": false
+  },
+  "applicants_heldout": {
+   "unsupported_claims": false
+  }
+ },
+ "heldout_run": {
+  "once": true,
+  "original_code": true
+ }
+}

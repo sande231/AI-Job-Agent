@@ -36,6 +36,9 @@ PINNED = {
     "results/phase4d21_qualification.json": "4843d19eca68063e3188cf3a9912cd7a37bc537bb932538936b6484a360c45e9",
     "results/phase4d21_ranking_after.json": "037f7286becdfe757b894f68101f96efd62944c06cdb56ba7f9f28060f9416f2",
     "results/phase4d21_ranking_comparison.json": "ac41b0e74427fa2480f8b13a6fd5b0b778dae68dadbc987da43fc240179a3e1f",
+    # The ONE held-out run of the frozen rules, then the Phase 4D.2 code on the same sets.
+    "results/phase4d21_qualification_heldout.json": "daf6af460b111faff029b202ef9be92313b418467288e398218323f10fbace0b",
+    "results/phase4d21_qualification_heldout_original.json": "0a48076799a9e5acb7f7b509f89ba630dc2766bc81ed36a014da9c2cd0198d54",
 }
 
 
@@ -131,3 +134,15 @@ def test_the_frozen_rules_meet_the_development_targets():
     assert frozen["sets"]["applicants_dev"]["metrics"]["unsupported_claims"] == 0
     comparison = _load("results/phase4d21_ranking_comparison.json")
     assert comparison["totals"]["big_ndcg_drops"] == 0
+
+
+def test_the_heldout_run_is_recorded_as_run_including_its_misses():
+    held = _load("results/phase4d21_qualification_heldout.json")
+    original = _load("results/phase4d21_qualification_heldout_original.json")
+    assert held["heldout_run"] == {"once": True, "original_code": False}
+    assert original["heldout_run"] == {"once": True, "original_code": True}
+    assert held["versions"]["reader_rules"] == "4d21.1" and original["versions"]["reader_rules"] == "4d2.1"
+    postings = held["sets"]["postings_heldout"]["metrics"]
+    # The acceptance failure, as it was: never rewritten to look better.
+    assert postings["clear_alternative_accuracy"] == 0.56 and postings["targeted_invented_years"] == 14
+    assert held["sets"]["applicants_heldout"]["metrics"]["unsupported_claims"] == 0
