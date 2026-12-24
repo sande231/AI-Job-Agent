@@ -156,3 +156,22 @@ def test_the_before_results_are_the_4d21_code():
     assert (exposed["req_correct"], exposed["req_predicted"], exposed["req_expected"]) == (16, 30, 18)
     assert (exposed["pref_correct"], exposed["pref_expected"]) == (3, 6)
     assert exposed["targeted_invented"] == 14 and exposed["preferred_as_required"] == 1
+
+
+def test_the_frozen_rules_on_the_development_sets():
+    """The rules frozen before the held-out run (4d21.2), as recorded: every development posting target
+    met; on the end-to-end dev set one unsupported claim remains (ED29-09, a frozen label that counts a
+    role in the job's own career area as transferable; documented, not relabelled)."""
+    frozen = json.loads((HERE / "results" / "phase4d22_qualification.json").read_text(encoding="utf-8"))
+    assert frozen["versions"] == {"reader_rules": "4d21.2", "matching_rules": "4d21.2"}
+    for name in ("postings_dev", "postings_regression", "postings_4d21_dev"):
+        assert all(frozen["targets"][name].values()), (name, frozen["targets"][name])
+    exposed = frozen["sets"]["postings_exposed_4d21"]["metrics"]
+    assert exposed["clear_alternative_accuracy"] == 1.0 and exposed["targeted_invented_years"] == 0
+    e2e = frozen["sets"]["e2e_dev"]["metrics"]
+    assert e2e["decision_accuracy"] == 0.917 and e2e["false_experience_requirements"] == 0 and e2e["false_gaps"] == 0
+    assert e2e["unsupported_claims"] == 1 and frozen["targets"]["e2e_dev"] == {"unsupported_claims": False}
+    assert frozen["phase4d2_sets"]["dev"]["changed_from_phase4d2"] == []
+    comparison = json.loads((HERE / "results" / "phase4d22_ranking_comparison.json").read_text(encoding="utf-8"))
+    assert comparison["totals"]["big_ndcg_drops"] == 0 and comparison["investigate"] == []
+    assert all(w["order_same"] for w in comparison["watched"].values())
