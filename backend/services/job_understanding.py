@@ -40,6 +40,7 @@ docs/PHASE3C1_JOB_UNDERSTANDING.md.
 import bisect
 import html
 import re
+import threading
 
 from services import experience_reader, pay_reader, qualification_reader
 from services.posting_checks import INSTRUCTION_PATTERNS
@@ -251,7 +252,23 @@ _CLAUSE_BOUNDARY = re.compile(
 )
 
 
+# Phase 4D.2.3 (performance): the readers split the same sentences of a posting into clauses again and again; the
+# spans of the text being read are kept, per thread (requests may be read side by side), and a different text starts
+# afresh.
+_CLAUSE_MEMO = threading.local()
+
+
 def _clauses(text, start, end):
+    memo = _CLAUSE_MEMO
+    if getattr(memo, "text", None) is not text:
+        memo.text, memo.spans = text, {}
+    found = memo.spans.get((start, end))
+    if found is None:
+        found = memo.spans[(start, end)] = _split_clauses(text, start, end)
+    return list(found)
+
+
+def _split_clauses(text, start, end):
     spans = []
     cut = start
     for match in _CLAUSE_BOUNDARY.finditer(text, start, end):
@@ -1028,11 +1045,23 @@ def _read_experience(posting, alternatives, conflicts, employment=()):
         sentence = posting.text[start:end]
         for clause_start, clause_end in _clauses(posting.text, start, end):
             clause = qualification_reader.normalise(posting.text[clause_start:clause_end])
+            # Phase 4D.2.3 (performance): the clause's years first; the strength cues are read only when needed.
+            internship = _INTERNSHIP_EXPERIENCE.search(clause)
+            matches = [item for item in qualification_reader.years_in(posting.text, clause_start, clause_end, sentence)
+                       if not any(a < item["end"] and item["start"] < b for a, b in consumed)]
+            if not internship and not matches:
+                if "year" in clause.lower() or "yr" in clause.lower() or "month" in clause.lower():
+                    for match in _INCLUDING.finditer(clause):
+                        value = _years_value(match.group(1), match.group(2))
+                        area = match.group(3).strip().lower()
+                        if value is not None and not posting.mentions_in(clause_start + match.start(3), clause_start + match.end(3)):
+                            result["specific"][area] = value
+                continue
             # Phase 4D.2.1: "A year of coordination experience helps" is a preference too (years only).
             # Phase 4D.2.3 (R1): soft modality too ("We'd be thrilled if you had", "will stand out").
             preferred = bool(_PREFERRED_CUE.search(clause) or _HELPS.search(clause) or _SOFT_CUE.search(clause)) \
                 or line.section == "preferred"
-            if _INTERNSHIP_EXPERIENCE.search(clause):
+            if internship:
                 result["internship_experience"] = "preferred" if preferred else "required"
                 result["evidence"].append(_ev(posting.text, clause_start, clause_end, line, "internship_experience"))
                 if preferred:
@@ -1041,8 +1070,6 @@ def _read_experience(posting, alternatives, conflicts, employment=()):
             # Phase 4D.2.2: one reading of the numbers (services/qualification_reader.years_in):
             # the words before the number decide a duration, never those before "a minimum of";
             # "years'", "five-year track record", "two (2) years", "a year in a ... role".
-            matches = [item for item in qualification_reader.years_in(posting.text, clause_start, clause_end, sentence)
-                       if not any(a < item["end"] and item["start"] < b for a, b in consumed)]
             for index, item in enumerate(matches):
                 low, high = item["low"], item["high"]
                 # Phase 4D.2: other people's experience and the organisation's history are not the applicant's.
@@ -1194,6 +1221,9 @@ def _read_education(posting, alternatives):
             returning = _ev(posting.text, start, end, line, "returning_student")
         for clause_start, clause_end in _clauses(posting.text, start, end):
             clause = posting.text[clause_start:clause_end]
+            # Phase 4D.2.3 (performance): a clause with no degree word at all has nothing to read here.
+            if not qualification_reader.has_degree_word(clause):
+                continue
             found = [(level, m) for level, pattern in _DEGREE_PATTERNS for m in [pattern.search(clause)] if m]
             if not found and line.section not in ("benefits", "company", "responsibility"):
                 # Phase 4D.2.3 (rules 4d21.3, R5/R6): a degree with no level ("A degree in Finance as well as four
@@ -1580,6 +1610,7 @@ def _read_eligibility(posting, conflicts):
 
 def understand_posting(title, description, search_details=None, location=None, prepared=None):
     """What the posting says. See the module docstring. prepared: posting_text(description), if already made."""
+    qualification_reader.reset_memo()  # Phase 4D.2.3 (performance): years read once per clause of this posting
     posting = _Posting(title, description, location, prepared)
     details = search_details or {}
     conflicts = []

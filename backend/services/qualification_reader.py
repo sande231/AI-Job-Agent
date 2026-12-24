@@ -120,13 +120,39 @@ def _value(token, unit):
     return round(value / 12, 2) if unit.lower().startswith("month") else value
 
 
+# Phase 4D.2.3 (performance): the same clause is read for years by the units here and by the experience reader; the
+# result depends only on the clause and its sentence, so it is kept for the posting being read (reset_memo()).
+_YEARS_MEMO = {}
+
+
+def reset_memo():
+    _YEARS_MEMO.clear()
+
+
 def years_in(text, start, end, sentence=None):
     """
     The years of experience in text[start:end], in order: dicts with start and
     end (absolute), s and e (relative to the span), low, high and unit. A
     sentence, if given, is the context ("experience" anywhere in it).
     """
-    clause = normalise(text[start:end])
+    key = (text[start:end], sentence)
+    found = _YEARS_MEMO.get(key)
+    if found is None:
+        found = _years_relative(text[start:end], sentence)
+        if len(_YEARS_MEMO) > 4096:
+            _YEARS_MEMO.clear()
+        _YEARS_MEMO[key] = found
+    return [dict(item, start=start + item["s"], end=start + item["e"]) for item in found]
+
+
+def _years_relative(raw, sentence):
+    """years_in for one clause, positions relative to it (start and end are added by years_in)."""
+    start = 0
+    clause = normalise(raw)
+    # Phase 4D.2.3 (performance): YEARS and A_YEAR both need "year", "yr" or "month"; without one there are none.
+    lower = clause.translate(_CASE_FOLD_EXTRA).lower()
+    if "yr" not in lower and "year" not in lower and "month" not in lower:
+        return []
     context = normalise(sentence) if sentence is not None else clause
     found = []
     for m in YEARS.finditer(clause):
@@ -194,8 +220,31 @@ LEVEL_ORDER = {"any": -1, "associate": 0, "bachelor": 1, "master": 2, "phd": 3}
 _FIELD_PREFIX = re.compile(r"^\s*(?:of\s+)?(?:applied science|science|arts|fine arts|engineering|business administration)\b", _I)
 
 
+# Phase 4D.2.3 (performance): every degree pattern in one; when it finds nothing, no single pattern can.
+_ANY_DEGREE_WORD = re.compile("|".join(f"(?:{pattern.pattern})" for pattern in [p for _l, p in DEGREE_PATTERNS] + [ANY_DEGREE, GRADUATE]), _I)
+
+
+# Every degree pattern above needs one of these fragments (lower case) or an upper-case abbreviation starting with B or
+# M (BS, BA, BSN, BBA, BEng, BFA, MBA, MS, MPH, MPA, MSW, MEng, MFA, MA): text with none of them has no degree.
+_DEGREE_FRAGMENTS = ("degree", "associate", "bachelor", "b.", "bsc", "undergraduate", "master", "m.", "msc", "ph", "doctor",
+                     "graduate", "major")
+_DEGREE_ABBREVIATION_START = re.compile(r"\b[BM][A-Z]")
+# The letters re.IGNORECASE also matches to ASCII ones (İ ı -> i, ſ -> s, K -> k), so the check is never narrower.
+_CASE_FOLD_EXTRA = str.maketrans({"\u0130": "i", "\u0131": "i", "\u017f": "s", "\u212a": "k"})
+
+
+def has_degree_word(text):
+    """False when no degree pattern can match text (a cheap check before the patterns one by one)."""
+    lower = text.translate(_CASE_FOLD_EXTRA).lower()
+    if not any(fragment in lower for fragment in _DEGREE_FRAGMENTS) and not _DEGREE_ABBREVIATION_START.search(text):
+        return False
+    return bool(_ANY_DEGREE_WORD.search(text))
+
+
 def degree_in(text):
     """(level, match) for the lowest degree level text names; ("any", match) for a degree with no level; (None, None)."""
+    if not has_degree_word(text):
+        return None, None
     found = [(level, m) for level, pattern in DEGREE_PATTERNS for m in [pattern.search(text)] if m]
     if found:
         return min(found, key=lambda item: LEVEL_ORDER[item[0]])
@@ -204,6 +253,8 @@ def degree_in(text):
 
 
 def _degree_spans(text):
+    if not has_degree_word(text):
+        return []
     spans = [(m.start(), m.end(), level) for level, pattern in DEGREE_PATTERNS for m in pattern.finditer(text)]
     spans += [(m.start(), m.end(), "any") for m in ANY_DEGREE.finditer(text)
               if not any(s <= m.start() <= e + 12 for s, e, _l in spans)]
@@ -555,6 +606,24 @@ def _years_option(unit, exclude=None):
     return None
 
 
+def _union(patterns):
+    """One pattern matching wherever any of patterns matches (named groups dropped; ignoring case, so never narrower)."""
+    return re.compile("|".join("(?:" + re.sub(r"\(\?P<\w+>", "(?:", p.pattern) + ")" for p in patterns), _I)
+
+
+# Phase 4D.2.3 (performance): every branch of the first pass in read() needs one of these; a unit with none of them is
+# skipped without trying each.
+_FIRST_PASS_CUES = None
+
+
+def _first_pass_cues():
+    global _FIRST_PASS_CUES
+    if _FIRST_PASS_CUES is None:
+        _FIRST_PASS_CUES = _union([_YEAR_FOR_YEAR, _AND_OR, _HEDGE, _SUBST_OBJECT, _SUBST_PASSIVE, _SUBST_BARE, _CONDITION,
+                                   re.compile(r"\bor\b", _I)])
+    return _FIRST_PASS_CUES
+
+
 def read(posting, ev, majors, preferred_cue):
     """The posting's degree-or-experience statements (see the module docstring)."""
     text = posting.text
@@ -564,10 +633,13 @@ def read(posting, ev, majors, preferred_cue):
     def degree_option(level, fields, what):
         return {"degree": level}, {"fields": fields or [], "text": what.strip(" .;,")}, []
 
+    cues = _first_pass_cues()
     for i, unit in enumerate(units):
         if unit.group is not None:
             continue
         norm = unit.norm
+        if not cues.search(norm):
+            continue
         has_education = bool(unit.degrees) or bool(_EDUCATION_OBJECT.search(norm))
         # 5. Unclear by wording (G7).
         if _YEAR_FOR_YEAR.search(norm) and has_education:

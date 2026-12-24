@@ -1,0 +1,12 @@
+{
+ "compared": "the rules without the performance changes (commit 617653a) and the optimised reader",
+ "rules": [
+  "4d21.3",
+  "4d21.3"
+ ],
+ "postings": 2722,
+ "same_postings": true,
+ "different": [],
+ "digest": "d2b06da631fd2d3832800ddad077c89366fe4922586bc3b9734d92f430ff1804",
+ "heldout_included": false
+}
