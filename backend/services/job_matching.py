@@ -49,7 +49,7 @@ from services.skill_catalog import RELATED, SKILLS, SUPPORTS, canonical_skill, s
 # 4d21.1 (Phase 4D.2.1): a degree-or-experience alternative is one
 # requirement met through either path (docs/PHASE4D21_ALTERNATIVE_QUALIFICATIONS.md);
 # the weights, formulas and ranking policy are unchanged.
-MATCHING_RULES_VERSION = "4d21.1"
+MATCHING_RULES_VERSION = "4d21.2"
 
 # The skill catalog's own content decides its version: any change to a
 # skill, alias, support arrow or family gives a new value.
@@ -732,6 +732,17 @@ def _transferable(candidate, job, rows):
     return out
 
 
+def _years_alternative(job):
+    """"alternative" when a required degree-or-experience alternative has a years path, "unclear" for an unclear
+    or unresolved statement, else None (Phase 4D.2.2)."""
+    for group in job.get("alternatives") or ():
+        if group.get("unclear"):
+            return "unclear"
+        if any("years" in option or "experience" in option for option in group.get("options") or ()):
+            return "alternative"
+    return None
+
+
 def _experience(candidate, job):
     exp = job["reading"]["experience"]
     low, high = exp.get("min_years"), exp.get("max_years")
@@ -763,7 +774,15 @@ def _experience(candidate, job):
                         "this app does not work out years of a skill from how long a job lasted.")
             result["items"].append({"skill": skill, "years": years, "status": status, "text": text})
     if low is None:
-        if not result["items"]:
+        alternative = _years_alternative(job)
+        if not result["items"] and alternative:
+            # Phase 4D.2.2: the years are part of the degree-or-experience requirement, shown once under
+            # "Education or experience"; there is no separate mandatory experience requirement.
+            text = ("Experience is an alternative to the degree. There is no separate mandatory experience requirement."
+                    if alternative == "alternative" else
+                    "Years of experience are part of a qualification statement that needs confirmation (see Education or experience).")
+            result.update(status="not_stated", text=text, covered_by_alternative=True)
+        elif not result["items"]:
             result.update(status="not_stated", text="The posting does not ask for a number of years.")
         else:
             statuses = {i["status"] for i in result["items"]}
@@ -1048,8 +1067,19 @@ def _alternative_words(group):
     return text[:1].upper() + text[1:] + "."
 
 
-def _degree_path(level, fields, candidate, job):
-    """met / not_met / unknown for an education option, from the profile's own records."""
+_COMPLETED_WORDS = re.compile(r"\b(?:completed|hold|holds|holding|earned|conferred|graduated|finished)\b", re.IGNORECASE)
+_ENROLLED_WORDS = re.compile(
+    r"\b(?:currently enrolled|enrolled students?|students? (?:currently )?enrolled|in progress|pursuing|working toward|"
+    r"students? graduating|expected graduation|current students?)\b", re.IGNORECASE)
+
+
+def _degree_path(level, fields, candidate, job, enrollment_ok=False, completed_required=False):
+    """
+    met / not_met / unknown for an education option, from the profile's own records.
+    Phase 4D.2.2 (M1): a degree in progress meets the option only when the posting accepts
+    enrolment in its own words, or the job is an internship and the posting does not ask for a
+    completed degree. An internship alone never turns an unfinished degree into a completed one.
+    """
     need = 1 if level == "any" else _LEVEL_RANK.get(level, 2)
     records_ = [r for r in candidate["education"] if r["level"] in _LEVEL_RANK]
     if not records_:
@@ -1058,7 +1088,7 @@ def _degree_path(level, fields, candidate, job):
     for record in records_:
         if _LEVEL_RANK[record["level"]] < need:
             outcomes.append("not_met")
-        elif record["status"] == "in_progress" and job["level"] != 0:
+        elif record["status"] == "in_progress" and not (enrollment_ok or (job["level"] == 0 and not completed_required)):
             outcomes.append("not_met")  # an expected degree is not a completed one
         elif record["status"] not in ("completed", None, "in_progress"):
             outcomes.append("not_met")
@@ -1092,17 +1122,28 @@ def _alternative_item(candidate, job, group):
     soft = group.get("class") == "preferred"
     if group.get("unclear"):
         quote = (group.get("evidence") or {}).get("quote") or ""
-        return {"topic": "degree", "status": "alternative", "kind": "unclear", "requirement": quote,
-                "outcome_text": "The wording is unclear; this requirement needs confirmation from the employer.",
-                "text": f"The posting says: “{quote}” The wording is unclear; this requirement needs confirmation "
-                        "from the employer.", "path": None, "paths": []}
+        if group.get("unresolved"):
+            # Phase 4D.2.2 (G12): the conservative fallback.
+            outcome = ("This app could not interpret this requirement reliably; it needs confirmation from the employer. "
+                       "It is neither counted as met nor as a gap.")
+        else:
+            outcome = "The wording is unclear; this requirement needs confirmation from the employer."
+        return {"topic": "degree", "status": "alternative", "kind": "unclear", "requirement": quote, "outcome_text": outcome,
+                "text": f"The posting says: “{quote}” {outcome}", "path": None, "paths": [],
+                "unresolved": bool(group.get("unresolved"))}
+    quote = (group.get("evidence") or {}).get("quote") or ""
+    edu_reading = job["reading"].get("education") or {}
+    enrollment_ok = edu_reading.get("status") == "pursuing" or bool(_ENROLLED_WORDS.search(quote)) \
+        or bool((job["reading"].get("eligibility") or {}).get("enrollment_required"))
+    completed_required = edu_reading.get("status") == "completed" or bool(_COMPLETED_WORDS.search(quote))
     details = group.get("option_details") or [{} for _ in group["options"]]
     fields = sorted({f for d in details for f in (d or {}).get("fields") or []})
     paths = []
     for option, detail in zip(group["options"], details):
         parts = []
         if "degree" in option:
-            parts.append(_degree_path(option["degree"], (detail or {}).get("fields") or fields, candidate, job))
+            parts.append(_degree_path(option["degree"], (detail or {}).get("fields") or fields, candidate, job,
+                                      enrollment_ok, completed_required))
         if option.get("education") == "equivalent" or option.get("experience") in ("equivalent", "combination"):
             parts.append("unknown")  # this app does not decide what counts as equivalent
         if "years" in option:
@@ -1138,7 +1179,8 @@ def _education(candidate, job):
     alternative = next((g for g in job.get("alternatives") or () if g.get("class") == "required"), None) \
         or next(iter(job.get("alternatives") or ()), None)
     edu_reading = reading.get("education") or {}
-    if alternative and edu_reading.get("status") != "pursuing":
+    # Phase 4D.2.2: an alternative is read even when the posting accepts current students (M1 decides).
+    if alternative:
         items = [_alternative_item(candidate, job, alternative)]
         majors = _major_fit(edu_reading.get("majors") or [], [r.get("major") for r in candidate["education"]]) \
             if edu_reading.get("level") else None
@@ -1187,8 +1229,8 @@ def _education(candidate, job):
             else:
                 outcome, text = "unknown", (f"The posting asks for {level_words}; your profile does not show your education "
                                             "in a form this app can read (degrees from other countries are not converted).")
-            if outcome == "in_progress" and job["level"] == 0:
-                outcome = "meets"
+            if outcome == "in_progress" and job["level"] == 0 and status != "completed":
+                outcome = "meets"  # Phase 4D.2.2 (M1): not when the posting asks for a completed degree
         if soft and outcome in ("gap", "in_progress"):
             outcome = "preferred_only"
             text += " The posting lists it as preferred, not required."

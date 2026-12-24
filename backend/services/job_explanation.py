@@ -171,7 +171,9 @@ def _qualification_sentence(match):
     if years:
         return "Your dated roles meet the years of experience the posting asks for."
     if degree:
-        tail = " It asks for no number of years." if experience.get("status") == "not_stated" else ""
+        # Phase 4D.2.2: never when the years are part of a degree-or-experience requirement.
+        tail = " It asks for no number of years." if experience.get("status") == "not_stated" \
+            and not experience.get("covered_by_alternative") else ""
         return "Your education meets what the posting states." + tail
     if experience.get("status") in ("uncertain", "transferable"):
         return experience.get("text")
