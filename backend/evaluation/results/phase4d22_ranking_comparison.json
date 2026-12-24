@@ -1,0 +1,3350 @@
+{
+ "before": {
+  "reader_rules": "4d21.1",
+  "matching_rules": "4d21.1",
+  "ranking_policy": "3f.1"
+ },
+ "after": {
+  "reader_rules": "4d21.2",
+  "matching_rules": "4d21.2",
+  "ranking_policy": "3f.1"
+ },
+ "sets": {
+  "phase3a": {
+   "candidates": 9,
+   "mean_ndcg_at_10": [
+    0.9644,
+    0.9637
+   ],
+   "mean_mrr": [
+    1.0,
+    1.0
+   ],
+   "job_level_changes": {
+    "J40": [
+     [
+      null,
+      null
+     ],
+     [
+      2,
+      "years"
+     ]
+    ]
+   },
+   "jobs_with_any_change": [
+    "J40"
+   ],
+   "candidates_changed": {
+    "C1": {
+     "ndcg_at_10": [
+      0.9836,
+      0.9836,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {
+      "J40": [
+       13,
+       19
+      ],
+      "J15": [
+       14,
+       13
+      ],
+      "J35": [
+       15,
+       14
+      ],
+      "J26": [
+       16,
+       15
+      ],
+      "J14": [
+       17,
+       16
+      ],
+      "J44": [
+       18,
+       17
+      ],
+      "J34": [
+       19,
+       18
+      ]
+     },
+     "job_changes": {
+      "J40": {
+       "conflicts": [
+        [
+         "employment_types",
+         "employment_types"
+        ],
+        [
+         "employment_types",
+         "employment_types",
+         "experience_level",
+         "experience_level"
+        ]
+       ],
+       "gaps": [
+        0,
+        1
+       ],
+       "job_level": [
+        null,
+        2
+       ],
+       "job_level_source": [
+        null,
+        "years"
+       ],
+       "level_status": [
+        "unknown",
+        "above"
+       ],
+       "level_text": [
+        "Experience level not clearly stated.",
+        "Mid level - well above your level. Judged from the years of experience asked for."
+       ],
+       "experience_status": [
+        "not_stated",
+        "uncertain"
+       ],
+       "experience_text": [
+        "The posting does not ask for a number of years.",
+        "The posting asks for 2+ years; no role in this area was verified; roles whose kind of work is unclear add up to 1 year 4 months. Your other work adds up to more (3 years 4 months); whether that counts is the employer's call."
+       ],
+       "min_years": [
+        null,
+        2
+       ]
+      }
+     }
+    },
+    "C2": {
+     "ndcg_at_10": [
+      0.9722,
+      0.9722,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {
+      "J40": [
+       28,
+       38
+      ],
+      "J04": [
+       29,
+       28
+      ],
+      "J03": [
+       30,
+       29
+      ],
+      "J16": [
+       31,
+       30
+      ],
+      "J22": [
+       32,
+       31
+      ],
+      "J14": [
+       33,
+       32
+      ],
+      "J06": [
+       34,
+       33
+      ],
+      "J44": [
+       35,
+       34
+      ],
+      "J34": [
+       36,
+       35
+      ],
+      "J13": [
+       37,
+       36
+      ],
+      "J33": [
+       38,
+       37
+      ]
+     },
+     "job_changes": {
+      "J40": {
+       "conflicts": [
+        [
+         "employment_types",
+         "employment_types"
+        ],
+        [
+         "employment_types",
+         "employment_types",
+         "experience_level",
+         "experience_level"
+        ]
+       ],
+       "gaps": [
+        0,
+        1
+       ],
+       "job_level": [
+        null,
+        2
+       ],
+       "job_level_source": [
+        null,
+        "years"
+       ],
+       "level_status": [
+        "unknown",
+        "above"
+       ],
+       "level_text": [
+        "Experience level not clearly stated.",
+        "Mid level - well above your level. Judged from the years of experience asked for."
+       ],
+       "experience_status": [
+        "not_stated",
+        "below"
+       ],
+       "experience_text": [
+        "The posting does not ask for a number of years.",
+        "The posting asks for 2+ years; your roles in this area add up to 3 months."
+       ],
+       "min_years": [
+        null,
+        2
+       ]
+      }
+     }
+    },
+    "C3": {
+     "ndcg_at_10": [
+      0.8882,
+      0.8813,
+      -0.0069
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": true,
+     "top10_changed": true,
+     "top5": [
+      [
+       "J04",
+       "J16",
+       "J40",
+       "J03",
+       "J32"
+      ],
+      [
+       "J04",
+       "J16",
+       "J03",
+       "J32",
+       "J35"
+      ]
+     ],
+     "positions_moved": {
+      "J40": [
+       3,
+       8
+      ],
+      "J03": [
+       4,
+       3
+      ],
+      "J32": [
+       5,
+       4
+      ],
+      "J35": [
+       6,
+       5
+      ],
+      "J30": [
+       7,
+       6
+      ],
+      "J44": [
+       8,
+       7
+      ]
+     },
+     "job_changes": {
+      "J40": {
+       "label": [
+        "strong",
+        "review"
+       ],
+       "gaps": [
+        0,
+        1
+       ],
+       "job_level": [
+        null,
+        2
+       ],
+       "job_level_source": [
+        null,
+        "years"
+       ],
+       "level_status": [
+        "unknown",
+        "stretch"
+       ],
+       "level_text": [
+        "Experience level not clearly stated.",
+        "Mid level - one step above your level. Judged from the years of experience asked for."
+       ],
+       "experience_status": [
+        "not_stated",
+        "below"
+       ],
+       "experience_text": [
+        "The posting does not ask for a number of years.",
+        "The posting asks for 2+ years; your roles in this area add up to 3 months (other work: 6 months, not in this area)."
+       ],
+       "min_years": [
+        null,
+        2
+       ]
+      }
+     }
+    },
+    "C4": {
+     "ndcg_at_10": [
+      0.9918,
+      0.9918,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "J40": {
+       "job_level": [
+        null,
+        2
+       ],
+       "job_level_source": [
+        null,
+        "years"
+       ],
+       "level_status": [
+        "unknown",
+        "stretch"
+       ],
+       "level_text": [
+        "Experience level not clearly stated.",
+        "Mid level - one step above your level. Judged from the years of experience asked for."
+       ],
+       "experience_status": [
+        "not_stated",
+        "meets"
+       ],
+       "experience_text": [
+        "The posting does not ask for a number of years.",
+        "The posting asks for 2+ years; your roles in this area add up to 3 years 10 months."
+       ],
+       "min_years": [
+        null,
+        2
+       ]
+      }
+     }
+    },
+    "C5": {
+     "ndcg_at_10": [
+      0.9253,
+      0.9253,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "J40": {
+       "job_level": [
+        null,
+        2
+       ],
+       "job_level_source": [
+        null,
+        "years"
+       ],
+       "level_status": [
+        "unknown",
+        "below"
+       ],
+       "level_text": [
+        "Experience level not clearly stated.",
+        "Mid level - one step below your level. Judged from the years of experience asked for."
+       ],
+       "experience_status": [
+        "not_stated",
+        "uncertain"
+       ],
+       "experience_text": [
+        "The posting does not ask for a number of years.",
+        "The posting asks for 2+ years; roles with exact dates add up to no time, and 2 roles have unclear dates."
+       ],
+       "min_years": [
+        null,
+        2
+       ]
+      }
+     }
+    },
+    "C6": {
+     "ndcg_at_10": [
+      1.0,
+      1.0,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {
+      "J04": [
+       29,
+       30
+      ],
+      "J40": [
+       30,
+       29
+      ]
+     },
+     "job_changes": {
+      "J40": {
+       "job_level": [
+        null,
+        2
+       ],
+       "job_level_source": [
+        null,
+        "years"
+       ],
+       "level_status": [
+        "unknown",
+        "aligned"
+       ],
+       "level_text": [
+        "Experience level not clearly stated.",
+        "Mid level - matches your level. Judged from the years of experience asked for."
+       ],
+       "experience_status": [
+        "not_stated",
+        "uncertain"
+       ],
+       "experience_text": [
+        "The posting does not ask for a number of years.",
+        "The posting asks for 2+ years; no relevant employment duration was verified. Your other work adds up to more (3 years 6 months); whether that counts is the employer's call."
+       ],
+       "min_years": [
+        null,
+        2
+       ]
+      }
+     }
+    },
+    "C7": {
+     "ndcg_at_10": [
+      1.0,
+      1.0,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {
+      "J40": [
+       25,
+       38
+      ],
+      "J03": [
+       26,
+       25
+      ],
+      "J32": [
+       27,
+       26
+      ],
+      "J04": [
+       28,
+       27
+      ],
+      "J16": [
+       29,
+       28
+      ],
+      "J22": [
+       30,
+       29
+      ],
+      "J26": [
+       31,
+       30
+      ],
+      "J14": [
+       32,
+       31
+      ],
+      "J13": [
+       33,
+       32
+      ],
+      "J33": [
+       34,
+       33
+      ],
+      "J34": [
+       35,
+       34
+      ],
+      "J06": [
+       36,
+       35
+      ],
+      "J44": [
+       37,
+       36
+      ],
+      "J15": [
+       38,
+       37
+      ]
+     },
+     "job_changes": {
+      "J40": {
+       "conflicts": [
+        [
+         "employment_types",
+         "employment_types"
+        ],
+        [
+         "employment_types",
+         "employment_types",
+         "experience_level",
+         "experience_level"
+        ]
+       ],
+       "gaps": [
+        0,
+        1
+       ],
+       "job_level": [
+        null,
+        2
+       ],
+       "job_level_source": [
+        null,
+        "years"
+       ],
+       "level_status": [
+        "unknown",
+        "above"
+       ],
+       "level_text": [
+        "Experience level not clearly stated.",
+        "Mid level - well above your level. Judged from the years of experience asked for."
+       ],
+       "experience_status": [
+        "not_stated",
+        "below"
+       ],
+       "experience_text": [
+        "The posting does not ask for a number of years.",
+        "The posting asks for 2+ years; no relevant employment duration was verified (other work: 1 year 4 months, not in this area)."
+       ],
+       "min_years": [
+        null,
+        2
+       ]
+      }
+     }
+    },
+    "C8": {
+     "ndcg_at_10": [
+      0.9189,
+      0.9189,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "J40": {
+       "job_level": [
+        null,
+        2
+       ],
+       "job_level_source": [
+        null,
+        "years"
+       ],
+       "level_status": [
+        "unknown",
+        "stretch"
+       ],
+       "level_text": [
+        "Experience level not clearly stated.",
+        "Mid level - one step above your level. Judged from the years of experience asked for."
+       ],
+       "experience_status": [
+        "not_stated",
+        "uncertain"
+       ],
+       "experience_text": [
+        "The posting does not ask for a number of years.",
+        "The posting asks for 2+ years; roles with exact dates add up to no time, and 1 role has unclear dates."
+       ],
+       "min_years": [
+        null,
+        2
+       ]
+      }
+     }
+    },
+    "C9": {
+     "ndcg_at_10": [
+      1.0,
+      1.0,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "J40": {
+       "job_level": [
+        null,
+        2
+       ],
+       "job_level_source": [
+        null,
+        "years"
+       ],
+       "level_status": [
+        "unknown",
+        "aligned"
+       ],
+       "level_text": [
+        "Experience level not clearly stated.",
+        "Mid level - matches your level. Judged from the years of experience asked for."
+       ],
+       "experience_status": [
+        "not_stated",
+        "uncertain"
+       ],
+       "experience_text": [
+        "The posting does not ask for a number of years.",
+        "The posting asks for 2+ years; roles with exact dates add up to no time, and 2 roles have unclear dates."
+       ],
+       "min_years": [
+        null,
+        2
+       ]
+      }
+     }
+    }
+   },
+   "qualification_changes": [
+    {
+     "candidate": "C1",
+     "job": "J40",
+     "gaps": [
+      0,
+      1
+     ]
+    },
+    {
+     "candidate": "C2",
+     "job": "J40",
+     "gaps": [
+      0,
+      1
+     ]
+    },
+    {
+     "candidate": "C3",
+     "job": "J40",
+     "gaps": [
+      0,
+      1
+     ]
+    },
+    {
+     "candidate": "C7",
+     "job": "J40",
+     "gaps": [
+      0,
+      1
+     ]
+    }
+   ]
+  },
+  "phase3e_dev": {
+   "candidates": 14,
+   "mean_ndcg_at_10": [
+    0.896,
+    0.896
+   ],
+   "mean_mrr": [
+    0.9333,
+    0.9333
+   ],
+   "job_level_changes": {},
+   "jobs_with_any_change": [
+    "JE40",
+    "JE41"
+   ],
+   "candidates_changed": {
+    "CE01": {
+     "ndcg_at_10": [
+      0.9422,
+      0.9422,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "JE40": {
+       "education": [
+        [],
+        [
+         [
+          "degree",
+          "preferred_only",
+          "The posting asks for a bachelor's degree; yours is expected May 2028 (an expected degree is not a completed one). The posting lists it as preferred, not required."
+         ],
+         [
+          "field",
+          "different",
+          "The posting names nursing; your field is Computer Science."
+         ]
+        ]
+       ]
+      },
+      "JE41": {
+       "education": [
+        [],
+        [
+         [
+          "degree",
+          "preferred_only",
+          "The posting asks for a master's degree; your profile shows a different level. The posting lists it as preferred, not required."
+         ],
+         [
+          "field",
+          "different",
+          "The posting names nursing; your field is Computer Science."
+         ]
+        ]
+       ]
+      }
+     }
+    },
+    "CE02": {
+     "ndcg_at_10": [
+      0.9075,
+      0.9075,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "JE40": {
+       "education": [
+        [],
+        [
+         [
+          "degree",
+          "preferred_only",
+          "The posting asks for a bachelor's degree; yours is expected May 2027 (an expected degree is not a completed one). The posting lists it as preferred, not required."
+         ],
+         [
+          "field",
+          "different",
+          "The posting names nursing; your field is Data Science."
+         ]
+        ]
+       ]
+      },
+      "JE41": {
+       "education": [
+        [],
+        [
+         [
+          "degree",
+          "preferred_only",
+          "The posting asks for a master's degree; your profile shows a different level. The posting lists it as preferred, not required."
+         ],
+         [
+          "field",
+          "different",
+          "The posting names nursing; your field is Data Science."
+         ]
+        ]
+       ]
+      }
+     }
+    },
+    "CE03": {
+     "ndcg_at_10": [
+      0.997,
+      0.997,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "JE40": {
+       "education": [
+        [],
+        [
+         [
+          "degree",
+          "meets",
+          "The posting asks for a bachelor's degree; your profile shows one."
+         ],
+         [
+          "field",
+          "different",
+          "The posting names nursing; your field is Computer Science."
+         ]
+        ]
+       ]
+      },
+      "JE41": {
+       "education": [
+        [],
+        [
+         [
+          "degree",
+          "preferred_only",
+          "The posting asks for a master's degree; your profile shows a different level. The posting lists it as preferred, not required."
+         ],
+         [
+          "field",
+          "different",
+          "The posting names nursing; your field is Computer Science."
+         ]
+        ]
+       ]
+      }
+     }
+    },
+    "CE04": {
+     "ndcg_at_10": [
+      0.8467,
+      0.8467,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "JE40": {
+       "education": [
+        [],
+        [
+         [
+          "degree",
+          "meets",
+          "The posting asks for a bachelor's degree; your profile shows one."
+         ],
+         [
+          "field",
+          "different",
+          "The posting names nursing; your field is Computer Engineering."
+         ]
+        ]
+       ]
+      },
+      "JE41": {
+       "education": [
+        [],
+        [
+         [
+          "degree",
+          "preferred_only",
+          "The posting asks for a master's degree; your profile shows a different level. The posting lists it as preferred, not required."
+         ],
+         [
+          "field",
+          "different",
+          "The posting names nursing; your field is Computer Engineering."
+         ]
+        ]
+       ]
+      }
+     }
+    },
+    "CE05": {
+     "ndcg_at_10": [
+      0.9466,
+      0.9466,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "JE40": {
+       "education": [
+        [],
+        [
+         [
+          "degree",
+          "meets",
+          "The posting asks for a bachelor's degree; your profile shows one."
+         ],
+         [
+          "field",
+          "different",
+          "The posting names nursing; your field is Data Analytics."
+         ]
+        ]
+       ]
+      },
+      "JE41": {
+       "education": [
+        [],
+        [
+         [
+          "degree",
+          "preferred_only",
+          "The posting asks for a master's degree; your profile shows a different level. The posting lists it as preferred, not required."
+         ],
+         [
+          "field",
+          "different",
+          "The posting names nursing; your field is Data Analytics."
+         ]
+        ]
+       ]
+      }
+     }
+    },
+    "CE06": {
+     "ndcg_at_10": [
+      0.8824,
+      0.8824,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "JE40": {
+       "education": [
+        [],
+        [
+         [
+          "degree",
+          "meets",
+          "The posting asks for a bachelor's degree; your profile shows one."
+         ],
+         [
+          "field",
+          "different",
+          "The posting names nursing; your field is Accounting."
+         ]
+        ]
+       ]
+      },
+      "JE41": {
+       "education": [
+        [],
+        [
+         [
+          "degree",
+          "preferred_only",
+          "The posting asks for a master's degree; your profile shows a different level. The posting lists it as preferred, not required."
+         ],
+         [
+          "field",
+          "different",
+          "The posting names nursing; your field is Accounting."
+         ]
+        ]
+       ]
+      }
+     }
+    },
+    "CE07": {
+     "ndcg_at_10": [
+      0.9942,
+      0.9942,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "JE40": {
+       "education": [
+        [],
+        [
+         [
+          "degree",
+          "meets",
+          "The posting asks for a bachelor's degree; your profile shows one."
+         ],
+         [
+          "field",
+          "different",
+          "The posting names nursing; your field is Business Administration."
+         ]
+        ]
+       ]
+      },
+      "JE41": {
+       "education": [
+        [],
+        [
+         [
+          "degree",
+          "preferred_only",
+          "The posting asks for a master's degree; your profile shows a different level. The posting lists it as preferred, not required."
+         ],
+         [
+          "field",
+          "different",
+          "The posting names nursing; your field is Business Administration."
+         ]
+        ]
+       ]
+      }
+     }
+    },
+    "CE08": {
+     "ndcg_at_10": [
+      1.0,
+      1.0,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "JE40": {
+       "education": [
+        [],
+        [
+         [
+          "degree",
+          "meets",
+          "The posting asks for a bachelor's degree; your profile shows one."
+         ],
+         [
+          "field",
+          "meets",
+          "Your field (Nursing) is one the posting names."
+         ]
+        ]
+       ]
+      },
+      "JE41": {
+       "education": [
+        [],
+        [
+         [
+          "degree",
+          "preferred_only",
+          "The posting asks for a master's degree; your profile shows a different level. The posting lists it as preferred, not required."
+         ],
+         [
+          "field",
+          "meets",
+          "Your field (Nursing) is one the posting names."
+         ]
+        ]
+       ]
+      }
+     }
+    },
+    "CE09": {
+     "ndcg_at_10": [
+      0.2801,
+      0.2801,
+      0.0
+     ],
+     "mrr": [
+      0.0667,
+      0.0667
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "JE40": {
+       "education": [
+        [],
+        [
+         [
+          "degree",
+          "unknown",
+          "The posting asks for a bachelor's degree; your profile does not show your education in a form this app can read (degrees from other countries are not converted)."
+         ],
+         [
+          "field",
+          "unknown",
+          "The posting names nursing; your profile does not show a field of study."
+         ]
+        ]
+       ]
+      },
+      "JE41": {
+       "education": [
+        [],
+        [
+         [
+          "degree",
+          "unknown",
+          "The posting asks for a master's degree; your profile does not show your education in a form this app can read (degrees from other countries are not converted)."
+         ],
+         [
+          "field",
+          "unknown",
+          "The posting names nursing; your profile does not show a field of study."
+         ]
+        ]
+       ]
+      }
+     }
+    },
+    "CE10": {
+     "ndcg_at_10": [
+      0.9651,
+      0.9651,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "JE40": {
+       "education": [
+        [],
+        [
+         [
+          "degree",
+          "preferred_only",
+          "The posting asks for a bachelor's degree; your profile shows a different level. The posting lists it as preferred, not required."
+         ],
+         [
+          "field",
+          "different",
+          "The posting names nursing; your field is Information Technology."
+         ]
+        ]
+       ]
+      },
+      "JE41": {
+       "education": [
+        [],
+        [
+         [
+          "degree",
+          "preferred_only",
+          "The posting asks for a master's degree; your profile shows a different level. The posting lists it as preferred, not required."
+         ],
+         [
+          "field",
+          "different",
+          "The posting names nursing; your field is Information Technology."
+         ]
+        ]
+       ]
+      }
+     }
+    },
+    "CE11": {
+     "ndcg_at_10": [
+      0.9795,
+      0.9795,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "JE40": {
+       "education": [
+        [],
+        [
+         [
+          "degree",
+          "meets",
+          "The posting asks for a bachelor's degree; your profile shows one."
+         ],
+         [
+          "field",
+          "different",
+          "The posting names nursing; your field is Computer Science."
+         ]
+        ]
+       ]
+      },
+      "JE41": {
+       "education": [
+        [],
+        [
+         [
+          "degree",
+          "preferred_only",
+          "The posting asks for a master's degree; yours is expected Dec 2026 (an expected degree is not a completed one). The posting lists it as preferred, not required."
+         ],
+         [
+          "field",
+          "different",
+          "The posting names nursing; your field is Computer Science."
+         ]
+        ]
+       ]
+      }
+     }
+    },
+    "CE12": {
+     "ndcg_at_10": [
+      0.9828,
+      0.9828,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "JE40": {
+       "education": [
+        [],
+        [
+         [
+          "degree",
+          "meets",
+          "The posting asks for a bachelor's degree; your profile shows one."
+         ],
+         [
+          "field",
+          "different",
+          "The posting names nursing; your field is Economics."
+         ]
+        ]
+       ]
+      },
+      "JE41": {
+       "education": [
+        [],
+        [
+         [
+          "degree",
+          "preferred_only",
+          "The posting asks for a master's degree; your profile shows a different level. The posting lists it as preferred, not required."
+         ],
+         [
+          "field",
+          "different",
+          "The posting names nursing; your field is Economics."
+         ]
+        ]
+       ]
+      }
+     }
+    },
+    "CE13": {
+     "ndcg_at_10": [
+      0.9053,
+      0.9053,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "JE40": {
+       "education": [
+        [],
+        [
+         [
+          "degree",
+          "meets",
+          "The posting asks for a bachelor's degree; your profile shows one."
+         ],
+         [
+          "field",
+          "different",
+          "The posting names nursing; your field is Information Systems."
+         ]
+        ]
+       ]
+      },
+      "JE41": {
+       "education": [
+        [],
+        [
+         [
+          "degree",
+          "preferred_only",
+          "The posting asks for a master's degree; your profile shows a different level. The posting lists it as preferred, not required."
+         ],
+         [
+          "field",
+          "different",
+          "The posting names nursing; your field is Information Systems."
+         ]
+        ]
+       ]
+      }
+     }
+    },
+    "CE14": {
+     "ndcg_at_10": [
+      0.914,
+      0.914,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "JE40": {
+       "education": [
+        [],
+        [
+         [
+          "degree",
+          "meets",
+          "The posting asks for a bachelor's degree; your profile shows one."
+         ],
+         [
+          "field",
+          "different",
+          "The posting names nursing; your field is Computer Science."
+         ]
+        ]
+       ]
+      },
+      "JE41": {
+       "education": [
+        [],
+        [
+         [
+          "degree",
+          "preferred_only",
+          "The posting asks for a master's degree; yours is expected May 2027 (an expected degree is not a completed one). The posting lists it as preferred, not required."
+         ],
+         [
+          "field",
+          "different",
+          "The posting names nursing; your field is Computer Science."
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   },
+   "qualification_changes": [
+    {
+     "candidate": "CE01",
+     "job": "JE40",
+     "education_status": [
+      [],
+      [
+       [
+        "degree",
+        "preferred_only"
+       ],
+       [
+        "field",
+        "different"
+       ]
+      ]
+     ],
+     "education": [
+      [],
+      [
+       [
+        "degree",
+        "preferred_only",
+        "The posting asks for a bachelor's degree; yours is expected May 2028 (an expected degree is not a completed one). The posting lists it as preferred, not required."
+       ],
+       [
+        "field",
+        "different",
+        "The posting names nursing; your field is Computer Science."
+       ]
+      ]
+     ]
+    },
+    {
+     "candidate": "CE01",
+     "job": "JE41",
+     "education_status": [
+      [],
+      [
+       [
+        "degree",
+        "preferred_only"
+       ],
+       [
+        "field",
+        "different"
+       ]
+      ]
+     ],
+     "education": [
+      [],
+      [
+       [
+        "degree",
+        "preferred_only",
+        "The posting asks for a master's degree; your profile shows a different level. The posting lists it as preferred, not required."
+       ],
+       [
+        "field",
+        "different",
+        "The posting names nursing; your field is Computer Science."
+       ]
+      ]
+     ]
+    },
+    {
+     "candidate": "CE02",
+     "job": "JE40",
+     "education_status": [
+      [],
+      [
+       [
+        "degree",
+        "preferred_only"
+       ],
+       [
+        "field",
+        "different"
+       ]
+      ]
+     ],
+     "education": [
+      [],
+      [
+       [
+        "degree",
+        "preferred_only",
+        "The posting asks for a bachelor's degree; yours is expected May 2027 (an expected degree is not a completed one). The posting lists it as preferred, not required."
+       ],
+       [
+        "field",
+        "different",
+        "The posting names nursing; your field is Data Science."
+       ]
+      ]
+     ]
+    },
+    {
+     "candidate": "CE02",
+     "job": "JE41",
+     "education_status": [
+      [],
+      [
+       [
+        "degree",
+        "preferred_only"
+       ],
+       [
+        "field",
+        "different"
+       ]
+      ]
+     ],
+     "education": [
+      [],
+      [
+       [
+        "degree",
+        "preferred_only",
+        "The posting asks for a master's degree; your profile shows a different level. The posting lists it as preferred, not required."
+       ],
+       [
+        "field",
+        "different",
+        "The posting names nursing; your field is Data Science."
+       ]
+      ]
+     ]
+    },
+    {
+     "candidate": "CE03",
+     "job": "JE40",
+     "education_status": [
+      [],
+      [
+       [
+        "degree",
+        "meets"
+       ],
+       [
+        "field",
+        "different"
+       ]
+      ]
+     ],
+     "education": [
+      [],
+      [
+       [
+        "degree",
+        "meets",
+        "The posting asks for a bachelor's degree; your profile shows one."
+       ],
+       [
+        "field",
+        "different",
+        "The posting names nursing; your field is Computer Science."
+       ]
+      ]
+     ]
+    },
+    {
+     "candidate": "CE03",
+     "job": "JE41",
+     "education_status": [
+      [],
+      [
+       [
+        "degree",
+        "preferred_only"
+       ],
+       [
+        "field",
+        "different"
+       ]
+      ]
+     ],
+     "education": [
+      [],
+      [
+       [
+        "degree",
+        "preferred_only",
+        "The posting asks for a master's degree; your profile shows a different level. The posting lists it as preferred, not required."
+       ],
+       [
+        "field",
+        "different",
+        "The posting names nursing; your field is Computer Science."
+       ]
+      ]
+     ]
+    },
+    {
+     "candidate": "CE04",
+     "job": "JE40",
+     "education_status": [
+      [],
+      [
+       [
+        "degree",
+        "meets"
+       ],
+       [
+        "field",
+        "different"
+       ]
+      ]
+     ],
+     "education": [
+      [],
+      [
+       [
+        "degree",
+        "meets",
+        "The posting asks for a bachelor's degree; your profile shows one."
+       ],
+       [
+        "field",
+        "different",
+        "The posting names nursing; your field is Computer Engineering."
+       ]
+      ]
+     ]
+    },
+    {
+     "candidate": "CE04",
+     "job": "JE41",
+     "education_status": [
+      [],
+      [
+       [
+        "degree",
+        "preferred_only"
+       ],
+       [
+        "field",
+        "different"
+       ]
+      ]
+     ],
+     "education": [
+      [],
+      [
+       [
+        "degree",
+        "preferred_only",
+        "The posting asks for a master's degree; your profile shows a different level. The posting lists it as preferred, not required."
+       ],
+       [
+        "field",
+        "different",
+        "The posting names nursing; your field is Computer Engineering."
+       ]
+      ]
+     ]
+    },
+    {
+     "candidate": "CE05",
+     "job": "JE40",
+     "education_status": [
+      [],
+      [
+       [
+        "degree",
+        "meets"
+       ],
+       [
+        "field",
+        "different"
+       ]
+      ]
+     ],
+     "education": [
+      [],
+      [
+       [
+        "degree",
+        "meets",
+        "The posting asks for a bachelor's degree; your profile shows one."
+       ],
+       [
+        "field",
+        "different",
+        "The posting names nursing; your field is Data Analytics."
+       ]
+      ]
+     ]
+    },
+    {
+     "candidate": "CE05",
+     "job": "JE41",
+     "education_status": [
+      [],
+      [
+       [
+        "degree",
+        "preferred_only"
+       ],
+       [
+        "field",
+        "different"
+       ]
+      ]
+     ],
+     "education": [
+      [],
+      [
+       [
+        "degree",
+        "preferred_only",
+        "The posting asks for a master's degree; your profile shows a different level. The posting lists it as preferred, not required."
+       ],
+       [
+        "field",
+        "different",
+        "The posting names nursing; your field is Data Analytics."
+       ]
+      ]
+     ]
+    },
+    {
+     "candidate": "CE06",
+     "job": "JE40",
+     "education_status": [
+      [],
+      [
+       [
+        "degree",
+        "meets"
+       ],
+       [
+        "field",
+        "different"
+       ]
+      ]
+     ],
+     "education": [
+      [],
+      [
+       [
+        "degree",
+        "meets",
+        "The posting asks for a bachelor's degree; your profile shows one."
+       ],
+       [
+        "field",
+        "different",
+        "The posting names nursing; your field is Accounting."
+       ]
+      ]
+     ]
+    },
+    {
+     "candidate": "CE06",
+     "job": "JE41",
+     "education_status": [
+      [],
+      [
+       [
+        "degree",
+        "preferred_only"
+       ],
+       [
+        "field",
+        "different"
+       ]
+      ]
+     ],
+     "education": [
+      [],
+      [
+       [
+        "degree",
+        "preferred_only",
+        "The posting asks for a master's degree; your profile shows a different level. The posting lists it as preferred, not required."
+       ],
+       [
+        "field",
+        "different",
+        "The posting names nursing; your field is Accounting."
+       ]
+      ]
+     ]
+    },
+    {
+     "candidate": "CE07",
+     "job": "JE40",
+     "education_status": [
+      [],
+      [
+       [
+        "degree",
+        "meets"
+       ],
+       [
+        "field",
+        "different"
+       ]
+      ]
+     ],
+     "education": [
+      [],
+      [
+       [
+        "degree",
+        "meets",
+        "The posting asks for a bachelor's degree; your profile shows one."
+       ],
+       [
+        "field",
+        "different",
+        "The posting names nursing; your field is Business Administration."
+       ]
+      ]
+     ]
+    },
+    {
+     "candidate": "CE07",
+     "job": "JE41",
+     "education_status": [
+      [],
+      [
+       [
+        "degree",
+        "preferred_only"
+       ],
+       [
+        "field",
+        "different"
+       ]
+      ]
+     ],
+     "education": [
+      [],
+      [
+       [
+        "degree",
+        "preferred_only",
+        "The posting asks for a master's degree; your profile shows a different level. The posting lists it as preferred, not required."
+       ],
+       [
+        "field",
+        "different",
+        "The posting names nursing; your field is Business Administration."
+       ]
+      ]
+     ]
+    },
+    {
+     "candidate": "CE08",
+     "job": "JE40",
+     "education_status": [
+      [],
+      [
+       [
+        "degree",
+        "meets"
+       ],
+       [
+        "field",
+        "meets"
+       ]
+      ]
+     ],
+     "education": [
+      [],
+      [
+       [
+        "degree",
+        "meets",
+        "The posting asks for a bachelor's degree; your profile shows one."
+       ],
+       [
+        "field",
+        "meets",
+        "Your field (Nursing) is one the posting names."
+       ]
+      ]
+     ]
+    },
+    {
+     "candidate": "CE08",
+     "job": "JE41",
+     "education_status": [
+      [],
+      [
+       [
+        "degree",
+        "preferred_only"
+       ],
+       [
+        "field",
+        "meets"
+       ]
+      ]
+     ],
+     "education": [
+      [],
+      [
+       [
+        "degree",
+        "preferred_only",
+        "The posting asks for a master's degree; your profile shows a different level. The posting lists it as preferred, not required."
+       ],
+       [
+        "field",
+        "meets",
+        "Your field (Nursing) is one the posting names."
+       ]
+      ]
+     ]
+    },
+    {
+     "candidate": "CE09",
+     "job": "JE40",
+     "education_status": [
+      [],
+      [
+       [
+        "degree",
+        "unknown"
+       ],
+       [
+        "field",
+        "unknown"
+       ]
+      ]
+     ],
+     "education": [
+      [],
+      [
+       [
+        "degree",
+        "unknown",
+        "The posting asks for a bachelor's degree; your profile does not show your education in a form this app can read (degrees from other countries are not converted)."
+       ],
+       [
+        "field",
+        "unknown",
+        "The posting names nursing; your profile does not show a field of study."
+       ]
+      ]
+     ]
+    },
+    {
+     "candidate": "CE09",
+     "job": "JE41",
+     "education_status": [
+      [],
+      [
+       [
+        "degree",
+        "unknown"
+       ],
+       [
+        "field",
+        "unknown"
+       ]
+      ]
+     ],
+     "education": [
+      [],
+      [
+       [
+        "degree",
+        "unknown",
+        "The posting asks for a master's degree; your profile does not show your education in a form this app can read (degrees from other countries are not converted)."
+       ],
+       [
+        "field",
+        "unknown",
+        "The posting names nursing; your profile does not show a field of study."
+       ]
+      ]
+     ]
+    },
+    {
+     "candidate": "CE10",
+     "job": "JE40",
+     "education_status": [
+      [],
+      [
+       [
+        "degree",
+        "preferred_only"
+       ],
+       [
+        "field",
+        "different"
+       ]
+      ]
+     ],
+     "education": [
+      [],
+      [
+       [
+        "degree",
+        "preferred_only",
+        "The posting asks for a bachelor's degree; your profile shows a different level. The posting lists it as preferred, not required."
+       ],
+       [
+        "field",
+        "different",
+        "The posting names nursing; your field is Information Technology."
+       ]
+      ]
+     ]
+    },
+    {
+     "candidate": "CE10",
+     "job": "JE41",
+     "education_status": [
+      [],
+      [
+       [
+        "degree",
+        "preferred_only"
+       ],
+       [
+        "field",
+        "different"
+       ]
+      ]
+     ],
+     "education": [
+      [],
+      [
+       [
+        "degree",
+        "preferred_only",
+        "The posting asks for a master's degree; your profile shows a different level. The posting lists it as preferred, not required."
+       ],
+       [
+        "field",
+        "different",
+        "The posting names nursing; your field is Information Technology."
+       ]
+      ]
+     ]
+    },
+    {
+     "candidate": "CE11",
+     "job": "JE40",
+     "education_status": [
+      [],
+      [
+       [
+        "degree",
+        "meets"
+       ],
+       [
+        "field",
+        "different"
+       ]
+      ]
+     ],
+     "education": [
+      [],
+      [
+       [
+        "degree",
+        "meets",
+        "The posting asks for a bachelor's degree; your profile shows one."
+       ],
+       [
+        "field",
+        "different",
+        "The posting names nursing; your field is Computer Science."
+       ]
+      ]
+     ]
+    },
+    {
+     "candidate": "CE11",
+     "job": "JE41",
+     "education_status": [
+      [],
+      [
+       [
+        "degree",
+        "preferred_only"
+       ],
+       [
+        "field",
+        "different"
+       ]
+      ]
+     ],
+     "education": [
+      [],
+      [
+       [
+        "degree",
+        "preferred_only",
+        "The posting asks for a master's degree; yours is expected Dec 2026 (an expected degree is not a completed one). The posting lists it as preferred, not required."
+       ],
+       [
+        "field",
+        "different",
+        "The posting names nursing; your field is Computer Science."
+       ]
+      ]
+     ]
+    },
+    {
+     "candidate": "CE12",
+     "job": "JE40",
+     "education_status": [
+      [],
+      [
+       [
+        "degree",
+        "meets"
+       ],
+       [
+        "field",
+        "different"
+       ]
+      ]
+     ],
+     "education": [
+      [],
+      [
+       [
+        "degree",
+        "meets",
+        "The posting asks for a bachelor's degree; your profile shows one."
+       ],
+       [
+        "field",
+        "different",
+        "The posting names nursing; your field is Economics."
+       ]
+      ]
+     ]
+    },
+    {
+     "candidate": "CE12",
+     "job": "JE41",
+     "education_status": [
+      [],
+      [
+       [
+        "degree",
+        "preferred_only"
+       ],
+       [
+        "field",
+        "different"
+       ]
+      ]
+     ],
+     "education": [
+      [],
+      [
+       [
+        "degree",
+        "preferred_only",
+        "The posting asks for a master's degree; your profile shows a different level. The posting lists it as preferred, not required."
+       ],
+       [
+        "field",
+        "different",
+        "The posting names nursing; your field is Economics."
+       ]
+      ]
+     ]
+    },
+    {
+     "candidate": "CE13",
+     "job": "JE40",
+     "education_status": [
+      [],
+      [
+       [
+        "degree",
+        "meets"
+       ],
+       [
+        "field",
+        "different"
+       ]
+      ]
+     ],
+     "education": [
+      [],
+      [
+       [
+        "degree",
+        "meets",
+        "The posting asks for a bachelor's degree; your profile shows one."
+       ],
+       [
+        "field",
+        "different",
+        "The posting names nursing; your field is Information Systems."
+       ]
+      ]
+     ]
+    },
+    {
+     "candidate": "CE13",
+     "job": "JE41",
+     "education_status": [
+      [],
+      [
+       [
+        "degree",
+        "preferred_only"
+       ],
+       [
+        "field",
+        "different"
+       ]
+      ]
+     ],
+     "education": [
+      [],
+      [
+       [
+        "degree",
+        "preferred_only",
+        "The posting asks for a master's degree; your profile shows a different level. The posting lists it as preferred, not required."
+       ],
+       [
+        "field",
+        "different",
+        "The posting names nursing; your field is Information Systems."
+       ]
+      ]
+     ]
+    },
+    {
+     "candidate": "CE14",
+     "job": "JE40",
+     "education_status": [
+      [],
+      [
+       [
+        "degree",
+        "meets"
+       ],
+       [
+        "field",
+        "different"
+       ]
+      ]
+     ],
+     "education": [
+      [],
+      [
+       [
+        "degree",
+        "meets",
+        "The posting asks for a bachelor's degree; your profile shows one."
+       ],
+       [
+        "field",
+        "different",
+        "The posting names nursing; your field is Computer Science."
+       ]
+      ]
+     ]
+    },
+    {
+     "candidate": "CE14",
+     "job": "JE41",
+     "education_status": [
+      [],
+      [
+       [
+        "degree",
+        "preferred_only"
+       ],
+       [
+        "field",
+        "different"
+       ]
+      ]
+     ],
+     "education": [
+      [],
+      [
+       [
+        "degree",
+        "preferred_only",
+        "The posting asks for a master's degree; yours is expected May 2027 (an expected degree is not a completed one). The posting lists it as preferred, not required."
+       ],
+       [
+        "field",
+        "different",
+        "The posting names nursing; your field is Computer Science."
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  "phase3e_heldout": {
+   "candidates": 6,
+   "mean_ndcg_at_10": [
+    0.9314,
+    0.9314
+   ],
+   "mean_mrr": [
+    1.0,
+    1.0
+   ],
+   "job_level_changes": {},
+   "jobs_with_any_change": [],
+   "candidates_changed": {},
+   "qualification_changes": []
+  },
+  "phase3f_dev": {
+   "candidates": 10,
+   "mean_ndcg_at_10": [
+    0.9549,
+    0.9549
+   ],
+   "mean_mrr": [
+    1.0,
+    1.0
+   ],
+   "job_level_changes": {},
+   "jobs_with_any_change": [],
+   "candidates_changed": {},
+   "qualification_changes": []
+  },
+  "phase3f_heldout": {
+   "candidates": 5,
+   "mean_ndcg_at_10": [
+    0.9359,
+    0.9359
+   ],
+   "mean_mrr": [
+    1.0,
+    1.0
+   ],
+   "job_level_changes": {},
+   "jobs_with_any_change": [],
+   "candidates_changed": {},
+   "qualification_changes": []
+  },
+  "phase3g_dev": {
+   "candidates": 7,
+   "mean_ndcg_at_10": [
+    0.9618,
+    0.9618
+   ],
+   "mean_mrr": [
+    1.0,
+    1.0
+   ],
+   "job_level_changes": {},
+   "jobs_with_any_change": [],
+   "candidates_changed": {},
+   "qualification_changes": []
+  },
+  "phase3g_heldout": {
+   "candidates": 5,
+   "mean_ndcg_at_10": [
+    0.8651,
+    0.8651
+   ],
+   "mean_mrr": [
+    1.0,
+    1.0
+   ],
+   "job_level_changes": {},
+   "jobs_with_any_change": [],
+   "candidates_changed": {},
+   "qualification_changes": []
+  },
+  "phase3g1_dev": {
+   "candidates": 18,
+   "mean_ndcg_at_10": [
+    0.8822,
+    0.8822
+   ],
+   "mean_mrr": [
+    0.963,
+    0.963
+   ],
+   "job_level_changes": {},
+   "jobs_with_any_change": [
+    "HJ087"
+   ],
+   "candidates_changed": {
+    "HC01": {
+     "ndcg_at_10": [
+      0.9161,
+      0.9161,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ087": {
+       "experience_text": [
+        "The posting does not ask for a number of years.",
+        "Experience is an alternative to the degree. There is no separate mandatory experience requirement."
+       ]
+      }
+     }
+    },
+    "HC02": {
+     "ndcg_at_10": [
+      0.972,
+      0.972,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ087": {
+       "experience_text": [
+        "The posting does not ask for a number of years.",
+        "Experience is an alternative to the degree. There is no separate mandatory experience requirement."
+       ]
+      }
+     }
+    },
+    "HC03": {
+     "ndcg_at_10": [
+      0.88,
+      0.88,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ087": {
+       "experience_text": [
+        "The posting does not ask for a number of years.",
+        "Experience is an alternative to the degree. There is no separate mandatory experience requirement."
+       ]
+      }
+     }
+    },
+    "HC04": {
+     "ndcg_at_10": [
+      0.9357,
+      0.9357,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ087": {
+       "experience_text": [
+        "The posting does not ask for a number of years.",
+        "Experience is an alternative to the degree. There is no separate mandatory experience requirement."
+       ]
+      }
+     }
+    },
+    "HC05": {
+     "ndcg_at_10": [
+      0.8484,
+      0.8484,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ087": {
+       "experience_text": [
+        "The posting does not ask for a number of years.",
+        "Experience is an alternative to the degree. There is no separate mandatory experience requirement."
+       ]
+      }
+     }
+    },
+    "HC06": {
+     "ndcg_at_10": [
+      0.9382,
+      0.9382,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ087": {
+       "experience_text": [
+        "The posting does not ask for a number of years.",
+        "Experience is an alternative to the degree. There is no separate mandatory experience requirement."
+       ]
+      }
+     }
+    },
+    "HC07": {
+     "ndcg_at_10": [
+      1.0,
+      1.0,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ087": {
+       "experience_text": [
+        "The posting does not ask for a number of years.",
+        "Experience is an alternative to the degree. There is no separate mandatory experience requirement."
+       ]
+      }
+     }
+    },
+    "HC08": {
+     "ndcg_at_10": [
+      0.5735,
+      0.5735,
+      0.0
+     ],
+     "mrr": [
+      0.3333,
+      0.3333
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ087": {
+       "experience_text": [
+        "The posting does not ask for a number of years.",
+        "Experience is an alternative to the degree. There is no separate mandatory experience requirement."
+       ]
+      }
+     }
+    },
+    "HC09": {
+     "ndcg_at_10": [
+      0.9468,
+      0.9468,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ087": {
+       "experience_text": [
+        "The posting does not ask for a number of years.",
+        "Experience is an alternative to the degree. There is no separate mandatory experience requirement."
+       ]
+      }
+     }
+    },
+    "HC10": {
+     "ndcg_at_10": [
+      0.7377,
+      0.7377,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ087": {
+       "experience_text": [
+        "The posting does not ask for a number of years.",
+        "Experience is an alternative to the degree. There is no separate mandatory experience requirement."
+       ]
+      }
+     }
+    },
+    "HC11": {
+     "ndcg_at_10": [
+      0.7246,
+      0.7246,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ087": {
+       "experience_text": [
+        "The posting does not ask for a number of years.",
+        "Experience is an alternative to the degree. There is no separate mandatory experience requirement."
+       ]
+      }
+     }
+    },
+    "HC12": {
+     "ndcg_at_10": [
+      0.9417,
+      0.9417,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ087": {
+       "experience_text": [
+        "The posting does not ask for a number of years.",
+        "Experience is an alternative to the degree. There is no separate mandatory experience requirement."
+       ]
+      }
+     }
+    },
+    "HC13": {
+     "ndcg_at_10": [
+      0.8636,
+      0.8636,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ087": {
+       "experience_text": [
+        "The posting does not ask for a number of years.",
+        "Experience is an alternative to the degree. There is no separate mandatory experience requirement."
+       ]
+      }
+     }
+    },
+    "HC14": {
+     "ndcg_at_10": [
+      1.0,
+      1.0,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ087": {
+       "experience_text": [
+        "The posting does not ask for a number of years.",
+        "Experience is an alternative to the degree. There is no separate mandatory experience requirement."
+       ]
+      }
+     }
+    },
+    "HC15": {
+     "ndcg_at_10": [
+      0.8751,
+      0.8751,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ087": {
+       "experience_text": [
+        "The posting does not ask for a number of years.",
+        "Experience is an alternative to the degree. There is no separate mandatory experience requirement."
+       ]
+      }
+     }
+    },
+    "HC16": {
+     "ndcg_at_10": [
+      0.8608,
+      0.8608,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ087": {
+       "experience_text": [
+        "The posting does not ask for a number of years.",
+        "Experience is an alternative to the degree. There is no separate mandatory experience requirement."
+       ]
+      }
+     }
+    },
+    "HC17": {
+     "ndcg_at_10": [
+      0.9295,
+      0.9295,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ087": {
+       "experience_text": [
+        "The posting does not ask for a number of years.",
+        "Experience is an alternative to the degree. There is no separate mandatory experience requirement."
+       ]
+      }
+     }
+    },
+    "HC18": {
+     "ndcg_at_10": [
+      0.9355,
+      0.9355,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ087": {
+       "experience_text": [
+        "The posting does not ask for a number of years.",
+        "Experience is an alternative to the degree. There is no separate mandatory experience requirement."
+       ]
+      }
+     }
+    }
+   },
+   "qualification_changes": []
+  },
+  "phase3g1_heldout": {
+   "candidates": 12,
+   "mean_ndcg_at_10": [
+    0.8853,
+    0.8853
+   ],
+   "mean_mrr": [
+    0.9167,
+    0.9167
+   ],
+   "job_level_changes": {},
+   "jobs_with_any_change": [
+    "HJ087"
+   ],
+   "candidates_changed": {
+    "HC19": {
+     "ndcg_at_10": [
+      0.9927,
+      0.9927,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ087": {
+       "experience_text": [
+        "The posting does not ask for a number of years.",
+        "Experience is an alternative to the degree. There is no separate mandatory experience requirement."
+       ]
+      }
+     }
+    },
+    "HC20": {
+     "ndcg_at_10": [
+      0.6366,
+      0.6366,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ087": {
+       "experience_text": [
+        "The posting does not ask for a number of years.",
+        "Experience is an alternative to the degree. There is no separate mandatory experience requirement."
+       ]
+      }
+     }
+    },
+    "HC21": {
+     "ndcg_at_10": [
+      0.9118,
+      0.9118,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ087": {
+       "experience_text": [
+        "The posting does not ask for a number of years.",
+        "Experience is an alternative to the degree. There is no separate mandatory experience requirement."
+       ]
+      }
+     }
+    },
+    "HC22": {
+     "ndcg_at_10": [
+      0.9508,
+      0.9508,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ087": {
+       "experience_text": [
+        "The posting does not ask for a number of years.",
+        "Experience is an alternative to the degree. There is no separate mandatory experience requirement."
+       ]
+      }
+     }
+    },
+    "HC23": {
+     "ndcg_at_10": [
+      0.5797,
+      0.5797,
+      0.0
+     ],
+     "mrr": [
+      0.5,
+      0.5
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ087": {
+       "experience_text": [
+        "The posting does not ask for a number of years.",
+        "Experience is an alternative to the degree. There is no separate mandatory experience requirement."
+       ]
+      }
+     }
+    },
+    "HC24": {
+     "ndcg_at_10": [
+      0.8312,
+      0.8312,
+      0.0
+     ],
+     "mrr": [
+      0.5,
+      0.5
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ087": {
+       "experience_text": [
+        "The posting does not ask for a number of years.",
+        "Experience is an alternative to the degree. There is no separate mandatory experience requirement."
+       ]
+      }
+     }
+    },
+    "HC25": {
+     "ndcg_at_10": [
+      0.9978,
+      0.9978,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ087": {
+       "experience_text": [
+        "The posting does not ask for a number of years.",
+        "Experience is an alternative to the degree. There is no separate mandatory experience requirement."
+       ]
+      }
+     }
+    },
+    "HC26": {
+     "ndcg_at_10": [
+      0.8813,
+      0.8813,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ087": {
+       "experience_text": [
+        "The posting does not ask for a number of years.",
+        "Experience is an alternative to the degree. There is no separate mandatory experience requirement."
+       ]
+      }
+     }
+    },
+    "HC27": {
+     "ndcg_at_10": [
+      0.979,
+      0.979,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ087": {
+       "experience_text": [
+        "The posting does not ask for a number of years.",
+        "Experience is an alternative to the degree. There is no separate mandatory experience requirement."
+       ]
+      }
+     }
+    },
+    "HC28": {
+     "ndcg_at_10": [
+      0.9715,
+      0.9715,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ087": {
+       "experience_text": [
+        "The posting does not ask for a number of years.",
+        "Experience is an alternative to the degree. There is no separate mandatory experience requirement."
+       ]
+      }
+     }
+    },
+    "HC29": {
+     "ndcg_at_10": [
+      0.9861,
+      0.9861,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ087": {
+       "experience_text": [
+        "The posting does not ask for a number of years.",
+        "Experience is an alternative to the degree. There is no separate mandatory experience requirement."
+       ]
+      }
+     }
+    },
+    "HC30": {
+     "ndcg_at_10": [
+      0.9052,
+      0.9052,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ087": {
+       "experience_text": [
+        "The posting does not ask for a number of years.",
+        "Experience is an alternative to the degree. There is no separate mandatory experience requirement."
+       ]
+      }
+     }
+    }
+   },
+   "qualification_changes": []
+  },
+  "phase3g2_dev": {
+   "candidates": 10,
+   "mean_ndcg_at_10": [
+    0.8913,
+    0.8913
+   ],
+   "mean_mrr": [
+    0.8,
+    0.8
+   ],
+   "job_level_changes": {},
+   "jobs_with_any_change": [],
+   "candidates_changed": {},
+   "qualification_changes": []
+  },
+  "phase3g2_heldout": {
+   "candidates": 8,
+   "mean_ndcg_at_10": [
+    0.8902,
+    0.8902
+   ],
+   "mean_mrr": [
+    0.9167,
+    0.9167
+   ],
+   "job_level_changes": {},
+   "jobs_with_any_change": [],
+   "candidates_changed": {},
+   "qualification_changes": []
+  },
+  "phase4d2_ranking": {
+   "candidates": 8,
+   "mean_ndcg_at_10": [
+    0.8707,
+    0.8707
+   ],
+   "mean_mrr": [
+    1.0,
+    1.0
+   ],
+   "job_level_changes": {},
+   "jobs_with_any_change": [],
+   "candidates_changed": {},
+   "qualification_changes": []
+  }
+ },
+ "totals": {
+  "candidates": 112,
+  "orders_changed": 5,
+  "top5_changed": 1,
+  "top10_changed": 1,
+  "label_changes": 1,
+  "conflict_changes": 3,
+  "job_level_changes": 1,
+  "level_text_changes": 9,
+  "experience_text_changes": 39,
+  "big_ndcg_drops": 0,
+  "education_status_changes": 28,
+  "education_text_changes": 28,
+  "gap_changes": 4,
+  "alternative_changes": 0
+ },
+ "watched": {
+  "CE20": {
+   "set": "phase3e_heldout",
+   "ndcg_at_10": [
+    0.8428,
+    0.8428
+   ],
+   "mrr": [
+    1.0,
+    1.0
+   ],
+   "order_same": true
+  },
+  "CE17": {
+   "set": "phase3e_heldout",
+   "ndcg_at_10": [
+    0.9224,
+    0.9224
+   ],
+   "mrr": [
+    1.0,
+    1.0
+   ],
+   "order_same": true
+  },
+  "HC15": {
+   "set": "phase3g1_dev",
+   "ndcg_at_10": [
+    0.8751,
+    0.8751
+   ],
+   "mrr": [
+    1.0,
+    1.0
+   ],
+   "order_same": true
+  },
+  "HC08": {
+   "set": "phase3g1_dev",
+   "ndcg_at_10": [
+    0.5735,
+    0.5735
+   ],
+   "mrr": [
+    0.3333,
+    0.3333
+   ],
+   "order_same": true
+  },
+  "RC07": {
+   "set": "phase3g2_dev",
+   "ndcg_at_10": [
+    0.9949,
+    0.9949
+   ],
+   "mrr": [
+    1.0,
+    1.0
+   ],
+   "order_same": true
+  },
+  "RC15": {
+   "set": "phase3g2_heldout",
+   "ndcg_at_10": [
+    0.8262,
+    0.8262
+   ],
+   "mrr": [
+    1.0,
+    1.0
+   ],
+   "order_same": true
+  },
+  "RC11": {
+   "set": "phase3g2_heldout",
+   "ndcg_at_10": [
+    0.8535,
+    0.8535
+   ],
+   "mrr": [
+    1.0,
+    1.0
+   ],
+   "order_same": true
+  },
+  "K01": {
+   "set": "phase4d2_ranking",
+   "ndcg_at_10": [
+    0.7957,
+    0.7957
+   ],
+   "mrr": [
+    1.0,
+    1.0
+   ],
+   "order_same": true
+  },
+  "K02": {
+   "set": "phase4d2_ranking",
+   "ndcg_at_10": [
+    0.8467,
+    0.8467
+   ],
+   "mrr": [
+    1.0,
+    1.0
+   ],
+   "order_same": true
+  },
+  "K08": {
+   "set": "phase4d2_ranking",
+   "ndcg_at_10": [
+    0.8492,
+    0.8492
+   ],
+   "mrr": [
+    1.0,
+    1.0
+   ],
+   "order_same": true
+  }
+ },
+ "investigate": []
+}
