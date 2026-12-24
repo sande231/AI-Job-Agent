@@ -754,3 +754,31 @@ Assertions changed in Phase 4D.2.1 are listed in
 
 Assertions changed in Phase 4D.2.2 are listed in
 `docs/PHASE4D22_QUALIFICATION_GENERALIZATION.md`, section 11.
+
+## Phase 4D.2.3 tests (qualification finalisation)
+
+- **Frozen first** (commit 80728df, before any rule changed):
+  - the policy `evaluation/ground_truth/phase4d23_qualification_policy.md`;
+  - 87 dev postings and 420 end-to-end dev cases from `evaluation/make_qualification_phase4d23.py`;
+  - 139 held-out postings and 448 end-to-end held-out cases from the separate `evaluation/make_qualification_phase4d23_heldout.py`;
+  - the runner `evaluation/phase4d23_qualification.py`;
+  - the 4d21.2 code's results.
+
+  Hashes and records are pinned in `test_phase4d23_evaluation.py` (11 tests).
+- **`backend/test_phase4d23_qualification.py` (48 tests):**
+  - R1-R10, M6, M7, the security-guard area and Strong;
+  - the AI insight input;
+  - property tests: the pre-checks are never narrower than the patterns (40,000 generated texts), and the years memo answers as reading afresh.
+- **`backend/test_application_lifecycle.py`** runs on a fixed clock (2026-12-15), so a run across midnight no longer fails.
+- **Evaluations** (from an empty temporary folder):
+  - `-m evaluation.phase4d23_qualification --check`;
+  - `-m evaluation.phase4d23_ranking --check`;
+  - `-m evaluation.phase4d23_history --check` (results in `results/phase4d23_current/`);
+  - `-m evaluation.phase4d23_equivalence --base <git archive of 617653a>/backend`: the performance changes give identical output.
+
+  The 4D.2.2 records reproduce with their own code (`git archive af499b9`).
+- **Never run** `phase4d23_qualification --heldout-once` or `--heldout-original` again (they refuse), nor any earlier held-out mode, nor `phase4d1_salary --after-freeze`.
+- **Benchmark:** `backend/evaluation/benchmark_phase4d23.py` (`--backend <git archive of 99ef84b>/backend` for Phase 4D.2.1).
+
+Assertions changed in Phase 4D.2.3 are listed in
+`docs/PHASE4D23_QUALIFICATION_FINALIZATION.md`, section 12.

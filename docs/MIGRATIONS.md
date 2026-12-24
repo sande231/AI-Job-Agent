@@ -325,6 +325,15 @@ the end of Phase 3E. For every schema the test checks that:
 - One migration test assertion checks the matching rules version of an
   upgraded database (now 4d21.2).
 
+## Phase 4D.2.3: no schema change
+
+- No table, column or index was added or changed.
+- Matching results are recomputed because `MATCHING_RULES_VERSION` is now
+  4d21.3. Saved AI insights made with 4d21.2 are shown as outdated, never
+  regenerated.
+- One migration test assertion checks the matching rules version of an
+  upgraded database (now 4d21.3).
+
 ## Rules for new migrations
 
 - Add; don't change or remove. Never drop or rename a column that an

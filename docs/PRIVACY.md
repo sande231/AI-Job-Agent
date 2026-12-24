@@ -389,6 +389,17 @@ See `docs/PHASE4A_DISCOVERY_ARCHITECTURE.md`, section 8.
   and marked as needing confirmation from the employer: it is never counted as
   met and never as a gap, so no qualification is claimed for the person.
 
+## Qualification finalisation (Phase 4D.2.3)
+
+- Still read and compared on this server only, with no AI and no new
+  dependency.
+- The AI insight request (sent only after the person confirms) now also
+  carries the qualification rows the screens already show: the requirement
+  as written and this app's result, such as "Completed degree in IT or 1
+  year of experience." and "Met through your qualifying degree.". No new
+  kind of personal data is added: the degree level, field and status, and
+  the roles, are already among the candidate facts the request carries.
+
 ## How Phase 2G checked this
 
 Checked with synthetic data, a fake AI and outbound network blocked:

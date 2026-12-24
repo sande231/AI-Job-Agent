@@ -1,6 +1,24 @@
 # AI Job Agent — Project Handoff
 
-> **Status (2026-12-24): Phase 4D.2.2 is implemented, NOT pushed, and
+> **Status (2026-12-24): Phase 4D.2.3 is implemented, NOT pushed, and
+> waiting for the owner's review.** Rules 4d21.3 (career areas 3g.3): years
+> are required only with positive evidence (otherwise "needs confirmation"),
+> other people's years are never the applicant's, parenthetical and hedged
+> alternatives, named fields (a degree in another known field is a gap),
+> "Completed degree ..." shown, comparable experience by occupation, and the
+> same qualification row in the AI insight input. Every target was met on the
+> 4D.2.3 development sets. The fresh held-out sets improved sharply on the
+> 4D.2.2 code (invented years 18 -> 2, false gaps 41 -> 8), but T1-T4 and
+> T6-T8 were missed (e.g. 0.923 required-years precision, 5 unsupported
+> claims). The performance work (identical output) brought the views close
+> to target, but the reader (+33%), matching (+34%) and the dashboard (+6%)
+> are still over their targets against 4D.2.1. As the brief asks, work
+> stopped; a safe continuation is recommended. Phase 4E has NOT started.
+> See the "Phase 4D.2.3" section at the end,
+> `docs/PHASE4D23_QUALIFICATION_FINALIZATION.md` and
+> `~/AI-Job-Agent-review/PHASE4D23_FINAL_REPORT.txt`.
+
+> Earlier status (2026-12-24): **Phase 4D.2.2 was implemented, NOT pushed, and
 > waiting for the owner's review.** Rules 4d21.2: a compositional
 > qualification reader (nested A AND (B OR C), substitution, conditions,
 > questions, lists, a conservative fallback), one "Education or experience"
@@ -4649,3 +4667,66 @@ the D4 formulas and weights stay.
 **Rollback:** see the document, section 12.
 
 **Next:** the owner's review. No Phase 4E, and no automatic next correction.
+
+
+## Phase 4D.2.3 (2026-12-24): qualification accuracy, safety and performance finalisation
+
+**Status:** implemented, **not pushed**, not merged; local commits on
+`phase2-ui-redesign-sanitized` after `af499b9` (`80728df` design, `617653a`
+rules, `dbc0fe9` performance, `ea6c97a` freeze, `50268d4` held-out, then
+records and documents). Held-out and performance targets were partly missed;
+as the brief asks, this is documented, no correction was made after the
+held-out run, and a safe continuation is recommended. Details:
+`docs/PHASE4D23_QUALIFICATION_FINALIZATION.md`.
+
+**What changed (reader, experience reader and matching 4d21.3; career areas 3g.3):**
+- R1: years are required only with positive evidence (requirements section, obligation, years-first or label-first framing, a list item joined to another requirement). Soft wording makes them preferred. Anything else is "unconfirmed": shown as needing confirmation, never required, never a gap.
+- R2: negated requirement words make experience optional.
+- R3: company history and other people's years are not the applicant's.
+- R4: a parenthetical with years is its own alternative.
+- R5: fields from level-less degrees.
+- R7: more substitutions.
+- R10: hedged substitutions need confirmation.
+- R8: "Completed degree ..." is shown.
+- Matching:
+  - M6 field rule: another known field is a gap; a related or unknown field needs confirmation;
+  - M7: a role naming the job's occupation or kind of work counts when areas are unclear;
+  - Strong needs verified required years and degree;
+  - a security guard is not cybersecurity.
+- The AI insight input carries the same qualification rows as every screen.
+- Display: "Completed ...", "Degree", unconfirmed years.
+- Performance with byte-identical output (2,722 postings compared with the rules-only commit): exact pre-checks, a per-posting years memo, clause spans kept per text, one union search for the relation cues.
+- `test_application_lifecycle.py` uses a fixed clock (no midnight sensitivity).
+- Weights, formulas and the ranking policy (3f.1, D4) are unchanged.
+
+**Results:**
+- Dev postings: every target 1.0.
+- E2E dev (420): 0.926 (4d21.2: 0.693), 0 unsupported claims (20), 0 false gaps (26), 0 unsupported Strong (4), completed shown 42/42.
+- Experience-only applicants: 30/30 dev, 29/30 on the exposed set (was 13/30).
+- **Held-out (run once):**
+
+  | Measure (target) | 4d21.3 | 4d21.2 code |
+  |---|---|---|
+  | T1 clear alternatives (≥ 0.95) | 0.936 | 0.808 |
+  | T2 required-years precision (≥ 0.98) | 0.923 | 0.561 |
+  | T3 recall (≥ 0.95) | 0.889 | 0.852 |
+  | T4 invented years (0) | 2 | 18 |
+  | T5 preferred made mandatory (0) | 0 (met) | 9 |
+  | T6 unsupported claims (0) | 5 | 6 |
+  | T7 false gaps (0) | 8 | 41 |
+  | T8 unsupported Strong (0) | 1 | 1 |
+- Ranking: no nDCG@10 drop above 0.100 (T9 met); 9 label changes, all explained.
+
+**Performance against 4D.2.1 (targets):**
+- met: Find & Save 0% (≤ 5%);
+- borderline: lists +3–5% (≤ 5%);
+- missed:
+  - dashboard +6% (≤ 5%);
+  - reader +33% on qualification texts, +16% on experience texts (≤ 10%);
+  - matching +34% on qualification postings, +12% on experience postings (≤ 10%);
+- memory and sizes unchanged.
+- Against 4D.2.2, the dashboard, lists and warm views lost about two thirds of their overhead, and the reader about a third. Matching did not improve.
+
+**Rollback:** see the document, section 13.
+
+**Next:** the owner's review and decision (section 16 of the document). No Phase 4E, and no automatic next correction.

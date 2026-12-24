@@ -185,6 +185,19 @@ item is never used through such a link either.
     met, never a gap, and Strong waits for it. Weights, formulas and the
     ranking policy are unchanged. See
     `docs/PHASE4D22_QUALIFICATION_GENERALIZATION.md`.
+  - Phase 4D.2.3 (matching rules 4d21.3, career areas 3g.3):
+    - Years the posting mentions without saying they are required are
+      "unconfirmed": shown as needing confirmation, never a gap.
+    - M6: a named field is met by the same or a related field. A degree in
+      another known field is a gap ("...; your degree is in Music."), and an
+      unknown field needs confirmation.
+    - M7: when career areas are unclear, a role naming the job's occupation
+      or kind of work counts.
+    - Skill years with no work history are a gap.
+    - Strong also needs required years and the degree to be verified.
+    - A security guard is not cybersecurity.
+    - Weights, formulas and the ranking policy are unchanged. See
+      `docs/PHASE4D23_QUALIFICATION_FINALIZATION.md`.
   - Experienced people are never removed from internships. Without a
     chosen level, an internship gives them no conflict.
   - When the user has chosen a level, a job well below it is a

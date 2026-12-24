@@ -344,3 +344,5 @@ The evaluation design, the frozen records, the ranking comparison, the benchmark
 ## 15. Push status
 
 Not pushed and not merged. The 11 Phase 4D.2 commits, the Phase 4D.2.1 commits and the Phase 4D.2.2 commits remain local. Waiting for the owner's review.
+
+**Later:** the owner accepted the improvements and asked for one bounded corrective phase. Phase 4D.2.3 (rules 4d21.3) was measured on new held-out sets; see `docs/PHASE4D23_QUALIFICATION_FINALIZATION.md`.
