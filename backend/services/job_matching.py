@@ -49,6 +49,9 @@ from services.skill_catalog import RELATED, SKILLS, SUPPORTS, canonical_skill, s
 # 4d21.1 (Phase 4D.2.1): a degree-or-experience alternative is one
 # requirement met through either path (docs/PHASE4D21_ALTERNATIVE_QUALIFICATIONS.md);
 # the weights, formulas and ranking policy are unchanged.
+# 4d21.2 (Phase 4D.2.2): one explanation for a degree-or-experience requirement,
+# the completed-degree rule (M1), unresolved statements need confirmation
+# (docs/PHASE4D22_QUALIFICATION_GENERALIZATION.md); weights and formulas unchanged.
 MATCHING_RULES_VERSION = "4d21.2"
 
 # The skill catalog's own content decides its version: any change to a

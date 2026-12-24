@@ -69,6 +69,13 @@ from services.skill_catalog import skill_mentions
 #                   level, substitution ("in lieu of a degree"), combined
 #                   paths, cumulative tails and unclear wording; "a year of"
 #                   is one year; a student position is said as such.
+# - 4d21.2: Phase 4D.2.2: qualification statements read by
+#                   services/qualification_reader.py (nested paths,
+#                   substitution, conditions, questions, lists, a
+#                   conservative fallback); wider preferred and
+#                   no-experience cue families; training alone never
+#                   waives stated years
+#                   (docs/PHASE4D22_QUALIFICATION_GENERALIZATION.md).
 RULES_VERSION = "4d21.2"
 
 # Longer descriptions are read up to this many characters of text; the

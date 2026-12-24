@@ -52,6 +52,9 @@ import re
 # - 4d21.1: Phase 4D.2.1. A student position ("Student Assistant") is said
 #   as such (student_position); people with years who guide the applicant
 #   ("Mentors with 8 years of experience will guide you") are other people.
+# - 4d21.2: Phase 4D.2.2. More framings of other people's and the
+#   organisation's years ("veterans with 15 years", "who average ten years",
+#   "50 years in business"); docs/PHASE4D22_QUALIFICATION_GENERALIZATION.md.
 RULES_VERSION = "4d21.2"
 
 LEVEL_NUMBER = {"intern": 0, "apprentice": 0, "new_grad": 1, "entry": 1, "junior": 1, "mid": 2, "senior": 3,
