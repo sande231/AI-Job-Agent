@@ -175,3 +175,20 @@ def test_the_frozen_rules_on_the_development_sets():
     comparison = json.loads((HERE / "results" / "phase4d22_ranking_comparison.json").read_text(encoding="utf-8"))
     assert comparison["totals"]["big_ndcg_drops"] == 0 and comparison["investigate"] == []
     assert all(w["order_same"] for w in comparison["watched"].values())
+
+
+def test_the_heldout_run_is_recorded_as_run_including_its_misses():
+    held = _load("results/phase4d22_qualification_heldout.json")
+    original = _load("results/phase4d22_qualification_heldout_original.json")
+    assert held["heldout_run"] == {"once": True, "original_code": False}
+    assert original["heldout_run"] == {"once": True, "original_code": True}
+    assert held["versions"]["reader_rules"] == "4d21.2" and original["versions"]["reader_rules"] == "4d21.1"
+    postings = held["sets"]["postings_heldout"]["metrics"]
+    # The acceptance failure, as it was: never rewritten to look better.
+    assert postings["clear_alternative_accuracy"] == 0.95 and postings["required_years_precision"] == 0.882
+    assert postings["targeted_invented_years"] == 4 and postings["preferred_as_required"] == 2
+    assert held["targets"]["postings_heldout"]["required_years_precision"] is False
+    e2e = held["sets"]["e2e_heldout"]["metrics"]
+    assert e2e["unsupported_claims"] == 3 and e2e["false_gaps"] == 0 and e2e["false_experience_requirements"] == 0
+    assert original["sets"]["postings_heldout"]["metrics"]["clear_alternative_accuracy"] == 0.417
+    assert original["sets"]["e2e_heldout"]["metrics"]["false_experience_requirements"] == 110
