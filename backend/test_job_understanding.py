@@ -367,5 +367,6 @@ def test_every_reading_names_its_rules_version():
     # Phase 4D.2 (changed assertion): was "4d1.2" (Phase 4D.1: 4d1.1 was frozen for the held-out run;
     # 4d1.2 is one ownership fix after it). 4d2.1: experience-level and years attribution.
     # Phase 4D.2.1 (changed assertion): was "4d2.1"; 4d21.1 reads degree-or-experience alternatives.
-    assert RULES_VERSION == "4d21.1"
+    # Phase 4D.2.2 (changed assertion): was "4d21.1"; 4d21.2 generalises qualification reading (qualification_reader) and attributes requirements conservatively.
+    assert RULES_VERSION == "4d21.2"
     assert read("Python required.")["rules_version"] == RULES_VERSION

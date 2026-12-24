@@ -134,11 +134,18 @@ def test_phase3c1_results_are_reproduced_exactly():
     # are in results/phase4d21_current/ (evaluation/phase4d21_history.py).
     phase4d2 = phase3c1.RESULTS_PATH.parent / "phase4d2_current" / "phase3c1_evaluation.json"
     assert hashlib.sha256(phase4d2.read_bytes()).hexdigest() == "759ec45ae4bd32dcf5623da6bf29afa4b0a12a97cf3558eb1f25ee484f395ff4"
-    current = json.loads((phase3c1.RESULTS_PATH.parent / "phase4d21_current" / "phase3c1_evaluation.json")
+    # Phase 4D.2.2 (changed assertion): the Phase 4D.2.1 record (rules 4d21.1) is kept byte for byte and
+    # reproduces with that version (commit 99ef84b); the 4d21.2 results are recorded apart, with every
+    # difference, in results/phase4d22_current/ (evaluation/phase4d22_history.py).
+    # The one difference besides the version: the negation snippet G04 ("Training is provided. No prior
+    # Kubernetes experience is necessary.") now quotes both statements (26/26 -> 27/27 evidence exact).
+    phase4d21 = phase3c1.RESULTS_PATH.parent / "phase4d21_current" / "phase3c1_evaluation.json"
+    assert hashlib.sha256(phase4d21.read_bytes()).hexdigest() == "7b981b96ab64235b55d9548c18947644fac70082bbaac5dfd4f24f7d5649aa7b"
+    current = json.loads((phase3c1.RESULTS_PATH.parent / "phase4d22_current" / "phase3c1_evaluation.json")
                          .read_text(encoding="utf-8"))
     assert phase3c1.current() == current, (
-        "Phase 3C.1 results changed. If intended, regenerate with `evaluation.phase4d21_history` "
-        "and explain the difference in docs/PHASE4D21_ALTERNATIVE_QUALIFICATIONS.md."
+        "Phase 3C.1 results changed. If intended, regenerate with `evaluation.phase4d22_history` "
+        "and explain the difference in docs/PHASE4D22_QUALIFICATION_GENERALIZATION.md."
     )
 
 

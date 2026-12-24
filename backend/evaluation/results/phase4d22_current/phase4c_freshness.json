@@ -1,0 +1,1410 @@
+{
+ "matrix": "4c-matrix-1",
+ "dataset": "freshness_phase4c.json",
+ "scenarios": 53,
+ "scenarios_passed": 52,
+ "checks": 65,
+ "checks_passed": 64,
+ "by_area": {
+  "new_and_old": {
+   "scenarios": 2,
+   "passed": 2
+  },
+  "missing_dates": {
+   "scenarios": 3,
+   "passed": 3
+  },
+  "expiration": {
+   "scenarios": 3,
+   "passed": 3
+  },
+  "time_zones": {
+   "scenarios": 4,
+   "passed": 4
+  },
+  "reappearing": {
+   "scenarios": 1,
+   "passed": 1
+  },
+  "limited_results": {
+   "scenarios": 1,
+   "passed": 1
+  },
+  "possibly_closed": {
+   "scenarios": 4,
+   "passed": 4
+  },
+  "failed_searches": {
+   "scenarios": 2,
+   "passed": 2
+  },
+  "partial_runs": {
+   "scenarios": 1,
+   "passed": 1
+  },
+  "changed_preferences": {
+   "scenarios": 2,
+   "passed": 2
+  },
+  "conflicting_sources": {
+   "scenarios": 4,
+   "passed": 4
+  },
+  "grouping": {
+   "scenarios": 1,
+   "passed": 1
+  },
+  "applications": {
+   "scenarios": 1,
+   "passed": 1
+  },
+  "preview": {
+   "scenarios": 1,
+   "passed": 1
+  },
+  "sample": {
+   "scenarios": 1,
+   "passed": 1
+  },
+  "migration": {
+   "scenarios": 2,
+   "passed": 2
+  },
+  "salary": {
+   "scenarios": 15,
+   "passed": 14
+  },
+  "salary_conflicts": {
+   "scenarios": 5,
+   "passed": 5
+  }
+ },
+ "acceptance": {
+  "availability_checks": 46,
+  "false_closed": 0,
+  "missed_closed": 0,
+  "false_possibly_closed": 0,
+  "missed_possibly_closed": 0,
+  "closed_without_explicit_evidence": 0,
+  "invented_posting_dates": 0,
+  "invented_salary_terms": 0
+ },
+ "results": [
+  {
+   "id": "F01",
+   "area": "new_and_old",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F02",
+   "area": "new_and_old",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F03",
+   "area": "missing_dates",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 3,
+     "at": "2026-12-21T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F04",
+   "area": "expiration",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-05T21:59:00Z",
+     "problems": []
+    },
+    {
+     "step": 3,
+     "at": "2026-12-05T22:00:01Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F05",
+   "area": "expiration",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-20T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F06",
+   "area": "time_zones",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-10T23:59:00Z",
+     "problems": []
+    },
+    {
+     "step": 3,
+     "at": "2026-12-11T11:59:00Z",
+     "problems": []
+    },
+    {
+     "step": 4,
+     "at": "2026-12-11T12:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F07",
+   "area": "expiration",
+   "checks": [
+    {
+     "step": 3,
+     "at": "2026-12-03T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F08",
+   "area": "reappearing",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2026-11-22T16:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 6,
+     "at": "2026-11-25T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 5,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F09",
+   "area": "limited_results",
+   "checks": [
+    {
+     "step": 6,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 4,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 5,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F10",
+   "area": "possibly_closed",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2026-11-18T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F11",
+   "area": "possibly_closed",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2026-11-20T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F12",
+   "area": "possibly_closed",
+   "checks": [
+    {
+     "step": 3,
+     "at": "2026-11-21T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F13",
+   "area": "possibly_closed",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2026-11-17T16:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 5,
+     "at": "2026-11-24T15:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 6,
+     "at": "2026-11-24T15:00:01Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F14",
+   "area": "failed_searches",
+   "checks": [
+    {
+     "step": 6,
+     "at": "2026-11-20T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 502
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 502
+    },
+    {
+     "step": 4,
+     "kind": "find_and_save",
+     "status": 502
+    },
+    {
+     "step": 5,
+     "kind": "find_and_save",
+     "status": 502
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F15",
+   "area": "partial_runs",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2026-11-20T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F33",
+   "area": "failed_searches",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2026-11-20T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 502
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 502
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F16",
+   "area": "changed_preferences",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2026-11-20T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F17",
+   "area": "changed_preferences",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2026-11-20T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F18",
+   "area": "time_zones",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-31T09:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 3,
+     "at": "2027-01-01T08:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F19",
+   "area": "time_zones",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-20T15:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 3,
+     "at": "2026-12-21T00:30:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F20",
+   "area": "time_zones",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 3,
+     "at": "2026-12-02T00:00:01Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F21",
+   "area": "missing_dates",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F22",
+   "area": "missing_dates",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F23",
+   "area": "conflicting_sources",
+   "checks": [
+    {
+     "step": 3,
+     "at": "2026-11-25T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F24",
+   "area": "conflicting_sources",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-11-25T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F25",
+   "area": "conflicting_sources",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2026-11-20T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F26",
+   "area": "conflicting_sources",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2026-11-20T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F27",
+   "area": "grouping",
+   "checks": [
+    {
+     "step": 3,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 5,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "group",
+     "status": 200
+    },
+    {
+     "step": 4,
+     "kind": "separate",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F28",
+   "area": "applications",
+   "checks": [
+    {
+     "step": 7,
+     "at": "2026-12-05T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "apply",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "status",
+     "status": 200
+    },
+    {
+     "step": 4,
+     "kind": "notes",
+     "status": 200
+    },
+    {
+     "step": 5,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 6,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F29",
+   "area": "preview",
+   "checks": [
+    {
+     "step": 3,
+     "at": "2026-11-26T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "preview",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F30",
+   "area": "sample",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-11-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "sample",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F31",
+   "area": "migration",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 4,
+     "at": "2026-12-01T18:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F32",
+   "area": "migration",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S01",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S02",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S03",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S04",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S05",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S06",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S07",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S08",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S09",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S10",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S11",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S12",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S13",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S14",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": [
+      "board_a:s14: salary[0].period: None, expected 'total'"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": false
+  },
+  {
+   "id": "S15",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S16",
+   "area": "salary_conflicts",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S17",
+   "area": "salary_conflicts",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S18",
+   "area": "salary_conflicts",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S19",
+   "area": "salary_conflicts",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S20",
+   "area": "salary_conflicts",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  }
+ ]
+}

@@ -121,12 +121,23 @@ def test_phase3e_dev_results_are_reproduced_exactly():
 
     assert hashlib.sha256(phase3e.RESULTS_PATH.read_bytes()).hexdigest() == \
         "0b135c20831baea3ca0539a5440465948fa597ca26a46edefa7e26d438ee077e"
-    current = json.loads((phase3e.RESULTS_PATH.parent / "phase4d21_current" / "phase3e_dev.json").read_text(encoding="utf-8"))
+    # Phase 4D.2.2 (changed assertion): the Phase 4D.2.1 record (rules 4d21.1) is kept byte for byte and
+    # reproduces with that version (commit 99ef84b); the 4d21.2 results are recorded apart, with every
+    # difference, in results/phase4d22_current/ (evaluation/phase4d22_history.py).
+    # Set 3A was unchanged by 4d21.1 (the saved file); 4d21.2 changes it (one posting, J40, now has its
+    # "2+ years" read), so its current results are recorded there too.
+    folder = phase3e.RESULTS_PATH.parent
+    assert hashlib.sha256((folder / "phase4d21_current" / "phase3e_dev.json").read_bytes()).hexdigest() == \
+        "b2d0b79f38cc4d5af04fd556c99431af700ff82b7461d28934f7ecfee77368cb"
+    assert hashlib.sha256((folder / "phase4d21_current" / "phase3e_set3a.json").read_bytes()).hexdigest() == \
+        "efbb519bf03e2cf0f68db990dfc329a8de90dd8feb3fc4923137228f7561de3f"
+    current = json.loads((folder / "phase4d22_current" / "phase3e_dev.json").read_text(encoding="utf-8"))
     assert json.loads(json.dumps(phase3e.dev_results())) == current, (
-        "Phase 3E results changed: rerun `evaluation.phase4d21_history` and explain it in "
-        "docs/PHASE4D21_ALTERNATIVE_QUALIFICATIONS.md."
+        "Phase 3E results changed: rerun `evaluation.phase4d22_history` and explain it in "
+        "docs/PHASE4D22_QUALIFICATION_GENERALIZATION.md."
     )
-    assert json.loads(json.dumps(phase3e.run_set3a())) == json.loads(phase3e.SET3A_PATH.read_text(encoding="utf-8"))
+    assert json.loads(json.dumps(phase3e.run_set3a())) == \
+        json.loads((folder / "phase4d22_current" / "phase3e_set3a.json").read_text(encoding="utf-8"))
 
 
 # The Phase 3E record made with rules 3e.1 (kept when Phase 3F changed the

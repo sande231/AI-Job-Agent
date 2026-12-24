@@ -36,7 +36,8 @@ def alternatives(reading):
 
 
 def test_versions():
-    assert RULES_VERSION == experience_reader.RULES_VERSION == job_matching.MATCHING_RULES_VERSION == "4d21.1"
+    # Phase 4D.2.2 (changed assertion): was "4d21.1"; the Phase 4D.2.1 behaviour below still holds under 4d21.2.
+    assert RULES_VERSION == experience_reader.RULES_VERSION == job_matching.MATCHING_RULES_VERSION == "4d21.2"
 
 
 # ---------------------------------------------------------------- reading

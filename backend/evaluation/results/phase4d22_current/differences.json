@@ -1,0 +1,1108 @@
+{
+ "reader_rules": "4d21.2",
+ "matching_rules": "4d21.2",
+ "files": {
+  "phase3e_dev": {
+   "compared_with": "results/phase4d21_current/phase3e_dev.json",
+   "version_strings_only": true,
+   "count": 0,
+   "differences": []
+  },
+  "phase3e_set3a": {
+   "compared_with": "results/phase4d21_current/phase3e_set3a.json",
+   "version_strings_only": false,
+   "count": 30,
+   "differences": [
+    [
+     "/by_group/set3a/E_full/ndcg_at_10",
+     0.961,
+     0.962
+    ],
+    [
+     "/by_group/set3a/E_full/ndcg_at_5",
+     0.944,
+     0.937
+    ],
+    [
+     "/by_group/set3a/E_full/precision_at_5",
+     0.578,
+     0.556
+    ],
+    [
+     "/e_top10/C3/J40/gaps",
+     0,
+     1
+    ],
+    [
+     "/e_top10/C3/J40/label",
+     "strong",
+     "review"
+    ],
+    [
+     "/labels/C3/review (length)",
+     4,
+     5
+    ],
+    [
+     "/labels/C3/review[3]",
+     "J44",
+     "J40"
+    ],
+    [
+     "/labels/C3/strong (length)",
+     3,
+     2
+    ],
+    [
+     "/means/E_full/fixed/ndcg_at_10",
+     0.961,
+     0.962
+    ],
+    [
+     "/means/E_full/fixed/ndcg_at_5",
+     0.944,
+     0.937
+    ],
+    [
+     "/means/E_full/fixed/precision_at_5",
+     0.578,
+     0.556
+    ],
+    [
+     "/means/E_full/irrelevant_in_top5",
+     8,
+     9
+    ],
+    [
+     "/means/E_full/tie_aware/ndcg_at_10",
+     0.961,
+     0.962
+    ],
+    [
+     "/means/E_full/tie_aware/ndcg_at_5",
+     0.944,
+     0.937
+    ],
+    [
+     "/means/E_full/tie_aware/precision_at_5",
+     0.578,
+     0.556
+    ],
+    [
+     "/means/E_full/without_C9/ndcg_at_10",
+     0.956,
+     0.957
+    ],
+    [
+     "/means/E_full/without_C9/ndcg_at_5",
+     0.937,
+     0.929
+    ],
+    [
+     "/means/E_full/without_C9/precision_at_5",
+     0.625,
+     0.6
+    ],
+    [
+     "/per_candidate/E_alt_career_first/C3/top5[2]",
+     "J40 (Strong alignment, grade 2)",
+     "J40 (Worth reviewing, grade 2)"
+    ],
+    [
+     "/per_candidate/E_alt_preferences_last/C3/top5[4]",
+     "J40 (Strong alignment, grade 2)",
+     "J40 (Worth reviewing, grade 2)"
+    ],
+    [
+     "/per_candidate/E_full/C3/fixed/ndcg_at_10",
+     0.9,
+     0.906
+    ],
+    [
+     "/per_candidate/E_full/C3/fixed/ndcg_at_5",
+     0.898,
+     0.834
+    ],
+    [
+     "/per_candidate/E_full/C3/fixed/precision_at_5",
+     0.8,
+     0.6
+    ],
+    [
+     "/per_candidate/E_full/C3/irrelevant_in_top5",
+     0,
+     1
+    ],
+    [
+     "/per_candidate/E_full/C3/tie_aware/ndcg_at_10",
+     0.901,
+     0.907
+    ],
+    [
+     "/per_candidate/E_full/C3/tie_aware/ndcg_at_5",
+     0.898,
+     0.834
+    ],
+    [
+     "/per_candidate/E_full/C3/tie_aware/precision_at_5",
+     0.8,
+     0.6
+    ],
+    [
+     "/per_candidate/E_full/C3/top5[2]",
+     "J40 (Strong alignment, grade 2)",
+     "J35 (Worth reviewing, grade 3)"
+    ],
+    [
+     "/per_candidate/E_full/C3/top5[3]",
+     "J35 (Worth reviewing, grade 3)",
+     "J30 (Worth reviewing, grade 1)"
+    ],
+    [
+     "/per_candidate/E_full/C3/top5[4]",
+     "J30 (Worth reviewing, grade 1)",
+     "J44 (Worth reviewing, grade 0)"
+    ]
+   ]
+  },
+  "phase3f_dev": {
+   "compared_with": "results/phase4d21_current/phase3f_dev.json",
+   "version_strings_only": false,
+   "count": 105,
+   "differences": [
+    [
+     "/set3a/by_group/set3a/A_3e/ndcg_at_10",
+     0.961,
+     0.962
+    ],
+    [
+     "/set3a/by_group/set3a/A_3e/ndcg_at_5",
+     0.944,
+     0.937
+    ],
+    [
+     "/set3a/by_group/set3a/A_3e/precision_at_5",
+     0.578,
+     0.556
+    ],
+    [
+     "/set3a/by_group/set3a/C_career_level/ndcg_at_5",
+     0.935,
+     0.932
+    ],
+    [
+     "/set3a/by_group/set3a/D2_flexible_conflicts_first/ndcg_at_5",
+     0.933,
+     0.944
+    ],
+    [
+     "/set3a/by_group/set3a/D3_flexible_last/ndcg_at_10",
+     0.944,
+     0.938
+    ],
+    [
+     "/set3a/by_group/set3a/D3_flexible_last/ndcg_at_5",
+     0.918,
+     0.929
+    ],
+    [
+     "/set3a/by_group/set3a/D3_flexible_last/recall_at_10",
+     1.0,
+     0.978
+    ],
+    [
+     "/set3a/by_group/set3a/D4_flexible_steps/ndcg_at_10",
+     0.965,
+     0.964
+    ],
+    [
+     "/set3a/by_group/set3a/D4_flexible_steps/ndcg_at_5",
+     0.935,
+     0.946
+    ],
+    [
+     "/set3a/by_group/set3a/D5_flexible_steps_conflicts_first/ndcg_at_10",
+     0.959,
+     0.96
+    ],
+    [
+     "/set3a/by_group/set3a/D5_flexible_steps_conflicts_first/ndcg_at_5",
+     0.933,
+     0.944
+    ],
+    [
+     "/set3a/by_group/set3a/D_flexible/ndcg_at_10",
+     0.965,
+     0.964
+    ],
+    [
+     "/set3a/by_group/set3a/D_flexible/ndcg_at_5",
+     0.935,
+     0.946
+    ],
+    [
+     "/set3a/means/A_3e/fixed/ndcg_at_10",
+     0.961,
+     0.962
+    ],
+    [
+     "/set3a/means/A_3e/fixed/ndcg_at_5",
+     0.944,
+     0.937
+    ],
+    [
+     "/set3a/means/A_3e/fixed/precision_at_5",
+     0.578,
+     0.556
+    ],
+    [
+     "/set3a/means/A_3e/irrelevant_in_top5",
+     8,
+     9
+    ],
+    [
+     "/set3a/means/A_3e/tie_aware/ndcg_at_10",
+     0.961,
+     0.962
+    ],
+    [
+     "/set3a/means/A_3e/tie_aware/ndcg_at_5",
+     0.944,
+     0.937
+    ],
+    [
+     "/set3a/means/A_3e/tie_aware/precision_at_5",
+     0.578,
+     0.556
+    ],
+    [
+     "/set3a/means/C_career_level/fixed/ndcg_at_5",
+     0.935,
+     0.932
+    ],
+    [
+     "/set3a/means/C_career_level/irrelevant_in_top5",
+     10,
+     11
+    ],
+    [
+     "/set3a/means/C_career_level/tie_aware/ndcg_at_5",
+     0.935,
+     0.932
+    ],
+    [
+     "/set3a/means/D2_flexible_conflicts_first/fixed/ndcg_at_10",
+     0.961,
+     0.96
+    ],
+    [
+     "/set3a/means/D2_flexible_conflicts_first/fixed/ndcg_at_5",
+     0.933,
+     0.943
+    ],
+    [
+     "/set3a/means/D2_flexible_conflicts_first/tie_aware/ndcg_at_5",
+     0.933,
+     0.944
+    ],
+    [
+     "/set3a/means/D3_flexible_last/fixed/ndcg_at_10",
+     0.944,
+     0.938
+    ],
+    [
+     "/set3a/means/D3_flexible_last/fixed/ndcg_at_5",
+     0.918,
+     0.929
+    ],
+    [
+     "/set3a/means/D3_flexible_last/fixed/recall_at_10",
+     1.0,
+     0.978
+    ],
+    [
+     "/set3a/means/D3_flexible_last/tie_aware/ndcg_at_10",
+     0.944,
+     0.938
+    ],
+    [
+     "/set3a/means/D3_flexible_last/tie_aware/ndcg_at_5",
+     0.918,
+     0.929
+    ],
+    [
+     "/set3a/means/D3_flexible_last/tie_aware/recall_at_10",
+     1.0,
+     0.978
+    ],
+    [
+     "/set3a/means/D4_flexible_steps/fixed/ndcg_at_5",
+     0.935,
+     0.945
+    ],
+    [
+     "/set3a/means/D4_flexible_steps/tie_aware/ndcg_at_10",
+     0.965,
+     0.964
+    ],
+    [
+     "/set3a/means/D4_flexible_steps/tie_aware/ndcg_at_5",
+     0.935,
+     0.946
+    ],
+    [
+     "/set3a/means/D5_flexible_steps_conflicts_first/fixed/ndcg_at_10",
+     0.959,
+     0.96
+    ],
+    [
+     "/set3a/means/D5_flexible_steps_conflicts_first/fixed/ndcg_at_5",
+     0.933,
+     0.943
+    ],
+    [
+     "/set3a/means/D5_flexible_steps_conflicts_first/tie_aware/ndcg_at_10",
+     0.959,
+     0.96
+    ],
+    [
+     "/set3a/means/D5_flexible_steps_conflicts_first/tie_aware/ndcg_at_5",
+     0.933,
+     0.944
+    ],
+    [
+     "/set3a/means/D_flexible/fixed/ndcg_at_5",
+     0.935,
+     0.945
+    ],
+    [
+     "/set3a/means/D_flexible/tie_aware/ndcg_at_10",
+     0.965,
+     0.964
+    ],
+    [
+     "/set3a/means/D_flexible/tie_aware/ndcg_at_5",
+     0.935,
+     0.946
+    ],
+    [
+     "/set3a/ndcg10_change_vs_A/B_career_first/C3",
+     0.0,
+     -0.006
+    ],
+    [
+     "/set3a/ndcg10_change_vs_A/C_career_level/C3",
+     -0.003,
+     -0.009
+    ],
+    [
+     "/set3a/ndcg10_change_vs_A/C_career_level/C5",
+     -0.013,
+     -0.015
+    ],
+    [
+     "/set3a/ndcg10_change_vs_A/D2_flexible_conflicts_first/C3",
+     -0.01,
+     -0.022
+    ],
+    [
+     "/set3a/ndcg10_change_vs_A/D3_flexible_last/C3",
+     -0.017,
+     -0.078
+    ],
+    [
+     "/set3a/ndcg10_change_vs_A/D4_flexible_steps/C3",
+     -0.01,
+     -0.022
+    ],
+    [
+     "/set3a/ndcg10_change_vs_A/D5_flexible_steps_conflicts_first/C1",
+     -0.018,
+     -0.002
+    ],
+    [
+     "/set3a/ndcg10_change_vs_A/D5_flexible_steps_conflicts_first/C3",
+     -0.01,
+     -0.022
+    ],
+    [
+     "/set3a/ndcg10_change_vs_A/D_flexible/C3",
+     -0.01,
+     -0.022
+    ],
+    [
+     "/set3a/per_candidate/A_3e/C3/fixed/ndcg_at_10",
+     0.9,
+     0.906
+    ],
+    [
+     "/set3a/per_candidate/A_3e/C3/fixed/ndcg_at_5",
+     0.898,
+     0.834
+    ],
+    [
+     "/set3a/per_candidate/A_3e/C3/fixed/precision_at_5",
+     0.8,
+     0.6
+    ],
+    [
+     "/set3a/per_candidate/A_3e/C3/irrelevant_in_top5",
+     0,
+     1
+    ],
+    [
+     "/set3a/per_candidate/A_3e/C3/tie_aware/ndcg_at_10",
+     0.901,
+     0.907
+    ],
+    [
+     "/set3a/per_candidate/A_3e/C3/tie_aware/ndcg_at_5",
+     0.898,
+     0.834
+    ],
+    [
+     "/set3a/per_candidate/A_3e/C3/tie_aware/precision_at_5",
+     0.8,
+     0.6
+    ],
+    [
+     "/set3a/per_candidate/A_3e/C3/top5[2]",
+     "J40 (grade 2)",
+     "J35 (grade 3)"
+    ],
+    [
+     "/set3a/per_candidate/A_3e/C3/top5[3]",
+     "J35 (grade 3)",
+     "J30 (grade 1)"
+    ],
+    [
+     "/set3a/per_candidate/A_3e/C3/top5[4]",
+     "J30 (grade 1)",
+     "J44 (grade 0)"
+    ],
+    [
+     "/set3a/per_candidate/C_career_level/C5/fixed/ndcg_at_10",
+     0.929,
+     0.927
+    ],
+    [
+     "/set3a/per_candidate/C_career_level/C5/fixed/ndcg_at_5",
+     0.866,
+     0.84
+    ],
+    [
+     "/set3a/per_candidate/C_career_level/C5/irrelevant_in_top5",
+     1,
+     2
+    ],
+    [
+     "/set3a/per_candidate/C_career_level/C5/tie_aware/ndcg_at_10",
+     0.929,
+     0.927
+    ],
+    [
+     "/set3a/per_candidate/C_career_level/C5/tie_aware/ndcg_at_5",
+     0.866,
+     0.84
+    ],
+    [
+     "/set3a/per_candidate/C_career_level/C5/top5[4]",
+     "J30 (grade 1)",
+     "J40 (grade 0)"
+    ],
+    [
+     "/set3a/per_candidate/D2_flexible_conflicts_first/C3/fixed/ndcg_at_10",
+     0.888,
+     0.881
+    ],
+    [
+     "/set3a/per_candidate/D2_flexible_conflicts_first/C3/fixed/ndcg_at_5",
+     0.78,
+     0.871
+    ],
+    [
+     "/set3a/per_candidate/D2_flexible_conflicts_first/C3/tie_aware/ndcg_at_10",
+     0.891,
+     0.885
+    ],
+    [
+     "/set3a/per_candidate/D2_flexible_conflicts_first/C3/tie_aware/ndcg_at_5",
+     0.783,
+     0.876
+    ],
+    [
+     "/set3a/per_candidate/D2_flexible_conflicts_first/C3/top5[2]",
+     "J40 (grade 2)",
+     "J03 (grade 1)"
+    ],
+    [
+     "/set3a/per_candidate/D2_flexible_conflicts_first/C3/top5[3]",
+     "J03 (grade 1)",
+     "J32 (grade 2)"
+    ],
+    [
+     "/set3a/per_candidate/D2_flexible_conflicts_first/C3/top5[4]",
+     "J32 (grade 2)",
+     "J35 (grade 3)"
+    ],
+    [
+     "/set3a/per_candidate/D3_flexible_last/C3/fixed/ndcg_at_10",
+     0.88,
+     0.825
+    ],
+    [
+     "/set3a/per_candidate/D3_flexible_last/C3/fixed/ndcg_at_5",
+     0.771,
+     0.871
+    ],
+    [
+     "/set3a/per_candidate/D3_flexible_last/C3/fixed/recall_at_10",
+     1.0,
+     0.8
+    ],
+    [
+     "/set3a/per_candidate/D3_flexible_last/C3/tie_aware/ndcg_at_10",
+     0.884,
+     0.829
+    ],
+    [
+     "/set3a/per_candidate/D3_flexible_last/C3/tie_aware/ndcg_at_5",
+     0.775,
+     0.876
+    ],
+    [
+     "/set3a/per_candidate/D3_flexible_last/C3/tie_aware/recall_at_10",
+     1.0,
+     0.8
+    ],
+    [
+     "/set3a/per_candidate/D3_flexible_last/C3/top5[4]",
+     "J40 (grade 2)",
+     "J35 (grade 3)"
+    ],
+    [
+     "/set3a/per_candidate/D4_flexible_steps/C3/fixed/ndcg_at_10",
+     0.888,
+     0.881
+    ],
+    [
+     "/set3a/per_candidate/D4_flexible_steps/C3/fixed/ndcg_at_5",
+     0.78,
+     0.871
+    ],
+    [
+     "/set3a/per_candidate/D4_flexible_steps/C3/tie_aware/ndcg_at_10",
+     0.891,
+     0.885
+    ],
+    [
+     "/set3a/per_candidate/D4_flexible_steps/C3/tie_aware/ndcg_at_5",
+     0.783,
+     0.876
+    ],
+    [
+     "/set3a/per_candidate/D4_flexible_steps/C3/top5[2]",
+     "J40 (grade 2)",
+     "J03 (grade 1)"
+    ],
+    [
+     "/set3a/per_candidate/D4_flexible_steps/C3/top5[3]",
+     "J03 (grade 1)",
+     "J32 (grade 2)"
+    ],
+    [
+     "/set3a/per_candidate/D4_flexible_steps/C3/top5[4]",
+     "J32 (grade 2)",
+     "J35 (grade 3)"
+    ],
+    [
+     "/set3a/per_candidate/D5_flexible_steps_conflicts_first/C1/fixed/ndcg_at_10",
+     0.966,
+     0.982
+    ],
+    [
+     "/set3a/per_candidate/D5_flexible_steps_conflicts_first/C1/tie_aware/ndcg_at_10",
+     0.966,
+     0.982
+    ],
+    [
+     "/set3a/per_candidate/D5_flexible_steps_conflicts_first/C3/fixed/ndcg_at_10",
+     0.888,
+     0.881
+    ],
+    [
+     "/set3a/per_candidate/D5_flexible_steps_conflicts_first/C3/fixed/ndcg_at_5",
+     0.78,
+     0.871
+    ],
+    [
+     "/set3a/per_candidate/D5_flexible_steps_conflicts_first/C3/tie_aware/ndcg_at_10",
+     0.891,
+     0.885
+    ],
+    [
+     "/set3a/per_candidate/D5_flexible_steps_conflicts_first/C3/tie_aware/ndcg_at_5",
+     0.783,
+     0.876
+    ],
+    [
+     "/set3a/per_candidate/D5_flexible_steps_conflicts_first/C3/top5[2]",
+     "J40 (grade 2)",
+     "J03 (grade 1)"
+    ],
+    [
+     "/set3a/per_candidate/D5_flexible_steps_conflicts_first/C3/top5[3]",
+     "J03 (grade 1)",
+     "J32 (grade 2)"
+    ],
+    [
+     "/set3a/per_candidate/D5_flexible_steps_conflicts_first/C3/top5[4]",
+     "J32 (grade 2)",
+     "J35 (grade 3)"
+    ],
+    [
+     "/set3a/per_candidate/D_flexible/C3/fixed/ndcg_at_10",
+     0.888,
+     0.881
+    ],
+    [
+     "/set3a/per_candidate/D_flexible/C3/fixed/ndcg_at_5",
+     0.78,
+     0.871
+    ],
+    [
+     "/set3a/per_candidate/D_flexible/C3/tie_aware/ndcg_at_10",
+     0.891,
+     0.885
+    ],
+    [
+     "/set3a/per_candidate/D_flexible/C3/tie_aware/ndcg_at_5",
+     0.783,
+     0.876
+    ],
+    [
+     "/set3a/per_candidate/D_flexible/C3/top5[2]",
+     "J40 (grade 2)",
+     "J03 (grade 1)"
+    ],
+    [
+     "/set3a/per_candidate/D_flexible/C3/top5[3]",
+     "J03 (grade 1)",
+     "J32 (grade 2)"
+    ],
+    [
+     "/set3a/per_candidate/D_flexible/C3/top5[4]",
+     "J32 (grade 2)",
+     "J35 (grade 3)"
+    ]
+   ]
+  },
+  "phase3g_dev": {
+   "compared_with": "results/phase4d21_current/phase3g_dev.json",
+   "version_strings_only": false,
+   "count": 60,
+   "differences": [
+    [
+     "/regression/set3a/by_group/set3a/A_3e/ndcg_at_10",
+     0.961,
+     0.962
+    ],
+    [
+     "/regression/set3a/by_group/set3a/A_3e/ndcg_at_5",
+     0.944,
+     0.937
+    ],
+    [
+     "/regression/set3a/by_group/set3a/A_3e/precision_at_5",
+     0.578,
+     0.556
+    ],
+    [
+     "/regression/set3a/by_group/set3a/D2_flexible_conflicts_first/ndcg_at_5",
+     0.933,
+     0.944
+    ],
+    [
+     "/regression/set3a/by_group/set3a/D4_flexible_steps/ndcg_at_10",
+     0.965,
+     0.964
+    ],
+    [
+     "/regression/set3a/by_group/set3a/D4_flexible_steps/ndcg_at_5",
+     0.935,
+     0.946
+    ],
+    [
+     "/regression/set3a/by_group/set3a/D5_flexible_steps_conflicts_first/ndcg_at_10",
+     0.959,
+     0.96
+    ],
+    [
+     "/regression/set3a/by_group/set3a/D5_flexible_steps_conflicts_first/ndcg_at_5",
+     0.933,
+     0.944
+    ],
+    [
+     "/regression/set3a/means/A_3e/fixed/ndcg_at_10",
+     0.961,
+     0.962
+    ],
+    [
+     "/regression/set3a/means/A_3e/fixed/ndcg_at_5",
+     0.944,
+     0.937
+    ],
+    [
+     "/regression/set3a/means/A_3e/fixed/precision_at_5",
+     0.578,
+     0.556
+    ],
+    [
+     "/regression/set3a/means/A_3e/irrelevant_in_top5",
+     8,
+     9
+    ],
+    [
+     "/regression/set3a/means/A_3e/tie_aware/ndcg_at_10",
+     0.961,
+     0.962
+    ],
+    [
+     "/regression/set3a/means/A_3e/tie_aware/ndcg_at_5",
+     0.944,
+     0.937
+    ],
+    [
+     "/regression/set3a/means/A_3e/tie_aware/precision_at_5",
+     0.578,
+     0.556
+    ],
+    [
+     "/regression/set3a/means/D2_flexible_conflicts_first/fixed/ndcg_at_10",
+     0.961,
+     0.96
+    ],
+    [
+     "/regression/set3a/means/D2_flexible_conflicts_first/fixed/ndcg_at_5",
+     0.933,
+     0.943
+    ],
+    [
+     "/regression/set3a/means/D2_flexible_conflicts_first/tie_aware/ndcg_at_5",
+     0.933,
+     0.944
+    ],
+    [
+     "/regression/set3a/means/D4_flexible_steps/fixed/ndcg_at_5",
+     0.935,
+     0.945
+    ],
+    [
+     "/regression/set3a/means/D4_flexible_steps/tie_aware/ndcg_at_10",
+     0.965,
+     0.964
+    ],
+    [
+     "/regression/set3a/means/D4_flexible_steps/tie_aware/ndcg_at_5",
+     0.935,
+     0.946
+    ],
+    [
+     "/regression/set3a/means/D5_flexible_steps_conflicts_first/fixed/ndcg_at_10",
+     0.959,
+     0.96
+    ],
+    [
+     "/regression/set3a/means/D5_flexible_steps_conflicts_first/fixed/ndcg_at_5",
+     0.933,
+     0.943
+    ],
+    [
+     "/regression/set3a/means/D5_flexible_steps_conflicts_first/tie_aware/ndcg_at_10",
+     0.959,
+     0.96
+    ],
+    [
+     "/regression/set3a/means/D5_flexible_steps_conflicts_first/tie_aware/ndcg_at_5",
+     0.933,
+     0.944
+    ],
+    [
+     "/regression/set3a/ndcg10_change_vs_D4/A_3e/C3",
+     0.01,
+     0.022
+    ],
+    [
+     "/regression/set3a/ndcg10_change_vs_D4/D5_flexible_steps_conflicts_first/C1",
+     -0.018,
+     -0.002
+    ],
+    [
+     "/regression/set3a/per_candidate/A_3e/C3/fixed/ndcg_at_10",
+     0.9,
+     0.906
+    ],
+    [
+     "/regression/set3a/per_candidate/A_3e/C3/fixed/ndcg_at_5",
+     0.898,
+     0.834
+    ],
+    [
+     "/regression/set3a/per_candidate/A_3e/C3/fixed/precision_at_5",
+     0.8,
+     0.6
+    ],
+    [
+     "/regression/set3a/per_candidate/A_3e/C3/irrelevant_in_top5",
+     0,
+     1
+    ],
+    [
+     "/regression/set3a/per_candidate/A_3e/C3/tie_aware/ndcg_at_10",
+     0.901,
+     0.907
+    ],
+    [
+     "/regression/set3a/per_candidate/A_3e/C3/tie_aware/ndcg_at_5",
+     0.898,
+     0.834
+    ],
+    [
+     "/regression/set3a/per_candidate/A_3e/C3/tie_aware/precision_at_5",
+     0.8,
+     0.6
+    ],
+    [
+     "/regression/set3a/per_candidate/A_3e/C3/top5[2]",
+     "J40 (grade 2)",
+     "J35 (grade 3)"
+    ],
+    [
+     "/regression/set3a/per_candidate/A_3e/C3/top5[3]",
+     "J35 (grade 3)",
+     "J30 (grade 1)"
+    ],
+    [
+     "/regression/set3a/per_candidate/A_3e/C3/top5[4]",
+     "J30 (grade 1)",
+     "J44 (grade 0)"
+    ],
+    [
+     "/regression/set3a/per_candidate/D2_flexible_conflicts_first/C3/fixed/ndcg_at_10",
+     0.888,
+     0.881
+    ],
+    [
+     "/regression/set3a/per_candidate/D2_flexible_conflicts_first/C3/fixed/ndcg_at_5",
+     0.78,
+     0.871
+    ],
+    [
+     "/regression/set3a/per_candidate/D2_flexible_conflicts_first/C3/tie_aware/ndcg_at_10",
+     0.891,
+     0.885
+    ],
+    [
+     "/regression/set3a/per_candidate/D2_flexible_conflicts_first/C3/tie_aware/ndcg_at_5",
+     0.783,
+     0.876
+    ],
+    [
+     "/regression/set3a/per_candidate/D2_flexible_conflicts_first/C3/top5[2]",
+     "J40 (grade 2)",
+     "J03 (grade 1)"
+    ],
+    [
+     "/regression/set3a/per_candidate/D2_flexible_conflicts_first/C3/top5[3]",
+     "J03 (grade 1)",
+     "J32 (grade 2)"
+    ],
+    [
+     "/regression/set3a/per_candidate/D2_flexible_conflicts_first/C3/top5[4]",
+     "J32 (grade 2)",
+     "J35 (grade 3)"
+    ],
+    [
+     "/regression/set3a/per_candidate/D4_flexible_steps/C3/fixed/ndcg_at_10",
+     0.888,
+     0.881
+    ],
+    [
+     "/regression/set3a/per_candidate/D4_flexible_steps/C3/fixed/ndcg_at_5",
+     0.78,
+     0.871
+    ],
+    [
+     "/regression/set3a/per_candidate/D4_flexible_steps/C3/tie_aware/ndcg_at_10",
+     0.891,
+     0.885
+    ],
+    [
+     "/regression/set3a/per_candidate/D4_flexible_steps/C3/tie_aware/ndcg_at_5",
+     0.783,
+     0.876
+    ],
+    [
+     "/regression/set3a/per_candidate/D4_flexible_steps/C3/top5[2]",
+     "J40 (grade 2)",
+     "J03 (grade 1)"
+    ],
+    [
+     "/regression/set3a/per_candidate/D4_flexible_steps/C3/top5[3]",
+     "J03 (grade 1)",
+     "J32 (grade 2)"
+    ],
+    [
+     "/regression/set3a/per_candidate/D4_flexible_steps/C3/top5[4]",
+     "J32 (grade 2)",
+     "J35 (grade 3)"
+    ],
+    [
+     "/regression/set3a/per_candidate/D5_flexible_steps_conflicts_first/C1/fixed/ndcg_at_10",
+     0.966,
+     0.982
+    ],
+    [
+     "/regression/set3a/per_candidate/D5_flexible_steps_conflicts_first/C1/tie_aware/ndcg_at_10",
+     0.966,
+     0.982
+    ],
+    [
+     "/regression/set3a/per_candidate/D5_flexible_steps_conflicts_first/C3/fixed/ndcg_at_10",
+     0.888,
+     0.881
+    ],
+    [
+     "/regression/set3a/per_candidate/D5_flexible_steps_conflicts_first/C3/fixed/ndcg_at_5",
+     0.78,
+     0.871
+    ],
+    [
+     "/regression/set3a/per_candidate/D5_flexible_steps_conflicts_first/C3/tie_aware/ndcg_at_10",
+     0.891,
+     0.885
+    ],
+    [
+     "/regression/set3a/per_candidate/D5_flexible_steps_conflicts_first/C3/tie_aware/ndcg_at_5",
+     0.783,
+     0.876
+    ],
+    [
+     "/regression/set3a/per_candidate/D5_flexible_steps_conflicts_first/C3/top5[2]",
+     "J40 (grade 2)",
+     "J03 (grade 1)"
+    ],
+    [
+     "/regression/set3a/per_candidate/D5_flexible_steps_conflicts_first/C3/top5[3]",
+     "J03 (grade 1)",
+     "J32 (grade 2)"
+    ],
+    [
+     "/regression/set3a/per_candidate/D5_flexible_steps_conflicts_first/C3/top5[4]",
+     "J32 (grade 2)",
+     "J35 (grade 3)"
+    ]
+   ]
+  },
+  "phase3g1_dev": {
+   "compared_with": "results/phase4d21_current/phase3g1_dev.json",
+   "version_strings_only": false,
+   "count": 5,
+   "differences": [
+    [
+     "/phase3g1_dev/engine/matching_rules",
+     "4d21.1",
+     "4d21.2"
+    ],
+    [
+     "/regression/set3a/A_3e/ndcg_at_10",
+     0.961,
+     0.962
+    ],
+    [
+     "/regression/set3a/A_3e/precision_at_5",
+     0.578,
+     0.556
+    ],
+    [
+     "/regression/set3a/D4_flexible_steps/ndcg_at_10",
+     0.965,
+     0.964
+    ],
+    [
+     "/regression/set3a/per_candidate_D4/C3",
+     0.891,
+     0.885
+    ]
+   ]
+  },
+  "phase3g2_dev": {
+   "compared_with": "results/phase4d21_current/phase3g2_dev.json",
+   "version_strings_only": false,
+   "count": 3,
+   "differences": [
+    [
+     "/phase3g2_dev/engine/matching_rules",
+     "4d21.1",
+     "4d21.2"
+    ],
+    [
+     "/regression/set3a/ndcg_at_10",
+     0.965,
+     0.964
+    ],
+    [
+     "/regression/set3a/per_candidate_D4/C3",
+     0.891,
+     0.885
+    ]
+   ]
+  },
+  "phase3c1_evaluation": {
+   "compared_with": "results/phase4d21_current/phase3c1_evaluation.json",
+   "version_strings_only": false,
+   "count": 3,
+   "differences": [
+    [
+     "/dev/extractor_version",
+     "4d21.1",
+     "4d21.2"
+    ],
+    [
+     "/dev/snippets/negation/evidence_exact",
+     "26/26",
+     "27/27"
+    ],
+    [
+     "/heldout/extractor_version",
+     "4d21.1",
+     "4d21.2"
+    ]
+   ]
+  },
+  "phase4c_freshness": {
+   "compared_with": "results/phase4d21_current/phase4c_freshness.json",
+   "version_strings_only": true,
+   "count": 0,
+   "differences": []
+  },
+  "phase4c_freshness_variants": {
+   "compared_with": "results/phase4d21_current/phase4c_freshness_variants.json",
+   "version_strings_only": true,
+   "count": 0,
+   "differences": []
+  },
+  "phase4d_salary": {
+   "compared_with": "results/phase4d21_current/phase4d_salary.json",
+   "version_strings_only": false,
+   "count": 1,
+   "differences": [
+    [
+     "/reader",
+     "rules 4d21.1 (services/salary.py with the Phase 3C.1 posting reader)",
+     "rules 4d21.2 (services/salary.py with the Phase 3C.1 posting reader)"
+    ]
+   ]
+  }
+ }
+}

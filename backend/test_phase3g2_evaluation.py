@@ -153,8 +153,14 @@ def test_phase3g2_dev_results_are_reproduced_exactly():
     saved["phase3g2_dev"]["engine"]["matching_rules"] = "4d2.1"
     assert phase4d2 == saved
     current = json.loads(json.dumps(phase3g2.dev_results()))
-    assert current["phase3g2_dev"]["engine"]["matching_rules"] == "4d21.1"
-    assert current == json.loads((phase3g2.RESULTS_PATH.parent / "phase4d21_current" / "phase3g2_dev.json").read_text(encoding="utf-8")), (
-        "Phase 3G.2 dev results changed: rerun `evaluation.phase4d21_history` and explain it in "
-        "docs/PHASE4D21_ALTERNATIVE_QUALIFICATIONS.md (never after the held-out run to tune a rule)."
+    # Phase 4D.2.2 (changed assertion): the Phase 4D.2.1 record (rules 4d21.1) is kept byte for byte and
+    # reproduces with that version (commit 99ef84b); the 4d21.2 results are recorded apart, with every
+    # difference, in results/phase4d22_current/ (evaluation/phase4d22_history.py).
+    # Was: matching_rules "4d21.1" and a comparison with results/phase4d21_current/.
+    assert hashlib.sha256((phase3g2.RESULTS_PATH.parent / "phase4d21_current" / "phase3g2_dev.json").read_bytes()).hexdigest() == \
+        "97c8f6fa181440562ba9c3d34079da9b8fd3282b8127e5d89d919b71b186b6d6"
+    assert current["phase3g2_dev"]["engine"]["matching_rules"] == "4d21.2"
+    assert current == json.loads((phase3g2.RESULTS_PATH.parent / "phase4d22_current" / "phase3g2_dev.json").read_text(encoding="utf-8")), (
+        "Phase 3G.2 dev results changed: rerun `evaluation.phase4d22_history` and explain it in "
+        "docs/PHASE4D22_QUALIFICATION_GENERALIZATION.md (never after the held-out run to tune a rule)."
     )

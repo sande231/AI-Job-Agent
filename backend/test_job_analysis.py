@@ -467,7 +467,9 @@ def test_sample_discovery_saves_every_new_job_without_ai(client, monkeypatch):
         # Phase 4D.2 (changed assertion): was "3g.3". The matching rules version moved to 4d2.1 because the
         # facts matching reads (whose level, whose years) changed; weights and formulas did not.
         # Phase 4D.2.1 (changed assertion): was "4d2.1"; 4d21.1 meets a degree-or-experience alternative through either path.
-        assert job["local_match"]["rules_version"] == "4d21.1"
+        # Phase 4D.2.2 (changed assertion): was "4d21.1"; matching rules 4d21.2 (one explanation for a
+        # degree-or-experience requirement, the completed-degree rule M1, unresolved statements need confirmation).
+        assert job["local_match"]["rules_version"] == "4d21.2"
 
 
 # ---------------------------------------------------------
