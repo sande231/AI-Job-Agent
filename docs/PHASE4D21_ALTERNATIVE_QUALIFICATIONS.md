@@ -339,3 +339,5 @@ Not pushed. The owner's push conditions include "Confirm acceptance criteria are
 1. Accept Phase 4D.2.1 with the documented limitation, and authorize the push.
 2. Authorize a generalisation step (rules 4d21.2). It would have to be measured on a **new** validation set, because the current held-out set has been seen.
 3. Something else.
+
+**Later:** the owner chose option 2. Phase 4D.2.2 (rules 4d21.2) was measured on a new held-out set; see `docs/PHASE4D22_QUALIFICATION_GENERALIZATION.md`.

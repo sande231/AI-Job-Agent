@@ -174,6 +174,17 @@ item is never used through such a link either.
     internships), and equivalent experience is never decided. A student
     position is said as such, never as an internship. See
     `docs/PHASE4D21_ALTERNATIVE_QUALIFICATIONS.md`.
+  - Phase 4D.2.2 (matching rules 4d21.2): years that are part of a
+    degree-or-experience requirement are explained once, on the "Education
+    or experience" row ("Experience is an alternative to the degree. There
+    is no separate mandatory experience requirement."), never as "The
+    posting does not ask for a number of years.". A degree in progress meets
+    a degree path only for an internship that does not ask for a completed
+    degree, or where the posting accepts current enrolment (M1). A statement
+    the reader could not interpret is quoted and needs confirmation: never
+    met, never a gap, and Strong waits for it. Weights, formulas and the
+    ranking policy are unchanged. See
+    `docs/PHASE4D22_QUALIFICATION_GENERALIZATION.md`.
   - Experienced people are never removed from internships. Without a
     chosen level, an internship gives them no conflict.
   - When the user has chosen a level, a job well below it is a

@@ -380,6 +380,15 @@ See `docs/PHASE4A_DISCOVERY_ARCHITECTURE.md`, section 8.
   "More information is needed to verify either qualification path" when
   the evidence is incomplete, and equivalent experience is never decided.
 
+## Qualification generalisation (Phase 4D.2.2)
+
+- Qualification statements are still read and compared on this server only,
+  with no AI, no cloud language service and no new dependency; nothing is
+  stored or sent.
+- A statement the reader cannot interpret reliably is quoted from the posting
+  and marked as needing confirmation from the employer: it is never counted as
+  met and never as a gap, so no qualification is claimed for the person.
+
 ## How Phase 2G checked this
 
 Checked with synthetic data, a fake AI and outbound network blocked:

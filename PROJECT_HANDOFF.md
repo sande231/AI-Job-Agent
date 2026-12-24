@@ -1,6 +1,20 @@
 # AI Job Agent — Project Handoff
 
-> **Status (2026-12-23): Phase 4D.2.1 is implemented, NOT pushed, and
+> **Status (2026-12-24): Phase 4D.2.2 is implemented, NOT pushed, and
+> waiting for the owner's review.** Rules 4d21.2: a compositional
+> qualification reader (nested A AND (B OR C), substitution, conditions,
+> questions, lists, a conservative fallback), one "Education or experience"
+> explanation (the "does not ask for a number of years" contradiction is
+> gone) and the completed-degree rule M1. Dev, regression and the exposed
+> 4D.2.1 set are at 1.0. The fresh held-out set reached 0.95 clear-alternative
+> accuracy (target met), but missed required-years precision (0.882), zero
+> preferred-made-mandatory (2), zero invented years (4) and zero unsupported
+> claims (3); as the brief asks, this is documented and work stopped. Phase
+> 4E has NOT started. See the "Phase 4D.2.2" section at the end,
+> `docs/PHASE4D22_QUALIFICATION_GENERALIZATION.md` and
+> `~/AI-Job-Agent-review/PHASE4D22_FINAL_REPORT.txt`.
+
+> Earlier status (2026-12-23): **Phase 4D.2.1 was implemented, NOT pushed, and
 > waiting for the owner's decision.** It reads, matches and shows
 > degree-or-experience alternatives ("A degree in IT, or 3 years of
 > comparable work experience" is no longer 3 required years). Dev,
@@ -4579,3 +4593,59 @@ reproduce.
 limitation and push, or to authorize a generalisation step measured on a new
 validation set. No Phase 4E.
 
+## Phase 4D.2.2 (2026-12-24): qualification generalisation and conservative requirement attribution
+
+**Status:** implemented, **not pushed**, not merged; local commits on
+`phase2-ui-redesign-sanitized` after `99ef84b`. The held-out acceptance
+criteria were not all met; as the brief asks, this is documented and no
+further correction was started. Details, results and disclosures:
+`docs/PHASE4D22_QUALIFICATION_GENERALIZATION.md`.
+
+**The owner's decisions** (recorded in the document, section 2): rules
+4d21.2; saved AI insights stay marked outdated and are never regenerated;
+Strong requires alternatives to be resolved; an unresolved alternative needs
+information, never an unsupported gap; the 4D.2.1 performance overhead is
+accepted; the department-manager exception and unknown-level handling stay;
+the D4 formulas and weights stay.
+
+**What changed (rules 4d21.2 for the reader, the experience reader and matching):**
+- `services/qualification_reader.py`: a compositional, deterministic reader:
+  - normalisation with exact offsets;
+  - clause units;
+  - degree, years and owner entities;
+  - relations: or-paths with conjuncts split for A AND (B OR C), substitution, conditions, questions, lead "Or" / "Alternatively", lists of paths;
+  - validation: and/or, year-for-year and ungrouped wording are unclear;
+  - a conservative fallback: an unread relation is unresolved and never gives unconditional years.
+- Wider preferred and no-experience cue families. "Training is provided" alone never waives stated years.
+- More framings of other people's and the organisation's years.
+- Matching:
+  - one explanation, "Experience is an alternative to the degree. There is no separate mandatory experience requirement.";
+  - M1: a degree in progress meets a degree path only for an internship that does not ask for a completed degree, or with accepted enrolment;
+  - unresolved statements need confirmation from the employer.
+- Display: "Education or experience" (was "Degree or experience"). No Experience row contradicts it on any screen.
+- Weights, formulas and the ranking policy (3f.1, D4) are unchanged.
+
+**Results:**
+- Dev (109), regression (75: the owner's examples and the 20 exposed 4D.2.1 misses) and the 4D.2.1 dev set: clear alternatives 1.0, required years precision and recall 1.0, 0 invented, 0 preferred made mandatory (the 4d21.1 code: 0.474 and 0.393).
+- End-to-end dev (300): 0.917 (was 0.703), 0 false gaps (40), 0 false experience requirements (90), 1 unsupported claim (a frozen label disagreement, not relabelled).
+- **Held-out (run once):**
+  - clear alternatives 0.95 (target met; the 4d21.1 code: 0.417);
+  - required-years precision 0.882 (target 0.98; 0.397);
+  - recall 1.0;
+  - 2 preferred made mandatory (3);
+  - 4 invented years (33);
+  - e2e 0.887 (0.703), 0 false gaps (42), 0 false experience requirements (110), 3 unsupported claims (4).
+- Ranking over 112 candidates: no nDCG@10 drop above 0.100. All changes come from posting J40 ("2+ years" now read). The named candidates and CE17 are unchanged.
+- Explanations (post-hoc diagnostic): 600/600 internally consistent (the 4d21.1 code: 270/600).
+
+**Performance against 4D.2.1:**
+- the posting reader +33-47%, matching +24-32%;
+- cold lists +11-15%, dashboard +15-18%;
+- warm views +14-22% from 10,000 postings;
+- Find & Save +5%;
+- sizes and memory unchanged.
+- This is larger than the overhead accepted for 4D.2.1. A pre-check in the reader is recommended (not made after the freeze).
+
+**Rollback:** see the document, section 12.
+
+**Next:** the owner's review. No Phase 4E, and no automatic next correction.

@@ -724,3 +724,33 @@ Not done: testing on real phones or tablets, and with screen readers.
 
 Assertions changed in Phase 4D.2.1 are listed in
 `docs/PHASE4D21_ALTERNATIVE_QUALIFICATIONS.md`, section 11.
+
+## Phase 4D.2.2 tests (qualification generalisation)
+
+- **Frozen first** (commit 48e09ca, before any rule changed):
+  - the policy `evaluation/ground_truth/phase4d22_qualification_policy.md`;
+  - dev (109) and regression (75) postings and 300 end-to-end dev cases from `evaluation/make_qualification_phase4d22.py`;
+  - held-out postings (117, 60 clear alternatives) and 300 end-to-end held-out cases from the separate `evaluation/make_qualification_phase4d22_heldout.py`;
+  - the runner `evaluation/phase4d22_qualification.py` (held-out files only with `--heldout-once` / `--heldout-original`, each once);
+  - the 4d21.1 code's results.
+
+  Hashes are pinned in `test_phase4d22_evaluation.py` (11 tests). It also checks the 8-word separation, that the e2e runner reads raw text only, the frozen dev record and the held-out records as run, misses included.
+- **`backend/test_phase4d22_qualification.py` (53 tests):**
+  - the owner's examples word for word;
+  - strength (training alone never waives years) and ownership;
+  - nested, list, conditional and ungrouped structures, and the conservative fallback;
+  - offsets and determinism;
+  - the single "Education or experience" explanation, M1 and unresolved statements;
+  - the frontend fixture `phase4d22_qualification.json` is this backend's own output.
+- **`frontend/src/phase4d22.test.js` (7 tests):** no contradicting Experience row, nested / conditional / unresolved display and M1, on the backend's real fixture.
+- **Evaluations** (from an empty temporary folder):
+  - `-m evaluation.phase4d22_qualification --check`;
+  - `-m evaluation.phase4d22_ranking --check`;
+  - `-m evaluation.phase4d22_history --check` (results in `results/phase4d22_current/`, every difference against the 4D.2.1 record listed).
+
+  The 4D.2.1 records reproduce with their own code (`git archive 99ef84b`).
+- **Never run** `phase4d22_qualification --heldout-once` or `--heldout-original` again (they refuse), nor the earlier held-out modes, nor `phase4d1_salary --after-freeze`.
+- **Benchmark:** `backend/evaluation/benchmark_phase4d22.py` compares a `git archive` copy of 99ef84b with the current code at 100 to 20,000 postings.
+
+Assertions changed in Phase 4D.2.2 are listed in
+`docs/PHASE4D22_QUALIFICATION_GENERALIZATION.md`, section 11.
