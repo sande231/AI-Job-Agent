@@ -259,7 +259,11 @@ export function choiceText(group) {
   if (group.type === "alternative") {
     // Phase 4D.2.1: wording this app cannot read reliably keeps the posting's
     // own text (quoted under it) and says it needs confirmation.
-    if (group.unclear === true) return "Degree or experience: the wording is unclear and needs confirmation from the employer";
+    // Phase 4D.2.2: "Education or experience"; a statement the reader could not interpret reliably says so.
+    if (group.unresolved === true) {
+      return "Education or experience: this app could not interpret this requirement reliably; it needs confirmation from the employer";
+    }
+    if (group.unclear === true) return "Education or experience: the wording is unclear and needs confirmation from the employer";
     const details = Array.isArray(group.option_details) ? group.option_details : [];
     const options = list(group.options).map((option, index) => optionText(option, details[index])).filter(Boolean);
     if (options.length < 2) return "";

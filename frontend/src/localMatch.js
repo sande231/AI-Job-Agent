@@ -117,6 +117,9 @@ function count(value) {
   return typeof value === "number" && Number.isFinite(value) ? value : 0;
 }
 
+// Phase 4D.2.2: the one row for a degree-or-experience requirement.
+export const QUALIFICATION_ROW = "Education or experience";
+
 // The local match of a backend job (list or details response), or null
 // when the response has none (an older backend, live preview errors).
 export function localMatchOf(raw) {
@@ -319,7 +322,9 @@ export function checkRows(raw) {
 
   if (career) rows.push({ key: "career", name: "Career area", status: career.status, text: text(career.text) || CAREER_TEXT[career.status] || "" });
   if (level) rows.push({ key: "level", name: "Job level", status: level.status, text: text(level.text) });
-  if (experience) {
+  // Phase 4D.2.2: years that are part of a degree-or-experience requirement are said once, on the
+  // "Education or experience" row; no separate Experience row contradicts it.
+  if (experience && experience.covered_by_alternative !== true) {
     rows.push({
       key: "experience",
       name: "Experience",
@@ -332,7 +337,8 @@ export function checkRows(raw) {
   }
   for (const [index, item] of list(raw?.education).entries()) {
     // Phase 4D.2.1: a degree-or-experience requirement is one row, named for both paths.
-    const name = item?.kind === "alternative" || item?.kind === "unclear" ? "Degree or experience" : EDUCATION_TOPICS[item?.topic] || "Education";
+    // Phase 4D.2.2: named "Education or experience" (was "Degree or experience").
+    const name = item?.kind === "alternative" || item?.kind === "unclear" ? QUALIFICATION_ROW : EDUCATION_TOPICS[item?.topic] || "Education";
     rows.push({ key: `education-${index}`, name, status: item?.status, text: text(item?.text) });
   }
 

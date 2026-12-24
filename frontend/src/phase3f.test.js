@@ -112,11 +112,13 @@ test("3F: skills and preferences are shown as two dimensions; preferences compac
   assert.doesNotMatch(html, /Not configured/);
   // Rule versions sit under "Technical details", not in the explanation.
   const [main, technical] = html.split("Technical details");
-  assert.doesNotMatch(main, /3[fg]\.1|4d2\.1|4d21\.1|rules version/i);
+  // Phase 4D.2.2: 4d21.2 is kept out of the explanation too.
+  assert.doesNotMatch(main, /3[fg]\.1|4d2\.1|4d21\.[12]|rules version/i);
   // Phase 4D.2 (changed assertion): was /Matching rules 3g\.3/ (Phase 3G.2 rules, was 3g.2); the fixture
   // now comes from matching rules 4d2.1 (experience attribution).
   // Phase 4D.2.1 (changed assertion): was /Matching rules 4d2\.1/; matching rules 4d21.1 (alternative qualifications).
-  assert.match(technical, /Matching rules 4d21\.1/);
+  // Phase 4D.2.2 (changed assertion): was /Matching rules 4d21\.1/; matching rules 4d21.2 (qualification generalisation).
+  assert.match(technical, /Matching rules 4d21\.2/);
 });
 
 test("3F: requirement counts separate qualification groups from individual technologies", () => {
