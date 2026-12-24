@@ -52,7 +52,7 @@ import re
 # - 4d21.1: Phase 4D.2.1. A student position ("Student Assistant") is said
 #   as such (student_position); people with years who guide the applicant
 #   ("Mentors with 8 years of experience will guide you") are other people.
-RULES_VERSION = "4d21.1"
+RULES_VERSION = "4d21.2"
 
 LEVEL_NUMBER = {"intern": 0, "apprentice": 0, "new_grad": 1, "entry": 1, "junior": 1, "mid": 2, "senior": 3,
                 "staff": 4, "lead": 4, "manager": 5, "director": 5}
@@ -211,8 +211,15 @@ _PERSON = (
     r"engineers?|developers?|analysts?|managers?|mentors?|supervisors?|team|teams|staff|colleagues|clinicians|"
     r"nurses|accountants|testers|technicians|professionals|practitioners|experts|leaders?|leadership|founders?|"
     r"members|employees|people|consultants|instructors|trainers|predecessor|directors?|cfo|ceo|cto|owners?|"
-    r"specialists|agents|advisors|researchers|scientists|partners|doctors|physicians|teachers|coaches"
+    r"specialists|agents|advisors|researchers|scientists|partners|doctors|physicians|teachers|coaches|"
+    # Phase 4D.2.2: more people the applicant works with.
+    r"veterans|attorneys|lawyers|pros|tradespeople|craftspeople|coworkers|co-workers|peers|electricians|tutors|editors|"
+    r"designers|architects|operators|executives|chefs|pilots|therapists|counselors|counsellors|mechanics"
 )
+# A group word with "with N years" is the group's (combined) experience, read by its own rule; "join our team with
+# 3+ years" is the applicant's.
+_PERSON_ONE = "|".join(w for w in _PERSON.split("|") if w not in ("team", "teams", "staff", "members", "employees", "people",
+                                                                   "leadership"))
 _ORGANISATION = r"company|firm|organi[sz]ation|business|agency|practice|clinic|group|hospital|school|university"
 _OWNER_VERB = r"(?:have|has|had|bring|brings|brought|hold|holds|average|averages|spent|spend|boast|boasts|share|combine)"
 # "Our engineers have", "a manager who has", "our CFO, who has", "The team brings". The words after the
@@ -224,9 +231,13 @@ _ORGANISATION_SUBJECT = re.compile(
     r"\b(?:our|the|this)\s+(?:[\w&-]+\s+){0,2}?(?:" + _ORGANISATION + r")\s+(?:has|have|brings|holds)\b(?P<tail>[^.;]*)$", _I)
 # "Learn from professionals with 8+ years", "shadow analysts with 9+ years": people the applicant works
 # with. ("Developers with 5+ years of experience are encouraged to apply" has no such verb: the applicant.)
+# Phase 4D.2.2: also "work next to", "report to", "collaborate with", "partner with" and "learn from", a
+# determiner ("an experienced manager"), and "who bring", "bringing", "averaging".
 _PEOPLE_WITH = re.compile(
-    r"\b(?:from|shadow|alongside|beside|by|among|join|under)\s+(?:our\s+|the\s+)?(?:[\w-]+\s+){0,2}?(?:" + _PERSON + r")"
-    r"\s+(?:who\s+(?:have|has|bring)\s+|with\s+)(?:over\s+|more than\s+|nearly\s+)?$", _I)
+    r"\b(?:from|shadow|alongside|beside|by|among|join|under|next to|report(?:ing|s)? to|(?:work|working|collaborate|"
+    r"partner|paired|team up)\s+with)\s+(?:our\s+|the\s+|an?\s+|its\s+)?(?:[\w-]+\s+){0,2}?(?:" + _PERSON_ONE + r")"
+    r"\s+(?:(?:who|that)\s+(?:have|has|bring|brings|average)\s+|with\s+|bringing\s+|averaging\s+)"
+    r"(?:over\s+|more than\s+|nearly\s+|almost\s+|a combined\s+|an average of\s+)?$", _I)
 # Phase 4D.2.1: "Mentors with 8 years of experience will guide you": people
 # with years who do something for the applicant.
 _PEOPLE_WITH_FIRST = re.compile(
@@ -234,7 +245,10 @@ _PEOPLE_WITH_FIRST = re.compile(
 _DOES_FOR_YOU = re.compile(
     r"^[^.;]*?\b(?:will|who will|can|to)\s+(?:guide|mentor|support|train|coach|help|teach|review|onboard|show|supervise)\b", _I)
 _FOUNDED = re.compile(r"\b(?:founded|established)\b", _I)
-_HISTORY_AFTER = re.compile(r"^\s*(?:of\s+)?(?:[\w-]+\s+)?(?:history|heritage|anniversary)\b", _I)
+_HISTORY_AFTER = re.compile(
+    r"^\s*'?\s*(?:of\s+)?(?:[\w-]+\s+)?(?:history|heritage|anniversary)\b"
+    # Phase 4D.2.2: "With 50 years in business", "40 years of service".
+    r"|^\s*'?\s*(?:in business|of (?:service|operation)|in operation|of serving)\b", _I)
 _COMBINED_AFTER = re.compile(r"^\s*(?:of\s+)?combined\b", _I)
 _AGO = re.compile(r"^\s*ago\b", _I)
 _APPLICANT = re.compile(r"\b(?:you|applicants?|candidates?|requires?|required|must|minimum|at least|needs?)\b", _I)

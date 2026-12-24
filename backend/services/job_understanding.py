@@ -41,7 +41,7 @@ import bisect
 import html
 import re
 
-from services import experience_reader, pay_reader
+from services import experience_reader, pay_reader, qualification_reader
 from services.posting_checks import INSTRUCTION_PATTERNS
 from services.skill_catalog import skill_mentions
 
@@ -69,7 +69,7 @@ from services.skill_catalog import skill_mentions
 #                   level, substitution ("in lieu of a degree"), combined
 #                   paths, cumulative tails and unclear wording; "a year of"
 #                   is one year; a student position is said as such.
-RULES_VERSION = "4d21.1"
+RULES_VERSION = "4d21.2"
 
 # Longer descriptions are read up to this many characters of text; the
 # result says so ("truncated"). Real postings are far shorter.
@@ -281,7 +281,9 @@ def _ev(text, start, end, line, rule):
 _PREFERRED_CUE = re.compile(
     r"\b(?:a plus|is a plus|preferred|nice[- ]to[- ]haves?|a bonus|bonus|extra credit|helpful|ideally|desired|"
     r"desirable|an asset|is an asset|would be great|even better|good to have|optional|appreciated|"
-    r"an advantage|advantageous|beneficial|welcome to have)\b",
+    r"an advantage|advantageous|beneficial|welcome to have|"
+    # Phase 4D.2.2 (rules 4d21.2): "Bonus points for", "We'd love to see", "a strong plus".
+    r"bonus points|(?:would|we'd|we would) love|love to see|a (?:strong|big|huge|real|definite) plus|strong plus)\b",
     re.IGNORECASE,
 )
 _REQUIRED_CUE = re.compile(
@@ -488,20 +490,7 @@ def _groups_in_clause(text, start, end, mentions, cls, line):
 _NUM = (
     r"(\d{1,2}(?:\.\d)?|zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|eighteen)"
 )
-_YEARS = re.compile(
-    r"(?:\b(?:at least|minimum(?: of)?|min\.?|over|more than)\s+)?"
-    r"(?:\bbetween\s+)?\b" + _NUM + r"\s*(\+|plus)?\s*"
-    r"(?:(?:-|–|—|to|and)\s*" + _NUM + r"\s*\+?\s*)?"
-    r"(?:or more\s+)?(years?|yrs?|months?)\b(?!\s*old)",
-    re.IGNORECASE,
-)
-_YEARS_EXCLUDE_BEFORE = re.compile(r"(?:\b(?:per|a|an|each|every|for|within|in|after|the|first|next|last)\s*$)", re.IGNORECASE)
-_EXPERIENCE_WORD = re.compile(r"\bexperience\b|\bexp\b", re.IGNORECASE)
-_YEARS_CONTEXT = re.compile(
-    r"^\s*(?:of\b|in\b|as\b|with\b|building|working|developing|designing|running|writing|managing|shipping|"
-    r"professional|hands-on|industry|relevant|related|experience|overall|total)",
-    re.IGNORECASE,
-)
+# (Phase 4D.2.2: the years themselves are read by services/qualification_reader.years_in.)
 _INCLUDING = re.compile(r"\bincluding\s+" + _NUM + r"\s*\+?\s*(years?|yrs?|months?)\s+(?:of\s+|in\s+)?([a-z][a-z ]{2,40}?)(?=[.;,]|$)", re.IGNORECASE)
 # (Phase 3C.1-4D.1 read the level from the first of these words in the title or
 # in ANY sentence; Phase 4D.2 reads it in services/experience_reader.py.)
@@ -509,7 +498,9 @@ _NO_EXPERIENCE = re.compile(
     r"\bno (?:prior |previous |professional |relevant )?(?:[\w-]+ )?experience (?:is )?(?:necessary|needed|required)\b"
     r"|\bno experience necessary\b|\bno prior experience\b"
     r"|\bexperience\b[^.;]{0,40}\bnot (?:required|necessary|needed)\b"
-    r"|\bwe (?:will )?provide (?:full )?training\b",
+    r"|\bwe (?:will )?provide (?:full )?training\b"
+    # Phase 4D.2.2: "Training is provided.", "Previous experience is optional." (never removes stated required years).
+    r"|\btraining (?:is )?provided\b|\bexperience (?:is )?optional\b|\bzero (?:prior |previous )?experience\b",
     re.IGNORECASE,
 )
 # "No experience required" as the posting states it (an offer of training alone is not that statement).
@@ -520,7 +511,6 @@ _NO_EXPERIENCE_STATED = re.compile(
     re.IGNORECASE,
 )
 _HELPS = re.compile(r"\b(?:helps|would help|will help)\b(?!\s+(?:you|our|the|us|them|customers|clients|students))", re.IGNORECASE)
-_A_YEAR = re.compile(r"\ba (?:full )?year of\b", re.IGNORECASE)
 _INTERNSHIP_EXPERIENCE = re.compile(r"\binternship(?:s| or co-?op| experience)\b|\bprior internships?\b", re.IGNORECASE)
 
 
@@ -538,17 +528,9 @@ def _years_value(token, unit):
 
 # ================================================================= education
 
-_DEGREE_PATTERNS = [
-    ("associate", re.compile(r"\bassociate'?s?\s+degree\b|\bassociate degree\b", re.IGNORECASE)),
-    ("bachelor", re.compile(
-        r"\bbachelor'?s\b|\bb\.s\.|\bb\.a\.|\bbsc\b|\bundergraduate degree\b|\bundergraduates\b|"
-        r"\bbs(?= (?:degree|program|in|or)\b|/)|\bba(?= (?:degree|in)\b)|\bfour-year degree\b|\b4-year degree\b",
-        re.IGNORECASE)),
-    ("master", re.compile(
-        r"\bmaster'?s\b|\bm\.s\.|\bmsc\b|\bms(?= (?:degree|program|in)\b|/)|(?<=/)ms\b|\bgraduate degree\b",
-        re.IGNORECASE)),
-    ("phd", re.compile(r"\bph\.?\s?d\.?|\bdoctorate\b|\bdoctoral\b", re.IGNORECASE)),
-]
+# Phase 4D.2.2 (G8): "Bachelor of ...", "MBA", "BS"/"MS" before "and" or "or", "a two-year degree"
+# (services/qualification_reader.py).
+_DEGREE_PATTERNS = qualification_reader.DEGREE_PATTERNS
 _LEVEL_ORDER = {"associate": 0, "bachelor": 1, "master": 2, "phd": 3}
 _DEGREE_NOT_REQUIRED = re.compile(
     r"\bno degree (?:is )?(?:required|needed|necessary)\b|\b(?:do|does) not require a degree\b|\bdegree (?:is )?not required\b",
@@ -905,184 +887,13 @@ def _read_skills(posting):
     return classes, groups, conflicts
 
 
-# Phase 4D.2.1: degree-or-experience alternatives (the written rule is in
-# docs/PHASE4D21_ALTERNATIVE_QUALIFICATIONS.md, section 5).
-_ANY_DEGREE = re.compile(r"\bdegree\b", re.IGNORECASE)
-_SUBSTITUTE = re.compile(
-    r"\b(?:in (?:lieu|place) of|instead of|without) (?:a |an |the )?(?P<what1>[^,.;]{0,40}?\b(?:degree|education)\b(?: requirement)?)"
-    r"|\b(?:may|can) (?:be )?(?:substitute[ds]?|accepted) (?:for|in (?:lieu|place) of) (?:a |an |the )?"
-    r"(?P<what2>[^,.;]{0,40}?\b(?:degree|education)\b(?: requirement)?)",
-    re.IGNORECASE,
-)
-_CUMULATIVE_TAIL = re.compile(r",?\s*\b(?:together with|along with|in addition to|as well as)\b", re.IGNORECASE)
-_RELATED_FIELD = re.compile(
-    r",?\s+or\s+(?:an?\s+|another\s+)?(?:closely\s+)?(?:related|similar|equivalent|relevant)\s+(?:technical\s+|quantitative\s+)?"
-    r"(?:fields?|disciplines?|areas?|majors?|subjects?|programs?)\b", re.IGNORECASE)
-_AND_OR = re.compile(r"\band\s*/\s*or\b", re.IGNORECASE)
-_EDUCATION_EQUIVALENT = re.compile(r"^\s*(?:an? )?equivalent(?: (?:education|qualifications?|training))?\s*[.,;:)]*\s*$", re.IGNORECASE)
-_EXPERIENCE_EQUIVALENT = re.compile(
-    r"^\s*(?:an? )?(?:equivalent|comparable)(?: practical| professional| work| relevant| hands-on)* experience\b", re.IGNORECASE)
-_COMBINATION = re.compile(
-    r"\bcombination of (?:education|training|schooling) and (?:experience|work)\b"
-    r"|\bcombination of (?:experience|work) and (?:education|training)\b", re.IGNORECASE)
-_EXPERIENCE_KIND = re.compile(r"\b(relevant|comparable|related|equivalent|similar|professional|hands-on|practical)\b", re.IGNORECASE)
-_JOINED = re.compile(r"\b(?:and|with|plus)\b(?=[^,]*?(?:\b" + _NUM + r"\s*\+?\s*(?:years?|yrs?)\b|\bdegree\b|\bcertific))",
-                     re.IGNORECASE)
-
-
-def _degree_option(part):
-    """(option, detail) for an education option in part, or (None, None)."""
-    found = [(level, m) for level, pattern in _DEGREE_PATTERNS for m in [pattern.search(part)] if m]
-    if found:
-        level, match = min(found, key=lambda item: _LEVEL_ORDER[item[0]])
-        return {"degree": level}, {"fields": _majors(part[match.end():])}
-    match = _ANY_DEGREE.search(part)
-    if match:
-        return {"degree": "any"}, {"fields": _majors(part[match.end():])}
-    if _EDUCATION_EQUIVALENT.match(part):
-        return {"education": "equivalent"}, {}
-    return None, None
-
-
-def _years_option(part):
-    match = _YEARS.search(part)
-    if match and re.search(r"\byears?|yrs?\b|\bmonths?\b", match.group(0), re.IGNORECASE):
-        value = _years_value(match.group(1), match.group(4))
-        if value is not None:
-            kind = _EXPERIENCE_KIND.search(part[match.end():])
-            return value, kind.group(1).lower() if kind else None
-    return None, None
-
-
-def _option_of(part):
-    """One path of an alternative: {"degree": ..., "years": ...} and its details (fields, kind, the words)."""
-    option, detail = {}, {"text": part.strip(" .;,")}
-    degree, degree_detail = _degree_option(part)
-    if degree:
-        option.update(degree)
-        detail.update(degree_detail)
-    years, kind = _years_option(part)
-    if years is not None:
-        option["years"] = years
-        detail["kind"] = kind
-    elif _COMBINATION.search(part):
-        option["experience"] = "combination"
-    elif _EXPERIENCE_EQUIVALENT.match(part):
-        option["experience"] = "equivalent"
-    return option, detail
-
-
-def _is_alternative(options):
-    education = any("degree" in o or "education" in o for o in options)
-    experience = any("years" in o or "experience" in o for o in options)
-    return len(options) >= 2 and education and experience
-
-
-def _posting_degree(posting, skip):
-    """The lowest degree level the posting states outside one sentence, or "any"."""
-    levels = []
-    for start, end, _line in posting.sentences:
-        if (start, end) == skip:
-            continue
-        sentence = posting.text[start:end]
-        levels += [level for level, pattern in _DEGREE_PATTERNS if pattern.search(sentence)]
-    return min(levels, key=_LEVEL_ORDER.get) if levels else "any"
-
-
 def _alternatives(posting):
     """
-    Alternative qualifications: a degree, years of experience or equivalent
-    experience (Phase 3C.1). Phase 4D.2.1:
-    - a degree with no level ("A degree in IT, or 3 years of comparable work
-      experience") is an option;
-    - substitution ("In lieu of a degree, four years of experience") is an
-      alternative;
-    - a cumulative tail ("..., together with three years of professional
-      experience") is not part of the alternative;
-    - "and/or", or "X and Y or Z" with no comma to show the grouping, is
-      unclear: the requirement needs confirmation and gives no years.
+    Degree-or-experience statements: alternatives, conditions, substitution,
+    unclear and unresolved statements (Phase 4D.2.2, services/qualification_reader.py;
+    Phase 4D.2.1 read them here with one pattern per sentence).
     """
-    found = []
-    for start, end, line in posting.sentences:
-        sentence = posting.text[start:end]
-        substitute = _SUBSTITUTE.search(sentence)
-        if substitute:
-            what = substitute.group("what1") or substitute.group("what2")
-            degree, _detail = _degree_option(what)
-            level = degree.get("degree") if degree and degree.get("degree") != "any" else None
-            rest = sentence[:substitute.start()] + " " + sentence[substitute.end():]
-            years, kind = _years_option(rest)
-            if years is not None:
-                other = {"years": years}
-                other_detail = {"kind": kind, "text": rest.strip(" .;,")}
-            elif re.search(r"\bequivalent experience\b", rest, re.IGNORECASE):
-                other, other_detail = {"experience": "equivalent"}, {"text": rest.strip(" .;,")}
-            else:
-                other = None
-            if other:
-                found.append({
-                    "type": "alternative", "options": [{"degree": level or _posting_degree(posting, (start, end))}, other],
-                    "class": "preferred" if _PREFERRED_CUE.search(sentence) else "required",
-                    "evidence": _ev(posting.text, start, end, line, "alternative_qualifications"),
-                    "option_details": [{"fields": _detail.get("fields", []) if _detail else [], "text": what.strip()}, other_detail],
-                    "substitution": True,
-                    "_span": (start, end),
-                })
-                continue
-        # One clause at a time: "Mentors with 8 years of experience will guide you; a bachelor's degree or ...".
-        cut = start
-        for piece in re.split(r"(;)", sentence) + [""]:
-            if piece == ";" or piece == "":
-                continue
-            p_start = posting.text.index(piece, cut)
-            p_end = p_start + len(piece)
-            cut = p_end
-            if not re.search(r"\bor\b", piece, re.IGNORECASE):
-                continue
-            core_end = len(piece)
-            tail = _CUMULATIVE_TAIL.search(piece)
-            if tail and _YEARS.search(piece[tail.end():]):
-                core_end = tail.start()
-            # "in Computer Science or a related field" chooses a field, not a way to qualify.
-            core = _RELATED_FIELD.sub("", piece[:core_end])
-            parts = re.split(r",?\s+or\s+", core, flags=re.IGNORECASE)
-            pairs = [_option_of(part) for part in parts]
-            options = [o for o, _d in pairs if o]
-            details = [d for o, d in pairs if o]
-            if not _is_alternative(options) and not (_AND_OR.search(core) and options):
-                continue
-            unclear = bool(_AND_OR.search(core))
-            if not unclear:
-                bare_or = [m for m in re.finditer(r"(,?)\s+or\s+", core, re.IGNORECASE) if not m.group(1)]
-                unclear = bool(bare_or) and len(parts) >= 2 and any(_JOINED.search(part) for part in parts)
-            if unclear and not any("degree" in o or "education" in o for o in options):
-                continue
-            group = {
-                "type": "alternative", "options": [] if unclear else options,
-                "class": "preferred" if _PREFERRED_CUE.search(piece) else "required",
-                "evidence": _ev(posting.text, start, end, line, "alternative_qualifications"),
-                "_span": (start, end),
-                "_core": (p_start, p_start + core_end),
-            }
-            if unclear:
-                group["unclear"] = True
-            else:
-                group["option_details"] = details
-            found.append(group)
-            break
-    return found
-
-
-def _outside(clauses, cores):
-    """The clauses, less any part inside an alternative's core span."""
-    for start, end in clauses:
-        pieces = [(start, end)]
-        for a, b in cores:
-            pieces = [part for s, e in pieces
-                      for part in ((s, min(e, a)), (max(s, b), e)) if part[1] > part[0]] \
-                if any(s < b and a < e for s, e in pieces) else pieces
-        for s, e in pieces:
-            yield s, e
+    return qualification_reader.read(posting, _ev, _majors, _PREFERRED_CUE)
 
 
 def _read_experience(posting, alternatives, conflicts, employment=()):
@@ -1093,20 +904,17 @@ def _read_experience(posting, alternatives, conflicts, employment=()):
         "level_source": None, "level_status": "not_stated", "level_kind": None, "preferred_min_years": None, "preferred_max_years": None,
         "no_experience_required": False, "not_applicant": [],
     }
-    alternative_spans = [group["_span"] for group in alternatives if "_core" not in group]
-    # Phase 4D.2.1: only the alternative itself is skipped; another clause of
-    # the sentence, or a cumulative tail ("..., together with three years of
-    # professional experience"), is read as before.
-    cores = [group["_core"] for group in alternatives if "_core" in group]
+    # Phase 4D.2.2: the years that belong to a qualification statement (a path of an
+    # alternative, or the years of an unclear or unresolved statement) are never
+    # unconditional years; every other clause of the sentence is read as before.
+    consumed = [span for group in alternatives for span in group.get("_consumed", ())]
     best = None  # (min, max, evidence)
     preferred_best = None
 
     for start, end, line in posting.sentences:
-        if any(a <= start and end <= b for a, b in alternative_spans):
-            continue
         sentence = posting.text[start:end]
-        for clause_start, clause_end in _outside(_clauses(posting.text, start, end), cores):
-            clause = posting.text[clause_start:clause_end]
+        for clause_start, clause_end in _clauses(posting.text, start, end):
+            clause = qualification_reader.normalise(posting.text[clause_start:clause_end])
             # Phase 4D.2.1: "A year of coordination experience helps" is a preference too (years only).
             preferred = bool(_PREFERRED_CUE.search(clause) or _HELPS.search(clause)) or line.section == "preferred"
             if _INTERNSHIP_EXPERIENCE.search(clause):
@@ -1115,27 +923,15 @@ def _read_experience(posting, alternatives, conflicts, employment=()):
                 if preferred:
                     result["optional"] = True if result["min_years"] is None else result["optional"]
                     continue
-            matches = list(_YEARS.finditer(clause))
-            for index, match in enumerate(matches):
-                before = clause[:match.start()]
-                after = clause[match.end():]
-                if _YEARS_EXCLUDE_BEFORE.search(before) and not re.search(r"(?:at least|minimum(?: of)?|min\.?|over|more than)\s*$", before, re.IGNORECASE):
-                    continue
-                token = match.group(0)
-                if re.search(r"\d-(?:years?|months?)\b|\w-year\b", clause[match.start():match.end() + 1]) and "-" in token and not re.search(r"\d\s*[-–]\s*\d", token):
-                    continue
-                if re.match(r"\s*(?:program|apprenticeship|degree|course|contract|assignment|old)\b", after, re.IGNORECASE):
-                    continue
-                if not (_EXPERIENCE_WORD.search(sentence) or _YEARS_CONTEXT.match(after)
-                        or re.fullmatch(r"\s*[\d+]+\s*(?:years?|yrs?)\.?\s*", sentence)
-                        or len(sentence.split()) <= 4):
-                    continue
-                low = _years_value(match.group(1), match.group(4))
-                high = _years_value(match.group(3), match.group(4)) if match.group(3) else None
-                if low is None:
-                    continue
+            # Phase 4D.2.2: one reading of the numbers (services/qualification_reader.years_in):
+            # the words before the number decide a duration, never those before "a minimum of";
+            # "years'", "five-year track record", "two (2) years", "a year in a ... role".
+            matches = [item for item in qualification_reader.years_in(posting.text, clause_start, clause_end, sentence)
+                       if not any(a < item["end"] and item["start"] < b for a, b in consumed)]
+            for index, item in enumerate(matches):
+                low, high = item["low"], item["high"]
                 # Phase 4D.2: other people's experience and the organisation's history are not the applicant's.
-                owner = experience_reader.years_owner(clause, match.start(), match.end())
+                owner = experience_reader.years_owner(clause, item["s"], item["e"])
                 if owner:
                     result["not_applicant"].append({"years": low, "reason": owner,
                                                     "evidence": _ev(posting.text, clause_start, clause_end, line, "not_applicant_years")})
@@ -1150,30 +946,16 @@ def _read_experience(posting, alternatives, conflicts, employment=()):
                 result["evidence"].append(evidence)
                 # The skills right after the years ("3 years of Python and
                 # one year of SQL"): up to the next years, a comma or ";".
-                stop = matches[index + 1].start() if index + 1 < len(matches) else len(clause)
-                tail = clause[match.end():stop]
+                stop = matches[index + 1]["s"] if index + 1 < len(matches) else len(clause)
+                tail = clause[item["e"]:stop]
                 cut = re.search(r"[,;]|\.(?!\w)", tail)
                 tail = tail[:cut.start()] if cut else tail
-                tail_start = clause_start + match.end()
+                tail_start = clause_start + item["e"]
                 for mention in posting.mentions_in(tail_start, tail_start + len(tail)):
                     if len(posting.text[tail_start:mention["start"]].split()) <= 7:
                         result["specific"][mention["skill"]] = low
                 if best is None or low > best[0]:
                     best = (low, high, evidence)
-            # Phase 4D.2.1: "A year of email marketing experience would be a plus" is one year.
-            a_year = None if matches else _A_YEAR.search(clause)
-            if a_year and _EXPERIENCE_WORD.search(clause) \
-                    and not experience_reader.years_owner(clause, a_year.start(), a_year.end()):
-                evidence = _ev(posting.text, clause_start, clause_end, line, "preferred_years" if preferred else "years_of_experience")
-                if preferred:
-                    if result["optional"] is None and result["min_years"] is None:
-                        result["optional"] = True
-                    if preferred_best is None or 1 > preferred_best[0]:
-                        preferred_best = (1, None, evidence)
-                else:
-                    result["evidence"].append(evidence)
-                    if best is None or 1 > best[0]:
-                        best = (1, None, evidence)
             for match in _INCLUDING.finditer(clause):
                 value = _years_value(match.group(1), match.group(2))
                 area = match.group(3).strip().lower()
@@ -1662,7 +1444,7 @@ def understand_posting(title, description, search_details=None, location=None, p
     education = _read_education(posting, alternatives)
     for group in alternatives:
         del group["_span"]
-        group.pop("_core", None)
+        del group["_consumed"]
 
     compensation, supplementary, not_pay = _read_compensation(posting, details, title)
 
