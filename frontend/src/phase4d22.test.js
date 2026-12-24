@@ -23,8 +23,10 @@ const rows = (who, key) => checkRows(fixture.matches[who][key]);
 const WHO = ["degree", "experience", "in_progress"];
 
 test("the fixture is from the Phase 4D.2.2 backend", () => {
-  assert.equal(fixture.rules_version, "4d21.2");
-  assert.equal(fixture.matching_rules, "4d21.2");
+  // Phase 4D.2.3 (changed assertion): was "4d21.2"; rules 4d21.3 (qualification accuracy finalization).
+  assert.equal(fixture.rules_version, "4d21.3");
+  // Phase 4D.2.3 (changed assertion): was "4d21.2"; rules 4d21.3 (qualification accuracy finalization).
+  assert.equal(fixture.matching_rules, "4d21.3");
   assert.equal(QUALIFICATION_ROW, "Education or experience");
 });
 

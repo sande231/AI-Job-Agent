@@ -495,7 +495,8 @@ def check_api_reads(client, before, profile_kind):
             # Phase 4D.2 (changed assertion): was "3g.3" (matching rules 4d2.1: experience attribution).
             # Phase 4D.2.1 (changed assertion): was "4d2.1" (matching rules 4d21.1: alternative qualifications).
             # Phase 4D.2.2 (changed assertion): was "4d21.1" (matching rules 4d21.2: qualification generalisation).
-            assert job["local_match"]["rules_version"] == "4d21.2"
+            # Phase 4D.2.3 (changed assertion): was "4d21.2"; rules 4d21.3 (qualification accuracy finalization).
+            assert job["local_match"]["rules_version"] == "4d21.3"
         # Phase 3F: older profiles are flexible (never silently strict), and
         # no job is filtered out of the main list by an upgrade.
         assert set(body["preference_modes"].values()) <= {"prefer", "exclude"}

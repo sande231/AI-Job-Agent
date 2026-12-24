@@ -44,7 +44,7 @@ Nothing here is sent anywhere, stored or scored.
 
 import re
 
-RULES_VERSION = "3g.2"
+RULES_VERSION = "3g.3"
 
 # key: (label, title pattern). Order matters only for display.
 AREAS = {
@@ -59,7 +59,8 @@ AREAS = {
     "machine_learning": ("Machine learning", r"\bmachine learning\b|\bml\b|\bmlops\b|\bnlp\b|\bcomputer vision\b|\bdeep learning\b"),
     "ai": ("AI engineering", r"\bai\b|\bgenerative\b|\bllms?\b|\bartificial intelligence\b"),
     "research": ("Research", r"\bresearch\b|\bscientist\b|\bph\.?d\.? (?:intern|resident)\b"),
-    "cybersecurity": ("Cybersecurity", r"\bsecurity\b|\bcyber|\bsoc\b|\bpenetration\b|\bpen ?test|\bthreat\b|\binfosec\b"),
+    # Phase 4D.2.3: a security guard, patrol or screener is physical security, never cybersecurity (rules 3g.3).
+    "cybersecurity": ("Cybersecurity", r"\bsecurity\b(?!\s+(?:guards?|patrol\w*|attendants?|screeners?|escorts?)\b)|\bcyber|\bsoc\b|\bpenetration\b|\bpen ?test|\bthreat\b|\binfosec\b"),
     "cloud": ("Cloud computing", r"\bcloud\b|\baws\b|\bazure\b"),
     "devops": ("DevOps", r"\bdevops\b|\bsite reliability\b|\bsre\b|\bplatform engineer|\binfrastructure engineer|\bdevsecops\b"),
     "it_support": ("IT support", r"\bit support\b|\bhelp ?desk\b|\bit technician\b|\bdesktop support\b|\bsystems? administrator\b|\bit specialist\b|\btechnical support\b|\bit\b(?= (?:analyst|associate|intern|manager|coordinator))|\bservice desk\b|\bcomputer (?:technician|support)\b|\bnetwork (?:technician|administrator)\b"),

@@ -39,8 +39,10 @@ def test_versions():
     # positions, mentors' years).
     # Phase 4D.2.2 (changed assertion): was "4d21.1" for all three (qualification generalisation,
     # wider ownership of other people's and the organisation's years, matching M1).
-    assert RULES_VERSION == experience_reader.RULES_VERSION == "4d21.2"
-    assert job_matching.MATCHING_RULES_VERSION == "4d21.2"
+    # Phase 4D.2.3 (changed assertion): was "4d21.2"; rules 4d21.3 (qualification accuracy finalization).
+    assert RULES_VERSION == experience_reader.RULES_VERSION == "4d21.3"
+    # Phase 4D.2.3 (changed assertion): was "4d21.2"; rules 4d21.3 (qualification accuracy finalization).
+    assert job_matching.MATCHING_RULES_VERSION == "4d21.3"
 
 
 # ---------------------------------------------------------------- the reported bug

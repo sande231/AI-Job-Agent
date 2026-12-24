@@ -37,7 +37,8 @@ def alternatives(reading):
 
 def test_versions():
     # Phase 4D.2.2 (changed assertion): was "4d21.1"; the Phase 4D.2.1 behaviour below still holds under 4d21.2.
-    assert RULES_VERSION == experience_reader.RULES_VERSION == job_matching.MATCHING_RULES_VERSION == "4d21.2"
+    # Phase 4D.2.3 (changed assertion): was "4d21.2"; rules 4d21.3 (qualification accuracy finalization).
+    assert RULES_VERSION == experience_reader.RULES_VERSION == job_matching.MATCHING_RULES_VERSION == "4d21.3"
 
 
 # ---------------------------------------------------------------- reading
@@ -129,7 +130,10 @@ def test_mentors_years_are_not_the_applicants():
     reading = read("Mentors with 8 years of experience will guide you; a bachelor's degree or 2 years of relevant "
                    "experience is required.")
     assert reading["experience"]["min_years"] is None
-    assert read("Developers with 5+ years of experience are encouraged to apply.")["experience"]["min_years"] == 5
+    # Phase 4D.2.3 (changed assertion): was min_years == 5; under R1 (rules 4d21.3) "encouraged to apply" is neither a
+    # requirement nor a preference: the applicant's years, shown as needing confirmation (never another person's).
+    exp = read("Developers with 5+ years of experience are encouraged to apply.")["experience"]
+    assert exp["min_years"] is None and exp["unconfirmed_min_years"] == 5
 
 
 @pytest.mark.parametrize("title, student", [

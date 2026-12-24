@@ -28,6 +28,8 @@ function skillList(value) {
 }
 
 const DEGREE_NAMES = {
+  // Phase 4D.2.3: a degree with no level ("A degree in Finance", "graduates in Mechanical Engineering").
+  any: "Degree",
   associate: "Associate degree",
   bachelor: "Bachelor's degree",
   master: "Master's degree",
@@ -228,11 +230,12 @@ function yearsWords(years, kind) {
   return duration ? `${duration} of ${text(kind) ? `${text(kind)} ` : ""}experience` : "";
 }
 
-function optionText(option, detail = {}) {
+function optionText(option, detail = {}, completed = false) {
   if (!option || typeof option !== "object") return "";
   const fields = Array.isArray(detail?.fields) ? detail.fields.map(text).filter(Boolean) : [];
   if (OPTION_DEGREES[option.degree]) {
-    let words = OPTION_DEGREES[option.degree];
+    // Phase 4D.2.3: "completed bachelor's degree" when the posting asks for a completed degree.
+    let words = `${completed ? "completed " : ""}${OPTION_DEGREES[option.degree]}`;
     if (fields.length) words += ` in ${fields.map(fieldName).join(" or ")}`;
     if (isNumber(option.years)) words += ` with ${yearsWords(option.years, detail?.kind)}`;
     return words;
@@ -265,7 +268,8 @@ export function choiceText(group) {
     }
     if (group.unclear === true) return "Education or experience: the wording is unclear and needs confirmation from the employer";
     const details = Array.isArray(group.option_details) ? group.option_details : [];
-    const options = list(group.options).map((option, index) => optionText(option, details[index])).filter(Boolean);
+    const completed = group.completed_required === true;
+    const options = list(group.options).map((option, index) => optionText(option, details[index], completed)).filter(Boolean);
     if (options.length < 2) return "";
     const words = options.join(" or ");
     return `${words.charAt(0).toUpperCase()}${words.slice(1)}.`;
@@ -322,6 +326,10 @@ function experienceRows(experience, add) {
   else if (durationText(low)) value = `At least ${durationText(low)}`;
   else if (preferredText(experience)) value = preferredText(experience);
   else if (noExperienceNeeded(experience)) value = "No experience needed";
+  // Phase 4D.2.3: years the posting mentions without saying they are required: its own words, to confirm.
+  else if (durationText(experience.unconfirmed_min_years)) {
+    value = `${durationText(experience.unconfirmed_min_years)} mentioned, not stated as required (needs confirmation from the employer)`;
+  }
   // Years asked for with particular skills, in the same row.
   const specific = experience.specific && typeof experience.specific === "object" ? experience.specific : {};
   const named = Object.entries(specific)
@@ -329,7 +337,8 @@ function experienceRows(experience, add) {
     .map(([area, years]) => `${area} ${durationText(years)}`);
   if (named.length) value = value ? `${value} (${named.join(", ")})` : named.join(", ");
   add("years", "Experience", value,
-    byRule("years_of_experience") || (low == null && byRule("preferred_years")) || byRule("no_experience_needed"));
+    byRule("years_of_experience") || (low == null && byRule("preferred_years")) || byRule("no_experience_needed")
+      || (low == null && byRule("unconfirmed_years")));
   // Phase 4D.2: the level of this opening only (never another role's
   // seniority), and where it was stated: a quote from the posting, or a note
   // when the job title states it.

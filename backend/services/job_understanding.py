@@ -76,7 +76,7 @@ from services.skill_catalog import skill_mentions
 #                   no-experience cue families; training alone never
 #                   waives stated years
 #                   (docs/PHASE4D22_QUALIFICATION_GENERALIZATION.md).
-RULES_VERSION = "4d21.2"
+RULES_VERSION = "4d21.3"
 
 # Longer descriptions are read up to this many characters of text; the
 # result says so ("truncated"). Real postings are far shorter.
@@ -293,10 +293,74 @@ _PREFERRED_CUE = re.compile(
     r"bonus points|(?:would|we'd|we would) love|love to see|a (?:strong|big|huge|real|definite) plus|strong plus)\b",
     re.IGNORECASE,
 )
+# Phase 4D.2.3 (rules 4d21.3, R1): soft modality makes years preferred: a hypothetical ("if you have",
+# "should you have"), a benefit to the applicant ("will stand out", "sets you apart", "gives you an edge", "a leg up",
+# "extra consideration", "an asset") or the employer's wish ("we'd be thrilled if", "we'd value", "would be nice").
+_SOFT_CUE = re.compile(
+    r"\b(?:if|should)\s+you(?:'ve|\s+have|\s+had|\s+happen to have|\s+bring|\s+possess|\s+come with|\s+came with)\b"
+    r"(?!\s+(?:no|not|never|any|none)\b)"
+    r"|\b(?:stands?|standing)\s+out\b|\bsets? (?:you|candidates|applicants) apart\b"
+    r"|\b(?:gives?|giving|get|gets) (?:you )?(?:an? )?(?:edge|head start|leg up)\b|\ba leg up\b|\bputs? you ahead\b"
+    r"|\bextra consideration\b|\bprioriti[sz]ed\b|\b(?:a |an )?(?:real |great |big |huge |definite )?asset\b"
+    r"|\b(?:a |an )(?:real |great |big |huge |definite |clear )?advantage\b"
+    r"|\bwe(?:'d| would)\s+(?:also\s+|really\s+|particularly\s+|especially\s+)?(?:value|welcome|appreciate|like to see|"
+    r"be (?:so |really |very )?(?:thrilled|delighted|happy|glad|excited|pleased))\b"
+    r"|\b(?:we're|we are)\s+(?:so\s+|really\s+|always\s+)?(?:thrilled|delighted|happy|glad|excited|keen|pleased)\b"
+    r"|\bwould be (?:nice|great|wonderful|ideal|lovely|helpful|welcome)\b|\bideal(?:ly)?\b|\bwouldn't hurt\b",
+    re.IGNORECASE,
+)
 _REQUIRED_CUE = re.compile(
     r"\b(?:required|requires?|requirement|must|mandatory|essential|needed|need|necessary|you(?:'ll)? need)\b",
     re.IGNORECASE,
 )
+# Phase 4D.2.3 (R1): years are required only with positive evidence: a required section, an obligation in the
+# clause (or in the sentence, with no soft cue), or the clause is the requirement ("3+ years of ...",
+# "Experience: 3 years"). Other years are unconfirmed: shown as needing confirmation, never required, never a gap.
+_YEARS_OBLIGATION = re.compile(
+    r"\b(?:must|required|requires?|requirements?|mandatory|essential|necessary|needs?|needed|minimum|min\.|at least|"
+    r"no (?:fewer|less) than|should (?:have|bring|possess|hold)|(?:are|is) expected to (?:have|bring)|expected to have|"
+    r"(?:will|'ll) (?:have|need|bring|possess)|only (?:applicants|candidates|those|people)|"
+    r"you(?:'ve| have| bring| possess| hold| come with)|we require|"
+    r"(?:look(?:ing)? for|seek(?:ing)?|searching for|hir(?:e|es|ing)|recruit(?:s|ing)?|want)\b[^.;]{0,60}?\b(?:with|and))\b",
+    re.IGNORECASE,
+)
+_YEARS_FIRST = re.compile(
+    r"^\W*(?:(?:in addition|additionally|also|plus|and)\s*,?\s*)?(?:(?:an?\s+)?(?:proven|demonstrated|documented|established)\s+)?"
+    r"(?:(?:at least|minimum(?: of)?|a minimum(?: of)?|min\.?|over|more than|between)\s+)?"
+    r"(?:\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty|eighteen)\s*(?:\(\d{1,2}\)\s*)?\+?\s*"
+    r"(?:(?:-|to|or|and)\s*\w+\s*\+?\s*)?(?:full[- ]time\s+)?-?(?:years?|yrs?|months?)\b", re.IGNORECASE)
+# Years joined to another requirement item by a list word: "SQL or Python, plus three years", "a BS degree combined
+# with 2 years", "Associate degree; also 3 years".
+_JOINED_BEFORE = re.compile(
+    r"(?:^|[,;]|\b(?:plus|and|as well as|along with|combined with|coupled with|together with|in addition to|alongside|"
+    r"on top of)\b)\s*,?\s*(?:also\s*,?\s*)?(?:at least\s+|a minimum of\s+|no fewer than\s+)?$", re.IGNORECASE)
+_LABEL_FIRST = re.compile(r"^\W*(?:prior |previous |relevant |work |professional )?experience\s*(?::|-\s)", re.IGNORECASE)
+
+
+_DEGREE_FIRST = re.compile(r"^\W*(?:(?:an?|the|both|either)\s+)?(?:(?:completed|earned|relevant|accredited|university|college|"
+                           r"four-year|two-year|technical|engineering|formal)\s+)*$", re.IGNORECASE)
+
+
+def _years_required(clause, sentence, line, at=0):
+    """True when the posting asks the applicant for these years (R1); at: where the years start in the clause."""
+    if line.section == "required" or _YEARS_FIRST.match(clause) or _LABEL_FIRST.match(clause):
+        return True
+    before = clause[:at]
+    if at and _JOINED_BEFORE.search(before) and re.search(r"\b(?:and|plus|with|also|as well as|along|in addition|alongside|"
+                                                         r"on top of)\b|[,;]", before[-25:], re.IGNORECASE) \
+            and not _SOFT_CUE.search(sentence) and not _PREFERRED_CUE.search(sentence):
+        return True
+    # A clause that opens with the degree is the requirement itself ("A degree in Finance as well as four years ...",
+    # "Bachelor's degree in Accounting combined with six years ...").
+    level, match = qualification_reader.degree_in(clause)
+    if level and _DEGREE_FIRST.match(clause[:match.start()]):
+        return True
+    if _YEARS_OBLIGATION.search(clause) and not _NOT_NEEDED_AFTER.search(clause):
+        return True
+    return bool(_YEARS_OBLIGATION.search(sentence) and not _SOFT_CUE.search(sentence) and not _PREFERRED_CUE.search(sentence)
+                and not _NOT_NEEDED_AFTER.search(sentence))
+
+
 _QUALIFICATION_START = re.compile(
     r"^\s*(?:(?:you have |you bring |a |an )?(?:hands-on |strong |proven |solid |working |professional |advanced |"
     r"expert |deep |excellent |good |demonstrated |prior )?(?:experience|proficiency|proficient|familiarity|familiar|"
@@ -501,20 +565,36 @@ _NUM = (
 _INCLUDING = re.compile(r"\bincluding\s+" + _NUM + r"\s*\+?\s*(years?|yrs?|months?)\s+(?:of\s+|in\s+)?([a-z][a-z ]{2,40}?)(?=[.;,]|$)", re.IGNORECASE)
 # (Phase 3C.1-4D.1 read the level from the first of these words in the title or
 # in ANY sentence; Phase 4D.2 reads it in services/experience_reader.py.)
+# Phase 4D.2.3 (R2): a requirement word negated around the experience noun ("You do not need any prior experience",
+# "Experience is not a requirement", "isn't necessary", "No background in sales? No problem.", "Experience: none needed").
+_EXP_NOUN = r"(?:experience|background|track record)"
+_NEGATED_EXPERIENCE = (
+    r"\b(?:do|does|will|would)(?:\s+not|n't)\s+(?:need|require|ask for|expect)\b[^.;?]{0,40}\b" + _EXP_NOUN + r"\b"
+    r"|\bwon't need\b[^.;?]{0,30}\b" + _EXP_NOUN + r"\b"
+    r"|\b" + _EXP_NOUN + r"\b[^.;?]{0,40}?\b(?:is|are)(?:\s+not|n't)\s+(?:a\s+)?(?:requirement|required|necessary|needed|"
+    r"essential|expected|mandatory|a must)\b"
+    r"|\b" + _EXP_NOUN + r"\s*:\s*(?:none|not)\s+(?:needed|required|necessary)\b"
+    r"|\bno (?:prior |previous |relevant )?background\b[^.;?]{0,40}\b(?:needed|required|necessary)\b"
+    r"|\b(?:no|never|without)\b[^.?]{0,60}?\b(?:experience|background|worked)\b[^.?]{0,40}\?\s*(?:no problem|"
+    r"that's (?:fine|ok(?:ay)?)|not needed|no worries|not a problem|not required)\b"
+    r"|\b(?:prior |previous )?experience\s*\?\s*(?:not needed|not required|none needed|no need)\b"
+    r"|\bnice[- ]to[- ]have,?\s+not a (?:must|requirement)\b"
+)
 _NO_EXPERIENCE = re.compile(
     r"\bno (?:prior |previous |professional |relevant )?(?:[\w-]+ )?experience (?:is )?(?:necessary|needed|required)\b"
     r"|\bno experience necessary\b|\bno prior experience\b"
     r"|\bexperience\b[^.;]{0,40}\bnot (?:required|necessary|needed)\b"
     r"|\bwe (?:will )?provide (?:full )?training\b"
     # Phase 4D.2.2: "Training is provided.", "Previous experience is optional." (never removes stated required years).
-    r"|\btraining (?:is )?provided\b|\bexperience (?:is )?optional\b|\bzero (?:prior |previous )?experience\b",
+    r"|\btraining (?:is )?provided\b|\bexperience (?:is )?optional\b|\bzero (?:prior |previous )?experience\b"
+    r"|" + _NEGATED_EXPERIENCE + r"|\b(?:newcomers|beginners|career changers|people new to)\b[^.;]{0,40}\b(?:welcome|encouraged)\b",
     re.IGNORECASE,
 )
 # "No experience required" as the posting states it (an offer of training alone is not that statement).
 _NO_EXPERIENCE_STATED = re.compile(
     r"\bno (?:prior |previous |professional |relevant )?(?:[\w-]+ )?experience (?:is )?(?:necessary|needed|required)\b"
     r"|\bno experience necessary\b|\bno prior experience\b"
-    r"|\bexperience\b[^.;]{0,40}\bnot (?:required|necessary|needed)\b",
+    r"|\bexperience\b[^.;]{0,40}\bnot (?:required|necessary|needed)\b|" + _NEGATED_EXPERIENCE + r"",
     re.IGNORECASE,
 )
 _HELPS = re.compile(r"\b(?:helps|would help|will help)\b(?!\s+(?:you|our|the|us|them|customers|clients|students))", re.IGNORECASE)
@@ -538,7 +618,7 @@ def _years_value(token, unit):
 # Phase 4D.2.2 (G8): "Bachelor of ...", "MBA", "BS"/"MS" before "and" or "or", "a two-year degree"
 # (services/qualification_reader.py).
 _DEGREE_PATTERNS = qualification_reader.DEGREE_PATTERNS
-_LEVEL_ORDER = {"associate": 0, "bachelor": 1, "master": 2, "phd": 3}
+_LEVEL_ORDER = {"any": -1, "associate": 0, "bachelor": 1, "master": 2, "phd": 3}
 _DEGREE_NOT_REQUIRED = re.compile(
     r"\bno degree (?:is )?(?:required|needed|necessary)\b|\b(?:do|does) not require a degree\b|\bdegree (?:is )?not required\b",
     re.IGNORECASE,
@@ -549,7 +629,11 @@ _PURSUING = re.compile(
     r"\bstudents? graduating\b|\bworking toward\b|\bcurrently enrolled\b",
     re.IGNORECASE,
 )
-_COMPLETED = re.compile(r"\bcompleted\b|\byou hold\b|\bhold(?:s|ing)? an? \b|\bhave (?:earned|completed)\b", re.IGNORECASE)
+_COMPLETED = re.compile(r"\bcompleted\b|\byou hold\b|\bhold(?:s|ing)? an? \b|\bhave (?:earned|completed)\b"
+                        # Phase 4D.2.3 (R8)
+                        r"|\b(?:finished|earned|conferred)\b(?=[^.;]{0,30}\b(?:degree|bachelor|master|associate|doctorate|ph\.?d|b\.?s|b\.?a|m\.?s)\b)"
+                        r"|\b(?:degree|bachelor'?s|master'?s|associate'?s)\b[^.;]{0,40}\b(?:finished|earned|conferred|completed)\b"
+                        r"|\bhave graduated\b", re.IGNORECASE)
 _GPA = re.compile(
     r"\bGPA(?:\s+of)?\s*:?\s*(\d\.\d{1,2})|(\d\.\d{1,2})\s*\+?\s*(?:cumulative\s+)?GPA\b|"
     r"\bGPA[^.]{0,20}?(\d\.\d{1,2})",
@@ -561,15 +645,30 @@ _RETURNING = re.compile(
     re.IGNORECASE,
 )
 _MAJOR_END = re.compile(
-    r"[.;(]|\s+(?:with|preferred|required|is|are|from|by|plus|who|and return\w*|and a\b|and an\b)\b"
+    r"[.;(]|\s+(?:with|preferred|required|is|are|from|by|plus|who|and return\w*|and a\b|and an\b|"
+    # Phase 4D.2.3 (R6): the degree's field ends where the cumulative part starts.
+    r"as well as|along with|in addition to|combined with|coupled with|together with|alongside|on top of|and also|also|"
+    r"and either|and at least|and \w+ years?|candidates|applicants|people|analysts|professionals)\b"
     r"|,?\s+or (?:equivalent|comparable)\b|,\s*or\b",
     re.IGNORECASE,
 )
 
 
+_GENERIC_DEGREE_NOT_ASKED = re.compile(
+    r"\b(?:than|instead of|regardless of|rather than|in place of|in lieu of|no|not|without|n't|never|optional|unnecessary)\b",
+    re.IGNORECASE)
+_INVITATION = re.compile(r"\b(?:encouraged|welcome(?:d)?|invited|are urged)\b", re.IGNORECASE)
+_CAPITAL_MAJORS = re.compile(r"\b[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?\s+majors\b")
+_STUDYING_FOR = re.compile(r"\b(?:pursuing|working toward|working towards|enrolled in|currently studying|studying for)\b", re.IGNORECASE)
+_NO_FIELD = {"field", "fields", "discipline", "disciplines", "major", "majors", "area", "areas", "subject", "subjects",
+             "area of study", "field of study", "program", "programs", "study", "studies", "one"}
+
+
 def _majors(text):
     """["computer science", ...] from the text after "in"."""
-    match = re.match(r"\s*(?:degree|program)?\s*in\s+(.*)", text, re.IGNORECASE)
+    # Phase 4D.2.3 (R5): "degree holders in", "graduates in", "with a major in", "majoring in", "concentration in".
+    match = re.match(r"\s*(?:degree|program|holders?|graduates?|majors?|majoring|concentration|specialization|emphasis)?\s*"
+                     r"(?:with an? (?:major|concentration|specialization|emphasis)\s+)?in\s+(.*)", text, re.IGNORECASE)
     if not match:
         return []
     rest = match.group(1)
@@ -578,9 +677,12 @@ def _majors(text):
     majors = []
     for part in re.split(r",\s*|\s+or\s+|\s+and\s+", rest):
         part = part.strip().lower()
-        part = re.sub(r"^(?:a |an |any )", "", part)
+        # Phase 4D.2.3 (R5): "in any field", "any discipline" names no field; nor does a bare "field" or "major".
+        if re.match(r"any\b", part) or part in _NO_FIELD:
+            continue
+        part = re.sub(r"^(?:a |an )", "", part)
         part = re.sub(r"\s+fields?$", "", part)
-        if not part or "related" in part or "similar" in part or "equivalent" in part or len(part.split()) > 4:
+        if not part or part in _NO_FIELD or "related" in part or "similar" in part or "equivalent" in part or len(part.split()) > 4:
             continue
         if re.fullmatch(r"[a-z][a-z &-]*", part):
             majors.append(part)
@@ -910,6 +1012,8 @@ def _read_experience(posting, alternatives, conflicts, employment=()):
         # Phase 4D.2
         "level_source": None, "level_status": "not_stated", "level_kind": None, "preferred_min_years": None, "preferred_max_years": None,
         "no_experience_required": False, "not_applicant": [],
+        # Phase 4D.2.3 (R1): years stated without requirement or preference evidence (needs confirmation).
+        "unconfirmed_min_years": None,
     }
     # Phase 4D.2.2: the years that belong to a qualification statement (a path of an
     # alternative, or the years of an unclear or unresolved statement) are never
@@ -917,13 +1021,17 @@ def _read_experience(posting, alternatives, conflicts, employment=()):
     consumed = [span for group in alternatives for span in group.get("_consumed", ())]
     best = None  # (min, max, evidence)
     preferred_best = None
+    unconfirmed_best = None
+    question = ""
 
     for start, end, line in posting.sentences:
         sentence = posting.text[start:end]
         for clause_start, clause_end in _clauses(posting.text, start, end):
             clause = qualification_reader.normalise(posting.text[clause_start:clause_end])
             # Phase 4D.2.1: "A year of coordination experience helps" is a preference too (years only).
-            preferred = bool(_PREFERRED_CUE.search(clause) or _HELPS.search(clause)) or line.section == "preferred"
+            # Phase 4D.2.3 (R1): soft modality too ("We'd be thrilled if you had", "will stand out").
+            preferred = bool(_PREFERRED_CUE.search(clause) or _HELPS.search(clause) or _SOFT_CUE.search(clause)) \
+                or line.section == "preferred"
             if _INTERNSHIP_EXPERIENCE.search(clause):
                 result["internship_experience"] = "preferred" if preferred else "required"
                 result["evidence"].append(_ev(posting.text, clause_start, clause_end, line, "internship_experience"))
@@ -939,6 +1047,8 @@ def _read_experience(posting, alternatives, conflicts, employment=()):
                 low, high = item["low"], item["high"]
                 # Phase 4D.2: other people's experience and the organisation's history are not the applicant's.
                 owner = experience_reader.years_owner(clause, item["s"], item["e"])
+                if not owner and line.section in ("company", "benefits"):
+                    owner = "organisation"  # Phase 4D.2.3 (R3): years in "About us" are the organisation's
                 if owner:
                     result["not_applicant"].append({"years": low, "reason": owner,
                                                     "evidence": _ev(posting.text, clause_start, clause_end, line, "not_applicant_years")})
@@ -948,6 +1058,11 @@ def _read_experience(posting, alternatives, conflicts, employment=()):
                         result["optional"] = True
                     if preferred_best is None or low > preferred_best[0]:
                         preferred_best = (low, high, _ev(posting.text, clause_start, clause_end, line, "preferred_years"))
+                    continue
+                if not _years_required(clause, qualification_reader.normalise(sentence), line, item["s"]):
+                    # Phase 4D.2.3 (R1): no requirement evidence; the posting's words are kept and need confirmation.
+                    if unconfirmed_best is None or low > unconfirmed_best[0]:
+                        unconfirmed_best = (low, high, _ev(posting.text, clause_start, clause_end, line, "unconfirmed_years"))
                     continue
                 evidence = _ev(posting.text, clause_start, clause_end, line, "years_of_experience")
                 result["evidence"].append(evidence)
@@ -968,7 +1083,10 @@ def _read_experience(posting, alternatives, conflicts, employment=()):
                 area = match.group(3).strip().lower()
                 if value is not None and not posting.mentions_in(clause_start + match.start(3), clause_start + match.end(3)):
                     result["specific"][area] = value
-        if _NO_EXPERIENCE.search(sentence):
+        # Phase 4D.2.3 (R2): a question answered in the next sentence ("Prior experience? Not needed.").
+        asked = question + " " + sentence if question else sentence
+        question = sentence if sentence.rstrip().endswith("?") else ""
+        if _NO_EXPERIENCE.search(sentence) or (asked is not sentence and _NO_EXPERIENCE.search(asked)):
             if not (posting.mentions_in(start, end) and "experience" in sentence.lower() and not re.search(r"\bno\b", sentence, re.IGNORECASE)):
                 result["optional"] = True
                 result["evidence"].append(_ev(posting.text, start, end, line, "no_experience_needed"))
@@ -984,6 +1102,9 @@ def _read_experience(posting, alternatives, conflicts, employment=()):
     if preferred_best is not None:
         result["preferred_min_years"], result["preferred_max_years"] = preferred_best[0], preferred_best[1]
         result["evidence"].append(preferred_best[2])
+    if unconfirmed_best is not None and best is None and not result["optional"]:
+        result["unconfirmed_min_years"] = unconfirmed_best[0]
+        result["evidence"].append(unconfirmed_best[2])
 
     _read_level(posting, result, conflicts, employment)
 
@@ -1074,12 +1195,24 @@ def _read_education(posting, alternatives):
         for clause_start, clause_end in _clauses(posting.text, start, end):
             clause = posting.text[clause_start:clause_end]
             found = [(level, m) for level, pattern in _DEGREE_PATTERNS for m in [pattern.search(clause)] if m]
+            if not found and line.section not in ("benefits", "company", "responsibility"):
+                # Phase 4D.2.3 (rules 4d21.3, R5/R6): a degree with no level ("A degree in Finance as well as four
+                # years", "graduates in Mechanical Engineering", "Biology majors") is a requirement for any degree.
+                # Only a degree the posting asks for: one that names a field or that the applicant must be studying
+                # for, never a comparison or a negation ("matters more to us than a degree", "no degree needed").
+                level_any, match_any = qualification_reader.degree_in(clause)
+                if level_any == "any" and not _GENERIC_DEGREE_NOT_ASKED.search(clause):
+                    rest = re.sub(r"^(?:an?|the|any)\s+", "", clause[match_any.start():], flags=re.IGNORECASE)
+                    if _majors(rest) or _CAPITAL_MAJORS.search(clause) or _STUDYING_FOR.search(clause):
+                        found = [("any", match_any)]
             if not found:
                 continue
             level, match = min(found, key=lambda item: _LEVEL_ORDER[item[0]])
             if _EQUIVALENT.search(sentence):
                 required = "or_equivalent_experience"
-            elif _PREFERRED_CUE.search(clause) or line.section == "preferred":
+            elif _PREFERRED_CUE.search(clause) or line.section == "preferred" or _SOFT_CUE.search(clause) \
+                    or (level == "any" and _INVITATION.search(clause)):
+                # Phase 4D.2.3 (R1): soft wording, and an invitation to graduates of a field, is a preference.
                 required = "preferred"
             else:
                 required = True
@@ -1121,6 +1254,17 @@ def _read_education(posting, alternatives):
     else:
         status = None
     majors = _majors(posting.text[mention_end:clause_end])
+    mention = posting.text[clause_start:mention_end]
+    if not majors and re.search(r"\bmajors$", mention, re.IGNORECASE):
+        # Phase 4D.2.3 (R5): "Biology majors" names the field before the word.
+        words = re.search(r"((?:[A-Z][\w&-]*\s+){1,3})majors$", mention)
+        majors = [words.group(1).strip().lower()] if words else []
+    if not majors and re.search(r"(?-i:\b(?:B|M)[A-Z]?[a-z]{0,2}[A-Z]?\.?)$", mention.rstrip()):
+        # "BSc Chemistry", "MS Finance": a capitalised field right after the abbreviation.
+        words = re.match(r"\s+((?:[A-Z][a-z]+)(?:\s+(?:and\s+)?[A-Z][a-z]+){0,2})\b", posting.text[mention_end:clause_end])
+        if words and words.group(1).split()[0].lower() not in ("degree", "required", "preferred", "in", "from", "or", "and",
+                                                                "with", "plus", "program", "holders", "essential"):
+            majors = [words.group(1).lower()]
     if not majors:
         # "Master's degree or PhD in computer science": the field named
         # with the other level in the same clause.
@@ -1452,6 +1596,12 @@ def understand_posting(title, description, search_details=None, location=None, p
     for group in alternatives:
         del group["_span"]
         del group["_consumed"]
+        # Phase 4D.2.3 (R8): the posting asks for a completed degree; shown with the requirement everywhere.
+        if group.get("options") and any("degree" in option for option in group["options"]):
+            completed = bool((education or {}).get("status") == "completed"
+                             or _COMPLETED.search((group.get("evidence") or {}).get("quote") or ""))
+            if completed:
+                group["completed_required"] = True
 
     compensation, supplementary, not_pay = _read_compensation(posting, details, title)
 

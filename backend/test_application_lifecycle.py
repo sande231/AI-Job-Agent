@@ -23,7 +23,7 @@ import os
 import sqlite3
 import subprocess
 import sys
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, time, timedelta
 from pathlib import Path
 
 import pytest
@@ -41,9 +41,38 @@ from services.email_service import build_application_report
 
 BACKEND_DIR = Path(__file__).resolve().parent
 
-TODAY = date.today().strftime("%Y-%m-%d")
-YESTERDAY = (date.today() - timedelta(days=1)).strftime("%Y-%m-%d")
-TOMORROW = (date.today() + timedelta(days=1)).strftime("%Y-%m-%d")
+# Phase 4D.2.3: a fixed clock. TODAY, YESTERDAY and TOMORROW were taken from the real date when this module was
+# imported, and the app read the real date again during each test, so a run that crossed midnight compared dates a
+# day apart (the "today"/"future date" checks failed). The app's date (main.py and the lifecycle rules) now comes
+# from this one fixed day in every test here; the assertions are unchanged. The fixed day is deliberately not the
+# real one, so these tests can no longer depend on when they run.
+FIXED_TODAY = date(2026, 12, 15)
+TODAY = FIXED_TODAY.strftime("%Y-%m-%d")
+YESTERDAY = (FIXED_TODAY - timedelta(days=1)).strftime("%Y-%m-%d")
+TOMORROW = (FIXED_TODAY + timedelta(days=1)).strftime("%Y-%m-%d")
+
+
+class _FixedDate(date):
+    @classmethod
+    def today(cls):
+        return FIXED_TODAY
+
+
+class _FixedDateTime(datetime):
+    @classmethod
+    def now(cls, tz=None):
+        return datetime.combine(FIXED_TODAY, time(12, 0), tzinfo=tz)
+
+
+@pytest.fixture(autouse=True)
+def fixed_clock(monkeypatch):
+    """The fixed day for the app's date checks (main.py is imported first by the module-scoped fixture)."""
+    import services.application_lifecycle as lifecycle
+
+    monkeypatch.setattr(lifecycle, "date", _FixedDate)
+    monkeypatch.setattr(lifecycle, "datetime", _FixedDateTime)
+    if "main" in sys.modules:
+        monkeypatch.setattr(sys.modules["main"], "date", _FixedDate)
 
 
 # ---------------------------------------------------------

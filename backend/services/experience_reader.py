@@ -55,7 +55,7 @@ import re
 # - 4d21.2: Phase 4D.2.2. More framings of other people's and the
 #   organisation's years ("veterans with 15 years", "who average ten years",
 #   "50 years in business"); docs/PHASE4D22_QUALIFICATION_GENERALIZATION.md.
-RULES_VERSION = "4d21.2"
+RULES_VERSION = "4d21.3"
 
 LEVEL_NUMBER = {"intern": 0, "apprentice": 0, "new_grad": 1, "entry": 1, "junior": 1, "mid": 2, "senior": 3,
                 "staff": 4, "lead": 4, "manager": 5, "director": 5}
@@ -236,10 +236,14 @@ _ORGANISATION_SUBJECT = re.compile(
 # with. ("Developers with 5+ years of experience are encouraged to apply" has no such verb: the applicant.)
 # Phase 4D.2.2: also "work next to", "report to", "collaborate with", "partner with" and "learn from", a
 # determiner ("an experienced manager"), and "who bring", "bringing", "averaging".
+# Phase 4D.2.3 (rules 4d21.3, R3): any plural noun is a group of people here, never one naming the applicant.
+_APPLICANT_NOUNS = r"(?:candidates|applicants|individuals|graduates|hires|newcomers|beginners|students|you|yourselves|those|anyone|ones)"
+_ANY_GROUP = r"(?!" + _APPLICANT_NOUNS + r"\b)[a-z][\w-]*[a-rt-z]s"
 _PEOPLE_WITH = re.compile(
     r"\b(?:from|shadow|alongside|beside|by|among|join|under|next to|report(?:ing|s)? to|(?:work|working|collaborate|"
-    r"partner|paired|team up)\s+with)\s+(?:our\s+|the\s+|an?\s+|its\s+)?(?:[\w-]+\s+){0,2}?(?:" + _PERSON_ONE + r")"
-    r"\s+(?:(?:who|that)\s+(?:have|has|bring|brings|average)\s+|with\s+|bringing\s+|averaging\s+)"
+    r"partner|paired|team up)\s+with)\s+(?:our\s+|the\s+|an?\s+|its\s+)?(?:[\w-]+\s+){0,2}?(?:" + _PERSON_ONE + r"|"
+    + _ANY_GROUP + r")"
+    r"\s+(?:(?:who|that)\s+(?:have|has|bring|brings|average|(?:came|come|arrived|joined)\s+with)\s+|with\s+|bringing\s+|averaging\s+)"
     r"(?:over\s+|more than\s+|nearly\s+|almost\s+|a combined\s+|an average of\s+)?$", _I)
 # Phase 4D.2.1: "Mentors with 8 years of experience will guide you": people
 # with years who do something for the applicant.
@@ -253,6 +257,28 @@ _HISTORY_AFTER = re.compile(
     # Phase 4D.2.2: "With 50 years in business", "40 years of service".
     r"|^\s*'?\s*(?:in business|of (?:service|operation)|in operation|of serving)\b", _I)
 _COMBINED_AFTER = re.compile(r"^\s*(?:of\s+)?combined\b", _I)
+# Phase 4D.2.3 (R3): a group subject with any plural noun ("Our drivers average 11 years", "Several of our engineers
+# have spent 20 years"), a bare plural subject that cannot be the applicant ("Supervisors here average nine years",
+# "Members of the team each have"), one person before the applicant ("Our last coordinator came to us with six
+# years"), tenure with the organisation ("nine years of tenure", "11 years with the company") and the
+# organisation's service ("Trusted by local farmers for 80 years").
+_GROUP_VERB = r"(?:have|has|had|bring|brings|brought|hold|holds|average|averages|averaged|spent|spend|boast|boasts|share|combine)"
+_GROUP_SUBJECT = re.compile(
+    r"\b(?:our|the|their|its|these|(?:several|many|most|some|all|each|both) of (?:our|the|its|their))\s+(?:[\w&-]+\s+){0,2}?"
+    + _ANY_GROUP + r"\b(?:\s+(?:here|today|currently|typically|usually|already|now|each|all|both|collectively|together))*"
+    r"(?:\s*,)?\s+(?:who\s+|that\s+)?" + _GROUP_VERB + r"\b(?P<tail>[^.;]*)$", _I)
+_BARE_GROUP_SUBJECT = re.compile(
+    r"^\W*" + _ANY_GROUP + r"\b(?:\s+of\s+(?:the|our)\s+[\w-]+)?"
+    r"(?:(?:\s+(?:here|today|currently|typically|usually|each|all|both|collectively|on (?:our|the) team|at \w+))+\s+" + _GROUP_VERB +
+    r"|\s+of\s+(?:the|our)\s+[\w-]+\s+" + _GROUP_VERB + r"|\s+(?:average|averages|averaged|boast|boasts))\b(?P<tail>[^.;]*)$", _I)
+_ONE_BEFORE = re.compile(
+    r"\b(?:our|the|their|his|her|a)\s+(?:[\w-]+\s+){0,2}?[a-z][\w-]*\s+(?:came|joined|arrived|started)"
+    r"(?:\s+(?:to|with)\s+us|\s+here)?\s+with\s+(?:over\s+|more than\s+|nearly\s+|almost\s+)?$", _I)
+_TENURE_AFTER = re.compile(
+    r"^\s*'?\s*(?:of\s+)?tenure\b|^\s*(?:with|at)\s+(?:the|our)\s+(?:company|firm|organi[sz]ation|business|practice)\b", _I)
+_SERVICE_BEFORE = re.compile(
+    r"\b(?:trusted|relied on|serving|served|supplying|supplied|operating|operated|helping|helped)\b[^.;]{0,60}?"
+    r"\bfor\s+(?:over\s+|more than\s+|nearly\s+|almost\s+|the (?:past|last)\s+)?$", _I)
 _AGO = re.compile(r"^\s*ago\b", _I)
 _APPLICANT = re.compile(r"\b(?:you|applicants?|candidates?|requires?|required|must|minimum|at least|needs?)\b", _I)
 
@@ -269,6 +295,14 @@ def years_owner(clause, start, end):
         return "organisation"
     if _COMBINED_AFTER.match(after):
         return "other_people"
+    if _SERVICE_BEFORE.search(before):
+        return "organisation"
+    if _ONE_BEFORE.search(before) or (_TENURE_AFTER.match(after) and not _APPLICANT.search(before)):
+        return "other_people"
+    for pattern in (_GROUP_SUBJECT, _BARE_GROUP_SUBJECT):
+        match = pattern.search(before)
+        if match and not _APPLICANT.search(match.group("tail")):
+            return "other_people"
     for pattern, reason in ((_ORGANISATION_SUBJECT, "organisation"), (_OTHER_SUBJECT, "other_people")):
         match = pattern.search(before)
         if match and not _APPLICANT.search(match.group("tail")):

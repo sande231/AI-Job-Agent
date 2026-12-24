@@ -249,6 +249,19 @@ def build_request(candidate, match, built_job, job):
         "requirements": [{"id": rid, "class": r["class"], "text": r["text"],
                           "this_app_result": OUTCOME_WORDS[r["outcome"]]} for rid, r in requirements.items()],
     }
+    # Phase 4D.2.3: the education and experience requirements in the words every screen shows them ("Education or
+    # experience", "Completed bachelor's degree in IT or 1 year of experience.") with this app's result, so advice
+    # never restates them differently.
+    qualifications = []
+    for item in match.get("education") or []:
+        if item.get("topic") == "degree" and item.get("text"):
+            qualifications.append({"requirement": item.get("requirement") or "",
+                                   "this_app_result": item.get("outcome_text") or item["text"]})
+    experience = match.get("experience") or {}
+    if experience.get("text") and (experience.get("status") not in (None, "not_stated") or experience.get("unconfirmed")):
+        qualifications.append({"requirement": "Experience", "this_app_result": experience["text"]})
+    if qualifications:
+        payload_job["qualifications"] = qualifications
     payload_candidate = {"facts": [{"id": fid, **{k: v for k, v in f.items() if k != "strength"}}
                                    for fid, f in facts.items()]}
     payload = {"job": payload_job, "candidate": payload_candidate,

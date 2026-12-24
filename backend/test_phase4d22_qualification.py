@@ -41,7 +41,8 @@ def paths(reading):
 
 
 def test_versions():
-    assert RULES_VERSION == experience_reader.RULES_VERSION == job_matching.MATCHING_RULES_VERSION == "4d21.2"
+    # Phase 4D.2.3 (changed assertion): was "4d21.2"; rules 4d21.3 (qualification accuracy finalization).
+    assert RULES_VERSION == experience_reader.RULES_VERSION == job_matching.MATCHING_RULES_VERSION == "4d21.3"
 
 
 # ---------------------------------------------------------------- the owner's examples (brief sections 5 to 8)
@@ -121,9 +122,14 @@ def test_mixed_ownership():
 
 
 def test_the_applicant_keeps_years_asked_of_them():
-    for text in ("Developers with 5+ years of experience are encouraged to apply.", "Join our team with 3+ years of experience in sales.",
-                 "We are looking to hire engineers with 3 years of experience."):
-        assert read(text)["experience"]["min_years"] in (3, 5), text
+    assert read("We are looking to hire engineers with 3 years of experience.")["experience"]["min_years"] == 3
+    # Phase 4D.2.3 (changed assertion): was min_years 5 and 3 for the two invitations below; under R1 (rules 4d21.3) an
+    # invitation is neither a requirement nor a preference: the years stay the applicant's (never another person's),
+    # shown as needing confirmation, never required years or a gap.
+    for text, years in (("Developers with 5+ years of experience are encouraged to apply.", 5),
+                        ("Join our team with 3+ years of experience in sales.", 3)):
+        exp = read(text)["experience"]
+        assert exp["min_years"] is None and exp["unconfirmed_min_years"] == years, text
 
 
 # ---------------------------------------------------------------- structures

@@ -77,7 +77,12 @@ def test_the_results_file_is_this_readers_result():
     phase4d21 = phase4d_salary.RESULTS.parent / "phase4d21_current" / "phase4d_salary.json"
     assert hashlib.sha256(phase4d21.read_bytes()).hexdigest() == \
         "6ba962e05a52838789ab2925c20ad3ab7d4ae2be9e08d4501ca4e04b09cb10b9"
-    saved = json.loads((phase4d_salary.RESULTS.parent / "phase4d22_current" / "phase4d_salary.json")
+    # Phase 4D.2.3 (changed assertion): the Phase 4D.2.2 record (rules 4d21.2) is kept byte for byte and
+    # reproduces with that version (commit af499b9); the 4d21.3 results are recorded apart, with every
+    # difference, in results/phase4d23_current/ (evaluation/phase4d23_history.py).
+    assert hashlib.sha256((phase4d_salary.RESULTS.parent / "phase4d22_current" / "phase4d_salary.json").read_bytes()).hexdigest() == \
+        "7a10b8be901f12f8c2c499559f2be33e8ed9b6f5fe8017edf97b417f547c9da6"
+    saved = json.loads((phase4d_salary.RESULTS.parent / "phase4d23_current" / "phase4d_salary.json")
                        .read_text(encoding="utf-8"))
     assert {key: value for key, value in json.loads(phase4d21.read_text(encoding="utf-8")).items() if key != "reader"} == \
         {key: value for key, value in saved.items() if key != "reader"}

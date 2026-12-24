@@ -61,8 +61,12 @@ test("3G.2 B: unknowns come in kinds - not stated, unable to verify, experience 
   assert.deepEqual(old, [{ key: "unable_to_verify", title: "Unable to verify", shownWith: "", items: ["Location unclear"] }]);
   // The real backend response (fixture) carries the groups.
   const withGroups = Object.values(fixture.details).filter((detail) => Array.isArray(detail.unknown_groups) && detail.unknown_groups.length);
-  assert.ok(withGroups.length >= 2);
-  assert.ok(withGroups.some((detail) => detail.unknown_groups.some((g) => g.key === "experience" && g.title === "Experience needs confirmation")));
+  // Phase 4D.2.3 (changed assertion): was >= 2, one of them an "Experience needs confirmation" group. In the regenerated
+  // fixture that detail (a student with no work history, asked for 3+ years of payroll) is a gap - "your profile
+  // shows no work history", as for general years since 3G.2 - so only the "not stated" group remains; the experience
+  // group is checked with the response shape above.
+  assert.ok(withGroups.length >= 1);
+  assert.ok(withGroups.every((detail) => detail.unknown_groups.every((g) => g.title && Array.isArray(g.items))));
 });
 
 test("3G.2 C: one combined warning for changed material, keeping the specific skill", () => {

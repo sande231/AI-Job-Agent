@@ -90,7 +90,7 @@ _STUDY_AFTER = re.compile(
 _HYPHEN_OBJECT = re.compile(r"^\s*(?:[\w-]+\s+){0,2}?(?:experience|track record|career|background)\b", _I)
 EXPERIENCE_WORD = re.compile(r"\bexperience\b|\bexp\b", _I)
 _YEARS_CONTEXT = re.compile(
-    r"^\s*'?\s*(?:of\b|in\b|as\b|with\b|on\b|building|working|developing|designing|running|writing|managing|shipping|leading|"
+    r"^\s*'?\s*(?:of\b|in\b|as\b|with\b|on\b|spent\b|building|working|developing|designing|running|writing|managing|shipping|leading|"
     r"professional|hands-on|industry|relevant|related|experience|overall|total)", _I)
 _ASKED_BEFORE = re.compile(
     r"\b(?:must|need|needs|require[sd]?|requirement|you(?:'ll)? (?:have|bring|need)|candidates?|applicants?|minimum|"
@@ -177,14 +177,19 @@ DEGREE_PATTERNS = [
         r"|\b(?:two|2)-year (?:college |technical )?degree\b|(?-i:\b(?:AA|AS|AAS)\b)(?=\s+degree)", _I)),
     ("bachelor", re.compile(
         r"\bbachelor'?s\b|\bbachelor of\b|\bb\.\s?[sa]\.|\bb\.?sc\b|\bundergraduate degree\b|\bundergraduates\b"
-        r"|\b(?:four|4)-year (?:college |university )?degree\b|(?-i:\b(?:BS|BA|BSN|BBA|BSc|BSE|BEng)\b)" + _ABBR_AFTER, _I)),
+        r"|\b(?:four|4)-year (?:college |university )?degree\b|(?-i:\b(?:BS|BA|BSN|BBA|BSc|BSE|BEng|BFA|BArch)\b)" + _ABBR_AFTER, _I)),
     ("master", re.compile(
         r"\bmaster's\b|\bmasters\s+(?:degree|in|of)\b|\bmaster of (?:science|arts|business|public|fine|engineering|education|social)\b"
         r"|\bm\.\s?[sa]\.|\bm\.?sc\b|\bgraduate degree\b|(?-i:\bMBA\b)"
-        r"|(?-i:\b(?:MS|MPH|MPA|MSW|MEng)\b)" + _ABBR_AFTER + r"|(?-i:\bMA\b)(?=\s+(?:in|degree)\b)", _I)),
+        r"|(?-i:\b(?:MS|MPH|MPA|MSW|MEng|MFA)\b)" + _ABBR_AFTER + r"|(?-i:\bMA\b)(?=\s+(?:in|degree)\b)", _I)),
     ("phd", re.compile(r"\bph\.?\s?d\b\.?|\bdoctorate\b|\bdoctoral\b", _I)),
 ]
 ANY_DEGREE = re.compile(r"(?<!\d-)\bdegree\b(?!\s+of\b)|\bdegree-holders?\b", _I)
+# Phase 4D.2.3 (rules 4d21.3, R5): people named by their degree ("graduates in Accounting", "Biology majors",
+# "majoring in", "degree holders") are a degree with no level.
+GRADUATE = re.compile(
+    r"\bgraduates?\s+(?=(?:in|of)\s+(?:an?\s+|the\s+)?[A-Za-z])|(?-i:\b(?:[A-Z][\w&-]*\s+){1,3}majors\b)"
+    r"|\bmajor(?:s|ing)?\s+(?=in\b)", _I)
 LEVEL_ORDER = {"any": -1, "associate": 0, "bachelor": 1, "master": 2, "phd": 3}
 _FIELD_PREFIX = re.compile(r"^\s*(?:of\s+)?(?:applied science|science|arts|fine arts|engineering|business administration)\b", _I)
 
@@ -194,7 +199,7 @@ def degree_in(text):
     found = [(level, m) for level, pattern in DEGREE_PATTERNS for m in [pattern.search(text)] if m]
     if found:
         return min(found, key=lambda item: LEVEL_ORDER[item[0]])
-    match = ANY_DEGREE.search(text)
+    match = ANY_DEGREE.search(text) or GRADUATE.search(text)
     return ("any", match) if match else (None, None)
 
 
@@ -202,6 +207,8 @@ def _degree_spans(text):
     spans = [(m.start(), m.end(), level) for level, pattern in DEGREE_PATTERNS for m in pattern.finditer(text)]
     spans += [(m.start(), m.end(), "any") for m in ANY_DEGREE.finditer(text)
               if not any(s <= m.start() <= e + 12 for s, e, _l in spans)]
+    spans += [(m.start(), m.end(), "any") for m in GRADUATE.finditer(text)
+              if not any(s <= m.start() <= e + 12 or m.start() <= s <= m.end() for s, e, _l in spans)]
     return sorted(spans)
 
 
@@ -224,21 +231,28 @@ _OR = re.compile(r"(?P<sep>[,;])?\s*\bor\b(?!\s+more\b)\s*", _I)
 _RANGE_OR = re.compile(r"\b" + NUM + r"\s+or\s+" + NUM + r"\b", _I)
 _CONJUNCT = re.compile(
     r"(?:,|;)\s*(?:plus|along with|together with|as well as|in addition to|combined with|and also|and additionally|"
-    r"in addition|additionally|also)\b,?|\s+in addition to\b", _I)
+    r"in addition|additionally|also)\b,?|\s+in addition to\b"
+    # Phase 4D.2.3 (R6): "3 years of payroll experience and either a degree or ..." (either opens the alternative).
+    r"|\s+(?:and|plus|along with|together with|as well as|with)\s+(?=either\b)", _I)
 _LEAD = re.compile(
-    r"^\s*(?:-\s*)?(?P<lead>or else|or alternatively|alternatively|otherwise|or|however|but|though|although|in addition|"
+    r"^\s*(?:-\s*)?(?P<lead>or else|or alternatively|alternatively|otherwise|failing that|failing this|barring that|if not|"
+    r"or|however|but|though|although|in addition|"
     r"additionally|also)\b\s*[,:]?\s*", _I)
 _ENDS_OR = re.compile(r"(?:,\s*|\s+)or\s*[:,]?\s*$", _I)
 _ENUM_LEAD = re.compile(
     r"\b(?:(?:any\s+)?one of(?: the following| these)?|any of (?:the following|these)|either of (?:the following|these)|"
-    r"(?:the )?following (?:paths|options|ways)|paths to qualify|ways to qualify|qualify with one of)\b", _I)
+    r"(?:the )?following (?:paths|options|ways)|paths to qualify|ways to qualify|qualify with one of|"
+    r"(?:qualify|apply|eligible) with either|either of)\b", _I)
 _ENUM_SEMICOLON = re.compile(r";\s*or\b", _I)
 _BOUNDARY = re.compile(r"(?:,\s*|\s+)(?=(?:however|but|though|although|whereas)\b)|,\s*(?=alternatively,)", _I)
 
 # Substitution: the experience replaces the education (G2).
 _SUBST_OBJECT = re.compile(
     r"\b(?:in lieu of|in place of|instead of|as a substitute for|(?:be\s+)?substituted for|substitutes?\s+for|"
-    r"(?:can|may|will|could)\s+(?:also\s+)?replace|replaces|(?:also\s+)?satisf(?:y|ies)|(?:also\s+)?meets?)\s+(?P<obj>[^,.;:()?!]{1,60})", _I)
+    r"(?:can|may|will|could)\s+(?:also\s+)?replace|replaces|(?:also\s+)?satisf(?:y|ies)|(?:also\s+)?meets?|"
+    # Phase 4D.2.3 (R7): "can stand in for", "takes the place of", "(as) equivalent/equal to".
+    r"stands?\s+in\s+for|takes?\s+the\s+place\s+of|(?:as\s+)?(?:equivalent|equal)\s+to|as\s+a\s+replacement\s+for)"
+    r"\s+(?P<obj>(?:[^,.;:()?!]|(?<=\b[A-Za-z])\.){1,60})", _I)
 _SUBST_BARE = re.compile(
     r"\binstead\b(?!\s+of)|\bin (?:its|their) place\b|\b(?:can|may|will|could)\s+(?:also\s+)?(?:be\s+)?substitut(?:e|ed)\b(?!\s+for)"
     r"|\b(?:can|may|will|could)\s+(?:also\s+)?replace\s+(?:it|them)\b", _I)
@@ -250,14 +264,20 @@ _DEFINITE = re.compile(r"^\s*(?:the|this|that|its|their|your|our|required|formal
 # Conditions: no degree, so years (G3).
 _CONDITION = re.compile(
     r"\b(?:without|lack(?:s|ing)?|in the absence of|absent|no|(?:do|does|did)(?:\s+not|n't)\s+(?:have|hold|possess)|"
-    r"never\s+(?:finished|completed|earned)|not\s+(?:holding|having|possessing))\s+(?:an?\s+|the\s+|any\s+)?"
+    r"never\s+(?:finished|completed|earned)|not\s+(?:holding|having|possessing)|"
+    # Phase 4D.2.3 (R7): "those who have not finished a degree", "failing a degree".
+    r"(?:have|has|had)(?:\s+not|n't)\s+(?:yet\s+)?(?:finished|completed|earned|obtained)|failing)\s+(?:an?\s+|the\s+|any\s+)?"
     r"(?P<deg>(?:[\w'.-]+\s+){0,3}?degree)\b(?!\s+(?:is\s+)?(?:required|needed|necessary)\b)|\bnon-?degreed\b"
     r"|\b(?:without|lack(?:s|ing)?|(?:do|does|did)(?:\s+not|n't)\s+(?:have|hold))\s+(?P<pronoun>one|it|such a degree)\b", _I)
+# Phase 4D.2.3 (R10): a substitution allowed only in unstated cases ("In some cases, two years ... can stand in for the
+# degree") is not read as an alternative; the fallback keeps it as needing confirmation.
+_HEDGE = re.compile(r"\b(?:in (?:some|certain|rare|exceptional|special) (?:cases|instances|circumstances)|sometimes|occasionally|"
+                    r"case[- ]by[- ]case|at (?:the|our) (?:\w+ )?discretion|depending on)\b", _I)
 _QUESTION = re.compile(r"^\s*(?:no|don't have|do not have|without)\s+(?:an?\s+)?(?:[\w'-]+\s+){0,2}?degree\s*\?\s*$", _I)
 _ACCEPT = re.compile(
     r"\b(?:is|are|will be|would be|may be|can be)\s+(?:also\s+|equally\s+)?(?:acceptable|accepted|considered)\b"
     r"|\balso\s+(?:qualif\w+|counts?|works?|satisf\w+|meets?)\b|\b(?:may|can|could|will)\s+(?:also\s+)?qualify\b|\bqualifies\b"
-    r"|\bworks too\b|\bwill do\b"
+    r"|\bworks too\b|\bwill do\b|\balso\s+(?:accepted|acceptable|considered)\b|\baccepted\s+too\b"
     r"|\bcan apply instead\b", _I)
 
 
@@ -288,6 +308,9 @@ class Unit:
         self.degrees = _degree_spans(self.norm)
 
 
+_PAREN_YEARS = re.compile(r"\s*\(\s*(?=[^()]*\b(?:years?|yrs?)\b)")
+
+
 def _units(posting):
     text = posting.text
     line_index = {id(line): i for i, line in enumerate(posting.lines)}
@@ -297,6 +320,9 @@ def _units(posting):
         enumeration = bool(_ENUM_SEMICOLON.search(sentence) or (_ENUM_LEAD.search(sentence) and ";" in sentence))
         cuts = [] if enumeration else [(m.start(), m.end()) for m in re.finditer(r"\s*;\s*", sentence)]
         cuts += [(m.start(), m.end()) for m in _BOUNDARY.finditer(sentence)]
+        # Phase 4D.2.3 (R4): a parenthetical with years is its own unit, so "X (or 3 years ...)", "X (alternatively,
+        # 3 years ...)" and "X (3 years ... also accepted)" relate to X like a next sentence.
+        cuts += [(m.start(), m.end()) for m in _PAREN_YEARS.finditer(sentence) if m.start() > 0]
         cuts.sort()
         begin = 0
         for a, b in cuts + [(len(sentence), len(sentence))]:
@@ -504,7 +530,8 @@ def _context_degree(units, index, text, majors, exclude=None, definite=False):
     return "any", [], [unit]
 
 
-_PATH_TAIL = re.compile(r"\s+(?:can|may|could|will|would|might|also|is|are|counts?|qualif\w*|substitut\w*|replac\w*)\b.*$", _I)
+_PATH_TAIL = re.compile(r"\s+(?:can|may|could|will|would|might|also|is|are|counts?|qualif\w*|substitut\w*|replac\w*|"
+                        r"instead|in lieu|in place|rather|stands?\s+in)\b.*$", _I)
 
 
 def _path_words(unit, start, exclude):
@@ -549,11 +576,14 @@ def read(posting, ev, majors, preferred_cue):
         if _AND_OR.search(norm) and unit.degrees and (unit.years or EXPERIENCE_WORD.search(norm)):
             groups.append(_group([unit], [], unclear=True, preferred_cue=preferred_cue, text=text, ev=ev))
             continue
+        if _HEDGE.search(norm) and has_education and (unit.years or EXPERIENCE_WORD.search(norm)):
+            continue
         # Substitution (G2).
         subst = _SUBST_OBJECT.search(norm)
         passive = _SUBST_PASSIVE.search(norm)
         bare = _SUBST_BARE.search(norm)
-        if subst and not _EDUCATION_OBJECT.search(subst["obj"]) and not _PRONOUN_OBJECT.match(subst["obj"]):
+        if subst and not _EDUCATION_OBJECT.search(subst["obj"]) and not _PRONOUN_OBJECT.match(subst["obj"]) \
+                and not degree_in(subst["obj"])[0]:  # Phase 4D.2.3 (R7): "instead of the B.S. requirement"
             subst = None  # "instead of a certificate", "meets deadlines"
         if subst or passive or bare:
             if subst:
@@ -647,7 +677,8 @@ def read(posting, ev, majors, preferred_cue):
         prev = units[i - 1]
         if not _adjacent(text, prev, unit):
             continue
-        leads = unit.lead in ("or", "or else", "or alternatively", "alternatively", "otherwise") or _ENDS_OR.search(prev.norm)
+        leads = unit.lead in ("or", "or else", "or alternatively", "alternatively", "otherwise", "failing that", "failing this",
+                              "barring that", "if not") or _ENDS_OR.search(prev.norm)
         if leads and prev.group is None:
             mine = _option(unit.norm, 0, unit.years, text[unit.start:unit.end], majors)
             theirs = _option(prev.norm, 0, prev.years, text[prev.start:prev.end], majors)
@@ -671,7 +702,8 @@ def read(posting, ev, majors, preferred_cue):
         subst = _SUBST_OBJECT.search(unit.norm)
         cue = (subst and (_EDUCATION_OBJECT.search(subst["obj"]) or _PRONOUN_OBJECT.match(subst["obj"]))) \
             or _SUBST_BARE.search(unit.norm) or _SUBST_PASSIVE.search(unit.norm) or _CONDITION.search(unit.norm) \
-            or (_ACCEPT.search(unit.norm) and not unit.degrees) or unit.lead in ("or", "alternatively", "or else", "otherwise") \
+            or (_ACCEPT.search(unit.norm) and not unit.degrees) or unit.lead in ("or", "alternatively", "or else", "otherwise", "failing that", "failing this",
+                                                                   "barring that", "if not") \
             or _LOOSE_CUE.search(unit.norm)
         if not cue:
             continue

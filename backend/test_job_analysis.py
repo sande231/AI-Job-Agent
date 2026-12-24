@@ -469,7 +469,8 @@ def test_sample_discovery_saves_every_new_job_without_ai(client, monkeypatch):
         # Phase 4D.2.1 (changed assertion): was "4d2.1"; 4d21.1 meets a degree-or-experience alternative through either path.
         # Phase 4D.2.2 (changed assertion): was "4d21.1"; matching rules 4d21.2 (one explanation for a
         # degree-or-experience requirement, the completed-degree rule M1, unresolved statements need confirmation).
-        assert job["local_match"]["rules_version"] == "4d21.2"
+        # Phase 4D.2.3 (changed assertion): was "4d21.2"; rules 4d21.3 (qualification accuracy finalization).
+        assert job["local_match"]["rules_version"] == "4d21.3"
 
 
 # ---------------------------------------------------------
