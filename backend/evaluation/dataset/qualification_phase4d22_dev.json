@@ -1,0 +1,2886 @@
+{
+ "labels_version": "4d22.1",
+ "split": "dev",
+ "policy": "ground_truth/phase4d22_qualification_policy.md",
+ "cases": [
+  {
+   "id": "DV001",
+   "area": "dev",
+   "title": "Network Technician",
+   "description": "Overview: the team builds tools for local clients.\nAssociate degree in Networking or 2 years of network support experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "or"
+   ]
+  },
+  {
+   "id": "DV002",
+   "area": "dev",
+   "title": "Logistics Coordinator",
+   "description": "Overview: the team builds tools for local clients.\nA university degree, or 4 years of professional experience in logistics.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "generic_degree",
+    "or"
+   ]
+  },
+  {
+   "id": "DV003",
+   "area": "dev",
+   "title": "Financial Analyst",
+   "description": "Overview: the team builds tools for local clients.\nBachelor's in Finance or five years of financial analysis experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "or"
+   ]
+  },
+  {
+   "id": "DV004",
+   "area": "dev",
+   "title": "Construction Estimator",
+   "description": "Overview: the team builds tools for local clients.\nSix years of hands-on carpentry work or a two-year degree in construction technology.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "years": 6
+      }
+     ],
+     [
+      {
+       "degree": "associate"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "or",
+    "two_year_degree",
+    "years_first"
+   ]
+  },
+  {
+   "id": "DV005",
+   "area": "dev",
+   "title": "Data Scientist",
+   "description": "Overview: the team builds tools for local clients.\nMS in Data Science or 4+ years of analytics experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "abbreviation",
+    "alternative",
+    "or"
+   ]
+  },
+  {
+   "id": "DV006",
+   "area": "dev",
+   "title": "Research Chemist",
+   "description": "Overview: the team builds tools for local clients.\nPhD in Chemistry or 8 years of laboratory research experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "phd"
+      }
+     ],
+     [
+      {
+       "years": 8
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "or"
+   ]
+  },
+  {
+   "id": "DV007",
+   "area": "dev",
+   "title": "Clinical Coordinator",
+   "description": "Overview: the team builds tools for local clients.\nEither a bachelor's degree in Nursing or three years of clinical experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "either"
+   ]
+  },
+  {
+   "id": "DV008",
+   "area": "dev",
+   "title": "Office Administrator",
+   "description": "Overview: the team builds tools for local clients.\nYou need either a college degree or two years of office experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "either"
+   ]
+  },
+  {
+   "id": "DV009",
+   "area": "dev",
+   "title": "Store Supervisor",
+   "description": "Overview: the team builds tools for local clients.\nEither an associate degree plus one year of experience or three years of experience in retail.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      },
+      {
+       "years": 1
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "combined_path",
+    "either"
+   ]
+  },
+  {
+   "id": "DV010",
+   "area": "dev",
+   "title": "Research Economist",
+   "description": "Overview: the team builds tools for local clients.\nA master's degree in Economics. Alternatively, a bachelor's degree with three years of economic research.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      }
+     ],
+     [
+      {
+       "degree": "bachelor"
+      },
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "adjacent_sentences",
+    "alternative",
+    "alternatively",
+    "combined_path"
+   ]
+  },
+  {
+   "id": "DV011",
+   "area": "dev",
+   "title": "Compliance Analyst",
+   "description": "Overview: the team builds tools for local clients.\nBachelor's degree required; alternatively, four years of equivalent experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "alternatively",
+    "clause"
+   ]
+  },
+  {
+   "id": "DV012",
+   "area": "dev",
+   "title": "Senior Scientist",
+   "description": "Overview: the team builds tools for local clients.\nA doctoral degree, or alternatively a master's degree with five years of industry experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "phd"
+      }
+     ],
+     [
+      {
+       "degree": "master"
+      },
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "alternatively",
+    "combined_path"
+   ]
+  },
+  {
+   "id": "DV013",
+   "area": "dev",
+   "title": "Program Assistant",
+   "description": "Overview: the team builds tools for local clients.\nFour years of relevant experience will be considered in lieu of a degree.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "in_lieu",
+    "substitution"
+   ]
+  },
+  {
+   "id": "DV014",
+   "area": "dev",
+   "title": "Paralegal",
+   "description": "Overview: the team builds tools for local clients.\nInstead of a degree, applicants may offer three years of paralegal experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "instead",
+    "substitution"
+   ]
+  },
+  {
+   "id": "DV015",
+   "area": "dev",
+   "title": "Warehouse Lead",
+   "description": "Overview: the team builds tools for local clients.\nTwo years of warehouse supervision in place of the associate degree.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "in_place",
+    "substitution"
+   ]
+  },
+  {
+   "id": "DV016",
+   "area": "dev",
+   "title": "Staff Accountant",
+   "description": "Overview: the team builds tools for local clients.\nBachelor's degree in Accounting.\nFive years of accounting experience may be accepted instead.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "adjacent_sentences",
+    "alternative",
+    "substitution"
+   ]
+  },
+  {
+   "id": "DV017",
+   "area": "dev",
+   "title": "Case Worker",
+   "description": "Overview: the team builds tools for local clients.\nRelevant work experience of 3 years can be used in place of a degree.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "in_place",
+    "substitution"
+   ]
+  },
+  {
+   "id": "DV018",
+   "area": "dev",
+   "title": "Business Analyst",
+   "description": "Overview: the team builds tools for local clients.\nThree years of experience may substitute for the bachelor's degree.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "substitution"
+   ]
+  },
+  {
+   "id": "DV019",
+   "area": "dev",
+   "title": "Systems Technician",
+   "description": "Overview: the team builds tools for local clients.\nAn associate degree is required.\nTwo years of IT experience may be substituted for the degree.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "adjacent_sentences",
+    "alternative",
+    "passive",
+    "substitution"
+   ]
+  },
+  {
+   "id": "DV020",
+   "area": "dev",
+   "title": "Training Specialist",
+   "description": "Overview: the team builds tools for local clients.\nProfessional experience of four years may substitute for formal education.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "substitution"
+   ]
+  },
+  {
+   "id": "DV021",
+   "area": "dev",
+   "title": "Marketing Specialist",
+   "description": "Overview: the team builds tools for local clients.\nA degree in Marketing is preferred; 3 years of marketing experience can substitute.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "bare_substitute",
+    "substitution"
+   ]
+  },
+  {
+   "id": "DV022",
+   "area": "dev",
+   "title": "Policy Advisor",
+   "description": "Overview: the team builds tools for local clients.\nFive years of progressive experience may be substituted for the master's degree.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "passive",
+    "substitution"
+   ]
+  },
+  {
+   "id": "DV023",
+   "area": "dev",
+   "title": "Field Technician",
+   "description": "Overview: the team builds tools for local clients.\nTwo years of hands-on experience can replace the associate degree.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "replace"
+   ]
+  },
+  {
+   "id": "DV024",
+   "area": "dev",
+   "title": "Purchasing Agent",
+   "description": "Overview: the team builds tools for local clients.\nThe degree requirement may be satisfied by four years of related work experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "satisfy"
+   ]
+  },
+  {
+   "id": "DV025",
+   "area": "dev",
+   "title": "Support Engineer",
+   "description": "Overview: the team builds tools for local clients.\nCandidates with three years of support experience may also qualify without a degree.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "condition",
+    "qualify"
+   ]
+  },
+  {
+   "id": "DV026",
+   "area": "dev",
+   "title": "Lab Technician",
+   "description": "Overview: the team builds tools for local clients.\nBachelor's degree in Biology.\nEquivalent laboratory experience of four years will also satisfy this requirement.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "adjacent_sentences",
+    "alternative",
+    "satisfy"
+   ]
+  },
+  {
+   "id": "DV027",
+   "area": "dev",
+   "title": "Tutor",
+   "description": "Overview: the team builds tools for local clients.\nThree years of tutoring experience may replace the teaching degree.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "replace"
+   ]
+  },
+  {
+   "id": "DV028",
+   "area": "dev",
+   "title": "Plant Engineer",
+   "description": "Overview: the team builds tools for local clients.\nApplicants without a bachelor's degree must have six years of relevant experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 6
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "condition"
+   ]
+  },
+  {
+   "id": "DV029",
+   "area": "dev",
+   "title": "Service Representative",
+   "description": "Overview: the team builds tools for local clients.\nIf you do not have a degree, we require four years of customer service experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "condition"
+   ]
+  },
+  {
+   "id": "DV030",
+   "area": "dev",
+   "title": "Bookkeeper",
+   "description": "Overview: the team builds tools for local clients.\nCandidates who don't hold a degree need at least three years of bookkeeping experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "condition"
+   ]
+  },
+  {
+   "id": "DV031",
+   "area": "dev",
+   "title": "Surveyor",
+   "description": "Overview: the team builds tools for local clients.\nNon-degreed applicants need five years of field experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "condition"
+   ]
+  },
+  {
+   "id": "DV032",
+   "area": "dev",
+   "title": "Help Desk Analyst",
+   "description": "Overview: the team builds tools for local clients.\nDon't have a degree? Three years of help desk work also counts.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "condition",
+    "question"
+   ]
+  },
+  {
+   "id": "DV033",
+   "area": "dev",
+   "title": "Quality Analyst",
+   "description": "Overview: the team builds tools for local clients.\nA bachelor's degree is expected; however, four years of relevant experience will be accepted in its place.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "however",
+    "substitution"
+   ]
+  },
+  {
+   "id": "DV034",
+   "area": "dev",
+   "title": "Drafter",
+   "description": "Overview: the team builds tools for local clients.\nWe look for a degree in Engineering, however two years of drafting experience is acceptable instead.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "however",
+    "substitution"
+   ]
+  },
+  {
+   "id": "DV035",
+   "area": "dev",
+   "title": "Electronics Technician",
+   "description": "Overview: the team builds tools for local clients.\nAn associate degree in Electronics (or two years of repair experience).\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "parentheses"
+   ]
+  },
+  {
+   "id": "DV036",
+   "area": "dev",
+   "title": "Operations Analyst",
+   "description": "Overview: the team builds tools for local clients.\nFour years of related experience (or a bachelor's degree in a related field).\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "years": 4
+      }
+     ],
+     [
+      {
+       "degree": "bachelor"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "parentheses",
+    "years_first"
+   ]
+  },
+  {
+   "id": "DV037",
+   "area": "dev",
+   "title": "Project Coordinator",
+   "description": "Overview: the team builds tools for local clients.\nA bachelor's degree and 2 years of experience, or an associate degree and 4 years of experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      },
+      {
+       "years": 2
+      }
+     ],
+     [
+      {
+       "degree": "associate"
+      },
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "combined_path"
+   ]
+  },
+  {
+   "id": "DV038",
+   "area": "dev",
+   "title": "Research Associate",
+   "description": "Overview: the team builds tools for local clients.\nMaster's degree plus one year of research, or bachelor's degree plus three years of research experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      },
+      {
+       "years": 1
+      }
+     ],
+     [
+      {
+       "degree": "bachelor"
+      },
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "combined_path"
+   ]
+  },
+  {
+   "id": "DV039",
+   "area": "dev",
+   "title": "Operations Manager",
+   "description": "Overview: the team builds tools for local clients.\nMBA with 2 years of management experience, or 6 years of management experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      },
+      {
+       "years": 2
+      }
+     ],
+     [
+      {
+       "years": 6
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "combined_path",
+    "mba"
+   ]
+  },
+  {
+   "id": "DV040",
+   "area": "dev",
+   "title": "Principal Investigator",
+   "description": "Overview: the team builds tools for local clients.\nA PhD, or a master's degree and three years of postdoctoral experience, or a bachelor's degree and six years of experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "phd"
+      }
+     ],
+     [
+      {
+       "degree": "master"
+      },
+      {
+       "years": 3
+      }
+     ],
+     [
+      {
+       "degree": "bachelor"
+      },
+      {
+       "years": 6
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "combined_path",
+    "three_paths"
+   ]
+  },
+  {
+   "id": "DV041",
+   "area": "dev",
+   "title": "Systems Administrator",
+   "description": "Overview: the team builds tools for local clients.\nOne of the following: a bachelor's degree; an associate degree and two years of experience; or four years of experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "degree": "associate"
+      },
+      {
+       "years": 2
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "enumeration",
+    "three_paths"
+   ]
+  },
+  {
+   "id": "DV042",
+   "area": "dev",
+   "title": "IT Specialist",
+   "description": "Overview: the team builds tools for local clients.\nQualifications (any one of the following):\n- Bachelor's degree in Information Technology\n- Associate degree and 2 years of IT experience\n- 5 years of IT experience\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "degree": "associate"
+      },
+      {
+       "years": 2
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "bullets",
+    "enumeration",
+    "three_paths"
+   ]
+  },
+  {
+   "id": "DV043",
+   "area": "dev",
+   "title": "Data Engineer",
+   "description": "Overview: the team builds tools for local clients.\nAny of these paths: master's degree, bachelor's degree plus 2 years on the job, or five years in data engineering.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      }
+     ],
+     [
+      {
+       "degree": "bachelor"
+      },
+      {
+       "years": 2
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "enumeration",
+    "three_paths"
+   ]
+  },
+  {
+   "id": "DV044",
+   "area": "dev",
+   "title": "Accounts Clerk",
+   "description": "Overview: the team builds tools for local clients.\nRequirements:\n- Bachelor's degree in Accounting, or\n- 4 years of bookkeeping experience\n- Excel\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "bullets"
+   ]
+  },
+  {
+   "id": "DV045",
+   "area": "dev",
+   "title": "Reporter",
+   "description": "Overview: the team builds tools for local clients.\nRequirements:\n- A degree in Journalism\n- OR three years of newsroom experience\n- AP style\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "bullets"
+   ]
+  },
+  {
+   "id": "DV046",
+   "area": "dev",
+   "title": "Graphic Designer",
+   "description": "Overview: the team builds tools for local clients.\nA degree in Graphic Design or comparable professional experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "experience": "equivalent"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "equivalent"
+   ]
+  },
+  {
+   "id": "DV047",
+   "area": "dev",
+   "title": "Program Manager",
+   "description": "Overview: the team builds tools for local clients.\nBachelor's degree or an equivalent combination of training and experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "experience": "combination"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "combination"
+   ]
+  },
+  {
+   "id": "DV048",
+   "area": "dev",
+   "title": "Records Clerk",
+   "description": "Overview: the team builds tools for local clients.\nAssociate degree or equivalent work history.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "experience": "equivalent"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "equivalent"
+   ]
+  },
+  {
+   "id": "DV049",
+   "area": "dev",
+   "title": "Field Engineer",
+   "description": "Overview: the team builds tools for local clients.\nWe welcome graduates holding a bachelor's degree or technicians with four years of field experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "people_words"
+   ]
+  },
+  {
+   "id": "DV050",
+   "area": "dev",
+   "title": "Desktop Technician",
+   "description": "Overview: the team builds tools for local clients.\nApplicants with an associate degree or those with three years of experience are encouraged to apply.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "people_words"
+   ]
+  },
+  {
+   "id": "DV051",
+   "area": "dev",
+   "title": "PR Coordinator",
+   "description": "Overview: the team builds tools for local clients.\nA BA in Communications or 3 years of public relations experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "abbreviation",
+    "alternative"
+   ]
+  },
+  {
+   "id": "DV052",
+   "area": "dev",
+   "title": "Statistician",
+   "description": "Overview: the team builds tools for local clients.\nAn MSc in Statistics, or five years of statistical modelling experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "abbreviation",
+    "alternative"
+   ]
+  },
+  {
+   "id": "DV053",
+   "area": "dev",
+   "title": "Security Officer",
+   "description": "Overview: the team builds tools for local clients.\nA four-year degree or four years of military or professional experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "four_year_degree",
+    "or_inside_kind"
+   ]
+  },
+  {
+   "id": "DV054",
+   "area": "dev",
+   "title": "Line Cook",
+   "description": "Overview: the team builds tools for local clients.\nTwo-year degree in Culinary Arts or 3 years of kitchen experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "two_year_degree"
+   ]
+  },
+  {
+   "id": "DV055",
+   "area": "dev",
+   "title": "Data Analyst",
+   "description": "Overview: the team builds tools for local clients.\nThree years of SQL experience, plus a bachelor's degree or equivalent experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "nested",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "experience": "equivalent"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "nested"
+   ]
+  },
+  {
+   "id": "DV056",
+   "area": "dev",
+   "title": "Sales Manager",
+   "description": "Overview: the team builds tools for local clients.\nAt least two years of sales experience.\nIn addition, a bachelor's degree or three years of retail management experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "nested",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "adjacent_sentences",
+    "nested"
+   ]
+  },
+  {
+   "id": "DV057",
+   "area": "dev",
+   "title": "Python Developer",
+   "description": "Overview: the team builds tools for local clients.\nTwo years of Python experience, plus either a CS degree or two more years of software work.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "nested",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "either",
+    "nested"
+   ]
+  },
+  {
+   "id": "DV058",
+   "area": "dev",
+   "title": "Auditor",
+   "description": "Overview: the team builds tools for local clients.\nBachelor's degree in Accounting and three years of audit experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "DV059",
+   "area": "dev",
+   "title": "HVAC Technician",
+   "description": "Overview: the team builds tools for local clients.\nAn associate degree plus 2 years of experience in HVAC.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "DV060",
+   "area": "dev",
+   "title": "Policy Analyst",
+   "description": "Overview: the team builds tools for local clients.\nMaster's degree with at least five years of policy experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 5,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "DV061",
+   "area": "dev",
+   "title": "Project Coordinator II",
+   "description": "Overview: the team builds tools for local clients.\nBachelor's degree, along with four years of project coordination experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 4,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "DV062",
+   "area": "dev",
+   "title": "Payroll Specialist",
+   "description": "Overview: the team builds tools for local clients.\nRequires a bachelor's degree and a minimum of 3 years' experience in payroll.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative",
+    "possessive"
+   ]
+  },
+  {
+   "id": "DV063",
+   "area": "dev",
+   "title": "Retail Manager",
+   "description": "Overview: the team builds tools for local clients.\nA college degree combined with two years of retail management.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "DV064",
+   "area": "dev",
+   "title": "Social Worker",
+   "description": "Overview: the team builds tools for local clients.\nDegree in Social Work plus one year of casework experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 1,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "DV065",
+   "area": "dev",
+   "title": "Charge Nurse",
+   "description": "Overview: the team builds tools for local clients.\nRequires four years of nursing experience, along with a bachelor's degree in Nursing or an equivalent qualification.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 4,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative",
+    "education_choice"
+   ]
+  },
+  {
+   "id": "DV066",
+   "area": "dev",
+   "title": "Software Engineer",
+   "description": "Overview: the team builds tools for local clients.\nYou must hold a bachelor's degree and bring 6+ years of software engineering experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 6,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "DV067",
+   "area": "dev",
+   "title": "Veterinary Technician",
+   "description": "Overview: the team builds tools for local clients.\nAssociate degree required.\nTwo years of veterinary experience also required.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "adjacent_sentences",
+    "cumulative"
+   ]
+  },
+  {
+   "id": "DV068",
+   "area": "dev",
+   "title": "Design Engineer",
+   "description": "Overview: the team builds tools for local clients.\nBS in Mechanical Engineering and 5 years of design experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 5,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "abbreviation",
+    "cumulative"
+   ]
+  },
+  {
+   "id": "DV069",
+   "area": "dev",
+   "title": "Grant Writer",
+   "description": "Overview: the team builds tools for local clients.\nA master's degree; in addition, three years of grant writing experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "clause",
+    "cumulative"
+   ]
+  },
+  {
+   "id": "DV070",
+   "area": "dev",
+   "title": "Logistics Analyst",
+   "description": "Overview: the team builds tools for local clients.\nBachelor's degree and/or 3 years of experience in logistics.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "and_or",
+    "unclear"
+   ]
+  },
+  {
+   "id": "DV071",
+   "area": "dev",
+   "title": "Reporting Analyst",
+   "description": "Overview: the team builds tools for local clients.\nDegree or experience in finance and two years of reporting.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "unclear",
+    "ungrouped"
+   ]
+  },
+  {
+   "id": "DV072",
+   "area": "dev",
+   "title": "Office Coordinator",
+   "description": "Overview: the team builds tools for local clients.\nAn associate degree and two years or four years of experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "unclear",
+    "ungrouped"
+   ]
+  },
+  {
+   "id": "DV073",
+   "area": "dev",
+   "title": "Research Assistant",
+   "description": "Overview: the team builds tools for local clients.\nEducation may be substituted for experience on a year-for-year basis.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "unclear",
+    "year_for_year"
+   ]
+  },
+  {
+   "id": "DV074",
+   "area": "dev",
+   "title": "Support Technician",
+   "description": "Overview: the team builds tools for local clients.\nExperience can substitute for the degree requirement.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "no_number",
+    "unclear"
+   ]
+  },
+  {
+   "id": "DV075",
+   "area": "dev",
+   "title": "Lab Scientist",
+   "description": "Overview: the team builds tools for local clients.\nMS and/or 5 years of research experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "abbreviation",
+    "and_or",
+    "unclear"
+   ]
+  },
+  {
+   "id": "DV076",
+   "area": "dev",
+   "title": "CRM Administrator",
+   "description": "Overview: the team builds tools for local clients.\nBonus points if you have 3 years of Salesforce experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 3,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "DV077",
+   "area": "dev",
+   "title": "Volunteer Coordinator",
+   "description": "Overview: the team builds tools for local clients.\nWe would love to see one year of nonprofit experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 1,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "DV078",
+   "area": "dev",
+   "title": "Event Planner",
+   "description": "Overview: the team builds tools for local clients.\nTwo years of event planning experience would be beneficial.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 2,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "DV079",
+   "area": "dev",
+   "title": "Receptionist",
+   "description": "Overview: the team builds tools for local clients.\nA year of front-desk experience is a strong plus.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 1,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "a_year",
+    "preferred"
+   ]
+  },
+  {
+   "id": "DV080",
+   "area": "dev",
+   "title": "Product Manager",
+   "description": "Overview: the team builds tools for local clients.\nIdeally, you bring four years of product management experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 4,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "DV081",
+   "area": "dev",
+   "title": "Engineering Co-op",
+   "description": "Overview: the team builds tools for local clients.\nPrevious co-op experience preferred.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "internship",
+    "preferred"
+   ]
+  },
+  {
+   "id": "DV082",
+   "area": "dev",
+   "title": "Shift Supervisor",
+   "description": "Overview: the team builds tools for local clients.\nSupervisory experience is desirable.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "no_years",
+    "preferred"
+   ]
+  },
+  {
+   "id": "DV083",
+   "area": "dev",
+   "title": "Unit Clerk",
+   "description": "Overview: the team builds tools for local clients.\nThree or more years in a hospital setting would be an advantage.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 3,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "DV084",
+   "area": "dev",
+   "title": "Learning Assistant",
+   "description": "Overview: the team builds tools for local clients.\nIt helps to have two years of tutoring experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 2,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "DV085",
+   "area": "dev",
+   "title": "Platform Engineer",
+   "description": "Overview: the team builds tools for local clients.\nNice to have: 2+ years of Kubernetes experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 2,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "DV086",
+   "area": "dev",
+   "title": "Warehouse Associate",
+   "description": "Overview: the team builds tools for local clients.\nNo prior warehouse experience is needed.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "optional"
+   ]
+  },
+  {
+   "id": "DV087",
+   "area": "dev",
+   "title": "Barista",
+   "description": "Overview: the team builds tools for local clients.\nExperience is welcome but not required.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "optional"
+   ]
+  },
+  {
+   "id": "DV088",
+   "area": "dev",
+   "title": "Sales Associate",
+   "description": "Overview: the team builds tools for local clients.\nPrior experience is optional; full training is provided.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "optional"
+   ]
+  },
+  {
+   "id": "DV089",
+   "area": "dev",
+   "title": "Delivery Driver",
+   "description": "Overview: the team builds tools for local clients.\nWe provide training.\nTwo years of driving experience are required.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "optional",
+    "training_not_waiver"
+   ]
+  },
+  {
+   "id": "DV090",
+   "area": "dev",
+   "title": "Intake Coordinator",
+   "description": "Overview: the team builds tools for local clients.\nOur clinic has served the city for 40 years.\nYou need 2 years of patient intake experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "organisation",
+    "ownership"
+   ]
+  },
+  {
+   "id": "DV091",
+   "area": "dev",
+   "title": "Junior Consultant",
+   "description": "Overview: the team builds tools for local clients.\nOur consultants average 12 years of industry experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "other_people",
+    "ownership"
+   ]
+  },
+  {
+   "id": "DV092",
+   "area": "dev",
+   "title": "Apprentice Electrician",
+   "description": "Overview: the team builds tools for local clients.\nShadow mentors who have 10 years of experience in the trade.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "other_people",
+    "ownership"
+   ]
+  },
+  {
+   "id": "DV093",
+   "area": "dev",
+   "title": "Startup Analyst",
+   "description": "Overview: the team builds tools for local clients.\nThe founders bring 25 years of combined expertise.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "other_people",
+    "ownership"
+   ]
+  },
+  {
+   "id": "DV094",
+   "area": "dev",
+   "title": "Bakery Assistant",
+   "description": "Overview: the team builds tools for local clients.\nA family business with 60 years of history.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "organisation",
+    "ownership"
+   ]
+  },
+  {
+   "id": "DV095",
+   "area": "dev",
+   "title": "Marketing Assistant",
+   "description": "Overview: the team builds tools for local clients.\nYou will report to a director with 15 years of experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "other_people",
+    "ownership"
+   ]
+  },
+  {
+   "id": "DV096",
+   "area": "dev",
+   "title": "Repair Technician",
+   "description": "Overview: the team builds tools for local clients.\nTrain alongside technicians with over 20 years in the field.\nAt least one year of repair experience is required.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 1,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "other_people",
+    "ownership"
+   ]
+  },
+  {
+   "id": "DV097",
+   "area": "dev",
+   "title": "Insurance Clerk",
+   "description": "Overview: the team builds tools for local clients.\nTrusted by customers for 30 years, our firm is growing.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "organisation",
+    "ownership"
+   ]
+  },
+  {
+   "id": "DV098",
+   "area": "dev",
+   "title": "Procurement Specialist",
+   "description": "Overview: the team builds tools for local clients.\nMinimum of four years' experience in procurement.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 4,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "plain",
+    "possessive"
+   ]
+  },
+  {
+   "id": "DV099",
+   "area": "dev",
+   "title": "Desktop Support",
+   "description": "Overview: the team builds tools for local clients.\nYou must have at least 3 years of experience supporting Windows.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "plain"
+   ]
+  },
+  {
+   "id": "DV100",
+   "area": "dev",
+   "title": "HR Manager",
+   "description": "Overview: the team builds tools for local clients.\nSeven years of progressive HR experience required.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 7,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "plain",
+    "written_number"
+   ]
+  },
+  {
+   "id": "DV101",
+   "area": "dev",
+   "title": "Call Center Agent",
+   "description": "Overview: the team builds tools for local clients.\nTwo (2) years of experience in a call center.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "plain",
+    "two_parenthesised"
+   ]
+  },
+  {
+   "id": "DV102",
+   "area": "dev",
+   "title": "Backend Developer",
+   "description": "Overview: the team builds tools for local clients.\n5+ yrs of backend development experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 5,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "abbreviation",
+    "plain"
+   ]
+  },
+  {
+   "id": "DV103",
+   "area": "dev",
+   "title": "Cashier",
+   "description": "Overview: the team builds tools for local clients.\nA minimum of one year of cash-handling experience is required.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 1,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "a_minimum",
+    "plain"
+   ]
+  },
+  {
+   "id": "DV104",
+   "area": "dev",
+   "title": "Accountant",
+   "description": "Overview: the team builds tools for local clients.\nRequires 3-5 years of accounting experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "plain",
+    "range"
+   ]
+  },
+  {
+   "id": "DV105",
+   "area": "dev",
+   "title": "Account Executive",
+   "description": "Overview: the team builds tools for local clients.\nProven ten-year track record in commercial sales.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 10,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "hyphenated",
+    "plain"
+   ]
+  },
+  {
+   "id": "DV106",
+   "area": "dev",
+   "title": "Mathematician",
+   "description": "Overview: the team builds tools for local clients.\nA degree in Mathematics or a related discipline.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "not_alternative",
+    "related_field"
+   ]
+  },
+  {
+   "id": "DV107",
+   "area": "dev",
+   "title": "Data Engineer II",
+   "description": "Overview: the team builds tools for local clients.\nSQL or Python, plus three years of data experience.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "not_alternative",
+    "skill_or"
+   ]
+  },
+  {
+   "id": "DV108",
+   "area": "dev",
+   "title": "Customer Advocate",
+   "description": "Overview: the team builds tools for local clients.\nOn-site or remote work is possible.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "arrangement",
+    "not_alternative"
+   ]
+  },
+  {
+   "id": "DV109",
+   "area": "dev",
+   "title": "Physicist",
+   "description": "Overview: the team builds tools for local clients.\nA bachelor's or master's degree in Physics.\nPerks: dental cover and a learning budget.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "education_only",
+    "not_alternative"
+   ]
+  }
+ ]
+}

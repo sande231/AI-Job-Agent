@@ -1,0 +1,3073 @@
+{
+ "labels_version": "4d22.1",
+ "split": "heldout",
+ "policy": "ground_truth/phase4d22_qualification_policy.md",
+ "cases": [
+  {
+   "id": "QX001",
+   "area": "heldout",
+   "title": "Medical Coder",
+   "description": "Company snapshot: we run community programs across the region.\nEducation: Associate degree in Health Information Management OR 2 years of medical coding experience.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "or"
+   ]
+  },
+  {
+   "id": "QX002",
+   "area": "heldout",
+   "title": "Firmware Engineer",
+   "description": "Company snapshot: we run community programs across the region.\nBachelor of Science in Computer Engineering or 4 years of embedded systems work.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "degree_name",
+    "or"
+   ]
+  },
+  {
+   "id": "QX003",
+   "area": "heldout",
+   "title": "Brand Strategist",
+   "description": "Company snapshot: we run community programs across the region.\nThe successful applicant will have a university degree or 5 years' professional experience in marketing.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "or",
+    "possessive"
+   ]
+  },
+  {
+   "id": "QX004",
+   "area": "heldout",
+   "title": "Epidemiologist",
+   "description": "Company snapshot: we run community programs across the region.\nMinimum qualifications: master's in Public Health or six years of epidemiology experience.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      }
+     ],
+     [
+      {
+       "years": 6
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "or"
+   ]
+  },
+  {
+   "id": "QX005",
+   "area": "heldout",
+   "title": "Clinical Researcher",
+   "description": "Company snapshot: we run community programs across the region.\nEssential: a doctorate in Psychology or ten years of clinical research.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "phd"
+      }
+     ],
+     [
+      {
+       "years": 10
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "or"
+   ]
+  },
+  {
+   "id": "QX006",
+   "area": "heldout",
+   "title": "Pharmacy Technician",
+   "description": "Company snapshot: we run community programs across the region.\nWhat you'll need: an associate's degree or 12 months of pharmacy technician experience.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 1
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "months",
+    "or"
+   ]
+  },
+  {
+   "id": "QX007",
+   "area": "heldout",
+   "title": "GIS Analyst",
+   "description": "Company snapshot: we run community programs across the region.\nCandidates should hold either an undergraduate degree in Geography or 3 years of GIS mapping experience.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "either"
+   ]
+  },
+  {
+   "id": "QX008",
+   "area": "heldout",
+   "title": "Lab Aide",
+   "description": "Company snapshot: we run community programs across the region.\nEither: a B.S. in Biology, or two years working in a research lab.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "either"
+   ]
+  },
+  {
+   "id": "QX009",
+   "area": "heldout",
+   "title": "Credit Analyst",
+   "description": "Company snapshot: we run community programs across the region.\nApplicants are expected to hold a bachelor's degree in Economics; alternatively, five years in financial services will be considered.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "alternatively"
+   ]
+  },
+  {
+   "id": "QX010",
+   "area": "heldout",
+   "title": "Applied Physicist",
+   "description": "Company snapshot: we run community programs across the region.\nA Ph.D. in Physics is ideal.\nAlternatively, an M.S. with four years of applied research experience.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "phd"
+      }
+     ],
+     [
+      {
+       "degree": "master"
+      },
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "adjacent_sentences",
+    "alternative",
+    "alternatively",
+    "combined_path"
+   ]
+  },
+  {
+   "id": "QX011",
+   "area": "heldout",
+   "title": "Program Director",
+   "description": "Company snapshot: we run community programs across the region.\nMaster's degree, or alternatively 8 years of progressively responsible experience.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      }
+     ],
+     [
+      {
+       "years": 8
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "alternatively"
+   ]
+  },
+  {
+   "id": "QX012",
+   "area": "heldout",
+   "title": "Inventory Analyst",
+   "description": "Company snapshot: we run community programs across the region.\nEquivalent experience of four years is accepted in lieu of the bachelor's degree.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "in_lieu",
+    "substitution"
+   ]
+  },
+  {
+   "id": "QX013",
+   "area": "heldout",
+   "title": "Team Supervisor",
+   "description": "Company snapshot: we run community programs across the region.\nIn place of a college degree, we accept three years of supervisory experience.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "in_place",
+    "substitution"
+   ]
+  },
+  {
+   "id": "QX014",
+   "area": "heldout",
+   "title": "Plant Coordinator",
+   "description": "Company snapshot: we run community programs across the region.\nSix years of operations experience may be considered instead of a degree.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 6
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "instead",
+    "substitution"
+   ]
+  },
+  {
+   "id": "QX015",
+   "area": "heldout",
+   "title": "Learning Aide",
+   "description": "Company snapshot: we run community programs across the region.\nTwo years of paid tutoring can be accepted in place of an associate degree.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "in_place",
+    "substitution"
+   ]
+  },
+  {
+   "id": "QX016",
+   "area": "heldout",
+   "title": "QC Inspector",
+   "description": "Company snapshot: we run community programs across the region.\nWe accept 4 years of quality control work instead of the B.S. requirement.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "instead",
+    "substitution"
+   ]
+  },
+  {
+   "id": "QX017",
+   "area": "heldout",
+   "title": "Respiratory Therapist",
+   "description": "Company snapshot: we run community programs across the region.\nAssociate degree in Respiratory Therapy.\nThree years of respiratory care experience may be substituted for the degree.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "adjacent_sentences",
+    "alternative",
+    "substitution"
+   ]
+  },
+  {
+   "id": "QX018",
+   "area": "heldout",
+   "title": "Budget Analyst",
+   "description": "Company snapshot: we run community programs across the region.\nBachelor's degree preferred; five years of experience may substitute.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "bare_substitute",
+    "substitution"
+   ]
+  },
+  {
+   "id": "QX019",
+   "area": "heldout",
+   "title": "Planning Director",
+   "description": "Company snapshot: we run community programs across the region.\nA master's degree is required, though seven years of experience can be substituted.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      }
+     ],
+     [
+      {
+       "years": 7
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "substitution",
+    "though"
+   ]
+  },
+  {
+   "id": "QX020",
+   "area": "heldout",
+   "title": "Estimator",
+   "description": "Company snapshot: we run community programs across the region.\nUp to four years of relevant experience may be substituted for the required bachelor's degree.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "substitution",
+    "up_to"
+   ]
+  },
+  {
+   "id": "QX021",
+   "area": "heldout",
+   "title": "Maintenance Planner",
+   "description": "Company snapshot: we run community programs across the region.\nA college degree is preferred, but four years of work in the trades will replace it.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "pronoun",
+    "replace"
+   ]
+  },
+  {
+   "id": "QX022",
+   "area": "heldout",
+   "title": "Veterinary Assistant",
+   "description": "Company snapshot: we run community programs across the region.\nThree years of veterinary assistant experience satisfies the education requirement.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "satisfy"
+   ]
+  },
+  {
+   "id": "QX023",
+   "area": "heldout",
+   "title": "Construction Manager",
+   "description": "Company snapshot: we run community programs across the region.\nThose with five years of construction management experience qualify even without a degree.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "condition",
+    "qualify"
+   ]
+  },
+  {
+   "id": "QX024",
+   "area": "heldout",
+   "title": "Systems Support",
+   "description": "Company snapshot: we run community programs across the region.\nAn associate degree is needed; two years of documented IT support may also meet this requirement.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "meet",
+    "pronoun"
+   ]
+  },
+  {
+   "id": "QX025",
+   "area": "heldout",
+   "title": "Process Engineer",
+   "description": "Company snapshot: we run community programs across the region.\nWhere no degree is held, a minimum of six years of relevant experience is required.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 6
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "condition"
+   ]
+  },
+  {
+   "id": "QX026",
+   "area": "heldout",
+   "title": "Retail Trainer",
+   "description": "Company snapshot: we run community programs across the region.\nPeople without a college degree are welcome if they have four years of retail experience.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "condition"
+   ]
+  },
+  {
+   "id": "QX027",
+   "area": "heldout",
+   "title": "Controls Engineer",
+   "description": "Company snapshot: we run community programs across the region.\nIn the absence of a bachelor's degree, applicants must show five years of engineering experience.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "condition"
+   ]
+  },
+  {
+   "id": "QX028",
+   "area": "heldout",
+   "title": "Inside Sales Rep",
+   "description": "Company snapshot: we run community programs across the region.\nNo college degree? No problem — three years of sales experience works too.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "condition",
+    "question"
+   ]
+  },
+  {
+   "id": "QX029",
+   "area": "heldout",
+   "title": "Field Service Lead",
+   "description": "Company snapshot: we run community programs across the region.\nLacking a degree, candidates need seven years of field service experience.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 7
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "condition"
+   ]
+  },
+  {
+   "id": "QX030",
+   "area": "heldout",
+   "title": "Support Associate",
+   "description": "Company snapshot: we run community programs across the region.\nIf you never finished a degree, two years of hands-on customer support will do.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "condition"
+   ]
+  },
+  {
+   "id": "QX031",
+   "area": "heldout",
+   "title": "Art Director",
+   "description": "Company snapshot: we run community programs across the region.\nIdeally you have a degree in Design.\nHowever, three years of agency experience is equally acceptable.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "adjacent_sentences",
+    "alternative",
+    "however"
+   ]
+  },
+  {
+   "id": "QX032",
+   "area": "heldout",
+   "title": "Safety Engineer",
+   "description": "Company snapshot: we run community programs across the region.\nA bachelor's degree is required; however, applicants with six years of directly related experience may be considered.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 6
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "however"
+   ]
+  },
+  {
+   "id": "QX033",
+   "area": "heldout",
+   "title": "Payroll Clerk",
+   "description": "Company snapshot: we run community programs across the region.\nApplicants need an associate degree in Accounting (alternatively, three years of payroll experience).\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "alternatively",
+    "parentheses"
+   ]
+  },
+  {
+   "id": "QX034",
+   "area": "heldout",
+   "title": "Logistics Analyst II",
+   "description": "Company snapshot: we run community programs across the region.\nFour years of related work (or a bachelor's degree) is expected.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "years": 4
+      }
+     ],
+     [
+      {
+       "degree": "bachelor"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "parentheses",
+    "years_first"
+   ]
+  },
+  {
+   "id": "QX035",
+   "area": "heldout",
+   "title": "Front Office Manager",
+   "description": "Company snapshot: we run community programs across the region.\nWe ask for a degree in Hospitality.\nCandidates with five years of hotel experience can apply instead.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "adjacent_sentences",
+    "alternative",
+    "instead"
+   ]
+  },
+  {
+   "id": "QX036",
+   "area": "heldout",
+   "title": "Care Coordinator",
+   "description": "Company snapshot: we run community programs across the region.\nHolds a degree in Nursing.\nOr: three years as a licensed practical nurse.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "adjacent_sentences",
+    "alternative",
+    "leading_or"
+   ]
+  },
+  {
+   "id": "QX037",
+   "area": "heldout",
+   "title": "Buyer",
+   "description": "Company snapshot: we run community programs across the region.\nMust have:\n- A bachelor's degree in Supply Chain Management\n- or 5 years of procurement experience\n- SAP experience\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "bullets"
+   ]
+  },
+  {
+   "id": "QX038",
+   "area": "heldout",
+   "title": "Repair Technician II",
+   "description": "Company snapshot: we run community programs across the region.\nRequirements\n- Associate degree in Electronics or\n- three years of electronics repair experience\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "bullets"
+   ]
+  },
+  {
+   "id": "QX039",
+   "area": "heldout",
+   "title": "Librarian",
+   "description": "Company snapshot: we run community programs across the region.\nYou qualify with one of these:\n- A master's degree in Library Science\n- A bachelor's degree plus 3 years of library experience\n- 7 years of library experience\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      }
+     ],
+     [
+      {
+       "degree": "bachelor"
+      },
+      {
+       "years": 3
+      }
+     ],
+     [
+      {
+       "years": 7
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "bullets",
+    "enumeration",
+    "three_paths"
+   ]
+  },
+  {
+   "id": "QX040",
+   "area": "heldout",
+   "title": "Research Fellow",
+   "description": "Company snapshot: we run community programs across the region.\nAccepted backgrounds: a PhD; a master's qualification plus 2 years' work; or a bachelor's degree combined with five years of experience.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "phd"
+      }
+     ],
+     [
+      {
+       "degree": "master"
+      },
+      {
+       "years": 2
+      }
+     ],
+     [
+      {
+       "degree": "bachelor"
+      },
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "enumeration",
+    "three_paths"
+   ]
+  },
+  {
+   "id": "QX041",
+   "area": "heldout",
+   "title": "Operations Associate",
+   "description": "Company snapshot: we run community programs across the region.\nAny one of: a BA or BS, an associate degree with 2 years of experience, or four years working in operations.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "degree": "associate"
+      },
+      {
+       "years": 2
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "abbreviation",
+    "alternative",
+    "enumeration",
+    "three_paths"
+   ]
+  },
+  {
+   "id": "QX042",
+   "area": "heldout",
+   "title": "Loan Officer",
+   "description": "Company snapshot: we run community programs across the region.\nAn MBA and three years in banking, or a bachelor's degree and seven years in banking.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      },
+      {
+       "years": 3
+      }
+     ],
+     [
+      {
+       "degree": "bachelor"
+      },
+      {
+       "years": 7
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "combined_path",
+    "mba"
+   ]
+  },
+  {
+   "id": "QX043",
+   "area": "heldout",
+   "title": "Admin Assistant",
+   "description": "Company snapshot: we run community programs across the region.\nAssociate degree combined with one year of experience, or two years of experience alone.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      },
+      {
+       "years": 1
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "combined_path"
+   ]
+  },
+  {
+   "id": "QX044",
+   "area": "heldout",
+   "title": "Program Analyst",
+   "description": "Company snapshot: we run community programs across the region.\nBachelor's degree plus 2 years, or master's degree plus 1 year, of relevant experience.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      },
+      {
+       "years": 2
+      }
+     ],
+     [
+      {
+       "degree": "master"
+      },
+      {
+       "years": 1
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "combined_path",
+    "distributive"
+   ]
+  },
+  {
+   "id": "QX045",
+   "area": "heldout",
+   "title": "Lead Scientist",
+   "description": "Company snapshot: we run community programs across the region.\nA doctorate, a master's degree and 3 years in research roles, or a bachelor's degree and 6 years in research roles.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "phd"
+      }
+     ],
+     [
+      {
+       "degree": "master"
+      },
+      {
+       "years": 3
+      }
+     ],
+     [
+      {
+       "degree": "bachelor"
+      },
+      {
+       "years": 6
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "combined_path",
+    "three_paths"
+   ]
+  },
+  {
+   "id": "QX046",
+   "area": "heldout",
+   "title": "Hotel Manager",
+   "description": "Company snapshot: we run community programs across the region.\nA degree in Hospitality Management or equivalent industry experience.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "experience": "equivalent"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "equivalent"
+   ]
+  },
+  {
+   "id": "QX047",
+   "area": "heldout",
+   "title": "Program Officer",
+   "description": "Company snapshot: we run community programs across the region.\nBachelor's degree or any equivalent combination of education and experience.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "experience": "combination"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "combination"
+   ]
+  },
+  {
+   "id": "QX048",
+   "area": "heldout",
+   "title": "Admissions Counselor",
+   "description": "Company snapshot: we run community programs across the region.\nAn associate degree or comparable experience.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "experience": "equivalent"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "equivalent"
+   ]
+  },
+  {
+   "id": "QX049",
+   "area": "heldout",
+   "title": "Clinical Supervisor",
+   "description": "Company snapshot: we run community programs across the region.\nWe are open to graduates with a master's degree or practitioners with eight years of experience.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      }
+     ],
+     [
+      {
+       "years": 8
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "people_words"
+   ]
+  },
+  {
+   "id": "QX050",
+   "area": "heldout",
+   "title": "Tax Preparer",
+   "description": "Company snapshot: we run community programs across the region.\nDegree holders or candidates with three years of tax preparation experience may apply.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "people_words"
+   ]
+  },
+  {
+   "id": "QX051",
+   "area": "heldout",
+   "title": "Finance Manager",
+   "description": "Company snapshot: we run community programs across the region.\nAn MBA, or seven years managing budgets above $1M.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      }
+     ],
+     [
+      {
+       "years": 7
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "mba"
+   ]
+  },
+  {
+   "id": "QX052",
+   "area": "heldout",
+   "title": "Security Coordinator",
+   "description": "Company snapshot: we run community programs across the region.\nA four-year degree in any field or four years of military service.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "four_year_degree"
+   ]
+  },
+  {
+   "id": "QX053",
+   "area": "heldout",
+   "title": "Childcare Lead",
+   "description": "Company snapshot: we run community programs across the region.\nAn associate's or bachelor's degree, or three years spent working in childcare.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "education_choice"
+   ]
+  },
+  {
+   "id": "QX054",
+   "area": "heldout",
+   "title": "Copywriter",
+   "description": "Company snapshot: we run community programs across the region.\nBachelor of Arts in English or 3 years of copywriting experience.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "degree_name"
+   ]
+  },
+  {
+   "id": "QX055",
+   "area": "heldout",
+   "title": "Account Coordinator",
+   "description": "Company snapshot: we run community programs across the region.\nEquivalent experience may substitute for the degree.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "experience": "equivalent"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "equivalent",
+    "substitution"
+   ]
+  },
+  {
+   "id": "QX056",
+   "area": "heldout",
+   "title": "Lab Assistant",
+   "description": "Company snapshot: we run community programs across the region.\nJoin specialists with 30 years of combined experience; a degree or 3 years of lab experience is required.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "mixed",
+    "ownership"
+   ]
+  },
+  {
+   "id": "QX057",
+   "area": "heldout",
+   "title": "Payroll Lead",
+   "description": "Company snapshot: we run community programs across the region.\nFour years of payroll experience, plus an associate degree or two more years of experience.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "nested",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": 4,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "nested"
+   ]
+  },
+  {
+   "id": "QX058",
+   "area": "heldout",
+   "title": "Java Engineer",
+   "description": "Company snapshot: we run community programs across the region.\nThree years of Java development; in addition, either a bachelor's degree in Computer Science or two years of further experience.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "nested",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "clause",
+    "nested"
+   ]
+  },
+  {
+   "id": "QX059",
+   "area": "heldout",
+   "title": "CNC Machinist",
+   "description": "Company snapshot: we run community programs across the region.\nRequires 2 years of CNC operation, as well as a technical degree or one year of machining experience.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "nested",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 1
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "nested"
+   ]
+  },
+  {
+   "id": "QX060",
+   "area": "heldout",
+   "title": "Lab Manager",
+   "description": "Company snapshot: we run community programs across the region.\nAt least five years of lab work.\nAdditionally, a master's degree or three years of supervisory experience.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "nested",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": 5,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "adjacent_sentences",
+    "nested"
+   ]
+  },
+  {
+   "id": "QX061",
+   "area": "heldout",
+   "title": "Site Engineer",
+   "description": "Company snapshot: we run community programs across the region.\nA bachelor's degree in Civil Engineering together with four years of site experience is required.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 4,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QX062",
+   "area": "heldout",
+   "title": "Clinical Social Worker",
+   "description": "Company snapshot: we run community programs across the region.\nMaster's degree in Social Work and at least two years of post-graduate experience.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QX063",
+   "area": "heldout",
+   "title": "Dental Assistant",
+   "description": "Company snapshot: we run community programs across the region.\nAssociate degree; also 3 years of dental assisting experience.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "clause",
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QX064",
+   "area": "heldout",
+   "title": "Staff Nurse",
+   "description": "Company snapshot: we run community programs across the region.\nBSN plus 1 year of acute care experience.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 1,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "abbreviation",
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QX065",
+   "area": "heldout",
+   "title": "Sales Director",
+   "description": "Company snapshot: we run community programs across the region.\nYou will need a degree and a minimum of five years in sales leadership.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 5,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QX066",
+   "area": "heldout",
+   "title": "Procurement Lead",
+   "description": "Company snapshot: we run community programs across the region.\nBachelor's degree, with 3+ years of experience in procurement.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QX067",
+   "area": "heldout",
+   "title": "Treasury Analyst",
+   "description": "Company snapshot: we run community programs across the region.\nA degree in Finance as well as six years of treasury experience.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 6,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QX068",
+   "area": "heldout",
+   "title": "Management Consultant",
+   "description": "Company snapshot: we run community programs across the region.\nThe role requires an MBA and four years of consulting experience.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 4,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative",
+    "mba"
+   ]
+  },
+  {
+   "id": "QX069",
+   "area": "heldout",
+   "title": "Postdoctoral Lead",
+   "description": "Company snapshot: we run community programs across the region.\nDoctorate required.\nFive years of postdoctoral research also required.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 5,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "adjacent_sentences",
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QX070",
+   "area": "heldout",
+   "title": "Electrical Foreman",
+   "description": "Company snapshot: we run community programs across the region.\nAssociate degree with no less than two years of electrical experience.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QX071",
+   "area": "heldout",
+   "title": "Policy Lead",
+   "description": "Company snapshot: we run community programs across the region.\nA graduate degree accompanied by three years of policy analysis experience.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QX072",
+   "area": "heldout",
+   "title": "HR Business Partner",
+   "description": "Company snapshot: we run community programs across the region.\nBachelor's degree or equivalent education, plus four years of HR experience.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 4,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative",
+    "education_choice"
+   ]
+  },
+  {
+   "id": "QX073",
+   "area": "heldout",
+   "title": "Phlebotomist",
+   "description": "Company snapshot: we run community programs across the region.\nAssociate degree and/or two years of experience in phlebotomy.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "and_or",
+    "unclear"
+   ]
+  },
+  {
+   "id": "QX074",
+   "area": "heldout",
+   "title": "QA Tester",
+   "description": "Company snapshot: we run community programs across the region.\nA degree and three years or five years of experience in software testing.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "unclear",
+    "ungrouped"
+   ]
+  },
+  {
+   "id": "QX075",
+   "area": "heldout",
+   "title": "Research Coordinator",
+   "description": "Company snapshot: we run community programs across the region.\nExperience may be used in place of education year for year.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "unclear",
+    "year_for_year"
+   ]
+  },
+  {
+   "id": "QX076",
+   "area": "heldout",
+   "title": "Editor",
+   "description": "Company snapshot: we run community programs across the region.\nBA and/or 4 years of editorial experience.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "abbreviation",
+    "and_or",
+    "unclear"
+   ]
+  },
+  {
+   "id": "QX077",
+   "area": "heldout",
+   "title": "Program Aide",
+   "description": "Company snapshot: we run community programs across the region.\nA degree with experience or four years of experience.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "no_number",
+    "unclear"
+   ]
+  },
+  {
+   "id": "QX078",
+   "area": "heldout",
+   "title": "Office Lead",
+   "description": "Company snapshot: we run community programs across the region.\nEducation and experience may be combined to meet the requirement.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "no_number",
+    "unclear"
+   ]
+  },
+  {
+   "id": "QX079",
+   "area": "heldout",
+   "title": "Data Steward",
+   "description": "Company snapshot: we run community programs across the region.\nMS and/or 6 years of experience in a data role.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "abbreviation",
+    "and_or",
+    "unclear"
+   ]
+  },
+  {
+   "id": "QX080",
+   "area": "heldout",
+   "title": "Records Analyst",
+   "description": "Company snapshot: we run community programs across the region.\nEducation may be substituted for experience at a rate of one year for one year.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "unclear",
+    "year_for_year"
+   ]
+  },
+  {
+   "id": "QX081",
+   "area": "heldout",
+   "title": "Grant Coordinator",
+   "description": "Company snapshot: we run community programs across the region.\nTwo years of grant writing experience is a big plus.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 2,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "QX082",
+   "area": "heldout",
+   "title": "Growth Associate",
+   "description": "Company snapshot: we run community programs across the region.\nExtra credit for one year of startup experience.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 1,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "QX083",
+   "area": "heldout",
+   "title": "Payments Analyst",
+   "description": "Company snapshot: we run community programs across the region.\nExperience of 3+ years in fintech is preferred but not essential.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 3,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "QX084",
+   "area": "heldout",
+   "title": "UX Researcher",
+   "description": "Company snapshot: we run community programs across the region.\nWe'd be thrilled if you had four years of UX research experience.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 4,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "QX085",
+   "area": "heldout",
+   "title": "Teaching Assistant",
+   "description": "Company snapshot: we run community programs across the region.\nA year or more of classroom experience would help.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 1,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "a_year",
+    "preferred"
+   ]
+  },
+  {
+   "id": "QX086",
+   "area": "heldout",
+   "title": "SAP Consultant",
+   "description": "Company snapshot: we run community programs across the region.\nDesirable: 5 years of experience with SAP.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 5,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "QX087",
+   "area": "heldout",
+   "title": "Interpreter",
+   "description": "Company snapshot: we run community programs across the region.\nKnowledge of Spanish is an asset, as is one year of interpreting experience.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 1,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "QX088",
+   "area": "heldout",
+   "title": "Camp Counselor",
+   "description": "Company snapshot: we run community programs across the region.\nApplicants with two years of camp counseling experience will stand out.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 2,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "QX089",
+   "area": "heldout",
+   "title": "Plumbing Helper",
+   "description": "Company snapshot: we run community programs across the region.\nPrior apprenticeship experience is valued.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "no_years",
+    "preferred"
+   ]
+  },
+  {
+   "id": "QX090",
+   "area": "heldout",
+   "title": "Lab Intern",
+   "description": "Company snapshot: we run community programs across the region.\nThree years of lab experience is advantageous.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 3,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "QX091",
+   "area": "heldout",
+   "title": "Stock Associate",
+   "description": "Company snapshot: we run community programs across the region.\nYou don't need any previous experience.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "optional"
+   ]
+  },
+  {
+   "id": "QX092",
+   "area": "heldout",
+   "title": "Kitchen Helper",
+   "description": "Company snapshot: we run community programs across the region.\nExperience is not a requirement; we teach everything on the job.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "optional"
+   ]
+  },
+  {
+   "id": "QX093",
+   "area": "heldout",
+   "title": "Store Clerk",
+   "description": "Company snapshot: we run community programs across the region.\nPrior retail experience isn't necessary.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "optional"
+   ]
+  },
+  {
+   "id": "QX094",
+   "area": "heldout",
+   "title": "Courier",
+   "description": "Company snapshot: we run community programs across the region.\nPaid training provided.\nAt least 1 year of driving experience is required.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 1,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "optional",
+    "training_not_waiver"
+   ]
+  },
+  {
+   "id": "QX095",
+   "area": "heldout",
+   "title": "Community Liaison",
+   "description": "Company snapshot: we run community programs across the region.\nWe have been serving the community for 75 years.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "organisation",
+    "ownership"
+   ]
+  },
+  {
+   "id": "QX096",
+   "area": "heldout",
+   "title": "Junior Engineer",
+   "description": "Company snapshot: we run community programs across the region.\nCollaborate with engineers averaging 14 years of experience.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "other_people",
+    "ownership"
+   ]
+  },
+  {
+   "id": "QX097",
+   "area": "heldout",
+   "title": "Strategy Analyst",
+   "description": "Company snapshot: we run community programs across the region.\nOur leadership team brings a combined 40 years of expertise.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "other_people",
+    "ownership"
+   ]
+  },
+  {
+   "id": "QX098",
+   "area": "heldout",
+   "title": "Staffing Coordinator",
+   "description": "Company snapshot: we run community programs across the region.\nFounded over 35 years ago, our agency places nurses across Maryland.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "organisation",
+    "ownership"
+   ]
+  },
+  {
+   "id": "QX099",
+   "area": "heldout",
+   "title": "Sales Trainee",
+   "description": "Company snapshot: we run community programs across the region.\nGet coached by a sales director with 18 years in the industry.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "other_people",
+    "ownership"
+   ]
+  },
+  {
+   "id": "QX100",
+   "area": "heldout",
+   "title": "Legal Assistant",
+   "description": "Company snapshot: we run community programs across the region.\nPartner with attorneys who have 25+ years of courtroom experience.\nApplicants must have 2 years of paralegal experience.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "other_people",
+    "ownership"
+   ]
+  },
+  {
+   "id": "QX101",
+   "area": "heldout",
+   "title": "Events Assistant",
+   "description": "Company snapshot: we run community programs across the region.\nCelebrating 100 years in business this spring.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "organisation",
+    "ownership"
+   ]
+  },
+  {
+   "id": "QX102",
+   "area": "heldout",
+   "title": "Warehouse Trainee",
+   "description": "Company snapshot: we run community programs across the region.\nSupervisors here average nine years of tenure.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "other_people",
+    "ownership"
+   ]
+  },
+  {
+   "id": "QX103",
+   "area": "heldout",
+   "title": "Pastry Chef",
+   "description": "Company snapshot: we run community programs across the region.\nAt least five years' experience as a pastry chef.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 5,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "plain",
+    "possessive"
+   ]
+  },
+  {
+   "id": "QX104",
+   "area": "heldout",
+   "title": "Internal Auditor",
+   "description": "Company snapshot: we run community programs across the region.\nCandidates are required to have 3 years of experience in auditing.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "plain"
+   ]
+  },
+  {
+   "id": "QX105",
+   "area": "heldout",
+   "title": "Project Manager",
+   "description": "Company snapshot: we run community programs across the region.\nA minimum of eight (8) years of project management experience.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 8,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "plain",
+    "two_parenthesised"
+   ]
+  },
+  {
+   "id": "QX106",
+   "area": "heldout",
+   "title": "District Manager",
+   "description": "Company snapshot: we run community programs across the region.\nSix-plus years of experience managing retail stores.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 6,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "hyphenated",
+    "plain"
+   ]
+  },
+  {
+   "id": "QX107",
+   "area": "heldout",
+   "title": "Title Examiner",
+   "description": "Company snapshot: we run community programs across the region.\nRequires 2 to 4 years of experience in title insurance.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "plain",
+    "range"
+   ]
+  },
+  {
+   "id": "QX108",
+   "area": "heldout",
+   "title": "Welder",
+   "description": "Company snapshot: we run community programs across the region.\nMust bring no fewer than four years of experience as a welder.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 4,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "plain"
+   ]
+  },
+  {
+   "id": "QX109",
+   "area": "heldout",
+   "title": "Clinical Manager",
+   "description": "Company snapshot: we run community programs across the region.\nTwelve years of experience leading clinical teams is mandatory.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 12,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "plain"
+   ]
+  },
+  {
+   "id": "QX110",
+   "area": "heldout",
+   "title": "Account Manager",
+   "description": "Company snapshot: we run community programs across the region.\nProven 5-year track record in B2B sales.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 5,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "hyphenated",
+    "plain"
+   ]
+  },
+  {
+   "id": "QX111",
+   "area": "heldout",
+   "title": "Contact Center Agent",
+   "description": "Company snapshot: we run community programs across the region.\n1+ year of experience in a call center environment.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 1,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "plain"
+   ]
+  },
+  {
+   "id": "QX112",
+   "area": "heldout",
+   "title": "HVAC Installer",
+   "description": "Company snapshot: we run community programs across the region.\nThree years of hands-on experience with HVAC systems.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "plain"
+   ]
+  },
+  {
+   "id": "QX113",
+   "area": "heldout",
+   "title": "Chemist",
+   "description": "Company snapshot: we run community programs across the region.\nA degree in Chemistry or Biochemistry.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "field_or",
+    "not_alternative"
+   ]
+  },
+  {
+   "id": "QX114",
+   "area": "heldout",
+   "title": "Android Developer",
+   "description": "Company snapshot: we run community programs across the region.\nJava or Kotlin, plus four years of mobile development experience.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 4,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "not_alternative",
+    "skill_or"
+   ]
+  },
+  {
+   "id": "QX115",
+   "area": "heldout",
+   "title": "Analyst Relations",
+   "description": "Company snapshot: we run community programs across the region.\nThis position is hybrid or fully remote.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "arrangement",
+    "not_alternative"
+   ]
+  },
+  {
+   "id": "QX116",
+   "area": "heldout",
+   "title": "Property Manager",
+   "description": "Company snapshot: we run community programs across the region.\nThree or four years of experience in property management.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "not_alternative",
+    "range"
+   ]
+  },
+  {
+   "id": "QX117",
+   "area": "heldout",
+   "title": "Biostatistician",
+   "description": "Company snapshot: we run community programs across the region.\nA master's or doctoral degree in Statistics.\nPackage: retirement matching and tuition support.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "education_only",
+    "not_alternative"
+   ]
+  }
+ ]
+}

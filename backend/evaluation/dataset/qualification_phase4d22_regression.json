@@ -1,0 +1,1901 @@
+{
+ "labels_version": "4d22.1",
+ "split": "regression",
+ "policy": "ground_truth/phase4d22_qualification_policy.md",
+ "cases": [
+  {
+   "id": "R-F072",
+   "area": "regression",
+   "title": "IT Support Analyst",
+   "description": "A degree in IT, or 3 years of comparable work experience.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "f072",
+    "phase4d21_regression"
+   ]
+  },
+  {
+   "id": "R-ALT1",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "A bachelor's degree or three years of relevant experience.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "phase4d21_regression"
+   ]
+  },
+  {
+   "id": "R-ALT2",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "A degree in IT, or 3 years of comparable work experience.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "phase4d21_regression"
+   ]
+  },
+  {
+   "id": "R-ALT3",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "A degree in computer science or equivalent professional experience.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "experience": "equivalent"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "phase4d21_regression"
+   ]
+  },
+  {
+   "id": "R-ALT4",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "In lieu of a degree, four years of experience.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "phase4d21_regression",
+    "substitution"
+   ]
+  },
+  {
+   "id": "R-ALT5",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "Two years of experience may substitute for the education requirement.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "phase4d21_regression",
+    "substitution"
+   ]
+  },
+  {
+   "id": "R-ALT6",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "A master's degree with two years of experience, or a bachelor's degree with four years.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      },
+      {
+       "years": 2
+      }
+     ],
+     [
+      {
+       "degree": "bachelor"
+      },
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "combined_path",
+    "phase4d21_regression"
+   ]
+  },
+  {
+   "id": "R-ALT7",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "An associate degree plus two years, or four years of related experience.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      },
+      {
+       "years": 2
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "combined_path",
+    "phase4d21_regression"
+   ]
+  },
+  {
+   "id": "R-CUM1",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "Bachelor's degree AND three years of experience.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative",
+    "phase4d21_regression"
+   ]
+  },
+  {
+   "id": "R-CUM2",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "Bachelor's degree plus two years of experience.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative",
+    "phase4d21_regression"
+   ]
+  },
+  {
+   "id": "R-CUM3",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "Requires a degree and relevant experience.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative",
+    "no_years",
+    "phase4d21_regression"
+   ]
+  },
+  {
+   "id": "R-CUM4",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "A degree or equivalent education, together with three years of professional experience.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative",
+    "education_choice",
+    "phase4d21_regression"
+   ]
+  },
+  {
+   "id": "R-PREF1",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "A year of experience would be a plus.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 1,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "a_year",
+    "phase4d21_regression",
+    "preferred"
+   ]
+  },
+  {
+   "id": "R-PREF2",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "One year of Python experience is preferred.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 1,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "phase4d21_regression",
+    "preferred"
+   ]
+  },
+  {
+   "id": "R-PREF3",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "Previous internship experience is desirable.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "internship",
+    "phase4d21_regression",
+    "preferred"
+   ]
+  },
+  {
+   "id": "R-PREF4",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "Experience is helpful but not required.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "optional",
+    "phase4d21_regression",
+    "preferred"
+   ]
+  },
+  {
+   "id": "R-4D2-F072",
+   "area": "regression",
+   "title": "Cloud Support Engineer",
+   "description": "A degree in IT, or 3 years of comparable work experience.\nAWS basics.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "phase4d21_regression",
+    "phase4d2_heldout_exposed"
+   ]
+  },
+  {
+   "id": "R-4D2-F045",
+   "area": "regression",
+   "title": "Email Marketing Specialist",
+   "description": "Build and test lifecycle emails.\nFor context, our principal consultants bill $200 an hour, and specialists support them.\nA year of email marketing experience would be a plus.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 1,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "phase4d21_regression",
+    "phase4d2_heldout_exposed"
+   ]
+  },
+  {
+   "id": "R-4D2-F069",
+   "area": "regression",
+   "title": "Network Administrator",
+   "description": "Candidates need 4 or more years of experience in network administration.\nA year of firewall experience would be a plus.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 4,
+    "preferred_years": 1,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "phase4d21_regression",
+    "phase4d2_heldout_exposed"
+   ]
+  },
+  {
+   "id": "R-4D2-F106",
+   "area": "regression",
+   "title": "Jr. Bookkeeper",
+   "description": "Work under a senior bookkeeper and the finance director.\nA year of bookkeeping experience would be a plus.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 1,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "phase4d21_regression",
+    "phase4d2_heldout_exposed"
+   ]
+  },
+  {
+   "id": "B-05-1",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "A master's degree and two years of experience, or a bachelor's degree and four years.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      },
+      {
+       "years": 2
+      }
+     ],
+     [
+      {
+       "degree": "bachelor"
+      },
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "brief_4d22",
+    "combined_path"
+   ]
+  },
+  {
+   "id": "B-06-1",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "A doctorate; alternatively, a master's degree and four years of experience.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "phd"
+      }
+     ],
+     [
+      {
+       "degree": "master"
+      },
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "alternatively",
+    "brief_4d22"
+   ]
+  },
+  {
+   "id": "B-06-2",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "Three years of hands-on work can replace the degree requirement.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "brief_4d22",
+    "replace"
+   ]
+  },
+  {
+   "id": "B-06-3",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "An MBA or seven years of progressive management experience.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      }
+     ],
+     [
+      {
+       "years": 7
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "brief_4d22",
+    "mba"
+   ]
+  },
+  {
+   "id": "B-06-4",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "Applicants who lack a degree need five years of professional experience.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "brief_4d22",
+    "condition"
+   ]
+  },
+  {
+   "id": "B-06-5",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "No degree? Two years of relevant experience also qualifies.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "brief_4d22",
+    "condition",
+    "question"
+   ]
+  },
+  {
+   "id": "B-06-6",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "A relevant degree (or three years of comparable experience) is required.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "brief_4d22",
+    "parentheses"
+   ]
+  },
+  {
+   "id": "B-06-7",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "Computer science or a related field.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "brief_4d22",
+    "not_alternative",
+    "related_field"
+   ]
+  },
+  {
+   "id": "B-06-8",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "Python or Java, plus two years of experience.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "brief_4d22",
+    "not_alternative",
+    "skill_or"
+   ]
+  },
+  {
+   "id": "B-06-9",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "Remote or hybrid.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "arrangement",
+    "brief_4d22",
+    "not_alternative"
+   ]
+  },
+  {
+   "id": "B-07-R1",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "A minimum of six years' experience.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 6,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "brief_4d22",
+    "plain",
+    "possessive"
+   ]
+  },
+  {
+   "id": "B-07-R2",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "Candidates must have three years.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "brief_4d22",
+    "plain"
+   ]
+  },
+  {
+   "id": "B-07-R3",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "Bachelor's degree with at least two years.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "brief_4d22",
+    "cumulative"
+   ]
+  },
+  {
+   "id": "B-07-R4",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "Requires two years of experience.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "brief_4d22",
+    "plain"
+   ]
+  },
+  {
+   "id": "B-07-R5",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "Five years of relevant experience required.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 5,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "brief_4d22",
+    "plain"
+   ]
+  },
+  {
+   "id": "B-07-P1",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "Bonus points for two years of experience.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 2,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "brief_4d22",
+    "preferred"
+   ]
+  },
+  {
+   "id": "B-07-P2",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "A year in a customer-facing role is a plus.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 1,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "a_year",
+    "brief_4d22",
+    "preferred"
+   ]
+  },
+  {
+   "id": "B-07-P3",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "We'd love to see two or more years.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 2,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "brief_4d22",
+    "preferred"
+   ]
+  },
+  {
+   "id": "B-07-P4",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "One year would be beneficial.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 1,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "brief_4d22",
+    "preferred"
+   ]
+  },
+  {
+   "id": "B-07-P5",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "Experience is desirable.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "brief_4d22",
+    "no_years",
+    "preferred"
+   ]
+  },
+  {
+   "id": "B-07-P6",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "Previous internship experience preferred.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "brief_4d22",
+    "internship",
+    "preferred"
+   ]
+  },
+  {
+   "id": "B-07-O1",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "No prior experience is necessary.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "brief_4d22",
+    "optional"
+   ]
+  },
+  {
+   "id": "B-07-O2",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "Experience is helpful but not required.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "brief_4d22",
+    "optional"
+   ]
+  },
+  {
+   "id": "B-07-O3",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "Training is provided.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "brief_4d22",
+    "optional"
+   ]
+  },
+  {
+   "id": "B-07-O4",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "Previous experience is optional.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "brief_4d22",
+    "optional"
+   ]
+  },
+  {
+   "id": "B-07-O5",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "Training is provided.\nRequires two years of experience.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "brief_4d22",
+    "optional",
+    "training_not_waiver"
+   ]
+  },
+  {
+   "id": "B-08-1",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "With 50 years in business.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "brief_4d22",
+    "organisation",
+    "ownership"
+   ]
+  },
+  {
+   "id": "B-08-2",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "Our team has 30 years of combined experience.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "brief_4d22",
+    "other_people",
+    "ownership"
+   ]
+  },
+  {
+   "id": "B-08-3",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "Learn from veterans with 15 years of experience.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "brief_4d22",
+    "other_people",
+    "ownership"
+   ]
+  },
+  {
+   "id": "B-08-4",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "Work alongside specialists who bring 20 years.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "brief_4d22",
+    "other_people",
+    "ownership"
+   ]
+  },
+  {
+   "id": "B-08-5",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "Our senior developers average ten years.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "brief_4d22",
+    "other_people",
+    "ownership"
+   ]
+  },
+  {
+   "id": "B-08-6",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "An established employer operating for 25 years.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "brief_4d22",
+    "organisation",
+    "ownership"
+   ]
+  },
+  {
+   "id": "B-08-7",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "Report to an experienced manager with 12 years.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "brief_4d22",
+    "other_people",
+    "ownership"
+   ]
+  },
+  {
+   "id": "B-08-8",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "Join a company with 50 years in business.\nApplicants must have two years of experience.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "brief_4d22",
+    "mixed",
+    "organisation",
+    "ownership"
+   ]
+  },
+  {
+   "id": "B-08-9",
+   "area": "regression",
+   "title": "Analyst",
+   "description": "A degree or three years of experience is acceptable.\nLearn from veterans with fifteen years.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "brief_4d22",
+    "mixed",
+    "ownership"
+   ]
+  },
+  {
+   "id": "X-QH009",
+   "area": "regression",
+   "title": "Principal Investigator",
+   "description": "Who we are: a regional organisation with a long record of community service.\nA doctorate; alternatively, a master's degree and four years of industry experience.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "phd"
+      }
+     ],
+     [
+      {
+       "degree": "master"
+      },
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "alternatively",
+    "combined_path",
+    "phase4d21_heldout_exposed"
+   ]
+  },
+  {
+   "id": "X-QH010",
+   "area": "regression",
+   "title": "Field Technician",
+   "description": "Who we are: a regional organisation with a long record of community service.\nA degree is expected for this role.\nThree years of hands-on work can replace the degree requirement.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "phase4d21_heldout_exposed",
+    "substitution"
+   ]
+  },
+  {
+   "id": "X-QH014",
+   "area": "regression",
+   "title": "Operations Manager",
+   "description": "Who we are: a regional organisation with a long record of community service.\nAn MBA or 7 years of progressive management experience.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      }
+     ],
+     [
+      {
+       "years": 7
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "mba",
+    "phase4d21_heldout_exposed"
+   ]
+  },
+  {
+   "id": "X-QH016",
+   "area": "regression",
+   "title": "Executive Coordinator",
+   "description": "Who we are: a regional organisation with a long record of community service.\nPossess a four-year degree; four years of related work may be substituted for it.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "phase4d21_heldout_exposed",
+    "substitution"
+   ]
+  },
+  {
+   "id": "X-QH018",
+   "area": "regression",
+   "title": "Quantitative Analyst",
+   "description": "Who we are: a regional organisation with a long record of community service.\nPaths to qualify: master's degree + 1 year of experience; bachelor's degree + 3 years of experience; or 6 years of experience.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      },
+      {
+       "years": 1
+      }
+     ],
+     [
+      {
+       "degree": "bachelor"
+      },
+      {
+       "years": 3
+      }
+     ],
+     [
+      {
+       "years": 6
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "combined_path",
+    "phase4d21_heldout_exposed",
+    "three_paths"
+   ]
+  },
+  {
+   "id": "X-QH019",
+   "area": "regression",
+   "title": "Backend Developer",
+   "description": "Who we are: a regional organisation with a long record of community service.\nApplicants lacking a degree need 5 years of software experience.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "phase4d21_heldout_exposed",
+    "substitution"
+   ]
+  },
+  {
+   "id": "X-QH020",
+   "area": "regression",
+   "title": "Service Desk Agent",
+   "description": "Who we are: a regional organisation with a long record of community service.\nNo degree? Two years of relevant experience also qualifies.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "phase4d21_heldout_exposed",
+    "question"
+   ]
+  },
+  {
+   "id": "X-QH021",
+   "area": "regression",
+   "title": "Treasury Analyst",
+   "description": "Who we are: a regional organisation with a long record of community service.\nA relevant degree (or 3 years' comparable experience) is required.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "parentheses",
+    "phase4d21_heldout_exposed"
+   ]
+  },
+  {
+   "id": "X-QH022",
+   "area": "regression",
+   "title": "Application Developer",
+   "description": "Who we are: a regional organisation with a long record of community service.\nGraduates with a bachelor's degree or professionals with four years of experience are invited to apply.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "people_words",
+    "phase4d21_heldout_exposed"
+   ]
+  },
+  {
+   "id": "X-QH023",
+   "area": "regression",
+   "title": "Systems Support Specialist",
+   "description": "Who we are: a regional organisation with a long record of community service.\nWe require a degree in IT; however, 3 years of help desk experience may be accepted in place of it.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "however",
+    "phase4d21_heldout_exposed",
+    "substitution"
+   ]
+  },
+  {
+   "id": "X-QH033",
+   "area": "regression",
+   "title": "HR Specialist",
+   "description": "Who we are: a regional organisation with a long record of community service.\nBachelor's degree with a minimum of 2 years of experience in HR.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative",
+    "phase4d21_heldout_exposed"
+   ]
+  },
+  {
+   "id": "X-QH036",
+   "area": "regression",
+   "title": "QA Engineer",
+   "description": "Who we are: a regional organisation with a long record of community service.\nBS and/or 4 years of experience in quality assurance.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "and_or",
+    "phase4d21_heldout_exposed",
+    "unclear"
+   ]
+  },
+  {
+   "id": "X-QH037",
+   "area": "regression",
+   "title": "Records Clerk",
+   "description": "Who we are: a regional organisation with a long record of community service.\nExperience may be substituted for education on a year-for-year basis.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "phase4d21_heldout_exposed",
+    "unclear",
+    "year_for_year"
+   ]
+  },
+  {
+   "id": "X-QH041",
+   "area": "regression",
+   "title": "Growth Marketer",
+   "description": "Who we are: a regional organisation with a long record of community service.\nBonus points for 2 years of startup experience.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 2,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "phase4d21_heldout_exposed",
+    "preferred"
+   ]
+  },
+  {
+   "id": "X-QH043",
+   "area": "regression",
+   "title": "Customer Advisor",
+   "description": "Who we are: a regional organisation with a long record of community service.\nA year in a customer-facing role is a plus.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 1,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "a_year",
+    "phase4d21_heldout_exposed",
+    "preferred"
+   ]
+  },
+  {
+   "id": "X-QH046",
+   "area": "regression",
+   "title": "Frontend Developer",
+   "description": "Who we are: a regional organisation with a long record of community service.\nWe'd love to see 2+ years of React experience.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 2,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "phase4d21_heldout_exposed",
+    "preferred"
+   ]
+  },
+  {
+   "id": "X-QH049",
+   "area": "regression",
+   "title": "Inside Sales Rep",
+   "description": "Who we are: a regional organisation with a long record of community service.\nWith 50 years in business, we know the region.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "organisation",
+    "phase4d21_heldout_exposed"
+   ]
+  },
+  {
+   "id": "X-QH050",
+   "area": "regression",
+   "title": "Engineering Assistant",
+   "description": "Who we are: a regional organisation with a long record of community service.\nWork next to specialists who bring 20 years of experience.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "other_people",
+    "phase4d21_heldout_exposed"
+   ]
+  },
+  {
+   "id": "X-QH053",
+   "area": "regression",
+   "title": "Assistant Store Manager",
+   "description": "Who we are: a regional organisation with a long record of community service.\nLearn from veterans with 15 years of experience; a degree or 2 years of retail experience is required.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "other_people",
+    "phase4d21_heldout_exposed"
+   ]
+  },
+  {
+   "id": "X-QH061",
+   "area": "regression",
+   "title": "Engineering Manager",
+   "description": "Who we are: a regional organisation with a long record of community service.\nA minimum of 6 years' experience leading engineering teams.\nWhat we offer: flexible hours, a pension plan and a yearly training allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 6,
+    "preferred_years": null,
+    "optional": null,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "phase4d21_heldout_exposed",
+    "plain"
+   ]
+  }
+ ]
+}
