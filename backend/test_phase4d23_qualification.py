@@ -270,3 +270,28 @@ def test_the_reader_has_no_word_evaluation_rule():
 
     for module in (qualification_reader, job_matching, experience_reader):
         assert not re.search(r"\bevaluation\b", inspect.getsource(module), re.IGNORECASE)
+
+
+# ---------------------------------------------------------------- the AI insight input says what every screen says
+
+def test_the_insight_input_carries_the_same_qualification_rows():
+    from services import career_insights
+
+    text = "Requirements:\n- A completed degree in IT or 1 year of help desk experience.\n- Windows"
+    cand = candidate(["Education", "B.S. Information Technology, Example University, 2016 - 2020"])
+    built = job_matching.build_job({"title": "IT Support Intern", "description": text})
+    result = job_matching.match(cand, built, detail=True)
+    request = career_insights.build_request(cand, result, built, {"title": "IT Support Intern", "description": text})
+    rows = request["payload"]["job"]["qualifications"]
+    item = degree_item(result)
+    assert rows[0] == {"requirement": item["requirement"], "this_app_result": item["outcome_text"]}
+    assert rows[0]["requirement"] == "Completed degree in IT or 1 year of experience."
+    assert item["text"] == f"{rows[0]['requirement']} {rows[0]['this_app_result']}"
+    # Unconfirmed years reach the input as needing confirmation, never as required.
+    text = "Join our team with 3+ years of help desk work.\nRequirements:\n- Windows"
+    built = job_matching.build_job({"title": "Help Desk Technician", "description": text})
+    result = job_matching.match(cand, built, detail=True)
+    request = career_insights.build_request(cand, result, built, {"title": "Help Desk Technician", "description": text})
+    rows = request["payload"]["job"]["qualifications"]
+    assert rows == [{"requirement": "Experience", "this_app_result": result["experience"]["text"]}]
+    assert "needs confirmation" in rows[0]["this_app_result"]
