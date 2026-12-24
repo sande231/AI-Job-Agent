@@ -1,0 +1,2450 @@
+{
+ "labels_version": "4d23.1",
+ "split": "dev",
+ "policy": "ground_truth/phase4d23_qualification_policy.md",
+ "cases": [
+  {
+   "id": "DQ001",
+   "area": "dev",
+   "title": "Account Executive",
+   "description": "Who we are: a regional services group with offices in three towns.\nWe would be delighted if you came with three years of B2B sales experience.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 3,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "affect",
+    "preferred"
+   ]
+  },
+  {
+   "id": "DQ002",
+   "area": "dev",
+   "title": "Inventory Analyst",
+   "description": "Who we are: a regional services group with offices in three towns.\nTwo years of inventory control experience would really make you stand out.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 2,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "benefit",
+    "preferred"
+   ]
+  },
+  {
+   "id": "DQ003",
+   "area": "dev",
+   "title": "Recruiter",
+   "description": "Who we are: a regional services group with offices in three towns.\nIf you have four years of agency recruiting experience, that is a big advantage.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 4,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "hypothetical",
+    "preferred"
+   ]
+  },
+  {
+   "id": "DQ004",
+   "area": "dev",
+   "title": "Copy Editor",
+   "description": "Who we are: a regional services group with offices in three towns.\nShould you have five years of newsroom experience, it will set you apart.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 5,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "hypothetical",
+    "preferred"
+   ]
+  },
+  {
+   "id": "DQ005",
+   "area": "dev",
+   "title": "Dispatch Coordinator",
+   "description": "Who we are: a regional services group with offices in three towns.\nCandidates with two years of dispatch experience get a leg up.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 2,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "benefit",
+    "preferred"
+   ]
+  },
+  {
+   "id": "DQ006",
+   "area": "dev",
+   "title": "UX Researcher",
+   "description": "Who we are: a regional services group with offices in three towns.\nWe're excited to meet people who bring three years of usability research.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 3,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "affect",
+    "preferred"
+   ]
+  },
+  {
+   "id": "DQ007",
+   "area": "dev",
+   "title": "Mechanic",
+   "description": "Who we are: a regional services group with offices in three towns.\nThree years of diesel repair experience gives you an edge.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 3,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "benefit",
+    "preferred"
+   ]
+  },
+  {
+   "id": "DQ008",
+   "area": "dev",
+   "title": "Office Manager",
+   "description": "Who we are: a regional services group with offices in three towns.\nIt would be wonderful if you had two years of office management experience.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 2,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "affect",
+    "preferred"
+   ]
+  },
+  {
+   "id": "DQ009",
+   "area": "dev",
+   "title": "Lab Assistant",
+   "description": "Who we are: a regional services group with offices in three towns.\nRequirements:\n- Must have 2 years of laboratory experience.\n- Lab safety training\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "must",
+    "required"
+   ]
+  },
+  {
+   "id": "DQ010",
+   "area": "dev",
+   "title": "Payroll Clerk",
+   "description": "Who we are: a regional services group with offices in three towns.\nMinimum of three years of payroll processing experience.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "minimum",
+    "required"
+   ]
+  },
+  {
+   "id": "DQ011",
+   "area": "dev",
+   "title": "Sales Associate",
+   "description": "Who we are: a regional services group with offices in three towns.\nYou should have at least one year of retail experience.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 1,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "required",
+    "should"
+   ]
+  },
+  {
+   "id": "DQ012",
+   "area": "dev",
+   "title": "Dental Assistant",
+   "description": "Who we are: a regional services group with offices in three towns.\nWhat you bring:\n- 2+ years of chairside dental assisting\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "framing",
+    "required",
+    "section"
+   ]
+  },
+  {
+   "id": "DQ013",
+   "area": "dev",
+   "title": "Site Supervisor",
+   "description": "Who we are: a regional services group with offices in three towns.\nThis position requires five years of construction supervision.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 5,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "required",
+    "requires"
+   ]
+  },
+  {
+   "id": "DQ014",
+   "area": "dev",
+   "title": "Accounts Clerk",
+   "description": "Who we are: a regional services group with offices in three towns.\nQualifications\n- Four years of accounts receivable work\n- Excel\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 4,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "required",
+    "section"
+   ]
+  },
+  {
+   "id": "DQ015",
+   "area": "dev",
+   "title": "Customer Care Lead",
+   "description": "Who we are: a regional services group with offices in three towns.\nYou bring three years of call center experience and a calm manner.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "framing",
+    "required"
+   ]
+  },
+  {
+   "id": "DQ016",
+   "area": "dev",
+   "title": "Barista Trainer",
+   "description": "Who we are: a regional services group with offices in three towns.\nThree years of specialty coffee experience is essential.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "essential",
+    "required"
+   ]
+  },
+  {
+   "id": "DQ017",
+   "area": "dev",
+   "title": "Retail Planner",
+   "description": "Who we are: a regional services group with offices in three towns.\nThe role suits someone with roughly four years in merchandising.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": 4,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "unconfirmed"
+   ]
+  },
+  {
+   "id": "DQ018",
+   "area": "dev",
+   "title": "Studio Coordinator",
+   "description": "Who we are: a regional services group with offices in three towns.\nOur last coordinator came to us with six years in production.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "other_person",
+    "ownership"
+   ]
+  },
+  {
+   "id": "DQ019",
+   "area": "dev",
+   "title": "Program Assistant",
+   "description": "Who we are: a regional services group with offices in three towns.\nThree years of nonprofit experience would be a bonus, though not essential.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 3,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "bonus",
+    "preferred"
+   ]
+  },
+  {
+   "id": "DQ020",
+   "area": "dev",
+   "title": "Courier Lead",
+   "description": "Who we are: a regional services group with offices in three towns.\nWe're happy to hear from people who have two years of delivery experience.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 2,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "affect",
+    "preferred"
+   ]
+  },
+  {
+   "id": "DQ021",
+   "area": "dev",
+   "title": "Kitchen Porter",
+   "description": "Who we are: a regional services group with offices in three towns.\nYou do not need any prior kitchen experience; we train every new starter.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "negated_need",
+    "optional"
+   ]
+  },
+  {
+   "id": "DQ022",
+   "area": "dev",
+   "title": "Warehouse Associate",
+   "description": "Who we are: a regional services group with offices in three towns.\nPrevious warehouse experience is not a requirement for this job.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "not_a_requirement",
+    "optional"
+   ]
+  },
+  {
+   "id": "DQ023",
+   "area": "dev",
+   "title": "Tutor",
+   "description": "Who we are: a regional services group with offices in three towns.\nTeaching experience isn't necessary - enthusiasm matters more.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "isnt_necessary",
+    "optional"
+   ]
+  },
+  {
+   "id": "DQ024",
+   "area": "dev",
+   "title": "Greeter",
+   "description": "Who we are: a regional services group with offices in three towns.\nNo prior background in hospitality is needed.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "no_background",
+    "optional"
+   ]
+  },
+  {
+   "id": "DQ025",
+   "area": "dev",
+   "title": "Trainee Technician",
+   "description": "Who we are: a regional services group with offices in three towns.\nExperience in the trade is not expected; full training is given.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "not_expected",
+    "optional"
+   ]
+  },
+  {
+   "id": "DQ026",
+   "area": "dev",
+   "title": "Call Center Agent",
+   "description": "Who we are: a regional services group with offices in three towns.\nPrior experience? Not needed.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "optional",
+    "question"
+   ]
+  },
+  {
+   "id": "DQ027",
+   "area": "dev",
+   "title": "Delivery Driver",
+   "description": "Who we are: a regional services group with offices in three towns.\nExperience is welcome but not required.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "optional",
+    "welcome_not_required"
+   ]
+  },
+  {
+   "id": "DQ028",
+   "area": "dev",
+   "title": "Library Page",
+   "description": "Who we are: a regional services group with offices in three towns.\nWe provide on-the-job training. Two years of library experience is required.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "required",
+    "training_does_not_waive"
+   ]
+  },
+  {
+   "id": "DQ029",
+   "area": "dev",
+   "title": "Junior Planner",
+   "description": "Who we are: a regional services group with offices in three towns.\nOur planners average eight years of tenure, so you will learn quickly. One year of planning experience required.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 1,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "average",
+    "ownership",
+    "required"
+   ]
+  },
+  {
+   "id": "DQ030",
+   "area": "dev",
+   "title": "Assistant Editor",
+   "description": "Who we are: a regional services group with offices in three towns.\nThe founders bring thirty years of publishing experience to the team.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "founders",
+    "ownership"
+   ]
+  },
+  {
+   "id": "DQ031",
+   "area": "dev",
+   "title": "Field Technician",
+   "description": "Who we are: a regional services group with offices in three towns.\nWe have been servicing boilers for 45 years.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "company",
+    "ownership"
+   ]
+  },
+  {
+   "id": "DQ032",
+   "area": "dev",
+   "title": "Nurse Aide",
+   "description": "Who we are: a regional services group with offices in three towns.\nOur nurses have an average of 12 years at the bedside.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "ownership",
+    "staff_average"
+   ]
+  },
+  {
+   "id": "DQ033",
+   "area": "dev",
+   "title": "Apprentice Carpenter",
+   "description": "Who we are: a regional services group with offices in three towns.\nYou will be mentored by carpenters with over 20 years in the trade.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "mentors",
+    "ownership"
+   ]
+  },
+  {
+   "id": "DQ034",
+   "area": "dev",
+   "title": "Archivist",
+   "description": "Who we are: a regional services group with offices in three towns.\nThe collection has grown for 60 years under our curators.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "collection",
+    "ownership"
+   ]
+  },
+  {
+   "id": "DQ035",
+   "area": "dev",
+   "title": "Store Associate",
+   "description": "Who we are: a regional services group with offices in three towns.\nFamily owned for 3 generations and 70 years in business.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "business",
+    "ownership"
+   ]
+  },
+  {
+   "id": "DQ036",
+   "area": "dev",
+   "title": "Analyst",
+   "description": "Who we are: a regional services group with offices in three towns.\nMembers of the team each have more than ten years in analytics.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "ownership",
+    "team_members"
+   ]
+  },
+  {
+   "id": "DQ037",
+   "area": "dev",
+   "title": "Bookkeeper",
+   "description": "Who we are: a regional services group with offices in three towns.\nAn associate degree in Bookkeeping (or three years of bookkeeping experience).\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "bookkeeping"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "parenthetical"
+   ]
+  },
+  {
+   "id": "DQ038",
+   "area": "dev",
+   "title": "Lab Coordinator",
+   "description": "Who we are: a regional services group with offices in three towns.\nA bachelor's degree in Chemistry (alternatively, four years of lab coordination experience).\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "chemistry"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "alternatively",
+    "parenthetical"
+   ]
+  },
+  {
+   "id": "DQ039",
+   "area": "dev",
+   "title": "Help Desk Analyst",
+   "description": "Who we are: a regional services group with offices in three towns.\nA degree in Information Technology (two years of help desk experience also accepted).\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "information technology"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "also_accepted",
+    "alternative",
+    "parenthetical"
+   ]
+  },
+  {
+   "id": "DQ040",
+   "area": "dev",
+   "title": "Paralegal",
+   "description": "Who we are: a regional services group with offices in three towns.\nParalegal certificate or associate degree in Legal Studies (or 3 years as a legal assistant).\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "legal studies"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "parenthetical"
+   ]
+  },
+  {
+   "id": "DQ041",
+   "area": "dev",
+   "title": "Tax Preparer",
+   "description": "Who we are: a regional services group with offices in three towns.\nGraduates in Accounting or candidates with three years of tax experience may apply.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "accounting"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "field",
+    "graduates_in"
+   ]
+  },
+  {
+   "id": "DQ042",
+   "area": "dev",
+   "title": "Biostatistician",
+   "description": "Who we are: a regional services group with offices in three towns.\nDegree holders in Statistics or Biostatistics, or analysts with five years of experience, are invited to apply.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "statistics",
+     "biostatistics"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "field",
+    "holders_in"
+   ]
+  },
+  {
+   "id": "DQ043",
+   "area": "dev",
+   "title": "Junior Accountant",
+   "description": "Who we are: a regional services group with offices in three towns.\nBachelor's degree in Accounting required.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "accounting"
+    ],
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "field",
+    "plain_degree"
+   ]
+  },
+  {
+   "id": "DQ044",
+   "area": "dev",
+   "title": "Software Tester",
+   "description": "Who we are: a regional services group with offices in three towns.\nA degree with a major in Computer Science or a related field.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "computer science"
+    ],
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "field",
+    "major_in",
+    "related_field"
+   ]
+  },
+  {
+   "id": "DQ045",
+   "area": "dev",
+   "title": "Policy Aide",
+   "description": "Who we are: a regional services group with offices in three towns.\nApplicants majoring in Political Science are encouraged; a completed BA in Political Science is required.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "political science"
+    ],
+    "completed": true,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "completed",
+    "field",
+    "majoring"
+   ]
+  },
+  {
+   "id": "DQ046",
+   "area": "dev",
+   "title": "Geologist",
+   "description": "Who we are: a regional services group with offices in three towns.\nB.S. in Geology or Earth Science.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "geology",
+     "earth science"
+    ],
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "abbreviation",
+    "field"
+   ]
+  },
+  {
+   "id": "DQ047",
+   "area": "dev",
+   "title": "Treasury Analyst",
+   "description": "Who we are: a regional services group with offices in three towns.\nA degree in Finance as well as three years of treasury experience.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "finance"
+    ],
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "as_well_as",
+    "cumulative"
+   ]
+  },
+  {
+   "id": "DQ048",
+   "area": "dev",
+   "title": "Program Officer",
+   "description": "Who we are: a regional services group with offices in three towns.\nA bachelor's degree along with four years of grants experience.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 4,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "along_with",
+    "cumulative"
+   ]
+  },
+  {
+   "id": "DQ049",
+   "area": "dev",
+   "title": "Lab Manager",
+   "description": "Who we are: a regional services group with offices in three towns.\nA master's degree in Biology in addition to five years of lab management.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 5,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "biology"
+    ],
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative",
+    "in_addition_to"
+   ]
+  },
+  {
+   "id": "DQ050",
+   "area": "dev",
+   "title": "Controller",
+   "description": "Who we are: a regional services group with offices in three towns.\nCPA preferred. A bachelor's degree in Accounting combined with six years of accounting experience.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 6,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "accounting"
+    ],
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "combined_with",
+    "cumulative"
+   ]
+  },
+  {
+   "id": "DQ051",
+   "area": "dev",
+   "title": "Plant Engineer",
+   "description": "Who we are: a regional services group with offices in three towns.\nAn engineering degree coupled with three years of plant experience.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "coupled_with",
+    "cumulative"
+   ]
+  },
+  {
+   "id": "DQ052",
+   "area": "dev",
+   "title": "HR Manager",
+   "description": "Who we are: a regional services group with offices in three towns.\nA degree in Human Resources together with five years of HR experience.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 5,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "human resources"
+    ],
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative",
+    "together_with"
+   ]
+  },
+  {
+   "id": "DQ053",
+   "area": "dev",
+   "title": "Data Engineer",
+   "description": "Who we are: a regional services group with offices in three towns.\nBachelor's in Computer Science and also two years of data pipeline experience.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "computer science"
+    ],
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "and_also",
+    "cumulative"
+   ]
+  },
+  {
+   "id": "DQ054",
+   "area": "dev",
+   "title": "Network Engineer",
+   "description": "Who we are: a regional services group with offices in three towns.\nWe accept six years of network engineering work instead of the bachelor's degree requirement.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 6
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "substitution",
+    "we_accept"
+   ]
+  },
+  {
+   "id": "DQ055",
+   "area": "dev",
+   "title": "Compliance Analyst",
+   "description": "Who we are: a regional services group with offices in three towns.\nWe will consider four years of compliance work in place of the degree.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "substitution",
+    "we_consider"
+   ]
+  },
+  {
+   "id": "DQ056",
+   "area": "dev",
+   "title": "Office Coordinator",
+   "description": "Who we are: a regional services group with offices in three towns.\nHiring managers may take three years of office experience in lieu of a degree.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "substitution",
+    "third_party_subject"
+   ]
+  },
+  {
+   "id": "DQ057",
+   "area": "dev",
+   "title": "Systems Analyst",
+   "description": "Who we are: a regional services group with offices in three towns.\nBachelor's degree or equivalent experience.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "experience": "equivalent"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "equivalent"
+   ]
+  },
+  {
+   "id": "DQ058",
+   "area": "dev",
+   "title": "Project Coordinator",
+   "description": "Who we are: a regional services group with offices in three towns.\nA degree or an equivalent combination of education and experience.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "experience": "combination"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "combination"
+   ]
+  },
+  {
+   "id": "DQ059",
+   "area": "dev",
+   "title": "Records Clerk",
+   "description": "Who we are: a regional services group with offices in three towns.\nA bachelor's degree; failing that, four years of records management experience.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "failing_that"
+   ]
+  },
+  {
+   "id": "DQ060",
+   "area": "dev",
+   "title": "Research Technician",
+   "description": "Who we are: a regional services group with offices in three towns.\nFour years of research experience can stand in for the bachelor's degree.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "stand_in"
+   ]
+  },
+  {
+   "id": "DQ061",
+   "area": "dev",
+   "title": "IT Support Specialist",
+   "description": "Who we are: a regional services group with offices in three towns.\nThose who have not finished a degree need three years of IT support experience.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "condition",
+    "not_finished"
+   ]
+  },
+  {
+   "id": "DQ062",
+   "area": "dev",
+   "title": "Engineering Intern",
+   "description": "Who we are: a regional services group with offices in three towns.\nA completed bachelor's degree in Civil Engineering or one year of civil design experience.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 1
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "civil engineering"
+    ],
+    "completed": true,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "completed"
+   ]
+  },
+  {
+   "id": "DQ063",
+   "area": "dev",
+   "title": "Graduate Analyst",
+   "description": "Who we are: a regional services group with offices in three towns.\nApplicants must have finished a bachelor's degree in Economics or have two years of analyst experience.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "economics"
+    ],
+    "completed": true,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "completed",
+    "finished"
+   ]
+  },
+  {
+   "id": "DQ064",
+   "area": "dev",
+   "title": "Teacher",
+   "description": "Who we are: a regional services group with offices in three towns.\nAn earned bachelor's degree in Education is required.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "education"
+    ],
+    "completed": true,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "completed",
+    "earned"
+   ]
+  },
+  {
+   "id": "DQ065",
+   "area": "dev",
+   "title": "Research Associate",
+   "description": "Who we are: a regional services group with offices in three towns.\nA conferred master's degree in Psychology or four years of research work.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "psychology"
+    ],
+    "completed": true,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "completed",
+    "conferred"
+   ]
+  },
+  {
+   "id": "DQ066",
+   "area": "dev",
+   "title": "Childcare Lead",
+   "description": "Who we are: a regional services group with offices in three towns.\nAn associate degree in Early Childhood Education or three years spent working in childcare.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "early childhood education"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "spent_working"
+   ]
+  },
+  {
+   "id": "DQ067",
+   "area": "dev",
+   "title": "Fleet Planner",
+   "description": "Who we are: a regional services group with offices in three towns.\nA bachelor's degree or five years working in fleet operations.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "years_working"
+   ]
+  },
+  {
+   "id": "DQ068",
+   "area": "dev",
+   "title": "Event Planner",
+   "description": "Who we are: a regional services group with offices in three towns.\nFour years in the field, or a degree in Hospitality.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "years": 4
+      }
+     ],
+     [
+      {
+       "degree": "any"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "hospitality"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "in_the_field",
+    "years_first"
+   ]
+  },
+  {
+   "id": "DQ069",
+   "area": "dev",
+   "title": "Network Technician",
+   "description": "Who we are: a regional services group with offices in three towns.\nAssociate degree in Networking or 2 years of network support experience.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "networking"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "or"
+   ]
+  },
+  {
+   "id": "DQ070",
+   "area": "dev",
+   "title": "Quality Inspector",
+   "description": "Who we are: a regional services group with offices in three towns.\nEither a two-year degree in Quality Technology or three years of inspection work.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "quality technology"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "either"
+   ]
+  },
+  {
+   "id": "DQ071",
+   "area": "dev",
+   "title": "Planner",
+   "description": "Who we are: a regional services group with offices in three towns.\nA bachelor's degree. Alternatively, five years of production planning experience.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "adjacent",
+    "alternative",
+    "alternatively"
+   ]
+  },
+  {
+   "id": "DQ072",
+   "area": "dev",
+   "title": "Coordinator",
+   "description": "Who we are: a regional services group with offices in three towns.\nNo degree? Four years of coordination experience works for us.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "question"
+   ]
+  },
+  {
+   "id": "DQ073",
+   "area": "dev",
+   "title": "Underwriter",
+   "description": "Who we are: a regional services group with offices in three towns.\nApplicants without a bachelor's degree need five years of underwriting experience.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "condition"
+   ]
+  },
+  {
+   "id": "DQ074",
+   "area": "dev",
+   "title": "Administrator",
+   "description": "Who we are: a regional services group with offices in three towns.\nYou qualify with either:\n- a bachelor's degree in Business\n- four years of administrative experience\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "business"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "list"
+   ]
+  },
+  {
+   "id": "DQ075",
+   "area": "dev",
+   "title": "Purchasing Agent",
+   "description": "Who we are: a regional services group with offices in three towns.\nA degree in Supply Chain, or a high school diploma and four years of purchasing experience.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "supply chain"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "combined"
+   ]
+  },
+  {
+   "id": "DQ076",
+   "area": "dev",
+   "title": "Financial Analyst",
+   "description": "Who we are: a regional services group with offices in three towns.\nMBA, or a bachelor's degree with three years of financial analysis.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      }
+     ],
+     [
+      {
+       "degree": "bachelor"
+      },
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "combined_path"
+   ]
+  },
+  {
+   "id": "DQ077",
+   "area": "dev",
+   "title": "Translator",
+   "description": "Who we are: a regional services group with offices in three towns.\nWe welcome graduates in Linguistics or translators with five years of experience.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "linguistics"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "field",
+    "people_paths"
+   ]
+  },
+  {
+   "id": "DQ078",
+   "area": "dev",
+   "title": "Surveyor",
+   "description": "Who we are: a regional services group with offices in three towns.\nFive years of survey experience may substitute for the degree in Surveying.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "surveying"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "substitution"
+   ]
+  },
+  {
+   "id": "DQ079",
+   "area": "dev",
+   "title": "Security Analyst",
+   "description": "Who we are: a regional services group with offices in three towns.\nTwo years of SOC experience, plus a degree in Cybersecurity or two additional years of security work.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "nested",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "cybersecurity"
+    ],
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "nested"
+   ]
+  },
+  {
+   "id": "DQ080",
+   "area": "dev",
+   "title": "Payroll Specialist",
+   "description": "Who we are: a regional services group with offices in three towns.\nThree years of payroll experience and either a bachelor's degree or equivalent experience.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "nested",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "experience": "equivalent"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "equivalent",
+    "nested"
+   ]
+  },
+  {
+   "id": "DQ081",
+   "area": "dev",
+   "title": "Clinical Supervisor",
+   "description": "Who we are: a regional services group with offices in three towns.\nFour years of clinical experience; in addition, a master's degree or three more years of supervision.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "nested",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": 4,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "in_addition",
+    "nested"
+   ]
+  },
+  {
+   "id": "DQ082",
+   "area": "dev",
+   "title": "Operations Lead",
+   "description": "Who we are: a regional services group with offices in three towns.\nBachelor's degree and/or four years of operations experience.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "and_or",
+    "unclear"
+   ]
+  },
+  {
+   "id": "DQ083",
+   "area": "dev",
+   "title": "Analyst II",
+   "description": "Who we are: a regional services group with offices in three towns.\nA degree and two years or five years of experience.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "unclear",
+    "ungrouped"
+   ]
+  },
+  {
+   "id": "DQ084",
+   "area": "dev",
+   "title": "Estimator",
+   "description": "Who we are: a regional services group with offices in three towns.\nYear-for-year experience may replace the degree.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "unclear",
+    "year_for_year"
+   ]
+  },
+  {
+   "id": "DQ085",
+   "area": "dev",
+   "title": "Pharmacist",
+   "description": "Who we are: a regional services group with offices in three towns.\nDoctor of Pharmacy and a state license. Two years of retail pharmacy experience required.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "plain",
+    "required"
+   ]
+  },
+  {
+   "id": "DQ086",
+   "area": "dev",
+   "title": "Graphic Designer",
+   "description": "Who we are: a regional services group with offices in three towns.\nBFA in Graphic Design. 3+ years of agency experience.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "graphic design"
+    ],
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "field",
+    "framing",
+    "plain"
+   ]
+  },
+  {
+   "id": "DQ087",
+   "area": "dev",
+   "title": "Courier",
+   "description": "Who we are: a regional services group with offices in three towns.\nA clean driving record. Experience preferred but not required.\nWhat we offer: health cover and paid volunteer days.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "optional",
+    "preferred_not_required"
+   ]
+  }
+ ]
+}

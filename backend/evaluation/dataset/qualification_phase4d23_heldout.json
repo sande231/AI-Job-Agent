@@ -1,0 +1,4150 @@
+{
+ "labels_version": "4d23.1",
+ "split": "heldout",
+ "policy": "ground_truth/phase4d23_qualification_policy.md",
+ "cases": [
+  {
+   "id": "QZ001",
+   "area": "heldout",
+   "title": "Radiology Technologist",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nCandidates should hold an associate degree in Radiologic Technology or bring two years of diagnostic imaging experience.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "radiologic technology"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame01"
+   ]
+  },
+  {
+   "id": "QZ002",
+   "area": "heldout",
+   "title": "Fisheries Biologist",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nCandidates should hold a bachelor's degree in Marine Biology or bring 4 years of fisheries fieldwork experience.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "marine biology"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame01"
+   ]
+  },
+  {
+   "id": "QZ003",
+   "area": "heldout",
+   "title": "Veterinary Technician",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nCandidates should hold an associate degree in Veterinary Technology or bring three years of veterinary clinic experience.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "veterinary technology"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame01"
+   ]
+  },
+  {
+   "id": "QZ004",
+   "area": "heldout",
+   "title": "HVAC Installer",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nCandidates should hold an associate degree in HVAC Technology or bring 4 years of HVAC installation experience.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "hvac technology"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame01"
+   ]
+  },
+  {
+   "id": "QZ005",
+   "area": "heldout",
+   "title": "Curator",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nQualifying routes: a master's degree in Museum Studies, or 7 years of museum curation work.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      }
+     ],
+     [
+      {
+       "years": 7
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "museum studies"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame02"
+   ]
+  },
+  {
+   "id": "QZ006",
+   "area": "heldout",
+   "title": "Corrections Officer",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nQualifying routes: a bachelor's degree in Criminal Justice, or four years of corrections work.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "criminal justice"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame02"
+   ]
+  },
+  {
+   "id": "QZ007",
+   "area": "heldout",
+   "title": "Medical Assistant",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nQualifying routes: an associate degree in Medical Assisting, or 2 years of clinical medical assisting work.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "medical assisting"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame02"
+   ]
+  },
+  {
+   "id": "QZ008",
+   "area": "heldout",
+   "title": "Farm Manager",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nQualifying routes: a bachelor's degree in Agriculture, or four years of farm management work.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "agriculture"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame02"
+   ]
+  },
+  {
+   "id": "QZ009",
+   "area": "heldout",
+   "title": "Dietitian Assistant",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nA bachelor's degree in Dietetics - or, failing a degree, four years of nutrition counseling.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "dietetics"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame03"
+   ]
+  },
+  {
+   "id": "QZ010",
+   "area": "heldout",
+   "title": "Strength Coach",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nA bachelor's degree in Kinesiology - or, failing a degree, 3 years of athletic coaching.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "kinesiology"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame03"
+   ]
+  },
+  {
+   "id": "QZ011",
+   "area": "heldout",
+   "title": "Property Manager",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nA bachelor's degree in Real Estate - or, failing a degree, five years of property management.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "real estate"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame03"
+   ]
+  },
+  {
+   "id": "QZ012",
+   "area": "heldout",
+   "title": "Hotel Supervisor",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nA bachelor's degree in Hospitality Management - or, failing a degree, 4 years of hotel operations.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "hospitality management"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame03"
+   ]
+  },
+  {
+   "id": "QZ013",
+   "area": "heldout",
+   "title": "Environmental Specialist",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nHolders of a bachelor's degree in Environmental Science, or people with 3 years of environmental monitoring experience, are eligible.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "environmental science"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame04"
+   ]
+  },
+  {
+   "id": "QZ014",
+   "area": "heldout",
+   "title": "Caseworker",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nHolders of a master's degree in Social Work, or people with six years of casework experience, are eligible.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      }
+     ],
+     [
+      {
+       "years": 6
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "social work"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame04"
+   ]
+  },
+  {
+   "id": "QZ015",
+   "area": "heldout",
+   "title": "Quantitative Researcher",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nHolders of a bachelor's degree in Statistics, or people with 5 years of quantitative research experience, are eligible.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "statistics"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame04"
+   ]
+  },
+  {
+   "id": "QZ016",
+   "area": "heldout",
+   "title": "Welder Fabricator",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nHolders of an associate degree in Welding Technology, or people with three years of welding fabrication experience, are eligible.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "welding technology"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame04"
+   ]
+  },
+  {
+   "id": "QZ017",
+   "area": "heldout",
+   "title": "Legal Assistant",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nInstead of a degree, two years of law firm experience is fine.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame05"
+   ]
+  },
+  {
+   "id": "QZ018",
+   "area": "heldout",
+   "title": "Architectural Drafter",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nInstead of a degree, 5 years of architectural drafting experience is fine.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame05"
+   ]
+  },
+  {
+   "id": "QZ019",
+   "area": "heldout",
+   "title": "Reporter",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nInstead of a degree, three years of news reporting experience is fine.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame05"
+   ]
+  },
+  {
+   "id": "QZ020",
+   "area": "heldout",
+   "title": "Landscape Designer",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nInstead of a degree, 3 years of landscape design experience is fine.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame05"
+   ]
+  },
+  {
+   "id": "QZ021",
+   "area": "heldout",
+   "title": "Video Editor",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nWe'll treat 4 years of video editing experience as equal to a bachelor's degree in Film Production.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "film production"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame06"
+   ]
+  },
+  {
+   "id": "QZ022",
+   "area": "heldout",
+   "title": "Flight Dispatcher",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nWe'll treat three years of flight operations experience as equal to an associate degree in Aviation.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "aviation"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame06"
+   ]
+  },
+  {
+   "id": "QZ023",
+   "area": "heldout",
+   "title": "Radiology Technologist",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nWe'll treat 2 years of diagnostic imaging experience as equal to an associate degree in Radiologic Technology.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "radiologic technology"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame06"
+   ]
+  },
+  {
+   "id": "QZ024",
+   "area": "heldout",
+   "title": "Fisheries Biologist",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nWe'll treat four years of fisheries fieldwork experience as equal to a bachelor's degree in Marine Biology.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "marine biology"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame06"
+   ]
+  },
+  {
+   "id": "QZ025",
+   "area": "heldout",
+   "title": "Veterinary Technician",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nAn associate degree in Veterinary Technology; otherwise three years of veterinary clinic.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "veterinary technology"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame07"
+   ]
+  },
+  {
+   "id": "QZ026",
+   "area": "heldout",
+   "title": "HVAC Installer",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nAn associate degree in HVAC Technology; otherwise 4 years of HVAC installation.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "hvac technology"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame07"
+   ]
+  },
+  {
+   "id": "QZ027",
+   "area": "heldout",
+   "title": "Curator",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nA master's degree in Museum Studies; otherwise seven years of museum curation.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      }
+     ],
+     [
+      {
+       "years": 7
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "museum studies"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame07"
+   ]
+  },
+  {
+   "id": "QZ028",
+   "area": "heldout",
+   "title": "Corrections Officer",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nA bachelor's degree in Criminal Justice; otherwise 4 years of corrections.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "criminal justice"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame07"
+   ]
+  },
+  {
+   "id": "QZ029",
+   "area": "heldout",
+   "title": "Medical Assistant",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nIf you lack an associate degree, we expect 2 years of clinical medical assisting experience instead.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "frame08"
+   ]
+  },
+  {
+   "id": "QZ030",
+   "area": "heldout",
+   "title": "Farm Manager",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nIf you lack a bachelor's degree, we expect four years of farm management experience instead.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "frame08"
+   ]
+  },
+  {
+   "id": "QZ031",
+   "area": "heldout",
+   "title": "Dietitian Assistant",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nIf you lack a bachelor's degree, we expect 4 years of nutrition counseling experience instead.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "frame08"
+   ]
+  },
+  {
+   "id": "QZ032",
+   "area": "heldout",
+   "title": "Strength Coach",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nIf you lack a bachelor's degree, we expect three years of athletic coaching experience instead.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "frame08"
+   ]
+  },
+  {
+   "id": "QZ033",
+   "area": "heldout",
+   "title": "Property Manager",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nFive years of property management can replace a bachelor's degree in Real Estate.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "real estate"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame09"
+   ]
+  },
+  {
+   "id": "QZ034",
+   "area": "heldout",
+   "title": "Hotel Supervisor",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\n4 years of hotel operations can replace a bachelor's degree in Hospitality Management.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "hospitality management"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame09"
+   ]
+  },
+  {
+   "id": "QZ035",
+   "area": "heldout",
+   "title": "Environmental Specialist",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nThree years of environmental monitoring can replace a bachelor's degree in Environmental Science.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "environmental science"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame09"
+   ]
+  },
+  {
+   "id": "QZ036",
+   "area": "heldout",
+   "title": "Caseworker",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\n6 years of casework can replace a master's degree in Social Work.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      }
+     ],
+     [
+      {
+       "years": 6
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "social work"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame09"
+   ]
+  },
+  {
+   "id": "QZ037",
+   "area": "heldout",
+   "title": "Quantitative Researcher",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nA bachelor's degree in Statistics (or 5 years' experience in quantitative research).\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "statistics"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame10"
+   ]
+  },
+  {
+   "id": "QZ038",
+   "area": "heldout",
+   "title": "Welder Fabricator",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nAn associate degree in Welding Technology (or three years' experience in welding fabrication).\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "welding technology"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame10"
+   ]
+  },
+  {
+   "id": "QZ039",
+   "area": "heldout",
+   "title": "Legal Assistant",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nAn associate degree in Paralegal Studies (or 2 years' experience in law firm).\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "paralegal studies"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame10"
+   ]
+  },
+  {
+   "id": "QZ040",
+   "area": "heldout",
+   "title": "Architectural Drafter",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nA bachelor's degree in Architecture (or five years' experience in architectural drafting).\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "architecture"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame10"
+   ]
+  },
+  {
+   "id": "QZ041",
+   "area": "heldout",
+   "title": "Reporter",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nA bachelor's degree in Journalism - or three years of news reporting experience - is required.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "journalism"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame11"
+   ]
+  },
+  {
+   "id": "QZ042",
+   "area": "heldout",
+   "title": "Landscape Designer",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nAn associate degree in Horticulture - or 3 years of landscape design experience - is required.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "horticulture"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame11"
+   ]
+  },
+  {
+   "id": "QZ043",
+   "area": "heldout",
+   "title": "Video Editor",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nA bachelor's degree in Film Production - or four years of video editing experience - is required.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "film production"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame11"
+   ]
+  },
+  {
+   "id": "QZ044",
+   "area": "heldout",
+   "title": "Flight Dispatcher",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nAn associate degree in Aviation - or 3 years of flight operations experience - is required.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "aviation"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame11"
+   ]
+  },
+  {
+   "id": "QZ045",
+   "area": "heldout",
+   "title": "Radiology Technologist",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nWe hire people with an associate degree in Radiologic Technology or with 2 years of diagnostic imaging experience.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "radiologic technology"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame12"
+   ]
+  },
+  {
+   "id": "QZ046",
+   "area": "heldout",
+   "title": "Fisheries Biologist",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nWe hire people with a bachelor's degree in Marine Biology or with four years of fisheries fieldwork experience.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "marine biology"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame12"
+   ]
+  },
+  {
+   "id": "QZ047",
+   "area": "heldout",
+   "title": "Veterinary Technician",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nWe hire people with an associate degree in Veterinary Technology or with 3 years of veterinary clinic experience.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "veterinary technology"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame12"
+   ]
+  },
+  {
+   "id": "QZ048",
+   "area": "heldout",
+   "title": "HVAC Installer",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nWe hire people with an associate degree in HVAC Technology or with four years of HVAC installation experience.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "hvac technology"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame12"
+   ]
+  },
+  {
+   "id": "QZ049",
+   "area": "heldout",
+   "title": "Curator",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nYou must have completed a master's degree in Museum Studies, or worked seven years in museum curation.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      }
+     ],
+     [
+      {
+       "years": 7
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "museum studies"
+    ],
+    "completed": true,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame13"
+   ]
+  },
+  {
+   "id": "QZ050",
+   "area": "heldout",
+   "title": "Corrections Officer",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nYou must have completed a bachelor's degree in Criminal Justice, or worked 4 years in corrections.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "criminal justice"
+    ],
+    "completed": true,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame13"
+   ]
+  },
+  {
+   "id": "QZ051",
+   "area": "heldout",
+   "title": "Medical Assistant",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nYou must have completed an associate degree in Medical Assisting, or worked two years in clinical medical assisting.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "medical assisting"
+    ],
+    "completed": true,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame13"
+   ]
+  },
+  {
+   "id": "QZ052",
+   "area": "heldout",
+   "title": "Farm Manager",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nYou must have completed a bachelor's degree in Agriculture, or worked 4 years in farm management.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "agriculture"
+    ],
+    "completed": true,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame13"
+   ]
+  },
+  {
+   "id": "QZ053",
+   "area": "heldout",
+   "title": "Dietitian Assistant",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nEither route works: a bachelor's degree in Dietetics, or 4 years in nutrition counseling.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "dietetics"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame14"
+   ]
+  },
+  {
+   "id": "QZ054",
+   "area": "heldout",
+   "title": "Strength Coach",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nEither route works: a bachelor's degree in Kinesiology, or three years in athletic coaching.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "kinesiology"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame14"
+   ]
+  },
+  {
+   "id": "QZ055",
+   "area": "heldout",
+   "title": "Property Manager",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nEither route works: a bachelor's degree in Real Estate, or 5 years in property management.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "real estate"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame14"
+   ]
+  },
+  {
+   "id": "QZ056",
+   "area": "heldout",
+   "title": "Hotel Supervisor",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nEither route works: a bachelor's degree in Hospitality Management, or four years in hotel operations.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "hospitality management"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame14"
+   ]
+  },
+  {
+   "id": "QZ057",
+   "area": "heldout",
+   "title": "Environmental Specialist",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nA bachelor's degree in Environmental Science. Candidates who instead have three years of environmental monitoring experience will be considered.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "environmental science"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame15"
+   ]
+  },
+  {
+   "id": "QZ058",
+   "area": "heldout",
+   "title": "Caseworker",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nA master's degree in Social Work. Candidates who instead have 6 years of casework experience will be considered.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      }
+     ],
+     [
+      {
+       "years": 6
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "social work"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame15"
+   ]
+  },
+  {
+   "id": "QZ059",
+   "area": "heldout",
+   "title": "Quantitative Researcher",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nA bachelor's degree in Statistics. Candidates who instead have five years of quantitative research experience will be considered.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "statistics"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame15"
+   ]
+  },
+  {
+   "id": "QZ060",
+   "area": "heldout",
+   "title": "Welder Fabricator",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nAn associate degree in Welding Technology. Candidates who instead have 3 years of welding fabrication experience will be considered.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "welding technology"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame15"
+   ]
+  },
+  {
+   "id": "QZ061",
+   "area": "heldout",
+   "title": "Outreach Coordinator",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nEither route works for us: an MSW, or eight years in community outreach.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      }
+     ],
+     [
+      {
+       "years": 8
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "abbreviation",
+    "alternative"
+   ]
+  },
+  {
+   "id": "QZ062",
+   "area": "heldout",
+   "title": "Physicist",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nEither a PhD in Physics, or a master's degree in Physics plus four years of research.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "phd"
+      }
+     ],
+     [
+      {
+       "degree": "master"
+      },
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "physics"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "combined_path"
+   ]
+  },
+  {
+   "id": "QZ063",
+   "area": "heldout",
+   "title": "Pharmacy Technician",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nAn associate degree (or 2 years' experience as a pharmacy technician).\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "parenthetical"
+   ]
+  },
+  {
+   "id": "QZ064",
+   "area": "heldout",
+   "title": "PR Specialist",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nA BA in Communications (alternatively 3 years in public relations).\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "communications"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "alternatively",
+    "parenthetical"
+   ]
+  },
+  {
+   "id": "QZ065",
+   "area": "heldout",
+   "title": "Agronomist",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nA degree in Agronomy - or 4 years of crop consulting - is expected.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "agronomy"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "dashes"
+   ]
+  },
+  {
+   "id": "QZ066",
+   "area": "heldout",
+   "title": "Registered Nurse",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nBachelor's degree in Nursing.\nCandidates who instead have five years of clinical nursing experience will be considered.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "nursing"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "adjacent",
+    "alternative",
+    "instead"
+   ]
+  },
+  {
+   "id": "QZ067",
+   "area": "heldout",
+   "title": "Librarian",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nGraduates of a Library Science master's program, or library staff with six years of experience.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      }
+     ],
+     [
+      {
+       "years": 6
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "library science"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "graduates_of"
+   ]
+  },
+  {
+   "id": "QZ068",
+   "area": "heldout",
+   "title": "Court Clerk",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nNot degreed? Then four years of court administration experience is what we need.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "question"
+   ]
+  },
+  {
+   "id": "QZ069",
+   "area": "heldout",
+   "title": "Claims Adjuster",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nThe degree requirement is waived for anyone with five years of claims adjusting.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "waived"
+   ]
+  },
+  {
+   "id": "QZ070",
+   "area": "heldout",
+   "title": "Survey Technician",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nThree years of land surveying will be accepted as a substitute for the associate degree.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "substitute"
+   ]
+  },
+  {
+   "id": "QZ071",
+   "area": "heldout",
+   "title": "Business Analyst",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nBachelor's degree or comparable work history.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "experience": "equivalent"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "equivalent"
+   ]
+  },
+  {
+   "id": "QZ072",
+   "area": "heldout",
+   "title": "Service Planner",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nA degree, or equivalent practical experience.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "experience": "equivalent"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "equivalent"
+   ]
+  },
+  {
+   "id": "QZ073",
+   "area": "heldout",
+   "title": "Training Lead",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nBachelor's degree, or an equivalent mix of training and experience.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "experience": "combination"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "combination"
+   ]
+  },
+  {
+   "id": "QZ074",
+   "area": "heldout",
+   "title": "Facilities Planner",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nAn associate degree or equivalent professional experience.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "experience": "equivalent"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "equivalent"
+   ]
+  },
+  {
+   "id": "QZ075",
+   "area": "heldout",
+   "title": "Development Officer",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nFour years of grant writing experience would be a real asset.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 4,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "QZ076",
+   "area": "heldout",
+   "title": "Front Desk Agent",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nIt helps if you've got two years of hotel experience.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 2,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "QZ077",
+   "area": "heldout",
+   "title": "Fundraiser",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nWe'd value three years of nonprofit fundraising experience.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 3,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "QZ078",
+   "area": "heldout",
+   "title": "Phone Agent",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nBonus if you've logged two years in a call center.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 2,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "QZ079",
+   "area": "heldout",
+   "title": "Designer",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nIdeal candidates will have five years of design experience.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 5,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "QZ080",
+   "area": "heldout",
+   "title": "Field Sales Rep",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nApplicants with three years of field sales experience will be prioritised.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 3,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "QZ081",
+   "area": "heldout",
+   "title": "Gallery Assistant",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nWe'd particularly welcome four years of gallery experience.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 4,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "QZ082",
+   "area": "heldout",
+   "title": "Bartender",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nTwo years of bartending experience would put you ahead.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 2,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "QZ083",
+   "area": "heldout",
+   "title": "Fleet Coordinator",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nExtra consideration goes to people with six years of fleet experience.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 6,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "QZ084",
+   "area": "heldout",
+   "title": "Tutor Lead",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nWe'd be glad to see three years of tutoring experience.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 3,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "QZ085",
+   "area": "heldout",
+   "title": "Logistics Assistant",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nExperience of 4 years in logistics is desirable.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 4,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "QZ086",
+   "area": "heldout",
+   "title": "Features Writer",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nA track record of five years in journalism would be nice.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 5,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "QZ087",
+   "area": "heldout",
+   "title": "HVAC Technician",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nSuccessful applicants will have at least four years of HVAC experience.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 4,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "required"
+   ]
+  },
+  {
+   "id": "QZ088",
+   "area": "heldout",
+   "title": "Vet Assistant",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nCandidates need two years of veterinary experience.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "required"
+   ]
+  },
+  {
+   "id": "QZ089",
+   "area": "heldout",
+   "title": "Leasing Agent",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nApplicants are expected to have three years of property management experience.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "required"
+   ]
+  },
+  {
+   "id": "QZ090",
+   "area": "heldout",
+   "title": "Roofer",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nMinimum qualifications:\n- 5 years in commercial roofing\n- Fall protection card\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 5,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "required",
+    "section"
+   ]
+  },
+  {
+   "id": "QZ091",
+   "area": "heldout",
+   "title": "Night Auditor",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nA minimum three years' experience in hotel operations.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "required"
+   ]
+  },
+  {
+   "id": "QZ092",
+   "area": "heldout",
+   "title": "Dispatcher",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nYou will have spent at least two years in a dispatch role.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "required"
+   ]
+  },
+  {
+   "id": "QZ093",
+   "area": "heldout",
+   "title": "Aircraft Mechanic",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nMust bring six years of aviation maintenance experience.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 6,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "required"
+   ]
+  },
+  {
+   "id": "QZ094",
+   "area": "heldout",
+   "title": "Farmhand Lead",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nRequirements include four years of farm work.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 4,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "required"
+   ]
+  },
+  {
+   "id": "QZ095",
+   "area": "heldout",
+   "title": "Corrections Sergeant",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nFive years of corrections experience is mandatory.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 5,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "required"
+   ]
+  },
+  {
+   "id": "QZ096",
+   "area": "heldout",
+   "title": "Lab Courier",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nPrior experience: 3 years (required).\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "required"
+   ]
+  },
+  {
+   "id": "QZ097",
+   "area": "heldout",
+   "title": "Phlebotomist",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nWe require two years of phlebotomy experience.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "required"
+   ]
+  },
+  {
+   "id": "QZ098",
+   "area": "heldout",
+   "title": "Court Reporter",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nOnly applicants with four years of court reporting experience will be considered.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 4,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "required"
+   ]
+  },
+  {
+   "id": "QZ099",
+   "area": "heldout",
+   "title": "Merchandiser",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nThis role is a fit for someone with about four years in visual merchandising.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": 4,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "unconfirmed"
+   ]
+  },
+  {
+   "id": "QZ100",
+   "area": "heldout",
+   "title": "Prep Cook",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nNever worked in a kitchen? That's fine.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "optional"
+   ]
+  },
+  {
+   "id": "QZ101",
+   "area": "heldout",
+   "title": "Picker",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nWe don't ask for previous experience.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "optional"
+   ]
+  },
+  {
+   "id": "QZ102",
+   "area": "heldout",
+   "title": "Usher",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nExperience: none needed.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "optional"
+   ]
+  },
+  {
+   "id": "QZ103",
+   "area": "heldout",
+   "title": "Care Assistant",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nPrior experience is not essential.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "optional"
+   ]
+  },
+  {
+   "id": "QZ104",
+   "area": "heldout",
+   "title": "Mover",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nYou won't need prior experience to apply.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "optional"
+   ]
+  },
+  {
+   "id": "QZ105",
+   "area": "heldout",
+   "title": "Sales Trainee",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nNo background in sales? No problem.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "optional"
+   ]
+  },
+  {
+   "id": "QZ106",
+   "area": "heldout",
+   "title": "Parking Attendant",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nExperience is a nice-to-have, not a must.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "optional"
+   ]
+  },
+  {
+   "id": "QZ107",
+   "area": "heldout",
+   "title": "Groundskeeper",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nNewcomers to the trade are encouraged to apply.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "optional"
+   ]
+  },
+  {
+   "id": "QZ108",
+   "area": "heldout",
+   "title": "Delivery Driver II",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nOur drivers average 11 years with the company.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "ownership"
+   ]
+  },
+  {
+   "id": "QZ109",
+   "area": "heldout",
+   "title": "Roofing Helper",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nOur crew leaders have 15+ years in roofing.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "ownership"
+   ]
+  },
+  {
+   "id": "QZ110",
+   "area": "heldout",
+   "title": "Dental Receptionist",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nThe practice has served patients for 35 years.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "ownership"
+   ]
+  },
+  {
+   "id": "QZ111",
+   "area": "heldout",
+   "title": "Aerospace Technician",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nSeveral of our engineers have spent 20 years in aerospace.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "ownership"
+   ]
+  },
+  {
+   "id": "QZ112",
+   "area": "heldout",
+   "title": "Volunteer Coordinator",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nOur volunteers bring 25 years of combined experience.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "ownership"
+   ]
+  },
+  {
+   "id": "QZ113",
+   "area": "heldout",
+   "title": "Feed Store Clerk",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nTrusted by local farmers for 80 years.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "ownership"
+   ]
+  },
+  {
+   "id": "QZ114",
+   "area": "heldout",
+   "title": "Junior Technician",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nYou'll shadow technicians with 10+ years of experience.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "ownership"
+   ]
+  },
+  {
+   "id": "QZ115",
+   "area": "heldout",
+   "title": "Office Junior",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nOur partners have practised law for 30 years. One year of office experience is required.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 1,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "ownership",
+    "required"
+   ]
+  },
+  {
+   "id": "QZ116",
+   "area": "heldout",
+   "title": "Brand Specialist",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nA bachelor's degree in Marketing alongside three years of brand experience.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "marketing"
+    ],
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QZ117",
+   "area": "heldout",
+   "title": "Dental Hygienist",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nAssociate degree in Dental Hygiene plus 2 years of clinical work.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "dental hygiene"
+    ],
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QZ118",
+   "area": "heldout",
+   "title": "Clinical Social Worker",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nA master's degree in Social Work and, in addition, two years of supervised practice.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "social work"
+    ],
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QZ119",
+   "area": "heldout",
+   "title": "Civil Designer",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nBachelor's degree in Civil Engineering with no fewer than four years of design experience.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 4,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "civil engineering"
+    ],
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QZ120",
+   "area": "heldout",
+   "title": "Audit Senior",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nBoth a degree in Finance and five years of audit experience are needed.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 5,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "finance"
+    ],
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QZ121",
+   "area": "heldout",
+   "title": "HVAC Lead",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nAn associate degree, on top of three years of HVAC work.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QZ122",
+   "area": "heldout",
+   "title": "News Editor",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nA BA in Journalism; also, two years of newsroom experience.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "journalism"
+    ],
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QZ123",
+   "area": "heldout",
+   "title": "Procurement Officer",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nA bachelor's degree and at least four years of procurement experience.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 4,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QZ124",
+   "area": "heldout",
+   "title": "Nursery Manager",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nAlongside a degree in Horticulture, three years of nursery work.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "horticulture"
+    ],
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QZ125",
+   "area": "heldout",
+   "title": "Athletic Trainer",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nDegree in Kinesiology, as well as two years coaching athletes.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "kinesiology"
+    ],
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QZ126",
+   "area": "heldout",
+   "title": "Dispatch Supervisor",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nThree years of dispatch experience plus a degree in Logistics or comparable experience.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "nested",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "experience": "equivalent"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "logistics"
+    ],
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "nested"
+   ]
+  },
+  {
+   "id": "QZ127",
+   "area": "heldout",
+   "title": "Charge Nurse",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nFive years of nursing experience along with either a BSN or three further years of charge nurse work.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "nested",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": 5,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "nested"
+   ]
+  },
+  {
+   "id": "QZ128",
+   "area": "heldout",
+   "title": "Fabrication Lead",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nTwo years of welding plus an associate degree or another two years of fabrication.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "nested",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "nested"
+   ]
+  },
+  {
+   "id": "QZ129",
+   "area": "heldout",
+   "title": "Audit Manager",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nSix years of audit work, together with a master's degree or four more years in audit leadership.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "nested",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": 6,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "nested"
+   ]
+  },
+  {
+   "id": "QZ130",
+   "area": "heldout",
+   "title": "Admin Lead",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nAssociate degree and/or 2 years of office work.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "unclear"
+   ]
+  },
+  {
+   "id": "QZ131",
+   "area": "heldout",
+   "title": "Coordinator II",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nDegree and three years or six years of experience.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "unclear"
+   ]
+  },
+  {
+   "id": "QZ132",
+   "area": "heldout",
+   "title": "Analyst III",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nYear for year, experience may be counted toward the degree.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "unclear"
+   ]
+  },
+  {
+   "id": "QZ133",
+   "area": "heldout",
+   "title": "Planner II",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nBachelor's degree / five years of experience.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "unclear"
+   ]
+  },
+  {
+   "id": "QZ134",
+   "area": "heldout",
+   "title": "Nutritionist",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nBachelor's degree in Nutrition required.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "nutrition"
+    ],
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "field"
+   ]
+  },
+  {
+   "id": "QZ135",
+   "area": "heldout",
+   "title": "Mechanical Engineer",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nApplicants must be graduates in Mechanical Engineering.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "mechanical engineering"
+    ],
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "field"
+   ]
+  },
+  {
+   "id": "QZ136",
+   "area": "heldout",
+   "title": "Research Scientist",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nA degree in Physics, Mathematics or a closely related subject.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "physics",
+     "mathematics"
+    ],
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "field"
+   ]
+  },
+  {
+   "id": "QZ137",
+   "area": "heldout",
+   "title": "Biology Teacher",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nWe are looking for Biology majors who have completed their degree.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "biology"
+    ],
+    "completed": true,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "completed",
+    "field"
+   ]
+  },
+  {
+   "id": "QZ138",
+   "area": "heldout",
+   "title": "Chemist",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nBSc Chemistry essential.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "chemistry"
+    ],
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "field"
+   ]
+  },
+  {
+   "id": "QZ139",
+   "area": "heldout",
+   "title": "Policy Analyst",
+   "description": "About the organisation: a cooperative serving coastal and inland counties.\nMaster's in Public Policy.\nCompensation and perks: pension plan, transit pass and four weeks of leave.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "public policy"
+    ],
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "field"
+   ]
+  }
+ ]
+}
