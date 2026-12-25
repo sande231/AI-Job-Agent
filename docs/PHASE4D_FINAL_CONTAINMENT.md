@@ -362,6 +362,10 @@ demonstrated in an isolated clone (section 11).
 - **Related experience** is rarely recognised (section 7). When a resume also has a role of unclear kind, the
   related-role sentence gives way to the unclear-kind sentence (still "needs confirmation"; the same in 4D.2.4).
 - **Cards** show no "needs confirmation" hint for a degree-or-experience item (older than this phase).
+- **Temporary folders:** the evaluations and benchmarks (`tempfile.mkdtemp` with prefixes such as `p4d-bench-`,
+  `phase4c-eval-`, `phase4d-`) never remove their folders. About 9 GB had accumulated since Phase 4C and filled the
+  disk during this phase's last test run (185 errors, then 2644 passed once the folders were removed; synthetic data
+  only). A cleanup task for Phase 4F, not changed here.
 - **Same-author data:** synthetic evaluation is not real-world validation.
 
 ## 15. Phase 4D closure

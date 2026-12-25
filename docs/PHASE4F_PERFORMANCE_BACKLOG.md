@@ -20,3 +20,10 @@ Measurements: `backend/evaluation/results/phase4d23_benchmark.json` and `phase4d
 
 Order of work proposed: 2 first (no new storage), then 1 and 4 (with the roadmap's search work), then 3 and 5, then 6. Rollback for each: revert its commit; the equivalence record shows nothing a person sees
 changes.
+
+## Added in Phase 4D FINAL: temporary folders left behind
+
+The evaluations and benchmarks create temporary folders (`tempfile.mkdtemp` with prefixes such as `p4d-bench-`,
+`phase4c-eval-`, `phase4d-`, `p4b-bench-`, `p4b-legacy-`, `p4a-record-`) and never remove them. About 9 GB had
+accumulated by Phase 4D FINAL and filled the disk during a test run. Proposed: remove each folder when its run ends
+(`tempfile.TemporaryDirectory` or a `finally`), keeping a flag to keep it for debugging. Not implemented.
