@@ -1,0 +1,3578 @@
+{
+ "before": {
+  "reader_rules": "4d21.3",
+  "matching_rules": "4d21.3",
+  "ranking_policy": "3f.1"
+ },
+ "after": {
+  "reader_rules": "4d21.4",
+  "matching_rules": "4d21.4",
+  "ranking_policy": "3f.1"
+ },
+ "sets": {
+  "phase3a": {
+   "candidates": 9,
+   "mean_ndcg_at_10": [
+    0.9672,
+    0.9672
+   ],
+   "mean_mrr": [
+    1.0,
+    1.0
+   ],
+   "job_level_changes": {},
+   "jobs_with_any_change": [
+    "J36"
+   ],
+   "candidates_changed": {
+    "C6": {
+     "ndcg_at_10": [
+      1.0,
+      1.0,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "J36": {
+       "experience_text": [
+        "The posting asks for 2+ years of Data science work; no relevant employment duration was verified. Your Data Analyst role (3 years 6 months) is in a related area. This app does not count it as verified Data science experience - whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 2+ years of Data science work; no relevant employment duration was verified. Your Data Analyst role (3 years 6 months) is in a related area. This app does not count it as verified Data science experience - whether it counts is the employer's call."
+       ]
+      }
+     }
+    }
+   },
+   "qualification_changes": []
+  },
+  "phase3e_dev": {
+   "candidates": 14,
+   "mean_ndcg_at_10": [
+    0.8958,
+    0.8958
+   ],
+   "mean_mrr": [
+    0.9333,
+    0.9333
+   ],
+   "job_level_changes": {},
+   "jobs_with_any_change": [
+    "JE02",
+    "JE06",
+    "JE08",
+    "JE09",
+    "JE17",
+    "JE22",
+    "JE23",
+    "JE24",
+    "JE26",
+    "JE27",
+    "JE31",
+    "JE35",
+    "JE36",
+    "JE37",
+    "JE42",
+    "JE48",
+    "JE56"
+   ],
+   "candidates_changed": {
+    "CE01": {
+     "ndcg_at_10": [
+      0.9422,
+      0.9422,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "JE02": {
+       "education": [
+        [
+         [
+          "degree",
+          "meets",
+          "The posting asks for students working toward a degree; your profile shows one in progress."
+         ]
+        ],
+        [
+         [
+          "degree",
+          "meets",
+          "The posting asks for students working toward a degree; your profile shows one in progress; the posting names Computer Science, and your field is Computer Science."
+         ]
+        ]
+       ]
+      },
+      "JE31": {
+       "experience_status": [
+        "unknown",
+        "meets"
+       ],
+       "experience_text": [
+        "Help Desk: the posting asks for 1+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted.",
+        "The posting asks for 1+ years; your roles in this area add up to 1 year 4 months."
+       ]
+      }
+     }
+    },
+    "CE02": {
+     "ndcg_at_10": [
+      0.9075,
+      0.9075,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "JE02": {
+       "education": [
+        [
+         [
+          "degree",
+          "meets",
+          "The posting asks for students working toward a degree; your profile shows one in progress."
+         ]
+        ],
+        [
+         [
+          "degree",
+          "unknown",
+          "The posting asks for a degree in Computer Science; whether your field (Data Science) counts needs confirmation from the employer."
+         ]
+        ]
+       ]
+      },
+      "JE22": {
+       "experience_text": [
+        "The posting asks for 2+ years of Data science work; no relevant employment duration was verified. Your Undergraduate Research Assistant role (2 years) is in a related area. This app does not count it as verified Data science experience - whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 2+ years of Data science work; no relevant employment duration was verified. Your Undergraduate Research Assistant role (2 years) is in a related area. This app does not count it as verified Data science experience - whether it counts is the employer's call."
+       ]
+      }
+     }
+    },
+    "CE03": {
+     "ndcg_at_10": [
+      0.997,
+      0.997,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "JE02": {
+       "education": [
+        [
+         [
+          "degree",
+          "gap",
+          "The posting asks for current students; your profile shows no studies in progress."
+         ]
+        ],
+        [
+         [
+          "degree",
+          "gap",
+          "The posting asks for current students; your profile shows no studies in progress."
+         ],
+         [
+          "field",
+          "meets",
+          "Your field (Computer Science) is one the posting names."
+         ]
+        ]
+       ]
+      }
+     }
+    },
+    "CE04": {
+     "ndcg_at_10": [
+      0.8467,
+      0.8467,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "JE02": {
+       "education": [
+        [
+         [
+          "degree",
+          "gap",
+          "The posting asks for current students; your profile shows no studies in progress."
+         ]
+        ],
+        [
+         [
+          "degree",
+          "gap",
+          "The posting asks for current students; your profile shows no studies in progress."
+         ],
+         [
+          "field",
+          "related",
+          "Your field (Computer Engineering) is related to computer science."
+         ]
+        ]
+       ]
+      },
+      "JE24": {
+       "experience_text": [
+        "The posting asks for 3+ years of Data engineering work; no relevant employment duration was verified. Your Senior Software Engineer role (5 years 10 months) and Software Engineer role (2 years 8 months) are in a related area. This app does not count them as verified Data engineering experience - whether they count is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 3+ years of Data engineering work; no relevant employment duration was verified. Your Senior Software Engineer role (5 years 10 months) and Software Engineer role (2 years 8 months) are in a related area. This app does not count them as verified Data engineering experience - whether they count is the employer's call."
+       ]
+      },
+      "JE26": {
+       "experience_text": [
+        "The posting asks for 6+ years of Data engineering work; no relevant employment duration was verified. Your Senior Software Engineer role (5 years 10 months) and Software Engineer role (2 years 8 months) are in a related area. This app does not count them as verified Data engineering experience - whether they count is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 6+ years of Data engineering work; no relevant employment duration was verified. Your Senior Software Engineer role (5 years 10 months) and Software Engineer role (2 years 8 months) are in a related area. This app does not count them as verified Data engineering experience - whether they count is the employer's call."
+       ]
+      }
+     }
+    },
+    "CE05": {
+     "ndcg_at_10": [
+      0.9446,
+      0.9446,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "JE02": {
+       "education": [
+        [
+         [
+          "degree",
+          "gap",
+          "The posting asks for current students; your profile shows no studies in progress."
+         ]
+        ],
+        [
+         [
+          "degree",
+          "gap",
+          "The posting asks for current students; your profile shows no studies in progress."
+         ],
+         [
+          "field",
+          "related",
+          "Your field (Mathematics) is related to computer science."
+         ]
+        ]
+       ]
+      }
+     }
+    },
+    "CE06": {
+     "ndcg_at_10": [
+      0.8824,
+      0.8824,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "JE02": {
+       "education": [
+        [
+         [
+          "degree",
+          "gap",
+          "The posting asks for current students; your profile shows no studies in progress."
+         ]
+        ],
+        [
+         [
+          "degree",
+          "gap",
+          "The posting asks for current students; your profile shows no studies in progress."
+         ],
+         [
+          "field",
+          "different",
+          "The posting names computer science; your field is Accounting."
+         ]
+        ]
+       ]
+      },
+      "JE35": {
+       "experience_text": [
+        "The posting asks for 2+ years; no relevant employment duration was verified. Your Staff Accountant role (8 years) is in another area but used Excel, which the posting asks for. This app counts that as related experience - not as years of Excel - and whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 2+ years; no relevant employment duration was verified. Your Staff Accountant role (8 years) is in another area but used Excel, which the posting asks for. This app counts that as related experience - not as years of Excel - and whether it counts is the employer's call."
+       ]
+      },
+      "JE42": {
+       "experience_text": [
+        "The posting asks for 2+ years of Finance work; no relevant employment duration was verified. Your Staff Accountant role (8 years) is in a related area. This app does not count it as verified Finance experience - whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 2+ years of Finance work; no relevant employment duration was verified. Your Staff Accountant role (8 years) is in a related area. This app does not count it as verified Finance experience - whether it counts is the employer's call."
+       ]
+      },
+      "JE56": {
+       "experience_text": [
+        "The posting asks for 1-3 years; no relevant employment duration was verified. Your Staff Accountant role (8 years) is in another area but used Excel, which the posting asks for. This app counts that as related experience - not as years of Excel - and whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 1-3 years; no relevant employment duration was verified. Your Staff Accountant role (8 years) is in another area but used Excel, which the posting asks for. This app counts that as related experience - not as years of Excel - and whether it counts is the employer's call."
+       ]
+      }
+     }
+    },
+    "CE07": {
+     "ndcg_at_10": [
+      0.9942,
+      0.9942,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "JE02": {
+       "education": [
+        [
+         [
+          "degree",
+          "gap",
+          "The posting asks for current students; your profile shows no studies in progress."
+         ]
+        ],
+        [
+         [
+          "degree",
+          "gap",
+          "The posting asks for current students; your profile shows no studies in progress."
+         ],
+         [
+          "field",
+          "different",
+          "The posting names computer science; your field is Business Administration."
+         ]
+        ]
+       ]
+      },
+      "JE36": {
+       "experience_text": [
+        "The posting asks for 1+ years of Marketing work; no relevant employment duration was verified. Your Sales Representative role (4 years 11 months) and Retail Associate role (Between 2 years 2 months and 4 years) are in a related area. This app does not count them as verified Marketing experience - whether they count is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 1+ years of Marketing work; no relevant employment duration was verified. Your Sales Representative role (4 years 11 months) and Retail Associate role (Between 2 years 2 months and 4 years) are in a related area. This app does not count them as verified Marketing experience - whether they count is the employer's call."
+       ]
+      },
+      "JE37": {
+       "experience_text": [
+        "The posting asks for 2+ years of Marketing work; no relevant employment duration was verified. Your Sales Representative role (4 years 11 months) and Retail Associate role (Between 2 years 2 months and 4 years) are in a related area. This app does not count them as verified Marketing experience - whether they count is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 2+ years of Marketing work; no relevant employment duration was verified. Your Sales Representative role (4 years 11 months) and Retail Associate role (Between 2 years 2 months and 4 years) are in a related area. This app does not count them as verified Marketing experience - whether they count is the employer's call."
+       ]
+      },
+      "JE56": {
+       "experience_text": [
+        "The posting asks for 1-3 years of Data analysis or Marketing work; no relevant employment duration was verified. Your Sales Representative role (4 years 11 months) and Retail Associate role (Between 2 years 2 months and 4 years) are in a related area. This app does not count them as verified Data analysis or Marketing experience - whether they count is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 1-3 years of Data analysis or Marketing work; no relevant employment duration was verified. Your Sales Representative role (4 years 11 months) and Retail Associate role (Between 2 years 2 months and 4 years) are in a related area. This app does not count them as verified Data analysis or Marketing experience - whether they count is the employer's call."
+       ]
+      }
+     }
+    },
+    "CE08": {
+     "ndcg_at_10": [
+      1.0,
+      1.0,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "JE02": {
+       "education": [
+        [
+         [
+          "degree",
+          "gap",
+          "The posting asks for current students; your profile shows no studies in progress."
+         ]
+        ],
+        [
+         [
+          "degree",
+          "gap",
+          "The posting asks for current students; your profile shows no studies in progress."
+         ],
+         [
+          "field",
+          "different",
+          "The posting names computer science; your field is Nursing."
+         ]
+        ]
+       ]
+      }
+     }
+    },
+    "CE09": {
+     "ndcg_at_10": [
+      0.2801,
+      0.2801,
+      0.0
+     ],
+     "mrr": [
+      0.0667,
+      0.0667
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "JE02": {
+       "education": [
+        [
+         [
+          "degree",
+          "unknown",
+          "The posting asks for current students; your profile does not show your studies."
+         ]
+        ],
+        [
+         [
+          "degree",
+          "unknown",
+          "The posting asks for current students; your profile does not show your studies."
+         ],
+         [
+          "field",
+          "unknown",
+          "The posting names computer science; your profile does not show a field of study."
+         ]
+        ]
+       ]
+      }
+     }
+    },
+    "CE10": {
+     "ndcg_at_10": [
+      0.9651,
+      0.9651,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "JE02": {
+       "education": [
+        [
+         [
+          "degree",
+          "gap",
+          "The posting asks for current students; your profile shows no studies in progress."
+         ]
+        ],
+        [
+         [
+          "degree",
+          "gap",
+          "The posting asks for current students; your profile shows no studies in progress."
+         ],
+         [
+          "field",
+          "related",
+          "Your field (Information Technology) is related to computer science."
+         ]
+        ]
+       ]
+      },
+      "JE27": {
+       "experience_text": [
+        "The posting asks for 1-3 years of Cybersecurity or Operations work; no relevant employment duration was verified. Your IT Support Specialist role (5 years) and Help Desk Technician role (1 year 7 months) are in a related area. This app does not count them as verified Cybersecurity or Operations experience - whether they count is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 1-3 years of Cybersecurity or Operations work; no relevant employment duration was verified. Your IT Support Specialist role (5 years) and Help Desk Technician role (1 year 7 months) are in a related area. This app does not count them as verified Cybersecurity or Operations experience - whether they count is the employer's call."
+       ]
+      }
+     }
+    },
+    "CE11": {
+     "ndcg_at_10": [
+      0.9795,
+      0.9795,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "JE02": {
+       "education": [
+        [
+         [
+          "degree",
+          "meets",
+          "The posting asks for students working toward a degree; your profile shows one in progress."
+         ]
+        ],
+        [
+         [
+          "degree",
+          "meets",
+          "The posting asks for students working toward a degree; your profile shows one in progress; the posting names Computer Science, and your field is Computer Science."
+         ]
+        ]
+       ]
+      },
+      "JE22": {
+       "experience_text": [
+        "The posting asks for 2+ years of Data science work; no relevant employment duration was verified. Your Graduate Research Assistant role (2 years 4 months) is in a related area. This app does not count it as verified Data science experience - whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 2+ years of Data science work; no relevant employment duration was verified. Your Graduate Research Assistant role (2 years 4 months) is in a related area. This app does not count it as verified Data science experience - whether it counts is the employer's call."
+       ]
+      }
+     }
+    },
+    "CE12": {
+     "ndcg_at_10": [
+      0.9828,
+      0.9828,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "JE02": {
+       "education": [
+        [
+         [
+          "degree",
+          "gap",
+          "The posting asks for current students; your profile shows no studies in progress."
+         ]
+        ],
+        [
+         [
+          "degree",
+          "gap",
+          "The posting asks for current students; your profile shows no studies in progress."
+         ],
+         [
+          "field",
+          "related",
+          "Your field (Economics) is related to computer science."
+         ]
+        ]
+       ]
+      },
+      "JE35": {
+       "experience_text": [
+        "The posting asks for 2+ years of Business analysis work; your roles in this area add up to 1 year 6 months. Your Product Manager role (5 years) is in a related area. This app does not count it as verified Business analysis experience - whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 2+ years of Business analysis work; your roles in this area add up to 1 year 6 months. Your Product Manager role (5 years) is in a related area. This app does not count it as verified Business analysis experience - whether it counts is the employer's call."
+       ]
+      },
+      "JE56": {
+       "experience_text": [
+        "The posting asks for 1-3 years of Data analysis or Marketing work; no relevant employment duration was verified. Your Business Analyst role (1 year 6 months) is in a related area. This app does not count it as verified Data analysis or Marketing experience - whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 1-3 years of Data analysis or Marketing work; no relevant employment duration was verified. Your Business Analyst role (1 year 6 months) is in a related area. This app does not count it as verified Data analysis or Marketing experience - whether it counts is the employer's call."
+       ]
+      }
+     }
+    },
+    "CE13": {
+     "ndcg_at_10": [
+      0.9053,
+      0.9053,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "JE02": {
+       "education": [
+        [
+         [
+          "degree",
+          "gap",
+          "The posting asks for current students; your profile shows no studies in progress."
+         ]
+        ],
+        [
+         [
+          "degree",
+          "gap",
+          "The posting asks for current students; your profile shows no studies in progress."
+         ],
+         [
+          "field",
+          "related",
+          "Your field (Information Systems) is related to computer science."
+         ]
+        ]
+       ]
+      },
+      "JE06": {
+       "experience_text": [
+        "The posting asks for 6+ years of Backend development work; no relevant employment duration was verified. Your Data Engineer role (4 years 5 months) and Junior Data Engineer role (2 years 2 months) are in a related area. This app does not count them as verified Backend development experience - whether they count is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 6+ years of Backend development work; no relevant employment duration was verified. Your Data Engineer role (4 years 5 months) and Junior Data Engineer role (2 years 2 months) are in a related area. This app does not count them as verified Backend development experience - whether they count is the employer's call."
+       ]
+      },
+      "JE08": {
+       "experience_text": [
+        "The posting asks for 3+ years of Backend development work; no relevant employment duration was verified. Your Data Engineer role (4 years 5 months) and Junior Data Engineer role (2 years 2 months) are in a related area. This app does not count them as verified Backend development experience - whether they count is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 3+ years of Backend development work; no relevant employment duration was verified. Your Data Engineer role (4 years 5 months) and Junior Data Engineer role (2 years 2 months) are in a related area. This app does not count them as verified Backend development experience - whether they count is the employer's call."
+       ]
+      },
+      "JE09": {
+       "experience_text": [
+        "The posting asks for 2-4 years of Software engineering work; no relevant employment duration was verified. Your Data Engineer role (4 years 5 months) and Junior Data Engineer role (2 years 2 months) are in a related area. This app does not count them as verified Software engineering experience - whether they count is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 2-4 years of Software engineering work; no relevant employment duration was verified. Your Data Engineer role (4 years 5 months) and Junior Data Engineer role (2 years 2 months) are in a related area. This app does not count them as verified Software engineering experience - whether they count is the employer's call."
+       ]
+      },
+      "JE17": {
+       "experience_text": [
+        "The posting asks for 5+ years of Data analysis work; no relevant employment duration was verified. Your Data Engineer role (4 years 5 months) and Junior Data Engineer role (2 years 2 months) are in a related area. This app does not count them as verified Data analysis experience - whether they count is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 5+ years of Data analysis work; no relevant employment duration was verified. Your Data Engineer role (4 years 5 months) and Junior Data Engineer role (2 years 2 months) are in a related area. This app does not count them as verified Data analysis experience - whether they count is the employer's call."
+       ]
+      },
+      "JE22": {
+       "experience_text": [
+        "The posting asks for 2+ years of Data science work; no relevant employment duration was verified. Your Data Engineer role (4 years 5 months) and Junior Data Engineer role (2 years 2 months) are in a related area. This app does not count them as verified Data science experience - whether they count is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 2+ years of Data science work; no relevant employment duration was verified. Your Data Engineer role (4 years 5 months) and Junior Data Engineer role (2 years 2 months) are in a related area. This app does not count them as verified Data science experience - whether they count is the employer's call."
+       ]
+      },
+      "JE23": {
+       "experience_text": [
+        "The posting asks for 2+ years of Software engineering work; no relevant employment duration was verified. Your Data Engineer role (4 years 5 months) and Junior Data Engineer role (2 years 2 months) are in a related area. This app does not count them as verified Software engineering experience - whether they count is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 2+ years of Software engineering work; no relevant employment duration was verified. Your Data Engineer role (4 years 5 months) and Junior Data Engineer role (2 years 2 months) are in a related area. This app does not count them as verified Software engineering experience - whether they count is the employer's call."
+       ]
+      },
+      "JE48": {
+       "experience_text": [
+        "The posting asks for 3+ years of Software engineering work; no relevant employment duration was verified. Your Data Engineer role (4 years 5 months) and Junior Data Engineer role (2 years 2 months) are in a related area. This app does not count them as verified Software engineering experience - whether they count is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 3+ years of Software engineering work; no relevant employment duration was verified. Your Data Engineer role (4 years 5 months) and Junior Data Engineer role (2 years 2 months) are in a related area. This app does not count them as verified Software engineering experience - whether they count is the employer's call."
+       ]
+      },
+      "JE56": {
+       "experience_text": [
+        "The posting asks for 1-3 years of Data analysis or Marketing work; no relevant employment duration was verified. Your Data Engineer role (4 years 5 months) and Junior Data Engineer role (2 years 2 months) are in a related area. This app does not count them as verified Data analysis or Marketing experience - whether they count is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 1-3 years of Data analysis or Marketing work; no relevant employment duration was verified. Your Data Engineer role (4 years 5 months) and Junior Data Engineer role (2 years 2 months) are in a related area. This app does not count them as verified Data analysis or Marketing experience - whether they count is the employer's call."
+       ]
+      }
+     }
+    },
+    "CE14": {
+     "ndcg_at_10": [
+      0.914,
+      0.914,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "JE02": {
+       "education": [
+        [
+         [
+          "degree",
+          "meets",
+          "The posting asks for students working toward a degree; your profile shows one in progress."
+         ]
+        ],
+        [
+         [
+          "degree",
+          "meets",
+          "The posting asks for students working toward a degree; your profile shows one in progress; the posting names Computer Science, and your field is Computer Science."
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   },
+   "qualification_changes": [
+    {
+     "candidate": "CE01",
+     "job": "JE02",
+     "education": [
+      [
+       [
+        "degree",
+        "meets",
+        "The posting asks for students working toward a degree; your profile shows one in progress."
+       ]
+      ],
+      [
+       [
+        "degree",
+        "meets",
+        "The posting asks for students working toward a degree; your profile shows one in progress; the posting names Computer Science, and your field is Computer Science."
+       ]
+      ]
+     ]
+    },
+    {
+     "candidate": "CE02",
+     "job": "JE02",
+     "education_status": [
+      [
+       [
+        "degree",
+        "meets"
+       ]
+      ],
+      [
+       [
+        "degree",
+        "unknown"
+       ]
+      ]
+     ],
+     "education": [
+      [
+       [
+        "degree",
+        "meets",
+        "The posting asks for students working toward a degree; your profile shows one in progress."
+       ]
+      ],
+      [
+       [
+        "degree",
+        "unknown",
+        "The posting asks for a degree in Computer Science; whether your field (Data Science) counts needs confirmation from the employer."
+       ]
+      ]
+     ]
+    },
+    {
+     "candidate": "CE03",
+     "job": "JE02",
+     "education_status": [
+      [
+       [
+        "degree",
+        "gap"
+       ]
+      ],
+      [
+       [
+        "degree",
+        "gap"
+       ],
+       [
+        "field",
+        "meets"
+       ]
+      ]
+     ],
+     "education": [
+      [
+       [
+        "degree",
+        "gap",
+        "The posting asks for current students; your profile shows no studies in progress."
+       ]
+      ],
+      [
+       [
+        "degree",
+        "gap",
+        "The posting asks for current students; your profile shows no studies in progress."
+       ],
+       [
+        "field",
+        "meets",
+        "Your field (Computer Science) is one the posting names."
+       ]
+      ]
+     ]
+    },
+    {
+     "candidate": "CE04",
+     "job": "JE02",
+     "education_status": [
+      [
+       [
+        "degree",
+        "gap"
+       ]
+      ],
+      [
+       [
+        "degree",
+        "gap"
+       ],
+       [
+        "field",
+        "related"
+       ]
+      ]
+     ],
+     "education": [
+      [
+       [
+        "degree",
+        "gap",
+        "The posting asks for current students; your profile shows no studies in progress."
+       ]
+      ],
+      [
+       [
+        "degree",
+        "gap",
+        "The posting asks for current students; your profile shows no studies in progress."
+       ],
+       [
+        "field",
+        "related",
+        "Your field (Computer Engineering) is related to computer science."
+       ]
+      ]
+     ]
+    },
+    {
+     "candidate": "CE05",
+     "job": "JE02",
+     "education_status": [
+      [
+       [
+        "degree",
+        "gap"
+       ]
+      ],
+      [
+       [
+        "degree",
+        "gap"
+       ],
+       [
+        "field",
+        "related"
+       ]
+      ]
+     ],
+     "education": [
+      [
+       [
+        "degree",
+        "gap",
+        "The posting asks for current students; your profile shows no studies in progress."
+       ]
+      ],
+      [
+       [
+        "degree",
+        "gap",
+        "The posting asks for current students; your profile shows no studies in progress."
+       ],
+       [
+        "field",
+        "related",
+        "Your field (Mathematics) is related to computer science."
+       ]
+      ]
+     ]
+    },
+    {
+     "candidate": "CE06",
+     "job": "JE02",
+     "education_status": [
+      [
+       [
+        "degree",
+        "gap"
+       ]
+      ],
+      [
+       [
+        "degree",
+        "gap"
+       ],
+       [
+        "field",
+        "different"
+       ]
+      ]
+     ],
+     "education": [
+      [
+       [
+        "degree",
+        "gap",
+        "The posting asks for current students; your profile shows no studies in progress."
+       ]
+      ],
+      [
+       [
+        "degree",
+        "gap",
+        "The posting asks for current students; your profile shows no studies in progress."
+       ],
+       [
+        "field",
+        "different",
+        "The posting names computer science; your field is Accounting."
+       ]
+      ]
+     ]
+    },
+    {
+     "candidate": "CE07",
+     "job": "JE02",
+     "education_status": [
+      [
+       [
+        "degree",
+        "gap"
+       ]
+      ],
+      [
+       [
+        "degree",
+        "gap"
+       ],
+       [
+        "field",
+        "different"
+       ]
+      ]
+     ],
+     "education": [
+      [
+       [
+        "degree",
+        "gap",
+        "The posting asks for current students; your profile shows no studies in progress."
+       ]
+      ],
+      [
+       [
+        "degree",
+        "gap",
+        "The posting asks for current students; your profile shows no studies in progress."
+       ],
+       [
+        "field",
+        "different",
+        "The posting names computer science; your field is Business Administration."
+       ]
+      ]
+     ]
+    },
+    {
+     "candidate": "CE08",
+     "job": "JE02",
+     "education_status": [
+      [
+       [
+        "degree",
+        "gap"
+       ]
+      ],
+      [
+       [
+        "degree",
+        "gap"
+       ],
+       [
+        "field",
+        "different"
+       ]
+      ]
+     ],
+     "education": [
+      [
+       [
+        "degree",
+        "gap",
+        "The posting asks for current students; your profile shows no studies in progress."
+       ]
+      ],
+      [
+       [
+        "degree",
+        "gap",
+        "The posting asks for current students; your profile shows no studies in progress."
+       ],
+       [
+        "field",
+        "different",
+        "The posting names computer science; your field is Nursing."
+       ]
+      ]
+     ]
+    },
+    {
+     "candidate": "CE09",
+     "job": "JE02",
+     "education_status": [
+      [
+       [
+        "degree",
+        "unknown"
+       ]
+      ],
+      [
+       [
+        "degree",
+        "unknown"
+       ],
+       [
+        "field",
+        "unknown"
+       ]
+      ]
+     ],
+     "education": [
+      [
+       [
+        "degree",
+        "unknown",
+        "The posting asks for current students; your profile does not show your studies."
+       ]
+      ],
+      [
+       [
+        "degree",
+        "unknown",
+        "The posting asks for current students; your profile does not show your studies."
+       ],
+       [
+        "field",
+        "unknown",
+        "The posting names computer science; your profile does not show a field of study."
+       ]
+      ]
+     ]
+    },
+    {
+     "candidate": "CE10",
+     "job": "JE02",
+     "education_status": [
+      [
+       [
+        "degree",
+        "gap"
+       ]
+      ],
+      [
+       [
+        "degree",
+        "gap"
+       ],
+       [
+        "field",
+        "related"
+       ]
+      ]
+     ],
+     "education": [
+      [
+       [
+        "degree",
+        "gap",
+        "The posting asks for current students; your profile shows no studies in progress."
+       ]
+      ],
+      [
+       [
+        "degree",
+        "gap",
+        "The posting asks for current students; your profile shows no studies in progress."
+       ],
+       [
+        "field",
+        "related",
+        "Your field (Information Technology) is related to computer science."
+       ]
+      ]
+     ]
+    },
+    {
+     "candidate": "CE11",
+     "job": "JE02",
+     "education": [
+      [
+       [
+        "degree",
+        "meets",
+        "The posting asks for students working toward a degree; your profile shows one in progress."
+       ]
+      ],
+      [
+       [
+        "degree",
+        "meets",
+        "The posting asks for students working toward a degree; your profile shows one in progress; the posting names Computer Science, and your field is Computer Science."
+       ]
+      ]
+     ]
+    },
+    {
+     "candidate": "CE12",
+     "job": "JE02",
+     "education_status": [
+      [
+       [
+        "degree",
+        "gap"
+       ]
+      ],
+      [
+       [
+        "degree",
+        "gap"
+       ],
+       [
+        "field",
+        "related"
+       ]
+      ]
+     ],
+     "education": [
+      [
+       [
+        "degree",
+        "gap",
+        "The posting asks for current students; your profile shows no studies in progress."
+       ]
+      ],
+      [
+       [
+        "degree",
+        "gap",
+        "The posting asks for current students; your profile shows no studies in progress."
+       ],
+       [
+        "field",
+        "related",
+        "Your field (Economics) is related to computer science."
+       ]
+      ]
+     ]
+    },
+    {
+     "candidate": "CE13",
+     "job": "JE02",
+     "education_status": [
+      [
+       [
+        "degree",
+        "gap"
+       ]
+      ],
+      [
+       [
+        "degree",
+        "gap"
+       ],
+       [
+        "field",
+        "related"
+       ]
+      ]
+     ],
+     "education": [
+      [
+       [
+        "degree",
+        "gap",
+        "The posting asks for current students; your profile shows no studies in progress."
+       ]
+      ],
+      [
+       [
+        "degree",
+        "gap",
+        "The posting asks for current students; your profile shows no studies in progress."
+       ],
+       [
+        "field",
+        "related",
+        "Your field (Information Systems) is related to computer science."
+       ]
+      ]
+     ]
+    },
+    {
+     "candidate": "CE14",
+     "job": "JE02",
+     "education": [
+      [
+       [
+        "degree",
+        "meets",
+        "The posting asks for students working toward a degree; your profile shows one in progress."
+       ]
+      ],
+      [
+       [
+        "degree",
+        "meets",
+        "The posting asks for students working toward a degree; your profile shows one in progress; the posting names Computer Science, and your field is Computer Science."
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  "phase3e_heldout": {
+   "candidates": 6,
+   "mean_ndcg_at_10": [
+    0.9314,
+    0.9314
+   ],
+   "mean_mrr": [
+    1.0,
+    1.0
+   ],
+   "job_level_changes": {},
+   "jobs_with_any_change": [
+    "JE59",
+    "JE65",
+    "JE72"
+   ],
+   "candidates_changed": {
+    "CE16": {
+     "ndcg_at_10": [
+      0.9721,
+      0.9721,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "JE65": {
+       "label": [
+        "strong",
+        "good"
+       ],
+       "experience_status": [
+        "meets",
+        "transferable"
+       ],
+       "experience_text": [
+        "The posting asks for 2+ years; your roles in this area add up to 4 years 7 months.",
+        "Related experience — needs confirmation. The posting asks for 2+ years of Data analysis or Finance work; no relevant employment duration was verified. Your Financial Analyst role (4 years 7 months) is a different occupation in the same field. This app does not count it as verified Data analysis or Finance experience - whether it counts is the employer's call."
+       ]
+      },
+      "JE72": {
+       "experience_text": [
+        "The posting asks for 2+ years; no relevant employment duration was verified. Your Financial Analyst role (4 years 7 months) is in another area but used SQL, which the posting asks for. This app counts that as related experience - not as years of SQL - and whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 2+ years; no relevant employment duration was verified. Your Financial Analyst role (4 years 7 months) is in another area but used SQL, which the posting asks for. This app counts that as related experience - not as years of SQL - and whether it counts is the employer's call."
+       ]
+      }
+     }
+    },
+    "CE19": {
+     "ndcg_at_10": [
+      0.8934,
+      0.8934,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "JE59": {
+       "experience_text": [
+        "The posting asks for 5+ years of DevOps work; no relevant employment duration was verified. Your Senior Security Engineer role (7 years 9 months) and Security Engineer role (3 years 3 months) are in a related area. This app does not count them as verified DevOps experience - whether they count is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 5+ years of DevOps work; no relevant employment duration was verified. Your Senior Security Engineer role (7 years 9 months) and Security Engineer role (3 years 3 months) are in a related area. This app does not count them as verified DevOps experience - whether they count is the employer's call."
+       ]
+      }
+     }
+    }
+   },
+   "qualification_changes": []
+  },
+  "phase3f_dev": {
+   "candidates": 10,
+   "mean_ndcg_at_10": [
+    0.9549,
+    0.9549
+   ],
+   "mean_mrr": [
+    1.0,
+    1.0
+   ],
+   "job_level_changes": {},
+   "jobs_with_any_change": [
+    "FJ15",
+    "FJ22",
+    "FJ34",
+    "FJ44",
+    "FJ56",
+    "FJ57"
+   ],
+   "candidates_changed": {
+    "FC03": {
+     "ndcg_at_10": [
+      1.0,
+      1.0,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "FJ44": {
+       "experience_text": [
+        "The posting asks for 2+ years; your roles add up to 5 years.",
+        "The posting asks for 2+ years; your roles in the same kind of work add up to 5 years."
+       ]
+      }
+     }
+    },
+    "FC05": {
+     "ndcg_at_10": [
+      1.0,
+      1.0,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "FJ34": {
+       "experience_status": [
+        "meets",
+        "unknown"
+       ],
+       "experience_text": [
+        "The posting asks for 2+ years; your roles in this area add up to 2 years 7 months.",
+        "SEO: the posting asks for 2+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted."
+       ]
+      }
+     }
+    },
+    "FC07": {
+     "ndcg_at_10": [
+      0.9568,
+      0.9568,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "FJ15": {
+       "experience_text": [
+        "The posting asks for 8+ years of DevOps work; no relevant employment duration was verified. Your Senior Software Engineer role (6 years 10 months) and Software Engineer role (2 years 9 months) are in a related area. This app does not count them as verified DevOps experience - whether they count is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 8+ years of DevOps work; no relevant employment duration was verified. Your Senior Software Engineer role (6 years 10 months) and Software Engineer role (2 years 9 months) are in a related area. This app does not count them as verified DevOps experience - whether they count is the employer's call."
+       ]
+      },
+      "FJ56": {
+       "experience_text": [
+        "The posting asks for 3+ years of Cloud computing work; no relevant employment duration was verified. Your Senior Software Engineer role (6 years 10 months) and Software Engineer role (2 years 9 months) are in a related area. This app does not count them as verified Cloud computing experience - whether they count is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 3+ years of Cloud computing work; no relevant employment duration was verified. Your Senior Software Engineer role (6 years 10 months) and Software Engineer role (2 years 9 months) are in a related area. This app does not count them as verified Cloud computing experience - whether they count is the employer's call."
+       ]
+      }
+     }
+    },
+    "FC09": {
+     "ndcg_at_10": [
+      1.0,
+      1.0,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "FJ22": {
+       "experience_text": [
+        "The posting asks for 2+ years; no relevant employment duration was verified. Your Staff Accountant role (5 years 2 months) is in another area but used Excel, which the posting asks for. This app counts that as related experience - not as years of Excel - and whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 2+ years; no relevant employment duration was verified. Your Staff Accountant role (5 years 2 months) is in another area but used Excel, which the posting asks for. This app counts that as related experience - not as years of Excel - and whether it counts is the employer's call."
+       ]
+      },
+      "FJ57": {
+       "experience_text": [
+        "The posting asks for 1+ years of Finance work; no relevant employment duration was verified. Your Staff Accountant role (5 years 2 months) is in a related area. This app does not count it as verified Finance experience - whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 1+ years of Finance work; no relevant employment duration was verified. Your Staff Accountant role (5 years 2 months) is in a related area. This app does not count it as verified Finance experience - whether it counts is the employer's call."
+       ]
+      }
+     }
+    }
+   },
+   "qualification_changes": []
+  },
+  "phase3f_heldout": {
+   "candidates": 5,
+   "mean_ndcg_at_10": [
+    0.9359,
+    0.9359
+   ],
+   "mean_mrr": [
+    1.0,
+    1.0
+   ],
+   "job_level_changes": {},
+   "jobs_with_any_change": [
+    "FJ13"
+   ],
+   "candidates_changed": {
+    "FC13": {
+     "ndcg_at_10": [
+      0.9535,
+      0.9535,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "FJ13": {
+       "experience_text": [
+        "The posting asks for 6+ years; no relevant employment duration was verified. Your Machine Learning Engineer role (6 years) is in another area but used AWS and Kubernetes, which the posting asks for. This app counts that as related experience - not as years of AWS and Kubernetes - and whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 6+ years; no relevant employment duration was verified. Your Machine Learning Engineer role (6 years) is in another area but used AWS and Kubernetes, which the posting asks for. This app counts that as related experience - not as years of AWS and Kubernetes - and whether it counts is the employer's call."
+       ]
+      }
+     }
+    }
+   },
+   "qualification_changes": []
+  },
+  "phase3g_dev": {
+   "candidates": 7,
+   "mean_ndcg_at_10": [
+    0.9618,
+    0.9618
+   ],
+   "mean_mrr": [
+    1.0,
+    1.0
+   ],
+   "job_level_changes": {},
+   "jobs_with_any_change": [
+    "GJ05",
+    "GJ10",
+    "GJ11",
+    "GJ12",
+    "GJ13",
+    "GJ14",
+    "GJ16",
+    "GJ17",
+    "GJ22",
+    "GJ23",
+    "GJ24",
+    "GJ25",
+    "GJ29",
+    "GJ30",
+    "GJ32",
+    "GJ38",
+    "GJ41"
+   ],
+   "candidates_changed": {
+    "GC02": {
+     "ndcg_at_10": [
+      0.9619,
+      0.9619,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "GJ16": {
+       "experience_text": [
+        "The posting asks for 2+ years; no relevant employment duration was verified. Your Bookkeeper role (4 years 4 months) is in another area but used Excel, which the posting asks for. This app counts that as related experience - not as years of Excel - and whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 2+ years; no relevant employment duration was verified. Your Bookkeeper role (4 years 4 months) is in another area but used Excel, which the posting asks for. This app counts that as related experience - not as years of Excel - and whether it counts is the employer's call."
+       ]
+      },
+      "GJ17": {
+       "experience_text": [
+        "The posting asks for 2+ years; no relevant employment duration was verified. Your Bookkeeper role (4 years 4 months) is in another area but used Excel, which the posting asks for. This app counts that as related experience - not as years of Excel - and whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 2+ years; no relevant employment duration was verified. Your Bookkeeper role (4 years 4 months) is in another area but used Excel, which the posting asks for. This app counts that as related experience - not as years of Excel - and whether it counts is the employer's call."
+       ]
+      },
+      "GJ24": {
+       "experience_text": [
+        "The posting asks for 2+ years of Finance work; no relevant employment duration was verified. Your Bookkeeper role (4 years 4 months) is in a related area. This app does not count it as verified Finance experience - whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 2+ years of Finance work; no relevant employment duration was verified. Your Bookkeeper role (4 years 4 months) is in a related area. This app does not count it as verified Finance experience - whether it counts is the employer's call."
+       ]
+      },
+      "GJ32": {
+       "experience_text": [
+        "The posting asks for 5+ years; your roles in this area add up to 1 year 9 months. Your other work adds up to more (6 years 1 month); whether that counts is the employer's call.",
+        "The posting asks for 5+ years; no relevant employment duration was verified. Your other work adds up to more (6 years 1 month); whether that counts is the employer's call."
+       ]
+      }
+     }
+    },
+    "GC04": {
+     "ndcg_at_10": [
+      0.9876,
+      0.9876,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "GJ22": {
+       "experience_text": [
+        "The posting asks for 4+ years of Data engineering work; no relevant employment duration was verified. Your Software Engineer II role (5 years) and Software Engineer role (2 years 6 months) are in a related area. This app does not count them as verified Data engineering experience - whether they count is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 4+ years of Data engineering work; no relevant employment duration was verified. Your Software Engineer II role (5 years) and Software Engineer role (2 years 6 months) are in a related area. This app does not count them as verified Data engineering experience - whether they count is the employer's call."
+       ]
+      },
+      "GJ23": {
+       "experience_text": [
+        "The posting asks for 6+ years of Data engineering work; no relevant employment duration was verified. Your Software Engineer II role (5 years) and Software Engineer role (2 years 6 months) are in a related area. This app does not count them as verified Data engineering experience - whether they count is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 6+ years of Data engineering work; no relevant employment duration was verified. Your Software Engineer II role (5 years) and Software Engineer role (2 years 6 months) are in a related area. This app does not count them as verified Data engineering experience - whether they count is the employer's call."
+       ]
+      }
+     }
+    },
+    "GC07": {
+     "ndcg_at_10": [
+      0.9229,
+      0.9229,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "GJ05": {
+       "experience_status": [
+        "uncertain",
+        "meets"
+       ],
+       "experience_text": [
+        "The posting asks for 1+ years; no relevant employment duration was verified. Your other work adds up to more (6 years 11 months); whether that counts is the employer's call.",
+        "The posting asks for 1+ years; no role in this area was verified; roles whose kind of work is unclear add up to 3 years 11 months."
+       ]
+      },
+      "GJ10": {
+       "experience_text": [
+        "The posting asks for 5+ years; no relevant employment duration was verified. Your other work adds up to more (6 years 11 months); whether that counts is the employer's call.",
+        "The posting asks for 5+ years; no role in this area was verified; roles whose kind of work is unclear add up to 3 years 11 months. Your other work adds up to more (6 years 11 months); whether that counts is the employer's call."
+       ]
+      },
+      "GJ11": {
+       "experience_text": [
+        "The posting asks for 8+ years; no relevant employment duration was verified (other work: 6 years 11 months, not in this area).",
+        "The posting asks for 8+ years; no role in this area was verified; roles whose kind of work is unclear add up to 3 years 11 months (other work: 6 years 11 months, not in this area)."
+       ]
+      },
+      "GJ12": {
+       "experience_text": [
+        "The posting asks for 5+ years; no relevant employment duration was verified. Your other work adds up to more (6 years 11 months); whether that counts is the employer's call.",
+        "The posting asks for 5+ years; no role in this area was verified; roles whose kind of work is unclear add up to 3 years 11 months. Your other work adds up to more (6 years 11 months); whether that counts is the employer's call."
+       ]
+      },
+      "GJ13": {
+       "experience_status": [
+        "uncertain",
+        "meets"
+       ],
+       "experience_text": [
+        "The posting asks for 3+ years; no relevant employment duration was verified. Your other work adds up to more (6 years 11 months); whether that counts is the employer's call.",
+        "The posting asks for 3+ years; no role in this area was verified; roles whose kind of work is unclear add up to 3 years 11 months."
+       ]
+      },
+      "GJ14": {
+       "experience_text": [
+        "The posting asks for 7+ years; no relevant employment duration was verified (other work: 6 years 11 months, not in this area).",
+        "The posting asks for 7+ years; no role in this area was verified; roles whose kind of work is unclear add up to 3 years 11 months (other work: 6 years 11 months, not in this area)."
+       ]
+      },
+      "GJ16": {
+       "experience_status": [
+        "uncertain",
+        "meets"
+       ],
+       "experience_text": [
+        "The posting asks for 2+ years; no relevant employment duration was verified. Your other work adds up to more (6 years 11 months); whether that counts is the employer's call.",
+        "The posting asks for 2+ years; no role in this area was verified; roles whose kind of work is unclear add up to 3 years 11 months."
+       ]
+      },
+      "GJ17": {
+       "experience_status": [
+        "uncertain",
+        "meets"
+       ],
+       "experience_text": [
+        "The posting asks for 2+ years; no relevant employment duration was verified. Your other work adds up to more (6 years 11 months); whether that counts is the employer's call.",
+        "The posting asks for 2+ years; no role in this area was verified; roles whose kind of work is unclear add up to 3 years 11 months."
+       ]
+      },
+      "GJ22": {
+       "experience_text": [
+        "The posting asks for 4+ years; no relevant employment duration was verified. Your other work adds up to more (6 years 11 months); whether that counts is the employer's call.",
+        "The posting asks for 4+ years; no role in this area was verified; roles whose kind of work is unclear add up to 3 years 11 months. Your other work adds up to more (6 years 11 months); whether that counts is the employer's call."
+       ]
+      },
+      "GJ23": {
+       "experience_text": [
+        "The posting asks for 6+ years; no relevant employment duration was verified. Your other work adds up to more (6 years 11 months); whether that counts is the employer's call.",
+        "The posting asks for 6+ years; no role in this area was verified; roles whose kind of work is unclear add up to 3 years 11 months. Your other work adds up to more (6 years 11 months); whether that counts is the employer's call."
+       ]
+      },
+      "GJ24": {
+       "experience_status": [
+        "uncertain",
+        "meets"
+       ],
+       "experience_text": [
+        "The posting asks for 2+ years; no relevant employment duration was verified. Your other work adds up to more (6 years 11 months); whether that counts is the employer's call.",
+        "The posting asks for 2+ years; no role in this area was verified; roles whose kind of work is unclear add up to 3 years 11 months."
+       ]
+      },
+      "GJ25": {
+       "experience_status": [
+        "uncertain",
+        "meets"
+       ],
+       "experience_text": [
+        "The posting asks for 2+ years; no relevant employment duration was verified. Your other work adds up to more (6 years 11 months); whether that counts is the employer's call.",
+        "The posting asks for 2+ years; no role in this area was verified; roles whose kind of work is unclear add up to 3 years 11 months."
+       ]
+      },
+      "GJ29": {
+       "experience_status": [
+        "uncertain",
+        "meets"
+       ],
+       "experience_text": [
+        "The posting asks for 2+ years; no relevant employment duration was verified. Your other work adds up to more (6 years 11 months); whether that counts is the employer's call.",
+        "The posting asks for 2+ years; no role in this area was verified; roles whose kind of work is unclear add up to 3 years 11 months."
+       ]
+      },
+      "GJ30": {
+       "experience_status": [
+        "uncertain",
+        "meets"
+       ],
+       "experience_text": [
+        "The posting asks for 3+ years; no relevant employment duration was verified. Your other work adds up to more (6 years 11 months); whether that counts is the employer's call.",
+        "The posting asks for 3+ years; no role in this area was verified; roles whose kind of work is unclear add up to 3 years 11 months."
+       ]
+      },
+      "GJ32": {
+       "experience_text": [
+        "The posting asks for 5+ years; no relevant employment duration was verified. Your other work adds up to more (6 years 11 months); whether that counts is the employer's call.",
+        "The posting asks for 5+ years; no role in this area was verified; roles whose kind of work is unclear add up to 3 years 11 months. Your other work adds up to more (6 years 11 months); whether that counts is the employer's call."
+       ]
+      },
+      "GJ38": {
+       "experience_status": [
+        "uncertain",
+        "meets"
+       ],
+       "experience_text": [
+        "The posting asks for 3+ years; no relevant employment duration was verified. Your other work adds up to more (6 years 11 months); whether that counts is the employer's call.",
+        "The posting asks for 3+ years; no role in this area was verified; roles whose kind of work is unclear add up to 3 years 11 months."
+       ]
+      },
+      "GJ41": {
+       "experience_text": [
+        "The posting asks for 6+ years; no relevant employment duration was verified. Your other work adds up to more (6 years 11 months); whether that counts is the employer's call.",
+        "The posting asks for 6+ years; no role in this area was verified; roles whose kind of work is unclear add up to 3 years 11 months. Your other work adds up to more (6 years 11 months); whether that counts is the employer's call."
+       ]
+      }
+     }
+    }
+   },
+   "qualification_changes": []
+  },
+  "phase3g_heldout": {
+   "candidates": 5,
+   "mean_ndcg_at_10": [
+    0.8651,
+    0.8651
+   ],
+   "mean_mrr": [
+    1.0,
+    1.0
+   ],
+   "job_level_changes": {},
+   "jobs_with_any_change": [
+    "GJ05",
+    "GJ10",
+    "GJ12",
+    "GJ13",
+    "GJ16",
+    "GJ17",
+    "GJ30",
+    "GJ32"
+   ],
+   "candidates_changed": {
+    "GC10": {
+     "ndcg_at_10": [
+      0.9067,
+      0.9067,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "GJ30": {
+       "experience_text": [
+        "The posting asks for 3+ years; your roles in this area add up to 8 years.",
+        "The posting asks for 3+ years; your roles in this area add up to 5 years 11 months."
+       ]
+      },
+      "GJ32": {
+       "experience_status": [
+        "meets",
+        "transferable"
+       ],
+       "experience_text": [
+        "The posting asks for 5+ years; your roles in this area add up to 8 years.",
+        "Related experience — needs confirmation. The posting asks for 5+ years of Administrative and office support work; no relevant employment duration was verified. Your Administrative Assistant role (5 years 11 months) and Receptionist role (2 years 1 month) are a different occupation in the same field. This app does not count them as verified Administrative and office support experience - whether they count is the employer's call."
+       ]
+      }
+     }
+    },
+    "GC11": {
+     "ndcg_at_10": [
+      0.8428,
+      0.8428,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "GJ05": {
+       "experience_text": [
+        "The posting asks for 1+ years of Backend development work; no relevant employment duration was verified. Your Data Engineer role (6 years 10 months) is in a related area. This app does not count it as verified Backend development experience - whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 1+ years of Backend development work; no relevant employment duration was verified. Your Data Engineer role (6 years 10 months) is in a related area. This app does not count it as verified Backend development experience - whether it counts is the employer's call."
+       ]
+      },
+      "GJ10": {
+       "experience_text": [
+        "The posting asks for 5+ years of Software engineering work; no relevant employment duration was verified. Your Data Engineer role (6 years 10 months) is in a related area. This app does not count it as verified Software engineering experience - whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 5+ years of Software engineering work; no relevant employment duration was verified. Your Data Engineer role (6 years 10 months) is in a related area. This app does not count it as verified Software engineering experience - whether it counts is the employer's call."
+       ]
+      },
+      "GJ12": {
+       "experience_text": [
+        "The posting asks for 5+ years of Software engineering work; no relevant employment duration was verified. Your Data Engineer role (6 years 10 months) is in a related area. This app does not count it as verified Software engineering experience - whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 5+ years of Software engineering work; no relevant employment duration was verified. Your Data Engineer role (6 years 10 months) is in a related area. This app does not count it as verified Software engineering experience - whether it counts is the employer's call."
+       ]
+      },
+      "GJ13": {
+       "experience_text": [
+        "The posting asks for 3+ years of Software engineering work; no relevant employment duration was verified. Your Data Engineer role (6 years 10 months) is in a related area. This app does not count it as verified Software engineering experience - whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 3+ years of Software engineering work; no relevant employment duration was verified. Your Data Engineer role (6 years 10 months) is in a related area. This app does not count it as verified Software engineering experience - whether it counts is the employer's call."
+       ]
+      },
+      "GJ16": {
+       "experience_text": [
+        "The posting asks for 2+ years of Data analysis work; your roles in this area add up to 1 year 9 months. Your Data Engineer role (6 years 10 months) is in a related area. This app does not count it as verified Data analysis experience - whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 2+ years of Data analysis work; your roles in this area add up to 1 year 9 months. Your Data Engineer role (6 years 10 months) is in a related area. This app does not count it as verified Data analysis experience - whether it counts is the employer's call."
+       ]
+      },
+      "GJ17": {
+       "experience_text": [
+        "The posting asks for 2+ years of Data analysis work; your roles in this area add up to 1 year 9 months. Your Data Engineer role (6 years 10 months) is in a related area. This app does not count it as verified Data analysis experience - whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 2+ years of Data analysis work; your roles in this area add up to 1 year 9 months. Your Data Engineer role (6 years 10 months) is in a related area. This app does not count it as verified Data analysis experience - whether it counts is the employer's call."
+       ]
+      }
+     }
+    }
+   },
+   "qualification_changes": []
+  },
+  "phase3g1_dev": {
+   "candidates": 18,
+   "mean_ndcg_at_10": [
+    0.8938,
+    0.8938
+   ],
+   "mean_mrr": [
+    0.963,
+    0.963
+   ],
+   "job_level_changes": {},
+   "jobs_with_any_change": [
+    "HJ001",
+    "HJ004",
+    "HJ007",
+    "HJ018",
+    "HJ023",
+    "HJ024",
+    "HJ027",
+    "HJ031",
+    "HJ033",
+    "HJ035",
+    "HJ040",
+    "HJ041",
+    "HJ042",
+    "HJ045",
+    "HJ048",
+    "HJ050",
+    "HJ057",
+    "HJ060",
+    "HJ062",
+    "HJ065",
+    "HJ067",
+    "HJ073",
+    "HJ076",
+    "HJ080",
+    "HJ083",
+    "HJ086",
+    "HJ089",
+    "HJ090",
+    "HJ093",
+    "HJ095",
+    "HJ099"
+   ],
+   "candidates_changed": {
+    "HC01": {
+     "ndcg_at_10": [
+      0.9161,
+      0.9161,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ001": {
+       "experience_status": [
+        "meets",
+        "transferable"
+       ],
+       "experience_text": [
+        "The posting asks for 1+ years; your roles in this area add up to 1 year 4 months.",
+        "Related experience — needs confirmation. The posting asks for 1+ years of Administrative and office support work; no relevant employment duration was verified. Your Front Desk Assistant role (1 year 4 months) is a different occupation in the same field. This app does not count it as verified Administrative and office support experience - whether it counts is the employer's call."
+       ]
+      },
+      "HJ004": {
+       "experience_text": [
+        "The posting asks for 3+ years; your roles in this area add up to 1 year 4 months.",
+        "The posting asks for 3+ years; no relevant employment duration was verified (other work: 1 year 4 months, not in this area)."
+       ]
+      },
+      "HJ007": {
+       "experience_text": [
+        "The posting asks for 5+ years; your roles in this area add up to 1 year 4 months.",
+        "The posting asks for 5+ years; no relevant employment duration was verified (other work: 1 year 4 months, not in this area)."
+       ]
+      },
+      "HJ067": {
+       "experience_text": [
+        "The posting asks for 1+ years; no relevant employment duration was verified. Your Front Desk Assistant role (1 year 4 months) is in another area but used Excel, which the posting asks for. This app counts that as related experience - not as years of Excel - and whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 1+ years; no relevant employment duration was verified. Your Front Desk Assistant role (1 year 4 months) is in another area but used Excel, which the posting asks for. This app counts that as related experience - not as years of Excel - and whether it counts is the employer's call."
+       ]
+      },
+      "HJ095": {
+       "experience_status": [
+        "meets",
+        "transferable"
+       ],
+       "experience_text": [
+        "The posting asks for 1+ years; your roles in this area add up to 1 year 4 months.",
+        "Related experience — needs confirmation. The posting asks for 1+ years of Administrative and office support work; no relevant employment duration was verified. Your Front Desk Assistant role (1 year 4 months) is a different occupation in the same field. This app does not count it as verified Administrative and office support experience - whether it counts is the employer's call."
+       ]
+      }
+     }
+    },
+    "HC03": {
+     "ndcg_at_10": [
+      0.88,
+      0.88,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ024": {
+       "experience_text": [
+        "The posting asks for 1+ years of Marketing work; no relevant employment duration was verified. Your Sales Associate role (4 years 7 months) is in a related area. This app does not count it as verified Marketing experience - whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 1+ years of Marketing work; no relevant employment duration was verified. Your Sales Associate role (4 years 7 months) is in a related area. This app does not count it as verified Marketing experience - whether it counts is the employer's call."
+       ]
+      },
+      "HJ027": {
+       "experience_text": [
+        "The posting asks for 2+ years of Marketing work; no relevant employment duration was verified. Your Sales Associate role (4 years 7 months) is in a related area. This app does not count it as verified Marketing experience - whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 2+ years of Marketing work; no relevant employment duration was verified. Your Sales Associate role (4 years 7 months) is in a related area. This app does not count it as verified Marketing experience - whether it counts is the employer's call."
+       ]
+      },
+      "HJ050": {
+       "experience_status": [
+        "meets",
+        "unknown"
+       ],
+       "experience_text": [
+        "The posting asks for 3+ years; your roles in this area add up to 4 years 7 months.",
+        "B2B Sales: the posting asks for 3+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted."
+       ]
+      }
+     }
+    },
+    "HC04": {
+     "ndcg_at_10": [
+      0.9357,
+      0.9357,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ001": {
+       "experience_text": [
+        "The posting asks for 1+ years; no relevant employment duration was verified. Your Staff Accountant role (5 years 7 months) is in another area but used Excel, which the posting asks for. This app counts that as related experience - not as years of Excel - and whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 1+ years; no relevant employment duration was verified. Your Staff Accountant role (5 years 7 months) is in another area but used Excel, which the posting asks for. This app counts that as related experience - not as years of Excel - and whether it counts is the employer's call."
+       ]
+      },
+      "HJ007": {
+       "experience_text": [
+        "The posting asks for 5+ years; no relevant employment duration was verified. Your Staff Accountant role (5 years 7 months) is in another area but used QuickBooks, which the posting asks for. This app counts that as related experience - not as years of QuickBooks - and whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 5+ years; no relevant employment duration was verified. Your Staff Accountant role (5 years 7 months) is in another area but used QuickBooks, which the posting asks for. This app counts that as related experience - not as years of QuickBooks - and whether it counts is the employer's call."
+       ]
+      },
+      "HJ035": {
+       "experience_status": [
+        "meets",
+        "transferable"
+       ],
+       "experience_text": [
+        "The posting asks for 1+ years; your roles in this area add up to 5 years 7 months.",
+        "Related experience — needs confirmation. The posting asks for 1+ years of Accounting work; no relevant employment duration was verified. Your Staff Accountant role (5 years 7 months) is a different occupation in the same field. This app does not count it as verified Accounting experience - whether it counts is the employer's call."
+       ]
+      },
+      "HJ040": {
+       "experience_status": [
+        "meets",
+        "unknown"
+       ],
+       "experience_text": [
+        "The posting asks for 1+ years; your roles in this area add up to 5 years 7 months.",
+        "Payroll: the posting asks for 1+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted."
+       ]
+      },
+      "HJ089": {
+       "experience_text": [
+        "The posting asks for 2+ years; no relevant employment duration was verified. Your Staff Accountant role (5 years 7 months) is in another area but used Excel, which the posting asks for. This app counts that as related experience - not as years of Excel - and whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 2+ years; no relevant employment duration was verified. Your Staff Accountant role (5 years 7 months) is in another area but used Excel, which the posting asks for. This app counts that as related experience - not as years of Excel - and whether it counts is the employer's call."
+       ]
+      },
+      "HJ095": {
+       "experience_text": [
+        "The posting asks for 1+ years; no relevant employment duration was verified. Your Staff Accountant role (5 years 7 months) is in another area but used Excel, which the posting asks for. This app counts that as related experience - not as years of Excel - and whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 1+ years; no relevant employment duration was verified. Your Staff Accountant role (5 years 7 months) is in another area but used Excel, which the posting asks for. This app counts that as related experience - not as years of Excel - and whether it counts is the employer's call."
+       ]
+      }
+     }
+    },
+    "HC05": {
+     "ndcg_at_10": [
+      0.8484,
+      0.8484,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ060": {
+       "experience_status": [
+        "meets",
+        "transferable"
+       ],
+       "experience_text": [
+        "The posting asks for 1+ years; your roles in this area add up to 5 years 11 months.",
+        "Related experience — needs confirmation. The posting asks for 1+ years of Teaching and education work; no relevant employment duration was verified. Your English Teacher role (5 years 11 months) is a different occupation in the same field. This app does not count it as verified Teaching and education experience - whether it counts is the employer's call."
+       ]
+      }
+     }
+    },
+    "HC06": {
+     "ndcg_at_10": [
+      0.9382,
+      0.9382,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ001": {
+       "experience_text": [
+        "The posting asks for 1+ years; no relevant employment duration was verified. Your IT Support Technician role (3 years 7 months) is in another area but used Microsoft 365, which the posting asks for. This app counts that as related experience - not as years of Microsoft 365 - and whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 1+ years; no relevant employment duration was verified. Your IT Support Technician role (3 years 7 months) is in another area but used Microsoft 365, which the posting asks for. This app counts that as related experience - not as years of Microsoft 365 - and whether it counts is the employer's call."
+       ]
+      },
+      "HJ004": {
+       "experience_text": [
+        "The posting asks for 3+ years; no relevant employment duration was verified. Your IT Support Technician role (3 years 7 months) is in another area but used Microsoft 365, which the posting asks for. This app counts that as related experience - not as years of Microsoft 365 - and whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 3+ years; no relevant employment duration was verified. Your IT Support Technician role (3 years 7 months) is in another area but used Microsoft 365, which the posting asks for. This app counts that as related experience - not as years of Microsoft 365 - and whether it counts is the employer's call."
+       ]
+      },
+      "HJ076": {
+       "experience_status": [
+        "meets",
+        "transferable"
+       ],
+       "experience_text": [
+        "The posting asks for 3+ years; your roles in this area add up to 3 years 7 months.",
+        "Related experience — needs confirmation. The posting asks for 3+ years of IT support work; no relevant employment duration was verified. Your IT Support Technician role (3 years 7 months) is a different occupation in the same field. This app does not count it as verified IT support experience - whether it counts is the employer's call."
+       ]
+      },
+      "HJ083": {
+       "experience_text": [
+        "The posting asks for 3+ years of Cybersecurity work; no relevant employment duration was verified. Your IT Support Technician role (3 years 7 months) is in a related area. This app does not count it as verified Cybersecurity experience - whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 3+ years of Cybersecurity work; no relevant employment duration was verified. Your IT Support Technician role (3 years 7 months) is in a related area. This app does not count it as verified Cybersecurity experience - whether it counts is the employer's call."
+       ]
+      },
+      "HJ095": {
+       "experience_text": [
+        "The posting asks for 1+ years; no relevant employment duration was verified. Your IT Support Technician role (3 years 7 months) is in another area but used Microsoft 365, which the posting asks for. This app counts that as related experience - not as years of Microsoft 365 - and whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 1+ years; no relevant employment duration was verified. Your IT Support Technician role (3 years 7 months) is in another area but used Microsoft 365, which the posting asks for. This app counts that as related experience - not as years of Microsoft 365 - and whether it counts is the employer's call."
+       ]
+      }
+     }
+    },
+    "HC07": {
+     "ndcg_at_10": [
+      1.0,
+      1.0,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ076": {
+       "experience_text": [
+        "The posting asks for 3+ years; your roles in this area add up to 1 year 4 months.",
+        "The posting asks for 3+ years; no relevant employment duration was verified (other work: 1 year 4 months, not in this area)."
+       ]
+      },
+      "HJ080": {
+       "experience_text": [
+        "The posting asks for 10+ years; your roles in this area add up to 1 year 4 months.",
+        "The posting asks for 10+ years; no relevant employment duration was verified (other work: 1 year 4 months, not in this area)."
+       ]
+      }
+     }
+    },
+    "HC10": {
+     "ndcg_at_10": [
+      0.7377,
+      0.7377,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ001": {
+       "experience_text": [
+        "The posting asks for 1+ years; your roles in this area add up to 3 years.",
+        "The posting asks for 1+ years; no role in this area was verified; roles whose kind of work is unclear add up to 2 years 10 months."
+       ]
+      },
+      "HJ004": {
+       "experience_status": [
+        "meets",
+        "transferable"
+       ],
+       "experience_text": [
+        "The posting asks for 3+ years; your roles in this area add up to 3 years.",
+        "Related experience — needs confirmation. The posting asks for 3+ years of Administrative and office support work; no role in this area was verified; roles whose kind of work is unclear add up to 2 years 10 months. Your Medical Receptionist role (3 years) is a different occupation in the same field. This app does not count it as verified Administrative and office support experience - whether it counts is the employer's call."
+       ]
+      },
+      "HJ007": {
+       "experience_text": [
+        "The posting asks for 5+ years; your roles in this area add up to 3 years.",
+        "The posting asks for 5+ years; no role in this area was verified; roles whose kind of work is unclear add up to 2 years 10 months (other work: 3 years, not in this area)."
+       ]
+      },
+      "HJ062": {
+       "experience_text": [
+        "The posting asks for 1+ years; your roles in this area add up to 3 years.",
+        "The posting asks for 1+ years; your roles in this area add up to 2 years 10 months."
+       ]
+      },
+      "HJ095": {
+       "experience_text": [
+        "The posting asks for 1+ years; your roles in this area add up to 3 years.",
+        "The posting asks for 1+ years; no role in this area was verified; roles whose kind of work is unclear add up to 2 years 10 months."
+       ]
+      }
+     }
+    },
+    "HC11": {
+     "ndcg_at_10": [
+      0.7246,
+      0.7246,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ001": {
+       "experience_status": [
+        "meets",
+        "uncertain"
+       ],
+       "experience_text": [
+        "The posting asks for 1+ years; no role in this area was verified; roles whose kind of work is unclear add up to 4 years 4 months.",
+        "The posting asks for 1+ years; no relevant employment duration was verified. Your other work adds up to more (4 years 4 months); whether that counts is the employer's call."
+       ]
+      },
+      "HJ004": {
+       "experience_status": [
+        "meets",
+        "uncertain"
+       ],
+       "experience_text": [
+        "The posting asks for 3+ years; no role in this area was verified; roles whose kind of work is unclear add up to 4 years 4 months.",
+        "The posting asks for 3+ years; no relevant employment duration was verified. Your other work adds up to more (4 years 4 months); whether that counts is the employer's call."
+       ]
+      },
+      "HJ007": {
+       "experience_text": [
+        "The posting asks for 5+ years; no role in this area was verified; roles whose kind of work is unclear add up to 4 years 4 months (other work: 4 years 4 months, not in this area).",
+        "The posting asks for 5+ years; no relevant employment duration was verified (other work: 4 years 4 months, not in this area)."
+       ]
+      },
+      "HJ018": {
+       "experience_status": [
+        "meets",
+        "uncertain"
+       ],
+       "experience_text": [
+        "The posting asks for 2+ years; no role in this area was verified; roles whose kind of work is unclear add up to 4 years 4 months.",
+        "The posting asks for 2+ years; no relevant employment duration was verified. Your other work adds up to more (4 years 4 months); whether that counts is the employer's call."
+       ]
+      },
+      "HJ023": {
+       "experience_text": [
+        "The posting asks for 8+ years; no role in this area was verified; roles whose kind of work is unclear add up to 4 years 4 months (other work: 4 years 4 months, not in this area).",
+        "The posting asks for 8+ years; no relevant employment duration was verified (other work: 4 years 4 months, not in this area)."
+       ]
+      },
+      "HJ024": {
+       "experience_status": [
+        "meets",
+        "uncertain"
+       ],
+       "experience_text": [
+        "The posting asks for 1+ years; no role in this area was verified; roles whose kind of work is unclear add up to 4 years 4 months.",
+        "The posting asks for 1+ years; no relevant employment duration was verified. Your other work adds up to more (4 years 4 months); whether that counts is the employer's call."
+       ]
+      },
+      "HJ027": {
+       "experience_status": [
+        "meets",
+        "uncertain"
+       ],
+       "experience_text": [
+        "The posting asks for 2+ years; no role in this area was verified; roles whose kind of work is unclear add up to 4 years 4 months.",
+        "The posting asks for 2+ years; no relevant employment duration was verified. Your other work adds up to more (4 years 4 months); whether that counts is the employer's call."
+       ]
+      },
+      "HJ033": {
+       "experience_status": [
+        "meets",
+        "uncertain"
+       ],
+       "experience_text": [
+        "The posting asks for 2+ years; no role in this area was verified; roles whose kind of work is unclear add up to 4 years 4 months.",
+        "The posting asks for 2+ years; no relevant employment duration was verified. Your other work adds up to more (4 years 4 months); whether that counts is the employer's call."
+       ]
+      },
+      "HJ035": {
+       "experience_status": [
+        "meets",
+        "uncertain"
+       ],
+       "experience_text": [
+        "The posting asks for 1+ years; no role in this area was verified; roles whose kind of work is unclear add up to 4 years 4 months.",
+        "The posting asks for 1+ years; no relevant employment duration was verified. Your other work adds up to more (4 years 4 months); whether that counts is the employer's call."
+       ]
+      },
+      "HJ041": {
+       "experience_text": [
+        "The posting asks for 5+ years; no role in this area was verified; roles whose kind of work is unclear add up to 4 years 4 months (other work: 4 years 4 months, not in this area).",
+        "The posting asks for 5+ years; no relevant employment duration was verified (other work: 4 years 4 months, not in this area)."
+       ]
+      },
+      "HJ042": {
+       "experience_status": [
+        "meets",
+        "uncertain"
+       ],
+       "experience_text": [
+        "The posting asks for 1+ years; no role in this area was verified; roles whose kind of work is unclear add up to 4 years 4 months.",
+        "The posting asks for 1+ years; no relevant employment duration was verified. Your other work adds up to more (4 years 4 months); whether that counts is the employer's call."
+       ]
+      },
+      "HJ045": {
+       "experience_status": [
+        "meets",
+        "uncertain"
+       ],
+       "experience_text": [
+        "The posting asks for 3+ years; no role in this area was verified; roles whose kind of work is unclear add up to 4 years 4 months.",
+        "The posting asks for 3+ years; no relevant employment duration was verified. Your other work adds up to more (4 years 4 months); whether that counts is the employer's call."
+       ]
+      },
+      "HJ048": {
+       "experience_text": [
+        "The posting asks for 8+ years; no role in this area was verified; roles whose kind of work is unclear add up to 4 years 4 months (other work: 4 years 4 months, not in this area).",
+        "The posting asks for 8+ years; no relevant employment duration was verified (other work: 4 years 4 months, not in this area)."
+       ]
+      },
+      "HJ057": {
+       "experience_status": [
+        "meets",
+        "uncertain"
+       ],
+       "experience_text": [
+        "The posting asks for 2+ years; no role in this area was verified; roles whose kind of work is unclear add up to 4 years 4 months.",
+        "The posting asks for 2+ years; no relevant employment duration was verified. Your other work adds up to more (4 years 4 months); whether that counts is the employer's call."
+       ]
+      },
+      "HJ060": {
+       "experience_status": [
+        "meets",
+        "uncertain"
+       ],
+       "experience_text": [
+        "The posting asks for 1+ years; no role in this area was verified; roles whose kind of work is unclear add up to 4 years 4 months.",
+        "The posting asks for 1+ years; no relevant employment duration was verified. Your other work adds up to more (4 years 4 months); whether that counts is the employer's call."
+       ]
+      },
+      "HJ065": {
+       "experience_status": [
+        "meets",
+        "uncertain"
+       ],
+       "experience_text": [
+        "The posting asks for 3+ years; no role in this area was verified; roles whose kind of work is unclear add up to 4 years 4 months.",
+        "The posting asks for 3+ years; no relevant employment duration was verified. Your other work adds up to more (4 years 4 months); whether that counts is the employer's call."
+       ]
+      },
+      "HJ067": {
+       "experience_status": [
+        "meets",
+        "uncertain"
+       ],
+       "experience_text": [
+        "The posting asks for 1+ years; no role in this area was verified; roles whose kind of work is unclear add up to 4 years 4 months.",
+        "The posting asks for 1+ years; no relevant employment duration was verified. Your other work adds up to more (4 years 4 months); whether that counts is the employer's call."
+       ]
+      },
+      "HJ073": {
+       "experience_status": [
+        "meets",
+        "uncertain"
+       ],
+       "experience_text": [
+        "The posting asks for 1+ years; no role in this area was verified; roles whose kind of work is unclear add up to 4 years 4 months.",
+        "The posting asks for 1+ years; no relevant employment duration was verified. Your other work adds up to more (4 years 4 months); whether that counts is the employer's call."
+       ]
+      },
+      "HJ076": {
+       "experience_status": [
+        "meets",
+        "uncertain"
+       ],
+       "experience_text": [
+        "The posting asks for 3+ years; no role in this area was verified; roles whose kind of work is unclear add up to 4 years 4 months.",
+        "The posting asks for 3+ years; no relevant employment duration was verified. Your other work adds up to more (4 years 4 months); whether that counts is the employer's call."
+       ]
+      },
+      "HJ080": {
+       "experience_text": [
+        "The posting asks for 10+ years; no role in this area was verified; roles whose kind of work is unclear add up to 4 years 4 months (other work: 4 years 4 months, not in this area).",
+        "The posting asks for 10+ years; no relevant employment duration was verified (other work: 4 years 4 months, not in this area)."
+       ]
+      },
+      "HJ083": {
+       "experience_status": [
+        "meets",
+        "uncertain"
+       ],
+       "experience_text": [
+        "The posting asks for 3+ years; no role in this area was verified; roles whose kind of work is unclear add up to 4 years 4 months.",
+        "The posting asks for 3+ years; no relevant employment duration was verified. Your other work adds up to more (4 years 4 months); whether that counts is the employer's call."
+       ]
+      },
+      "HJ086": {
+       "experience_text": [
+        "The posting asks for 8+ years; no role in this area was verified; roles whose kind of work is unclear add up to 4 years 4 months (other work: 4 years 4 months, not in this area).",
+        "The posting asks for 8+ years; no relevant employment duration was verified (other work: 4 years 4 months, not in this area)."
+       ]
+      },
+      "HJ089": {
+       "experience_status": [
+        "meets",
+        "uncertain"
+       ],
+       "experience_text": [
+        "The posting asks for 2+ years; no role in this area was verified; roles whose kind of work is unclear add up to 4 years 4 months.",
+        "The posting asks for 2+ years; no relevant employment duration was verified. Your other work adds up to more (4 years 4 months); whether that counts is the employer's call."
+       ]
+      },
+      "HJ090": {
+       "experience_status": [
+        "meets",
+        "uncertain"
+       ],
+       "experience_text": [
+        "The posting asks for 2+ years; no role in this area was verified; roles whose kind of work is unclear add up to 4 years 4 months.",
+        "The posting asks for 2+ years; no relevant employment duration was verified. Your other work adds up to more (4 years 4 months); whether that counts is the employer's call."
+       ]
+      },
+      "HJ093": {
+       "experience_text": [
+        "The posting asks for 6+ years; no role in this area was verified; roles whose kind of work is unclear add up to 4 years 4 months (other work: 4 years 4 months, not in this area).",
+        "The posting asks for 6+ years; no relevant employment duration was verified (other work: 4 years 4 months, not in this area)."
+       ]
+      },
+      "HJ095": {
+       "experience_status": [
+        "meets",
+        "uncertain"
+       ],
+       "experience_text": [
+        "The posting asks for 1+ years; no role in this area was verified; roles whose kind of work is unclear add up to 4 years 4 months.",
+        "The posting asks for 1+ years; no relevant employment duration was verified. Your other work adds up to more (4 years 4 months); whether that counts is the employer's call."
+       ]
+      },
+      "HJ099": {
+       "experience_status": [
+        "meets",
+        "uncertain"
+       ],
+       "experience_text": [
+        "The posting asks for 2+ years; no role in this area was verified; roles whose kind of work is unclear add up to 4 years 4 months.",
+        "The posting asks for 2+ years; no relevant employment duration was verified. Your other work adds up to more (4 years 4 months); whether that counts is the employer's call."
+       ]
+      }
+     }
+    },
+    "HC12": {
+     "ndcg_at_10": [
+      0.9745,
+      0.9745,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ001": {
+       "experience_text": [
+        "The posting asks for 1+ years; no relevant employment duration was verified. Your Logistics Coordinator role (6 years 10 months) is in another area but used Excel, which the posting asks for. This app counts that as related experience - not as years of Excel - and whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 1+ years; no relevant employment duration was verified. Your Logistics Coordinator role (6 years 10 months) is in another area but used Excel, which the posting asks for. This app counts that as related experience - not as years of Excel - and whether it counts is the employer's call."
+       ]
+      },
+      "HJ018": {
+       "experience_status": [
+        "meets",
+        "transferable"
+       ],
+       "experience_text": [
+        "The posting asks for 2+ years; your roles in this area add up to 6 years 10 months.",
+        "Related experience — needs confirmation. The posting asks for 2+ years of Operations work; no relevant employment duration was verified. Your Logistics Coordinator role (6 years 10 months) is a different occupation in the same field. This app does not count it as verified Operations experience - whether it counts is the employer's call."
+       ]
+      },
+      "HJ089": {
+       "experience_text": [
+        "The posting asks for 2+ years; no relevant employment duration was verified. Your Logistics Coordinator role (6 years 10 months) is in another area but used Excel, which the posting asks for. This app counts that as related experience - not as years of Excel - and whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 2+ years; no relevant employment duration was verified. Your Logistics Coordinator role (6 years 10 months) is in another area but used Excel, which the posting asks for. This app counts that as related experience - not as years of Excel - and whether it counts is the employer's call."
+       ]
+      },
+      "HJ095": {
+       "experience_text": [
+        "The posting asks for 1+ years; no relevant employment duration was verified. Your Logistics Coordinator role (6 years 10 months) is in another area but used Excel, which the posting asks for. This app counts that as related experience - not as years of Excel - and whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 1+ years; no relevant employment duration was verified. Your Logistics Coordinator role (6 years 10 months) is in another area but used Excel, which the posting asks for. This app counts that as related experience - not as years of Excel - and whether it counts is the employer's call."
+       ]
+      }
+     }
+    },
+    "HC13": {
+     "ndcg_at_10": [
+      1.0,
+      1.0,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ031": {
+       "experience_status": [
+        "meets",
+        "unknown"
+       ],
+       "experience_text": [
+        "The posting asks for 7+ years; your roles in this area add up to 7 years 11 months.",
+        "Brand Management: the posting asks for 7+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted."
+       ]
+      },
+      "HJ089": {
+       "experience_text": [
+        "The posting asks for 2+ years; no relevant employment duration was verified. Your Marketing Coordinator role (7 years 11 months) is in another area but used Excel, which the posting asks for. This app counts that as related experience - not as years of Excel - and whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 2+ years; no relevant employment duration was verified. Your Marketing Coordinator role (7 years 11 months) is in another area but used Excel, which the posting asks for. This app counts that as related experience - not as years of Excel - and whether it counts is the employer's call."
+       ]
+      }
+     }
+    },
+    "HC15": {
+     "ndcg_at_10": [
+      0.8751,
+      0.8751,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ004": {
+       "experience_text": [
+        "The posting asks for 3+ years; your roles in this area add up to 7 years 6 months, plus 7 years 6 months in roles whose kind of work is unclear.",
+        "The posting asks for 3+ years; no role in this area was verified; roles whose kind of work is unclear add up to 7 years 6 months."
+       ]
+      }
+     }
+    },
+    "HC16": {
+     "ndcg_at_10": [
+      0.8608,
+      0.8608,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ004": {
+       "experience_status": [
+        "meets",
+        "transferable"
+       ],
+       "experience_text": [
+        "The posting asks for 3+ years; your roles in this area add up to 5 years 10 months.",
+        "Related experience — needs confirmation. The posting asks for 3+ years of Administrative and office support work; no relevant employment duration was verified. Your Office Administrator role (5 years 10 months) is a different occupation in the same field. This app does not count it as verified Administrative and office support experience - whether it counts is the employer's call."
+       ]
+      },
+      "HJ065": {
+       "experience_text": [
+        "The posting asks for 3+ years of Healthcare administration work; no relevant employment duration was verified. Your Office Administrator role (5 years 10 months) is in a related area. This app does not count it as verified Healthcare administration experience - whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 3+ years of Healthcare administration work; no relevant employment duration was verified. Your Office Administrator role (5 years 10 months) is in a related area. This app does not count it as verified Healthcare administration experience - whether it counts is the employer's call."
+       ]
+      }
+     }
+    },
+    "HC17": {
+     "ndcg_at_10": [
+      0.9295,
+      0.9295,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ024": {
+       "experience_text": [
+        "The posting asks for 1+ years of Marketing work; no relevant employment duration was verified. Your Account Executive role (6 years) and Sales Development Representative role (2 years) are in a related area. This app does not count them as verified Marketing experience - whether they count is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 1+ years of Marketing work; no relevant employment duration was verified. Your Account Executive role (6 years) and Sales Development Representative role (2 years) are in a related area. This app does not count them as verified Marketing experience - whether they count is the employer's call."
+       ]
+      },
+      "HJ027": {
+       "experience_text": [
+        "The posting asks for 2+ years of Marketing work; no relevant employment duration was verified. Your Account Executive role (6 years) and Sales Development Representative role (2 years) are in a related area. This app does not count them as verified Marketing experience - whether they count is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 2+ years of Marketing work; no relevant employment duration was verified. Your Account Executive role (6 years) and Sales Development Representative role (2 years) are in a related area. This app does not count them as verified Marketing experience - whether they count is the employer's call."
+       ]
+      }
+     }
+    },
+    "HC18": {
+     "ndcg_at_10": [
+      0.9755,
+      0.9755,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ060": {
+       "experience_status": [
+        "meets",
+        "transferable"
+       ],
+       "experience_text": [
+        "The posting asks for 1+ years; your roles in this area add up to 10 years 3 months.",
+        "Related experience — needs confirmation. The posting asks for 1+ years of Teaching and education work; no relevant employment duration was verified. Your Coding Instructor role (4 years 4 months) and Math Teacher role (5 years 11 months) are a different occupation in the same field. This app does not count them as verified Teaching and education experience - whether they count is the employer's call."
+       ]
+      }
+     }
+    }
+   },
+   "qualification_changes": []
+  },
+  "phase3g1_heldout": {
+   "candidates": 12,
+   "mean_ndcg_at_10": [
+    0.8844,
+    0.8836
+   ],
+   "mean_mrr": [
+    0.9167,
+    0.9167
+   ],
+   "job_level_changes": {},
+   "jobs_with_any_change": [
+    "HJ001",
+    "HJ004",
+    "HJ027",
+    "HJ052",
+    "HJ060",
+    "HJ065",
+    "HJ076",
+    "HJ080",
+    "HJ083",
+    "HJ095"
+   ],
+   "candidates_changed": {
+    "HC21": {
+     "ndcg_at_10": [
+      0.9118,
+      0.9118,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ001": {
+       "experience_text": [
+        "The posting asks for 1+ years; no relevant employment duration was verified. Your Customer Service Representative role (6 years 9 months) is in another area but used Excel, which the posting asks for. This app counts that as related experience - not as years of Excel - and whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 1+ years; no relevant employment duration was verified. Your Customer Service Representative role (6 years 9 months) is in another area but used Excel, which the posting asks for. This app counts that as related experience - not as years of Excel - and whether it counts is the employer's call."
+       ]
+      },
+      "HJ095": {
+       "experience_text": [
+        "The posting asks for 1+ years; no relevant employment duration was verified. Your Customer Service Representative role (6 years 9 months) is in another area but used Excel, which the posting asks for. This app counts that as related experience - not as years of Excel - and whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 1+ years; no relevant employment duration was verified. Your Customer Service Representative role (6 years 9 months) is in another area but used Excel, which the posting asks for. This app counts that as related experience - not as years of Excel - and whether it counts is the employer's call."
+       ]
+      }
+     }
+    },
+    "HC22": {
+     "ndcg_at_10": [
+      0.9508,
+      0.9508,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ027": {
+       "experience_text": [
+        "The posting asks for 2+ years; your roles in this area add up to 6 years.",
+        "The posting asks for 2+ years; your roles in this area add up to 3 years 10 months."
+       ]
+      }
+     }
+    },
+    "HC24": {
+     "ndcg_at_10": [
+      0.8312,
+      0.8312,
+      0.0
+     ],
+     "mrr": [
+      0.5,
+      0.5
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ076": {
+       "experience_text": [
+        "The posting asks for 3+ years; your roles in this area add up to 2 years.",
+        "The posting asks for 3+ years; no relevant employment duration was verified (other work: 2 years, not in this area)."
+       ]
+      },
+      "HJ080": {
+       "experience_text": [
+        "The posting asks for 10+ years; your roles in this area add up to 2 years.",
+        "The posting asks for 10+ years; no relevant employment duration was verified (other work: 2 years, not in this area)."
+       ]
+      }
+     }
+    },
+    "HC25": {
+     "ndcg_at_10": [
+      0.9978,
+      0.9877,
+      -0.0101
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": true,
+     "top10_changed": true,
+     "top5": [
+      [
+       "HJ055",
+       "HJ056",
+       "HJ060",
+       "HJ058",
+       "HJ059"
+      ],
+      [
+       "HJ055",
+       "HJ056",
+       "HJ058",
+       "HJ060",
+       "HJ059"
+      ]
+     ],
+     "positions_moved": {
+      "HJ060": [
+       3,
+       4
+      ],
+      "HJ058": [
+       4,
+       3
+      ]
+     },
+     "job_changes": {
+      "HJ060": {
+       "label": [
+        "good",
+        "review"
+       ],
+       "experience_status": [
+        "meets",
+        "transferable"
+       ],
+       "experience_text": [
+        "The posting asks for 1+ years; your roles in this area add up to 7 years 5 months.",
+        "Related experience — needs confirmation. The posting asks for 1+ years of Teaching and education work; no relevant employment duration was verified. Your Math Tutor role (5 years 4 months) and Math Teacher role (7 years 5 months) are a different occupation in the same field. This app does not count them as verified Teaching and education experience - whether they count is the employer's call."
+       ]
+      }
+     }
+    },
+    "HC26": {
+     "ndcg_at_10": [
+      0.8813,
+      0.8813,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ004": {
+       "experience_text": [
+        "The posting asks for 3+ years; your roles in this area add up to 2 years. Your other work adds up to more (5 years); whether that counts is the employer's call.",
+        "The posting asks for 3+ years; no relevant employment duration was verified. Your other work adds up to more (5 years); whether that counts is the employer's call."
+       ]
+      }
+     }
+    },
+    "HC27": {
+     "ndcg_at_10": [
+      0.979,
+      0.979,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ065": {
+       "experience_text": [
+        "The posting asks for 3+ years of Healthcare administration work; no relevant employment duration was verified. Your Registered Nurse role (8 years 7 months) is in a related area. This app does not count it as verified Healthcare administration experience - whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 3+ years of Healthcare administration work; no relevant employment duration was verified. Your Registered Nurse role (8 years 7 months) is in a related area. This app does not count it as verified Healthcare administration experience - whether it counts is the employer's call."
+       ]
+      }
+     }
+    },
+    "HC28": {
+     "ndcg_at_10": [
+      0.9715,
+      0.9715,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ076": {
+       "experience_status": [
+        "meets",
+        "transferable"
+       ],
+       "experience_text": [
+        "The posting asks for 3+ years; your roles in this area add up to 5 years 6 months.",
+        "Related experience — needs confirmation. The posting asks for 3+ years of IT support work; no relevant employment duration was verified. Your IT Support Specialist role (5 years 6 months) is a different occupation in the same field. This app does not count it as verified IT support experience - whether it counts is the employer's call."
+       ]
+      },
+      "HJ083": {
+       "experience_text": [
+        "The posting asks for 3+ years of Cybersecurity work; no relevant employment duration was verified. Your IT Support Specialist role (5 years 6 months) is in a related area. This app does not count it as verified Cybersecurity experience - whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 3+ years of Cybersecurity work; no relevant employment duration was verified. Your IT Support Specialist role (5 years 6 months) is in a related area. This app does not count it as verified Cybersecurity experience - whether it counts is the employer's call."
+       ]
+      }
+     }
+    },
+    "HC29": {
+     "ndcg_at_10": [
+      0.9754,
+      0.9754,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ052": {
+       "experience_status": [
+        "meets",
+        "unknown"
+       ],
+       "experience_text": [
+        "The posting asks for 1+ years; your roles in this area add up to 2 years 7 months.",
+        "Customer Service: the posting asks for 1+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted."
+       ]
+      }
+     }
+    }
+   },
+   "qualification_changes": []
+  },
+  "phase3g2_dev": {
+   "candidates": 10,
+   "mean_ndcg_at_10": [
+    0.8913,
+    0.8913
+   ],
+   "mean_mrr": [
+    0.8,
+    0.8
+   ],
+   "job_level_changes": {},
+   "jobs_with_any_change": [
+    "RJ09",
+    "RJ15",
+    "RJ18",
+    "RJ20",
+    "RJ27",
+    "RJ32",
+    "RJ33",
+    "RJ34",
+    "RJ38",
+    "RJ40"
+   ],
+   "candidates_changed": {
+    "RC01": {
+     "ndcg_at_10": [
+      0.9477,
+      0.9477,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "RJ20": {
+       "experience_text": [
+        "The posting asks for 3+ years; no relevant employment duration was verified. Your Recruiting Coordinator role (3 years) is in another area but used Scheduling, which the posting asks for. This app counts that as related experience - not as years of Scheduling - and whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 3+ years; no relevant employment duration was verified. Your Recruiting Coordinator role (3 years) is in another area but used Scheduling, which the posting asks for. This app counts that as related experience - not as years of Scheduling - and whether it counts is the employer's call."
+       ]
+      }
+     }
+    },
+    "RC03": {
+     "ndcg_at_10": [
+      0.7107,
+      0.7107,
+      0.0
+     ],
+     "mrr": [
+      0.1667,
+      0.1667
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "RJ09": {
+       "experience_text": [
+        "The posting asks for 3+ years of Cybersecurity work; no relevant employment duration was verified. Your Help Desk Technician role (6 years 10 months) is in a related area. This app does not count it as verified Cybersecurity experience - whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 3+ years of Cybersecurity work; no relevant employment duration was verified. Your Help Desk Technician role (6 years 10 months) is in a related area. This app does not count it as verified Cybersecurity experience - whether it counts is the employer's call."
+       ]
+      },
+      "RJ32": {
+       "experience_text": [
+        "The posting asks for 3+ years of Cybersecurity work; no relevant employment duration was verified. Your Help Desk Technician role (6 years 10 months) is in a related area. This app does not count it as verified Cybersecurity experience - whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 3+ years of Cybersecurity work; no relevant employment duration was verified. Your Help Desk Technician role (6 years 10 months) is in a related area. This app does not count it as verified Cybersecurity experience - whether it counts is the employer's call."
+       ]
+      },
+      "RJ33": {
+       "experience_status": [
+        "meets",
+        "transferable"
+       ],
+       "experience_text": [
+        "The posting asks for 3+ years; your roles in this area add up to 6 years 10 months.",
+        "Related experience — needs confirmation. The posting asks for 3+ years of IT support work; no relevant employment duration was verified. Your Help Desk Technician role (6 years 10 months) is a different occupation in the same field. This app does not count it as verified IT support experience - whether it counts is the employer's call."
+       ]
+      },
+      "RJ38": {
+       "experience_text": [
+        "The posting asks for 6+ years of Cybersecurity work; no relevant employment duration was verified. Your Help Desk Technician role (6 years 10 months) is in a related area. This app does not count it as verified Cybersecurity experience - whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 6+ years of Cybersecurity work; no relevant employment duration was verified. Your Help Desk Technician role (6 years 10 months) is in a related area. This app does not count it as verified Cybersecurity experience - whether it counts is the employer's call."
+       ]
+      }
+     }
+    },
+    "RC07": {
+     "ndcg_at_10": [
+      0.9949,
+      0.9949,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "RJ18": {
+       "experience_text": [
+        "The posting asks for 2+ years; no relevant employment duration was verified. Your Office Administrator role (7 years 5 months) is in another area but used QuickBooks, which the posting asks for. This app counts that as related experience - not as years of QuickBooks - and whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 2+ years; no relevant employment duration was verified. Your Office Administrator role (7 years 5 months) is in another area but used QuickBooks, which the posting asks for. This app counts that as related experience - not as years of QuickBooks - and whether it counts is the employer's call."
+       ]
+      },
+      "RJ27": {
+       "experience_text": [
+        "The posting asks for 2+ years; no relevant employment duration was verified. Your Office Administrator role (7 years 5 months) is in another area but used Scheduling, which the posting asks for. This app counts that as related experience - not as years of Scheduling - and whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 2+ years; no relevant employment duration was verified. Your Office Administrator role (7 years 5 months) is in another area but used Scheduling, which the posting asks for. This app counts that as related experience - not as years of Scheduling - and whether it counts is the employer's call."
+       ]
+      },
+      "RJ34": {
+       "experience_text": [
+        "The posting asks for 1+ years; no relevant employment duration was verified. Your Office Administrator role (7 years 5 months) is in another area but used Scheduling, which the posting asks for. This app counts that as related experience - not as years of Scheduling - and whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 1+ years; no relevant employment duration was verified. Your Office Administrator role (7 years 5 months) is in another area but used Scheduling, which the posting asks for. This app counts that as related experience - not as years of Scheduling - and whether it counts is the employer's call."
+       ]
+      },
+      "RJ40": {
+       "experience_text": [
+        "The posting asks for 2+ years of Healthcare administration work; no relevant employment duration was verified. Your Office Administrator role (7 years 5 months) is in a related area. This app does not count it as verified Healthcare administration experience - whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 2+ years of Healthcare administration work; no relevant employment duration was verified. Your Office Administrator role (7 years 5 months) is in a related area. This app does not count it as verified Healthcare administration experience - whether it counts is the employer's call."
+       ]
+      }
+     }
+    },
+    "RC08": {
+     "ndcg_at_10": [
+      1.0,
+      1.0,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "RJ15": {
+       "experience_text": [
+        "The posting asks for 3+ years; no relevant employment duration was verified. Your Computer Science Teacher role (6 years 5 months) is in another area but used Java and Python, which the posting asks for. This app counts that as related experience - not as years of Java and Python - and whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 3+ years; no relevant employment duration was verified. Your Computer Science Teacher role (6 years 5 months) is in another area but used Java and Python, which the posting asks for. This app counts that as related experience - not as years of Java and Python - and whether it counts is the employer's call."
+       ]
+      }
+     }
+    },
+    "RC09": {
+     "ndcg_at_10": [
+      0.8502,
+      0.8502,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "RJ33": {
+       "experience_text": [
+        "The posting asks for 3+ years of IT support work; your roles in this area add up to 2 years 7 months. Your Security Analyst role (5 years) is in a related area. This app does not count it as verified IT support experience - whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 3+ years of IT support work; no relevant employment duration was verified. Your Security Analyst role (5 years) and IT Support Technician role (2 years 7 months) are related work. This app does not count them as verified IT support experience - whether they count is the employer's call."
+       ]
+      },
+      "RJ38": {
+       "experience_text": [
+        "The posting asks for 6+ years of Cybersecurity work; your roles in this area add up to 5 years. Your IT Support Technician role (2 years 7 months) is in a related area. This app does not count it as verified Cybersecurity experience - whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 6+ years of Cybersecurity work; your roles in this area add up to 5 years. Your IT Support Technician role (2 years 7 months) is in a related area. This app does not count it as verified Cybersecurity experience - whether it counts is the employer's call."
+       ]
+      }
+     }
+    }
+   },
+   "qualification_changes": []
+  },
+  "phase3g2_heldout": {
+   "candidates": 8,
+   "mean_ndcg_at_10": [
+    0.8902,
+    0.8902
+   ],
+   "mean_mrr": [
+    0.9167,
+    0.9167
+   ],
+   "job_level_changes": {},
+   "jobs_with_any_change": [
+    "RJ08",
+    "RJ13",
+    "RJ20",
+    "RJ27",
+    "RJ29",
+    "RJ34",
+    "RJ40"
+   ],
+   "candidates_changed": {
+    "RC11": {
+     "ndcg_at_10": [
+      0.8535,
+      0.8535,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "RJ08": {
+       "experience_status": [
+        "meets",
+        "transferable"
+       ],
+       "experience_text": [
+        "The posting asks for 3+ years; your roles in this area add up to 4 years 9 months.",
+        "Related experience — needs confirmation. The posting asks for 3+ years of Administrative and office support work; no relevant employment duration was verified. Your Front Desk Receptionist role (4 years 9 months) is a different occupation in the same field. This app does not count it as verified Administrative and office support experience - whether it counts is the employer's call."
+       ]
+      },
+      "RJ20": {
+       "experience_status": [
+        "meets",
+        "transferable"
+       ],
+       "experience_text": [
+        "The posting asks for 3+ years; your roles in this area add up to 4 years 9 months.",
+        "Related experience — needs confirmation. The posting asks for 3+ years of Administrative and office support work; no relevant employment duration was verified. Your Front Desk Receptionist role (4 years 9 months) is a different occupation in the same field. This app does not count it as verified Administrative and office support experience - whether it counts is the employer's call."
+       ]
+      },
+      "RJ27": {
+       "experience_text": [
+        "The posting asks for 2+ years; no relevant employment duration was verified. Your Front Desk Receptionist role (4 years 9 months) is in another area but used Scheduling, which the posting asks for. This app counts that as related experience - not as years of Scheduling - and whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 2+ years; no relevant employment duration was verified. Your Front Desk Receptionist role (4 years 9 months) is in another area but used Scheduling, which the posting asks for. This app counts that as related experience - not as years of Scheduling - and whether it counts is the employer's call."
+       ]
+      },
+      "RJ34": {
+       "experience_text": [
+        "The posting asks for 1+ years; no relevant employment duration was verified. Your Front Desk Receptionist role (4 years 9 months) is in another area but used Scheduling, which the posting asks for. This app counts that as related experience - not as years of Scheduling - and whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 1+ years; no relevant employment duration was verified. Your Front Desk Receptionist role (4 years 9 months) is in another area but used Scheduling, which the posting asks for. This app counts that as related experience - not as years of Scheduling - and whether it counts is the employer's call."
+       ]
+      },
+      "RJ40": {
+       "experience_text": [
+        "The posting asks for 2+ years of Healthcare administration work; no relevant employment duration was verified. Your Front Desk Receptionist role (4 years 9 months) is in a related area. This app does not count it as verified Healthcare administration experience - whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 2+ years of Healthcare administration work; no relevant employment duration was verified. Your Front Desk Receptionist role (4 years 9 months) is in a related area. This app does not count it as verified Healthcare administration experience - whether it counts is the employer's call."
+       ]
+      }
+     }
+    },
+    "RC13": {
+     "ndcg_at_10": [
+      0.9947,
+      0.9947,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "RJ13": {
+       "experience_text": [
+        "The posting asks for 1+ years; no relevant employment duration was verified. Your Warehouse Shift Lead role (5 years 4 months) is in another area but used Excel, which the posting asks for. This app counts that as related experience - not as years of Excel - and whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 1+ years; no relevant employment duration was verified. Your Warehouse Shift Lead role (5 years 4 months) is in another area but used Excel, which the posting asks for. This app counts that as related experience - not as years of Excel - and whether it counts is the employer's call."
+       ]
+      },
+      "RJ20": {
+       "experience_text": [
+        "The posting asks for 3+ years; no relevant employment duration was verified. Your Warehouse Shift Lead role (5 years 4 months) is in another area but used Scheduling, which the posting asks for. This app counts that as related experience - not as years of Scheduling - and whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 3+ years; no relevant employment duration was verified. Your Warehouse Shift Lead role (5 years 4 months) is in another area but used Scheduling, which the posting asks for. This app counts that as related experience - not as years of Scheduling - and whether it counts is the employer's call."
+       ]
+      },
+      "RJ27": {
+       "label": [
+        "strong",
+        "good"
+       ],
+       "experience_status": [
+        "meets",
+        "transferable"
+       ],
+       "experience_text": [
+        "The posting asks for 2+ years; your roles in this area add up to 5 years 4 months.",
+        "Related experience — needs confirmation. The posting asks for 2+ years of Operations work; no relevant employment duration was verified. Your Warehouse Shift Lead role (5 years 4 months) is a different occupation in the same field. This app does not count it as verified Operations experience - whether it counts is the employer's call."
+       ]
+      },
+      "RJ34": {
+       "experience_status": [
+        "meets",
+        "transferable"
+       ],
+       "experience_text": [
+        "The posting asks for 1+ years; your roles in this area add up to 5 years 4 months.",
+        "Related experience — needs confirmation. The posting asks for 1+ years of Operations work; no relevant employment duration was verified. Your Warehouse Shift Lead role (5 years 4 months) is a different occupation in the same field. This app does not count it as verified Operations experience - whether it counts is the employer's call."
+       ]
+      }
+     }
+    },
+    "RC14": {
+     "ndcg_at_10": [
+      0.9364,
+      0.9364,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "RJ13": {
+       "experience_text": [
+        "The posting asks for 1+ years; no relevant employment duration was verified. Your Project Coordinator role (4 years) is in another area but used Excel, which the posting asks for. This app counts that as related experience - not as years of Excel - and whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 1+ years; no relevant employment duration was verified. Your Project Coordinator role (4 years) is in another area but used Excel, which the posting asks for. This app counts that as related experience - not as years of Excel - and whether it counts is the employer's call."
+       ]
+      },
+      "RJ27": {
+       "experience_status": [
+        "meets",
+        "transferable"
+       ],
+       "experience_text": [
+        "The posting asks for 2+ years; your roles in this area add up to 4 years.",
+        "Related experience — needs confirmation. The posting asks for 2+ years of Operations work; no relevant employment duration was verified. Your Project Coordinator role (4 years) is a different occupation in the same field. This app does not count it as verified Operations experience - whether it counts is the employer's call."
+       ]
+      },
+      "RJ34": {
+       "experience_status": [
+        "meets",
+        "transferable"
+       ],
+       "experience_text": [
+        "The posting asks for 1+ years; your roles in this area add up to 4 years.",
+        "Related experience — needs confirmation. The posting asks for 1+ years of Operations work; no relevant employment duration was verified. Your Project Coordinator role (4 years) is a different occupation in the same field. This app does not count it as verified Operations experience - whether it counts is the employer's call."
+       ]
+      }
+     }
+    },
+    "RC17": {
+     "ndcg_at_10": [
+      0.9404,
+      0.9404,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "RJ27": {
+       "experience_text": [
+        "The posting asks for 2+ years; no relevant employment duration was verified. Your Administrative Assistant role (6 years 7 months) is in another area but used Scheduling, which the posting asks for. This app counts that as related experience - not as years of Scheduling - and whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 2+ years; no relevant employment duration was verified. Your Administrative Assistant role (6 years 7 months) is in another area but used Scheduling, which the posting asks for. This app counts that as related experience - not as years of Scheduling - and whether it counts is the employer's call."
+       ]
+      },
+      "RJ29": {
+       "experience_text": [
+        "The posting asks for 3+ years; no relevant employment duration was verified. Your Administrative Assistant role (6 years 7 months) is in another area but used Workday, which the posting asks for. This app counts that as related experience - not as years of Workday - and whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 3+ years; no relevant employment duration was verified. Your Administrative Assistant role (6 years 7 months) is in another area but used Workday, which the posting asks for. This app counts that as related experience - not as years of Workday - and whether it counts is the employer's call."
+       ]
+      },
+      "RJ34": {
+       "experience_text": [
+        "The posting asks for 1+ years; no relevant employment duration was verified. Your Administrative Assistant role (6 years 7 months) is in another area but used Scheduling, which the posting asks for. This app counts that as related experience - not as years of Scheduling - and whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 1+ years; no relevant employment duration was verified. Your Administrative Assistant role (6 years 7 months) is in another area but used Scheduling, which the posting asks for. This app counts that as related experience - not as years of Scheduling - and whether it counts is the employer's call."
+       ]
+      },
+      "RJ40": {
+       "experience_text": [
+        "The posting asks for 2+ years of Healthcare administration work; no relevant employment duration was verified. Your Administrative Assistant role (6 years 7 months) is in a related area. This app does not count it as verified Healthcare administration experience - whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 2+ years of Healthcare administration work; no relevant employment duration was verified. Your Administrative Assistant role (6 years 7 months) is in a related area. This app does not count it as verified Healthcare administration experience - whether it counts is the employer's call."
+       ]
+      }
+     }
+    },
+    "RC18": {
+     "ndcg_at_10": [
+      0.975,
+      0.975,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "RJ13": {
+       "experience_text": [
+        "The posting asks for 1+ years; no relevant employment duration was verified. Your Data Analyst role (4 years 6 months) is in another area but used Excel, which the posting asks for. This app counts that as related experience - not as years of Excel - and whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 1+ years; no relevant employment duration was verified. Your Data Analyst role (4 years 6 months) is in another area but used Excel, which the posting asks for. This app counts that as related experience - not as years of Excel - and whether it counts is the employer's call."
+       ]
+      },
+      "RJ27": {
+       "experience_text": [
+        "The posting asks for 2+ years; no relevant employment duration was verified. Your Data Analyst role (4 years 6 months) is in another area but used Excel, which the posting asks for. This app counts that as related experience - not as years of Excel - and whether it counts is the employer's call.",
+        "Related experience — needs confirmation. The posting asks for 2+ years; no relevant employment duration was verified. Your Data Analyst role (4 years 6 months) is in another area but used Excel, which the posting asks for. This app counts that as related experience - not as years of Excel - and whether it counts is the employer's call."
+       ]
+      }
+     }
+    }
+   },
+   "qualification_changes": []
+  },
+  "phase4d2_ranking": {
+   "candidates": 8,
+   "mean_ndcg_at_10": [
+    0.8707,
+    0.8707
+   ],
+   "mean_mrr": [
+    1.0,
+    1.0
+   ],
+   "job_level_changes": {},
+   "jobs_with_any_change": [],
+   "candidates_changed": {},
+   "qualification_changes": []
+  }
+ },
+ "totals": {
+  "candidates": 112,
+  "orders_changed": 1,
+  "top5_changed": 1,
+  "top10_changed": 1,
+  "label_changes": 3,
+  "conflict_changes": 0,
+  "job_level_changes": 0,
+  "level_text_changes": 0,
+  "experience_text_changes": 171,
+  "big_ndcg_drops": 0,
+  "education_status_changes": 11,
+  "education_text_changes": 14,
+  "gap_changes": 0,
+  "alternative_changes": 0
+ },
+ "watched": {
+  "CE20": {
+   "set": "phase3e_heldout",
+   "ndcg_at_10": [
+    0.8428,
+    0.8428
+   ],
+   "mrr": [
+    1.0,
+    1.0
+   ],
+   "order_same": true
+  },
+  "CE17": {
+   "set": "phase3e_heldout",
+   "ndcg_at_10": [
+    0.9224,
+    0.9224
+   ],
+   "mrr": [
+    1.0,
+    1.0
+   ],
+   "order_same": true
+  },
+  "HC15": {
+   "set": "phase3g1_dev",
+   "ndcg_at_10": [
+    0.8751,
+    0.8751
+   ],
+   "mrr": [
+    1.0,
+    1.0
+   ],
+   "order_same": true
+  },
+  "HC08": {
+   "set": "phase3g1_dev",
+   "ndcg_at_10": [
+    0.5735,
+    0.5735
+   ],
+   "mrr": [
+    0.3333,
+    0.3333
+   ],
+   "order_same": true
+  },
+  "RC07": {
+   "set": "phase3g2_dev",
+   "ndcg_at_10": [
+    0.9949,
+    0.9949
+   ],
+   "mrr": [
+    1.0,
+    1.0
+   ],
+   "order_same": true
+  },
+  "RC15": {
+   "set": "phase3g2_heldout",
+   "ndcg_at_10": [
+    0.8262,
+    0.8262
+   ],
+   "mrr": [
+    1.0,
+    1.0
+   ],
+   "order_same": true
+  },
+  "RC11": {
+   "set": "phase3g2_heldout",
+   "ndcg_at_10": [
+    0.8535,
+    0.8535
+   ],
+   "mrr": [
+    1.0,
+    1.0
+   ],
+   "order_same": true
+  },
+  "K01": {
+   "set": "phase4d2_ranking",
+   "ndcg_at_10": [
+    0.7957,
+    0.7957
+   ],
+   "mrr": [
+    1.0,
+    1.0
+   ],
+   "order_same": true
+  },
+  "K02": {
+   "set": "phase4d2_ranking",
+   "ndcg_at_10": [
+    0.8467,
+    0.8467
+   ],
+   "mrr": [
+    1.0,
+    1.0
+   ],
+   "order_same": true
+  },
+  "K08": {
+   "set": "phase4d2_ranking",
+   "ndcg_at_10": [
+    0.8492,
+    0.8492
+   ],
+   "mrr": [
+    1.0,
+    1.0
+   ],
+   "order_same": true
+  }
+ },
+ "investigate": []
+}
