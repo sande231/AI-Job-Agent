@@ -50,7 +50,8 @@ def role(title, duty="Handled daily tasks", start="Jan 2019", end="Dec 2024"):
 
 def test_versions():
     # Phase 4D FINAL (changed assertion): was "4d21.4"; rules 4d21.5 (qualification safety containment).
-    assert RULES_VERSION == experience_reader.RULES_VERSION == job_matching.MATCHING_RULES_VERSION == "4d21.5"
+    # Phase 4D release preparation (changed assertion): was "4d21.5"; matching rules 4d21.6 (F1).
+    assert RULES_VERSION == experience_reader.RULES_VERSION == "4d21.5" and job_matching.MATCHING_RULES_VERSION == "4d21.6"
     assert career_areas.RULES_VERSION == "3g.4"
 
 
@@ -166,8 +167,12 @@ def test_a_medical_assistant_role_still_meets_it():
 
 
 def test_duties_that_describe_the_work_count():
+    # Phase 4D release preparation (F1, changed assertion; before: "meets"): duty lines alone never verify; the role is
+    # related experience that needs confirmation (never met, never a gap).
     result = match(role("Team Member", "Handled clinical medical assisting for a family practice"), "Medical Assistant", MA)
-    assert degree_item(result)["status"] == "meets"
+    item = degree_item(result)
+    assert item["status"] == "alternative" and RELATED in item["text"]
+    assert not result["gaps"]
 
 
 def test_duties_must_describe_the_activity_not_what_it_works_on():

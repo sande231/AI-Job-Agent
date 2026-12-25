@@ -92,7 +92,12 @@ def test_the_results_file_is_this_readers_result():
     # difference, in results/phase4dfinal_current/ (evaluation/phase4dfinal_history.py).
     assert hashlib.sha256((phase4d_salary.RESULTS.parent / "phase4d24_current" / "phase4d_salary.json").read_bytes()).hexdigest() == \
         "4007c55c8b90016b0eed17fb2dc1dd4ffc0c39a0261439268bfea8aa20515c30"
-    saved = json.loads((phase4d_salary.RESULTS.parent / "phase4dfinal_current" / "phase4d_salary.json")
+    # Phase 4D release preparation (changed assertion): the Phase 4D FINAL record (rules 4d21.5) is kept byte for byte and
+    # reproduces with that version (commit 65f5739); the 4d21.6 results (F1) are recorded apart, with every
+    # difference, in results/phase4drelease_current/ (evaluation/phase4drelease_history.py).
+    assert hashlib.sha256((phase4d_salary.RESULTS.parent / "phase4dfinal_current" / "phase4d_salary.json").read_bytes()).hexdigest() == \
+        "3b0ee91745eafe4fc59cacb331f6717ca623946712dd5b701027a20a35e0aa45"
+    saved = json.loads((phase4d_salary.RESULTS.parent / "phase4drelease_current" / "phase4d_salary.json")
                        .read_text(encoding="utf-8"))
     assert {key: value for key, value in json.loads(phase4d21.read_text(encoding="utf-8")).items() if key != "reader"} == \
         {key: value for key, value in saved.items() if key != "reader"}

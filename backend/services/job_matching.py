@@ -55,7 +55,10 @@ from services.skill_catalog import RELATED, SKILLS, SUPPORTS, canonical_skill, s
 # (docs/PHASE4D22_QUALIFICATION_GENERALIZATION.md); weights and formulas unchanged.
 # 4d21.5 (Phase 4D FINAL): qualification safety containment, safeguards A-E
 # (docs/PHASE4D_FINAL_CONTAINMENT.md); weights and formulas unchanged.
-MATCHING_RULES_VERSION = "4d21.5"
+# 4d21.6 (Phase 4D release preparation, F1): a role's duty lines alone never
+# verify years or an experience path; such a role is related experience that
+# needs confirmation (docs/PHASE4D_RELEASE_PREPARATION.md); weights unchanged.
+MATCHING_RULES_VERSION = "4d21.6"
 
 # The skill catalog's own content decides its version: any change to a
 # skill, alias, support arrow or family gives a new value.
@@ -945,8 +948,11 @@ def _experience(candidate, job):
         # the kind of work the years name, (c) its own duties describe that kind of work, or (d) it is the same
         # occupation of the shared area. Otherwise it is related experience, needing confirmation; a volunteer role
         # in the same work is related experience too (never verified, never ignored).
-        def has_evidence(row=row):
-            return _same_occupation(row.get("title"), job["title"], years_text) or _duties_match(row, years_text)
+        # Phase 4D release preparation (F1, approved by the owner): only (b) the title or (d) the same occupation
+        # verifies. A role whose own duty lines describe the work (c) is related experience that needs confirmation:
+        # duty lines alone never verify years ("Welcomed volunteers at the door" is not volunteer coordination).
+        def title_evidence(row=row):
+            return _same_occupation(row.get("title"), job["title"], years_text)
 
         # Phase 4D FINAL (C): duties that name only what the work is about are related experience (needs confirmation),
         # never verified and never ignored.
@@ -960,13 +966,17 @@ def _experience(candidate, job):
             kind = career_areas.other_occupation(row.get("title") or "")
             other_kind = bool(kind) and not row_areas and kind != career_areas.other_occupation(
                 f"{job['title']} {years_text or ''}") and (job_areas or career_areas.other_occupation(job["title"]))
-            evidence = not other_kind and has_evidence()
-            if evidence and volunteer:
+            titled = not other_kind and title_evidence()
+            duties = not other_kind and not titled and _duties_match(row, years_text)
+            if (titled or duties) and volunteer:
                 related_rows.append(row)
                 related_why[id(row)] = "volunteer"
-            elif evidence:
+            elif titled:
                 same_rows.append(row)  # Phase 4D.2.3 (M7)
                 occupation_rows.append(row)
+            elif duties:
+                related_rows.append(row)  # F1
+                related_why[id(row)] = "duty_activity"
             elif not volunteer and object_only():
                 related_rows.append(row)
                 related_why[id(row)] = "duties"
@@ -981,8 +991,11 @@ def _experience(candidate, job):
             if volunteer:
                 related_rows.append(row)
                 related_why[id(row)] = "volunteer"
-            elif career_areas.same_occupation(shared, row.get("title") or "", job["title"], years_text or "") or has_evidence():
+            elif career_areas.same_occupation(shared, row.get("title") or "", job["title"], years_text or "") or title_evidence():
                 same_rows.append(row)
+            elif _duties_match(row, years_text):
+                related_rows.append(row)  # F1
+                related_why[id(row)] = "duty_activity"
             else:
                 related_rows.append(row)
                 related_why[id(row)] = "duties" if object_only() else "occupation"
@@ -1010,7 +1023,13 @@ def _experience(candidate, job):
     if specific and scope.get("kind") == "area" and verified >= need:
         specific, result["items"] = {}, []
     if specific and set(specific) and all(i["status"] == "unknown" for i in result["items"]) and len(specific) == 1:
-        result.update(status="unknown", text=result["items"][0]["text"])
+        text = result["items"][0]["text"]
+        if with_related >= need and any(related_why.get(id(row)) == "duty_activity" for row in related_rows):
+            # Phase 4D release preparation (F1): a role whose duties describe this work is named as related experience
+            # (the status stays unknown: never met, never a gap, never Strong).
+            text = f"{RELATED_EXPERIENCE} {text}"
+            result["needs_confirmation"] = True
+        result.update(status="unknown", text=text)
         return result
     # Phase 3F: plain wording ("No relevant employment duration was
     # verified" instead of "your roles cover no time").
@@ -1057,7 +1076,10 @@ def _experience(candidate, job):
         where = {"area": "in a related area", "occupation": "a different occupation in the same field",
                  "volunteer": "volunteer work",
                  # Phase 4D FINAL (C)
-                 "duties": "work whose duties mention what this work is about, not the work itself"}[whys.pop()] \
+                 "duties": "work whose duties mention what this work is about, not the work itself",
+                 # Phase 4D release preparation (F1)
+                 "duty_activity": "work whose duties describe this kind of work; duties alone are not verified "
+                                  "experience"}[whys.pop()] \
             if len(whys) == 1 else "related work"
         work_words = f"{area_words} work" if job_areas else "this kind of work"
         verified_words = f"verified {area_words} experience" if job_areas else "verified experience"

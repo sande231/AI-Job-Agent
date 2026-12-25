@@ -162,7 +162,8 @@ def test_phase3g2_dev_results_are_reproduced_exactly():
     # Phase 4D.2.3 (changed assertion): was "4d21.2"; matching rules 4d21.3.
     # Phase 4D.2.4 (changed assertion): was "4d21.3"; matching rules 4d21.4.
     # Phase 4D FINAL (changed assertion): was "4d21.4"; matching rules 4d21.5.
-    assert current["phase3g2_dev"]["engine"]["matching_rules"] == "4d21.5"
+    # Phase 4D release preparation (changed assertion): was "4d21.5"; matching rules 4d21.6 (F1).
+    assert current["phase3g2_dev"]["engine"]["matching_rules"] == "4d21.6"
     # Phase 4D.2.3 (changed assertion): the Phase 4D.2.2 record (rules 4d21.2) is kept byte for byte and
     # reproduces with that version (commit af499b9); the 4d21.3 results are recorded apart, with every
     # difference, in results/phase4d23_current/ (evaluation/phase4d23_history.py).
@@ -178,7 +179,12 @@ def test_phase3g2_dev_results_are_reproduced_exactly():
     # difference, in results/phase4dfinal_current/ (evaluation/phase4dfinal_history.py).
     assert hashlib.sha256((phase3g2.RESULTS_PATH.parent / "phase4d24_current" / "phase3g2_dev.json").read_bytes()).hexdigest() == \
         "4f002c0ea4b30cb6ca4592142baa261c92ae0445c2f4681be1154261e50d8f74"
-    assert current == json.loads((phase3g2.RESULTS_PATH.parent / "phase4dfinal_current" / "phase3g2_dev.json").read_text(encoding="utf-8")), (
-        "Phase 3G.2 dev results changed: rerun `evaluation.phase4dfinal_history` and explain it in "
+    # Phase 4D release preparation (changed assertion): the Phase 4D FINAL record (rules 4d21.5) is kept byte for byte and
+    # reproduces with that version (commit 65f5739); the 4d21.6 results (F1) are recorded apart, with every
+    # difference, in results/phase4drelease_current/ (evaluation/phase4drelease_history.py).
+    assert hashlib.sha256((phase3g2.RESULTS_PATH.parent / "phase4dfinal_current" / "phase3g2_dev.json").read_bytes()).hexdigest() == \
+        "0f02942da82e26367a080107ebd06eaf3d8976d6786cb219d740ce5c1d3a8b62"
+    assert current == json.loads((phase3g2.RESULTS_PATH.parent / "phase4drelease_current" / "phase3g2_dev.json").read_text(encoding="utf-8")), (
+        "Phase 3G.2 dev results changed: rerun `evaluation.phase4drelease_history` and explain it in "
         "docs/PHASE4D22_QUALIFICATION_GENERALIZATION.md (never after the held-out run to tune a rule)."
     )

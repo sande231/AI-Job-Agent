@@ -46,7 +46,8 @@ def test_versions():
     # Phase 4D.2.3 (changed assertion): was "4d21.2"; rules 4d21.3 (qualification accuracy finalization).
     # Phase 4D.2.4 (changed assertion): was "4d21.3"; rules 4d21.4 (qualification safety finalization).
     # Phase 4D FINAL (changed assertion): was "4d21.4"; rules 4d21.5 (qualification safety containment).
-    assert job_matching.MATCHING_RULES_VERSION == "4d21.5"
+    # Phase 4D release preparation (changed assertion): was "4d21.5"; matching rules 4d21.6 (F1).
+    assert job_matching.MATCHING_RULES_VERSION == "4d21.6"
 
 
 # ---------------------------------------------------------------- the reported bug

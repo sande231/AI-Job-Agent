@@ -30,7 +30,8 @@ test("the fixture is from the Phase 4D.2.2 backend", () => {
   // Phase 4D.2.3 (changed assertion): was "4d21.2"; rules 4d21.3 (qualification accuracy finalization).
   // Phase 4D.2.4 (changed assertion): was "4d21.3"; rules 4d21.4 (qualification safety finalization).
   // Phase 4D FINAL (changed assertion): was "4d21.4"; rules 4d21.5 (qualification safety containment).
-  assert.equal(fixture.matching_rules, "4d21.5");
+  // Phase 4D release preparation (changed assertion): was "4d21.5"; matching rules 4d21.6 (F1).
+  assert.equal(fixture.matching_rules, "4d21.6");
   assert.equal(QUALIFICATION_ROW, "Education or experience");
 });
 

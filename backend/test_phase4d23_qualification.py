@@ -43,7 +43,8 @@ def degree_item(result):
 def test_versions():
     # Phase 4D.2.4 (changed assertion): was "4d21.3"; rules 4d21.4 (qualification safety finalization).
     # Phase 4D FINAL (changed assertion): was "4d21.4"; rules 4d21.5 (qualification safety containment).
-    assert RULES_VERSION == experience_reader.RULES_VERSION == job_matching.MATCHING_RULES_VERSION == "4d21.5"
+    # Phase 4D release preparation (changed assertion): was "4d21.5"; matching rules 4d21.6 (F1).
+    assert RULES_VERSION == experience_reader.RULES_VERSION == "4d21.5" and job_matching.MATCHING_RULES_VERSION == "4d21.6"
     # Phase 4D.2.4 (changed assertion): was "3g.3"; career areas 3g.4 (occupations within a broad area, M7).
     assert career_areas.RULES_VERSION == "3g.4"
 

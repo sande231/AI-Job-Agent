@@ -51,7 +51,8 @@ def work(title, duty, start="Jan 2019", end="Dec 2024"):
 
 
 def test_versions_and_no_service_names_the_evaluation():
-    assert RULES_VERSION == experience_reader.RULES_VERSION == job_matching.MATCHING_RULES_VERSION == "4d21.5"
+    # Phase 4D release preparation (changed assertion): was "4d21.5"; matching rules 4d21.6 (F1).
+    assert RULES_VERSION == experience_reader.RULES_VERSION == "4d21.5" and job_matching.MATCHING_RULES_VERSION == "4d21.6"
     for name in ("job_understanding", "qualification_reader", "experience_reader", "job_matching"):
         assert "evaluation" not in (HERE / "services" / f"{name}.py").read_text(encoding="utf-8").lower(), name
 
@@ -165,8 +166,13 @@ def test_booking_private_events_is_not_event_planning():
 
 
 def test_planning_events_is_event_planning():
+    # Phase 4D release preparation (F1, changed assertion; before: "meets"): the duties describe the activity, so the role
+    # is related experience, but duty lines alone never verify: it needs confirmation (never met, never a gap).
     lines = HIGH_SCHOOL + work("Team Member", "Planned corporate events and galas from budget to run sheet", "Jul 2018", "Jun 2024")
-    assert degree_item(match(lines, "Event Planner", EVENTS))["status"] == "meets"
+    result = match(lines, "Event Planner", EVENTS)
+    item = degree_item(result)
+    assert item["status"] == "alternative" and "Related experience — needs confirmation." in item["text"]
+    assert not result["gaps"]
 
 
 def test_working_in_a_pharmacy_is_not_medical_assistant_experience():

@@ -152,13 +152,20 @@ def test_phase3e_dev_results_are_reproduced_exactly():
         "8f5658e44ab38e644992f62e146ddc795d918532fe4ed0410ea403a197daff68"
     assert hashlib.sha256((folder / "phase4d24_current" / "phase3e_set3a.json").read_bytes()).hexdigest() == \
         "756633d639e5c07ba0ba044792d55d3d2d10778e8b2b1495dde3607abd1bf9cd"
-    current = json.loads((folder / "phase4dfinal_current" / "phase3e_dev.json").read_text(encoding="utf-8"))
+    # Phase 4D release preparation (changed assertion): the Phase 4D FINAL record (rules 4d21.5) is kept byte for byte and
+    # reproduces with that version (commit 65f5739); the 4d21.6 results (F1) are recorded apart, with every
+    # difference, in results/phase4drelease_current/ (evaluation/phase4drelease_history.py).
+    assert hashlib.sha256((folder / "phase4dfinal_current" / "phase3e_dev.json").read_bytes()).hexdigest() == \
+        "8f5658e44ab38e644992f62e146ddc795d918532fe4ed0410ea403a197daff68"
+    assert hashlib.sha256((folder / "phase4dfinal_current" / "phase3e_set3a.json").read_bytes()).hexdigest() == \
+        "756633d639e5c07ba0ba044792d55d3d2d10778e8b2b1495dde3607abd1bf9cd"
+    current = json.loads((folder / "phase4drelease_current" / "phase3e_dev.json").read_text(encoding="utf-8"))
     assert json.loads(json.dumps(phase3e.dev_results())) == current, (
-        "Phase 3E results changed: rerun `evaluation.phase4dfinal_history` and explain it in "
-        "docs/PHASE4D_FINAL_CONTAINMENT.md."
+        "Phase 3E results changed: rerun `evaluation.phase4drelease_history` and explain it in "
+        "docs/PHASE4D_RELEASE_PREPARATION.md."
     )
     assert json.loads(json.dumps(phase3e.run_set3a())) == \
-        json.loads((folder / "phase4dfinal_current" / "phase3e_set3a.json").read_text(encoding="utf-8"))
+        json.loads((folder / "phase4drelease_current" / "phase3e_set3a.json").read_text(encoding="utf-8"))
 
 
 # The Phase 3E record made with rules 3e.1 (kept when Phase 3F changed the

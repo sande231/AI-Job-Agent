@@ -66,7 +66,7 @@
    "description_is_partial": false
   },
   "local_match": {
-   "rules_version": "4d21.5",
+   "rules_version": "4d21.6",
    "catalog_version": "7c667806791d",
    "label": "good",
    "label_text": "Good alignment",
@@ -569,7 +569,7 @@
    "conflicts": []
   },
   "local_match": {
-   "rules_version": "4d21.5",
+   "rules_version": "4d21.6",
    "catalog_version": "7c667806791d",
    "label": "good",
    "label_text": "Good alignment",
