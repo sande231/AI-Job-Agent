@@ -20,7 +20,6 @@ import json
 import os
 import statistics
 import sys
-import tempfile
 import time
 from pathlib import Path
 from types import SimpleNamespace
@@ -28,6 +27,7 @@ from types import SimpleNamespace
 from evaluation import dataset
 from evaluation.benchmark_phase3e import REFERENCE, _jobs, _ms, _timed
 from evaluation.phase3e import profile_for
+from evaluation import tempdirs  # Phase 4D release preparation: folders removed at exit
 
 RESULTS_PATH = dataset.HERE / "results" / "phase3g_benchmark.json"
 SIZES = (100, 1000)
@@ -81,7 +81,7 @@ def _api(sizes):
 
     os.environ["JOB_AGENT_TESTING"] = "1"
     os.environ.setdefault("OPENAI_API_KEY", "test-key-not-real")
-    folder = tempfile.mkdtemp(prefix="phase3g-bench-")
+    folder = tempdirs.make("phase3g-bench-")
     os.chdir(folder)
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
     from fastapi.testclient import TestClient

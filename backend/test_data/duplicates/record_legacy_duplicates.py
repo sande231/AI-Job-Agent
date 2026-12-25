@@ -30,8 +30,9 @@ no request leaves the machine. Synthetic data only.
 import json
 import os
 import sys
-import tempfile
 from pathlib import Path
+
+from evaluation import tempdirs  # Phase 4D release preparation: folders removed at exit
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "legacy_duplicates.json"
@@ -178,7 +179,7 @@ def _fresh_client():
     from database import database
     from models.resume_profile import ResumeProfile
 
-    os.chdir(tempfile.mkdtemp(prefix="p4b-legacy-"))
+    os.chdir(tempdirs.make("p4b-legacy-"))
     create_all_tables()
     database.save_resume_profile_to_db(
         ResumeProfile(name="Synthetic Candidate", education="BS Computer Science", career_goal="Backend internship",
@@ -273,7 +274,7 @@ def record():
     _safe_environment()
     backend = HERE.parent.parent
     sys.path.insert(0, str(backend))
-    os.chdir(tempfile.mkdtemp(prefix="p4b-legacy-"))
+    os.chdir(tempdirs.make("p4b-legacy-"))
 
     from services import job_discovery_service as jds
     from test_data.discovery.replay import FAKE_APP_ID, FAKE_APP_KEY, Replay

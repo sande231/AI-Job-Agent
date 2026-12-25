@@ -18,6 +18,8 @@ Added for Phase 4C (both versions unless marked):
 
 Per size (100 ... 20,000 saved postings), median of --runs runs (one run
 from 10,000 up):
+
+from evaluation import tempdirs  # Phase 4D release preparation: folders removed at exit
 - save_new_ms / save_new_peak_mb: Find & Save with N new postings (4 searches)
 - save_again_ms: the same Find & Save again (every posting already saved:
   N duplicate lookups) - the Phase 4A figure was 3.57 s at 5,000
@@ -47,7 +49,6 @@ import random
 import sqlite3
 import statistics
 import sys
-import tempfile
 import time
 import tracemalloc
 from pathlib import Path
@@ -204,7 +205,7 @@ def one_run(size):
     new_code = hasattr(database, "migrate_discovered_job_identity")
     phase4c = Path(main.__file__).with_name("services").joinpath("freshness.py").exists()
     out = {}
-    os.chdir(tempfile.mkdtemp(prefix="p4c-bench-"))
+    os.chdir(tempdirs.make("p4c-bench-"))
     create_all_tables()
     database.save_resume_profile_to_db(
         ResumeProfile(name="Synthetic Candidate", education="BS Computer Science", career_goal="Backend internship",
@@ -326,7 +327,7 @@ def main_cli(argv=None):
         here = Path(__file__).resolve().parent.parent
         sys.path[:] = [p for p in sys.path if Path(p or ".").resolve() != here]
     sys.path.insert(0, str(backend))
-    os.chdir(tempfile.mkdtemp(prefix="p4c-bench-"))
+    os.chdir(tempdirs.make("p4c-bench-"))
     import logging
     logging.disable(logging.CRITICAL)
 

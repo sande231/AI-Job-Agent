@@ -14,13 +14,13 @@ between runs; they show the order of magnitude, not a guarantee.
 import json
 import os
 import sys
-import tempfile
 import time
 import tracemalloc
 from pathlib import Path
 
 from evaluation import dataset
 from evaluation.phase3e import profile_for
+from evaluation import tempdirs  # Phase 4D release preparation: folders removed at exit
 
 REFERENCE = "2026-12-01"
 RESULTS_PATH = dataset.HERE / "results" / "phase3e_benchmark.json"
@@ -108,7 +108,7 @@ def _api(sizes):
     from evaluation import make_resume_pdfs
 
     os.environ["JOB_AGENT_TESTING"] = "1"
-    folder = tempfile.mkdtemp(prefix="phase3e-bench-")
+    folder = tempdirs.make("phase3e-bench-")
     os.chdir(folder)
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
     from fastapi.testclient import TestClient

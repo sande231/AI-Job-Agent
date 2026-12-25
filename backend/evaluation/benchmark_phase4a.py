@@ -37,10 +37,11 @@ import json
 import os
 import statistics
 import sys
-import tempfile
 import time
 import tracemalloc
 from pathlib import Path
+
+from evaluation import tempdirs  # Phase 4D release preparation: folders removed at exit
 
 SIZES = (100, 500, 1000, 5000)
 
@@ -144,7 +145,7 @@ def one_run(size):
     from services import job_matching
 
     out = {}
-    os.chdir(tempfile.mkdtemp(prefix="p4a-bench-"))
+    os.chdir(tempdirs.make("p4a-bench-"))
     create_all_tables()
     database.save_resume_profile_to_db(
         ResumeProfile(name="Synthetic Candidate", education="BS Computer Science", career_goal="Backend internship",
@@ -215,7 +216,7 @@ def main_cli(argv=None):
         here = Path(__file__).resolve().parent.parent
         sys.path[:] = [p for p in sys.path if Path(p or ".").resolve() != here]
     sys.path.insert(0, str(backend))
-    os.chdir(tempfile.mkdtemp(prefix="p4a-bench-"))
+    os.chdir(tempdirs.make("p4a-bench-"))
     import logging
     logging.disable(logging.CRITICAL)
 

@@ -39,6 +39,8 @@ import tempfile
 from datetime import datetime
 from pathlib import Path
 
+from evaluation import tempdirs  # Phase 4D release preparation: folders removed at exit
+
 HERE = Path(__file__).resolve().parent
 BACKEND = HERE.parent
 DATASET = HERE / "dataset" / "freshness_phase4c.json"
@@ -428,7 +430,7 @@ def metrics(facts):
 def evaluate(dataset_path):
     refuse_network()
     matrix = json.loads(dataset_path.read_text(encoding="utf-8"))
-    scratch = tempfile.mkdtemp(prefix="phase4c-eval-")
+    scratch = tempdirs.make("phase4c-eval-")
     app = App(Path(tempfile.mkdtemp(prefix="import-", dir=scratch)))
     scenarios, facts = [], []
     for item in matrix["scenarios"]:

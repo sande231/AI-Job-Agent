@@ -34,7 +34,6 @@ import os
 import re
 import socket
 import sys
-import tempfile
 from pathlib import Path
 
 
@@ -62,16 +61,17 @@ def _make_safe():
 
     logging.disable(logging.WARNING)  # rejected mocked replies are expected
     os.environ["JOB_AGENT_TESTING"] = "1"
-    os.chdir(tempfile.mkdtemp(prefix="job-agent-eval-"))
+    if str(BACKEND) not in sys.path:
+        sys.path.insert(0, str(BACKEND))
+    from evaluation import tempdirs  # Phase 4D release preparation: the folder is removed at exit
+
+    os.chdir(tempdirs.make("job-agent-eval-"))
 
     def blocked(*args, **kwargs):
         raise RuntimeError("The evaluation must not use the network")
 
     socket.socket.connect = blocked
     socket.create_connection = blocked
-
-    if str(BACKEND) not in sys.path:
-        sys.path.insert(0, str(BACKEND))
 
 
 # ---------------------------------------------------------------- helpers

@@ -29,9 +29,10 @@ import json
 import os
 import statistics
 import sys
-import tempfile
 import time
 from pathlib import Path
+
+from evaluation import tempdirs  # Phase 4D release preparation: folders removed at exit
 
 SIZES = (100, 1000, 5000, 10000, 20000)
 HERE = Path(__file__).resolve().parent
@@ -106,7 +107,7 @@ def main_cli(argv=None):
     if args.backend:
         sys.path[:] = [p for p in sys.path if Path(p or ".").resolve() != here]
     sys.path.insert(0, str(backend))
-    os.chdir(tempfile.mkdtemp(prefix="p4d21-bench-"))
+    os.chdir(tempdirs.make("p4d21-bench-"))
     import logging
     logging.disable(logging.CRITICAL)
 

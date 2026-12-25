@@ -38,8 +38,9 @@ import json
 import os
 import statistics
 import sys
-import tempfile
 from pathlib import Path
+
+from evaluation import tempdirs  # Phase 4D release preparation: folders removed at exit
 
 SIZES = (100, 1000, 5000, 10000, 20000)
 
@@ -58,7 +59,7 @@ def one_run(size, dump=None):
 
     phase4d = Path(main.__file__).with_name("services").joinpath("source_reliability.py").exists()
     out = {}
-    os.chdir(tempfile.mkdtemp(prefix="p4d-bench-"))
+    os.chdir(tempdirs.make("p4d-bench-"))
     create_all_tables()
     database.save_resume_profile_to_db(
         ResumeProfile(name="Synthetic Candidate", education="BS Computer Science", career_goal="Backend internship",
@@ -170,7 +171,7 @@ def main_cli(argv=None):
         sys.path[:] = [p for p in sys.path if Path(p or ".").resolve() != here]
         # The shared helpers (unchanged since Phase 4C) come from the measured copy.
     sys.path.insert(0, str(backend))
-    os.chdir(tempfile.mkdtemp(prefix="p4d-bench-"))
+    os.chdir(tempdirs.make("p4d-bench-"))
     import logging
     logging.disable(logging.CRITICAL)
 

@@ -38,6 +38,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+from evaluation import tempdirs  # Phase 4D release preparation: folders removed at exit
+
 HERE = Path(__file__).resolve().parent
 BACKEND = HERE.parent
 DATASET = HERE / "dataset" / "reliability_phase4d.json"
@@ -379,7 +381,7 @@ def evaluate(only=None):
     from evaluation.phase4c_freshness import refuse_network
     refuse_network()
     data = json.loads(DATASET.read_text(encoding="utf-8"))
-    scratch = Path(tempfile.mkdtemp(prefix="phase4d-"))
+    scratch = Path(tempdirs.make("phase4d-"))
     app = load_app(scratch)
     counter = Counter()
     counter.install()

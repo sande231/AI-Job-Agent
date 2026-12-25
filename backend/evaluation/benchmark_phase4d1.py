@@ -27,9 +27,10 @@ import json
 import os
 import statistics
 import sys
-import tempfile
 import time
 from pathlib import Path
+
+from evaluation import tempdirs  # Phase 4D release preparation: folders removed at exit
 
 SIZES = (100, 1000, 5000, 10000, 20000)
 DEV = Path(__file__).resolve().parent / "dataset" / "salary_phase4d1_dev.json"
@@ -95,7 +96,7 @@ def main_cli(argv=None):
         sys.path[:] = [p for p in sys.path if Path(p or ".").resolve() != here]
         # The benchmark helpers (benchmark_phase4c/4d, unchanged since 4D) come from this copy.
     sys.path.insert(0, str(backend))
-    os.chdir(tempfile.mkdtemp(prefix="p4d1-bench-"))
+    os.chdir(tempdirs.make("p4d1-bench-"))
     import logging
     logging.disable(logging.CRITICAL)
 
