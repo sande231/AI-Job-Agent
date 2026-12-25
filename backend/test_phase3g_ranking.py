@@ -64,7 +64,8 @@ def test_fc09_accounting_work_that_used_excel_counts_as_related_years_not_skill_
     # Phase 4D.2.2 (changed assertion): was "4d21.1"; 4d21.2 explains an alternative once and applies M1.
     # Phase 4D.2.3 (changed assertion): was "4d21.2"; rules 4d21.3 (qualification accuracy finalization).
     # Phase 4D.2.4 (changed assertion): was "4d21.3"; rules 4d21.4 (qualification safety finalization).
-    assert job_matching.MATCHING_RULES_VERSION == "4d21.4"
+    # Phase 4D FINAL (changed assertion): was "4d21.4"; rules 4d21.5 (qualification safety containment).
+    assert job_matching.MATCHING_RULES_VERSION == "4d21.5"
     match, _ = _match(_fc09(), _job("FJ22"))
     experience = match["experience"]
     assert experience["status"] == "transferable"
@@ -174,10 +175,15 @@ def test_phase3g_dev_results_are_reproduced_exactly():
     # difference, in results/phase4d24_current/ (evaluation/phase4d24_history.py).
     assert hashlib.sha256((phase3g.RESULTS_PATH.parent / "phase4d23_current" / "phase3g_dev.json").read_bytes()).hexdigest() == \
         "a8e23deb8b0a8472c0dde3f5368dfef438d984d3e67fbe013cdfac2854284470"
-    current = json.loads((phase3g.RESULTS_PATH.parent / "phase4d24_current" / "phase3g_dev.json").read_text(encoding="utf-8"))
+    # Phase 4D FINAL (changed assertion): the Phase 4D.2.4 record (rules 4d21.4) is kept byte for byte and
+    # reproduces with that version (commit 89a3a62); the 4d21.5 results are recorded apart, with every
+    # difference, in results/phase4dfinal_current/ (evaluation/phase4dfinal_history.py).
+    assert hashlib.sha256((phase3g.RESULTS_PATH.parent / "phase4d24_current" / "phase3g_dev.json").read_bytes()).hexdigest() == \
+        "a8e23deb8b0a8472c0dde3f5368dfef438d984d3e67fbe013cdfac2854284470"
+    current = json.loads((phase3g.RESULTS_PATH.parent / "phase4dfinal_current" / "phase3g_dev.json").read_text(encoding="utf-8"))
     assert json.loads(json.dumps(phase3g.dev_results())) == current, (
-        "Phase 3G results changed: rerun `evaluation.phase4d24_history` and explain it in "
-        "docs/PHASE4D24_QUALIFICATION_SAFETY.md."
+        "Phase 3G results changed: rerun `evaluation.phase4dfinal_history` and explain it in "
+        "docs/PHASE4D_FINAL_CONTAINMENT.md."
     )
 
 

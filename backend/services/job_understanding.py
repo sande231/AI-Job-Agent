@@ -77,7 +77,12 @@ from services.skill_catalog import skill_mentions
 #                   no-experience cue families; training alone never
 #                   waives stated years
 #                   (docs/PHASE4D22_QUALIFICATION_GENERALIZATION.md).
-RULES_VERSION = "4d21.4"
+#   4d21.5: Phase 4D FINAL (qualification safety containment, safeguards A-E:
+#                   an alternative keeps its degree's level and field; a degree
+#                   that cannot be read needs confirmation; degree and years
+#                   with no clear relation are unresolved; descriptive years
+#                   are not required; docs/PHASE4D_FINAL_CONTAINMENT.md).
+RULES_VERSION = "4d21.5"
 
 # Longer descriptions are read up to this many characters of text; the
 # result says so ("truncated"). Real postings are far shorter.
@@ -360,8 +365,23 @@ _DEGREE_FIRST = re.compile(r"^\W*(?:(?:an?|the|both|either)\s+)?(?:(?:completed|
                            r"four-year|two-year|technical|engineering|formal)\s+)*$", re.IGNORECASE)
 
 
+# Phase 4D FINAL (E): years that are the subject of a predicate of their own ("Two years of survey crew work is welcome",
+# "Three years of ... would strengthen your application") describe; with no requirement verb in the clause they are
+# not required, whatever the heading or the word order. Not after a comma or a relative word ("3 years of experience in
+# a role that is customer-facing", "3+ years of SQL, and you can ...").
+_DESCRIPTIVE_AFTER = re.compile(r"^[^,;:.()]*?\b(?:is|are|was|were|would|will|may|might|can|could|shall)\b", re.IGNORECASE)
+_NOT_THE_SUBJECT = re.compile(r"\b(?:that|which|who|whom|whose|where|when|while|if|and|or|but)\b", re.IGNORECASE)
+
+
+def _descriptive_years(clause, at):
+    match = _DESCRIPTIVE_AFTER.match(clause[at:])
+    return bool(match) and not _NOT_THE_SUBJECT.search(match.group(0)) and not _YEARS_OBLIGATION.search(clause)
+
+
 def _years_required(clause, sentence, line, at=0):
     """True when the posting asks the applicant for these years (R1); at: where the years start in the clause."""
+    if _descriptive_years(clause, at):
+        return False
     if line.section == "required" or _YEARS_FIRST.match(clause) or _LABEL_FIRST.match(clause):
         return True
     before = clause[:at]
@@ -1267,12 +1287,22 @@ def _read_level(posting, result, conflicts, employment):
             return
 
 
+def _asks_for(clause, sentence, line, mention):
+    """Phase 4D FINAL (B): a statement that asks for the degree it names: under a requirements heading, with requirement
+    wording, or a list item that starts with it; never soft or preferred wording or an invitation."""
+    if _PREFERRED_CUE.search(clause) or _SOFT_CUE.search(clause) or _INVITATION.search(clause) or line.section == "preferred":
+        return False
+    starts = not re.sub(r"(?-i:[A-Z][\w&'-]*\s+){0,4}", "", clause[:mention.start()]).strip(" -*\u2022:")
+    return line.section == "required" or bool(_REQUIRED_CUE.search(sentence)) or (bool(line.bullet) and starts)
+
+
 def _read_education(posting, alternatives):
     chosen = None  # (level, required, start, end, line, mention_end)
     not_required = None
     gpa = None
     returning = None
     status_hint = None
+    unread = None  # Phase 4D FINAL (B): a required statement naming a degree that yields no reading
 
     for start, end, line in posting.sentences:
         sentence = posting.text[start:end]
@@ -1301,6 +1331,9 @@ def _read_education(posting, alternatives):
                     if _majors(rest) or _CAPITAL_MAJORS.search(clause) or _STUDYING_FOR.search(clause) \
                             or _field_around(clause):  # Phase 4D.2.4 (R11)
                         found = [("any", match_any)]
+                    elif unread is None and _asks_for(clause, sentence, line, match_any) \
+                            and not any(g["_span"][0] <= start and end <= g["_span"][1] for g in alternatives):
+                        unread = _ev(posting.text, start, end, line, "degree_unresolved")
             if not found:
                 continue
             level, match = min(found, key=lambda item: _LEVEL_ORDER[item[0]])
@@ -1335,6 +1368,12 @@ def _read_education(posting, alternatives):
             break
 
     if chosen is None:
+        if unread is not None and not_required is None:
+            # Phase 4D FINAL (B): the posting asks for a degree this app could not read ("Instructional Technology
+            # degree, and four years ..."): the posting's words, needing confirmation; never met, never a gap.
+            return {"level": None, "required": "unresolved", "status": None, "majors": [],
+                    "min_gpa": gpa[0] if gpa else None, "returning_student": bool(returning),
+                    "evidence": [unread] + ([gpa[1]] if gpa else [])}
         if gpa is None:
             return None
         return {"level": None, "required": True, "status": None, "majors": [], "min_gpa": gpa[0],

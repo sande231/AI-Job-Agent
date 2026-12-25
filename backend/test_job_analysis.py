@@ -471,7 +471,8 @@ def test_sample_discovery_saves_every_new_job_without_ai(client, monkeypatch):
         # degree-or-experience requirement, the completed-degree rule M1, unresolved statements need confirmation).
         # Phase 4D.2.3 (changed assertion): was "4d21.2"; rules 4d21.3 (qualification accuracy finalization).
         # Phase 4D.2.4 (changed assertion): was "4d21.3"; rules 4d21.4 (qualification safety finalization).
-        assert job["local_match"]["rules_version"] == "4d21.4"
+        # Phase 4D FINAL (changed assertion): was "4d21.4"; rules 4d21.5 (qualification safety containment).
+        assert job["local_match"]["rules_version"] == "4d21.5"
 
 
 # ---------------------------------------------------------

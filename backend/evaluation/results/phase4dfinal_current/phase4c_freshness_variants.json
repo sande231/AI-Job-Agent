@@ -1,0 +1,5358 @@
+{
+ "matrix": "4c-matrix-1",
+ "dataset": "freshness_phase4c_variants.json",
+ "scenarios": 212,
+ "scenarios_passed": 208,
+ "checks": 260,
+ "checks_passed": 256,
+ "by_area": {
+  "new_and_old": {
+   "scenarios": 8,
+   "passed": 8
+  },
+  "missing_dates": {
+   "scenarios": 12,
+   "passed": 12
+  },
+  "expiration": {
+   "scenarios": 12,
+   "passed": 12
+  },
+  "time_zones": {
+   "scenarios": 16,
+   "passed": 16
+  },
+  "reappearing": {
+   "scenarios": 4,
+   "passed": 4
+  },
+  "limited_results": {
+   "scenarios": 4,
+   "passed": 4
+  },
+  "possibly_closed": {
+   "scenarios": 16,
+   "passed": 16
+  },
+  "failed_searches": {
+   "scenarios": 8,
+   "passed": 8
+  },
+  "partial_runs": {
+   "scenarios": 4,
+   "passed": 4
+  },
+  "changed_preferences": {
+   "scenarios": 8,
+   "passed": 8
+  },
+  "conflicting_sources": {
+   "scenarios": 16,
+   "passed": 16
+  },
+  "grouping": {
+   "scenarios": 4,
+   "passed": 4
+  },
+  "applications": {
+   "scenarios": 4,
+   "passed": 4
+  },
+  "preview": {
+   "scenarios": 4,
+   "passed": 4
+  },
+  "sample": {
+   "scenarios": 4,
+   "passed": 4
+  },
+  "migration": {
+   "scenarios": 8,
+   "passed": 8
+  },
+  "salary": {
+   "scenarios": 60,
+   "passed": 56
+  },
+  "salary_conflicts": {
+   "scenarios": 20,
+   "passed": 20
+  }
+ },
+ "acceptance": {
+  "availability_checks": 184,
+  "false_closed": 0,
+  "missed_closed": 0,
+  "false_possibly_closed": 0,
+  "missed_possibly_closed": 0,
+  "closed_without_explicit_evidence": 0,
+  "invented_posting_dates": 0,
+  "invented_salary_terms": 0
+ },
+ "results": [
+  {
+   "id": "F01-shift",
+   "area": "new_and_old",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F01-offsets",
+   "area": "new_and_old",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F01-order",
+   "area": "new_and_old",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F01-all",
+   "area": "new_and_old",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F02-shift",
+   "area": "new_and_old",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F02-offsets",
+   "area": "new_and_old",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F02-order",
+   "area": "new_and_old",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F02-all",
+   "area": "new_and_old",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F03-shift",
+   "area": "missing_dates",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 3,
+     "at": "2027-05-07T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F03-offsets",
+   "area": "missing_dates",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 3,
+     "at": "2026-12-21T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F03-order",
+   "area": "missing_dates",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 3,
+     "at": "2026-12-21T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F03-all",
+   "area": "missing_dates",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 3,
+     "at": "2027-05-07T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F04-shift",
+   "area": "expiration",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-21T21:59:00Z",
+     "problems": []
+    },
+    {
+     "step": 3,
+     "at": "2027-04-21T22:00:01Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F04-offsets",
+   "area": "expiration",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-05T21:59:00Z",
+     "problems": []
+    },
+    {
+     "step": 3,
+     "at": "2026-12-05T22:00:01Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F04-order",
+   "area": "expiration",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-05T21:59:00Z",
+     "problems": []
+    },
+    {
+     "step": 3,
+     "at": "2026-12-05T22:00:01Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F04-all",
+   "area": "expiration",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-21T21:59:00Z",
+     "problems": []
+    },
+    {
+     "step": 3,
+     "at": "2027-04-21T22:00:01Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F05-shift",
+   "area": "expiration",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-05-06T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F05-offsets",
+   "area": "expiration",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-20T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F05-order",
+   "area": "expiration",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-20T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F05-all",
+   "area": "expiration",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-05-06T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F06-shift",
+   "area": "time_zones",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-26T23:59:00Z",
+     "problems": []
+    },
+    {
+     "step": 3,
+     "at": "2027-04-27T11:59:00Z",
+     "problems": []
+    },
+    {
+     "step": 4,
+     "at": "2027-04-27T12:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F06-offsets",
+   "area": "time_zones",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-10T23:59:00Z",
+     "problems": []
+    },
+    {
+     "step": 3,
+     "at": "2026-12-11T11:59:00Z",
+     "problems": []
+    },
+    {
+     "step": 4,
+     "at": "2026-12-11T12:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F06-order",
+   "area": "time_zones",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-10T23:59:00Z",
+     "problems": []
+    },
+    {
+     "step": 3,
+     "at": "2026-12-11T11:59:00Z",
+     "problems": []
+    },
+    {
+     "step": 4,
+     "at": "2026-12-11T12:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F06-all",
+   "area": "time_zones",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-26T23:59:00Z",
+     "problems": []
+    },
+    {
+     "step": 3,
+     "at": "2027-04-27T11:59:00Z",
+     "problems": []
+    },
+    {
+     "step": 4,
+     "at": "2027-04-27T12:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F07-shift",
+   "area": "expiration",
+   "checks": [
+    {
+     "step": 3,
+     "at": "2027-04-19T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F07-offsets",
+   "area": "expiration",
+   "checks": [
+    {
+     "step": 3,
+     "at": "2026-12-03T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F07-order",
+   "area": "expiration",
+   "checks": [
+    {
+     "step": 3,
+     "at": "2026-12-03T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F07-all",
+   "area": "expiration",
+   "checks": [
+    {
+     "step": 3,
+     "at": "2027-04-19T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F08-shift",
+   "area": "reappearing",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2027-04-08T16:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 6,
+     "at": "2027-04-11T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 5,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F08-offsets",
+   "area": "reappearing",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2026-11-22T16:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 6,
+     "at": "2026-11-25T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 5,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F08-order",
+   "area": "reappearing",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2026-11-22T16:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 6,
+     "at": "2026-11-25T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 5,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F08-all",
+   "area": "reappearing",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2027-04-08T16:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 6,
+     "at": "2027-04-11T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 5,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F09-shift",
+   "area": "limited_results",
+   "checks": [
+    {
+     "step": 6,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 4,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 5,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F09-offsets",
+   "area": "limited_results",
+   "checks": [
+    {
+     "step": 6,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 4,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 5,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F09-order",
+   "area": "limited_results",
+   "checks": [
+    {
+     "step": 6,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 4,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 5,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F09-all",
+   "area": "limited_results",
+   "checks": [
+    {
+     "step": 6,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 4,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 5,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F10-shift",
+   "area": "possibly_closed",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2027-04-04T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F10-offsets",
+   "area": "possibly_closed",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2026-11-18T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F10-order",
+   "area": "possibly_closed",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2026-11-18T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F10-all",
+   "area": "possibly_closed",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2027-04-04T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F11-shift",
+   "area": "possibly_closed",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2027-04-06T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F11-offsets",
+   "area": "possibly_closed",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2026-11-20T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F11-order",
+   "area": "possibly_closed",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2026-11-20T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F11-all",
+   "area": "possibly_closed",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2027-04-06T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F12-shift",
+   "area": "possibly_closed",
+   "checks": [
+    {
+     "step": 3,
+     "at": "2027-04-07T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F12-offsets",
+   "area": "possibly_closed",
+   "checks": [
+    {
+     "step": 3,
+     "at": "2026-11-21T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F12-order",
+   "area": "possibly_closed",
+   "checks": [
+    {
+     "step": 3,
+     "at": "2026-11-21T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F12-all",
+   "area": "possibly_closed",
+   "checks": [
+    {
+     "step": 3,
+     "at": "2027-04-07T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F13-shift",
+   "area": "possibly_closed",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2027-04-03T16:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 5,
+     "at": "2027-04-10T15:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 6,
+     "at": "2027-04-10T15:00:01Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F13-offsets",
+   "area": "possibly_closed",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2026-11-17T16:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 5,
+     "at": "2026-11-24T15:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 6,
+     "at": "2026-11-24T15:00:01Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F13-order",
+   "area": "possibly_closed",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2026-11-17T16:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 5,
+     "at": "2026-11-24T15:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 6,
+     "at": "2026-11-24T15:00:01Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F13-all",
+   "area": "possibly_closed",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2027-04-03T16:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 5,
+     "at": "2027-04-10T15:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 6,
+     "at": "2027-04-10T15:00:01Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F14-shift",
+   "area": "failed_searches",
+   "checks": [
+    {
+     "step": 6,
+     "at": "2027-04-06T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 502
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 502
+    },
+    {
+     "step": 4,
+     "kind": "find_and_save",
+     "status": 502
+    },
+    {
+     "step": 5,
+     "kind": "find_and_save",
+     "status": 502
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F14-offsets",
+   "area": "failed_searches",
+   "checks": [
+    {
+     "step": 6,
+     "at": "2026-11-20T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 502
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 502
+    },
+    {
+     "step": 4,
+     "kind": "find_and_save",
+     "status": 502
+    },
+    {
+     "step": 5,
+     "kind": "find_and_save",
+     "status": 502
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F14-order",
+   "area": "failed_searches",
+   "checks": [
+    {
+     "step": 6,
+     "at": "2026-11-20T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 502
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 502
+    },
+    {
+     "step": 4,
+     "kind": "find_and_save",
+     "status": 502
+    },
+    {
+     "step": 5,
+     "kind": "find_and_save",
+     "status": 502
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F14-all",
+   "area": "failed_searches",
+   "checks": [
+    {
+     "step": 6,
+     "at": "2027-04-06T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 502
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 502
+    },
+    {
+     "step": 4,
+     "kind": "find_and_save",
+     "status": 502
+    },
+    {
+     "step": 5,
+     "kind": "find_and_save",
+     "status": 502
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F15-shift",
+   "area": "partial_runs",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2027-04-06T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F15-offsets",
+   "area": "partial_runs",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2026-11-20T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F15-order",
+   "area": "partial_runs",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2026-11-20T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F15-all",
+   "area": "partial_runs",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2027-04-06T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F33-shift",
+   "area": "failed_searches",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2027-04-06T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 502
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 502
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F33-offsets",
+   "area": "failed_searches",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2026-11-20T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 502
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 502
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F33-order",
+   "area": "failed_searches",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2026-11-20T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 502
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 502
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F33-all",
+   "area": "failed_searches",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2027-04-06T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 502
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 502
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F16-shift",
+   "area": "changed_preferences",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2027-04-06T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F16-offsets",
+   "area": "changed_preferences",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2026-11-20T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F16-order",
+   "area": "changed_preferences",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2026-11-20T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F16-all",
+   "area": "changed_preferences",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2027-04-06T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F17-shift",
+   "area": "changed_preferences",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2027-04-06T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F17-offsets",
+   "area": "changed_preferences",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2026-11-20T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F17-order",
+   "area": "changed_preferences",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2026-11-20T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F17-all",
+   "area": "changed_preferences",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2027-04-06T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F18-shift",
+   "area": "time_zones",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-05-17T09:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 3,
+     "at": "2027-05-18T08:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F18-offsets",
+   "area": "time_zones",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-31T09:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 3,
+     "at": "2027-01-01T08:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F18-order",
+   "area": "time_zones",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-31T09:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 3,
+     "at": "2027-01-01T08:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F18-all",
+   "area": "time_zones",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-05-17T09:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 3,
+     "at": "2027-05-18T08:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F19-shift",
+   "area": "time_zones",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-05-06T15:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 3,
+     "at": "2027-05-07T00:30:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F19-offsets",
+   "area": "time_zones",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-20T15:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 3,
+     "at": "2026-12-21T00:30:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F19-order",
+   "area": "time_zones",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-20T15:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 3,
+     "at": "2026-12-21T00:30:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F19-all",
+   "area": "time_zones",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-05-06T15:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 3,
+     "at": "2027-05-07T00:30:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F20-shift",
+   "area": "time_zones",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 3,
+     "at": "2027-04-18T00:00:01Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F20-offsets",
+   "area": "time_zones",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 3,
+     "at": "2026-12-02T00:00:01Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F20-order",
+   "area": "time_zones",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 3,
+     "at": "2026-12-02T00:00:01Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F20-all",
+   "area": "time_zones",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 3,
+     "at": "2027-04-18T00:00:01Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F21-shift",
+   "area": "missing_dates",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F21-offsets",
+   "area": "missing_dates",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F21-order",
+   "area": "missing_dates",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F21-all",
+   "area": "missing_dates",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F22-shift",
+   "area": "missing_dates",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F22-offsets",
+   "area": "missing_dates",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F22-order",
+   "area": "missing_dates",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F22-all",
+   "area": "missing_dates",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F23-shift",
+   "area": "conflicting_sources",
+   "checks": [
+    {
+     "step": 3,
+     "at": "2027-04-11T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F23-offsets",
+   "area": "conflicting_sources",
+   "checks": [
+    {
+     "step": 3,
+     "at": "2026-11-25T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F23-order",
+   "area": "conflicting_sources",
+   "checks": [
+    {
+     "step": 3,
+     "at": "2026-11-25T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F23-all",
+   "area": "conflicting_sources",
+   "checks": [
+    {
+     "step": 3,
+     "at": "2027-04-11T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F24-shift",
+   "area": "conflicting_sources",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-11T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F24-offsets",
+   "area": "conflicting_sources",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-11-25T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F24-order",
+   "area": "conflicting_sources",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-11-25T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F24-all",
+   "area": "conflicting_sources",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-11T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F25-shift",
+   "area": "conflicting_sources",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2027-04-06T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F25-offsets",
+   "area": "conflicting_sources",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2026-11-20T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F25-order",
+   "area": "conflicting_sources",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2026-11-20T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F25-all",
+   "area": "conflicting_sources",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2027-04-06T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F26-shift",
+   "area": "conflicting_sources",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2027-04-06T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F26-offsets",
+   "area": "conflicting_sources",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2026-11-20T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F26-order",
+   "area": "conflicting_sources",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2026-11-20T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F26-all",
+   "area": "conflicting_sources",
+   "checks": [
+    {
+     "step": 4,
+     "at": "2027-04-06T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F27-shift",
+   "area": "grouping",
+   "checks": [
+    {
+     "step": 3,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 5,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "group",
+     "status": 200
+    },
+    {
+     "step": 4,
+     "kind": "separate",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F27-offsets",
+   "area": "grouping",
+   "checks": [
+    {
+     "step": 3,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 5,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "group",
+     "status": 200
+    },
+    {
+     "step": 4,
+     "kind": "separate",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F27-order",
+   "area": "grouping",
+   "checks": [
+    {
+     "step": 3,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 5,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "group",
+     "status": 200
+    },
+    {
+     "step": 4,
+     "kind": "separate",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F27-all",
+   "area": "grouping",
+   "checks": [
+    {
+     "step": 3,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 5,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "group",
+     "status": 200
+    },
+    {
+     "step": 4,
+     "kind": "separate",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F28-shift",
+   "area": "applications",
+   "checks": [
+    {
+     "step": 7,
+     "at": "2027-04-21T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "apply",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "status",
+     "status": 200
+    },
+    {
+     "step": 4,
+     "kind": "notes",
+     "status": 200
+    },
+    {
+     "step": 5,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 6,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F28-offsets",
+   "area": "applications",
+   "checks": [
+    {
+     "step": 7,
+     "at": "2026-12-05T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "apply",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "status",
+     "status": 200
+    },
+    {
+     "step": 4,
+     "kind": "notes",
+     "status": 200
+    },
+    {
+     "step": 5,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 6,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F28-order",
+   "area": "applications",
+   "checks": [
+    {
+     "step": 7,
+     "at": "2026-12-05T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "apply",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "status",
+     "status": 200
+    },
+    {
+     "step": 4,
+     "kind": "notes",
+     "status": 200
+    },
+    {
+     "step": 5,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 6,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F28-all",
+   "area": "applications",
+   "checks": [
+    {
+     "step": 7,
+     "at": "2027-04-21T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "apply",
+     "status": 200
+    },
+    {
+     "step": 3,
+     "kind": "status",
+     "status": 200
+    },
+    {
+     "step": 4,
+     "kind": "notes",
+     "status": 200
+    },
+    {
+     "step": 5,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 6,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F29-shift",
+   "area": "preview",
+   "checks": [
+    {
+     "step": 3,
+     "at": "2027-04-12T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "preview",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F29-offsets",
+   "area": "preview",
+   "checks": [
+    {
+     "step": 3,
+     "at": "2026-11-26T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "preview",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F29-order",
+   "area": "preview",
+   "checks": [
+    {
+     "step": 3,
+     "at": "2026-11-26T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "preview",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F29-all",
+   "area": "preview",
+   "checks": [
+    {
+     "step": 3,
+     "at": "2027-04-12T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    },
+    {
+     "step": 2,
+     "kind": "preview",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F30-shift",
+   "area": "sample",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-03-18T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "sample",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F30-offsets",
+   "area": "sample",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-11-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "sample",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F30-order",
+   "area": "sample",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-11-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "sample",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F30-all",
+   "area": "sample",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-03-18T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "sample",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F31-shift",
+   "area": "migration",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 4,
+     "at": "2027-04-17T18:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F31-offsets",
+   "area": "migration",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 4,
+     "at": "2026-12-01T18:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F31-order",
+   "area": "migration",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 4,
+     "at": "2026-12-01T18:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F31-all",
+   "area": "migration",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    },
+    {
+     "step": 4,
+     "at": "2027-04-17T18:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 3,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F32-shift",
+   "area": "migration",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F32-offsets",
+   "area": "migration",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F32-order",
+   "area": "migration",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "F32-all",
+   "area": "migration",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S01-shift",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S01-offsets",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S01-order",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S01-all",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S02-shift",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S02-offsets",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S02-order",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S02-all",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S03-shift",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S03-offsets",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S03-order",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S03-all",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S04-shift",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S04-offsets",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S04-order",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S04-all",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S05-shift",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S05-offsets",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S05-order",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S05-all",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S06-shift",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S06-offsets",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S06-order",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S06-all",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S07-shift",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S07-offsets",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S07-order",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S07-all",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S08-shift",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S08-offsets",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S08-order",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S08-all",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S09-shift",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S09-offsets",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S09-order",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S09-all",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S10-shift",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S10-offsets",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S10-order",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S10-all",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S11-shift",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S11-offsets",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S11-order",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S11-all",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S12-shift",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S12-offsets",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S12-order",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S12-all",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S13-shift",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S13-offsets",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S13-order",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S13-all",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S14-shift",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": [
+      "board_a:s14: salary[0].period: None, expected 'total'"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": false
+  },
+  {
+   "id": "S14-offsets",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": [
+      "board_a:s14: salary[0].period: None, expected 'total'"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": false
+  },
+  {
+   "id": "S14-order",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": [
+      "board_a:v-s14: salary[0].period: None, expected 'total'"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": false
+  },
+  {
+   "id": "S14-all",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": [
+      "board_a:v-s14: salary[0].period: None, expected 'total'"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": false
+  },
+  {
+   "id": "S15-shift",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S15-offsets",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S15-order",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S15-all",
+   "area": "salary",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S16-shift",
+   "area": "salary_conflicts",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S16-offsets",
+   "area": "salary_conflicts",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S16-order",
+   "area": "salary_conflicts",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S16-all",
+   "area": "salary_conflicts",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S17-shift",
+   "area": "salary_conflicts",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S17-offsets",
+   "area": "salary_conflicts",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S17-order",
+   "area": "salary_conflicts",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S17-all",
+   "area": "salary_conflicts",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S18-shift",
+   "area": "salary_conflicts",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S18-offsets",
+   "area": "salary_conflicts",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S18-order",
+   "area": "salary_conflicts",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S18-all",
+   "area": "salary_conflicts",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S19-shift",
+   "area": "salary_conflicts",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S19-offsets",
+   "area": "salary_conflicts",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S19-order",
+   "area": "salary_conflicts",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S19-all",
+   "area": "salary_conflicts",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S20-shift",
+   "area": "salary_conflicts",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S20-offsets",
+   "area": "salary_conflicts",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S20-order",
+   "area": "salary_conflicts",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2026-12-01T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  },
+  {
+   "id": "S20-all",
+   "area": "salary_conflicts",
+   "checks": [
+    {
+     "step": 2,
+     "at": "2027-04-17T16:00:00Z",
+     "problems": []
+    }
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "kind": "find_and_save",
+     "status": 200
+    }
+   ],
+   "problems": [],
+   "passed": true
+  }
+ ]
+}

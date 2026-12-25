@@ -598,7 +598,11 @@ def _context_degree(units, index, text, majors, exclude=None, definite=False):
         j -= 1
     if definite:
         stated = [(d[2], u) for u in units for d in u.degrees if u is not unit]
-        if stated:
+        # Phase 4D FINAL (A): a reference ("the degree") is resolved only when the posting states one degree requirement
+        # (one level and field); with several, which one is meant is not known, and nothing is borrowed.
+        readings = {(d[2], tuple(majors(_FIELD_PREFIX.sub("", text[u.start + d[1]:u.end], count=1))))
+                    for u in units for d in u.degrees if u is not unit}
+        if stated and len(readings) == 1:
             level, source = min(stated, key=lambda item: LEVEL_ORDER[item[0]])
             if level != "any":
                 d = next(d for d in source.degrees if d[2] == level)
@@ -690,8 +694,17 @@ def read(posting, ev, majors, preferred_cue):
             if other is not None:
                 level, match = degree_in(norm)
                 fields = majors(_FIELD_PREFIX.sub("", norm[match.end():], count=1)) if match else []
+                used = [unit]
+                if not fields and (not level or level == "any"):
+                    # Phase 4D FINAL (A): "Associate degree in Networking. Degree requirement waived for ...": the waived
+                    # degree is the one stated in the sentence before (never an unrelated education fact).
+                    stated, stated_fields, stated_used = _context_degree(
+                        units, i, text, majors, exclude=(match.start(), match.end()) if match else (0, len(norm)))
+                    if stated and stated != "any":
+                        level, fields = stated, stated_fields
+                        used = [u for u in stated_used if u.group is None or u is unit]
                 paths = [degree_option(level or "any", fields, norm[match.start():match.end()] if match else "degree"), other]
-                groups.append(_group([unit], paths, conditional=True, preferred_cue=preferred_cue, text=text, ev=ev))
+                groups.append(_group(used, paths, conditional=True, preferred_cue=preferred_cue, text=text, ev=ev))
                 continue
         # Substitution (G2).
         subst = _SUBST_OBJECT.search(norm)
@@ -735,12 +748,19 @@ def read(posting, ev, majors, preferred_cue):
             nxt = units[i + 1] if i + 1 < len(units) else None
             if nxt and nxt.group is None and _adjacent(text, unit, nxt) and _years_option(nxt):
                 level, match = degree_in(condition.group(0))
-                if level == "any":
-                    level, fields, _u = _context_degree(units, i, text, majors, exclude=(0, len(norm)))
+                fields, used = [], [unit]
+                # Phase 4D FINAL (A): "Bachelor's degree in IT. Not degreed? Then four years ...": the degree path keeps
+                # the level and field of the education stated in the sentence before it (the same qualification).
+                if not level or level == "any":
+                    level, fields, used = _context_degree(units, i, text, majors, exclude=(0, len(norm)))
                 else:
-                    fields = []
+                    stated, stated_fields, stated_used = _context_degree(units, i, text, majors, exclude=(0, len(norm)))
+                    if stated == level:
+                        fields, used = stated_fields, stated_used
+                used = [u for u in used if u.group is None and u is not unit]
                 paths = [degree_option(level or "any", fields, condition.group(0)), _years_option(nxt)]
-                groups.append(_group([unit, nxt], paths, conditional=True, preferred_cue=preferred_cue, text=text, ev=ev))
+                groups.append(_group(used + [unit, nxt], paths, conditional=True, preferred_cue=preferred_cue, text=text,
+                                     ev=ev))
             continue
         if condition and unit.years:
             cond_span = (condition.start(), condition.end())
@@ -833,7 +853,79 @@ def read(posting, ev, majors, preferred_cue):
                 i > 0 and _adjacent(text, units[i - 1], unit) and units[i - 1].degrees):
             groups.append(_group([unit], [], unresolved=True, reason="relation_not_read", preferred_cue=preferred_cue,
                                  text=text, ev=ev))
+    groups += _unplaced_relations(units, text, ev, preferred_cue, majors)
     groups.sort(key=lambda g: g["_span"])
+    return groups
+
+
+# Phase 4D FINAL (D): a degree and years in one statement whose relation is not read. Joined by a clear cumulative word,
+# by list punctuation only, or with a requirement verb on the years' side, both stay required; with a predicate of their
+# own between them ("is our standard; ... is an accepted alternative", "are exempt from the degree requirement"), or a
+# question about a degree followed by years ("Short of a degree? Then four years ..."), the statement is unresolved: the
+# posting's words, needing confirmation, never required years and never a gap.
+_CLEAR_JOIN = re.compile(r"\b(?:and|plus|with|as well as|along with|in addition to|combined with|coupled with|together with|"
+                         r"alongside|on top of)\b", _I)
+_PREDICATE = re.compile(r"\b(?:is|are|was|were|be|would|will|may|might|can|could|shall)\b|n't\b", _I)
+_REQUIREMENT_VERB = re.compile(
+    r"\b(?:must|required|requires?|mandatory|essential|necessary|needs?|needed|minimum|min\.|at least|no (?:fewer|less) than|"
+    r"should (?:have|bring|possess|hold)|expected to (?:have|bring)|(?:will|'ll) (?:have|need|bring|possess)|"
+    r"you(?:'ve| have| bring| possess| hold| come with)|we require)\b", _I)
+
+
+_OTHER_YEARS_PATH = re.compile(r"\bor\b(?!\s+more\b)[^.;]{0,25}?\b" + NUM + r"\s*\+?\s*(?:years?|yrs?)\b", _I)
+
+
+def _unplaced(members, degree_unit, unit, text, ev, preferred_cue, majors):
+    """An unresolved group that keeps the degree and the years it names (never as paths): matching decides it only when
+    both readings agree (both met, or neither met)."""
+    group = _group(members, [], unresolved=True, reason="relation_unplaced", preferred_cue=preferred_cue, text=text, ev=ev)
+    years = _years_option(unit)
+    if degree_unit.degrees and years is not None:
+        start, end, level = min(degree_unit.degrees, key=lambda d: LEVEL_ORDER[d[2]])
+        fields = majors(_FIELD_PREFIX.sub("", text[degree_unit.start + end:degree_unit.end], count=1)) if majors else []
+        group["named"] = [{"degree": level}, years[0]]
+        group["named_details"] = [{"fields": fields, "text": degree_unit.norm[start:end]}, years[1]]
+    return group
+
+
+def _unplaced_relations(units, text, ev, preferred_cue, majors=None):
+    groups = []
+    for i, unit in enumerate(units):
+        if unit.group is not None or not unit.years:
+            continue
+        year = unit.years[0]
+        # A question about a degree, answered by the years in the next sentence.
+        if i > 0:
+            prev = units[i - 1]
+            if prev.group is None and prev.sentence == unit.sentence - 1 and _adjacent(text, prev, unit) \
+                    and prev.norm.rstrip().endswith("?") and has_degree_word(prev.norm) and not prev.years:
+                groups.append(_unplaced([prev, unit], prev, unit, text, ev, preferred_cue, majors))
+                continue
+        # A degree in the same sentence.
+        degree_units = [u for u in units if u.sentence == unit.sentence and u.degrees and (u.group is None or u is unit)]
+        if not degree_units:
+            continue
+        source = degree_units[0]
+        d_start, d_end = source.start + source.degrees[0][0], source.start + source.degrees[0][1]
+        y_start, y_end = year["start"], year["end"]
+        if d_end <= y_start:
+            between, years_side = text[d_end:y_start], text[y_start:unit.s_end]
+        elif y_end <= d_start:
+            between, years_side = text[y_end:d_start], text[unit.s_start:d_start]
+        else:
+            continue
+        between_n, side_n = normalise(between), normalise(years_side)
+        # Two numbers of years joined by "or" next to a degree ("A degree plus two years, or else four years"): another
+        # path the reading did not place, whatever joins the first one.
+        other_path = _OTHER_YEARS_PATH.search(unit.norm[year["e"]:])
+        if not other_path and (_CLEAR_JOIN.search(between_n) or not _PREDICATE.search(between_n)
+                               or _REQUIREMENT_VERB.search(side_n)):
+            continue
+        sentence = text[unit.s_start:unit.s_end]
+        if preferred_cue is not None and preferred_cue.search(sentence):
+            continue
+        members = sorted({id(u): u for u in [source, unit]}.values(), key=lambda u: u.start)
+        groups.append(_unplaced(members, source, unit, text, ev, preferred_cue, majors))
     return groups
 
 

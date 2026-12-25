@@ -53,7 +53,9 @@ from services.skill_catalog import RELATED, SKILLS, SUPPORTS, canonical_skill, s
 # 4d21.2 (Phase 4D.2.2): one explanation for a degree-or-experience requirement,
 # the completed-degree rule (M1), unresolved statements need confirmation
 # (docs/PHASE4D22_QUALIFICATION_GENERALIZATION.md); weights and formulas unchanged.
-MATCHING_RULES_VERSION = "4d21.4"
+# 4d21.5 (Phase 4D FINAL): qualification safety containment, safeguards A-E
+# (docs/PHASE4D_FINAL_CONTAINMENT.md); weights and formulas unchanged.
+MATCHING_RULES_VERSION = "4d21.5"
 
 # The skill catalog's own content decides its version: any change to a
 # skill, alias, support arrow or family gives a new value.
@@ -811,19 +813,32 @@ def _duty_stems(lines):
     return out
 
 
-def _duties_match(row, years_text):
+def _duties_evidence(row, years_text):
+    """
+    "activity" when the role's own duty lines describe the kind of work the years name, "object" when they name only
+    what that work is about (Phase 4D FINAL, C: "Booked private events" names events, not event planning), else None.
+    """
     match = _KIND_PHRASE.search(str(years_text or ""))
     kind = _stems(match["kind"], _KIND_SKIP) if match else set()
     if not kind or not kind <= _duty_stems_of(tuple(row.get("details") or ())):
-        return False
-    # An activity ("coding", "estimating") is described by the activity itself ("estimating for commercial bids",
-    # "coded inpatient charts"), not by the thing it works on ("checked the codes on bills").
+        return None
+    # An activity ("coding", "estimating", "planning") is described by the activity itself ("estimating for commercial
+    # bids", "coded inpatient charts", "planned conferences"), not by the thing it works on ("checked the codes on
+    # bills", "booked private events"). Phase 4D FINAL (C): also for activity words otherwise skipped ("planning",
+    # "engineering"). Words such as "service" or "support" name the work itself ("customer service") and are not asked.
     words = set(re.findall(r"[a-z0-9]+", " ".join(row.get("details") or ()).lower()))
-    for activity in re.findall(r"[a-z]{3,}ing\b", match["kind"].lower()):
-        base = activity[:-3]  # "coding" -> "cod" ("coded"), "planning" -> "plann" ("planned")
-        if activity not in _KIND_SKIP and activity not in words and base + "ed" not in words:
-            return False
-    return True
+    kind_words = re.findall(r"[a-z]+", match["kind"].lower())
+    missing = [w for w in kind_words if w.endswith("ing") and len(w) >= 6 and w not in words and w[:-3] + "ed" not in words]
+    if not missing:
+        return "activity"
+    # Only a kind of work that also names what it is about ("event planning": events) can be named by its object; a
+    # one-word kind ("accounting") matched only through a shared word stem ("user accounts") is not evidence at all.
+    objects = [w for w in kind_words if w not in _KIND_SKIP and not (w.endswith("ing") and len(w) >= 6)]
+    return "object" if objects else None
+
+
+def _duties_match(row, years_text):
+    return _duties_evidence(row, years_text) == "activity"
 
 
 RELATED_EXPERIENCE = "Related experience — needs confirmation."
@@ -932,6 +947,11 @@ def _experience(candidate, job):
         # in the same work is related experience too (never verified, never ignored).
         def has_evidence(row=row):
             return _same_occupation(row.get("title"), job["title"], years_text) or _duties_match(row, years_text)
+
+        # Phase 4D FINAL (C): duties that name only what the work is about are related experience (needs confirmation),
+        # never verified and never ignored.
+        def object_only(row=row):
+            return _duties_evidence(row, years_text) == "object"
         shared = {b for a in row_areas for b in job_areas
                   if a == b or career_areas._covers(a, b) or career_areas._covers(b, a)}
         if not job_areas or not row_areas:
@@ -947,6 +967,9 @@ def _experience(candidate, job):
             elif evidence:
                 same_rows.append(row)  # Phase 4D.2.3 (M7)
                 occupation_rows.append(row)
+            elif not volunteer and object_only():
+                related_rows.append(row)
+                related_why[id(row)] = "duties"
             elif other_kind:
                 if not volunteer:
                     other_rows.append(row)
@@ -962,11 +985,14 @@ def _experience(candidate, job):
                 same_rows.append(row)
             else:
                 related_rows.append(row)
-                related_why[id(row)] = "occupation"
+                related_why[id(row)] = "duties" if object_only() else "occupation"
         elif volunteer:
             continue
         elif any(a in career_areas.RELATED.get(b, set()) for a in row_areas for b in job_areas):
             related_rows.append(row)
+        elif object_only():
+            related_rows.append(row)
+            related_why[id(row)] = "duties"
         else:
             other_rows.append(row)
     relevant_rows = same_rows + unclear_rows
@@ -1029,7 +1055,10 @@ def _experience(candidate, job):
         one = len(related_rows) == 1
         whys = {related_why.get(id(row), "area") for row in related_rows}
         where = {"area": "in a related area", "occupation": "a different occupation in the same field",
-                 "volunteer": "volunteer work"}[whys.pop()] if len(whys) == 1 else "related work"
+                 "volunteer": "volunteer work",
+                 # Phase 4D FINAL (C)
+                 "duties": "work whose duties mention what this work is about, not the work itself"}[whys.pop()] \
+            if len(whys) == 1 else "related work"
         work_words = f"{area_words} work" if job_areas else "this kind of work"
         verified_words = f"verified {area_words} experience" if job_areas else "verified experience"
         # Phase 4D.2.4 (M7, D1): "Related experience — needs confirmation." first.
@@ -1156,15 +1185,17 @@ def _major_fit(job_majors, candidate_majors):
     mine = [str(m or "").lower().strip() for m in candidate_majors if m]
     if not wanted:
         return None
+    # Phase 4D FINAL (display): fields in capitals where a field is named ("The posting names Accounting", "IT").
+    named = ", ".join(_field_name(w) for w in wanted)
     if not mine:
-        return {"status": "unknown", "text": f"The posting names {', '.join(wanted)}; your profile does not show a field of study."}
+        return {"status": "unknown", "text": f"The posting names {named}; your profile does not show a field of study."}
     for m in mine:
         if any(w in m or m in w for w in wanted):
-            return {"status": "meets", "text": f"Your field ({m.title()}) is one the posting names."}
+            return {"status": "meets", "text": f"Your field ({_field_name(m)}) is one the posting names."}
     for m in mine:
         if any(m in fam and w in fam for fam in _MAJOR_FAMILIES for w in wanted):
-            return {"status": "related", "text": f"Your field ({m.title()}) is related to {', '.join(wanted)}."}
-    return {"status": "different", "text": f"The posting names {', '.join(wanted)}; your field is {mine[0].title()}."}
+            return {"status": "related", "text": f"Your field ({_field_name(m)}) is related to {named}."}
+    return {"status": "different", "text": f"The posting names {named}; your field is {_field_name(mine[0])}."}
 
 
 def _month_text(value):
@@ -1399,8 +1430,45 @@ def _years_path(years, detail, candidate, job):
     return "not_met" if result.get("status") == "below" else "unknown"
 
 
+def _unplaced_item(candidate, job, group, quote):
+    """
+    Phase 4D FINAL (D): a degree and years named in one statement whose relation is not read. Decided only when every
+    reading agrees: the degree and the years both met (met whether both are required or either is), or neither met
+    (not met either way); otherwise it needs confirmation. None when it stays undecided.
+    """
+    named = group.get("named") or []
+    if len(named) != 2:
+        return None
+    degree_option, years_option = named
+    degree_detail, years_detail = (group.get("named_details") or [{}, {}])[:2]
+    edu_reading = job["reading"].get("education") or {}
+    completed = edu_reading.get("status") == "completed" or bool(_COMPLETED_WORDS.search(quote))
+    enrollment_ok = edu_reading.get("status") == "pursuing" or bool(_ENROLLED_WORDS.search(quote))
+    fields = _named_fields((degree_detail or {}).get("fields"))
+    degree = _degree_path(degree_option["degree"], fields, candidate, job, enrollment_ok, completed, bool(_RELATED_OK.search(quote)))
+    years = _years_path(years_option["years"], years_detail, candidate, job) if "years" in years_option else "unknown"
+    soft = group.get("class") == "preferred"
+    if degree == "met" and years == "met":
+        outcome, status, path = ("Met: your profile shows both the degree and the years named here, so it is met however the "
+                                 "posting relates them."), "meets", "degree"
+    elif degree == "not_met" and years == "not_met":
+        outcome, status, path = ("Your profile shows neither the degree nor the years named here, so it is not met however "
+                                 "the posting relates them."), "preferred_only" if soft else "gap", None
+        if soft:
+            outcome += " The posting lists it as preferred, not required."
+    else:
+        return None
+    return {"topic": "degree", "status": status, "kind": "alternative", "requirement": quote, "outcome_text": outcome,
+            "text": f"The posting says: “{quote}” {outcome}", "path": path, "paths": [], "unresolved": True,
+            "completed_required": completed}
+
+
 def _alternative_item(candidate, job, group):
     soft = group.get("class") == "preferred"
+    if group.get("unclear") and group.get("named"):
+        decided = _unplaced_item(candidate, job, group, (group.get("evidence") or {}).get("quote") or "")
+        if decided is not None:
+            return decided
     if group.get("unclear"):
         quote = (group.get("evidence") or {}).get("quote") or ""
         if group.get("unresolved"):
@@ -1421,6 +1489,9 @@ def _alternative_item(candidate, job, group):
     related_ok = bool(_RELATED_OK.search(quote))
     details = group.get("option_details") or [{} for _ in group["options"]]
     fields = sorted(set(_named_fields([f for d in details for f in (d or {}).get("fields") or []])))
+    stated_majors = _named_fields(edu_reading.get("majors"))
+    stated_degree = (edu_reading.get("level") or "any", stated_majors) if edu_reading.get("required") != "preferred" and (
+        edu_reading.get("level") not in (None, "any") or stated_majors) else None
     paths = []
     for option, detail in zip(group["options"], details):
         parts = []
@@ -1429,6 +1500,13 @@ def _alternative_item(candidate, job, group):
             degree = _degree_path(option["degree"], named, candidate, job, enrollment_ok, completed_required, related_ok)
             if degree == "met" and not named and (detail or {}).get("field_unread"):
                 degree = "unknown"  # Phase 4D.2.4 (M8): a discipline named but not read needs confirmation
+            if degree == "met" and not named and option["degree"] == "any" and stated_degree is not None:
+                # Phase 4D FINAL (A): a degree path with no level or field of its own, while the posting names a more
+                # specific required degree: met only when that degree is met too, otherwise it needs confirmation
+                # (the posting's degree is never borrowed to decide the path, and never ignored).
+                if _degree_path(stated_degree[0], stated_degree[1], candidate, job, enrollment_ok, completed_required,
+                                related_ok) != "met":
+                    degree = "unknown"
             parts.append(degree)
         if option.get("education") == "equivalent" or option.get("experience") in ("equivalent", "combination"):
             parts.append("unknown")  # this app does not decide what counts as equivalent
@@ -1481,7 +1559,10 @@ def _education(candidate, job):
         if majors:
             items.append({"topic": "field", **majors})
         # The rest (GPA, graduation dates) as before.
-        return items + _education(candidate, dict(job, alternatives=(), reading=dict(reading, education=dict(edu_reading, level=None))))
+        # Phase 4D FINAL (B): a separately established alternative decides the degree requirement; a degree statement
+        # this app could not read is not repeated under it.
+        rest = dict(edu_reading, level=None, required=None if edu_reading.get("required") == "unresolved" else edu_reading.get("required"))
+        return items + _education(candidate, dict(job, alternatives=(), reading=dict(reading, education=rest)))
     edu = reading.get("education") or {}
     items = []
     records_ = candidate["education"]
@@ -1563,6 +1644,13 @@ def _education(candidate, job):
         majors = None if field_decided else _major_fit(edu.get("majors") or [], [r.get("major") for r in records_])
         if majors:
             items.append({"topic": "field", **majors})
+    elif edu.get("required") == "unresolved":
+        # Phase 4D FINAL (B): the posting names a degree this app could not read: its words, needing confirmation; never
+        # met and never a gap, and it blocks Strong (M9).
+        quote = next((e.get("quote") for e in edu.get("evidence") or [] if e.get("rule") == "degree_unresolved"), "") or ""
+        items.append({"topic": "degree", "status": "unknown", "unresolved": True, "requirement": quote,
+                      "text": f"The posting says: “{quote}” This app could not read this degree requirement reliably; it "
+                              "needs confirmation from the employer. It is neither counted as met nor as a gap."})
     elif (reading.get("eligibility") or {}).get("enrollment_required"):
         # Phase 3F: "Currently enrolled in a degree program" with no degree
         # level named. The same comparison as a "pursuing" degree above.

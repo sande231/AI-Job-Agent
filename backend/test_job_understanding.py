@@ -370,5 +370,6 @@ def test_every_reading_names_its_rules_version():
     # Phase 4D.2.2 (changed assertion): was "4d21.1"; 4d21.2 generalises qualification reading (qualification_reader) and attributes requirements conservatively.
     # Phase 4D.2.3 (changed assertion): was "4d21.2"; rules 4d21.3 (qualification accuracy finalization).
     # Phase 4D.2.4 (changed assertion): was "4d21.3"; rules 4d21.4 (qualification safety finalization).
-    assert RULES_VERSION == "4d21.4"
+    # Phase 4D FINAL (changed assertion): was "4d21.4"; rules 4d21.5 (qualification safety containment).
+    assert RULES_VERSION == "4d21.5"
     assert read("Python required.")["rules_version"] == RULES_VERSION

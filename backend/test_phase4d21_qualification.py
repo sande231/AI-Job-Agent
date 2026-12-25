@@ -39,7 +39,8 @@ def test_versions():
     # Phase 4D.2.2 (changed assertion): was "4d21.1"; the Phase 4D.2.1 behaviour below still holds under 4d21.2.
     # Phase 4D.2.3 (changed assertion): was "4d21.2"; rules 4d21.3 (qualification accuracy finalization).
     # Phase 4D.2.4 (changed assertion): was "4d21.3"; rules 4d21.4 (qualification safety finalization).
-    assert RULES_VERSION == experience_reader.RULES_VERSION == job_matching.MATCHING_RULES_VERSION == "4d21.4"
+    # Phase 4D FINAL (changed assertion): was "4d21.4"; rules 4d21.5 (qualification safety containment).
+    assert RULES_VERSION == experience_reader.RULES_VERSION == job_matching.MATCHING_RULES_VERSION == "4d21.5"
 
 
 # ---------------------------------------------------------------- reading

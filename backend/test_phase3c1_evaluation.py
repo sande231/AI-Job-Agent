@@ -151,11 +151,16 @@ def test_phase3c1_results_are_reproduced_exactly():
     # difference, in results/phase4d24_current/ (evaluation/phase4d24_history.py).
     assert hashlib.sha256((phase3c1.RESULTS_PATH.parent / "phase4d23_current" / "phase3c1_evaluation.json").read_bytes()).hexdigest() == \
         "e4fe4bd69b04a8b6831fae09100755adcdc92bfdc5949e03d0a37e8564c4873f"
-    current = json.loads((phase3c1.RESULTS_PATH.parent / "phase4d24_current" / "phase3c1_evaluation.json")
+    # Phase 4D FINAL (changed assertion): the Phase 4D.2.4 record (rules 4d21.4) is kept byte for byte and
+    # reproduces with that version (commit 89a3a62); the 4d21.5 results are recorded apart, with every
+    # difference, in results/phase4dfinal_current/ (evaluation/phase4dfinal_history.py).
+    assert hashlib.sha256((phase3c1.RESULTS_PATH.parent / "phase4d24_current" / "phase3c1_evaluation.json").read_bytes()).hexdigest() == \
+        "2d226931294b6c1b53ba6f12ddff9a13a87cd7a56240d1ace7e5f819300c0b89"
+    current = json.loads((phase3c1.RESULTS_PATH.parent / "phase4dfinal_current" / "phase3c1_evaluation.json")
                          .read_text(encoding="utf-8"))
     assert phase3c1.current() == current, (
-        "Phase 3C.1 results changed. If intended, regenerate with `evaluation.phase4d24_history` "
-        "and explain the difference in docs/PHASE4D24_QUALIFICATION_SAFETY.md."
+        "Phase 3C.1 results changed. If intended, regenerate with `evaluation.phase4dfinal_history` "
+        "and explain the difference in docs/PHASE4D_FINAL_CONTAINMENT.md."
     )
 
 

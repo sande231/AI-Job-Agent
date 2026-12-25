@@ -49,7 +49,8 @@ def role(title, duty="Handled daily tasks", start="Jan 2019", end="Dec 2024"):
 
 
 def test_versions():
-    assert RULES_VERSION == experience_reader.RULES_VERSION == job_matching.MATCHING_RULES_VERSION == "4d21.4"
+    # Phase 4D FINAL (changed assertion): was "4d21.4"; rules 4d21.5 (qualification safety containment).
+    assert RULES_VERSION == experience_reader.RULES_VERSION == job_matching.MATCHING_RULES_VERSION == "4d21.5"
     assert career_areas.RULES_VERSION == "3g.4"
 
 
