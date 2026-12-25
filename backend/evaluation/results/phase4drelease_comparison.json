@@ -1,0 +1,2218 @@
+{
+ "before_versions": {
+  "reader_rules": "4d21.5",
+  "matching_rules": "4d21.5",
+  "career_areas": "3g.4"
+ },
+ "after_versions": {
+  "reader_rules": "4d21.5",
+  "matching_rules": "4d21.6",
+  "career_areas": "3g.4"
+ },
+ "sets": {
+  "postings_dev": {
+   "metrics_changed": {},
+   "cases_with_problems": {
+    "before": 0,
+    "after": 0
+   },
+   "changed_cases": []
+  },
+  "e2e_dev": {
+   "metrics_changed": {
+    "decision_accuracy": {
+     "before": 0.938,
+     "after": 0.911
+    },
+    "outcome_accuracy": {
+     "before": 0.938,
+     "after": 0.911
+    },
+    "met_correct": {
+     "before": "175/183",
+     "after": "160/183"
+    },
+    "explanation_consistency": {
+     "before": "346/396",
+     "after": "331/396"
+    },
+    "coverage": {
+     "before": 0.912,
+     "after": 0.875
+    },
+    "uncertainty_rate": {
+     "before": 0.352,
+     "after": 0.378
+    }
+   },
+   "cases_with_problems": {
+    "before": 65,
+    "after": 80
+   },
+   "changed_cases": {
+    "DF01-16": {
+     "before": {
+      "outcome": "met",
+      "path": "experience",
+      "technical_label": "review",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Met through your comparable experience.",
+      "problems": []
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "review",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Related experience — needs confirmation.",
+      "problems": [
+       "explanation inconsistent"
+      ]
+     }
+    },
+    "DF02-16": {
+     "before": {
+      "outcome": "met",
+      "path": "experience",
+      "technical_label": "review",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Met through your comparable experience.",
+      "problems": []
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "review",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Related experience — needs confirmation.",
+      "problems": [
+       "explanation inconsistent"
+      ]
+     }
+    },
+    "DF03-16": {
+     "before": {
+      "outcome": "met",
+      "path": "experience",
+      "technical_label": "review",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Met through your comparable experience.",
+      "problems": []
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "review",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Related experience — needs confirmation.",
+      "problems": [
+       "explanation inconsistent"
+      ]
+     }
+    },
+    "DF04-16": {
+     "before": {
+      "outcome": "met",
+      "path": "experience",
+      "technical_label": "insufficient",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Met through your comparable experience.",
+      "problems": []
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "insufficient",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Related experience — needs confirmation.",
+      "problems": [
+       "explanation inconsistent"
+      ]
+     }
+    },
+    "DF05-16": {
+     "before": {
+      "outcome": "met",
+      "path": "experience",
+      "technical_label": "review",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Met through your comparable experience.",
+      "problems": []
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "review",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Related experience — needs confirmation.",
+      "problems": [
+       "explanation inconsistent"
+      ]
+     }
+    },
+    "DF07-16": {
+     "before": {
+      "outcome": "met",
+      "path": "experience",
+      "technical_label": "review",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Met through your comparable experience.",
+      "problems": []
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "review",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "More information is needed to verify either qualification path.",
+      "problems": [
+       "explanation inconsistent"
+      ]
+     }
+    },
+    "DF08-16": {
+     "before": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "limited",
+      "label": "needs_information",
+      "experience_text": "The posting asks for 2+ years; your roles in this area add up to 6 years.",
+      "degree_outcome_text": "More information is needed to verify either qualification path.",
+      "problems": []
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "limited",
+      "label": "needs_information",
+      "experience_text": "Related experience — needs confirmation. The posting asks for 2+ years of Operations work; no relevant employment duration was verified. Your Team Member role (6 years) is work whose duties describe this kind of work; duties alone are not verified experience. This app does not count it as verified Operations experience - whether it counts is the employer's call.",
+      "degree_outcome_text": "More information is needed to verify either qualification path.",
+      "problems": []
+     }
+    },
+    "DF14-16": {
+     "before": {
+      "outcome": "not_met",
+      "path": null,
+      "technical_label": "review",
+      "label": "not_met",
+      "experience_text": "The posting asks for 5+ years; your roles in this area add up to 6 years.",
+      "degree_outcome_text": null,
+      "problems": []
+     },
+     "after": {
+      "outcome": "not_met",
+      "path": null,
+      "technical_label": "review",
+      "label": "not_met",
+      "experience_text": "Related experience — needs confirmation. The posting asks for 5+ years of Finance work; no relevant employment duration was verified. Your Team Member role (6 years) is work whose duties describe this kind of work; duties alone are not verified experience. This app does not count it as verified Finance experience - whether it counts is the employer's call.",
+      "degree_outcome_text": null,
+      "problems": []
+     }
+    },
+    "DF15-16": {
+     "before": {
+      "outcome": "met",
+      "path": "experience",
+      "technical_label": "limited",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Met through your comparable experience.",
+      "problems": []
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "limited",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Related experience — needs confirmation.",
+      "problems": [
+       "explanation inconsistent"
+      ]
+     }
+    },
+    "DF16-16": {
+     "before": {
+      "outcome": "not_met",
+      "path": null,
+      "technical_label": "limited",
+      "label": "not_met",
+      "experience_text": "The posting asks for 1+ years; your roles in the same kind of work add up to 6 years.",
+      "degree_outcome_text": null,
+      "problems": []
+     },
+     "after": {
+      "outcome": "not_met",
+      "path": null,
+      "technical_label": "limited",
+      "label": "not_met",
+      "experience_text": "Related experience — needs confirmation. The posting asks for 1+ years of this kind of work; no relevant employment duration was verified. Your Team Member role (6 years) is work whose duties describe this kind of work; duties alone are not verified experience. This app does not count it as verified experience - whether it counts is the employer's call.",
+      "degree_outcome_text": null,
+      "problems": []
+     }
+    },
+    "DF17-11": {
+     "before": {
+      "outcome": "not_met",
+      "path": null,
+      "technical_label": "limited",
+      "label": "not_met",
+      "experience_text": "The posting asks for 3+ years; your roles in the same kind of work add up to 6 years.",
+      "degree_outcome_text": null,
+      "problems": []
+     },
+     "after": {
+      "outcome": "not_met",
+      "path": null,
+      "technical_label": "limited",
+      "label": "not_met",
+      "experience_text": "Related experience — needs confirmation. The posting asks for 3+ years of this kind of work; no relevant employment duration was verified. Your Personal Trainer role (6 years) is work whose duties describe this kind of work; duties alone are not verified experience. This app does not count it as verified experience - whether it counts is the employer's call.",
+      "degree_outcome_text": null,
+      "problems": []
+     }
+    },
+    "DF17-16": {
+     "before": {
+      "outcome": "not_met",
+      "path": null,
+      "technical_label": "limited",
+      "label": "not_met",
+      "experience_text": "The posting asks for 3+ years; your roles in the same kind of work add up to 6 years.",
+      "degree_outcome_text": null,
+      "problems": []
+     },
+     "after": {
+      "outcome": "not_met",
+      "path": null,
+      "technical_label": "limited",
+      "label": "not_met",
+      "experience_text": "Related experience — needs confirmation. The posting asks for 3+ years of this kind of work; no relevant employment duration was verified. Your Team Member role (6 years) is work whose duties describe this kind of work; duties alone are not verified experience. This app does not count it as verified experience - whether it counts is the employer's call.",
+      "degree_outcome_text": null,
+      "problems": []
+     }
+    },
+    "DF18-16": {
+     "before": {
+      "outcome": "met",
+      "path": "experience",
+      "technical_label": "insufficient",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Met through your comparable experience.",
+      "problems": []
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "insufficient",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Related experience — needs confirmation.",
+      "problems": [
+       "explanation inconsistent"
+      ]
+     }
+    },
+    "DF20-16": {
+     "before": {
+      "outcome": "met",
+      "path": "experience",
+      "technical_label": "review",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Met through your comparable experience.",
+      "problems": []
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "review",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Related experience — needs confirmation.",
+      "problems": [
+       "explanation inconsistent"
+      ]
+     }
+    },
+    "DF21-16": {
+     "before": {
+      "outcome": "met",
+      "path": "experience",
+      "technical_label": "review",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Met through your comparable experience.",
+      "problems": []
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "review",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Related experience — needs confirmation.",
+      "problems": [
+       "explanation inconsistent"
+      ]
+     }
+    },
+    "DF22-16": {
+     "before": {
+      "outcome": "met",
+      "path": "experience",
+      "technical_label": "review",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Met through your comparable experience.",
+      "problems": []
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "review",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Related experience — needs confirmation.",
+      "problems": [
+       "explanation inconsistent"
+      ]
+     }
+    },
+    "DF23-16": {
+     "before": {
+      "outcome": "met",
+      "path": "experience",
+      "technical_label": "review",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Met through your comparable experience.",
+      "problems": []
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "review",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Related experience — needs confirmation.",
+      "problems": [
+       "explanation inconsistent"
+      ]
+     }
+    },
+    "DF24-16": {
+     "before": {
+      "outcome": "met",
+      "path": "experience",
+      "technical_label": "limited",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Met through your comparable experience.",
+      "problems": []
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "limited",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Related experience — needs confirmation.",
+      "problems": [
+       "explanation inconsistent"
+      ]
+     }
+    },
+    "DF29-16": {
+     "before": {
+      "outcome": "met",
+      "path": "experience",
+      "technical_label": "limited",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Met through your comparable experience.",
+      "problems": []
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "limited",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Related experience — needs confirmation.",
+      "problems": [
+       "explanation inconsistent"
+      ]
+     }
+    },
+    "DF30-16": {
+     "before": {
+      "outcome": "met",
+      "path": "experience",
+      "technical_label": "limited",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Met through your comparable experience.",
+      "problems": []
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "limited",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Related experience — needs confirmation.",
+      "problems": [
+       "explanation inconsistent"
+      ]
+     }
+    },
+    "DF31-16": {
+     "before": {
+      "outcome": "not_met",
+      "path": null,
+      "technical_label": "review",
+      "label": "not_met",
+      "experience_text": "The posting asks for 3+ years; your roles in this area add up to 6 years.",
+      "degree_outcome_text": null,
+      "problems": []
+     },
+     "after": {
+      "outcome": "not_met",
+      "path": null,
+      "technical_label": "review",
+      "label": "not_met",
+      "experience_text": "Related experience — needs confirmation. The posting asks for 3+ years of Operations work; no relevant employment duration was verified. Your Team Member role (6 years) is work whose duties describe this kind of work; duties alone are not verified experience. This app does not count it as verified Operations experience - whether it counts is the employer's call.",
+      "degree_outcome_text": null,
+      "problems": []
+     }
+    }
+   },
+   "problem_ids": {
+    "unsupported_claims": {
+     "before": [],
+     "after": []
+    },
+    "false_gaps": {
+     "before": [],
+     "after": []
+    },
+    "unsupported_strong": {
+     "before": [],
+     "after": []
+    },
+    "false_experience_requirements": {
+     "before": [],
+     "after": []
+    },
+    "invented_years": {
+     "before": [],
+     "after": []
+    },
+    "related_not_shown": {
+     "before": [
+      "DF01-09",
+      "DF02-09",
+      "DF03-09",
+      "DF04-09",
+      "DF04-15",
+      "DF05-09",
+      "DF05-15",
+      "DF08-09",
+      "DF13-09",
+      "DF13-15",
+      "DF15-09",
+      "DF15-15",
+      "DF18-09",
+      "DF18-15",
+      "DF20-09",
+      "DF21-09",
+      "DF22-09",
+      "DF22-15",
+      "DF23-09",
+      "DF23-15",
+      "DF24-09",
+      "DF25-09",
+      "DF25-15",
+      "DF28-09",
+      "DF28-15",
+      "DF29-09",
+      "DF29-15",
+      "DF30-09",
+      "DF30-15"
+     ],
+     "after": [
+      "DF01-09",
+      "DF02-09",
+      "DF03-09",
+      "DF04-09",
+      "DF04-15",
+      "DF05-09",
+      "DF05-15",
+      "DF08-09",
+      "DF13-09",
+      "DF13-15",
+      "DF15-09",
+      "DF15-15",
+      "DF18-09",
+      "DF18-15",
+      "DF20-09",
+      "DF21-09",
+      "DF22-09",
+      "DF22-15",
+      "DF23-09",
+      "DF23-15",
+      "DF24-09",
+      "DF25-09",
+      "DF25-15",
+      "DF28-09",
+      "DF28-15",
+      "DF29-09",
+      "DF29-15",
+      "DF30-09",
+      "DF30-15"
+     ]
+    }
+   },
+   "strong_without_met": {
+    "before": [],
+    "after": []
+   }
+  },
+  "postings_4d23_dev": {
+   "metrics_changed": {},
+   "cases_with_problems": {
+    "before": 1,
+    "after": 1
+   },
+   "changed_cases": []
+  },
+  "e2e_4d23_dev": {
+   "metrics_changed": {},
+   "cases_with_problems": {
+    "before": 31,
+    "after": 31
+   },
+   "changed_cases": {
+    "DE19-11": {
+     "before": {
+      "outcome": "not_met",
+      "path": null,
+      "technical_label": "review",
+      "label": "not_met",
+      "experience_text": "The posting asks for 5+ years; your roles in the same kind of work add up to 6 years.",
+      "degree_outcome_text": null,
+      "problems": []
+     },
+     "after": {
+      "outcome": "not_met",
+      "path": null,
+      "technical_label": "review",
+      "label": "not_met",
+      "experience_text": "Related experience — needs confirmation. The posting asks for 5+ years of this kind of work; no relevant employment duration was verified. Your Laboratory Supervisor role (6 years) is work whose duties describe this kind of work; duties alone are not verified experience. This app does not count it as verified experience - whether it counts is the employer's call.",
+      "degree_outcome_text": null,
+      "problems": []
+     }
+    }
+   },
+   "problem_ids": {
+    "unsupported_claims": {
+     "before": [],
+     "after": []
+    },
+    "false_gaps": {
+     "before": [],
+     "after": []
+    },
+    "unsupported_strong": {
+     "before": [],
+     "after": []
+    },
+    "false_experience_requirements": {
+     "before": [],
+     "after": []
+    },
+    "invented_years": {
+     "before": [],
+     "after": []
+    },
+    "related_not_shown": {
+     "before": [],
+     "after": []
+    }
+   },
+   "strong_without_met": {
+    "before": [],
+    "after": []
+   }
+  },
+  "postings_4d22_dev": {
+   "metrics_changed": {},
+   "cases_with_problems": {
+    "before": 0,
+    "after": 0
+   },
+   "changed_cases": []
+  },
+  "postings_4d22_regression": {
+   "metrics_changed": {},
+   "cases_with_problems": {
+    "before": 0,
+    "after": 0
+   },
+   "changed_cases": []
+  },
+  "postings_4d21_dev": {
+   "metrics_changed": {},
+   "cases_with_problems": {
+    "before": 0,
+    "after": 0
+   },
+   "changed_cases": []
+  },
+  "e2e_4d22_dev": {
+   "metrics_changed": {},
+   "cases_with_problems": {
+    "before": 15,
+    "after": 15
+   },
+   "changed_cases": {},
+   "problem_ids": {
+    "unsupported_claims": {
+     "before": [],
+     "after": []
+    },
+    "false_gaps": {
+     "before": [],
+     "after": []
+    },
+    "unsupported_strong": {
+     "before": [],
+     "after": []
+    },
+    "false_experience_requirements": {
+     "before": [],
+     "after": []
+    },
+    "invented_years": {
+     "before": [],
+     "after": []
+    },
+    "related_not_shown": {
+     "before": [],
+     "after": []
+    }
+   },
+   "strong_without_met": {
+    "before": [],
+    "after": []
+   }
+  },
+  "postings_exposed_4d21": {
+   "metrics_changed": {},
+   "cases_with_problems": {
+    "before": 0,
+    "after": 0
+   },
+   "changed_cases": []
+  },
+  "postings_exposed_4d22": {
+   "metrics_changed": {},
+   "cases_with_problems": {
+    "before": 1,
+    "after": 1
+   },
+   "changed_cases": []
+  },
+  "e2e_exposed_4d22": {
+   "metrics_changed": {},
+   "cases_with_problems": {
+    "before": 13,
+    "after": 13
+   },
+   "changed_cases": {},
+   "problem_ids": {
+    "unsupported_claims": {
+     "before": [],
+     "after": []
+    },
+    "false_gaps": {
+     "before": [],
+     "after": []
+    },
+    "unsupported_strong": {
+     "before": [],
+     "after": []
+    },
+    "false_experience_requirements": {
+     "before": [],
+     "after": []
+    },
+    "invented_years": {
+     "before": [],
+     "after": []
+    },
+    "related_not_shown": {
+     "before": [],
+     "after": []
+    }
+   },
+   "strong_without_met": {
+    "before": [],
+    "after": []
+   }
+  },
+  "postings_exposed_4d23": {
+   "metrics_changed": {},
+   "cases_with_problems": {
+    "before": 0,
+    "after": 0
+   },
+   "changed_cases": []
+  },
+  "e2e_exposed_4d23": {
+   "metrics_changed": {
+    "decision_accuracy": {
+     "before": 0.904,
+     "after": 0.897
+    },
+    "outcome_accuracy": {
+     "before": 0.904,
+     "after": 0.897
+    },
+    "met_correct": {
+     "before": "110/120",
+     "after": "107/120"
+    },
+    "explanation_consistency": {
+     "before": "294/336",
+     "after": "291/336"
+    },
+    "coverage": {
+     "before": 0.87,
+     "after": 0.861
+    },
+    "uncertainty_rate": {
+     "before": 0.371,
+     "after": 0.377
+    }
+   },
+   "cases_with_problems": {
+    "before": 44,
+    "after": 47
+   },
+   "changed_cases": {
+    "EZ04-11": {
+     "before": {
+      "outcome": "met",
+      "path": "experience",
+      "technical_label": "review",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Met through your comparable experience.",
+      "problems": []
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "review",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Related experience — needs confirmation.",
+      "problems": [
+       "explanation inconsistent"
+      ]
+     }
+    },
+    "EZ14-11": {
+     "before": {
+      "outcome": "met",
+      "path": "experience",
+      "technical_label": "limited",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Met through your comparable experience.",
+      "problems": []
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "limited",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Related experience — needs confirmation.",
+      "problems": [
+       "explanation inconsistent"
+      ]
+     }
+    },
+    "EZ31-11": {
+     "before": {
+      "outcome": "met",
+      "path": "experience",
+      "technical_label": "limited",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Met through your comparable experience.",
+      "problems": []
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "limited",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Related experience — needs confirmation.",
+      "problems": [
+       "explanation inconsistent"
+      ]
+     }
+    }
+   },
+   "problem_ids": {
+    "unsupported_claims": {
+     "before": [],
+     "after": []
+    },
+    "false_gaps": {
+     "before": [
+      "EZ08-09"
+     ],
+     "after": [
+      "EZ08-09"
+     ]
+    },
+    "unsupported_strong": {
+     "before": [],
+     "after": []
+    },
+    "false_experience_requirements": {
+     "before": [],
+     "after": []
+    },
+    "invented_years": {
+     "before": [],
+     "after": []
+    },
+    "related_not_shown": {
+     "before": [],
+     "after": []
+    }
+   },
+   "strong_without_met": {
+    "before": [],
+    "after": []
+   }
+  },
+  "postings_exposed_4d24": {
+   "metrics_changed": {},
+   "cases_with_problems": {
+    "before": 23,
+    "after": 23
+   },
+   "changed_cases": []
+  },
+  "e2e_exposed_4d24": {
+   "metrics_changed": {
+    "decision_accuracy": {
+     "before": 0.789,
+     "after": 0.766
+    },
+    "outcome_accuracy": {
+     "before": 0.789,
+     "after": 0.766
+    },
+    "met_correct": {
+     "before": "157/209",
+     "after": "143/209"
+    },
+    "explanation_consistency": {
+     "before": "304/468",
+     "after": "290/468"
+    },
+    "coverage": {
+     "before": 0.695,
+     "after": 0.662
+    },
+    "uncertainty_rate": {
+     "before": 0.52,
+     "after": 0.542
+    }
+   },
+   "cases_with_problems": {
+    "before": 197,
+    "after": 211
+   },
+   "changed_cases": {
+    "EW03-16": {
+     "before": {
+      "outcome": "met",
+      "path": "experience",
+      "technical_label": "limited",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Met through your comparable experience.",
+      "problems": []
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "limited",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Related experience — needs confirmation.",
+      "problems": [
+       "explanation inconsistent"
+      ]
+     }
+    },
+    "EW04-16": {
+     "before": {
+      "outcome": "met",
+      "path": "experience",
+      "technical_label": "limited",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Met through your comparable experience.",
+      "problems": []
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "limited",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Related experience — needs confirmation.",
+      "problems": [
+       "explanation inconsistent"
+      ]
+     }
+    },
+    "EW05-16": {
+     "before": {
+      "outcome": "met",
+      "path": "experience",
+      "technical_label": "limited",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Met through your comparable experience.",
+      "problems": []
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "limited",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Related experience — needs confirmation.",
+      "problems": [
+       "explanation inconsistent"
+      ]
+     }
+    },
+    "EW06-16": {
+     "before": {
+      "outcome": "met",
+      "path": "experience",
+      "technical_label": "review",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Met through your comparable experience.",
+      "problems": []
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "review",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Related experience — needs confirmation.",
+      "problems": [
+       "explanation inconsistent"
+      ]
+     }
+    },
+    "EW08-16": {
+     "before": {
+      "outcome": "met",
+      "path": "experience",
+      "technical_label": "limited",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Met through your comparable experience.",
+      "problems": []
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "limited",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Related experience — needs confirmation.",
+      "problems": [
+       "explanation inconsistent"
+      ]
+     }
+    },
+    "EW09-16": {
+     "before": {
+      "outcome": "met",
+      "path": "experience",
+      "technical_label": "review",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Met through your comparable experience.",
+      "problems": []
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "review",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Related experience — needs confirmation.",
+      "problems": [
+       "explanation inconsistent"
+      ]
+     }
+    },
+    "EW10-16": {
+     "before": {
+      "outcome": "met",
+      "path": "experience",
+      "technical_label": "limited",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Met through your comparable experience.",
+      "problems": []
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "limited",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Related experience — needs confirmation.",
+      "problems": [
+       "explanation inconsistent"
+      ]
+     }
+    },
+    "EW12-16": {
+     "before": {
+      "outcome": "met",
+      "path": "experience",
+      "technical_label": "limited",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Met through your comparable experience.",
+      "problems": []
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "limited",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Related experience — needs confirmation.",
+      "problems": [
+       "explanation inconsistent"
+      ]
+     }
+    },
+    "EW13-16": {
+     "before": {
+      "outcome": "met",
+      "path": "experience",
+      "technical_label": "limited",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Met through your comparable experience.",
+      "problems": []
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "limited",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Related experience — needs confirmation.",
+      "problems": [
+       "explanation inconsistent"
+      ]
+     }
+    },
+    "EW14-16": {
+     "before": {
+      "outcome": "met",
+      "path": "experience",
+      "technical_label": "limited",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Met through your comparable experience.",
+      "problems": []
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "limited",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Related experience — needs confirmation.",
+      "problems": [
+       "explanation inconsistent"
+      ]
+     }
+    },
+    "EW16-16": {
+     "before": {
+      "outcome": "met",
+      "path": "experience",
+      "technical_label": "insufficient",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Met through your comparable experience.",
+      "problems": []
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "insufficient",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Related experience — needs confirmation.",
+      "problems": [
+       "explanation inconsistent"
+      ]
+     }
+    },
+    "EW20-16": {
+     "before": {
+      "outcome": "not_met",
+      "path": null,
+      "technical_label": "review",
+      "label": "not_met",
+      "experience_text": "The posting asks for 2+ years; your roles in this area add up to 6 years.",
+      "degree_outcome_text": null,
+      "problems": []
+     },
+     "after": {
+      "outcome": "not_met",
+      "path": null,
+      "technical_label": "review",
+      "label": "not_met",
+      "experience_text": "Related experience — needs confirmation. Medical Coding: the posting asks for 2+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted.",
+      "degree_outcome_text": null,
+      "problems": []
+     }
+    },
+    "EW21-16": {
+     "before": {
+      "outcome": "not_met",
+      "path": null,
+      "technical_label": "limited",
+      "label": "not_met",
+      "experience_text": "The posting asks for 3+ years; your roles in this area add up to 6 years.",
+      "degree_outcome_text": null,
+      "problems": []
+     },
+     "after": {
+      "outcome": "not_met",
+      "path": null,
+      "technical_label": "limited",
+      "label": "not_met",
+      "experience_text": "Related experience — needs confirmation. The posting asks for 3+ years of Accounting work; no relevant employment duration was verified. Your Team Member role (6 years) is work whose duties describe this kind of work; duties alone are not verified experience. This app does not count it as verified Accounting experience - whether it counts is the employer's call.",
+      "degree_outcome_text": null,
+      "problems": []
+     }
+    },
+    "EW22-16": {
+     "before": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "review",
+      "label": "not_met",
+      "experience_text": "The posting asks for 4+ years; your roles in this area add up to 6 years.",
+      "degree_outcome_text": null,
+      "problems": [
+       "needs_information/None (expected not_met/None)"
+      ]
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "review",
+      "label": "not_met",
+      "experience_text": "Related experience — needs confirmation. Instructional Design: the posting asks for 4+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted.",
+      "degree_outcome_text": null,
+      "problems": [
+       "needs_information/None (expected not_met/None)"
+      ]
+     }
+    },
+    "EW30-16": {
+     "before": {
+      "outcome": "met",
+      "path": "experience",
+      "technical_label": "review",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Met through your comparable experience.",
+      "problems": []
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "review",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "More information is needed to verify either qualification path.",
+      "problems": [
+       "explanation inconsistent"
+      ]
+     }
+    },
+    "EW31-16": {
+     "before": {
+      "outcome": "met",
+      "path": "experience",
+      "technical_label": "limited",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Met through your comparable experience.",
+      "problems": []
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "limited",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Related experience — needs confirmation.",
+      "problems": [
+       "explanation inconsistent"
+      ]
+     }
+    },
+    "EW34-16": {
+     "before": {
+      "outcome": "met",
+      "path": "experience",
+      "technical_label": "insufficient",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Met through your comparable experience.",
+      "problems": []
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "insufficient",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Related experience — needs confirmation.",
+      "problems": [
+       "explanation inconsistent"
+      ]
+     }
+    }
+   },
+   "problem_ids": {
+    "unsupported_claims": {
+     "before": [],
+     "after": []
+    },
+    "false_gaps": {
+     "before": [],
+     "after": []
+    },
+    "unsupported_strong": {
+     "before": [],
+     "after": []
+    },
+    "false_experience_requirements": {
+     "before": [],
+     "after": []
+    },
+    "invented_years": {
+     "before": [],
+     "after": []
+    },
+    "related_not_shown": {
+     "before": [
+      "EW01-09",
+      "EW01-15",
+      "EW02-09",
+      "EW02-15",
+      "EW03-09",
+      "EW03-15",
+      "EW04-09",
+      "EW04-15",
+      "EW05-09",
+      "EW05-15",
+      "EW06-09",
+      "EW06-15",
+      "EW07-09",
+      "EW07-15",
+      "EW08-09",
+      "EW08-15",
+      "EW09-09",
+      "EW09-15",
+      "EW10-09",
+      "EW10-15",
+      "EW11-09",
+      "EW11-15",
+      "EW12-15",
+      "EW13-09",
+      "EW13-15",
+      "EW14-09",
+      "EW14-15",
+      "EW15-09",
+      "EW15-15",
+      "EW16-09",
+      "EW16-15",
+      "EW18-09",
+      "EW18-15",
+      "EW28-09",
+      "EW28-15",
+      "EW31-09",
+      "EW31-15",
+      "EW32-09",
+      "EW32-15",
+      "EW33-09",
+      "EW33-15",
+      "EW34-09",
+      "EW34-15"
+     ],
+     "after": [
+      "EW01-09",
+      "EW01-15",
+      "EW02-09",
+      "EW02-15",
+      "EW03-09",
+      "EW03-15",
+      "EW04-09",
+      "EW04-15",
+      "EW05-09",
+      "EW05-15",
+      "EW06-09",
+      "EW06-15",
+      "EW07-09",
+      "EW07-15",
+      "EW08-09",
+      "EW08-15",
+      "EW09-09",
+      "EW09-15",
+      "EW10-09",
+      "EW10-15",
+      "EW11-09",
+      "EW11-15",
+      "EW12-15",
+      "EW13-09",
+      "EW13-15",
+      "EW14-09",
+      "EW14-15",
+      "EW15-09",
+      "EW15-15",
+      "EW16-09",
+      "EW16-15",
+      "EW18-09",
+      "EW18-15",
+      "EW28-09",
+      "EW28-15",
+      "EW31-09",
+      "EW31-15",
+      "EW32-09",
+      "EW32-15",
+      "EW33-09",
+      "EW33-15",
+      "EW34-09",
+      "EW34-15"
+     ]
+    }
+   },
+   "strong_without_met": {
+    "before": [],
+    "after": []
+   }
+  },
+  "postings_exposed_challenge": {
+   "metrics_changed": {},
+   "cases_with_problems": {
+    "before": 15,
+    "after": 15
+   },
+   "changed_cases": []
+  },
+  "e2e_exposed_challenge": {
+   "metrics_changed": {
+    "decision_accuracy": {
+     "before": 0.71,
+     "after": 0.687
+    },
+    "outcome_accuracy": {
+     "before": 0.71,
+     "after": 0.687
+    },
+    "met_correct": {
+     "before": "55/80",
+     "after": "48/80"
+    },
+    "needs_information_correct": {
+     "before": "50/57",
+     "after": "51/57"
+    },
+    "unsupported_claims": {
+     "before": 1,
+     "after": 0
+    },
+    "explanation_consistency": {
+     "before": "91/180",
+     "after": "85/180"
+    },
+    "coverage": {
+     "before": 0.718,
+     "after": 0.682
+    },
+    "uncertainty_rate": {
+     "before": 0.417,
+     "after": 0.448
+    },
+    "related_shown": {
+     "before": "1/18",
+     "after": "2/18"
+    }
+   },
+   "cases_with_problems": {
+    "before": 112,
+    "after": 118
+   },
+   "changed_cases": {
+    "XE01-16": {
+     "before": {
+      "outcome": "met",
+      "path": "experience",
+      "technical_label": "limited",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Met through your comparable experience.",
+      "problems": []
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "limited",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Related experience — needs confirmation.",
+      "problems": [
+       "explanation inconsistent"
+      ]
+     }
+    },
+    "XE02-16": {
+     "before": {
+      "outcome": "met",
+      "path": "experience",
+      "technical_label": "limited",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Met through your comparable experience.",
+      "problems": []
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "limited",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Related experience — needs confirmation.",
+      "problems": [
+       "explanation inconsistent"
+      ]
+     }
+    },
+    "XE03-16": {
+     "before": {
+      "outcome": "met",
+      "path": "experience",
+      "technical_label": "limited",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Met through your comparable experience.",
+      "problems": []
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "limited",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Related experience — needs confirmation.",
+      "problems": [
+       "explanation inconsistent"
+      ]
+     }
+    },
+    "XE04-16": {
+     "before": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "limited",
+      "label": "not_met",
+      "experience_text": "The posting asks for 2+ years; your roles in the same kind of work add up to 6 years.",
+      "degree_outcome_text": null,
+      "problems": [
+       "needs_information/None (expected not_met/None)"
+      ]
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "limited",
+      "label": "not_met",
+      "experience_text": "Related experience — needs confirmation. The posting asks for 2+ years of this kind of work; no relevant employment duration was verified. Your Team Member role (6 years) is work whose duties describe this kind of work; duties alone are not verified experience. This app does not count it as verified experience - whether it counts is the employer's call.",
+      "degree_outcome_text": null,
+      "problems": [
+       "needs_information/None (expected not_met/None)"
+      ]
+     }
+    },
+    "XE05-16": {
+     "before": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "limited",
+      "label": "not_met",
+      "experience_text": "The posting asks for 3+ years; your roles in the same kind of work add up to 6 years.",
+      "degree_outcome_text": null,
+      "problems": [
+       "needs_information/None (expected not_met/None)"
+      ]
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "limited",
+      "label": "not_met",
+      "experience_text": "Related experience — needs confirmation. The posting asks for 3+ years of this kind of work; no relevant employment duration was verified. Your Team Member role (6 years) is work whose duties describe this kind of work; duties alone are not verified experience. This app does not count it as verified experience - whether it counts is the employer's call.",
+      "degree_outcome_text": null,
+      "problems": [
+       "needs_information/None (expected not_met/None)"
+      ]
+     }
+    },
+    "XE06-16": {
+     "before": {
+      "outcome": "met",
+      "path": "experience",
+      "technical_label": "limited",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Met through your comparable experience.",
+      "problems": []
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "limited",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Related experience — needs confirmation.",
+      "problems": [
+       "explanation inconsistent"
+      ]
+     }
+    },
+    "XE07-09": {
+     "before": {
+      "outcome": "met",
+      "path": "experience",
+      "technical_label": "review",
+      "label": "needs_information",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Met through your comparable experience.",
+      "problems": [
+       "shown as met without the evidence for it",
+       "explanation inconsistent",
+       "related experience not shown as needing confirmation"
+      ]
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "review",
+      "label": "needs_information",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Related experience — needs confirmation.",
+      "problems": []
+     }
+    },
+    "XE07-16": {
+     "before": {
+      "outcome": "met",
+      "path": "experience",
+      "technical_label": "review",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Met through your comparable experience.",
+      "problems": []
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "review",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Related experience — needs confirmation.",
+      "problems": [
+       "explanation inconsistent"
+      ]
+     }
+    },
+    "XE11-16": {
+     "before": {
+      "outcome": "met",
+      "path": "experience",
+      "technical_label": "insufficient",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Met through your comparable experience.",
+      "problems": []
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "insufficient",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Related experience — needs confirmation.",
+      "problems": [
+       "explanation inconsistent"
+      ]
+     }
+    },
+    "XE13-16": {
+     "before": {
+      "outcome": "not_met",
+      "path": null,
+      "technical_label": "limited",
+      "label": "not_met",
+      "experience_text": "The posting asks for 2+ years; your roles in this area add up to 6 years.",
+      "degree_outcome_text": null,
+      "problems": []
+     },
+     "after": {
+      "outcome": "not_met",
+      "path": null,
+      "technical_label": "limited",
+      "label": "not_met",
+      "experience_text": "Related experience — needs confirmation. The posting asks for 2+ years of Nursing and healthcare work; no relevant employment duration was verified. Your Team Member role (6 years) is work whose duties describe this kind of work; duties alone are not verified experience. This app does not count it as verified Nursing and healthcare experience - whether it counts is the employer's call.",
+      "degree_outcome_text": null,
+      "problems": []
+     }
+    },
+    "XE14-16": {
+     "before": {
+      "outcome": "met",
+      "path": "experience",
+      "technical_label": "limited",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Met through your comparable experience.",
+      "problems": []
+     },
+     "after": {
+      "outcome": "needs_information",
+      "path": null,
+      "technical_label": "limited",
+      "label": "met",
+      "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+      "degree_outcome_text": "Related experience — needs confirmation.",
+      "problems": [
+       "explanation inconsistent"
+      ]
+     }
+    }
+   },
+   "problem_ids": {
+    "unsupported_claims": {
+     "before": [
+      "XE07-09"
+     ],
+     "after": []
+    },
+    "false_gaps": {
+     "before": [
+      "XE07-06",
+      "XE08-02",
+      "XE08-06",
+      "XE08-09",
+      "XE08-11",
+      "XE08-15",
+      "XE08-16",
+      "XE08-17",
+      "XE10-01",
+      "XE10-03",
+      "XE10-05",
+      "XE10-06",
+      "XE10-08",
+      "XE10-10",
+      "XE10-13",
+      "XE10-14",
+      "XE10-18"
+     ],
+     "after": [
+      "XE07-06",
+      "XE08-02",
+      "XE08-06",
+      "XE08-09",
+      "XE08-11",
+      "XE08-15",
+      "XE08-16",
+      "XE08-17",
+      "XE10-01",
+      "XE10-03",
+      "XE10-05",
+      "XE10-06",
+      "XE10-08",
+      "XE10-10",
+      "XE10-13",
+      "XE10-14",
+      "XE10-18"
+     ]
+    },
+    "unsupported_strong": {
+     "before": [],
+     "after": []
+    },
+    "false_experience_requirements": {
+     "before": [
+      "XE10-01",
+      "XE10-02",
+      "XE10-03",
+      "XE10-04",
+      "XE10-05",
+      "XE10-06",
+      "XE10-07",
+      "XE10-08",
+      "XE10-09",
+      "XE10-10",
+      "XE10-11",
+      "XE10-12",
+      "XE10-13",
+      "XE10-14",
+      "XE10-15",
+      "XE10-16",
+      "XE10-17",
+      "XE10-18"
+     ],
+     "after": [
+      "XE10-01",
+      "XE10-02",
+      "XE10-03",
+      "XE10-04",
+      "XE10-05",
+      "XE10-06",
+      "XE10-07",
+      "XE10-08",
+      "XE10-09",
+      "XE10-10",
+      "XE10-11",
+      "XE10-12",
+      "XE10-13",
+      "XE10-14",
+      "XE10-15",
+      "XE10-16",
+      "XE10-17",
+      "XE10-18"
+     ]
+    },
+    "invented_years": {
+     "before": [],
+     "after": []
+    },
+    "related_not_shown": {
+     "before": [
+      "XE01-09",
+      "XE01-15",
+      "XE02-09",
+      "XE02-15",
+      "XE03-09",
+      "XE03-15",
+      "XE06-15",
+      "XE07-09",
+      "XE07-15",
+      "XE08-09",
+      "XE08-15",
+      "XE09-09",
+      "XE09-15",
+      "XE11-09",
+      "XE11-15",
+      "XE14-09",
+      "XE14-15"
+     ],
+     "after": [
+      "XE01-09",
+      "XE01-15",
+      "XE02-09",
+      "XE02-15",
+      "XE03-09",
+      "XE03-15",
+      "XE06-15",
+      "XE07-15",
+      "XE08-09",
+      "XE08-15",
+      "XE09-09",
+      "XE09-15",
+      "XE11-09",
+      "XE11-15",
+      "XE14-09",
+      "XE14-15"
+     ]
+    }
+   },
+   "strong_without_met": {
+    "before": [],
+    "after": []
+   }
+  }
+ },
+ "totals": {
+  "cases": 3805,
+  "changed": 53,
+  "legitimate_met_now_needs_confirmation": [
+   "DF01-16",
+   "DF02-16",
+   "DF03-16",
+   "DF04-16",
+   "DF05-16",
+   "DF07-16",
+   "DF15-16",
+   "DF18-16",
+   "DF20-16",
+   "DF21-16",
+   "DF22-16",
+   "DF23-16",
+   "DF24-16",
+   "DF29-16",
+   "DF30-16",
+   "EZ04-11",
+   "EZ14-11",
+   "EZ31-11",
+   "EW03-16",
+   "EW04-16",
+   "EW05-16",
+   "EW06-16",
+   "EW08-16",
+   "EW09-16",
+   "EW10-16",
+   "EW12-16",
+   "EW13-16",
+   "EW14-16",
+   "EW16-16",
+   "EW30-16",
+   "EW31-16",
+   "EW34-16",
+   "XE01-16",
+   "XE02-16",
+   "XE03-16",
+   "XE06-16",
+   "XE07-16",
+   "XE11-16",
+   "XE14-16"
+  ],
+  "legitimate_met_now_other": [],
+  "claims_removed": [
+   "XE07-09"
+  ],
+  "new_problems": [
+   {
+    "id": "DF01-16",
+    "set": "e2e_dev",
+    "problems": [
+     "explanation inconsistent"
+    ]
+   },
+   {
+    "id": "DF02-16",
+    "set": "e2e_dev",
+    "problems": [
+     "explanation inconsistent"
+    ]
+   },
+   {
+    "id": "DF03-16",
+    "set": "e2e_dev",
+    "problems": [
+     "explanation inconsistent"
+    ]
+   },
+   {
+    "id": "DF04-16",
+    "set": "e2e_dev",
+    "problems": [
+     "explanation inconsistent"
+    ]
+   },
+   {
+    "id": "DF05-16",
+    "set": "e2e_dev",
+    "problems": [
+     "explanation inconsistent"
+    ]
+   },
+   {
+    "id": "DF07-16",
+    "set": "e2e_dev",
+    "problems": [
+     "explanation inconsistent"
+    ]
+   },
+   {
+    "id": "DF15-16",
+    "set": "e2e_dev",
+    "problems": [
+     "explanation inconsistent"
+    ]
+   },
+   {
+    "id": "DF18-16",
+    "set": "e2e_dev",
+    "problems": [
+     "explanation inconsistent"
+    ]
+   },
+   {
+    "id": "DF20-16",
+    "set": "e2e_dev",
+    "problems": [
+     "explanation inconsistent"
+    ]
+   },
+   {
+    "id": "DF21-16",
+    "set": "e2e_dev",
+    "problems": [
+     "explanation inconsistent"
+    ]
+   },
+   {
+    "id": "DF22-16",
+    "set": "e2e_dev",
+    "problems": [
+     "explanation inconsistent"
+    ]
+   },
+   {
+    "id": "DF23-16",
+    "set": "e2e_dev",
+    "problems": [
+     "explanation inconsistent"
+    ]
+   },
+   {
+    "id": "DF24-16",
+    "set": "e2e_dev",
+    "problems": [
+     "explanation inconsistent"
+    ]
+   },
+   {
+    "id": "DF29-16",
+    "set": "e2e_dev",
+    "problems": [
+     "explanation inconsistent"
+    ]
+   },
+   {
+    "id": "DF30-16",
+    "set": "e2e_dev",
+    "problems": [
+     "explanation inconsistent"
+    ]
+   },
+   {
+    "id": "EZ04-11",
+    "set": "e2e_exposed_4d23",
+    "problems": [
+     "explanation inconsistent"
+    ]
+   },
+   {
+    "id": "EZ14-11",
+    "set": "e2e_exposed_4d23",
+    "problems": [
+     "explanation inconsistent"
+    ]
+   },
+   {
+    "id": "EZ31-11",
+    "set": "e2e_exposed_4d23",
+    "problems": [
+     "explanation inconsistent"
+    ]
+   },
+   {
+    "id": "EW03-16",
+    "set": "e2e_exposed_4d24",
+    "problems": [
+     "explanation inconsistent"
+    ]
+   },
+   {
+    "id": "EW04-16",
+    "set": "e2e_exposed_4d24",
+    "problems": [
+     "explanation inconsistent"
+    ]
+   },
+   {
+    "id": "EW05-16",
+    "set": "e2e_exposed_4d24",
+    "problems": [
+     "explanation inconsistent"
+    ]
+   },
+   {
+    "id": "EW06-16",
+    "set": "e2e_exposed_4d24",
+    "problems": [
+     "explanation inconsistent"
+    ]
+   },
+   {
+    "id": "EW08-16",
+    "set": "e2e_exposed_4d24",
+    "problems": [
+     "explanation inconsistent"
+    ]
+   },
+   {
+    "id": "EW09-16",
+    "set": "e2e_exposed_4d24",
+    "problems": [
+     "explanation inconsistent"
+    ]
+   },
+   {
+    "id": "EW10-16",
+    "set": "e2e_exposed_4d24",
+    "problems": [
+     "explanation inconsistent"
+    ]
+   },
+   {
+    "id": "EW12-16",
+    "set": "e2e_exposed_4d24",
+    "problems": [
+     "explanation inconsistent"
+    ]
+   },
+   {
+    "id": "EW13-16",
+    "set": "e2e_exposed_4d24",
+    "problems": [
+     "explanation inconsistent"
+    ]
+   },
+   {
+    "id": "EW14-16",
+    "set": "e2e_exposed_4d24",
+    "problems": [
+     "explanation inconsistent"
+    ]
+   },
+   {
+    "id": "EW16-16",
+    "set": "e2e_exposed_4d24",
+    "problems": [
+     "explanation inconsistent"
+    ]
+   },
+   {
+    "id": "EW30-16",
+    "set": "e2e_exposed_4d24",
+    "problems": [
+     "explanation inconsistent"
+    ]
+   },
+   {
+    "id": "EW31-16",
+    "set": "e2e_exposed_4d24",
+    "problems": [
+     "explanation inconsistent"
+    ]
+   },
+   {
+    "id": "EW34-16",
+    "set": "e2e_exposed_4d24",
+    "problems": [
+     "explanation inconsistent"
+    ]
+   },
+   {
+    "id": "XE01-16",
+    "set": "e2e_exposed_challenge",
+    "problems": [
+     "explanation inconsistent"
+    ]
+   },
+   {
+    "id": "XE02-16",
+    "set": "e2e_exposed_challenge",
+    "problems": [
+     "explanation inconsistent"
+    ]
+   },
+   {
+    "id": "XE03-16",
+    "set": "e2e_exposed_challenge",
+    "problems": [
+     "explanation inconsistent"
+    ]
+   },
+   {
+    "id": "XE06-16",
+    "set": "e2e_exposed_challenge",
+    "problems": [
+     "explanation inconsistent"
+    ]
+   },
+   {
+    "id": "XE07-16",
+    "set": "e2e_exposed_challenge",
+    "problems": [
+     "explanation inconsistent"
+    ]
+   },
+   {
+    "id": "XE11-16",
+    "set": "e2e_exposed_challenge",
+    "problems": [
+     "explanation inconsistent"
+    ]
+   },
+   {
+    "id": "XE14-16",
+    "set": "e2e_exposed_challenge",
+    "problems": [
+     "explanation inconsistent"
+    ]
+   }
+  ]
+ }
+}

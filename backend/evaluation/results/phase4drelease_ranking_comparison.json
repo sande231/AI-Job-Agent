@@ -1,0 +1,505 @@
+{
+ "before": {
+  "reader_rules": "4d21.5",
+  "matching_rules": "4d21.5",
+  "ranking_policy": "3f.1"
+ },
+ "after": {
+  "reader_rules": "4d21.5",
+  "matching_rules": "4d21.6",
+  "ranking_policy": "3f.1"
+ },
+ "sets": {
+  "phase3a": {
+   "candidates": 9,
+   "mean_ndcg_at_10": [
+    0.9672,
+    0.9672
+   ],
+   "mean_mrr": [
+    1.0,
+    1.0
+   ],
+   "job_level_changes": {},
+   "jobs_with_any_change": [],
+   "candidates_changed": {},
+   "qualification_changes": []
+  },
+  "phase3e_dev": {
+   "candidates": 14,
+   "mean_ndcg_at_10": [
+    0.8958,
+    0.8958
+   ],
+   "mean_mrr": [
+    0.9333,
+    0.9333
+   ],
+   "job_level_changes": {},
+   "jobs_with_any_change": [
+    "JE31"
+   ],
+   "candidates_changed": {
+    "CE01": {
+     "ndcg_at_10": [
+      0.9422,
+      0.9422,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "JE31": {
+       "experience_status": [
+        "meets",
+        "unknown"
+       ],
+       "experience_text": [
+        "The posting asks for 1+ years; your roles in this area add up to 1 year 4 months.",
+        "Related experience — needs confirmation. Help Desk: the posting asks for 1+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted."
+       ]
+      }
+     }
+    }
+   },
+   "qualification_changes": []
+  },
+  "phase3e_heldout": {
+   "candidates": 6,
+   "mean_ndcg_at_10": [
+    0.9314,
+    0.9314
+   ],
+   "mean_mrr": [
+    1.0,
+    1.0
+   ],
+   "job_level_changes": {},
+   "jobs_with_any_change": [],
+   "candidates_changed": {},
+   "qualification_changes": []
+  },
+  "phase3f_dev": {
+   "candidates": 10,
+   "mean_ndcg_at_10": [
+    0.9549,
+    0.9549
+   ],
+   "mean_mrr": [
+    1.0,
+    1.0
+   ],
+   "job_level_changes": {},
+   "jobs_with_any_change": [
+    "FJ34",
+    "FJ44"
+   ],
+   "candidates_changed": {
+    "FC03": {
+     "ndcg_at_10": [
+      1.0,
+      1.0,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "FJ44": {
+       "experience_status": [
+        "meets",
+        "transferable"
+       ],
+       "experience_text": [
+        "The posting asks for 2+ years; your roles in the same kind of work add up to 5 years.",
+        "Related experience — needs confirmation. The posting asks for 2+ years of this kind of work; no relevant employment duration was verified. Your Data Analyst role (5 years) is work whose duties describe this kind of work; duties alone are not verified experience. This app does not count it as verified experience - whether it counts is the employer's call."
+       ]
+      }
+     }
+    },
+    "FC05": {
+     "ndcg_at_10": [
+      1.0,
+      1.0,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "FJ34": {
+       "experience_text": [
+        "SEO: the posting asks for 2+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted.",
+        "Related experience — needs confirmation. SEO: the posting asks for 2+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted."
+       ]
+      }
+     }
+    }
+   },
+   "qualification_changes": []
+  },
+  "phase3f_heldout": {
+   "candidates": 5,
+   "mean_ndcg_at_10": [
+    0.9359,
+    0.9359
+   ],
+   "mean_mrr": [
+    1.0,
+    1.0
+   ],
+   "job_level_changes": {},
+   "jobs_with_any_change": [],
+   "candidates_changed": {},
+   "qualification_changes": []
+  },
+  "phase3g_dev": {
+   "candidates": 7,
+   "mean_ndcg_at_10": [
+    0.9618,
+    0.9618
+   ],
+   "mean_mrr": [
+    1.0,
+    1.0
+   ],
+   "job_level_changes": {},
+   "jobs_with_any_change": [],
+   "candidates_changed": {},
+   "qualification_changes": []
+  },
+  "phase3g_heldout": {
+   "candidates": 5,
+   "mean_ndcg_at_10": [
+    0.8651,
+    0.8651
+   ],
+   "mean_mrr": [
+    1.0,
+    1.0
+   ],
+   "job_level_changes": {},
+   "jobs_with_any_change": [],
+   "candidates_changed": {},
+   "qualification_changes": []
+  },
+  "phase3g1_dev": {
+   "candidates": 18,
+   "mean_ndcg_at_10": [
+    0.8938,
+    0.8938
+   ],
+   "mean_mrr": [
+    0.963,
+    0.963
+   ],
+   "job_level_changes": {},
+   "jobs_with_any_change": [
+    "HJ052",
+    "HJ062"
+   ],
+   "candidates_changed": {
+    "HC03": {
+     "ndcg_at_10": [
+      0.88,
+      0.88,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ052": {
+       "experience_status": [
+        "meets",
+        "unknown"
+       ],
+       "experience_text": [
+        "The posting asks for 1+ years; your roles in this area add up to 4 years 7 months.",
+        "Related experience — needs confirmation. Customer Service: the posting asks for 1+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted."
+       ]
+      }
+     }
+    },
+    "HC10": {
+     "ndcg_at_10": [
+      0.7377,
+      0.7377,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ062": {
+       "experience_status": [
+        "meets",
+        "unknown"
+       ],
+       "experience_text": [
+        "The posting asks for 1+ years; your roles in this area add up to 2 years 10 months.",
+        "Related experience — needs confirmation. Medical Billing: the posting asks for 1+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted."
+       ]
+      }
+     }
+    }
+   },
+   "qualification_changes": []
+  },
+  "phase3g1_heldout": {
+   "candidates": 12,
+   "mean_ndcg_at_10": [
+    0.8836,
+    0.8836
+   ],
+   "mean_mrr": [
+    0.9167,
+    0.9167
+   ],
+   "job_level_changes": {},
+   "jobs_with_any_change": [
+    "HJ010"
+   ],
+   "candidates_changed": {
+    "HC29": {
+     "ndcg_at_10": [
+      0.9754,
+      0.9754,
+      0.0
+     ],
+     "mrr": [
+      1.0,
+      1.0
+     ],
+     "top5_changed": false,
+     "top10_changed": false,
+     "top5": null,
+     "positions_moved": {},
+     "job_changes": {
+      "HJ010": {
+       "experience_status": [
+        "meets",
+        "unknown"
+       ],
+       "experience_text": [
+        "The posting asks for 1+ years; your roles in this area add up to 2 years 7 months.",
+        "Related experience — needs confirmation. Customer Service: the posting asks for 1+ years. Your resume does not state years for it, and this app does not work out years of a skill from how long a job lasted."
+       ]
+      }
+     }
+    }
+   },
+   "qualification_changes": []
+  },
+  "phase3g2_dev": {
+   "candidates": 10,
+   "mean_ndcg_at_10": [
+    0.8913,
+    0.8913
+   ],
+   "mean_mrr": [
+    0.8,
+    0.8
+   ],
+   "job_level_changes": {},
+   "jobs_with_any_change": [],
+   "candidates_changed": {},
+   "qualification_changes": []
+  },
+  "phase3g2_heldout": {
+   "candidates": 8,
+   "mean_ndcg_at_10": [
+    0.8902,
+    0.8902
+   ],
+   "mean_mrr": [
+    0.9167,
+    0.9167
+   ],
+   "job_level_changes": {},
+   "jobs_with_any_change": [],
+   "candidates_changed": {},
+   "qualification_changes": []
+  },
+  "phase4d2_ranking": {
+   "candidates": 8,
+   "mean_ndcg_at_10": [
+    0.8707,
+    0.8707
+   ],
+   "mean_mrr": [
+    1.0,
+    1.0
+   ],
+   "job_level_changes": {},
+   "jobs_with_any_change": [],
+   "candidates_changed": {},
+   "qualification_changes": []
+  }
+ },
+ "totals": {
+  "candidates": 112,
+  "orders_changed": 0,
+  "top5_changed": 0,
+  "top10_changed": 0,
+  "label_changes": 0,
+  "conflict_changes": 0,
+  "job_level_changes": 0,
+  "level_text_changes": 0,
+  "experience_text_changes": 6,
+  "big_ndcg_drops": 0,
+  "education_status_changes": 0,
+  "education_text_changes": 0,
+  "gap_changes": 0,
+  "alternative_changes": 0
+ },
+ "watched": {
+  "CE20": {
+   "set": "phase3e_heldout",
+   "ndcg_at_10": [
+    0.8428,
+    0.8428
+   ],
+   "mrr": [
+    1.0,
+    1.0
+   ],
+   "order_same": true
+  },
+  "CE17": {
+   "set": "phase3e_heldout",
+   "ndcg_at_10": [
+    0.9224,
+    0.9224
+   ],
+   "mrr": [
+    1.0,
+    1.0
+   ],
+   "order_same": true
+  },
+  "HC15": {
+   "set": "phase3g1_dev",
+   "ndcg_at_10": [
+    0.8751,
+    0.8751
+   ],
+   "mrr": [
+    1.0,
+    1.0
+   ],
+   "order_same": true
+  },
+  "HC08": {
+   "set": "phase3g1_dev",
+   "ndcg_at_10": [
+    0.5735,
+    0.5735
+   ],
+   "mrr": [
+    0.3333,
+    0.3333
+   ],
+   "order_same": true
+  },
+  "RC07": {
+   "set": "phase3g2_dev",
+   "ndcg_at_10": [
+    0.9949,
+    0.9949
+   ],
+   "mrr": [
+    1.0,
+    1.0
+   ],
+   "order_same": true
+  },
+  "RC15": {
+   "set": "phase3g2_heldout",
+   "ndcg_at_10": [
+    0.8262,
+    0.8262
+   ],
+   "mrr": [
+    1.0,
+    1.0
+   ],
+   "order_same": true
+  },
+  "RC11": {
+   "set": "phase3g2_heldout",
+   "ndcg_at_10": [
+    0.8535,
+    0.8535
+   ],
+   "mrr": [
+    1.0,
+    1.0
+   ],
+   "order_same": true
+  },
+  "K01": {
+   "set": "phase4d2_ranking",
+   "ndcg_at_10": [
+    0.7957,
+    0.7957
+   ],
+   "mrr": [
+    1.0,
+    1.0
+   ],
+   "order_same": true
+  },
+  "K02": {
+   "set": "phase4d2_ranking",
+   "ndcg_at_10": [
+    0.8467,
+    0.8467
+   ],
+   "mrr": [
+    1.0,
+    1.0
+   ],
+   "order_same": true
+  },
+  "K08": {
+   "set": "phase4d2_ranking",
+   "ndcg_at_10": [
+    0.8492,
+    0.8492
+   ],
+   "mrr": [
+    1.0,
+    1.0
+   ],
+   "order_same": true
+  }
+ },
+ "investigate": []
+}
