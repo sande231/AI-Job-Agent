@@ -412,6 +412,13 @@ See `docs/PHASE4A_DISCOVERY_ARCHITECTURE.md`, section 8.
 - The match sentences may say "Related experience — needs confirmation."
   and name the role's title, which the screens already showed.
 
+## Qualification safety containment (Phase 4D FINAL)
+
+- No new data is read or sent. Duty lines still stay inside matching.
+- An education requirement the reader could not read is quoted from the
+  posting (the posting's own words), as other unread requirements already
+  were.
+
 ## How Phase 2G checked this
 
 Checked with synthetic data, a fake AI and outbound network blocked:

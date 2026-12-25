@@ -215,6 +215,18 @@ item is never used through such a link either.
       years.
     - Weights, formulas and the ranking policy are unchanged. See
       `docs/PHASE4D24_QUALIFICATION_SAFETY.md`.
+  - Phase 4D FINAL (matching rules 4d21.5; safeguards A-E, no weight changed):
+    - An alternative keeps its degree's level and field (from the adjacent
+      sentence of the same qualification only); an any-degree path is met only
+      when the stated degree is.
+    - An education requirement that cannot be read is kept and needs
+      confirmation: never met, never a gap, never Strong.
+    - A duty line counts only when it describes the activity, not only its
+      object ("Booked private events" is not event planning): otherwise
+      related experience.
+    - A degree and years whose relation the posting does not place are decided
+      only when both readings agree; otherwise needs confirmation. See
+      `docs/PHASE4D_FINAL_CONTAINMENT.md`.
   - Experienced people are never removed from internships. Without a
     chosen level, an internship gives them no conflict.
   - When the user has chosen a level, a job well below it is a

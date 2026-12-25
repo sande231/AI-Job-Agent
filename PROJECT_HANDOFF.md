@@ -1,6 +1,31 @@
 # AI Job Agent — Project Handoff
 
-> **Status (2026-12-25): Phase 4D.2.4 is implemented, NOT pushed, and
+> **Status (2026-12-25): Phase 4D FINAL (qualification safety containment and
+> Phase 4D closure) is implemented, NOT pushed, and waiting for the owner's
+> review.**
+> - Rules 4d21.5 (career areas 3g.4; labels, weights and ranking unchanged)
+>   add five structural safeguards (A-E):
+>   - an alternative keeps its degree's level and field (screenshot 9: a Music
+>     degree no longer meets a Bachelor's degree in IT);
+>   - an unread education requirement is kept and needs confirmation;
+>   - a duty line must describe the activity, not its object;
+>   - a degree and years whose relation is not placed are decided only when
+>     both readings agree;
+>   - descriptive years are not mandatory.
+> - Every development set gives the same result as 4D.2.4. On the exposed
+>   4D.2.4 sets: 0 claims, 0 false gaps, 0 invented years.
+> - The fresh challenge set (same author, run once) missed T1-T7 (T8 met):
+>   1 claim (14 with the 4D.2.4 code), 17 false gaps (32), recall 0.846.
+> - One claim class remains (noun-activity duty lines); a conservative display
+>   fallback (F1) is proposed, not implemented.
+> - Performance within +5.0% of 4D.2.4 (met).
+> - Phase 4E has NOT started.
+>
+> See the "Phase 4D FINAL" section at the end,
+> `docs/PHASE4D_FINAL_CONTAINMENT.md` and
+> `~/AI-Job-Agent-review/PHASE4D_CLOSURE_REPORT.txt`.
+
+> Earlier status (2026-12-25): **Phase 4D.2.4 was implemented, NOT pushed, and
 > waiting for the owner's review.** Rules 4d21.4 (career areas 3g.4), with
 > the owner-approved M7 change: the same broad career area is "Related
 > experience — needs confirmation.", never verified years, never a gap by
@@ -4785,3 +4810,37 @@ step is proposed. Details: `docs/PHASE4D24_QUALIFICATION_SAFETY.md`.
 
 **Next:** the owner's review and decision. No Phase 4E, and no automatic next correction.
 
+## Phase 4D FINAL (2026-12-25): qualification safety containment and Phase 4D closure
+
+**Status:** implemented, **not pushed**, not merged; local commits on
+`phase2-ui-redesign-sanitized` after `89a3a62`:
+- `d5f6051` design, frozen first;
+- `f83bf6c` safeguards;
+- `98e1a83` display;
+- `88a200a` freeze;
+- `f11abad` challenge run;
+- `7b638db` pins;
+- `ec55b27` benchmark;
+- then documents.
+
+The owner kept 4D.2.4 as the foundation, approved safeguards (a)-(e), stopped
+vocabulary expansion and deferred performance to 4F. Details:
+`docs/PHASE4D_FINAL_CONTAINMENT.md`; closure:
+`~/AI-Job-Agent-review/PHASE4D_CLOSURE_REPORT.txt`.
+
+**What changed (rules 4d21.5; career areas 3g.4, labels 4d24.1, weights unchanged; no schema change):**
+- A: an alternative's degree takes its level and field only from the adjacent sentence of the same qualification; an any-degree path is met only when the stated degree is (screenshot 9 fixed).
+- B: an education requirement that cannot be read is kept with its wording: never met, never a gap, never Strong (EW22).
+- C: a duty line counts only when it describes the activity, not its object ("Booked private events" is not event planning, EW12-09); otherwise related experience.
+- D: a degree and years whose relation the posting does not place: met when both readings are met, a gap when neither is, otherwise needs confirmation; years never mandatory (EW02, EW11, EW28).
+- E: descriptive years ("would strengthen your application", "is expected") are not mandatory.
+- Display: "Related experience — needs confirmation" said once; field capitals kept.
+
+**Results:**
+- Development and earlier sets: identical to 4D.2.4 (T1-T8 met).
+- Exposed 4D.2.4 sets (regression): claims 4 -> 0, false gaps 30 -> 0, invented years 8 -> 0, precision 0.765 -> 1.0, recall 0.929 unchanged, coverage 0.768 -> 0.695.
+- **Challenge (run once; same author; 89a3a62 in brackets):** T1-T7 missed, T8 met. Claims 1 (14), false gaps 17 (32), invented years 5 (10), preferred-as-required 2 (4), recall 0.846 (0.923), decision accuracy 0.710 (0.675).
+- Remaining claim class: noun-activity duty lines (XE07-09). Proposed fallback F1, not implemented: duty lines alone never verify.
+- Ranking: 0 order, label or gap changes; 399 texts differ in field capitals only. Performance: within +5.0% of 4D.2.4.
+
+**Next:** the owner's review and decision (accept 4d21.5, with or without F1; push or not; Greenhouse terms for 4E). No Phase 4E, and no automatic next correction.

@@ -478,3 +478,7 @@ approved by the owner first, off until the owner adds credentials or turns it on
 ## 18. Push status
 
 Not pushed and not merged. The Phase 4D.2 to 4D.2.4 commits remain local. Waiting for the owner's review.
+
+**Later:** the owner kept 4d21.4 as the foundation and approved the containment proposals (a)-(e) of section 15.
+Phase 4D FINAL (rules 4d21.5) implements them as safeguards A-E; the defect found after the freeze (section 14) is
+resolved there. See `docs/PHASE4D_FINAL_CONTAINMENT.md`.

@@ -806,3 +806,25 @@ Assertions changed in Phase 4D.2.3 are listed in
 
 Assertions changed in Phase 4D.2.4 are listed in
 `docs/PHASE4D24_QUALIFICATION_SAFETY.md`, section 12.
+
+## Phase 4D FINAL tests (qualification safety containment)
+
+- **Frozen first** (commit d5f6051, before any safeguard):
+  - the policy `evaluation/ground_truth/phase4dfinal_containment_policy.md`;
+  - the challenge sets from `evaluation/make_qualification_phase4dfinal_challenge.py` (36 postings, 252 end-to-end cases; same author, written before the code; no 8-word sequence shared with any other set);
+  - the runner `evaluation/phase4dfinal_qualification.py` (every 4D.2.4 set; the exposed 4D.2.4 held-out sets as regression, reported only);
+  - the 89a3a62 code's results (`results/phase4dfinal_qualification_before.json`).
+- **`backend/test_phase4dfinal_containment.py` (40 tests):** safeguards A-E (screenshot 9 and the waiver, the reference guard, unread degrees, object-only duty lines, unplaced degree-and-years relations, descriptive years) and cross-screen consistency.
+- **`backend/test_phase4dfinal_evaluation.py`:** pins of the policy, data and records (frozen, challenge as run with its missed targets, challenge with the 89a3a62 code, comparison, ranking), generator reproduction, freshness, and the refusals.
+- **`frontend/src/phase4dfinal.test.js` (4 tests):** "Related experience — needs confirmation" said once; the unresolved degree's wording.
+- **Evaluations** (from an empty temporary folder):
+  - `-m evaluation.phase4dfinal_qualification --check` (with a copy whose `services` come from `git archive 89a3a62`, it also reproduces the before and challenge-original records);
+  - `-m evaluation.phase4dfinal_ranking --check`;
+  - `-m evaluation.phase4dfinal_history --check` (results in `results/phase4dfinal_current/`).
+
+  The 4D.2.4 records reproduce with their own code (`git archive 89a3a62`).
+- **Never run** `phase4dfinal_qualification --challenge-once` or `--challenge-original` again (they refuse), nor the default mode (it refuses now that the challenge ran), nor any earlier held-out mode, nor `phase4d1_salary --after-freeze`.
+- **Benchmark:** `backend/evaluation/benchmark_phase4dfinal.py` (`--backend <git archive>/backend` for Phase 4D.2.4).
+
+Assertions changed in Phase 4D FINAL are listed in
+`docs/PHASE4D_FINAL_CONTAINMENT.md`, section 12.
