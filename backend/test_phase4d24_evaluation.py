@@ -33,6 +33,13 @@ PINNED = {
     # The exposed 4D.2.3 held-out sets (regression now) stay byte for byte.
     "dataset/qualification_phase4d23_heldout.json": "6932fe5de27acd751facf80dcfa72ebbf1af51eeea5cbd94cf8fef923c98822e",
     "dataset/qualification_phase4d23_e2e_heldout.json": "fb3f92831f0d04bea52841a0563d1383432f6fe34d384c0e4ae4d2f0f48a6fd9",
+    # The implementation frozen before the held-out run (02269d8), the held-out run (once) and the same held-out
+    # sets with the Phase 4D.2.3 code (once), kept as run.
+    "results/phase4d24_qualification.json": "e83ff4691a0bcaf7a73a7246715db2f5e9e7ee9304365ed818d3177283e2c49c",
+    "results/phase4d24_qualification_heldout.json": "bde355d71e70a939bba94a1c3a9cbf135881f299e4cb20c84222f43902d59734",
+    "results/phase4d24_qualification_heldout_original.json": "9b526f327fad8ad5ca0e480e4707645366c4df640351859c6798163c3fa3753a",
+    "results/phase4d24_ranking_after.json": "32d979f4c0cefd8dc08ee96b05f57535baddedc275a089e0b76f436d60d54245",
+    "results/phase4d24_ranking_comparison.json": "99d5897cf903509c200e8182c6af26c1c78ac071e8dfc6e56cb58057f912f463",
 }
 
 
@@ -167,3 +174,68 @@ def test_the_before_results_are_the_4d21_3_code():
     assert (e2e["decision_accuracy"], e2e["unsupported_claims"], e2e["false_gaps"], e2e["unsupported_strong"]) == (0.806, 5, 8, 1)
     dev = before["sets"]["e2e_dev"]["metrics"]
     assert (dev["unsupported_claims"], dev["false_gaps"], dev["related_shown"]) == (16, 32, "0/36")
+
+
+def test_the_frozen_rules_on_the_development_and_regression_sets():
+    """The implementation frozen before the held-out run (4d21.4), as recorded."""
+    frozen = _load("results/phase4d24_qualification.json")
+    assert frozen["versions"] == {"reader_rules": "4d21.4", "matching_rules": "4d21.4", "career_areas": "3g.4"}
+    for name, checks in frozen["targets"].items():
+        assert checks == {"reported_only": True} or all(checks.values()), (name, checks)
+    e2e = frozen["sets"]["e2e_dev"]["metrics"]
+    assert (e2e["decision_accuracy"], e2e["unsupported_claims"], e2e["false_gaps"], e2e["unsupported_strong"],
+            e2e["false_experience_requirements"], e2e["related_shown"]) == (0.938, 0, 0, 0, 0, "7/36")
+    assert {k: v["correct"] for k, v in e2e["by_category"].items()} == {
+        "career_changer": "134/160", "experienced": "153/160", "incomplete_profile": "63/64", "recent_graduate": "127/128",
+        "student": "63/64"}
+    assert all(v["unsupported_claims"] == 0 and v["false_gaps"] == 0 for v in e2e["by_category"].values())
+    # The exposed 4D.2.3 held-out set (reported only): one false gap, EZ08-09, where the 4d23.1 label makes every
+    # transferable applicant need information; under 4d24.1 six related years for a ten-year path are not met.
+    exposed = frozen["sets"]["e2e_exposed_4d23"]
+    assert exposed["metrics"]["unsupported_claims"] == 0 and exposed["metrics"]["false_gaps"] == 1
+    assert [r["id"] for r in exposed["rows"] if any("a gap where" in p for p in r["problems"])] == ["EZ08-09"]
+
+
+def test_the_heldout_run_is_recorded_as_run_including_its_misses():
+    held = _load("results/phase4d24_qualification_heldout.json")
+    original = _load("results/phase4d24_qualification_heldout_original.json")
+    assert held["heldout_run"] == {"once": True, "original_code": False}
+    assert original["heldout_run"] == {"once": True, "original_code": True}
+    assert held["versions"] == {"reader_rules": "4d21.4", "matching_rules": "4d21.4", "career_areas": "3g.4"}
+    assert original["versions"] == {"reader_rules": "4d21.3", "matching_rules": "4d21.3", "career_areas": "3g.3"}
+    postings = held["sets"]["postings_heldout"]["metrics"]
+    # The acceptance result, as it was: never rewritten to look better.
+    assert (postings["clear_alternative_accuracy"], postings["required_years_precision"], postings["required_years_recall"],
+            postings["invented_years"], postings["preferred_as_required"], postings["field_accuracy"]) == \
+        (0.84, 0.765, 0.929, 8, 2, 0.944)
+    assert held["targets"]["postings_heldout"] == {
+        "T1_clear_alternative_accuracy": False, "T2_required_years_precision": False, "T3_required_years_recall": False,
+        "T4_invented_mandatory_years": False, "T5_preferred_as_mandatory": False}
+    e2e = held["sets"]["e2e_heldout"]["metrics"]
+    assert (e2e["decision_accuracy"], e2e["unsupported_claims"], e2e["false_gaps"], e2e["unsupported_strong"],
+            e2e["false_experience_requirements"], e2e["missed_gaps"], e2e["related_shown"]) == (0.783, 4, 30, 0, 54, 73, "0/44")
+    assert held["targets"]["e2e_heldout"] == {"T6_unsupported_claims": False, "T7_false_gaps": False,
+                                              "T8_unsupported_strong": True}
+    # Every false gap and false experience requirement is on three postings whose wording the reader did not know
+    # ("is our standard; ... is an accepted alternative", "exempt from the associate degree requirement",
+    # "Short of a degree?"); the claims are EW22 (a degree written "Instructional Technology degree" with no article,
+    # not read) and EW12-09 (a duty line "Booked private events" for event planning years: "planning" is a generic word).
+    rows = held["sets"]["e2e_heldout"]["rows"]
+    gaps = {r["job"] for r in rows if any("a gap where" in p or "does not make" in p for p in r["problems"])}
+    assert gaps == {"EW02", "EW11", "EW28"}
+    assert sorted(r["id"] for r in rows if any("without the evidence" in p for p in r["problems"])) == \
+        ["EW12-09", "EW22-02", "EW22-16", "EW22-17"]
+    old = original["sets"]["e2e_heldout"]["metrics"]
+    assert (old["decision_accuracy"], old["unsupported_claims"], old["false_gaps"], old["false_experience_requirements"]) == \
+        (0.616, 19, 82, 108)
+    assert original["sets"]["postings_heldout"]["metrics"]["invented_years"] == 12
+
+
+def test_the_ranking_comparison():
+    comparison = _load("results/phase4d24_ranking_comparison.json")
+    assert comparison["totals"]["big_ndcg_drops"] == 0 and comparison["investigate"] == []  # T9
+    assert (comparison["totals"]["label_changes"], comparison["totals"]["top10_changed"], comparison["totals"]["gap_changes"]) == \
+        (3, 1, 0)
+    # Every candidate named in the briefs keeps its order.
+    assert [name for name, w in comparison["watched"].items() if not w["order_same"]] == []
+
