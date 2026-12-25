@@ -218,12 +218,21 @@ End to end (612; 197 cases with any problem):
   design experience": the degree, written with no article or level, was not read at all, so applicants without a degree
   were matched on the years alone. EW12-09: a Restaurant Manager whose duty line is "Booked private events" was counted
   for "event planning" years, because "planning" is in the list of generic words, so only "event" had to match.
-- **Missed gaps (73) and related experience shown 0/44:** the held-out occupations are new; most related roles are not
-  in the occupation table or the area patterns, so they are shown as needing confirmation as work of unclear kind,
-  without the "Related experience" wording (safe, but less informative). EW23 "Kinesiology majors who have already
-  completed their degree are invited" is read as preferred ("invited"), so different fields are not gaps (12).
-- **Explanation consistency 303/468:** mostly the alternative outcome sentence ("More information is needed …" where
-  the label expects "Related experience — needs confirmation.") on the cases above.
+- **Missed gaps (73):** 70 are shown as needing confirmation and 3 as met (the claims above); none is shown as a gap.
+  By applicant: unrelated work that adds up to more than the years asked (22; rule 3G: "whether that counts is the
+  employer's call"), too few years in roles of unclear kind (13), a degree in a different discipline that the field
+  families do not decide (11), and the rest spread over in-progress, incomplete and career-changer profiles. By
+  posting, two account for 24: EW23 "Kinesiology majors who have already completed their degree are invited", read as
+  preferred ("invited"), so different fields are not gaps (12); EW22, whose degree was not read (12).
+- **Related experience shown 0/44:** the held-out occupations are new; the related roles are not in the occupation
+  table or the area patterns, so they are shown as needing confirmation as work of unclear kind, without the
+  "Related experience" wording (safe, but less informative).
+- **Met shown as needing confirmation (28):** the cost of the conservative rules (coverage 0.768).
+- **Explanation consistency 303/468:** the outcome sentence follows the outcome, so the 165 differences are the cases
+  above seen as text: mostly "More information is needed to verify either qualification path." where the label
+  expects "Your profile does not show either qualification path." (32), "Related experience — needs confirmation."
+  (31) or "Met through your comparable experience." (11), and the unclear-statement sentence on postings whose
+  alternative was not read.
 
 ### Disclosures
 
