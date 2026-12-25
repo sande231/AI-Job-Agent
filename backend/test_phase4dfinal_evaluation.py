@@ -111,3 +111,72 @@ def test_the_baseline_is_the_phase4d24_code_and_reproduces_its_heldout_record():
     assert (m["unsupported_claims"], m["false_gaps"], m["false_experience_requirements"], m["related_shown"]) == (4, 30, 54, "0/44")
     assert before["sets"]["postings_exposed_4d24"]["metrics"]["invented_years"] == 8
     assert before["sets"]["postings_exposed_4d24"]["metrics"]["preferred_as_required"] == 2
+
+
+# ---------------------------------------------------------
+# The records made after the safeguards (commits f83bf6c and 98e1a83, frozen at 88a200a; the challenge run f11abad).
+
+RECORDS = {
+    "results/phase4dfinal_qualification.json": "0ed6b0788d899b12d360caf25093bf4c2d4207e93119bd8f9e55e6ca8434dc7e",
+    "results/phase4dfinal_qualification_challenge.json": "6e4e808750843a6a2303fb195ad51470c739ff0eb0892b34fbd4aa21f33c4652",
+    "results/phase4dfinal_qualification_challenge_original.json": "55cfec85f2b54ee5cbf8607b2878a421532fb4a8f0583606a9ee7ec4bdbf5d63",
+    "results/phase4dfinal_comparison.json": "b9ec6b3736d48a143c562e8eacb1b13fdd8b38ae582b11514d354daa68394d44",
+    "results/phase4dfinal_ranking_after.json": "c25611413df51fe63f853eea4463d5cc368d919031f2817c8648eddb3677f2a0",
+    "results/phase4dfinal_ranking_comparison.json": "159b3c8bc9b227897f21697227bc0e51d9b00cc1ae45bfaabb5a9a4695cda090",
+}
+
+
+def test_the_records_are_unchanged():
+    for name, digest in RECORDS.items():
+        assert hashlib.sha256((HERE / name).read_bytes()).hexdigest() == digest, name
+
+
+def test_the_frozen_record_meets_every_development_target_and_the_regression_measures():
+    frozen = _load("results/phase4dfinal_qualification.json")
+    assert frozen["versions"] == {"reader_rules": "4d21.5", "matching_rules": "4d21.5", "career_areas": "3g.4"}
+    for name, targets in frozen["targets"].items():
+        if name not in runner.REPORTED_ONLY:
+            assert all(targets.values()), name
+    p = frozen["sets"]["postings_exposed_4d24"]["metrics"]
+    assert (p["required_years_precision"], p["required_years_recall"], p["invented_years"], p["preferred_as_required"]) == \
+        (1.0, 0.929, 0, 0)
+    e = frozen["sets"]["e2e_exposed_4d24"]["metrics"]
+    assert (e["unsupported_claims"], e["false_gaps"], e["false_experience_requirements"], e["unsupported_strong"]) == (0, 0, 0, 0)
+    # What the safeguards cost on the same sets: fewer decisions and four more missed gaps (recorded, not a target).
+    assert (e["coverage"], e["missed_gaps"], e["related_shown"], e["decision_accuracy"]) == (0.695, 77, "1/44", 0.789)
+
+
+def test_the_challenge_record_as_run_with_its_missed_targets():
+    """The one challenge run (frozen code) and the 89a3a62 code on the same sets: the targets missed stay missed."""
+    now = _load("results/phase4dfinal_qualification_challenge.json")
+    was = _load("results/phase4dfinal_qualification_challenge_original.json")
+    assert now["versions"]["matching_rules"] == "4d21.5" and was["versions"]["matching_rules"] == "4d21.4"
+    for record in (now, was):
+        assert not any(record["targets"]["postings_challenge"].values())
+        assert record["targets"]["e2e_challenge"] == {"T6_unsupported_claims": False, "T7_false_gaps": False,
+                                                      "T8_unsupported_strong": True}
+    n, w = now["sets"]["e2e_challenge"]["metrics"], was["sets"]["e2e_challenge"]["metrics"]
+    assert (n["unsupported_claims"], n["false_gaps"], n["missed_gaps"], n["decision_accuracy"]) == (1, 17, 41, 0.71)
+    assert (w["unsupported_claims"], w["false_gaps"], w["missed_gaps"], w["decision_accuracy"]) == (14, 32, 38, 0.675)
+    claims = [r["id"] for r in now["sets"]["e2e_challenge"]["rows"] if any(p.startswith("shown as met") for p in r["problems"])]
+    assert claims == ["XE07-09"]
+    gaps = sorted({r["job"] for r in now["sets"]["e2e_challenge"]["rows"] if any(p.startswith("a gap where") for p in r["problems"])})
+    assert gaps == ["XE07", "XE08", "XE10"]
+    pn, pw = now["sets"]["postings_challenge"]["metrics"], was["sets"]["postings_challenge"]["metrics"]
+    assert (pn["invented_years"], pn["preferred_as_required"], pn["required_years_recall"]) == (5, 2, 0.846)
+    assert (pw["invented_years"], pw["preferred_as_required"], pw["required_years_recall"]) == (10, 4, 0.923)
+
+
+def test_the_runner_refuses_a_second_challenge_run_and_a_new_development_record(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    for argv in (["--challenge-once"], ["--challenge-original"], []):
+        with pytest.raises(SystemExit, match="refused"):
+            runner.main(argv)
+
+
+def test_the_ranking_comparison_changes_no_order_label_or_gap():
+    totals = _load("results/phase4dfinal_ranking_comparison.json")["totals"]
+    assert totals["candidates"] == 112
+    for key in ("orders_changed", "top5_changed", "top10_changed", "label_changes", "gap_changes", "big_ndcg_drops",
+                "education_status_changes", "experience_text_changes", "alternative_changes", "job_level_changes"):
+        assert totals[key] == 0, key
