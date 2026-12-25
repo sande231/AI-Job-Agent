@@ -198,6 +198,23 @@ item is never used through such a link either.
     - A security guard is not cybersecurity.
     - Weights, formulas and the ranking policy are unchanged. See
       `docs/PHASE4D23_QUALIFICATION_FINALIZATION.md`.
+  - Phase 4D.2.4 (matching rules 4d21.4, career areas 3g.4; M7 changed with
+    the owner's approval):
+    - A role counts as verified experience only with evidence about the
+      occupation or the work: its title, its own duty lines, or the same
+      occupation within a broad area (`career_areas.OCCUPATIONS`). The same
+      broad area alone is "Related experience — needs confirmation.": never
+      verified years, never a gap by itself, never Strong.
+    - Common occupations outside every career area (food service, trades,
+      personal care, cleaning, driving, protective, grounds, craft) are other
+      work for a job in a recognised area.
+    - Volunteer work in the same field is related, never ignored.
+    - A degree clause naming a discipline the reader could not read is never
+      met by the level alone (M8); more known field families.
+    - A resume work history that could not be read is never shown as missing
+      years.
+    - Weights, formulas and the ranking policy are unchanged. See
+      `docs/PHASE4D24_QUALIFICATION_SAFETY.md`.
   - Experienced people are never removed from internships. Without a
     chosen level, an internship gives them no conflict.
   - When the user has chosen a level, a job well below it is a

@@ -1,6 +1,28 @@
 # AI Job Agent — Project Handoff
 
-> **Status (2026-12-24): Phase 4D.2.3 is implemented, NOT pushed, and
+> **Status (2026-12-25): Phase 4D.2.4 is implemented, NOT pushed, and
+> waiting for the owner's review.** Rules 4d21.4 (career areas 3g.4), with
+> the owner-approved M7 change: the same broad career area is "Related
+> experience — needs confirmation.", never verified years, never a gap by
+> itself, never Strong; degree fields named around the degree ("Biology
+> majors who have completed their degree"); "Not degreed? Then ...", "Degree
+> / N years", waivers, "an equivalent combination" and "N years plus a degree
+> or comparable experience"; "Degree in IT". Every target was met on the
+> development and earlier sets (0 claims, 0 false gaps). The fresh held-out
+> sets (run once) met T8 (no unsupported Strong) but missed T1-T7 (e.g. 4
+> claims, 30 false gaps, 0.765 required-years precision); every error is
+> lower than or equal to the 4D.2.3 code's on the same sets (19 claims, 82
+> false gaps). A new
+> unsupported-claim class was found in the browser review after the freeze
+> (two-sentence degree-or-experience alternatives lose the degree's field);
+> not fixed. Performance within +2.4% of 4D.2.3 (target 5%: met). A Phase 4D
+> closure assessment proposes a small structural containment step before any
+> release and no further vocabulary-driven correction phase. Phase 4E has NOT
+> started. See the "Phase 4D.2.4" section at the end,
+> `docs/PHASE4D24_QUALIFICATION_SAFETY.md` and
+> `~/AI-Job-Agent-review/PHASE4D24_FINAL_REPORT.txt`.
+
+> Earlier status (2026-12-24): **Phase 4D.2.3 was implemented, NOT pushed, and
 > waiting for the owner's review.** Rules 4d21.3 (career areas 3g.3): years
 > are required only with positive evidence (otherwise "needs confirmation"),
 > other people's years are never the applicant's, parenthetical and hedged
@@ -4730,3 +4752,36 @@ held-out run, and a safe continuation is recommended. Details:
 **Rollback:** see the document, section 13.
 
 **Next:** the owner's review and decision (section 16 of the document). No Phase 4E, and no automatic next correction.
+
+## Phase 4D.2.4 (2026-12-25): qualification safety finalisation and Phase 4D closure review
+
+**Status:** implemented, **not pushed**, not merged; local commits on
+`phase2-ui-redesign-sanitized` after `3c8dbd3` (`bdd5958` design, `5119404`
+rules, `02269d8` freeze, `0881f70` held-out, `391dd7e` record pins and
+benchmark, then documents). The owner chose option 2 of the 4D.2.3 report and
+approved changing M7. Held-out targets T1-T7 were missed; as the brief asks,
+this is documented, no rule changed after the held-out run, and a containment
+step is proposed. Details: `docs/PHASE4D24_QUALIFICATION_SAFETY.md`.
+
+**What changed (reader, experience reader and matching 4d21.4; career areas 3g.4; labels 4d24.1):**
+- M7 (changed with the owner's approval): a role is verified experience only with evidence about the occupation or the work (its title, its own duty lines, or the same occupation within a broad area, `career_areas.OCCUPATIONS`). Otherwise "Related experience — needs confirmation.": never verified, never a gap by itself, never Strong. Pharmacy Cashier ≠ Medical Assistant, Warehouse Clerk ≠ Logistics Planner, IT Support ≠ Cybersecurity Analyst, a Security Guard is never cybersecurity.
+- Other recognised work outside every career area (food service, trades, personal care, cleaning, driving, protective, grounds, craft); volunteer work is related, never ignored; an unreadable resume work history is never shown as missing years.
+- R11 fields named around the degree; M8 an unread discipline is never met by the level alone; more field families.
+- R12-R17: "Not degreed? Then ...", "Degree / N years" (unclear), waivers, "an equivalent combination", "N years plus a degree or comparable experience", a wider conservative fallback.
+- Display: "Degree in IT" (acronyms per word, capitals kept).
+- Weights, formulas and the ranking policy (3f.1, D4) are unchanged. No schema change.
+
+**Results:**
+- Development and every earlier set: T1-T5 1.0 on postings; e2e 0 claims, 0 false gaps, 0 unsupported Strong (one reported label-rule difference on the exposed 4D.2.3 set, EZ08-09). E2E dev (576): 0.938 (4d21.3: 0.722).
+- **Held-out (run once; the same sets with the 4D.2.3 code in brackets):** clear alternatives 0.840 (0.707), precision 0.765 (0.657), recall 0.929 (0.821), invented years 8 (12), preferred made mandatory 2 (2), claims 4 (19), false gaps 30 (82), unsupported Strong 0 (0), false experience requirements 54 (108), decision accuracy 0.783 (0.616). The false gaps are on three postings with wordings the reader does not know; the claims are EW22 (an unread "X degree") and EW12-09 (a generic duty word).
+- Ranking: no nDCG@10 drop above 0.100 (T9 met); 1 order change (HC25), 3 labels lower for related experience.
+- Found in the browser review after the freeze (not fixed): two-sentence degree-or-experience alternatives lose the degree's level and field, so a degree in another field is shown as meeting the degree path.
+
+**Performance:** within +2.4% of 4D.2.3 on every measure at 1,000 to 20,000 saved postings (target <= 5%: met); memory and sizes unchanged. Against 4D.2.1 the 4D.2.3 overheads remain (reader and matching about +35% on qualification postings, dashboard +6%). Phase 4F backlog (not implemented): `docs/PHASE4F_PERFORMANCE_BACKLOG.md`.
+
+**Phase 4D closure:** section 15 of the document: close the open-ended qualification work at 4d21.4; before any release, a small structural containment step (what the reader cannot place needs confirmation); independent validation on anonymised real postings. **Phase 4E readiness:** section 16.
+
+**Rollback:** see the document, section 13.
+
+**Next:** the owner's review and decision. No Phase 4E, and no automatic next correction.
+

@@ -400,6 +400,18 @@ See `docs/PHASE4A_DISCOVERY_ARCHITECTURE.md`, section 8.
   kind of personal data is added: the degree level, field and status, and
   the roles, are already among the candidate facts the request carries.
 
+## Qualification safety (Phase 4D.2.4)
+
+- Still read and compared on this server only, with no AI and no new
+  dependency.
+- Matching now also reads the duty lines of each work role (from the
+  resume or the profile) to decide whether a role describes the kind of
+  work a posting's years name. They stay inside matching: the evidence
+  API, the screens and the AI insight request carry the same role facts as
+  before (title, organisation, kind and duration), never the duty lines.
+- The match sentences may say "Related experience — needs confirmation."
+  and name the role's title, which the screens already showed.
+
 ## How Phase 2G checked this
 
 Checked with synthetic data, a fake AI and outbound network blocked:

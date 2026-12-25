@@ -782,3 +782,27 @@ Assertions changed in Phase 4D.2.2 are listed in
 
 Assertions changed in Phase 4D.2.3 are listed in
 `docs/PHASE4D23_QUALIFICATION_FINALIZATION.md`, section 12.
+
+## Phase 4D.2.4 tests (qualification safety)
+
+- **Frozen first** (commit bdd5958, before any rule changed):
+  - the policy `evaluation/ground_truth/phase4d24_qualification_policy.md`;
+  - 69 dev postings and 576 end-to-end dev cases (five applicant categories) from `evaluation/make_qualification_phase4d24.py`;
+  - 137 held-out postings and 612 end-to-end held-out cases from the separate `evaluation/make_qualification_phase4d24_heldout.py`;
+  - the runner `evaluation/phase4d24_qualification.py` (every earlier set as regression; the exposed 4D.2.3 held-out sets reported apart);
+  - the 4d21.3 code's results.
+
+  Hashes and the frozen, held-out and held-out-original records as run are pinned in `test_phase4d24_evaluation.py`.
+- **`backend/test_phase4d24_qualification.py` (39 tests):** R11-R17, the M7 examples (Pharmacy Cashier is not a Medical Assistant, Warehouse Clerk is not a Logistics Planner, IT Support is not a Cybersecurity Analyst, a Security Guard is never cybersecurity), M8, an unread work history, the field display, the unchanged evidence API, versions, and no changed service naming the evaluation.
+- **`frontend/src/phase4d24.test.js` (3 tests):** "Degree in IT", acronyms per word, fields written with capitals kept.
+- **Evaluations** (from an empty temporary folder):
+  - `-m evaluation.phase4d24_qualification --check` (with a copy whose `services` come from `git archive 3c8dbd3`, it also reproduces the before and held-out-original records);
+  - `-m evaluation.phase4d24_ranking --check`;
+  - `-m evaluation.phase4d24_history --check` (results in `results/phase4d24_current/`).
+
+  The 4D.2.3 records reproduce with their own code (`git archive 3c8dbd3`).
+- **Never run** `phase4d24_qualification --heldout-once` or `--heldout-original` again (they refuse), nor any earlier held-out mode, nor `phase4d1_salary --after-freeze`.
+- **Benchmark:** `backend/evaluation/benchmark_phase4d24.py` (`--backend <git archive>/backend` for Phase 4D.2.3 and 4D.2.1).
+
+Assertions changed in Phase 4D.2.4 are listed in
+`docs/PHASE4D24_QUALIFICATION_SAFETY.md`, section 12.

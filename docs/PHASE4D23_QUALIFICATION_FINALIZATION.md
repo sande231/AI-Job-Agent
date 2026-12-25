@@ -480,3 +480,5 @@ Phase 4E should wait for this decision.
 ## 17. Push status
 
 Not pushed and not merged. The Phase 4D.2, 4D.2.1, 4D.2.2 and 4D.2.3 commits remain local. Waiting for the owner's review.
+
+**Later:** the owner chose option 2 and approved the M7 change. Phase 4D.2.4 (rules 4d21.4) was measured on new held-out sets; see `docs/PHASE4D24_QUALIFICATION_SAFETY.md`.
