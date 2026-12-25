@@ -17,6 +17,11 @@ folder made by another process (a forked child does not remove its parent's
 folders), never anything found by a pattern. A process killed with SIGKILL, or
 a power cut, cannot clean up; its folders keep their prefix and can be removed
 by hand.
+
+To keep the folders of a run (for debugging), set JOB_AGENT_KEEP_TEMP=1: they
+are then left in place and their paths are printed to stderr at exit. Results
+written to a path the run was given (OUT.json, evaluation/results/) are never
+in these folders and are never touched.
 """
 
 import atexit
@@ -24,6 +29,7 @@ import contextlib
 import os
 import shutil
 import signal
+import sys
 import tempfile
 import threading
 
@@ -66,11 +72,15 @@ def remove(path):
 
 
 def cleanup():
-    """Remove every folder this process made (newest first)."""
+    """Remove every folder this process made (newest first); kept, and listed, with JOB_AGENT_KEEP_TEMP=1."""
     pid = os.getpid()
     with _lock:
         mine = [path for owner, path in _made if owner == pid]
         _made[:] = [(owner, path) for owner, path in _made if owner != pid]
+    if os.environ.get("JOB_AGENT_KEEP_TEMP") == "1":
+        for path in mine:
+            sys.stderr.write(f"kept temporary folder (JOB_AGENT_KEEP_TEMP=1): {path}\n")
+        return
     for path in reversed(mine):
         _remove(path)
 

@@ -124,6 +124,15 @@ def test_a_killed_run_cannot_clean_up_and_keeps_its_prefix(tmp):
     assert all(Path(p).is_dir() and Path(p).name.startswith("t4dr-") for p in made)
 
 
+def test_folders_are_kept_and_listed_only_when_asked(tmp):
+    env = dict(_env(tmp), JOB_AGENT_KEEP_TEMP="1")
+    result = subprocess.run([sys.executable, "-c", CHILD.format(backend=str(BACKEND)), "error"], cwd=tmp.parent, env=env,
+                            capture_output=True, text=True, timeout=60)
+    made = result.stdout.split()[:2]
+    assert all(Path(p).is_dir() for p in made)
+    assert all(f"kept temporary folder (JOB_AGENT_KEEP_TEMP=1): {p}" in result.stderr for p in made)
+
+
 def test_a_forked_child_never_removes_its_parents_folders(tmp):
     result = _run(tmp, "fork")
     assert result.returncode == 0, result.stderr
