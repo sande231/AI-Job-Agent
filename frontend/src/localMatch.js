@@ -302,6 +302,8 @@ export function experienceDurations(durations) {
 }
 
 export const EXPERIENCE_CONFIRM_TEXT = "Experience needs confirmation";
+// Phase 4D FINAL: related experience (M7) starts its sentence with this; the tag then says it, once.
+export const RELATED_EXPERIENCE_TEXT = "Related experience — needs confirmation.";
 
 // Phase 3G.1: two lines that state the same "N of M required" count (the
 // phone overview showed it twice).
@@ -325,13 +327,19 @@ export function checkRows(raw) {
   // Phase 4D.2.2: years that are part of a degree-or-experience requirement are said once, on the
   // "Education or experience" row; no separate Experience row contradicts it.
   if (experience && experience.covered_by_alternative !== true) {
+    const sentence = text(experience.text);
+    // Phase 3G.2: also stated years that could not be compared at all.
+    const needsConfirmation = experience.needs_confirmation === true || (experience.status === "unknown" && experience.min_years != null);
+    // Phase 4D FINAL: "needs confirmation" is said once - by the tag, which then reads "Related experience — needs
+    // confirmation"; the sentence goes on without repeating it.
+    const related = needsConfirmation && sentence.startsWith(RELATED_EXPERIENCE_TEXT);
     rows.push({
       key: "experience",
       name: "Experience",
       status: experience.status,
-      text: text(experience.text),
-      // Phase 3G.2: also stated years that could not be compared at all.
-      needsConfirmation: experience.needs_confirmation === true || (experience.status === "unknown" && experience.min_years != null),
+      text: related ? sentence.slice(RELATED_EXPERIENCE_TEXT.length).trim() || sentence : sentence,
+      needsConfirmation,
+      confirmText: related ? RELATED_EXPERIENCE_TEXT.replace(/\.$/, "") : EXPERIENCE_CONFIRM_TEXT,
       durations: experienceDurations(experience.durations),
     });
   }

@@ -231,7 +231,7 @@ function LocalMatch({ job, onOpenProfile }) {
                 <dd>
                   {row.needsConfirmation && (
                     <span className="outcome-pill tone-info lm-confirm">
-                      <Info size={12} aria-hidden="true" /> {EXPERIENCE_CONFIRM_TEXT}
+                      <Info size={12} aria-hidden="true" /> {row.confirmText || EXPERIENCE_CONFIRM_TEXT}
                     </span>
                   )}
                   {row.text}

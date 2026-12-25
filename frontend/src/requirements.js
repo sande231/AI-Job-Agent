@@ -374,6 +374,8 @@ function educationRow(education, add) {
   if (education.required === "or_equivalent_experience") details.push("or equivalent experience");
   if (education.required === "alternative") details.push("or another option under “Either / or”");
   if (education.required === "unclear") details.push("the degree-or-experience wording is unclear (see “Either / or”)");
+  // Phase 4D FINAL (B): a degree the posting asks for that this app could not read; the posting's words are quoted.
+  if (education.required === "unresolved") details.push("a degree is named, but this app could not read it; it needs confirmation from the employer");
   if (isNumber(education.min_gpa)) details.push(`minimum GPA ${education.min_gpa}`);
   if (education.returning_student === true) details.push("must be returning to school");
   const head = name ? `${name}${majors.length ? ` in ${joinWords(majors)}` : ""}` : "";
