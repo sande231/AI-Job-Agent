@@ -1,0 +1,4083 @@
+{
+ "labels_version": "4d24.1",
+ "split": "heldout",
+ "policy": "ground_truth/phase4d24_qualification_policy.md",
+ "cases": [
+  {
+   "id": "QW001",
+   "area": "heldout",
+   "title": "Sonographer",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nApplicants need an associate degree in Diagnostic Medical Sonography, or two years doing ultrasound scanning.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "diagnostic medical sonography"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame01"
+   ]
+  },
+  {
+   "id": "QW002",
+   "area": "heldout",
+   "title": "Water Treatment Operator",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nApplicants need an associate degree in Water Resources, or 3 years doing water treatment.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "water resources"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame01"
+   ]
+  },
+  {
+   "id": "QW003",
+   "area": "heldout",
+   "title": "Translator",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nApplicants need a bachelor's degree in Translation Studies, or three years doing translation.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "translation studies"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame01"
+   ]
+  },
+  {
+   "id": "QW004",
+   "area": "heldout",
+   "title": "Optician",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nApplicants need an associate degree in Opticianry, or 2 years doing eyewear fitting.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "opticianry"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame01"
+   ]
+  },
+  {
+   "id": "QW005",
+   "area": "heldout",
+   "title": "Industrial Designer",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nA bachelor's degree in Industrial Design is our standard; 4 years of product design experience is an accepted alternative.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "industrial design"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame02"
+   ]
+  },
+  {
+   "id": "QW006",
+   "area": "heldout",
+   "title": "Loan Processor",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nA bachelor's degree in Finance is our standard; three years of mortgage processing experience is an accepted alternative.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "finance"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame02"
+   ]
+  },
+  {
+   "id": "QW007",
+   "area": "heldout",
+   "title": "Instructional Designer",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nA master's degree in Instructional Technology is our standard; 4 years of instructional design experience is an accepted alternative.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "instructional technology"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame02"
+   ]
+  },
+  {
+   "id": "QW008",
+   "area": "heldout",
+   "title": "Wildlife Technician",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nA bachelor's degree in Wildlife Biology is our standard; three years of wildlife surveys experience is an accepted alternative.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "wildlife biology"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame02"
+   ]
+  },
+  {
+   "id": "QW009",
+   "area": "heldout",
+   "title": "CNC Machinist",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nMinimum: an associate degree in Machine Tool Technology OR four years of CNC machining experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "machine tool technology"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame03"
+   ]
+  },
+  {
+   "id": "QW010",
+   "area": "heldout",
+   "title": "Grants Manager",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nMinimum: a master's degree in Public Administration OR 5 years of grants administration experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "public administration"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame03"
+   ]
+  },
+  {
+   "id": "QW011",
+   "area": "heldout",
+   "title": "Paramedic",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nMinimum: an associate degree in Emergency Medical Services OR three years of emergency medical response experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "emergency medical services"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame03"
+   ]
+  },
+  {
+   "id": "QW012",
+   "area": "heldout",
+   "title": "Speech Therapy Assistant",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nMinimum: a bachelor's degree in Communication Disorders OR 2 years of speech therapy experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "communication disorders"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame03"
+   ]
+  },
+  {
+   "id": "QW013",
+   "area": "heldout",
+   "title": "Energy Auditor",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nLacking a bachelor's degree? 3 years of energy auditing experience qualifies you as well.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "frame04"
+   ]
+  },
+  {
+   "id": "QW014",
+   "area": "heldout",
+   "title": "Sonographer",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nLacking an associate degree? Two years of ultrasound scanning experience qualifies you as well.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "frame04"
+   ]
+  },
+  {
+   "id": "QW015",
+   "area": "heldout",
+   "title": "Actuarial Analyst",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nLacking a bachelor's degree? 3 years of actuarial modeling experience qualifies you as well.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "frame04"
+   ]
+  },
+  {
+   "id": "QW016",
+   "area": "heldout",
+   "title": "Translator",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nLacking a bachelor's degree? Three years of translation experience qualifies you as well.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "frame04"
+   ]
+  },
+  {
+   "id": "QW017",
+   "area": "heldout",
+   "title": "Pastry Chef",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nThree years of hands-on pastry production may be offered in place of an associate degree in Baking and Pastry Arts.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "baking and pastry arts"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame05"
+   ]
+  },
+  {
+   "id": "QW018",
+   "area": "heldout",
+   "title": "Industrial Designer",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\n4 years of hands-on product design may be offered in place of a bachelor's degree in Industrial Design.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "industrial design"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame05"
+   ]
+  },
+  {
+   "id": "QW019",
+   "area": "heldout",
+   "title": "Medical Coder",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nTwo years of hands-on medical coding may be offered in place of an associate degree in Health Information Technology.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "health information technology"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame05"
+   ]
+  },
+  {
+   "id": "QW020",
+   "area": "heldout",
+   "title": "Instructional Designer",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\n4 years of hands-on instructional design may be offered in place of a master's degree in Instructional Technology.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "instructional technology"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame05"
+   ]
+  },
+  {
+   "id": "QW021",
+   "area": "heldout",
+   "title": "Occupational Therapy Aide",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nYou'll need one of the following: an associate degree in Occupational Therapy; or 2 years of rehabilitation therapy experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "occupational therapy"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame06"
+   ]
+  },
+  {
+   "id": "QW022",
+   "area": "heldout",
+   "title": "CNC Machinist",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nYou'll need one of the following: an associate degree in Machine Tool Technology; or four years of CNC machining experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "machine tool technology"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame06"
+   ]
+  },
+  {
+   "id": "QW023",
+   "area": "heldout",
+   "title": "Event Planner",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nYou'll need one of the following: a bachelor's degree in Event Management; or 3 years of event planning experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "event management"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame06"
+   ]
+  },
+  {
+   "id": "QW024",
+   "area": "heldout",
+   "title": "Paramedic",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nYou'll need one of the following: an associate degree in Emergency Medical Services; or three years of emergency medical response experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "emergency medical services"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame06"
+   ]
+  },
+  {
+   "id": "QW025",
+   "area": "heldout",
+   "title": "Forester",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nA bachelor's degree in Forestry, unless you have four years of timber cruising experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "forestry"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame07"
+   ]
+  },
+  {
+   "id": "QW026",
+   "area": "heldout",
+   "title": "Energy Auditor",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nA bachelor's degree in Environmental Engineering, unless you have 3 years of energy auditing experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "environmental engineering"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame07"
+   ]
+  },
+  {
+   "id": "QW027",
+   "area": "heldout",
+   "title": "Probation Officer",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nA bachelor's degree in Criminology, unless you have four years of probation casework experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "criminology"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame07"
+   ]
+  },
+  {
+   "id": "QW028",
+   "area": "heldout",
+   "title": "Actuarial Analyst",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nA bachelor's degree in Actuarial Science, unless you have 3 years of actuarial modeling experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "actuarial science"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame07"
+   ]
+  },
+  {
+   "id": "QW029",
+   "area": "heldout",
+   "title": "Land Surveyor",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nThose without a bachelor's degree should have 4 years of land surveying experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "frame08"
+   ]
+  },
+  {
+   "id": "QW030",
+   "area": "heldout",
+   "title": "Pastry Chef",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nThose without an associate degree should have three years of pastry production experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "frame08"
+   ]
+  },
+  {
+   "id": "QW031",
+   "area": "heldout",
+   "title": "Broadcast Technician",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nThose without an associate degree should have 3 years of broadcast engineering experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "frame08"
+   ]
+  },
+  {
+   "id": "QW032",
+   "area": "heldout",
+   "title": "Medical Coder",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nThose without an associate degree should have two years of medical coding experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "frame08"
+   ]
+  },
+  {
+   "id": "QW033",
+   "area": "heldout",
+   "title": "Water Treatment Operator",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nAn associate degree in Water Resources (applicants with three years of water treatment experience may apply instead).\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "water resources"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame09"
+   ]
+  },
+  {
+   "id": "QW034",
+   "area": "heldout",
+   "title": "Occupational Therapy Aide",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nAn associate degree in Occupational Therapy (applicants with 2 years of rehabilitation therapy experience may apply instead).\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "occupational therapy"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame09"
+   ]
+  },
+  {
+   "id": "QW035",
+   "area": "heldout",
+   "title": "Optician",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nAn associate degree in Opticianry (applicants with two years of eyewear fitting experience may apply instead).\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "opticianry"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame09"
+   ]
+  },
+  {
+   "id": "QW036",
+   "area": "heldout",
+   "title": "Event Planner",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nA bachelor's degree in Event Management (applicants with 3 years of event planning experience may apply instead).\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "event management"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame09"
+   ]
+  },
+  {
+   "id": "QW037",
+   "area": "heldout",
+   "title": "Loan Processor",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nRequired: a bachelor's degree in Finance, or alternatively 3 years of mortgage processing experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "finance"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame10"
+   ]
+  },
+  {
+   "id": "QW038",
+   "area": "heldout",
+   "title": "Forester",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nRequired: a bachelor's degree in Forestry, or alternatively four years of timber cruising experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "forestry"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame10"
+   ]
+  },
+  {
+   "id": "QW039",
+   "area": "heldout",
+   "title": "Wildlife Technician",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nRequired: a bachelor's degree in Wildlife Biology, or alternatively 3 years of wildlife surveys experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "wildlife biology"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame10"
+   ]
+  },
+  {
+   "id": "QW040",
+   "area": "heldout",
+   "title": "Probation Officer",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nRequired: a bachelor's degree in Criminology, or alternatively four years of probation casework experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "criminology"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame10"
+   ]
+  },
+  {
+   "id": "QW041",
+   "area": "heldout",
+   "title": "Grants Manager",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nThe master's degree requirement is waived for applicants who bring five years of grants administration experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame11"
+   ]
+  },
+  {
+   "id": "QW042",
+   "area": "heldout",
+   "title": "Land Surveyor",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nThe bachelor's degree requirement is waived for applicants who bring 4 years of land surveying experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame11"
+   ]
+  },
+  {
+   "id": "QW043",
+   "area": "heldout",
+   "title": "Speech Therapy Assistant",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nThe bachelor's degree requirement is waived for applicants who bring two years of speech therapy experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame11"
+   ]
+  },
+  {
+   "id": "QW044",
+   "area": "heldout",
+   "title": "Broadcast Technician",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nThe associate degree requirement is waived for applicants who bring 3 years of broadcast engineering experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame11"
+   ]
+  },
+  {
+   "id": "QW045",
+   "area": "heldout",
+   "title": "Sonographer",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nAn associate degree in Diagnostic Medical Sonography or 2+ years of ultrasound scanning experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "diagnostic medical sonography"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame12"
+   ]
+  },
+  {
+   "id": "QW046",
+   "area": "heldout",
+   "title": "Water Treatment Operator",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nAn associate degree in Water Resources or three+ years of water treatment experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "water resources"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame12"
+   ]
+  },
+  {
+   "id": "QW047",
+   "area": "heldout",
+   "title": "Translator",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nA bachelor's degree in Translation Studies or 3+ years of translation experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "translation studies"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame12"
+   ]
+  },
+  {
+   "id": "QW048",
+   "area": "heldout",
+   "title": "Optician",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nAn associate degree in Opticianry or two+ years of eyewear fitting experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "opticianry"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame12"
+   ]
+  },
+  {
+   "id": "QW049",
+   "area": "heldout",
+   "title": "Industrial Designer",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nGraduates of an Industrial Design bachelor's program, or professionals with four years of product design experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "industrial design"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame13"
+   ]
+  },
+  {
+   "id": "QW050",
+   "area": "heldout",
+   "title": "Loan Processor",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nGraduates of a Finance bachelor's program, or professionals with 3 years of mortgage processing experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "finance"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame13"
+   ]
+  },
+  {
+   "id": "QW051",
+   "area": "heldout",
+   "title": "Instructional Designer",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nGraduates of an Instructional Technology master's program, or professionals with four years of instructional design experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "instructional technology"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame13"
+   ]
+  },
+  {
+   "id": "QW052",
+   "area": "heldout",
+   "title": "Wildlife Technician",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nGraduates of a Wildlife Biology bachelor's program, or professionals with 3 years of wildlife surveys experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "wildlife biology"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame13"
+   ]
+  },
+  {
+   "id": "QW053",
+   "area": "heldout",
+   "title": "CNC Machinist",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nAn associate degree in Machine Tool Technology; 4 years of CNC machining experience will be accepted as equivalent.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "machine tool technology"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame14"
+   ]
+  },
+  {
+   "id": "QW054",
+   "area": "heldout",
+   "title": "Grants Manager",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nA master's degree in Public Administration; five years of grants administration experience will be accepted as equivalent.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "public administration"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame14"
+   ]
+  },
+  {
+   "id": "QW055",
+   "area": "heldout",
+   "title": "Paramedic",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nAn associate degree in Emergency Medical Services; 3 years of emergency medical response experience will be accepted as equivalent.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "emergency medical services"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame14"
+   ]
+  },
+  {
+   "id": "QW056",
+   "area": "heldout",
+   "title": "Speech Therapy Assistant",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nA bachelor's degree in Communication Disorders; two years of speech therapy experience will be accepted as equivalent.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "communication disorders"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame14"
+   ]
+  },
+  {
+   "id": "QW057",
+   "area": "heldout",
+   "title": "Energy Auditor",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nYou must have finished a bachelor's degree in Environmental Engineering, or have three years of energy auditing behind you.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "environmental engineering"
+    ],
+    "completed": true,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame15"
+   ]
+  },
+  {
+   "id": "QW058",
+   "area": "heldout",
+   "title": "Sonographer",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nYou must have finished an associate degree in Diagnostic Medical Sonography, or have 2 years of ultrasound scanning behind you.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "diagnostic medical sonography"
+    ],
+    "completed": true,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame15"
+   ]
+  },
+  {
+   "id": "QW059",
+   "area": "heldout",
+   "title": "Actuarial Analyst",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nYou must have finished a bachelor's degree in Actuarial Science, or have three years of actuarial modeling behind you.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "actuarial science"
+    ],
+    "completed": true,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame15"
+   ]
+  },
+  {
+   "id": "QW060",
+   "area": "heldout",
+   "title": "Translator",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nYou must have finished a bachelor's degree in Translation Studies, or have 3 years of translation behind you.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "translation studies"
+    ],
+    "completed": true,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "frame15"
+   ]
+  },
+  {
+   "id": "QW061",
+   "area": "heldout",
+   "title": "Title Examiner",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nWithout a degree, you'd need five years of title search experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "conditional",
+    "without"
+   ]
+  },
+  {
+   "id": "QW062",
+   "area": "heldout",
+   "title": "Fire Inspector",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nShort of a degree? Then four years of fire prevention work is the bar.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "alternative",
+    "question"
+   ]
+  },
+  {
+   "id": "QW063",
+   "area": "heldout",
+   "title": "Claims Processor",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nAn equivalent blend of schooling and work history may substitute for the bachelor's degree.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "experience": "combination"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "blend",
+    "combination"
+   ]
+  },
+  {
+   "id": "QW064",
+   "area": "heldout",
+   "title": "Benefits Analyst",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nFive years of benefits work, or any equivalent combination of training and experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "years": 5
+      }
+     ],
+     [
+      {
+       "experience": "combination"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "combination",
+    "years_alternative"
+   ]
+  },
+  {
+   "id": "QW065",
+   "area": "heldout",
+   "title": "Gallery Registrar",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nThe associate degree may be waived for applicants with substantial relevant experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "experience": "equivalent"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "equivalent",
+    "waiver"
+   ]
+  },
+  {
+   "id": "QW066",
+   "area": "heldout",
+   "title": "Lineworker",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nApplicants with six years of line work are exempt from the associate degree requirement.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 6
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "exempt",
+    "waiver"
+   ]
+  },
+  {
+   "id": "QW067",
+   "area": "heldout",
+   "title": "Rail Conductor",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nA degree in Transportation Management, or alternatively two years as a freight conductor.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "transportation management"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "alternatively"
+   ]
+  },
+  {
+   "id": "QW068",
+   "area": "heldout",
+   "title": "Greenhouse Grower",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nAn associate degree in Horticultural Science - otherwise three years of greenhouse growing.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "horticultural science"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "dash",
+    "otherwise"
+   ]
+  },
+  {
+   "id": "QW069",
+   "area": "heldout",
+   "title": "Database Administrator",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nBachelor's in Information Systems, or six years administering production databases.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 6
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "information systems"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative"
+   ]
+  },
+  {
+   "id": "QW070",
+   "area": "heldout",
+   "title": "Contracts Administrator",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nA paralegal associate degree or, if you prefer, four years of contract administration.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative"
+   ]
+  },
+  {
+   "id": "QW071",
+   "area": "heldout",
+   "title": "Freight Broker",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nThree years of freight brokerage experience would strengthen your application.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 3,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "QW072",
+   "area": "heldout",
+   "title": "Lab Chemist",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nWe would appreciate four years of analytical chemistry experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 4,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "QW073",
+   "area": "heldout",
+   "title": "Store Manager",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nRetail leadership of five years is a plus.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 5,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "QW074",
+   "area": "heldout",
+   "title": "Sous Chef",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nTwo years running a line is advantageous.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 2,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "QW075",
+   "area": "heldout",
+   "title": "QA Engineer",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nPeople who have done three years of test automation have an advantage.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 3,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "QW076",
+   "area": "heldout",
+   "title": "Translator II",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nIdeally, you'll bring six years of legal translation.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 6,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "QW077",
+   "area": "heldout",
+   "title": "Surveying Aide",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nTwo years of survey crew work is welcome.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 2,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "QW078",
+   "area": "heldout",
+   "title": "Locksmith",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nFour years at a lock shop would be a strong plus.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 4,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "QW079",
+   "area": "heldout",
+   "title": "Copywriter",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nThree years of agency copywriting is preferred but not essential.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 3,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "QW080",
+   "area": "heldout",
+   "title": "Optometric Technician",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nA couple of us would love to see two years in an optometry practice.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 2,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "preferred"
+   ]
+  },
+  {
+   "id": "QW081",
+   "area": "heldout",
+   "title": "Water Plant Operator",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nCandidates must show three years of water plant operations.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "required"
+   ]
+  },
+  {
+   "id": "QW082",
+   "area": "heldout",
+   "title": "Machinist Lead",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nEssential criteria\n- Five years of CNC programming\n- Blueprint reading\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 5,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "required",
+    "section"
+   ]
+  },
+  {
+   "id": "QW083",
+   "area": "heldout",
+   "title": "Paramedic Supervisor",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nA minimum of four years of field paramedic work is required.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 4,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "required"
+   ]
+  },
+  {
+   "id": "QW084",
+   "area": "heldout",
+   "title": "Forestry Technician",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nApplicants require two years of forestry fieldwork.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "required"
+   ]
+  },
+  {
+   "id": "QW085",
+   "area": "heldout",
+   "title": "Translator Lead",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nThe position calls for at least six years of translation work.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 6,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "required"
+   ]
+  },
+  {
+   "id": "QW086",
+   "area": "heldout",
+   "title": "Bakery Lead",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nExperience required: three years in a commercial bakery.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "required"
+   ]
+  },
+  {
+   "id": "QW087",
+   "area": "heldout",
+   "title": "Probation Supervisor",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nMust have completed five years as a probation officer.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 5,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "required"
+   ]
+  },
+  {
+   "id": "QW088",
+   "area": "heldout",
+   "title": "Coding Auditor",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nWe need someone with four years of coding audits under their belt.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 4,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "required"
+   ]
+  },
+  {
+   "id": "QW089",
+   "area": "heldout",
+   "title": "Energy Analyst",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nNo fewer than three years of building energy analysis.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "required"
+   ]
+  },
+  {
+   "id": "QW090",
+   "area": "heldout",
+   "title": "Grants Officer",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nApplicants are required to have two years of grants experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "required"
+   ]
+  },
+  {
+   "id": "QW091",
+   "area": "heldout",
+   "title": "Event Lead",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nThis post demands four years of event production.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 4,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "required"
+   ]
+  },
+  {
+   "id": "QW092",
+   "area": "heldout",
+   "title": "Broadcast Engineer",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nYou should bring at least three years of broadcast systems work.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "required"
+   ]
+  },
+  {
+   "id": "QW093",
+   "area": "heldout",
+   "title": "Merchandise Planner",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nSomeone with roughly four years in merchandise planning would fit this team.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": 4,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "unconfirmed"
+   ]
+  },
+  {
+   "id": "QW094",
+   "area": "heldout",
+   "title": "Fundraising Associate",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nThis seat typically goes to people with about three years in fundraising.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": 3,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "unconfirmed"
+   ]
+  },
+  {
+   "id": "QW095",
+   "area": "heldout",
+   "title": "Studio Manager",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nThe role tends to suit a person with five years in studio operations.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": 5,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "unconfirmed"
+   ]
+  },
+  {
+   "id": "QW096",
+   "area": "heldout",
+   "title": "Kitchen Helper",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nPrior kitchen jobs aren't needed.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "optional"
+   ]
+  },
+  {
+   "id": "QW097",
+   "area": "heldout",
+   "title": "Stock Associate",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nWe don't require warehouse experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "optional"
+   ]
+  },
+  {
+   "id": "QW098",
+   "area": "heldout",
+   "title": "Tour Guide",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nGuiding experience: not required.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "optional"
+   ]
+  },
+  {
+   "id": "QW099",
+   "area": "heldout",
+   "title": "Recycling Sorter",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nFirst job? Welcome aboard - no experience necessary.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "optional"
+   ]
+  },
+  {
+   "id": "QW100",
+   "area": "heldout",
+   "title": "Lifeguard Trainee",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nExperience isn't a must for this role.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "optional"
+   ]
+  },
+  {
+   "id": "QW101",
+   "area": "heldout",
+   "title": "Mail Carrier Assistant",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nYou can start with zero experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "optional"
+   ]
+  },
+  {
+   "id": "QW102",
+   "area": "heldout",
+   "title": "Junior Forester",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nOur foresters have managed these woodlands for 40 years.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "ownership"
+   ]
+  },
+  {
+   "id": "QW103",
+   "area": "heldout",
+   "title": "Paramedic Trainee",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nYour preceptors average 12 years on the ambulance.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "ownership"
+   ]
+  },
+  {
+   "id": "QW104",
+   "area": "heldout",
+   "title": "Bakery Clerk",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nThe bakery has been family run for 90 years.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "ownership"
+   ]
+  },
+  {
+   "id": "QW105",
+   "area": "heldout",
+   "title": "Assistant Surveyor",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nOur survey chiefs each bring 18 years of fieldwork.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "ownership"
+   ]
+  },
+  {
+   "id": "QW106",
+   "area": "heldout",
+   "title": "Translation Intern",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nLinguists on our team have translated for 25 years.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "ownership"
+   ]
+  },
+  {
+   "id": "QW107",
+   "area": "heldout",
+   "title": "Lab Helper",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nThe lab has run assays for 30 years. One year of lab experience is required.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 1,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "ownership",
+    "required"
+   ]
+  },
+  {
+   "id": "QW108",
+   "area": "heldout",
+   "title": "Sonography Lead",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nAn associate degree in Diagnostic Medical Sonography and three years of scanning.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "diagnostic medical sonography"
+    ],
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QW109",
+   "area": "heldout",
+   "title": "Actuary",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nA bachelor's degree in Actuarial Science together with four years of pricing work.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 4,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "actuarial science"
+    ],
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QW110",
+   "area": "heldout",
+   "title": "Senior Machinist",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nAssociate degree in Machine Tool Technology, plus six years of shop experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 6,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "machine tool technology"
+    ],
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QW111",
+   "area": "heldout",
+   "title": "Program Officer",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nA master's degree in Public Administration combined with three years of program work.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "public administration"
+    ],
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QW112",
+   "area": "heldout",
+   "title": "Lead Optician",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nAn associate degree in Opticianry, coupled with two years of dispensing.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "opticianry"
+    ],
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QW113",
+   "area": "heldout",
+   "title": "Survey Party Chief",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nBachelor's degree in Geomatics and a minimum of five years of field surveying.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 5,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "geomatics"
+    ],
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QW114",
+   "area": "heldout",
+   "title": "Energy Engineer",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nA bachelor's degree in Environmental Engineering; in addition, three years of audits.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "environmental engineering"
+    ],
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QW115",
+   "area": "heldout",
+   "title": "Coding Supervisor",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nHealth Information Technology associate degree with four years of medical coding.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 4,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "health information technology"
+    ],
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QW116",
+   "area": "heldout",
+   "title": "Design Manager",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nIndustrial Design degree, and seven years of product design experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 7,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "industrial design"
+    ],
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QW117",
+   "area": "heldout",
+   "title": "Senior Translator",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nTranslation Studies degree as well as five years translating contracts.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 5,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "translation studies"
+    ],
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "QW118",
+   "area": "heldout",
+   "title": "Fleet Supervisor",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nFour years of fleet maintenance experience along with an associate degree or comparable experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "nested",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "experience": "equivalent"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": 4,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "equivalent",
+    "nested"
+   ]
+  },
+  {
+   "id": "QW119",
+   "area": "heldout",
+   "title": "Paramedic Captain",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nSix years of EMS work plus a bachelor's degree or two extra years of EMS leadership.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "nested",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": 6,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "nested"
+   ]
+  },
+  {
+   "id": "QW120",
+   "area": "heldout",
+   "title": "Lab Manager",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nThree years of lab supervision, and either a master's degree or three additional years of bench work.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "nested",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "nested"
+   ]
+  },
+  {
+   "id": "QW121",
+   "area": "heldout",
+   "title": "Planning Supervisor",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nFive years of event planning together with a degree in Hospitality or equivalent experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "nested",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "experience": "equivalent"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": 5,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "hospitality"
+    ],
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "equivalent",
+    "nested"
+   ]
+  },
+  {
+   "id": "QW122",
+   "area": "heldout",
+   "title": "Senior Underwriter",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nSeven years of underwriting, plus a bachelor's degree or four further years of underwriting.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "nested",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": 7,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "nested"
+   ]
+  },
+  {
+   "id": "QW123",
+   "area": "heldout",
+   "title": "Fabricator II",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nAssociate degree in Welding / three years of fabrication work.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "slash",
+    "unclear"
+   ]
+  },
+  {
+   "id": "QW124",
+   "area": "heldout",
+   "title": "Coordinator III",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nBachelor's degree / six years of related coordination experience.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "slash",
+    "unclear"
+   ]
+  },
+  {
+   "id": "QW125",
+   "area": "heldout",
+   "title": "Specialist II",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nA degree plus two years, or else four years, in the field.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "unclear"
+   ]
+  },
+  {
+   "id": "QW126",
+   "area": "heldout",
+   "title": "Associate IV",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nEducation and experience may be combined at the hiring manager's discretion.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "unclear"
+   ]
+  },
+  {
+   "id": "QW127",
+   "area": "heldout",
+   "title": "Technician III",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nAn associate degree and/or three years in the trade.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "unclear"
+   ]
+  },
+  {
+   "id": "QW128",
+   "area": "heldout",
+   "title": "Exercise Physiologist",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nKinesiology majors who have already completed their degree are invited.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "kinesiology"
+    ],
+    "completed": true,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "completed",
+    "field",
+    "majors"
+   ]
+  },
+  {
+   "id": "QW129",
+   "area": "heldout",
+   "title": "Clinical Nurse",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nGraduates of a Nursing program.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "nursing"
+    ],
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "field",
+    "graduates_of"
+   ]
+  },
+  {
+   "id": "QW130",
+   "area": "heldout",
+   "title": "Hydrogeologist",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nApplicants holding a degree in Geology or Earth Science.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "geology",
+     "earth science"
+    ],
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "field",
+    "holding"
+   ]
+  },
+  {
+   "id": "QW131",
+   "area": "heldout",
+   "title": "Health Educator",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nHolders of a Public Health degree.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "public health"
+    ],
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "field",
+    "holders"
+   ]
+  },
+  {
+   "id": "QW132",
+   "area": "heldout",
+   "title": "Software Engineer",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nBachelor's degree in CS required.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "cs"
+    ],
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "abbreviation",
+    "field"
+   ]
+  },
+  {
+   "id": "QW133",
+   "area": "heldout",
+   "title": "Interpreter",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nA degree in Linguistics is essential.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "linguistics"
+    ],
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "field"
+   ]
+  },
+  {
+   "id": "QW134",
+   "area": "heldout",
+   "title": "Economist",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nGraduates of an Economics master's program.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "economics"
+    ],
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "field",
+    "graduates_of"
+   ]
+  },
+  {
+   "id": "QW135",
+   "area": "heldout",
+   "title": "Art Teacher",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nFine Arts majors who have completed their degree.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "fine arts"
+    ],
+    "completed": true,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "completed",
+    "field",
+    "majors"
+   ]
+  },
+  {
+   "id": "QW136",
+   "area": "heldout",
+   "title": "HR Coordinator",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nA bachelor's degree in HR or Psychology.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "hr",
+     "psychology"
+    ],
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "abbreviation",
+    "field"
+   ]
+  },
+  {
+   "id": "QW137",
+   "area": "heldout",
+   "title": "Geographer",
+   "description": "Who you'd join: an employee-owned utility and services partnership in the river valley.\nA completed master's degree in Geography.\nRewards: shift differentials, tuition help and a sabbatical after five years of service with us.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "geography"
+    ],
+    "completed": true,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "completed",
+    "field"
+   ]
+  }
+ ]
+}

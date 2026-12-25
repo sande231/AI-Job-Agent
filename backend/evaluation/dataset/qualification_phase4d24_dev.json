@@ -1,0 +1,2125 @@
+{
+ "labels_version": "4d24.1",
+ "split": "dev",
+ "policy": "ground_truth/phase4d24_qualification_policy.md",
+ "cases": [
+  {
+   "id": "DP001",
+   "area": "dev",
+   "title": "Nutrition Aide",
+   "description": "About us: a member-owned services network across four districts.\nA bachelor's degree in Nutrition - or three years of dietary aide experience.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "nutrition"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "G1",
+    "alternative",
+    "dash"
+   ]
+  },
+  {
+   "id": "DP002",
+   "area": "dev",
+   "title": "Museum Educator",
+   "description": "About us: a member-owned services network across four districts.\nAn associate degree in Art History -- or two years of museum education work.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "art history"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "G1",
+    "alternative",
+    "double_dash"
+   ]
+  },
+  {
+   "id": "DP003",
+   "area": "dev",
+   "title": "Seed Analyst",
+   "description": "About us: a member-owned services network across four districts.\nA bachelor's degree in Agronomy — or five years of seed testing experience.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "agronomy"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "G1",
+    "alternative",
+    "em_dash"
+   ]
+  },
+  {
+   "id": "DP004",
+   "area": "dev",
+   "title": "Data Clerk",
+   "description": "About us: a member-owned services network across four districts.\nA degree in Information Systems; failing a degree, four years of data entry experience.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "information systems"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "G1",
+    "alternative",
+    "lead_phrase"
+   ]
+  },
+  {
+   "id": "DP005",
+   "area": "dev",
+   "title": "Grant Writer",
+   "description": "About us: a member-owned services network across four districts.\nA bachelor's degree in English, or, failing that, three years of grant writing.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "english"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "G1",
+    "alternative",
+    "lead_phrase"
+   ]
+  },
+  {
+   "id": "DP006",
+   "area": "dev",
+   "title": "Field Engineer",
+   "description": "About us: a member-owned services network across four districts.\nA bachelor's degree in Civil Engineering - or five years of field engineering - is required.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "civil engineering"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "G1",
+    "alternative",
+    "dash"
+   ]
+  },
+  {
+   "id": "DP007",
+   "area": "dev",
+   "title": "Survey Analyst",
+   "description": "About us: a member-owned services network across four districts.\nA bachelor's degree in Statistics, in addition to strong SQL skills.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "statistics"
+    ],
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "G8",
+    "field",
+    "in_addition"
+   ]
+  },
+  {
+   "id": "DP008",
+   "area": "dev",
+   "title": "Youth Worker",
+   "description": "About us: a member-owned services network across four districts.\nA degree in Social Work and, in addition, one year of youth work.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 1,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "social work"
+    ],
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "G8",
+    "cumulative",
+    "in_addition"
+   ]
+  },
+  {
+   "id": "DP009",
+   "area": "dev",
+   "title": "Fitness Coach",
+   "description": "About us: a member-owned services network across four districts.\nDegree in Exercise Science, as well as three years coaching clients.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "exercise science"
+    ],
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "G8",
+    "as_well_as",
+    "cumulative"
+   ]
+  },
+  {
+   "id": "DP010",
+   "area": "dev",
+   "title": "Records Clerk",
+   "description": "About us: a member-owned services network across four districts.\nNo degree? Three years of records management experience works too.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "G2",
+    "alternative",
+    "question"
+   ]
+  },
+  {
+   "id": "DP011",
+   "area": "dev",
+   "title": "Benefits Clerk",
+   "description": "About us: a member-owned services network across four districts.\nDon't have a degree? Then we need two years of benefits administration experience.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "G2",
+    "alternative",
+    "question"
+   ]
+  },
+  {
+   "id": "DP012",
+   "area": "dev",
+   "title": "Billing Clerk",
+   "description": "About us: a member-owned services network across four districts.\nNot degreed? Then two years of medical billing experience is enough.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "G2",
+    "alternative",
+    "question"
+   ]
+  },
+  {
+   "id": "DP013",
+   "area": "dev",
+   "title": "Teacher Assistant",
+   "description": "About us: a member-owned services network across four districts.\nIf you do not hold a degree, two years of classroom experience is required.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "G2",
+    "alternative",
+    "conditional"
+   ]
+  },
+  {
+   "id": "DP014",
+   "area": "dev",
+   "title": "Planner I",
+   "description": "About us: a member-owned services network across four districts.\nAssociate degree / three years of planning experience.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "G3",
+    "slash",
+    "unclear"
+   ]
+  },
+  {
+   "id": "DP015",
+   "area": "dev",
+   "title": "Operations Analyst",
+   "description": "About us: a member-owned services network across four districts.\nBachelor's degree / 4 years of operations experience.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "G3",
+    "slash",
+    "unclear"
+   ]
+  },
+  {
+   "id": "DP016",
+   "area": "dev",
+   "title": "Shift Supervisor",
+   "description": "About us: a member-owned services network across four districts.\nTwo years of supervisory experience plus a degree in Business or equivalent experience.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "nested",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "experience": "equivalent"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "business"
+    ],
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "G4",
+    "equivalent",
+    "nested"
+   ]
+  },
+  {
+   "id": "DP017",
+   "area": "dev",
+   "title": "Logistics Lead",
+   "description": "About us: a member-owned services network across four districts.\nFour years of logistics experience and a bachelor's degree or comparable experience.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "nested",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "experience": "equivalent"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": 4,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "G4",
+    "equivalent",
+    "nested"
+   ]
+  },
+  {
+   "id": "DP018",
+   "area": "dev",
+   "title": "Senior Analyst",
+   "description": "About us: a member-owned services network across four districts.\nFive years of analysis experience, plus a master's degree or two more years of analysis.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "nested",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": 5,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "nested"
+   ]
+  },
+  {
+   "id": "DP019",
+   "area": "dev",
+   "title": "Underwriter",
+   "description": "About us: a member-owned services network across four districts.\nThe bachelor's degree requirement can be waived for candidates with six years of underwriting experience.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 6
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "G5",
+    "alternative",
+    "waiver"
+   ]
+  },
+  {
+   "id": "DP020",
+   "area": "dev",
+   "title": "Inspector",
+   "description": "About us: a member-owned services network across four districts.\nDegree requirement waived for applicants with sufficient experience.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "experience": "equivalent"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "G5",
+    "alternative",
+    "equivalent",
+    "waiver"
+   ]
+  },
+  {
+   "id": "DP021",
+   "area": "dev",
+   "title": "Estimator",
+   "description": "About us: a member-owned services network across four districts.\nWe waive the degree requirement for anyone with four years of estimating.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "G5",
+    "alternative",
+    "waiver"
+   ]
+  },
+  {
+   "id": "DP022",
+   "area": "dev",
+   "title": "HR Assistant",
+   "description": "About us: a member-owned services network across four districts.\nBachelor's degree in Human Resources, or an equivalent combination of education and work.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "experience": "combination"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "human resources"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "G6",
+    "alternative",
+    "combination"
+   ]
+  },
+  {
+   "id": "DP023",
+   "area": "dev",
+   "title": "Program Analyst",
+   "description": "About us: a member-owned services network across four districts.\nThree years of program analysis experience, or an equivalent combination of education and experience.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "years": 3
+      }
+     ],
+     [
+      {
+       "experience": "combination"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "G6",
+    "alternative",
+    "combination",
+    "years_alternative"
+   ]
+  },
+  {
+   "id": "DP024",
+   "area": "dev",
+   "title": "Trainer",
+   "description": "About us: a member-owned services network across four districts.\nAn associate degree or an equivalent mix of schooling and experience.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "experience": "combination"
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "G6",
+    "alternative",
+    "mix"
+   ]
+  },
+  {
+   "id": "DP025",
+   "area": "dev",
+   "title": "Software Tester",
+   "description": "About us: a member-owned services network across four districts.\nGraduates of a Computer Science program are welcome to apply.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "computer science"
+    ],
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "G7",
+    "field",
+    "graduates_of"
+   ]
+  },
+  {
+   "id": "DP026",
+   "area": "dev",
+   "title": "Archivist",
+   "description": "About us: a member-owned services network across four districts.\nGraduates of an Archival Studies master's program, or archive staff with five years of experience.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "archival studies"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "G7",
+    "alternative",
+    "graduates_of"
+   ]
+  },
+  {
+   "id": "DP027",
+   "area": "dev",
+   "title": "Classroom Aide",
+   "description": "About us: a member-owned services network across four districts.\nApplicants should be graduates of an Education bachelor's program.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "education"
+    ],
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "G7",
+    "field",
+    "graduates_of"
+   ]
+  },
+  {
+   "id": "DP028",
+   "area": "dev",
+   "title": "Chemistry Teacher",
+   "description": "About us: a member-owned services network across four districts.\nWe want Chemistry majors who have completed their degree.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "chemistry"
+    ],
+    "completed": true,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "G9",
+    "completed",
+    "field",
+    "majors"
+   ]
+  },
+  {
+   "id": "DP029",
+   "area": "dev",
+   "title": "Math Tutor",
+   "description": "About us: a member-owned services network across four districts.\nMathematics majors who have finished their degree are preferred.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "mathematics"
+    ],
+    "completed": true,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "G9",
+    "completed",
+    "field",
+    "majors"
+   ]
+  },
+  {
+   "id": "DP030",
+   "area": "dev",
+   "title": "Junior Accountant",
+   "description": "About us: a member-owned services network across four districts.\nOpen to applicants holding a degree in Accounting.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "accounting"
+    ],
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "G9",
+    "field",
+    "holding"
+   ]
+  },
+  {
+   "id": "DP031",
+   "area": "dev",
+   "title": "Policy Aide",
+   "description": "About us: a member-owned services network across four districts.\nCandidates who hold a degree in Political Science.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "political science"
+    ],
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "G9",
+    "field",
+    "holding"
+   ]
+  },
+  {
+   "id": "DP032",
+   "area": "dev",
+   "title": "Analyst Trainee",
+   "description": "About us: a member-owned services network across four districts.\nHolders of an Economics degree.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "economics"
+    ],
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "G9",
+    "field",
+    "holders"
+   ]
+  },
+  {
+   "id": "DP033",
+   "area": "dev",
+   "title": "Sales Lead",
+   "description": "About us: a member-owned services network across four districts.\nWe'd be overjoyed if you brought three years of sales experience.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 3,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "F1",
+    "preferred"
+   ]
+  },
+  {
+   "id": "DP034",
+   "area": "dev",
+   "title": "Fleet Mechanic",
+   "description": "About us: a member-owned services network across four districts.\nFour years of fleet repair experience will make you stand out.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 4,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "F1",
+    "preferred"
+   ]
+  },
+  {
+   "id": "DP035",
+   "area": "dev",
+   "title": "Office Lead",
+   "description": "About us: a member-owned services network across four districts.\nRequirements:\n- 3 years of office administration\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "F1",
+    "required",
+    "section"
+   ]
+  },
+  {
+   "id": "DP036",
+   "area": "dev",
+   "title": "Retail Buyer",
+   "description": "About us: a member-owned services network across four districts.\nThe right person likely has around five years in buying.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": 5,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "F1",
+    "unconfirmed"
+   ]
+  },
+  {
+   "id": "DP037",
+   "area": "dev",
+   "title": "Cleaner",
+   "description": "About us: a member-owned services network across four districts.\nYou don't need any previous cleaning experience.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "F2",
+    "optional"
+   ]
+  },
+  {
+   "id": "DP038",
+   "area": "dev",
+   "title": "Host",
+   "description": "About us: a member-owned services network across four districts.\nHospitality experience is not a requirement.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "F2",
+    "optional"
+   ]
+  },
+  {
+   "id": "DP039",
+   "area": "dev",
+   "title": "Barista",
+   "description": "About us: a member-owned services network across four districts.\nPrior experience: not needed.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": true,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "F2",
+    "optional"
+   ]
+  },
+  {
+   "id": "DP040",
+   "area": "dev",
+   "title": "Junior Agent",
+   "description": "About us: a member-owned services network across four districts.\nOur agents average 14 years in real estate.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "F3",
+    "ownership"
+   ]
+  },
+  {
+   "id": "DP041",
+   "area": "dev",
+   "title": "Trades Apprentice",
+   "description": "About us: a member-owned services network across four districts.\nThe firm has operated for 50 years. Two years of trade experience is required.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "F3",
+    "ownership",
+    "required"
+   ]
+  },
+  {
+   "id": "DP042",
+   "area": "dev",
+   "title": "Payroll Assistant",
+   "description": "About us: a member-owned services network across four districts.\nAn associate degree in Accounting (alternatively, two years of payroll work).\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "accounting"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "F4",
+    "alternative",
+    "parenthetical"
+   ]
+  },
+  {
+   "id": "DP043",
+   "area": "dev",
+   "title": "IT Technician",
+   "description": "About us: a member-owned services network across four districts.\nA degree in IT (three years of desktop support also accepted).\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "it"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "F4",
+    "abbreviation",
+    "alternative",
+    "parenthetical"
+   ]
+  },
+  {
+   "id": "DP044",
+   "area": "dev",
+   "title": "Data Analyst",
+   "description": "About us: a member-owned services network across four districts.\nDegree holders in Statistics or candidates with four years of analytics experience.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "statistics"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "F5",
+    "alternative"
+   ]
+  },
+  {
+   "id": "DP045",
+   "area": "dev",
+   "title": "Staff Writer",
+   "description": "About us: a member-owned services network across four districts.\nA bachelor's degree in Journalism or Communications is required.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "journalism",
+     "communications"
+    ],
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "F5",
+    "field"
+   ]
+  },
+  {
+   "id": "DP046",
+   "area": "dev",
+   "title": "Controller",
+   "description": "About us: a member-owned services network across four districts.\nA degree in Finance along with five years of accounting experience.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 5,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "finance"
+    ],
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "F6",
+    "cumulative"
+   ]
+  },
+  {
+   "id": "DP047",
+   "area": "dev",
+   "title": "Network Technician",
+   "description": "About us: a member-owned services network across four districts.\nWe accept four years of networking experience in place of the degree.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "F7",
+    "alternative"
+   ]
+  },
+  {
+   "id": "DP048",
+   "area": "dev",
+   "title": "Engineer Trainee",
+   "description": "About us: a member-owned services network across four districts.\nA completed bachelor's degree in Mechanical Engineering or two years of design experience.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "mechanical engineering"
+    ],
+    "completed": true,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "F8",
+    "alternative",
+    "completed"
+   ]
+  },
+  {
+   "id": "DP049",
+   "area": "dev",
+   "title": "Nanny",
+   "description": "About us: a member-owned services network across four districts.\nAt least three years spent working in childcare is required.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "F10",
+    "required"
+   ]
+  },
+  {
+   "id": "DP050",
+   "area": "dev",
+   "title": "Dental Assistant",
+   "description": "About us: a member-owned services network across four districts.\nAn associate degree in Dental Assisting, or two years of chairside experience.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "dental assisting"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative"
+   ]
+  },
+  {
+   "id": "DP051",
+   "area": "dev",
+   "title": "Lab Analyst",
+   "description": "About us: a member-owned services network across four districts.\nA bachelor's degree in Biology, or four years of laboratory experience.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "biology"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative"
+   ]
+  },
+  {
+   "id": "DP052",
+   "area": "dev",
+   "title": "Paralegal",
+   "description": "About us: a member-owned services network across four districts.\nAn associate degree in Paralegal Studies or three years of litigation support experience.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "paralegal studies"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative"
+   ]
+  },
+  {
+   "id": "DP053",
+   "area": "dev",
+   "title": "Electrician",
+   "description": "About us: a member-owned services network across four districts.\nFive years of electrical work may substitute for the associate degree.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "substitute"
+   ]
+  },
+  {
+   "id": "DP054",
+   "area": "dev",
+   "title": "Purchasing Agent",
+   "description": "About us: a member-owned services network across four districts.\nA bachelor's degree, or six years of purchasing experience in lieu of the degree.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 6
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "in_lieu"
+   ]
+  },
+  {
+   "id": "DP055",
+   "area": "dev",
+   "title": "Recruiter",
+   "description": "About us: a member-owned services network across four districts.\nA degree in Human Resources or two years of recruiting experience.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "human resources"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative"
+   ]
+  },
+  {
+   "id": "DP056",
+   "area": "dev",
+   "title": "Medical Assistant",
+   "description": "About us: a member-owned services network across four districts.\nAn associate degree in Medical Assisting or two years of clinical medical assisting experience.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "medical assisting"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "M7",
+    "alternative"
+   ]
+  },
+  {
+   "id": "DP057",
+   "area": "dev",
+   "title": "Logistics Planner",
+   "description": "About us: a member-owned services network across four districts.\nA bachelor's degree in Supply Chain Management, or four years of logistics planning experience.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "supply chain management"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "M7",
+    "alternative"
+   ]
+  },
+  {
+   "id": "DP058",
+   "area": "dev",
+   "title": "Cybersecurity Analyst",
+   "description": "About us: a member-owned services network across four districts.\nA bachelor's degree in Cybersecurity, or three years of security operations experience.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "cybersecurity"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "M7",
+    "alternative"
+   ]
+  },
+  {
+   "id": "DP059",
+   "area": "dev",
+   "title": "Veterinary Assistant",
+   "description": "About us: a member-owned services network across four districts.\nTwo years of animal care can stand in for the associate degree in Veterinary Technology.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "veterinary technology"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "substitute"
+   ]
+  },
+  {
+   "id": "DP060",
+   "area": "dev",
+   "title": "Full-Charge Bookkeeper",
+   "description": "About us: a member-owned services network across four districts.\nEither an associate degree in Bookkeeping or 3 years of full-charge bookkeeping.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "bookkeeping"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "either"
+   ]
+  },
+  {
+   "id": "DP061",
+   "area": "dev",
+   "title": "Graphic Designer",
+   "description": "About us: a member-owned services network across four districts.\nBFA in Graphic Design, or four years of agency design work.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "graphic design"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "abbreviation",
+    "alternative"
+   ]
+  },
+  {
+   "id": "DP062",
+   "area": "dev",
+   "title": "Case Aide",
+   "description": "About us: a member-owned services network across four districts.\nA degree in Psychology; otherwise two years of case aide experience.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "psychology"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "otherwise"
+   ]
+  },
+  {
+   "id": "DP063",
+   "area": "dev",
+   "title": "Warehouse Lead",
+   "description": "About us: a member-owned services network across four districts.\nMust have three years of warehouse experience.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "required"
+   ]
+  },
+  {
+   "id": "DP064",
+   "area": "dev",
+   "title": "Clerk II",
+   "description": "About us: a member-owned services network across four districts.\nDegree and/or four years of clerical work.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "unclear"
+   ]
+  },
+  {
+   "id": "DP065",
+   "area": "dev",
+   "title": "Estimating Lead",
+   "description": "About us: a member-owned services network across four districts.\nA bachelor's degree in Construction Management plus three years of estimating.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "construction management"
+    ],
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "DP066",
+   "area": "dev",
+   "title": "Charge Nurse",
+   "description": "About us: a member-owned services network across four districts.\nBSN required, plus four years of acute care nursing.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 4,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative"
+   ]
+  },
+  {
+   "id": "DP067",
+   "area": "dev",
+   "title": "Respiratory Therapist",
+   "description": "About us: a member-owned services network across four districts.\nAn associate degree in Respiratory Therapy is required.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "respiratory therapy"
+    ],
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "field"
+   ]
+  },
+  {
+   "id": "DP068",
+   "area": "dev",
+   "title": "HVAC Technician",
+   "description": "About us: a member-owned services network across four districts.\nAssociate degree in HVAC required.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "hvac"
+    ],
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "abbreviation",
+    "field"
+   ]
+  },
+  {
+   "id": "DP069",
+   "area": "dev",
+   "title": "GIS Analyst",
+   "description": "About us: a member-owned services network across four districts.\nBachelor's degree in GIS or Geography.\nBenefits: dental cover, a learning budget and flexible Fridays.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "gis",
+     "geography"
+    ],
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "abbreviation",
+    "field"
+   ]
+  }
+ ]
+}
