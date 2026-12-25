@@ -1,0 +1,1032 @@
+{
+ "labels_version": "4d24.1",
+ "split": "challenge",
+ "policy": "ground_truth/phase4d24_qualification_policy.md",
+ "cases": [
+  {
+   "id": "XC001",
+   "area": "challenge",
+   "title": "Dental Lab Technician",
+   "description": "About the team: a cooperative of workshops and field crews serving four counties.\nWhat you bring:\n- Associate degree in Dental Laboratory Technology. No degree? Five years of crown fabrication experience instead.\nPerks: a four-day week in winter and a yearly tool allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "dental laboratory technology"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "A",
+    "question"
+   ]
+  },
+  {
+   "id": "XC002",
+   "area": "challenge",
+   "title": "Museum Registrar",
+   "description": "About the team: a cooperative of workshops and field crews serving four counties.\nWhat you bring:\n- A master's degree in Museum Studies is needed. The degree can be waived for applicants with six years of collections management experience.\nPerks: a four-day week in winter and a yearly tool allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      }
+     ],
+     [
+      {
+       "years": 6
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "museum studies"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "A",
+    "waiver"
+   ]
+  },
+  {
+   "id": "XC003",
+   "area": "challenge",
+   "title": "Court Reporter",
+   "description": "About the team: a cooperative of workshops and field crews serving four counties.\nWhat you bring:\n- Associate degree in Court Reporting. Lacking that degree, four years of stenography work also qualifies.\nPerks: a four-day week in winter and a yearly tool allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "court reporting"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "A",
+    "lacking"
+   ]
+  },
+  {
+   "id": "XC004",
+   "area": "challenge",
+   "title": "Sign Language Interpreter",
+   "description": "About the team: a cooperative of workshops and field crews serving four counties.\nWhat you bring:\n- Bachelor's degree in Interpreting. If you have no degree, then seven years of ASL interpreting experience.\nPerks: a four-day week in winter and a yearly tool allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 7
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "interpreting"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "A",
+    "if_no_degree"
+   ]
+  },
+  {
+   "id": "XC005",
+   "area": "challenge",
+   "title": "Golf Course Superintendent",
+   "description": "About the team: a cooperative of workshops and field crews serving four counties.\nWhat you bring:\n- A bachelor's degree in Turfgrass Science. We can set this aside for applicants with five years of greenkeeping experience.\nPerks: a four-day week in winter and a yearly tool allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "turfgrass science"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "A",
+    "set_aside"
+   ]
+  },
+  {
+   "id": "XC006",
+   "area": "challenge",
+   "title": "Locomotive Engineer",
+   "description": "About the team: a cooperative of workshops and field crews serving four counties.\nAn associate degree in Rail Operations. No degree? Then six years of freight train experience.\nPerks: a four-day week in winter and a yearly tool allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 6
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "rail operations"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "A",
+    "question"
+   ]
+  },
+  {
+   "id": "XC007",
+   "area": "challenge",
+   "title": "Brewery Technician",
+   "description": "About the team: a cooperative of workshops and field crews serving four counties.\nWhat you bring:\n- Fermentation Science degree and two years of brewhouse experience.\nPerks: a four-day week in winter and a yearly tool allowance.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "fermentation science"
+    ],
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "B",
+    "no_article"
+   ]
+  },
+  {
+   "id": "XC008",
+   "area": "challenge",
+   "title": "Arborist",
+   "description": "About the team: a cooperative of workshops and field crews serving four counties.\nWhat you bring:\n- Urban Forestry degree, plus three years of tree climbing experience.\nPerks: a four-day week in winter and a yearly tool allowance.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "urban forestry"
+    ],
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "B",
+    "no_article"
+   ]
+  },
+  {
+   "id": "XC009",
+   "area": "challenge",
+   "title": "Bookbinder",
+   "description": "About the team: a cooperative of workshops and field crews serving four counties.\nWhat you bring:\n- Book Arts degree required.\nPerks: a four-day week in winter and a yearly tool allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "book arts"
+    ],
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "B",
+    "degree_only",
+    "no_article"
+   ]
+  },
+  {
+   "id": "XC010",
+   "area": "challenge",
+   "title": "Perfusionist",
+   "description": "About the team: a cooperative of workshops and field crews serving four counties.\nWhat you bring:\n- Degree: Perfusion Science (four-year).\nPerks: a four-day week in winter and a yearly tool allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "perfusion science"
+    ],
+    "completed": false,
+    "targeted": null,
+    "conditional": false
+   },
+   "kinds": [
+    "B",
+    "label"
+   ]
+  },
+  {
+   "id": "XC011",
+   "area": "challenge",
+   "title": "Hydrologist",
+   "description": "About the team: a cooperative of workshops and field crews serving four counties.\nWhat you bring:\n- A bachelor's degree in Hydrology is what we usually ask for; five years of stream gauging experience is treated the same way.\nPerks: a four-day week in winter and a yearly tool allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "hydrology"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "D",
+    "copula"
+   ]
+  },
+  {
+   "id": "XC012",
+   "area": "challenge",
+   "title": "Piano Technician",
+   "description": "About the team: a cooperative of workshops and field crews serving four counties.\nWhat you bring:\n- Applicants who have eight years of piano tuning behind them do not need the associate degree in Piano Technology.\nPerks: a four-day week in winter and a yearly tool allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 8
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "piano technology"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "D",
+    "do_not_need"
+   ]
+  },
+  {
+   "id": "XC013",
+   "area": "challenge",
+   "title": "Tour Guide",
+   "description": "About the team: a cooperative of workshops and field crews serving four counties.\nWhat you bring:\n- Never finished a degree? Then three years of tour guiding experience will count.\nPerks: a four-day week in winter and a yearly tool allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "any"
+      }
+     ],
+     [
+      {
+       "years": 3
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": true
+   },
+   "kinds": [
+    "D",
+    "question"
+   ]
+  },
+  {
+   "id": "XC014",
+   "area": "challenge",
+   "title": "Cartographer",
+   "description": "About the team: a cooperative of workshops and field crews serving four counties.\nWhat you bring:\n- Bachelor's degree in Geography is the usual route, though four years of map production work is also a route in.\nPerks: a four-day week in winter and a yearly tool allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "bachelor"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "geography"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "D",
+    "copula"
+   ]
+  },
+  {
+   "id": "XC015",
+   "area": "challenge",
+   "title": "Farrier",
+   "description": "About the team: a cooperative of workshops and field crews serving four counties.\nWhat you bring:\n- A certificate or associate degree in Farrier Science counts, and so do five years of hoof care experience.\nPerks: a four-day week in winter and a yearly tool allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "farrier science"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "D",
+    "so_do"
+   ]
+  },
+  {
+   "id": "XC016",
+   "area": "challenge",
+   "title": "Audiology Assistant",
+   "description": "About the team: a cooperative of workshops and field crews serving four counties.\nWhat you bring:\n- An associate degree in Hearing Science; two years of hearing aid fitting experience may be considered as well.\nPerks: a four-day week in winter and a yearly tool allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 2
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "hearing science"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "D",
+    "considered"
+   ]
+  },
+  {
+   "id": "XC017",
+   "area": "challenge",
+   "title": "Ship Pilot",
+   "description": "About the team: a cooperative of workshops and field crews serving four counties.\nWhat you bring:\n- Four years of harbor piloting experience would round out your profile nicely.\nPerks: a four-day week in winter and a yearly tool allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 4,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "E",
+    "descriptive"
+   ]
+  },
+  {
+   "id": "XC018",
+   "area": "challenge",
+   "title": "Tax Preparer",
+   "description": "About the team: a cooperative of workshops and field crews serving four counties.\nWhat you bring:\n- Two years of tax season work is something we notice.\nPerks: a four-day week in winter and a yearly tool allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 2,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "E",
+    "descriptive"
+   ]
+  },
+  {
+   "id": "XC019",
+   "area": "challenge",
+   "title": "Catering Manager",
+   "description": "About the team: a cooperative of workshops and field crews serving four counties.\nWhat you bring:\n- Three years of banquet experience goes a long way here.\nPerks: a four-day week in winter and a yearly tool allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 3,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "E",
+    "descriptive"
+   ]
+  },
+  {
+   "id": "XC020",
+   "area": "challenge",
+   "title": "Dispatcher",
+   "description": "About the team: a cooperative of workshops and field crews serving four counties.\nWhat you bring:\n- Experience of two years in fleet dispatch counts in your favour.\nPerks: a four-day week in winter and a yearly tool allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": 2,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "E",
+    "descriptive"
+   ]
+  },
+  {
+   "id": "XC021",
+   "area": "challenge",
+   "title": "Lab Courier",
+   "description": "About the team: a cooperative of workshops and field crews serving four counties.\nWe have seen people with one year of courier work do well in this job.\nPerks: a four-day week in winter and a yearly tool allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": 1,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "E",
+    "descriptive"
+   ]
+  },
+  {
+   "id": "XC022",
+   "area": "challenge",
+   "title": "Glazier",
+   "description": "About the team: a cooperative of workshops and field crews serving four counties.\nWhat you bring:\n- Three years of glass installation is what most of our crew started with.\nPerks: a four-day week in winter and a yearly tool allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": 3,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "E",
+    "descriptive"
+   ]
+  },
+  {
+   "id": "XC023",
+   "area": "challenge",
+   "title": "Locksmith",
+   "description": "About the team: a cooperative of workshops and field crews serving four counties.\nWhat you bring:\n- Five years of locksmithing experience.\nPerks: a four-day week in winter and a yearly tool allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 5,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "bare_item",
+    "keep"
+   ]
+  },
+  {
+   "id": "XC024",
+   "area": "challenge",
+   "title": "Stenographer",
+   "description": "About the team: a cooperative of workshops and field crews serving four counties.\nWhat you bring:\n- At least four years of court reporting experience is required.\nPerks: a four-day week in winter and a yearly tool allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 4,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "keep",
+    "obligation"
+   ]
+  },
+  {
+   "id": "XC025",
+   "area": "challenge",
+   "title": "Bindery Operator",
+   "description": "About the team: a cooperative of workshops and field crews serving four counties.\nWhat you bring:\n- Candidates must bring three years of bindery experience.\nPerks: a four-day week in winter and a yearly tool allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "keep",
+    "obligation"
+   ]
+  },
+  {
+   "id": "XC026",
+   "area": "challenge",
+   "title": "ASL Interpreter",
+   "description": "About the team: a cooperative of workshops and field crews serving four counties.\nWhat you bring:\n- Four years of sign language interpreting experience is essential.\nPerks: a four-day week in winter and a yearly tool allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 4,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "essential",
+    "keep"
+   ]
+  },
+  {
+   "id": "XC027",
+   "area": "challenge",
+   "title": "Brewer",
+   "description": "About the team: a cooperative of workshops and field crews serving four counties.\nWhat you bring:\n- Three years of brewing experience is expected.\nPerks: a four-day week in winter and a yearly tool allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "expected",
+    "keep"
+   ]
+  },
+  {
+   "id": "XC028",
+   "area": "challenge",
+   "title": "Perfusion Tech",
+   "description": "About the team: a cooperative of workshops and field crews serving four counties.\nWhat you bring:\n- A bachelor's degree in Perfusion Science and two years of clinical perfusion experience.\nPerks: a four-day week in winter and a yearly tool allowance.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 2,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "perfusion science"
+    ],
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "cumulative",
+    "keep"
+   ]
+  },
+  {
+   "id": "XC029",
+   "area": "challenge",
+   "title": "Lab Chemist",
+   "description": "About the team: a cooperative of workshops and field crews serving four counties.\nWhat you bring:\n- Bachelor's degree in Chemistry, 3+ years of lab experience.\nPerks: a four-day week in winter and a yearly tool allowance.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "chemistry"
+    ],
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "comma_list",
+    "keep"
+   ]
+  },
+  {
+   "id": "XC030",
+   "area": "challenge",
+   "title": "Credit Analyst",
+   "description": "About the team: a cooperative of workshops and field crews serving four counties.\nWhat you bring:\n- Bachelor's degree in Finance is required; 4 years of credit analysis experience is also required.\nPerks: a four-day week in winter and a yearly tool allowance.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 4,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "finance"
+    ],
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "both_required",
+    "keep"
+   ]
+  },
+  {
+   "id": "XC031",
+   "area": "challenge",
+   "title": "Surveyor",
+   "description": "About the team: a cooperative of workshops and field crews serving four counties.\nWhat you bring:\n- Bachelor's degree in Surveying. 3+ years of boundary survey experience.\nPerks: a four-day week in winter and a yearly tool allowance.",
+   "expected": {
+    "structure": "cumulative",
+    "paths": null,
+    "clear": false,
+    "required_years": 3,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "surveying"
+    ],
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "keep",
+    "two_sentences"
+   ]
+  },
+  {
+   "id": "XC032",
+   "area": "challenge",
+   "title": "Arborist Lead",
+   "description": "About the team: a cooperative of workshops and field crews serving four counties.\nWhat you bring:\n- You have five years of tree care experience and a valid driver's license.\nPerks: a four-day week in winter and a yearly tool allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 5,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "keep",
+    "you_have"
+   ]
+  },
+  {
+   "id": "XC033",
+   "area": "challenge",
+   "title": "Fleet Manager",
+   "description": "About the team: a cooperative of workshops and field crews serving four counties.\nWhat you bring:\n- Minimum of six years of fleet operations experience.\nPerks: a four-day week in winter and a yearly tool allowance.",
+   "expected": {
+    "structure": "plain",
+    "paths": null,
+    "clear": false,
+    "required_years": 6,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "keep_years",
+    "conditional": false
+   },
+   "kinds": [
+    "keep",
+    "minimum"
+   ]
+  },
+  {
+   "id": "XC034",
+   "area": "challenge",
+   "title": "Tax Associate",
+   "description": "About the team: a cooperative of workshops and field crews serving four counties.\nWhat you bring:\n- An associate degree in Accounting, or four years of tax preparation experience.\nPerks: a four-day week in winter and a yearly tool allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "associate"
+      }
+     ],
+     [
+      {
+       "years": 4
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "accounting"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "keep"
+   ]
+  },
+  {
+   "id": "XC035",
+   "area": "challenge",
+   "title": "Archivist",
+   "description": "About the team: a cooperative of workshops and field crews serving four counties.\nWhat you bring:\n- A master's degree in Archival Studies or five years of archives experience.\nPerks: a four-day week in winter and a yearly tool allowance.",
+   "expected": {
+    "structure": "alternative",
+    "paths": [
+     [
+      {
+       "degree": "master"
+      }
+     ],
+     [
+      {
+       "years": 5
+      }
+     ]
+    ],
+    "clear": true,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": [
+     "archival studies"
+    ],
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "alternative",
+    "keep"
+   ]
+  },
+  {
+   "id": "XC036",
+   "area": "challenge",
+   "title": "Unclear Coordinator",
+   "description": "About the team: a cooperative of workshops and field crews serving four counties.\nWhat you bring:\n- Degree and/or four years of program coordination experience.\nPerks: a four-day week in winter and a yearly tool allowance.",
+   "expected": {
+    "structure": "unclear",
+    "paths": null,
+    "clear": false,
+    "required_years": null,
+    "preferred_years": null,
+    "optional": null,
+    "unconfirmed_years": null,
+    "fields": null,
+    "completed": false,
+    "targeted": "no_unconditional_years",
+    "conditional": false
+   },
+   "kinds": [
+    "keep",
+    "unclear"
+   ]
+  }
+ ]
+}
