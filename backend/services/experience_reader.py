@@ -55,7 +55,7 @@ import re
 # - 4d21.2: Phase 4D.2.2. More framings of other people's and the
 #   organisation's years ("veterans with 15 years", "who average ten years",
 #   "50 years in business"); docs/PHASE4D22_QUALIFICATION_GENERALIZATION.md.
-RULES_VERSION = "4d21.3"
+RULES_VERSION = "4d21.4"
 
 LEVEL_NUMBER = {"intern": 0, "apprentice": 0, "new_grad": 1, "entry": 1, "junior": 1, "mid": 2, "senior": 3,
                 "staff": 4, "lead": 4, "manager": 5, "director": 5}

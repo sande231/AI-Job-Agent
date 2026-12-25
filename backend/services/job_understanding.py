@@ -77,7 +77,7 @@ from services.skill_catalog import skill_mentions
 #                   no-experience cue families; training alone never
 #                   waives stated years
 #                   (docs/PHASE4D22_QUALIFICATION_GENERALIZATION.md).
-RULES_VERSION = "4d21.3"
+RULES_VERSION = "4d21.4"
 
 # Longer descriptions are read up to this many characters of text; the
 # result says so ("truncated"). Real postings are far shorter.
@@ -314,15 +314,17 @@ _PREFERRED_CUE = re.compile(
 # "should you have"), a benefit to the applicant ("will stand out", "sets you apart", "gives you an edge", "a leg up",
 # "extra consideration", "an asset") or the employer's wish ("we'd be thrilled if", "we'd value", "would be nice").
 _SOFT_CUE = re.compile(
-    r"\b(?:if|should)\s+you(?:'ve|\s+have|\s+had|\s+happen to have|\s+bring|\s+possess|\s+come with|\s+came with)\b"
+    # Phase 4D.2.4 (F1, re-phrased): "if you brought", "if you offered"; "we'd be overjoyed".
+    r"\b(?:if|should)\s+you(?:'ve|\s+have|\s+had|\s+happen to have|\s+bring|\s+brought|\s+possess|\s+come with|\s+came with|"
+    r"\s+offer|\s+offered)\b"
     r"(?!\s+(?:no|not|never|any|none)\b)"
     r"|\b(?:stands?|standing)\s+out\b|\bsets? (?:you|candidates|applicants) apart\b"
     r"|\b(?:gives?|giving|get|gets) (?:you )?(?:an? )?(?:edge|head start|leg up)\b|\ba leg up\b|\bputs? you ahead\b"
     r"|\bextra consideration\b|\bprioriti[sz]ed\b|\b(?:a |an )?(?:real |great |big |huge |definite )?asset\b"
     r"|\b(?:a |an )(?:real |great |big |huge |definite |clear )?advantage\b"
     r"|\bwe(?:'d| would)\s+(?:also\s+|really\s+|particularly\s+|especially\s+)?(?:value|welcome|appreciate|like to see|"
-    r"be (?:so |really |very )?(?:thrilled|delighted|happy|glad|excited|pleased))\b"
-    r"|\b(?:we're|we are)\s+(?:so\s+|really\s+|always\s+)?(?:thrilled|delighted|happy|glad|excited|keen|pleased)\b"
+    r"be (?:so |really |very )?(?:thrilled|delighted|happy|glad|excited|pleased|overjoyed))\b"
+    r"|\b(?:we're|we are)\s+(?:so\s+|really\s+|always\s+)?(?:thrilled|delighted|happy|glad|excited|keen|pleased|overjoyed)\b"
     r"|\bwould be (?:nice|great|wonderful|ideal|lovely|helpful|welcome)\b|\bideal(?:ly)?\b|\bwouldn't hurt\b",
     re.IGNORECASE,
 )
@@ -666,9 +668,54 @@ _MAJOR_END = re.compile(
     # Phase 4D.2.3 (R6): the degree's field ends where the cumulative part starts.
     r"as well as|along with|in addition to|combined with|coupled with|together with|alongside|on top of|and also|also|"
     r"and either|and at least|and \w+ years?|candidates|applicants|people|analysts|professionals)\b"
-    r"|,?\s+or (?:equivalent|comparable)\b|,\s*or\b",
+    r"|,?\s+or (?:equivalent|comparable)\b|,\s*or\b"
+    # Phase 4D.2.4 (R11, G1, G8): a field ends at a dash between words, at ", in addition" and at "and,".
+    r"|\s+[-\u2013\u2014]{1,2}(?=\s)|[-\u2013\u2014]{2}|\u2014|,?\s+in addition\b|\s+and\s*,",
     re.IGNORECASE,
 )
+# Phase 4D.2.4 (R11): a lead or linking phrase is never a field.
+_NOT_A_FIELD = re.compile(r"^(?:failing|otherwise|also|either|in addition|additionally|alternatively|instead|if not|or)\b",
+                          re.IGNORECASE)
+# Phase 4D.2.4 (R11): fields named around the degree: "Graduates of a Computer Science (bachelor's) program",
+# "Holders of an Economics degree", "a Public Health degree", "Biology majors who have completed their degree".
+_LEVEL_WORDS_IN_FIELD = {"associate", "bachelor", "bachelors", "master", "masters", "doctorate", "doctoral", "graduate",
+                         "undergraduate", "college", "university", "advanced", "relevant", "related", "accredited",
+                         "completed", "four", "two", "technical", "professional", "post", "secondary", "postsecondary",
+                         "the", "a", "an", "any", "this", "that", "your", "their", "our", "applicable", "appropriate"}
+_PROGRAM_FIELD = re.compile(
+    r"\bgraduates?\s+of\s+(?:an?|the)\s+(?-i:(?P<field>[A-Z][\w&-]*(?:\s+(?:and\s+|of\s+|&\s+)?[A-Z][\w&-]*){0,3}))\s+"
+    r"(?:(?:bachelor'?s|master'?s|associate(?:'s)?|doctoral|undergraduate|graduate)\s+)?(?:degree\s+)?program(?:me)?s?\b",
+    re.IGNORECASE)
+_FIELD_BEFORE_DEGREE = re.compile(
+    r"(?-i:\b(?:[Aa]n?|[Tt]he)\s+(?P<field>[A-Z][\w&-]*(?:\s+(?:and\s+|of\s+|&\s+)?[A-Z][\w&-]*){0,3})\s+)(?:degree|major)\b",
+    re.IGNORECASE)
+_MAJORS_IN_CLAUSE = re.compile(r"(?-i:(?P<field>(?:[A-Z][\w&-]*\s+){1,3}))majors\b", re.IGNORECASE)
+# Phase 4D.2.4 (M8): a degree clause that names a discipline this reader may not read (a capitalised field after "in",
+# or a program or majors named): when no field is read from it, the field needs confirmation.
+_MONTHS_SEASONS = r"(?:January|February|March|April|May|June|July|August|September|October|November|December|Spring|" \
+                  r"Summer|Fall|Autumn|Winter|English-speaking|Bachelor|Master|Associate|Doctor|Graduate|Undergraduate|" \
+                  r"High|College|University|Ph\.?D|Degree|Program|United|America|Canada|Europe|Good)"
+_FIELD_SIGNAL = re.compile(r"(?-i:\bin\s+(?:an?\s+|the\s+)?(?!" + _MONTHS_SEASONS + r")[A-Z][a-z])|(?-i:\b[A-Z][a-z]+\s+majors?\b)|"
+                           r"(?-i:\b[A-Z][a-z]+\s+(?:bachelor's\s+|master's\s+|associate\s+)?program(?:me)?\b)|"
+                           r"\b(?:concentration|speciali[sz]ation|emphasis)\s+in\b")
+
+
+def _named_field(match):
+    words = match.group("field").strip()
+    first = words.split()[0].lower().rstrip("'s")
+    if first in _LEVEL_WORDS_IN_FIELD or words.lower() in _NO_FIELD:
+        return None
+    return words.lower()
+
+
+def _field_around(clause):
+    """Phase 4D.2.4 (R11): the field named around a degree rather than after "in" (None if none)."""
+    for pattern in (_PROGRAM_FIELD, _MAJORS_IN_CLAUSE, _FIELD_BEFORE_DEGREE):
+        for match in pattern.finditer(clause):
+            field = _named_field(match)
+            if field:
+                return field
+    return None
 
 
 _GENERIC_DEGREE_NOT_ASKED = re.compile(
@@ -699,6 +746,9 @@ def _majors(text):
             continue
         part = re.sub(r"^(?:a |an )", "", part)
         part = re.sub(r"\s+fields?$", "", part)
+        part = re.sub(r"[\s\-\u2013\u2014,:;]+$", "", part)  # Phase 4D.2.4 (R11): never ends in a dash or punctuation
+        if _NOT_A_FIELD.match(part):
+            continue
         if not part or part in _NO_FIELD or "related" in part or "similar" in part or "equivalent" in part or len(part.split()) > 4:
             continue
         if re.fullmatch(r"[a-z][a-z &-]*", part):
@@ -1019,7 +1069,22 @@ def _alternatives(posting):
     unclear and unresolved statements (Phase 4D.2.2, services/qualification_reader.py;
     Phase 4D.2.1 read them here with one pattern per sentence).
     """
-    return qualification_reader.read(posting, _ev, _majors, _PREFERRED_CUE)
+    groups = qualification_reader.read(posting, _ev, _majors, _PREFERRED_CUE)
+    for group in groups:
+        if group.get("unclear"):
+            continue
+        for option, detail in zip(group.get("options") or (), group.get("option_details") or ()):
+            if "degree" not in option or detail is None or detail.get("fields"):
+                continue
+            # Phase 4D.2.4 (R11): "Graduates of a Library Science master's program, or ...": the field named around the
+            # degree path; (M8) a discipline named but not read needs confirmation.
+            words = detail.get("text") or ""
+            around = _field_around(words)
+            if around:
+                detail["fields"] = [around]
+            elif _FIELD_SIGNAL.search(words):
+                detail["field_unread"] = True
+    return groups
 
 
 def _read_experience(posting, alternatives, conflicts, employment=()):
@@ -1233,7 +1298,8 @@ def _read_education(posting, alternatives):
                 level_any, match_any = qualification_reader.degree_in(clause)
                 if level_any == "any" and not _GENERIC_DEGREE_NOT_ASKED.search(clause):
                     rest = re.sub(r"^(?:an?|the|any)\s+", "", clause[match_any.start():], flags=re.IGNORECASE)
-                    if _majors(rest) or _CAPITAL_MAJORS.search(clause) or _STUDYING_FOR.search(clause):
+                    if _majors(rest) or _CAPITAL_MAJORS.search(clause) or _STUDYING_FOR.search(clause) \
+                            or _field_around(clause):  # Phase 4D.2.4 (R11)
                         found = [("any", match_any)]
             if not found:
                 continue
@@ -1302,15 +1368,24 @@ def _read_education(posting, alternatives):
         inner = re.search(r"\bin\s+", rest)
         if inner and not re.search(r"[,;]", rest[:inner.start()]):
             majors = _majors(rest[inner.start():])
+    clause_text = posting.text[clause_start:clause_end]
+    if not majors:
+        # Phase 4D.2.4 (R11): "Graduates of a Computer Science program", "Holders of an Economics degree", "Biology majors
+        # who have completed their degree".
+        around = _field_around(clause_text)
+        majors = [around] if around else []
     evidence = [_ev(posting.text, clause_start, clause_end, line, "degree")]
     if gpa:
         evidence.append(gpa[1])
     if returning:
         evidence.append(returning)
-    return {
+    result = {
         "level": level, "required": required, "status": status, "majors": majors,
         "min_gpa": gpa[0] if gpa else None, "returning_student": bool(returning), "evidence": evidence,
     }
+    if not majors and _FIELD_SIGNAL.search(clause_text):
+        result["field_unread"] = True  # Phase 4D.2.4 (M8): a discipline is named but not read; it needs confirmation
+    return result
 
 
 def _read_graduation(posting):

@@ -1,0 +1,1530 @@
+{
+ "labels_version": "4d.1",
+ "reader": "rules 4d21.4 (services/salary.py with the Phase 3C.1 posting reader)",
+ "guide": "ground_truth/phase4d_salary_label_guide.md",
+ "sets": {
+  "dev": {
+   "cases": 35,
+   "posting_cases": 30,
+   "cases_fully_correct": 31,
+   "statements": {
+    "labelled": 24,
+    "read": 27,
+    "matched": 24,
+    "missed": 0,
+    "unsupported": 3
+   },
+   "amount": {
+    "correct": 24,
+    "of": 24
+   },
+   "currency": {
+    "correct": 24,
+    "of": 24,
+    "unsupported_inferences": 0,
+    "missed": 0,
+    "wrong": 0
+   },
+   "period": {
+    "correct": 24,
+    "of": 24,
+    "unsupported_inferences": 0,
+    "missed": 0,
+    "wrong": 0
+   },
+   "kind": {
+    "correct": 23,
+    "of": 24
+   },
+   "unsupported_inferences_total": 3,
+   "conflict": {
+    "correct": 5,
+    "of": 5
+   }
+  },
+  "heldout": {
+   "cases": 35,
+   "posting_cases": 30,
+   "cases_fully_correct": 32,
+   "statements": {
+    "labelled": 24,
+    "read": 26,
+    "matched": 24,
+    "missed": 0,
+    "unsupported": 2
+   },
+   "amount": {
+    "correct": 24,
+    "of": 24
+   },
+   "currency": {
+    "correct": 24,
+    "of": 24,
+    "unsupported_inferences": 0,
+    "missed": 0,
+    "wrong": 0
+   },
+   "period": {
+    "correct": 24,
+    "of": 24,
+    "unsupported_inferences": 0,
+    "missed": 0,
+    "wrong": 0
+   },
+   "kind": {
+    "correct": 23,
+    "of": 24
+   },
+   "unsupported_inferences_total": 2,
+   "conflict": {
+    "correct": 5,
+    "of": 5
+   }
+  }
+ },
+ "disagreements": {
+  "dev": [
+   {
+    "case": "D13",
+    "where": "description[1]",
+    "field": "statement",
+    "label": null,
+    "reading": {
+     "origin": "description",
+     "kind": "signing_bonus",
+     "min": 1000,
+     "max": 1000,
+     "currency": null,
+     "period": null
+    }
+   },
+   {
+    "case": "D14",
+    "where": "description[0]",
+    "field": "statement",
+    "label": null,
+    "reading": {
+     "origin": "description",
+     "kind": "commission",
+     "min": null,
+     "max": 2000,
+     "currency": null,
+     "period": "month"
+    }
+   },
+   {
+    "case": "D28",
+    "where": "description[0]",
+    "field": "kind",
+    "label": "salary",
+    "reading": "one_time"
+   },
+   {
+    "case": "D29",
+    "where": "description[0]",
+    "field": "statement",
+    "label": null,
+    "reading": {
+     "origin": "description",
+     "kind": "relocation",
+     "min": null,
+     "max": 3000,
+     "currency": null,
+     "period": null
+    }
+   }
+  ],
+  "heldout": [
+   {
+    "case": "H14",
+    "where": "description[0]",
+    "field": "statement",
+    "label": null,
+    "reading": {
+     "origin": "description",
+     "kind": "incentive",
+     "min": null,
+     "max": 500,
+     "currency": null,
+     "period": null
+    }
+   },
+   {
+    "case": "H28",
+    "where": "description[0]",
+    "field": "kind",
+    "label": "salary",
+    "reading": "one_time"
+   },
+   {
+    "case": "H29",
+    "where": "description[0]",
+    "field": "statement",
+    "label": null,
+    "reading": {
+     "origin": "description",
+     "kind": "education_assistance",
+     "min": null,
+     "max": 5250,
+     "currency": null,
+     "period": "year"
+    }
+   }
+  ]
+ },
+ "cases": {
+  "dev": [
+   {
+    "id": "D01",
+    "areas": [
+     "single_amount",
+     "usd_code",
+     "hourly"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "salary",
+      "min": 22,
+      "max": 22,
+      "currency": "USD",
+      "period": "hour"
+     }
+    ]
+   },
+   {
+    "id": "D02",
+    "areas": [
+     "range",
+     "ambiguous_dollar",
+     "hourly",
+     "missing_currency"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "salary",
+      "min": 20,
+      "max": 25,
+      "currency": null,
+      "period": "hour"
+     }
+    ]
+   },
+   {
+    "id": "D03",
+    "areas": [
+     "range",
+     "thousands_k",
+     "annual",
+     "ambiguous_dollar"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "salary",
+      "min": 50000,
+      "max": 60000,
+      "currency": null,
+      "period": "year"
+     }
+    ]
+   },
+   {
+    "id": "D04",
+    "areas": [
+     "cad",
+     "hourly",
+     "single_amount"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "salary",
+      "min": 24,
+      "max": 24,
+      "currency": "CAD",
+      "period": "hour"
+     }
+    ]
+   },
+   {
+    "id": "D05",
+    "areas": [
+     "eur",
+     "monthly"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "salary",
+      "min": 1200,
+      "max": 1200,
+      "currency": "EUR",
+      "period": "month"
+     }
+    ]
+   },
+   {
+    "id": "D06",
+    "areas": [
+     "gbp",
+     "annual"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "salary",
+      "min": 21000,
+      "max": 21000,
+      "currency": "GBP",
+      "period": "year"
+     }
+    ]
+   },
+   {
+    "id": "D07",
+    "areas": [
+     "other_currency",
+     "hourly"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "salary",
+      "min": 30,
+      "max": 30,
+      "currency": "AUD",
+      "period": "hour"
+     }
+    ]
+   },
+   {
+    "id": "D08",
+    "areas": [
+     "other_currency",
+     "stipend",
+     "monthly"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "stipend",
+      "min": 25000,
+      "max": 25000,
+      "currency": "INR",
+      "period": "month"
+     }
+    ]
+   },
+   {
+    "id": "D09",
+    "areas": [
+     "ambiguous_dollar",
+     "missing_period",
+     "single_amount"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "salary",
+      "min": 3500,
+      "max": 3500,
+      "currency": null,
+      "period": null
+     }
+    ]
+   },
+   {
+    "id": "D10",
+    "areas": [
+     "stipend",
+     "stipend_total",
+     "ambiguous_dollar"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "stipend",
+      "min": 4000,
+      "max": 4000,
+      "currency": null,
+      "period": "total"
+     }
+    ]
+   },
+   {
+    "id": "D11",
+    "areas": [
+     "daily",
+     "ambiguous_dollar"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "salary",
+      "min": 150,
+      "max": 150,
+      "currency": null,
+      "period": "day"
+     }
+    ]
+   },
+   {
+    "id": "D12",
+    "areas": [
+     "weekly",
+     "ambiguous_dollar"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "salary",
+      "min": 800,
+      "max": 800,
+      "currency": null,
+      "period": "week"
+     }
+    ]
+   },
+   {
+    "id": "D13",
+    "areas": [
+     "bonus",
+     "hourly"
+    ],
+    "correct": false,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "salary",
+      "min": 21,
+      "max": 21,
+      "currency": null,
+      "period": "hour"
+     },
+     {
+      "origin": "description",
+      "kind": "signing_bonus",
+      "min": 1000,
+      "max": 1000,
+      "currency": null,
+      "period": null
+     }
+    ]
+   },
+   {
+    "id": "D14",
+    "areas": [
+     "commission",
+     "no_compensation"
+    ],
+    "correct": false,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "commission",
+      "min": null,
+      "max": 2000,
+      "currency": null,
+      "period": "month"
+     }
+    ]
+   },
+   {
+    "id": "D15",
+    "areas": [
+     "unrelated_numbers",
+     "no_compensation"
+    ],
+    "correct": true,
+    "reading": []
+   },
+   {
+    "id": "D16",
+    "areas": [
+     "unpaid",
+     "no_compensation"
+    ],
+    "correct": true,
+    "reading": []
+   },
+   {
+    "id": "D17",
+    "areas": [
+     "competitive_pay",
+     "no_compensation"
+    ],
+    "correct": true,
+    "reading": []
+   },
+   {
+    "id": "D18",
+    "areas": [
+     "other_job_salary",
+     "no_compensation"
+    ],
+    "correct": true,
+    "reading": []
+   },
+   {
+    "id": "D19",
+    "areas": [
+     "provider_fields",
+     "usd_code",
+     "annual"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "provider",
+      "kind": "salary",
+      "min": 45000,
+      "max": 55000,
+      "currency": "USD",
+      "period": "year"
+     }
+    ]
+   },
+   {
+    "id": "D20",
+    "areas": [
+     "provider_fields",
+     "ambiguous_dollar",
+     "missing_period"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "provider",
+      "kind": "salary",
+      "min": 18,
+      "max": 18,
+      "currency": null,
+      "period": null
+     }
+    ]
+   },
+   {
+    "id": "D21",
+    "areas": [
+     "provider_and_text",
+     "hourly",
+     "range"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "provider",
+      "kind": "salary",
+      "min": 20,
+      "max": 24,
+      "currency": "USD",
+      "period": "hour"
+     },
+     {
+      "origin": "description",
+      "kind": "salary",
+      "min": 20,
+      "max": 24,
+      "currency": null,
+      "period": "hour"
+     }
+    ]
+   },
+   {
+    "id": "D22",
+    "areas": [
+     "two_statements",
+     "hourly"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "salary",
+      "min": 25,
+      "max": 25,
+      "currency": null,
+      "period": "hour"
+     },
+     {
+      "origin": "description",
+      "kind": "salary",
+      "min": 22,
+      "max": 22,
+      "currency": null,
+      "period": "hour"
+     }
+    ]
+   },
+   {
+    "id": "D23",
+    "areas": [
+     "cents",
+     "hourly"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "salary",
+      "min": 18.5,
+      "max": 18.5,
+      "currency": null,
+      "period": "hour"
+     }
+    ]
+   },
+   {
+    "id": "D24",
+    "areas": [
+     "range",
+     "hourly",
+     "missing_currency"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "salary",
+      "min": 19,
+      "max": 23,
+      "currency": null,
+      "period": "hour"
+     }
+    ]
+   },
+   {
+    "id": "D25",
+    "areas": [
+     "gbp",
+     "annual"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "salary",
+      "min": 28000,
+      "max": 28000,
+      "currency": "GBP",
+      "period": "year"
+     }
+    ]
+   },
+   {
+    "id": "D26",
+    "areas": [
+     "unrelated_numbers",
+     "no_compensation"
+    ],
+    "correct": true,
+    "reading": []
+   },
+   {
+    "id": "D27",
+    "areas": [
+     "stipend",
+     "monthly",
+     "ambiguous_dollar"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "stipend",
+      "min": 1500,
+      "max": 1500,
+      "currency": null,
+      "period": "month"
+     }
+    ]
+   },
+   {
+    "id": "D28",
+    "areas": [
+     "lump_sum",
+     "eur"
+    ],
+    "correct": false,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "one_time",
+      "min": 2000,
+      "max": 2000,
+      "currency": "EUR",
+      "period": "total"
+     }
+    ]
+   },
+   {
+    "id": "D29",
+    "areas": [
+     "benefit_amount",
+     "no_compensation"
+    ],
+    "correct": false,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "relocation",
+      "min": null,
+      "max": 3000,
+      "currency": null,
+      "period": null
+     }
+    ]
+   },
+   {
+    "id": "D30",
+    "areas": [
+     "competitive_pay",
+     "unrelated_numbers",
+     "no_compensation"
+    ],
+    "correct": true,
+    "reading": []
+   },
+   {
+    "id": "DC1",
+    "areas": [
+     "conflict"
+    ],
+    "correct": true,
+    "reading": {
+     "conflict": "periods_differ",
+     "statements": {
+      "1": [
+       {
+        "origin": "description",
+        "kind": "salary",
+        "min": 25,
+        "max": 25,
+        "currency": null,
+        "period": "hour"
+       }
+      ],
+      "2": [
+       {
+        "origin": "provider",
+        "kind": "salary",
+        "min": 52000,
+        "max": 52000,
+        "currency": "USD",
+        "period": "year"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "DC2",
+    "areas": [
+     "conflict"
+    ],
+    "correct": true,
+    "reading": {
+     "conflict": "currencies_differ",
+     "statements": {
+      "1": [
+       {
+        "origin": "description",
+        "kind": "salary",
+        "min": 30,
+        "max": 30,
+        "currency": "EUR",
+        "period": "hour"
+       }
+      ],
+      "2": [
+       {
+        "origin": "description",
+        "kind": "salary",
+        "min": 30,
+        "max": 30,
+        "currency": "GBP",
+        "period": "hour"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "DC3",
+    "areas": [
+     "conflict"
+    ],
+    "correct": true,
+    "reading": {
+     "conflict": "amounts_differ",
+     "statements": {
+      "1": [
+       {
+        "origin": "description",
+        "kind": "salary",
+        "min": 20,
+        "max": 20,
+        "currency": null,
+        "period": "hour"
+       }
+      ],
+      "2": [
+       {
+        "origin": "description",
+        "kind": "salary",
+        "min": 22,
+        "max": 22,
+        "currency": null,
+        "period": "hour"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "DC4",
+    "areas": [
+     "conflict"
+    ],
+    "correct": true,
+    "reading": {
+     "conflict": "terms_not_stated_by_every_source",
+     "statements": {
+      "1": [
+       {
+        "origin": "description",
+        "kind": "salary",
+        "min": 20,
+        "max": 20,
+        "currency": null,
+        "period": "hour"
+       }
+      ],
+      "2": [
+       {
+        "origin": "description",
+        "kind": "salary",
+        "min": 20,
+        "max": 20,
+        "currency": null,
+        "period": null
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "DC5",
+    "areas": [
+     "conflict"
+    ],
+    "correct": true,
+    "reading": {
+     "conflict": null,
+     "statements": {
+      "1": [
+       {
+        "origin": "description",
+        "kind": "salary",
+        "min": 20,
+        "max": 20,
+        "currency": null,
+        "period": "hour"
+       }
+      ],
+      "2": []
+     }
+    }
+   }
+  ],
+  "heldout": [
+   {
+    "id": "H01",
+    "areas": [
+     "usd_code",
+     "hourly",
+     "single_amount"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "salary",
+      "min": 24,
+      "max": 24,
+      "currency": "USD",
+      "period": "hour"
+     }
+    ]
+   },
+   {
+    "id": "H02",
+    "areas": [
+     "range",
+     "hourly",
+     "ambiguous_dollar"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "salary",
+      "min": 18,
+      "max": 21,
+      "currency": null,
+      "period": "hour"
+     }
+    ]
+   },
+   {
+    "id": "H03",
+    "areas": [
+     "range",
+     "annual",
+     "ambiguous_dollar"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "salary",
+      "min": 72000,
+      "max": 80000,
+      "currency": null,
+      "period": "year"
+     }
+    ]
+   },
+   {
+    "id": "H04",
+    "areas": [
+     "cad",
+     "monthly"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "salary",
+      "min": 3000,
+      "max": 3000,
+      "currency": "CAD",
+      "period": "month"
+     }
+    ]
+   },
+   {
+    "id": "H05",
+    "areas": [
+     "eur",
+     "hourly"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "salary",
+      "min": 15,
+      "max": 15,
+      "currency": "EUR",
+      "period": "hour"
+     }
+    ]
+   },
+   {
+    "id": "H06",
+    "areas": [
+     "gbp",
+     "weekly"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "salary",
+      "min": 450,
+      "max": 450,
+      "currency": "GBP",
+      "period": "week"
+     }
+    ]
+   },
+   {
+    "id": "H07",
+    "areas": [
+     "other_currency",
+     "annual"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "salary",
+      "min": 65000,
+      "max": 65000,
+      "currency": "AUD",
+      "period": "year"
+     }
+    ]
+   },
+   {
+    "id": "H08",
+    "areas": [
+     "other_currency",
+     "stipend",
+     "monthly"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "stipend",
+      "min": 40000,
+      "max": 40000,
+      "currency": "INR",
+      "period": "month"
+     }
+    ]
+   },
+   {
+    "id": "H09",
+    "areas": [
+     "thousands_k",
+     "ambiguous_dollar",
+     "annual"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "salary",
+      "min": 45000,
+      "max": 45000,
+      "currency": null,
+      "period": "year"
+     }
+    ]
+   },
+   {
+    "id": "H10",
+    "areas": [
+     "stipend",
+     "stipend_total"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "stipend",
+      "min": 6000,
+      "max": 6000,
+      "currency": null,
+      "period": "total"
+     }
+    ]
+   },
+   {
+    "id": "H11",
+    "areas": [
+     "daily",
+     "ambiguous_dollar"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "salary",
+      "min": 200,
+      "max": 200,
+      "currency": null,
+      "period": "day"
+     }
+    ]
+   },
+   {
+    "id": "H12",
+    "areas": [
+     "monthly",
+     "ambiguous_dollar"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "salary",
+      "min": 2400,
+      "max": 2400,
+      "currency": null,
+      "period": "month"
+     }
+    ]
+   },
+   {
+    "id": "H13",
+    "areas": [
+     "commission",
+     "hourly"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "salary",
+      "min": 17,
+      "max": 17,
+      "currency": null,
+      "period": "hour"
+     }
+    ]
+   },
+   {
+    "id": "H14",
+    "areas": [
+     "bonus",
+     "no_compensation"
+    ],
+    "correct": false,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "incentive",
+      "min": null,
+      "max": 500,
+      "currency": null,
+      "period": null
+     }
+    ]
+   },
+   {
+    "id": "H15",
+    "areas": [
+     "unrelated_numbers",
+     "no_compensation"
+    ],
+    "correct": true,
+    "reading": []
+   },
+   {
+    "id": "H16",
+    "areas": [
+     "unpaid",
+     "no_compensation"
+    ],
+    "correct": true,
+    "reading": []
+   },
+   {
+    "id": "H17",
+    "areas": [
+     "competitive_pay",
+     "no_compensation"
+    ],
+    "correct": true,
+    "reading": []
+   },
+   {
+    "id": "H18",
+    "areas": [
+     "other_job_salary",
+     "no_compensation"
+    ],
+    "correct": true,
+    "reading": []
+   },
+   {
+    "id": "H19",
+    "areas": [
+     "provider_fields",
+     "gbp",
+     "monthly"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "provider",
+      "kind": "salary",
+      "min": 1800,
+      "max": 2000,
+      "currency": "GBP",
+      "period": "month"
+     }
+    ]
+   },
+   {
+    "id": "H20",
+    "areas": [
+     "provider_fields",
+     "cad",
+     "missing_period"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "provider",
+      "kind": "salary",
+      "min": 22,
+      "max": 26,
+      "currency": "CAD",
+      "period": null
+     }
+    ]
+   },
+   {
+    "id": "H21",
+    "areas": [
+     "provider_and_text",
+     "hourly",
+     "range"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "provider",
+      "kind": "salary",
+      "min": 30,
+      "max": 30,
+      "currency": "USD",
+      "period": "hour"
+     },
+     {
+      "origin": "description",
+      "kind": "salary",
+      "min": 28,
+      "max": 30,
+      "currency": null,
+      "period": "hour"
+     }
+    ]
+   },
+   {
+    "id": "H22",
+    "areas": [
+     "two_statements",
+     "hourly"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "salary",
+      "min": 20,
+      "max": 20,
+      "currency": null,
+      "period": "hour"
+     },
+     {
+      "origin": "description",
+      "kind": "salary",
+      "min": 26,
+      "max": 26,
+      "currency": null,
+      "period": "hour"
+     }
+    ]
+   },
+   {
+    "id": "H23",
+    "areas": [
+     "cents",
+     "eur",
+     "hourly"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "salary",
+      "min": 12.75,
+      "max": 12.75,
+      "currency": "EUR",
+      "period": "hour"
+     }
+    ]
+   },
+   {
+    "id": "H24",
+    "areas": [
+     "range",
+     "hourly",
+     "missing_currency"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "salary",
+      "min": 15,
+      "max": 18,
+      "currency": null,
+      "period": "hour"
+     }
+    ]
+   },
+   {
+    "id": "H25",
+    "areas": [
+     "usd_code",
+     "monthly"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "salary",
+      "min": 3200,
+      "max": 3200,
+      "currency": "USD",
+      "period": "month"
+     }
+    ]
+   },
+   {
+    "id": "H26",
+    "areas": [
+     "unrelated_numbers",
+     "no_compensation"
+    ],
+    "correct": true,
+    "reading": []
+   },
+   {
+    "id": "H27",
+    "areas": [
+     "stipend",
+     "gbp",
+     "monthly"
+    ],
+    "correct": true,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "stipend",
+      "min": 2500,
+      "max": 2500,
+      "currency": "GBP",
+      "period": "month"
+     }
+    ]
+   },
+   {
+    "id": "H28",
+    "areas": [
+     "lump_sum",
+     "ambiguous_dollar"
+    ],
+    "correct": false,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "one_time",
+      "min": 5000,
+      "max": 5000,
+      "currency": null,
+      "period": "total"
+     }
+    ]
+   },
+   {
+    "id": "H29",
+    "areas": [
+     "benefit_amount",
+     "no_compensation"
+    ],
+    "correct": false,
+    "reading": [
+     {
+      "origin": "description",
+      "kind": "education_assistance",
+      "min": null,
+      "max": 5250,
+      "currency": null,
+      "period": "year"
+     }
+    ]
+   },
+   {
+    "id": "H30",
+    "areas": [
+     "competitive_pay",
+     "no_compensation"
+    ],
+    "correct": true,
+    "reading": []
+   },
+   {
+    "id": "HC1",
+    "areas": [
+     "conflict"
+    ],
+    "correct": true,
+    "reading": {
+     "conflict": "periods_differ",
+     "statements": {
+      "1": [
+       {
+        "origin": "description",
+        "kind": "salary",
+        "min": 2000,
+        "max": 2000,
+        "currency": "GBP",
+        "period": "month"
+       }
+      ],
+      "2": [
+       {
+        "origin": "description",
+        "kind": "salary",
+        "min": 24000,
+        "max": 24000,
+        "currency": "GBP",
+        "period": "year"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "HC2",
+    "areas": [
+     "conflict"
+    ],
+    "correct": true,
+    "reading": {
+     "conflict": "currencies_differ",
+     "statements": {
+      "1": [
+       {
+        "origin": "provider",
+        "kind": "salary",
+        "min": 25,
+        "max": 25,
+        "currency": "USD",
+        "period": "hour"
+       }
+      ],
+      "2": [
+       {
+        "origin": "description",
+        "kind": "salary",
+        "min": 25,
+        "max": 25,
+        "currency": "CAD",
+        "period": "hour"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "HC3",
+    "areas": [
+     "conflict"
+    ],
+    "correct": true,
+    "reading": {
+     "conflict": "amounts_differ",
+     "statements": {
+      "1": [
+       {
+        "origin": "description",
+        "kind": "salary",
+        "min": 1000,
+        "max": 1000,
+        "currency": "EUR",
+        "period": "month"
+       }
+      ],
+      "2": [
+       {
+        "origin": "description",
+        "kind": "salary",
+        "min": 1100,
+        "max": 1100,
+        "currency": "EUR",
+        "period": "month"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "HC4",
+    "areas": [
+     "conflict"
+    ],
+    "correct": true,
+    "reading": {
+     "conflict": "terms_not_stated_by_every_source",
+     "statements": {
+      "1": [
+       {
+        "origin": "description",
+        "kind": "salary",
+        "min": 22,
+        "max": 22,
+        "currency": null,
+        "period": "hour"
+       }
+      ],
+      "2": [
+       {
+        "origin": "provider",
+        "kind": "salary",
+        "min": 22,
+        "max": 22,
+        "currency": "USD",
+        "period": null
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "HC5",
+    "areas": [
+     "conflict"
+    ],
+    "correct": true,
+    "reading": {
+     "conflict": null,
+     "statements": {
+      "1": [
+       {
+        "origin": "description",
+        "kind": "salary",
+        "min": 22,
+        "max": 22,
+        "currency": null,
+        "period": "hour"
+       }
+      ],
+      "2": [
+       {
+        "origin": "description",
+        "kind": "salary",
+        "min": 22,
+        "max": 22,
+        "currency": null,
+        "period": "hour"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

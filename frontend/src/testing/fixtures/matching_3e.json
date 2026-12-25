@@ -70,7 +70,7 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "4d21.3",
+     "rules_version": "4d21.4",
      "catalog_version": "7c667806791d",
      "label": "review",
      "label_text": "Worth reviewing",
@@ -300,7 +300,7 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "4d21.3",
+     "rules_version": "4d21.4",
      "catalog_version": "7c667806791d",
      "label": "strong",
      "label_text": "Strong alignment",
@@ -536,7 +536,7 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "4d21.3",
+     "rules_version": "4d21.4",
      "catalog_version": "7c667806791d",
      "label": "insufficient",
      "label_text": "Not enough information",
@@ -754,7 +754,7 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "4d21.3",
+     "rules_version": "4d21.4",
      "catalog_version": "7c667806791d",
      "label": "limited",
      "label_text": "Limited alignment",
@@ -991,7 +991,7 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "4d21.3",
+     "rules_version": "4d21.4",
      "catalog_version": "7c667806791d",
      "label": "limited",
      "label_text": "Limited alignment",
@@ -1234,7 +1234,7 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "4d21.3",
+     "rules_version": "4d21.4",
      "catalog_version": "7c667806791d",
      "label": "limited",
      "label_text": "Limited alignment",
@@ -1466,7 +1466,7 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "4d21.3",
+     "rules_version": "4d21.4",
      "catalog_version": "7c667806791d",
      "label": "good",
      "label_text": "Good alignment",
@@ -1696,7 +1696,7 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "4d21.3",
+     "rules_version": "4d21.4",
      "catalog_version": "7c667806791d",
      "label": "strong",
      "label_text": "Strong alignment",
@@ -1870,7 +1870,7 @@
   },
   "freshness_rules": "4c.1",
   "matching": {
-   "rules_version": "4d21.3",
+   "rules_version": "4d21.4",
    "policy_version": "3f.1",
    "catalog_version": "7c667806791d",
    "local_only": true,
@@ -1885,7 +1885,7 @@
  },
  "details": {
   "8": {
-   "rules_version": "4d21.3",
+   "rules_version": "4d21.4",
    "catalog_version": "7c667806791d",
    "label": "review",
    "label_text": "Worth reviewing",
@@ -2299,7 +2299,7 @@
    }
   },
   "7": {
-   "rules_version": "4d21.3",
+   "rules_version": "4d21.4",
    "catalog_version": "7c667806791d",
    "label": "strong",
    "label_text": "Strong alignment",
@@ -2785,7 +2785,7 @@
    }
   },
   "6": {
-   "rules_version": "4d21.3",
+   "rules_version": "4d21.4",
    "catalog_version": "7c667806791d",
    "label": "insufficient",
    "label_text": "Not enough information",
@@ -3040,7 +3040,7 @@
    }
   },
   "5": {
-   "rules_version": "4d21.3",
+   "rules_version": "4d21.4",
    "catalog_version": "7c667806791d",
    "label": "limited",
    "label_text": "Limited alignment",
@@ -3414,7 +3414,7 @@
    }
   },
   "4": {
-   "rules_version": "4d21.3",
+   "rules_version": "4d21.4",
    "catalog_version": "7c667806791d",
    "label": "limited",
    "label_text": "Limited alignment",
@@ -3831,7 +3831,7 @@
    }
   },
   "3": {
-   "rules_version": "4d21.3",
+   "rules_version": "4d21.4",
    "catalog_version": "7c667806791d",
    "label": "limited",
    "label_text": "Limited alignment",
@@ -4322,7 +4322,7 @@
    }
   },
   "2": {
-   "rules_version": "4d21.3",
+   "rules_version": "4d21.4",
    "catalog_version": "7c667806791d",
    "label": "good",
    "label_text": "Good alignment",
@@ -4830,7 +4830,7 @@
    }
   },
   "1": {
-   "rules_version": "4d21.3",
+   "rules_version": "4d21.4",
    "catalog_version": "7c667806791d",
    "label": "strong",
    "label_text": "Strong alignment",
@@ -5369,7 +5369,7 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "4d21.3",
+     "rules_version": "4d21.4",
      "catalog_version": "7c667806791d",
      "label": "strong",
      "label_text": "Strong alignment",
@@ -5562,7 +5562,7 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "4d21.3",
+     "rules_version": "4d21.4",
      "catalog_version": "7c667806791d",
      "label": "good",
      "label_text": "Good alignment",
@@ -5756,7 +5756,7 @@
      "description_is_partial": false
     },
     "local_match": {
-     "rules_version": "4d21.3",
+     "rules_version": "4d21.4",
      "catalog_version": "7c667806791d",
      "label": "strong",
      "label_text": "Strong alignment",
@@ -5903,7 +5903,7 @@
    "filtered": 2
   },
   "matching": {
-   "rules_version": "4d21.3",
+   "rules_version": "4d21.4",
    "policy_version": "3f.1",
    "catalog_version": "7c667806791d",
    "local_only": true,

@@ -160,13 +160,19 @@ def test_phase3g2_dev_results_are_reproduced_exactly():
     assert hashlib.sha256((phase3g2.RESULTS_PATH.parent / "phase4d21_current" / "phase3g2_dev.json").read_bytes()).hexdigest() == \
         "97c8f6fa181440562ba9c3d34079da9b8fd3282b8127e5d89d919b71b186b6d6"
     # Phase 4D.2.3 (changed assertion): was "4d21.2"; matching rules 4d21.3.
-    assert current["phase3g2_dev"]["engine"]["matching_rules"] == "4d21.3"
+    # Phase 4D.2.4 (changed assertion): was "4d21.3"; matching rules 4d21.4.
+    assert current["phase3g2_dev"]["engine"]["matching_rules"] == "4d21.4"
     # Phase 4D.2.3 (changed assertion): the Phase 4D.2.2 record (rules 4d21.2) is kept byte for byte and
     # reproduces with that version (commit af499b9); the 4d21.3 results are recorded apart, with every
     # difference, in results/phase4d23_current/ (evaluation/phase4d23_history.py).
     assert hashlib.sha256((phase3g2.RESULTS_PATH.parent / "phase4d22_current" / "phase3g2_dev.json").read_bytes()).hexdigest() == \
         "0120e99e66d03c97f0dee098b3de3045fc9898a8b118db3b0f1d17af23e868ab"
-    assert current == json.loads((phase3g2.RESULTS_PATH.parent / "phase4d23_current" / "phase3g2_dev.json").read_text(encoding="utf-8")), (
-        "Phase 3G.2 dev results changed: rerun `evaluation.phase4d23_history` and explain it in "
+    # Phase 4D.2.4 (changed assertion): the Phase 4D.2.3 record (rules 4d21.3) is kept byte for byte and
+    # reproduces with that version (commit 3c8dbd3); the 4d21.4 results are recorded apart, with every
+    # difference, in results/phase4d24_current/ (evaluation/phase4d24_history.py).
+    assert hashlib.sha256((phase3g2.RESULTS_PATH.parent / "phase4d23_current" / "phase3g2_dev.json").read_bytes()).hexdigest() == \
+        "0497054f25d27348abdbd79e2d0e85bd61795f02879909b7ed76c65f0236d78d"
+    assert current == json.loads((phase3g2.RESULTS_PATH.parent / "phase4d24_current" / "phase3g2_dev.json").read_text(encoding="utf-8")), (
+        "Phase 3G.2 dev results changed: rerun `evaluation.phase4d24_history` and explain it in "
         "docs/PHASE4D22_QUALIFICATION_GENERALIZATION.md (never after the held-out run to tune a rule)."
     )

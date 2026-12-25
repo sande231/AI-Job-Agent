@@ -28,6 +28,7 @@ because it is expected, a guess about anyone's location, citizenship,
 visa or eligibility.
 """
 
+import functools
 import hashlib
 import json
 import re
@@ -52,7 +53,7 @@ from services.skill_catalog import RELATED, SKILLS, SUPPORTS, canonical_skill, s
 # 4d21.2 (Phase 4D.2.2): one explanation for a degree-or-experience requirement,
 # the completed-degree rule (M1), unresolved statements need confirmation
 # (docs/PHASE4D22_QUALIFICATION_GENERALIZATION.md); weights and formulas unchanged.
-MATCHING_RULES_VERSION = "4d21.3"
+MATCHING_RULES_VERSION = "4d21.4"
 
 # The skill catalog's own content decides its version: any change to a
 # skill, alias, support arrow or family gives a new value.
@@ -255,7 +256,7 @@ def build_candidate(profile, reference_date=None):
     """Everything matching needs about the candidate, worked out once for many jobs."""
     profile = profile or {}
     reference_date = reference_date or date.today().isoformat()
-    evidence = candidate_evidence(profile, reference_date=reference_date)
+    evidence = candidate_evidence(profile, reference_date=reference_date, details=True)  # Phase 4D.2.4 (M7 c)
     review = profile.get("evidence_review") or {}
     exclusions = {skill_key(canonical_skill(s)) for s in (profile.get("matching_exclusions") or []) if isinstance(s, str)}
     sources = {skill_key(k): v for k, v in (profile.get("skill_sources") or {}).items()}
@@ -374,6 +375,13 @@ def build_candidate(profile, reference_date=None):
     # Strong label needs more than this to go on.
     candidate["thin"] = not timeline and not candidate["projects"] and len(candidate["_have"]) <= THIN_MAX_SKILLS \
         and not candidate["empty"]
+    # Phase 4D.2.4 (M2 kept): a resume Experience section with dated lines this app could not read as roles, or with
+    # dated roles it read as training ("Engineer Trainee"). With no work roles read, the years these may hold need
+    # confirmation; they are never shown as missing.
+    candidate["unread_experience"] = not timeline and any(s.get("kind") == "experience" and s.get("lines")
+                                                          for s in evidence.get("sections") or []) and (
+        any(resume_dates.find_date_range(line, None) for line in evidence.get("unlabelled") or []) or
+        any(r["kind"] == "training" and r.get("start") for r in evidence["timeline"]))
     return candidate
 
 
@@ -779,6 +787,48 @@ def _same_occupation(role_title, job_title, years_text):
     return bool(kind) and kind <= role
 
 
+# Phase 4D.2.4 (M7 c): a role's own responsibility lines describe the kind of work the years name ("Handled clinical
+# medical assisting for a family practice" for "two years of clinical medical assisting experience").
+_PAST = re.compile(r"(?<=[a-z]{3})(?:ied|ed|d)$")
+
+
+@functools.lru_cache(maxsize=4096)
+def _duty_stems_of(lines):
+    return frozenset(_duty_stems(lines))
+
+
+def _duty_stems(lines):
+    out = set()
+    for word in re.findall(r"[a-z0-9]+", " ".join(lines or ()).lower()):
+        if word in _KIND_SKIP:
+            continue
+        out.add(_stem(word))
+        if word.endswith("ied") and len(word) > 5:
+            out.add(_stem(word[:-3] + "y"))
+        elif _PAST.search(word):
+            out.add(_stem(_PAST.sub("", word)))
+            out.add(_stem(word[:-1]))  # "managed" -> "manage"
+    return out
+
+
+def _duties_match(row, years_text):
+    match = _KIND_PHRASE.search(str(years_text or ""))
+    kind = _stems(match["kind"], _KIND_SKIP) if match else set()
+    if not kind or not kind <= _duty_stems_of(tuple(row.get("details") or ())):
+        return False
+    # An activity ("coding", "estimating") is described by the activity itself ("estimating for commercial bids",
+    # "coded inpatient charts"), not by the thing it works on ("checked the codes on bills").
+    words = set(re.findall(r"[a-z0-9]+", " ".join(row.get("details") or ()).lower()))
+    for activity in re.findall(r"[a-z]{3,}ing\b", match["kind"].lower()):
+        base = activity[:-3]  # "coding" -> "cod" ("coded"), "planning" -> "plann" ("planned")
+        if activity not in _KIND_SKIP and activity not in words and base + "ed" not in words:
+            return False
+    return True
+
+
+RELATED_EXPERIENCE = "Related experience — needs confirmation."
+
+
 def _years_alternative(job):
     """"alternative" when a required degree-or-experience alternative has a years path, "unclear" for an unclear
     or unresolved statement, else None (Phase 4D.2.2)."""
@@ -816,7 +866,7 @@ def _experience(candidate, job):
                 status = "meets" if stated >= years else "below"
                 text = f"{skill}: the posting asks for {years}+ years; your resume states {stated:g} years."
             elif not candidate["timeline"] and candidate["education"] and not candidate.get("thin") \
-                    and not candidate["uncertain_records"]:
+                    and not candidate["uncertain_records"] and not candidate.get("unread_experience"):
                 # Phase 4D.2.3: as for general years (3G.2), a profile with education and no work history at all
                 # shows none of these years.
                 status = "below"
@@ -866,21 +916,55 @@ def _experience(candidate, job):
     job_areas = set(scope.get("areas") or ()) or set(job["areas"]["areas"])
     years_text = next((e.get("quote") for e in exp.get("evidence") or [] if e.get("rule") == "years_of_experience"), "")
     same_rows, unclear_rows, related_rows, other_rows, occupation_rows = [], [], [], [], []
+    related_why = {}
     for row in candidate["timeline"]:
-        if row["kind"] == "volunteer":
+        volunteer = row["kind"] == "volunteer"
+        if volunteer and general:
             continue
         row_areas = career_areas.areas_in_title(row.get("title") or "")
         if general:
             same_rows.append(row)
-        elif not job_areas or not row_areas:
-            if _same_occupation(row.get("title"), job["title"], years_text):
+            continue
+        # Phase 4D.2.4 (rules 4d21.4, M7, approved by the owner): the same broad area is not enough. A role counts as
+        # verified only with evidence about the occupation or the work: (b) its title names the job's occupation or
+        # the kind of work the years name, (c) its own duties describe that kind of work, or (d) it is the same
+        # occupation of the shared area. Otherwise it is related experience, needing confirmation; a volunteer role
+        # in the same work is related experience too (never verified, never ignored).
+        def has_evidence(row=row):
+            return _same_occupation(row.get("title"), job["title"], years_text) or _duties_match(row, years_text)
+        shared = {b for a in row_areas for b in job_areas
+                  if a == b or career_areas._covers(a, b) or career_areas._covers(b, a)}
+        if not job_areas or not row_areas:
+            # Phase 4D.2.4 (M7): a role recognised as another kind of work (a security guard for a cybersecurity job, a
+            # barista for a nursing job) is not comparable unless its title or duties name the job's own kind of work.
+            kind = career_areas.other_occupation(row.get("title") or "")
+            other_kind = bool(kind) and not row_areas and kind != career_areas.other_occupation(
+                f"{job['title']} {years_text or ''}") and (job_areas or career_areas.other_occupation(job["title"]))
+            evidence = not other_kind and has_evidence()
+            if evidence and volunteer:
+                related_rows.append(row)
+                related_why[id(row)] = "volunteer"
+            elif evidence:
                 same_rows.append(row)  # Phase 4D.2.3 (M7)
                 occupation_rows.append(row)
+            elif other_kind:
+                if not volunteer:
+                    other_rows.append(row)
             else:
+                # Phase 4D.2.4 (G11): a volunteer role whose kind of work is unclear is not ignored either: its time
+                # needs confirmation (never verified, never a gap by itself).
                 unclear_rows.append(row)
-        elif row_areas & job_areas or any(career_areas._covers(a, b) or career_areas._covers(b, a)
-                                          for a in row_areas for b in job_areas):
-            same_rows.append(row)
+        elif shared:
+            if volunteer:
+                related_rows.append(row)
+                related_why[id(row)] = "volunteer"
+            elif career_areas.same_occupation(shared, row.get("title") or "", job["title"], years_text or "") or has_evidence():
+                same_rows.append(row)
+            else:
+                related_rows.append(row)
+                related_why[id(row)] = "occupation"
+        elif volunteer:
+            continue
         elif any(a in career_areas.RELATED.get(b, set()) for a in row_areas for b in job_areas):
             related_rows.append(row)
         else:
@@ -943,17 +1027,23 @@ def _experience(candidate, job):
         status = "transferable"
         roles = _join_names([f"{row['title']} role ({row.get('duration_text') or 'dates given'})" for row in related_rows], "and")
         one = len(related_rows) == 1
-        text = (f"The posting asks for {range_text} of {area_words} work; {in_area()}. Your {roles} "
-                f"{'is' if one else 'are'} in a related area. This app does not count {'it' if one else 'them'} "
-                f"as verified {area_words} experience - whether {'it counts' if one else 'they count'} is the employer's call.")
+        whys = {related_why.get(id(row), "area") for row in related_rows}
+        where = {"area": "in a related area", "occupation": "a different occupation in the same field",
+                 "volunteer": "volunteer work"}[whys.pop()] if len(whys) == 1 else "related work"
+        work_words = f"{area_words} work" if job_areas else "this kind of work"
+        verified_words = f"verified {area_words} experience" if job_areas else "verified experience"
+        # Phase 4D.2.4 (M7, D1): "Related experience — needs confirmation." first.
+        text = (f"{RELATED_EXPERIENCE} The posting asks for {range_text} of {work_words}; {in_area()}. Your {roles} "
+                f"{'is' if one else 'are'} {where}. This app does not count {'it' if one else 'them'} "
+                f"as {verified_words} - whether {'it counts' if one else 'they count'} is the employer's call.")
         result["transferable"] = [{"title": row["title"], "months": _role_months([row], candidate["reference"]),
                                    "skills": [], "related_area": True} for row in related_rows]
     elif transfer and with_transfer >= need:
         status = "transferable"
         roles = _join_names([f"{row['title']} role ({row.get('duration_text') or 'dates given'})" for row, _ in transfer], "and")
         skills = _join_names(sorted({name for _, names in transfer for name in names}), "and")
-        text = (f"The posting asks for {range_text}; {in_area()}. Your {roles} {'is' if len(transfer) == 1 else 'are'} "
-                f"in another area but used {skills}, which the posting asks for. This app counts that as related "
+        text = (f"{RELATED_EXPERIENCE} The posting asks for {range_text}; {in_area()}. Your {roles} "
+                f"{'is' if len(transfer) == 1 else 'are'} in another area but used {skills}, which the posting asks for. This app counts that as related "
                 f"experience - not as years of {skills} - and whether it counts is the employer's call.")
         result["transferable"] = ([{"title": row["title"], "months": _role_months([row], candidate["reference"]),
                                     "skills": [], "related_area": True} for row in related_rows] +
@@ -969,8 +1059,11 @@ def _experience(candidate, job):
                 f"{_plural(candidate['uncertain_records'], 'role has', 'roles have')} unclear dates.")
     elif not candidate["timeline"]:
         # Phase 3G.2: a thin profile has not said enough to show a gap.
-        status = "unknown" if not candidate["education"] or candidate.get("thin") else "below"
+        status = "unknown" if not candidate["education"] or candidate.get("thin") or candidate.get("unread_experience") \
+            else "below"
         text = (f"The posting asks for {range_text}; your profile shows no work history." if status == "below"
+                else f"The posting asks for {range_text}; your resume's work history could not be read - add your roles "
+                     "to your profile to compare." if candidate.get("unread_experience")
                 else f"The posting asks for {range_text}; add your work history to compare.")
     else:
         status = "below"
@@ -1089,14 +1182,17 @@ def _month_text(value):
 _DEGREE_WORDS = {"associate": "associate degree", "bachelor": "bachelor's degree", "master": "master's degree",
                  "phd": "PhD", "any": "degree"}
 _FIELD_ABBREVIATIONS = {"it": "information technology", "cs": "computer science", "is": "information systems"}
-_FIELD_DISPLAY = {"it": "IT", "cs": "CS"}
+# Phase 4D.2.4 (D2): common abbreviations in capitals, every other word in title case ("Degree in IT", "HVAC Technology").
+_FIELD_DISPLAY = {"it": "IT", "cs": "CS", "hr": "HR", "hvac": "HVAC", "gis": "GIS", "ux": "UX", "ui": "UI", "mis": "MIS",
+                  "cis": "CIS", "ai": "AI", "ml": "ML", "ems": "EMS", "esl": "ESL", "stem": "STEM", "cnc": "CNC", "cad": "CAD",
+                  "erp": "ERP", "seo": "SEO", "ehs": "EHS", "bsn": "BSN"}
 _SMALL_WORDS = {"and", "of", "in", "or", "the", "for"}
 
 
 def _field_name(field):
-    if field in _FIELD_DISPLAY:
-        return _FIELD_DISPLAY[field]
-    return " ".join(w if w in _SMALL_WORDS else w[:1].upper() + w[1:] for w in field.split())
+    if field in _FIELD_DISPLAY or field == "is":
+        return _FIELD_DISPLAY.get(field, "IS")
+    return " ".join(_FIELD_DISPLAY.get(w) or (w if w in _SMALL_WORDS else w[:1].upper() + w[1:]) for w in field.split())
 
 
 def _same_field(mine, wanted):
@@ -1124,7 +1220,7 @@ _FIELD_FAMILIES = _MAJOR_FAMILIES + [
      "film", "dance", "graphic design", "photography", "visual arts", "performing arts", "painting", "sculpture", "drawing",
      "ceramics", "illustration", "animation"},
     {"english", "history", "philosophy", "literature", "linguistics", "religious studies", "classics", "art history",
-     "foreign languages", "spanish", "french", "humanities", "liberal arts"},
+     "foreign languages", "spanish", "french", "humanities", "liberal arts", "museum studies", "archival studies"},
     {"communications", "communication", "journalism", "public relations", "media studies", "marketing", "english"},
     {"psychology", "sociology", "political science", "anthropology", "social work", "criminal justice", "criminology",
      "international relations", "economics", "public policy", "human services", "social sciences"},
@@ -1142,6 +1238,24 @@ _FIELD_FAMILIES = _MAJOR_FAMILIES + [
     {"agriculture", "agricultural science", "forestry", "environmental science", "animal science"},
     {"supply chain management", "logistics", "operations management", "business administration", "industrial engineering"},
     {"human resources", "business administration", "management", "psychology"},
+    # Phase 4D.2.4 (M8): more fields this app knows, so a degree in a clearly different field is a gap and a degree in
+    # a neighbouring field needs confirmation.
+    {"medical assisting", "respiratory therapy", "radiologic technology", "radiography", "sonography",
+     "diagnostic medical sonography", "dental hygiene", "dental assisting", "physical therapy", "occupational therapy",
+     "medical laboratory science", "clinical laboratory science", "medical laboratory technology", "surgical technology",
+     "emergency medical services", "paramedicine", "pharmacy technology", "health information management",
+     "health information technology", "nursing", "health sciences", "kinesiology", "exercise science", "athletic training",
+     "nutrition", "dietetics", "speech-language pathology", "audiology", "public health", "pharmacy"},
+    {"library science", "library and information science", "information science", "archival studies", "museum studies"},
+    {"hvac", "hvac technology", "automotive technology", "welding", "welding technology", "electrical technology",
+     "construction management", "construction technology", "industrial maintenance", "machining", "machine tool technology",
+     "manufacturing technology", "engineering technology"},
+    {"paralegal studies", "legal studies", "law", "criminal justice", "pre-law"},
+    {"social work", "human services", "counseling", "psychology", "child development", "family studies",
+     "early childhood education"},
+    {"aviation", "aeronautics", "aviation maintenance", "aerospace engineering"},
+    {"fire science", "emergency management", "public safety", "criminal justice"},
+    {"accounting", "finance", "economics", "business administration"},
 ]
 _KNOWN_FIELDS = set().union(*_FIELD_FAMILIES)
 # A kind of field, not a field ("a quantitative field", "a technical discipline"): never judged by the field rule.
@@ -1280,6 +1394,8 @@ def _years_path(years, detail, candidate, job):
     result = _experience(candidate, dict(job, reading=reading, years_scope=scope))
     if result.get("status") in ("meets", "above_range") and not result.get("needs_confirmation"):
         return "met"
+    if result.get("status") == "transferable":
+        return "related"  # Phase 4D.2.4 (M7): related experience reaches the years; it needs confirmation
     return "not_met" if result.get("status") == "below" else "unknown"
 
 
@@ -1309,13 +1425,17 @@ def _alternative_item(candidate, job, group):
     for option, detail in zip(group["options"], details):
         parts = []
         if "degree" in option:
-            parts.append(_degree_path(option["degree"], _named_fields((detail or {}).get("fields")) or fields, candidate, job,
-                                      enrollment_ok, completed_required, related_ok))
+            named = _named_fields((detail or {}).get("fields")) or fields
+            degree = _degree_path(option["degree"], named, candidate, job, enrollment_ok, completed_required, related_ok)
+            if degree == "met" and not named and (detail or {}).get("field_unread"):
+                degree = "unknown"  # Phase 4D.2.4 (M8): a discipline named but not read needs confirmation
+            parts.append(degree)
         if option.get("education") == "equivalent" or option.get("experience") in ("equivalent", "combination"):
             parts.append("unknown")  # this app does not decide what counts as equivalent
         if "years" in option:
             parts.append(_years_path(option["years"], detail, candidate, job))
-        outcome = "not_met" if "not_met" in parts else "met" if parts and all(p == "met" for p in parts) else "unknown"
+        outcome = "not_met" if "not_met" in parts else "met" if parts and all(p == "met" for p in parts) else \
+            "related" if "related" in parts and all(p in ("met", "related") for p in parts) else "unknown"
         education_side = "degree" in option or "education" in option
         experience_side = "years" in option or "experience" in option
         kind = "combined" if education_side and experience_side else "degree" if education_side else "experience"
@@ -1337,6 +1457,9 @@ def _alternative_item(candidate, job, group):
     else:
         path, status = None, "alternative"
         outcome_text = "More information is needed to verify either qualification path."
+        if all(p["status"] in ("related", "not_met") for p in paths):
+            # Phase 4D.2.4 (M7, D1): only related experience could meet it.
+            outcome_text = RELATED_EXPERIENCE
     return {"topic": "degree", "status": status, "kind": "alternative", "requirement": requirement,
             "outcome_text": outcome_text, "text": f"{requirement} {outcome_text}", "path": path, "paths": paths,
             "completed_required": completed_required}
@@ -1426,6 +1549,12 @@ def _education(candidate, job):
             else:
                 # The level sentence stays (it may say more, e.g. studies in progress); the field is added to it.
                 text = f"{text.rstrip('.')}; the posting names {field_words}, and your field is {_field_name(major.lower())}."
+            field_decided = True
+        elif not named and outcome == "meets" and edu.get("field_unread"):
+            # Phase 4D.2.4 (M8): the posting names a discipline this app could not read; never met by the level alone.
+            outcome = "unknown"
+            text = (f"The posting asks for {level_words} in a field of study this app could not read; whether yours "
+                    "qualifies needs confirmation from the employer.")
             field_decided = True
         if soft and outcome in ("gap", "in_progress"):
             outcome = "preferred_only"

@@ -101,6 +101,11 @@ def test_heldout_shares_no_eight_word_sequence_with_any_other_set():
     for path in sorted((HERE / "dataset").glob("*.json")):
         if "phase4d23_heldout" in path.name or "phase4d23_e2e_heldout" in path.name:
             continue
+        # Phase 4D.2.4 (changed assertion): was every set in the folder. The 4D.2.4 sets were written after this
+        # held-out set was run and exposed; its development set re-uses its failures as regression cases (policy
+        # phase4d24 section 5), so the freshness check covers the sets that existed when this set was run.
+        if "phase4d24" in path.name:
+            continue
         try:
             texts = _texts(path)
         except (KeyError, TypeError, AttributeError):

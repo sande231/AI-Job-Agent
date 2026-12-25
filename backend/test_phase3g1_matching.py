@@ -252,7 +252,11 @@ def test_one_common_skill_does_not_make_an_unrelated_role_count_toward_years():
     # A barista title names no area: its years still count (as before
     # Phase 3G.1) but are not verified as this kind of work.
     assert experience["durations"]["verified_months"] == 0
-    assert experience["durations"]["unclear_area_months"] > 36
+    # Phase 4D.2.4 (changed assertion): was unclear_area_months > 36. Under the owner-approved comparable-experience
+    # rule M7 a barista is recognised work of another kind (food service), not work whose kind is unclear: its time is
+    # other work, which still only needs confirmation ("whether that counts is the employer's call"), never a gap.
+    assert experience["durations"]["unclear_area_months"] == 0
+    assert experience["status"] == "uncertain"
     assert experience["needs_confirmation"] is True
 
 

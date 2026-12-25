@@ -120,7 +120,8 @@ test("3F: skills and preferences are shown as two dimensions; preferences compac
   // Phase 4D.2.1 (changed assertion): was /Matching rules 4d2\.1/; matching rules 4d21.1 (alternative qualifications).
   // Phase 4D.2.2 (changed assertion): was /Matching rules 4d21\.1/; matching rules 4d21.2 (qualification generalisation).
   // Phase 4D.2.3 (changed assertion): was /Matching rules 4d21\.2/; matching rules 4d21.3 (qualification accuracy finalization).
-  assert.match(technical, /Matching rules 4d21\.3/);
+  // Phase 4D.2.4 (changed assertion): was /Matching rules 4d21\.3/; matching rules 4d21.4 (qualification safety finalization).
+  assert.match(technical, /Matching rules 4d21\.4/);
 });
 
 test("3F: requirement counts separate qualification groups from individual technologies", () => {

@@ -44,9 +44,11 @@ def test_the_rules_version_is_recorded():
     # Phase 4D.2.2 (changed assertion): was "4d21.1"; the posting reader is 4d21.2 (qualification
     # generalisation); the pay reader is still unchanged (4d1.2) and pay is read exactly as before.
     # Phase 4D.2.3 (changed assertion): was "4d21.2"; rules 4d21.3 (qualification accuracy finalization).
-    assert RULES_VERSION == "4d21.3"
+    # Phase 4D.2.4 (changed assertion): was "4d21.3"; rules 4d21.4 (qualification safety finalization).
+    assert RULES_VERSION == "4d21.4"
     # Phase 4D.2.3 (changed assertion): was "4d21.2"; rules 4d21.3 (qualification accuracy finalization).
-    assert read("Pay is $20 per hour.")["rules_version"] == "4d21.3"
+    # Phase 4D.2.4 (changed assertion): was "4d21.3"; rules 4d21.4 (qualification safety finalization).
+    assert read("Pay is $20 per hour.")["rules_version"] == "4d21.4"
 
 
 @pytest.mark.parametrize("text, title, kept", [

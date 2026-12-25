@@ -214,14 +214,22 @@ const OPTION_DEGREES = {
   phd: "PhD",
   any: "degree",
 };
-const FIELD_NAMES = { it: "IT", cs: "CS" };
+// Phase 4D.2.4 (D2): common abbreviations in capitals, every other word in title case ("Degree in IT",
+// "HVAC Technology"); a field already written with capitals is shown as written.
+const FIELD_NAMES = {
+  it: "IT", cs: "CS", is: "IS", hr: "HR", hvac: "HVAC", gis: "GIS", ux: "UX", ui: "UI", mis: "MIS", cis: "CIS",
+  ai: "AI", ml: "ML", ems: "EMS", esl: "ESL", stem: "STEM", cnc: "CNC", cad: "CAD", erp: "ERP", seo: "SEO",
+  ehs: "EHS", bsn: "BSN",
+};
 const SMALL_WORDS = new Set(["and", "of", "in", "or", "the", "for"]);
 
-function fieldName(field) {
-  if (FIELD_NAMES[field]) return FIELD_NAMES[field];
-  return field
+export function fieldName(field) {
+  const value = String(field || "").trim();
+  if (FIELD_NAMES[value.toLowerCase()]) return FIELD_NAMES[value.toLowerCase()];
+  if (/[A-Z]/.test(value)) return value;
+  return value
     .split(" ")
-    .map((word) => (SMALL_WORDS.has(word) ? word : word.charAt(0).toUpperCase() + word.slice(1)))
+    .map((word) => FIELD_NAMES[word] || (SMALL_WORDS.has(word) ? word : word.charAt(0).toUpperCase() + word.slice(1)))
     .join(" ");
 }
 
@@ -358,7 +366,7 @@ function experienceRows(experience, add) {
 function educationRow(education, add) {
   if (!education || typeof education !== "object") return;
   const name = DEGREE_NAMES[education.level] || "";
-  const majors = Array.isArray(education.majors) ? education.majors.map(text).filter(Boolean) : [];
+  const majors = Array.isArray(education.majors) ? education.majors.map(text).filter(Boolean).map(fieldName) : [];
   const details = [];
   if (education.status === "pursuing") details.push("currently studying");
   if (education.status === "completed") details.push("completed");

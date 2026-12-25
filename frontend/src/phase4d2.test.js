@@ -23,9 +23,11 @@ test("the fixture is from the Phase 4D.2 backend", () => {
   // writes the fixture now reads and matches alternative qualifications (4d21.1).
   // Phase 4D.2.2 (changed assertion): was "4d21.1" for both (qualification generalisation, 4d21.2).
   // Phase 4D.2.3 (changed assertion): was "4d21.2"; rules 4d21.3 (qualification accuracy finalization).
-  assert.equal(fixture.rules_version, "4d21.3");
+  // Phase 4D.2.4 (changed assertion): was "4d21.3"; rules 4d21.4 (qualification safety finalization).
+  assert.equal(fixture.rules_version, "4d21.4");
   // Phase 4D.2.3 (changed assertion): was "4d21.2"; rules 4d21.3 (qualification accuracy finalization).
-  assert.equal(fixture.matching_rules, "4d21.3");
+  // Phase 4D.2.4 (changed assertion): was "4d21.3"; rules 4d21.4 (qualification safety finalization).
+  assert.equal(fixture.matching_rules, "4d21.4");
 });
 
 test("the intern posting shows Internship from the title, never Senior", () => {

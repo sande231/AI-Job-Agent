@@ -24,9 +24,11 @@ const WHO = ["degree", "experience", "in_progress"];
 
 test("the fixture is from the Phase 4D.2.2 backend", () => {
   // Phase 4D.2.3 (changed assertion): was "4d21.2"; rules 4d21.3 (qualification accuracy finalization).
-  assert.equal(fixture.rules_version, "4d21.3");
+  // Phase 4D.2.4 (changed assertion): was "4d21.3"; rules 4d21.4 (qualification safety finalization).
+  assert.equal(fixture.rules_version, "4d21.4");
   // Phase 4D.2.3 (changed assertion): was "4d21.2"; rules 4d21.3 (qualification accuracy finalization).
-  assert.equal(fixture.matching_rules, "4d21.3");
+  // Phase 4D.2.4 (changed assertion): was "4d21.3"; rules 4d21.4 (qualification safety finalization).
+  assert.equal(fixture.matching_rules, "4d21.4");
   assert.equal(QUALIFICATION_ROW, "Education or experience");
 });
 

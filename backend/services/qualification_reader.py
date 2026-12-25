@@ -91,7 +91,10 @@ _HYPHEN_OBJECT = re.compile(r"^\s*(?:[\w-]+\s+){0,2}?(?:experience|track record|
 EXPERIENCE_WORD = re.compile(r"\bexperience\b|\bexp\b", _I)
 _YEARS_CONTEXT = re.compile(
     r"^\s*'?\s*(?:of\b|in\b|as\b|with\b|on\b|spent\b|building|working|developing|designing|running|writing|managing|shipping|leading|"
-    r"professional|hands-on|industry|relevant|related|experience|overall|total)", _I)
+    r"professional|hands-on|industry|relevant|related|experience|overall|total"
+    # Phase 4D.2.4 (G8): a gerund naming the work ("three years coaching clients", "six years administering ...").
+    r"|(?!(?:remaining|following|starting|beginning|including|totaling|totalling|ending|pending|during|according|"
+    r"counting|preceding|prior|thereafter)\b)[a-z]{2,}ing\b)", _I)
 _ASKED_BEFORE = re.compile(
     r"\b(?:must|need|needs|require[sd]?|requirement|you(?:'ll)? (?:have|bring|need)|candidates?|applicants?|minimum|"
     r"love to see|bonus points?|ideally|prefer(?:red)?)\b", _I)
@@ -267,9 +270,10 @@ def _degree_spans(text):
 
 _EDU_EQUIVALENT = re.compile(r"^\s*(?:or\s+)?(?:an? |any )?equivalent(?: (?:education|qualifications?|training|degree))?\s*[.,;:)]*\s*$", _I)
 _EXP_EQUIVALENT = re.compile(r"\b(?:equivalent|comparable)\s+(?:[\w-]+\s+){0,2}?(?:experience|work history|background)\b", _I)
+# Phase 4D.2.4 (R15): "an equivalent combination / mix / blend of education (training, schooling) and experience (work)".
 _COMBINATION = re.compile(
-    r"\bcombination of (?:education|training|schooling) and (?:experience|work)\b"
-    r"|\bcombination of (?:experience|work) and (?:education|training)\b", _I)
+    r"\b(?:combination|mix|blend|mixture) of (?:education|training|schooling|study) and (?:experience|work)\b"
+    r"|\b(?:combination|mix|blend|mixture) of (?:experience|work) and (?:education|training|schooling|study)\b", _I)
 _EXPERIENCE_KIND = re.compile(r"\b(relevant|comparable|related|equivalent|similar|professional|hands-on|practical)\b", _I)
 _RELATED_FIELD = re.compile(
     r",?\s+or\s+(?:an?\s+|another\s+|any\s+)?(?:closely\s+)?(?:related|similar|equivalent|relevant|other)\s+(?:technical\s+|quantitative\s+|scientific\s+)?"
@@ -285,6 +289,9 @@ _CONJUNCT = re.compile(
     r"in addition|additionally|also)\b,?|\s+in addition to\b"
     # Phase 4D.2.3 (R6): "3 years of payroll experience and either a degree or ..." (either opens the alternative).
     r"|\s+(?:and|plus|along with|together with|as well as|with)\s+(?=either\b)", _I)
+_NESTED_JOIN = re.compile(
+    r"\s+(?:plus|and|along with|together with|as well as|alongside|combined with|coupled with)\s+"
+    r"(?=(?:an?\s+|the\s+)?(?:[\w'-]+\s+){0,2}?degree\b[^.;]*?\bor\b)", _I)
 _LEAD = re.compile(
     r"^\s*(?:-\s*)?(?P<lead>or else|or alternatively|alternatively|otherwise|failing that|failing this|barring that|if not|"
     r"or|however|but|though|although|in addition|"
@@ -319,12 +326,26 @@ _CONDITION = re.compile(
     # Phase 4D.2.3 (R7): "those who have not finished a degree", "failing a degree".
     r"(?:have|has|had)(?:\s+not|n't)\s+(?:yet\s+)?(?:finished|completed|earned|obtained)|failing)\s+(?:an?\s+|the\s+|any\s+)?"
     r"(?P<deg>(?:[\w'.-]+\s+){0,3}?degree)\b(?!\s+(?:is\s+)?(?:required|needed|necessary)\b)|\bnon-?degreed\b"
+    # Phase 4D.2.4 (R12): "Not degreed?".
+    r"|\bnot\s+degreed\b"
     r"|\b(?:without|lack(?:s|ing)?|(?:do|does|did)(?:\s+not|n't)\s+(?:have|hold))\s+(?P<pronoun>one|it|such a degree)\b", _I)
 # Phase 4D.2.3 (R10): a substitution allowed only in unstated cases ("In some cases, two years ... can stand in for the
 # degree") is not read as an alternative; the fallback keeps it as needing confirmation.
 _HEDGE = re.compile(r"\b(?:in (?:some|certain|rare|exceptional|special) (?:cases|instances|circumstances)|sometimes|occasionally|"
                     r"case[- ]by[- ]case|at (?:the|our) (?:\w+ )?discretion|depending on)\b", _I)
-_QUESTION = re.compile(r"^\s*(?:no|don't have|do not have|without)\s+(?:an?\s+)?(?:[\w'-]+\s+){0,2}?degree\s*\?\s*$", _I)
+# Phase 4D.2.4 (R12): a short question about not having the degree ("No degree?", "Not degreed?", "Don't have a degree?",
+# "Lacking a bachelor's degree?"); the condition itself is _CONDITION.
+_QUESTION = re.compile(r"^\s*[\w' ,-]{0,50}\?\s*$", _I)
+# Phase 4D.2.4 (R13): a slash between a degree and years ("Bachelor's degree / five years of experience") is unclear.
+_SLASH = re.compile(
+    r"\b(?:degree|bachelor'?s|master'?s|associate'?s?|diploma|ged)\b[^/.;?!]{0,40}?\s/\s*(?:an?\s+|at least\s+)?" + NUM +
+    r"\s*\+?\s*(?:years?|yrs?)\b"
+    r"|\b(?:years?|yrs?)\b[^/.;?!]{0,40}?\s/\s*(?:an?\s+|the\s+)?(?:[\w'-]+\s+){0,2}?degree\b", _I)
+# Phase 4D.2.4 (R14): "The (bachelor's) degree requirement is waived / can be waived for applicants with N years ...".
+_WAIVER = re.compile(r"\bwaiv(?:e|ed|es|ing)\b", _I)
+_WAIVER_EXPERIENCE = re.compile(
+    r"\b(?:sufficient|significant|substantial|relevant|equivalent|comparable|enough|extensive|considerable)\s+"
+    r"(?:[\w-]+\s+)?(?:experience|work experience|work history)\b", _I)
 _ACCEPT = re.compile(
     r"\b(?:is|are|will be|would be|may be|can be)\s+(?:also\s+|equally\s+)?(?:acceptable|accepted|considered)\b"
     r"|\balso\s+(?:qualif\w+|counts?|works?|satisf\w+|meets?)\b|\b(?:may|can|could|will)\s+(?:also\s+)?qualify\b|\bqualifies\b"
@@ -337,7 +358,9 @@ _ACCEPT = re.compile(
 _LOOSE_CUE = re.compile(
     r"\b(?:substitut\w*|lieu|instead|replac\w*|stands? in for|in place|equivalen(?:t|cy) to|alternatives? to|waiv\w*|"
     r"counts? (?:toward|towards|as|for)|in exchange|offsets?|compensat\w* for|make up for|unless|in the event|"
-    r"(?:without|lack\w*|absence of)\s+(?:an?\s+|the\s+|any\s+)?(?:[\w'-]+\s+){0,2}?(?:degree|education|diploma|qualifications?))\b", _I)
+    r"(?:without|lack\w*|absence of)\s+(?:an?\s+|the\s+|any\s+)?(?:[\w'-]+\s+){0,2}?(?:degree|education|diploma|qualifications?)"
+    # Phase 4D.2.4 (R17): uncertainty never makes years mandatory.
+    r"|otherwise|failing|not degreed|(?:combination|mix|blend|mixture) of)\b|\s/\s", _I)
 
 
 # ---------------------------------------------------------------- 2. units
@@ -434,6 +457,8 @@ def _collapse(paths):
 
 def _is_alternative(paths):
     options = [p[0] for p in paths]
+    if len(options) >= 2 and any(o.get("experience") == "combination" for o in options) and any("years" in o for o in options):
+        return True  # Phase 4D.2.4 (R15): "N years, or an equivalent combination of education and experience"
     return len(options) >= 2 and any(_education_side(o) for o in options) and any(_experience_side(o) for o in options)
 
 
@@ -601,6 +626,8 @@ def _years_option(unit, exclude=None):
         kind = _EXPERIENCE_KIND.search(unit.norm[y["e"]:])
         return ({"years": y["low"]}, {"kind": kind.group(1).lower() if kind else None, "text": _path_words(unit, y["s"], exclude)},
                 [(y["start"], y["end"])])
+    if _COMBINATION.search(unit.norm):
+        return {"experience": "combination"}, {"text": unit.norm.strip(" .;,")}, []  # Phase 4D.2.4 (R15)
     if _EXP_EQUIVALENT.search(unit.norm):
         return {"experience": "equivalent"}, {"text": unit.norm.strip(" .;,")}, []
     return None
@@ -620,7 +647,7 @@ def _first_pass_cues():
     global _FIRST_PASS_CUES
     if _FIRST_PASS_CUES is None:
         _FIRST_PASS_CUES = _union([_YEAR_FOR_YEAR, _AND_OR, _HEDGE, _SUBST_OBJECT, _SUBST_PASSIVE, _SUBST_BARE, _CONDITION,
-                                   re.compile(r"\bor\b", _I)])
+                                   re.compile(r"\bor\b", _I), _SLASH, _WAIVER])
     return _FIRST_PASS_CUES
 
 
@@ -650,6 +677,22 @@ def read(posting, ev, majors, preferred_cue):
             continue
         if _HEDGE.search(norm) and has_education and (unit.years or EXPERIENCE_WORD.search(norm)):
             continue
+        # Phase 4D.2.4 (R13): "Degree / N years": unclear, never required years.
+        if _SLASH.search(norm) and unit.degrees and unit.years:
+            groups.append(_group([unit], [], unclear=True, preferred_cue=preferred_cue, text=text, ev=ev))
+            continue
+        # Phase 4D.2.4 (R14): a waiver of the degree requirement for applicants with N years (or with sufficient
+        # experience) is the degree or the years.
+        if _WAIVER.search(norm) and has_education and not _HEDGE.search(norm):
+            other = _years_option(unit)
+            if other is None and _WAIVER_EXPERIENCE.search(norm):
+                other = ({"experience": "equivalent"}, {"text": _WAIVER_EXPERIENCE.search(norm).group(0)}, [])
+            if other is not None:
+                level, match = degree_in(norm)
+                fields = majors(_FIELD_PREFIX.sub("", norm[match.end():], count=1)) if match else []
+                paths = [degree_option(level or "any", fields, norm[match.start():match.end()] if match else "degree"), other]
+                groups.append(_group([unit], paths, conditional=True, preferred_cue=preferred_cue, text=text, ev=ev))
+                continue
         # Substitution (G2).
         subst = _SUBST_OBJECT.search(norm)
         passive = _SUBST_PASSIVE.search(norm)
@@ -719,8 +762,14 @@ def read(posting, ev, majors, preferred_cue):
         # Paths joined by "or", with a cumulative part kept apart (A AND (B OR C)).
         if re.search(r"\bor\b", norm, _I):
             found = None
-            bounds = [m.start() for m in _CONJUNCT.finditer(norm)] + [len(norm)]
-            ends = [m.end() for m in _CONJUNCT.finditer(norm)]
+            joins = list(_CONJUNCT.finditer(norm))
+            # Phase 4D.2.4 (R16): "N years ... plus/and a degree (in X) or comparable experience": the years first, then
+            # the degree's alternative (nested), also without a comma before the joining word.
+            joins += [m for m in _NESTED_JOIN.finditer(norm)
+                      if any(y["s"] < m.start() for y in unit.years) and not any(j.start() <= m.start() < j.end() for j in joins)]
+            joins.sort(key=lambda m: m.start())
+            bounds = [m.start() for m in joins] + [len(norm)]
+            ends = [m.end() for m in joins]
             starts = [0] + ends
             for a, b in zip(starts, bounds):
                 core = norm[a:b]

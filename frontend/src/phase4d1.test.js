@@ -34,7 +34,8 @@ test("4D.1: the four Phase 4D false claims are never shown as the job's pay", ()
   // Phase 4D.2.2 (changed assertion): was "4d21.1"; the posting reader is 4d21.2 (the pay reader is
   // unchanged, and every pay row below is the same).
   // Phase 4D.2.3 (changed assertion): was "4d21.2"; rules 4d21.3 (qualification accuracy finalization).
-  assert.equal(fixture.rules_version, "4d21.3");
+  // Phase 4D.2.4 (changed assertion): was "4d21.3"; rules 4d21.4 (qualification safety finalization).
+  assert.equal(fixture.rules_version, "4d21.4");
   assert.deepEqual(payRows("commission"), [
     ["Pay", "$18 per hour (currency not stated)"],
     ["Commission", "up to $2,000 commission per month (currency not stated)"],

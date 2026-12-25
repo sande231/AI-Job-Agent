@@ -42,9 +42,10 @@ general software posting may not be the specialised work someone wants.
 Nothing here is sent anywhere, stored or scored.
 """
 
+import functools
 import re
 
-RULES_VERSION = "3g.3"
+RULES_VERSION = "3g.4"
 
 # key: (label, title pattern). Order matters only for display.
 AREAS = {
@@ -183,6 +184,177 @@ for _a, _b in _TRANSFERABLE:
 # data job), without making such jobs a match for the career areas.
 EXPERIENCE_CARRIES_OVER = {("accounting", "data_analysis"), ("finance", "data_analysis"),
                            ("accounting", "business_analysis"), ("finance", "business_analysis")}
+
+
+# Phase 4D.2.4 (rules 3g.4, comparable experience M7, approved by the owner): a broad area spans several occupations
+# (a pharmacy cashier and a medical assistant are both healthcare work; a warehouse clerk and a logistics planner both
+# operations), so being in the same broad area does not make two roles the same occupation. The occupations of each
+# broad area, by title words; areas not listed here are one occupation each (software engineering and its kinds, the
+# data areas, machine learning, AI, cloud, DevOps, cybersecurity, product management, business analysis).
+OCCUPATIONS = {
+    "nursing": [
+        ("nurse", r"\b(?:registered |licensed |staff |charge |practical |vocational |travel |school |clinical )?nurse\b"
+                  r"(?!\s+(?:aide|assistant|technician))|\bnursing\b(?!\s+(?:aide|assistant|home))|\brn\b|\blpn\b|\blvn\b"),
+        ("nursing_assistant", r"\bcna\b|\bnurse aide\b|\bnursing (?:aide|assistant)\b|\bpatient care (?:tech|technician|assistant)\b"),
+        ("medical_assistant", r"\bmedical assist|\bclinical (?:medical )?assist"),
+        ("physician", r"\bphysician\b(?!\s+assistant)|\bdoctor\b"),
+        ("physician_assistant", r"\bphysician assistant\b"),
+        ("pharmacy", r"\bpharmacist\b|\bpharmacy (?:technician|tech|intern)\b"),
+        ("clinical_research", r"\bclinical (?:research|trials?)\b"),
+    ],
+    "operations": [
+        ("warehouse", r"\bwarehouse\b|\bpicker\b|\bpacker\b|\bforklift\b|\bstock(?:er| clerk| associate)\b|"
+                      r"\binventory (?:clerk|associate)\b|\bshipping\b|\breceiving\b|\bmaterial handler\b"),
+        ("logistics_planning", r"\blogistics\b|\bsupply chain\b|\b(?:demand|supply|inventory|production|materials?) "
+                               r"(?:planner|planning|analyst|control)\b"),
+        ("procurement", r"\bprocurement\b|\bpurchasing\b|\bbuyer\b"),
+        ("dispatch", r"\bdispatch"),
+        ("operations_management", r"\boperations\b"),
+        ("project_coordination", r"\bproject coordinator\b"),
+    ],
+    "customer_service": [
+        ("customer_support", r"\bcustomer (?:service|support|care|experience)\b|\bclient (?:services?|support)\b|"
+                             r"\bcall cent(?:er|re)\b|\bcontact cent(?:er|re)\b|\bsupport (?:representative|specialist|associate|agent)\b|"
+                             r"\bhelp center\b|\bguest services\b"),
+        ("customer_success", r"\bcustomer success\b"),
+        ("cashier", r"\bcashier\b"),
+    ],
+    "administrative": [
+        ("reception", r"\breceptionist\b|\bfront desk\b"),
+        ("office_administration", r"\badministrative\b|\boffice (?:assistant|coordinator|manager|administrator|clerk|support|admin)\b|"
+                                  r"\badmin assistant\b|\bsecretary\b|\b(?:records|file|office|general) clerk\b"),
+        ("executive_assistant", r"\bexecutive assistant\b"),
+        ("data_entry", r"\bdata entry\b"),
+    ],
+    "healthcare_admin": [
+        ("coding_billing", r"\bmedical (?:billing|biller|coder|coding|records)\b|\bbilling and coding\b|\bhealth information\b"),
+        ("front_office", r"\bmedical (?:receptionist|office|secretary|administrative|scheduler|front desk)\b|"
+                         r"\bpatient (?:services|access|coordinator|scheduler|registration|intake)\b|\bclinic (?:coordinator|receptionist)\b|"
+                         r"\bdental (?:receptionist|office|front desk)\b|\bunit secretary\b"),
+        ("practice_management", r"\bpractice manager\b|\bclinic administrator\b"),
+    ],
+    "education": [
+        ("teaching", r"\bteacher\b(?!\s+(?:assistant|aide))|\beducator\b|\bteaching\b(?!\s+(?:assistant|aide))|\binstructor\b|"
+                     r"\bprofessor\b|\blecturer\b"),
+        ("tutoring", r"\btutor"),
+        ("classroom_support", r"\bpara(?:educator|professional)\b|\bteach(?:er|ing) (?:assistant|aide)\b|\bclassroom (?:aide|assistant)\b"),
+        ("instructional_design", r"\binstructional design|\bcurriculum\b"),
+        ("education_program", r"\beducation (?:program|coordinator|specialist)\b"),
+    ],
+    "sales": [
+        ("retail_sales", r"\bretail (?:associate|specialist)\b|\bsales (?:associate|clerk|floor)\b|\bstore associate\b"),
+        ("business_sales", r"\baccount executive\b|\bbusiness development\b|\bsdr\b|\baccount manager\b|"
+                           r"\bsales\b(?!\s+(?:associate|clerk|floor))"),
+    ],
+    "marketing": [
+        ("content", r"\bcontent\b|\bcopy ?writer\b"),
+        ("digital_marketing", r"\bseo\b|\bdigital marketing\b|\bsocial media\b|\bgrowth marketing\b"),
+        ("brand", r"\bbrand\b"),
+        ("communications", r"\bpublic relations\b|\bcommunications\b"),
+        ("marketing_general", r"\bmarketing\b"),
+    ],
+    "human_resources": [
+        ("recruiting", r"\brecruit|\btalent acquisition\b"),
+        ("payroll", r"\bpayroll\b"),
+        ("benefits", r"\bbenefits (?:specialist|coordinator|administrator|analyst)\b"),
+        ("training", r"\btraining (?:coordinator|specialist|manager)\b|\blearning and development\b"),
+        ("hr_general", r"\bhuman resources\b|\bhr\b|\bpeople (?:operations|partner)\b|\bemployee relations\b|"
+                       r"\bonboarding (?:specialist|coordinator)\b"),
+    ],
+    "accounting": [
+        ("accountant", r"\baccountant\b|\bcpa\b|\baccounting (?:associate|analyst|manager|specialist)\b"),
+        ("bookkeeping", r"\bbookkeep|\baccounts (?:payable|receivable)\b|\baccounting (?:clerk|assistant)\b|\bbilling specialist\b"),
+        ("audit", r"\bauditor\b|\baudit\b"),
+        ("payroll", r"\bpayroll\b"),
+    ],
+    "finance": [
+        ("financial_analysis", r"\bfinancial analyst\b|\bfp&a\b|\bfinance (?:analyst|associate|manager|specialist)\b"),
+        ("treasury", r"\btreasury\b"),
+        ("investment", r"\binvestment\b"),
+    ],
+    "research": [
+        ("scientist", r"\bscientist\b|\bresearcher\b|\bresearch (?:scientist|fellow)\b"),
+        ("research_support", r"\bresearch (?:assistant|associate|technician|coordinator|analyst)\b"),
+    ],
+    "it_support": [
+        ("help_desk", r"\bhelp ?desk\b|\bservice desk\b|\bdesktop support\b|\b(?:it|technical|tech|computer|user) support\b|"
+                      r"\bsupport technician\b|\bdesktop technician\b"),
+        ("networking", r"\bnetwork(?:ing)?\b"),
+        ("systems_administration", r"\bsys(?:tems?)? ?admin|\bsystems? administrator\b"),
+        ("field_service", r"\bfield (?:service|technician)\b"),
+    ],
+    "design": [
+        ("ux_design", r"\bux\b|\bui/ux\b|\buser experience\b|\binteraction designer\b|\bweb designer\b"),
+        ("graphic_design", r"\bgraphic designer\b|\bvisual designer\b"),
+        ("industrial_design", r"\bindustrial designer\b|\bproduct designer\b"),
+        ("interior_design", r"\binterior designer\b"),
+        ("landscape_design", r"\blandscape designer\b"),
+        ("fashion_design", r"\bfashion designer\b"),
+        ("instructional_design", r"\binstructional designer\b"),
+    ],
+}
+BROAD_AREAS = frozenset(OCCUPATIONS)
+_OCCUPATION_PATTERNS = {area: [(key, re.compile(pattern, re.IGNORECASE)) for key, pattern in items]
+                        for area, items in OCCUPATIONS.items()}
+
+
+@functools.lru_cache(maxsize=4096)
+def occupations_in(area, text):
+    """The occupations of a broad area a title (or a posting's words) names; empty for an area of one occupation."""
+    return {key for key, pattern in _OCCUPATION_PATTERNS.get(area, ()) if pattern.search(text or "")}
+
+
+# The occupation named like its area: years "of operations / marketing / human resources experience" ask for work in
+# the area, not for one occupation of it.
+_AREA_NAMED = {"operations": "operations_management", "marketing": "marketing_general", "human_resources": "hr_general"}
+
+
+def same_occupation(areas, role_title, job_title, years_text=""):
+    """
+    Phase 4D.2.4 (M7 b, d): is a role in one of the shared areas the same kind of work as the job? True for an area of
+    one occupation, and when the years name the area itself rather than an occupation of it ("2+ years of healthcare
+    administration experience"); otherwise only when the role's title and the job's title (or the kind of work its
+    years name) name the same occupation of that area.
+    """
+    for area in areas:
+        if area not in BROAD_AREAS:
+            return True
+        named = occupations_in(area, years_text or "")
+        if area in areas_in_title(years_text or "") and named <= {_AREA_NAMED.get(area)}:
+            return True
+        role = occupations_in(area, role_title or "")
+        if role & (occupations_in(area, job_title or "") | named):
+            return True
+    return False
+
+
+# Phase 4D.2.4 (M7): common occupations outside every career area this app knows. A role whose title names one of these
+# is recognised work of another kind: for a job in a recognised career area (or one naming another of these kinds) it is
+# not comparable experience unless its title or duties name the job's work.
+OTHER_OCCUPATIONS = {
+    "food_service": r"\bcooks?\b|\bchef\b|\bbaker\b|\bbarista\b|\bbartender\b|\bwait(?:er|ress|staff)\b|\bdishwasher\b|"
+                    r"\bbusser\b|\bkitchen\b|\bfood (?:service|prep|preparation)\b|\bcatering\b|\bline cook\b|"
+                    r"^\s*server\s*$|\bbanquet server\b|\brestaurant server\b",
+    "personal_care": r"\bbarber\b|\bhair ?(?:stylist|dresser)\b|\bhairdresser\b|\bcosmetologist\b|\bnail technician\b|"
+                     r"\besthetician\b|\bnanny\b|\bbabysitter\b|\bau pair\b",
+    "trades": r"\bcarpenter\b|\bplumber\b|\belectrician\b|\bwelder\b|\broofer\b|\bhouse painter\b|^\s*painter\s*$|"
+              r"\bmechanic\b|\bmachinist\b|\bmason\b|\bpipefitter\b|\bconstruction (?:worker|laborer)\b",
+    "cleaning": r"\bjanitor\b|\bcustodian\b|\bhousekeeper\b|\bcleaner\b",
+    "driving": r"\b(?:delivery|truck|taxi|bus|van|rideshare) driver\b|\bcourier\b|\bmover\b|\bchauffeur\b",
+    "protective": r"\bsecurity (?:guard|officer)\b|\blifeguard\b|\bbouncer\b",
+    "grounds": r"\bgardener\b|\blandscaper\b|\bgroundskeeper\b",
+    "craft": r"\bflorist\b|\btailor\b|\bseamstress\b",
+}
+_OTHER_PATTERNS = {key: re.compile(pattern, re.IGNORECASE) for key, pattern in OTHER_OCCUPATIONS.items()}
+
+
+@functools.lru_cache(maxsize=4096)
+def other_occupation(title):
+    """The kind of work outside every career area a title names (food_service, trades, ...), or None."""
+    for key, pattern in _OTHER_PATTERNS.items():
+        if pattern.search(title or ""):
+            return key
+    return None
 
 
 def experience_carries_over(role_area, job_area):

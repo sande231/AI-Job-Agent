@@ -1,0 +1,135 @@
+{
+ "reader_rules": "4d21.4",
+ "matching_rules": "4d21.4",
+ "files": {
+  "phase3e_dev": {
+   "compared_with": "results/phase4d23_current/phase3e_dev.json",
+   "version_strings_only": true,
+   "count": 0,
+   "differences": []
+  },
+  "phase3e_set3a": {
+   "compared_with": "results/phase4d23_current/phase3e_set3a.json",
+   "version_strings_only": true,
+   "count": 0,
+   "differences": []
+  },
+  "phase3f_dev": {
+   "compared_with": "results/phase4d23_current/phase3f_dev.json",
+   "version_strings_only": true,
+   "count": 0,
+   "differences": []
+  },
+  "phase3g_dev": {
+   "compared_with": "results/phase4d23_current/phase3g_dev.json",
+   "version_strings_only": true,
+   "count": 0,
+   "differences": []
+  },
+  "phase3g1_dev": {
+   "compared_with": "results/phase4d23_current/phase3g1_dev.json",
+   "version_strings_only": true,
+   "count": 1,
+   "differences": [
+    [
+     "/phase3g1_dev/engine/matching_rules",
+     "4d21.3",
+     "4d21.4"
+    ]
+   ]
+  },
+  "phase3g2_dev": {
+   "compared_with": "results/phase4d23_current/phase3g2_dev.json",
+   "version_strings_only": false,
+   "count": 9,
+   "differences": [
+    [
+     "/phase3g2_dev/engine/matching_rules",
+     "4d21.3",
+     "4d21.4"
+    ],
+    [
+     "/phase3g2_dev/missed_verified_experience",
+     0,
+     1
+    ],
+    [
+     "/phase3g2_dev/per_candidate/RC03/experience/missed_verified (length)",
+     0,
+     1
+    ],
+    [
+     "/phase3g2_dev/per_candidate/RC03/experience/per_job/RJ33/months_counted",
+     82,
+     0
+    ],
+    [
+     "/phase3g2_dev/per_candidate/RC03/experience/per_job/RJ33/needs_confirmation",
+     false,
+     true
+    ],
+    [
+     "/phase3g2_dev/per_candidate/RC03/experience/per_job/RJ33/status",
+     "meets",
+     "transferable"
+    ],
+    [
+     "/phase3g2_dev/per_candidate/RC09/experience/per_job/RJ33/months_counted",
+     31,
+     0
+    ],
+    [
+     "/regression/phase3g1_heldout/ndcg_at_10",
+     0.879,
+     0.878
+    ],
+    [
+     "/regression/phase3g1_heldout/per_candidate_D4/HC25",
+     0.998,
+     0.988
+    ]
+   ]
+  },
+  "phase3c1_evaluation": {
+   "compared_with": "results/phase4d23_current/phase3c1_evaluation.json",
+   "version_strings_only": true,
+   "count": 2,
+   "differences": [
+    [
+     "/dev/extractor_version",
+     "4d21.3",
+     "4d21.4"
+    ],
+    [
+     "/heldout/extractor_version",
+     "4d21.3",
+     "4d21.4"
+    ]
+   ]
+  },
+  "phase4c_freshness": {
+   "compared_with": "results/phase4d23_current/phase4c_freshness.json",
+   "version_strings_only": true,
+   "count": 0,
+   "differences": []
+  },
+  "phase4c_freshness_variants": {
+   "compared_with": "results/phase4d23_current/phase4c_freshness_variants.json",
+   "version_strings_only": true,
+   "count": 0,
+   "differences": []
+  },
+  "phase4d_salary": {
+   "compared_with": "results/phase4d23_current/phase4d_salary.json",
+   "version_strings_only": false,
+   "count": 1,
+   "differences": [
+    [
+     "/reader",
+     "rules 4d21.3 (services/salary.py with the Phase 3C.1 posting reader)",
+     "rules 4d21.4 (services/salary.py with the Phase 3C.1 posting reader)"
+    ]
+   ]
+  }
+ }
+}

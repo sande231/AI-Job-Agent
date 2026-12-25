@@ -56,7 +56,9 @@ test("3C.1 requirements: classes, choices, facts, eligibility and conflicts are 
   assert.equal(requirementsSummary(found), "3 required (4 technologies) · 1 preferred · 1 unclear point");
   const facts = Object.fromEntries(found.facts.map((fact) => [fact.key, fact.value]));
   assert.equal(facts.years, "At least 3 years (Python 3 years, SQL 3 years)");
-  assert.equal(facts.degree, "Bachelor's degree in computer science — or equivalent experience");
+  // Phase 4D.2.4 (changed assertion): was "... in computer science ..."; a field is shown in title case with
+  // abbreviations in capitals (D2: "Degree in IT", never "Degree in it").
+  assert.equal(facts.degree, "Bachelor's degree in Computer Science — or equivalent experience");
   assert.equal(facts.employment, "Full-time");
   assert.equal(facts.arrangement, "Hybrid (2 days a week in the office)");
   assert.equal(facts["where-0"], "Must be in Maryland");

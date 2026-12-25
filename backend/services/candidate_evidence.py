@@ -330,8 +330,12 @@ def _decision(review, item_id):
     return (review.get(item_id) or {}).get("decision")
 
 
-def candidate_evidence(profile, reference_date=None):
-    """The evidence view for one profile (see the module docstring)."""
+def candidate_evidence(profile, reference_date=None, details=False):
+    """The evidence view for one profile (see the module docstring).
+
+    Phase 4D.2.4: with details=True (matching only; the API view is unchanged), each timeline row also carries the
+    role's own responsibility lines ("details"), which comparable-experience rule M7 (c) reads.
+    """
     resume_text = profile.get("resume_text") or ""
     review = profile.get("evidence_review") or {}
     understanding = understand_resume(resume_text, reference_date=reference_date)
@@ -427,6 +431,15 @@ def candidate_evidence(profile, reference_date=None):
                 continue
             timeline.append(_profile_row(entry, reference_date))
 
+    if details:
+        lines = {item["id"]: list(item.get("details") or []) for item in understanding["experience"]}
+        entries = {f"profile:{e.get('id')}": e for e in experience_entries}
+        for row in timeline:
+            if row["source"] == "resume":
+                row["details"] = lines.get(row["id"], [])
+            else:
+                entry = entries.get(row["id"]) or {}
+                row["details"] = [line for line in str(entry.get("description") or "").splitlines() if line.strip()]
     _mark_overlaps(timeline, reference_date)
     totals = _totals(timeline, reference_date)
     timeline.sort(key=_timeline_order, reverse=True)
