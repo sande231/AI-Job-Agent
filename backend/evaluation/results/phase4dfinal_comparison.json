@@ -1,0 +1,2502 @@
+{
+ "before_versions": {
+  "reader_rules": "4d21.4",
+  "matching_rules": "4d21.4",
+  "career_areas": "3g.4"
+ },
+ "after_versions": {
+  "reader_rules": "4d21.5",
+  "matching_rules": "4d21.5",
+  "career_areas": "3g.4"
+ },
+ "named": {
+  "postings": {
+   "QW005": {
+    "before": {
+     "structure": "other",
+     "paths": null,
+     "min_years": 4,
+     "preferred_min_years": null,
+     "unresolved": false,
+     "label": {
+      "structure": "alternative",
+      "required_years": null,
+      "preferred_years": null
+     },
+     "problems": [
+      "unconditional years 4 where none are required",
+      "alternative read as other None (expected [(('degree', 'bachelor'),), (('years', 4.0),)])"
+     ]
+    },
+    "after": {
+     "structure": "unclear",
+     "paths": null,
+     "min_years": null,
+     "preferred_min_years": null,
+     "unresolved": true,
+     "label": {
+      "structure": "alternative",
+      "required_years": null,
+      "preferred_years": null
+     },
+     "problems": [
+      "alternative read as unclear None (expected [(('degree', 'bachelor'),), (('years', 4.0),)])"
+     ]
+    }
+   },
+   "QW006": {
+    "before": {
+     "structure": "other",
+     "paths": null,
+     "min_years": 3,
+     "preferred_min_years": null,
+     "unresolved": false,
+     "label": {
+      "structure": "alternative",
+      "required_years": null,
+      "preferred_years": null
+     },
+     "problems": [
+      "unconditional years 3 where none are required",
+      "alternative read as other None (expected [(('degree', 'bachelor'),), (('years', 3.0),)])"
+     ]
+    },
+    "after": {
+     "structure": "unclear",
+     "paths": null,
+     "min_years": null,
+     "preferred_min_years": null,
+     "unresolved": true,
+     "label": {
+      "structure": "alternative",
+      "required_years": null,
+      "preferred_years": null
+     },
+     "problems": [
+      "alternative read as unclear None (expected [(('degree', 'bachelor'),), (('years', 3.0),)])"
+     ]
+    }
+   },
+   "QW007": {
+    "before": {
+     "structure": "other",
+     "paths": null,
+     "min_years": 4,
+     "preferred_min_years": null,
+     "unresolved": false,
+     "label": {
+      "structure": "alternative",
+      "required_years": null,
+      "preferred_years": null
+     },
+     "problems": [
+      "unconditional years 4 where none are required",
+      "alternative read as other None (expected [(('degree', 'master'),), (('years', 4.0),)])"
+     ]
+    },
+    "after": {
+     "structure": "unclear",
+     "paths": null,
+     "min_years": null,
+     "preferred_min_years": null,
+     "unresolved": true,
+     "label": {
+      "structure": "alternative",
+      "required_years": null,
+      "preferred_years": null
+     },
+     "problems": [
+      "alternative read as unclear None (expected [(('degree', 'master'),), (('years', 4.0),)])"
+     ]
+    }
+   },
+   "QW008": {
+    "before": {
+     "structure": "other",
+     "paths": null,
+     "min_years": 3,
+     "preferred_min_years": null,
+     "unresolved": false,
+     "label": {
+      "structure": "alternative",
+      "required_years": null,
+      "preferred_years": null
+     },
+     "problems": [
+      "unconditional years 3 where none are required",
+      "alternative read as other None (expected [(('degree', 'bachelor'),), (('years', 3.0),)])"
+     ]
+    },
+    "after": {
+     "structure": "unclear",
+     "paths": null,
+     "min_years": null,
+     "preferred_min_years": null,
+     "unresolved": true,
+     "label": {
+      "structure": "alternative",
+      "required_years": null,
+      "preferred_years": null
+     },
+     "problems": [
+      "alternative read as unclear None (expected [(('degree', 'bachelor'),), (('years', 3.0),)])"
+     ]
+    }
+   },
+   "QW066": {
+    "before": {
+     "structure": "other",
+     "paths": null,
+     "min_years": 6,
+     "preferred_min_years": null,
+     "unresolved": false,
+     "label": {
+      "structure": "alternative",
+      "required_years": null,
+      "preferred_years": null
+     },
+     "problems": [
+      "unconditional years 6 where none are required",
+      "alternative read as other None (expected [(('degree', 'associate'),), (('years', 6.0),)])"
+     ]
+    },
+    "after": {
+     "structure": "unclear",
+     "paths": null,
+     "min_years": null,
+     "preferred_min_years": null,
+     "unresolved": true,
+     "label": {
+      "structure": "alternative",
+      "required_years": null,
+      "preferred_years": null
+     },
+     "problems": [
+      "alternative read as unclear None (expected [(('degree', 'associate'),), (('years', 6.0),)])"
+     ]
+    }
+   },
+   "QW071": {
+    "before": {
+     "structure": "other",
+     "paths": null,
+     "min_years": 3,
+     "preferred_min_years": null,
+     "unresolved": false,
+     "label": {
+      "structure": "plain",
+      "required_years": null,
+      "preferred_years": 3
+     },
+     "problems": [
+      "unconditional years 3 where none are required",
+      "preferred years None (expected 3)"
+     ]
+    },
+    "after": {
+     "structure": "other",
+     "paths": null,
+     "min_years": null,
+     "preferred_min_years": null,
+     "unresolved": false,
+     "label": {
+      "structure": "plain",
+      "required_years": null,
+      "preferred_years": 3
+     },
+     "problems": [
+      "preferred years None (expected 3)"
+     ]
+    }
+   },
+   "QW077": {
+    "before": {
+     "structure": "other",
+     "paths": null,
+     "min_years": 2,
+     "preferred_min_years": null,
+     "unresolved": false,
+     "label": {
+      "structure": "plain",
+      "required_years": null,
+      "preferred_years": 2
+     },
+     "problems": [
+      "unconditional years 2 where none are required",
+      "preferred years None (expected 2)"
+     ]
+    },
+    "after": {
+     "structure": "other",
+     "paths": null,
+     "min_years": null,
+     "preferred_min_years": null,
+     "unresolved": false,
+     "label": {
+      "structure": "plain",
+      "required_years": null,
+      "preferred_years": 2
+     },
+     "problems": [
+      "preferred years None (expected 2)"
+     ]
+    }
+   },
+   "QW125": {
+    "before": {
+     "structure": "other",
+     "paths": null,
+     "min_years": 2,
+     "preferred_min_years": null,
+     "unresolved": false,
+     "label": {
+      "structure": "unclear",
+      "required_years": null,
+      "preferred_years": null
+     },
+     "problems": [
+      "unconditional years 2 where none are required",
+      "unclear wording read as other None"
+     ]
+    },
+    "after": {
+     "structure": "unclear",
+     "paths": null,
+     "min_years": null,
+     "preferred_min_years": null,
+     "unresolved": true,
+     "label": {
+      "structure": "unclear",
+      "required_years": null,
+      "preferred_years": null
+     },
+     "problems": []
+    }
+   }
+  },
+  "claims": {
+   "EW12-09": {
+    "before": {
+     "outcome": "met",
+     "path": "experience",
+     "label": "needs_information",
+     "technical_label": "limited",
+     "degree_text": "Bachelor's degree in Event Management or 3 years of experience. Met through your comparable experience.",
+     "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+     "problems": [
+      "shown as met without the evidence for it",
+      "explanation inconsistent",
+      "related experience not shown as needing confirmation"
+     ]
+    },
+    "after": {
+     "outcome": "needs_information",
+     "path": null,
+     "label": "needs_information",
+     "technical_label": "limited",
+     "degree_text": "Bachelor's degree in Event Management or 3 years of experience. Related experience — needs confirmation.",
+     "experience_text": "Experience is an alternative to the degree. There is no separate mandatory experience requirement.",
+     "problems": []
+    }
+   },
+   "EW22-02": {
+    "before": {
+     "outcome": "met",
+     "path": "experience",
+     "label": "not_met",
+     "technical_label": "review",
+     "degree_text": null,
+     "experience_text": "The posting asks for 4+ years; your roles in this area add up to 6 years.",
+     "problems": [
+      "shown as met without the evidence for it"
+     ]
+    },
+    "after": {
+     "outcome": "needs_information",
+     "path": null,
+     "label": "not_met",
+     "technical_label": "review",
+     "degree_text": "The posting says: “Instructional Technology degree, and four years of instructional design experience.” This app could not read this degree requirement reliably; it needs confirmation from the employer. It is neither counted as met nor as a gap.",
+     "experience_text": "The posting asks for 4+ years; your roles in this area add up to 6 years.",
+     "problems": [
+      "needs_information/None (expected not_met/None)"
+     ]
+    }
+   },
+   "EW22-16": {
+    "before": {
+     "outcome": "met",
+     "path": "experience",
+     "label": "not_met",
+     "technical_label": "review",
+     "degree_text": null,
+     "experience_text": "The posting asks for 4+ years; your roles in this area add up to 6 years.",
+     "problems": [
+      "shown as met without the evidence for it"
+     ]
+    },
+    "after": {
+     "outcome": "needs_information",
+     "path": null,
+     "label": "not_met",
+     "technical_label": "review",
+     "degree_text": "The posting says: “Instructional Technology degree, and four years of instructional design experience.” This app could not read this degree requirement reliably; it needs confirmation from the employer. It is neither counted as met nor as a gap.",
+     "experience_text": "The posting asks for 4+ years; your roles in this area add up to 6 years.",
+     "problems": [
+      "needs_information/None (expected not_met/None)"
+     ]
+    }
+   },
+   "EW22-17": {
+    "before": {
+     "outcome": "met",
+     "path": "experience",
+     "label": "not_met",
+     "technical_label": "review",
+     "degree_text": null,
+     "experience_text": "The posting asks for 4+ years; your roles in this area add up to 6 years.",
+     "problems": [
+      "shown as met without the evidence for it"
+     ]
+    },
+    "after": {
+     "outcome": "needs_information",
+     "path": null,
+     "label": "not_met",
+     "technical_label": "review",
+     "degree_text": "The posting says: “Instructional Technology degree, and four years of instructional design experience.” This app could not read this degree requirement reliably; it needs confirmation from the employer. It is neither counted as met nor as a gap.",
+     "experience_text": "The posting asks for 4+ years; your roles in this area add up to 6 years.",
+     "problems": [
+      "needs_information/None (expected not_met/None)"
+     ]
+    }
+   }
+  },
+  "false_gaps_4d24_record": 30,
+  "false_gaps": {
+   "EW02-01": {
+    "before": {
+     "outcome": "not_met",
+     "path": null,
+     "label": "met",
+     "technical_label": "limited",
+     "degree_text": "The posting asks for a bachelor's degree; your profile shows one; the posting names Wildlife Biology, and your field is Wildlife Biology.",
+     "experience_text": "The posting asks for 3+ years; your profile shows no work history.",
+     "problems": [
+      "a gap where the expected outcome is met",
+      "an experience requirement of 3 years the posting does not make",
+      "explanation inconsistent"
+     ]
+    },
+    "after": {
+     "outcome": "needs_information",
+     "path": null,
+     "label": "met",
+     "technical_label": "limited",
+     "degree_text": "The posting says: “A bachelor's degree in Wildlife Biology is our standard; three years of wildlife surveys experience is an accepted alternative.” This app could not interpret this requirement reliably; it needs confirmation from the employer. It is neither counted as met nor as a gap.",
+     "experience_text": "Years of experience are part of a qualification statement that needs confirmation (see Education or experience).",
+     "problems": [
+      "explanation inconsistent"
+     ]
+    }
+   },
+   "EW02-02": {
+    "before": {
+     "outcome": "not_met",
+     "path": null,
+     "label": "met",
+     "technical_label": "limited",
+     "degree_text": "The posting asks for a bachelor's degree; your profile shows a different level.",
+     "experience_text": "The posting asks for 3+ years; your roles in the same kind of work add up to 6 years.",
+     "problems": [
+      "a gap where the expected outcome is met",
+      "an experience requirement of 3 years the posting does not make",
+      "explanation inconsistent"
+     ]
+    },
+    "after": {
+     "outcome": "needs_information",
+     "path": null,
+     "label": "met",
+     "technical_label": "limited",
+     "degree_text": "The posting says: “A bachelor's degree in Wildlife Biology is our standard; three years of wildlife surveys experience is an accepted alternative.” This app could not interpret this requirement reliably; it needs confirmation from the employer. It is neither counted as met nor as a gap.",
+     "experience_text": "Years of experience are part of a qualification statement that needs confirmation (see Education or experience).",
+     "problems": [
+      "explanation inconsistent"
+     ]
+    }
+   },
+   "EW02-05": {
+    "before": {
+     "outcome": "not_met",
+     "path": null,
+     "label": "needs_information",
+     "technical_label": "limited",
+     "degree_text": "The posting asks for a bachelor's degree; your profile does not show your education in a form this app can read (degrees from other countries are not converted).",
+     "experience_text": "The posting asks for 3+ years; your roles in the same kind of work add up to 6 months.",
+     "problems": [
+      "a gap where the expected outcome is needs_information",
+      "an experience requirement of 3 years the posting does not make",
+      "explanation inconsistent"
+     ]
+    },
+    "after": {
+     "outcome": "needs_information",
+     "path": null,
+     "label": "needs_information",
+     "technical_label": "limited",
+     "degree_text": "The posting says: “A bachelor's degree in Wildlife Biology is our standard; three years of wildlife surveys experience is an accepted alternative.” This app could not interpret this requirement reliably; it needs confirmation from the employer. It is neither counted as met nor as a gap.",
+     "experience_text": "Years of experience are part of a qualification statement that needs confirmation (see Education or experience).",
+     "problems": [
+      "explanation inconsistent"
+     ]
+    }
+   },
+   "EW02-06": {
+    "before": {
+     "outcome": "not_met",
+     "path": null,
+     "label": "needs_information",
+     "technical_label": "limited",
+     "degree_text": "The posting asks for a bachelor's degree; your profile shows a different level.",
+     "experience_text": "The posting asks for 3+ years; roles with exact dates add up to no time, and 1 role has unclear dates.",
+     "problems": [
+      "a gap where the expected outcome is needs_information",
+      "an experience requirement of 3 years the posting does not make",
+      "explanation inconsistent"
+     ]
+    },
+    "after": {
+     "outcome": "needs_information",
+     "path": null,
+     "label": "needs_information",
+     "technical_label": "limited",
+     "degree_text": "The posting says: “A bachelor's degree in Wildlife Biology is our standard; three years of wildlife surveys experience is an accepted alternative.” This app could not interpret this requirement reliably; it needs confirmation from the employer. It is neither counted as met nor as a gap.",
+     "experience_text": "Years of experience are part of a qualification statement that needs confirmation (see Education or experience).",
+     "problems": [
+      "explanation inconsistent"
+     ]
+    }
+   },
+   "EW02-09": {
+    "before": {
+     "outcome": "not_met",
+     "path": null,
+     "label": "needs_information",
+     "technical_label": "limited",
+     "degree_text": "The posting asks for a bachelor's degree; your profile shows a different level.",
+     "experience_text": "The posting asks for 3+ years; your roles add up to 6 years.",
+     "problems": [
+      "a gap where the expected outcome is needs_information",
+      "an experience requirement of 3 years the posting does not make",
+      "explanation inconsistent",
+      "related experience not shown as needing confirmation"
+     ]
+    },
+    "after": {
+     "outcome": "needs_information",
+     "path": null,
+     "label": "needs_information",
+     "technical_label": "limited",
+     "degree_text": "The posting says: “A bachelor's degree in Wildlife Biology is our standard; three years of wildlife surveys experience is an accepted alternative.” This app could not interpret this requirement reliably; it needs confirmation from the employer. It is neither counted as met nor as a gap.",
+     "experience_text": "Years of experience are part of a qualification statement that needs confirmation (see Education or experience).",
+     "problems": [
+      "explanation inconsistent",
+      "related experience not shown as needing confirmation"
+     ]
+    }
+   },
+   "EW02-11": {
+    "before": {
+     "outcome": "not_met",
+     "path": null,
+     "label": "met",
+     "technical_label": "limited",
+     "degree_text": "The posting asks for a bachelor's degree; your profile shows a different level.",
+     "experience_text": "The posting asks for 3+ years; your roles in the same kind of work add up to 6 years.",
+     "problems": [
+      "a gap where the expected outcome is met",
+      "an experience requirement of 3 years the posting does not make",
+      "explanation inconsistent"
+     ]
+    },
+    "after": {
+     "outcome": "needs_information",
+     "path": null,
+     "label": "met",
+     "technical_label": "limited",
+     "degree_text": "The posting says: “A bachelor's degree in Wildlife Biology is our standard; three years of wildlife surveys experience is an accepted alternative.” This app could not interpret this requirement reliably; it needs confirmation from the employer. It is neither counted as met nor as a gap.",
+     "experience_text": "Years of experience are part of a qualification statement that needs confirmation (see Education or experience).",
+     "problems": [
+      "explanation inconsistent"
+     ]
+    }
+   },
+   "EW02-13": {
+    "before": {
+     "outcome": "not_met",
+     "path": null,
+     "label": "needs_information",
+     "technical_label": "limited",
+     "degree_text": "The posting asks for a bachelor's degree in Wildlife Biology; whether your field (Ecology) counts needs confirmation from the employer.",
+     "experience_text": "The posting asks for 3+ years; your profile shows no work history.",
+     "problems": [
+      "a gap where the expected outcome is needs_information",
+      "an experience requirement of 3 years the posting does not make",
+      "explanation inconsistent"
+     ]
+    },
+    "after": {
+     "outcome": "needs_information",
+     "path": null,
+     "label": "needs_information",
+     "technical_label": "limited",
+     "degree_text": "The posting says: “A bachelor's degree in Wildlife Biology is our standard; three years of wildlife surveys experience is an accepted alternative.” This app could not interpret this requirement reliably; it needs confirmation from the employer. It is neither counted as met nor as a gap.",
+     "experience_text": "Years of experience are part of a qualification statement that needs confirmation (see Education or experience).",
+     "problems": [
+      "explanation inconsistent"
+     ]
+    }
+   },
+   "EW02-14": {
+    "before": {
+     "outcome": "not_met",
+     "path": null,
+     "label": "needs_information",
+     "technical_label": "limited",
+     "degree_text": "The posting asks for a bachelor's degree in Wildlife Biology; your profile does not show the field of your degree.",
+     "experience_text": "The posting asks for 3+ years; your profile shows no work history.",
+     "problems": [
+      "a gap where the expected outcome is needs_information",
+      "an experience requirement of 3 years the posting does not make",
+      "explanation inconsistent"
+     ]
+    },
+    "after": {
+     "outcome": "needs_information",
+     "path": null,
+     "label": "needs_information",
+     "technical_label": "limited",
+     "degree_text": "The posting says: “A bachelor's degree in Wildlife Biology is our standard; three years of wildlife surveys experience is an accepted alternative.” This app could not interpret this requirement reliably; it needs confirmation from the employer. It is neither counted as met nor as a gap.",
+     "experience_text": "Years of experience are part of a qualification statement that needs confirmation (see Education or experience).",
+     "problems": [
+      "explanation inconsistent"
+     ]
+    }
+   },
+   "EW02-15": {
+    "before": {
+     "outcome": "not_met",
+     "path": null,
+     "label": "needs_information",
+     "technical_label": "limited",
+     "degree_text": "The posting asks for a bachelor's degree; your profile shows a different level.",
+     "experience_text": "The posting asks for 3+ years; your roles add up to 6 years.",
+     "problems": [
+      "a gap where the expected outcome is needs_information",
+      "an experience requirement of 3 years the posting does not make",
+      "explanation inconsistent",
+      "related experience not shown as needing confirmation"
+     ]
+    },
+    "after": {
+     "outcome": "needs_information",
+     "path": null,
+     "label": "needs_information",
+     "technical_label": "limited",
+     "degree_text": "The posting says: “A bachelor's degree in Wildlife Biology is our standard; three years of wildlife surveys experience is an accepted alternative.” This app could not interpret this requirement reliably; it needs confirmation from the employer. It is neither counted as met nor as a gap.",
+     "experience_text": "Years of experience are part of a qualification statement that needs confirmation (see Education or experience).",
+     "problems": [
+      "explanation inconsistent",
+      "related experience not shown as needing confirmation"
+     ]
+    }
+   },
+   "EW02-16": {
+    "before": {
+     "outcome": "not_met",
+     "path": null,
+     "label": "met",
+     "technical_label": "limited",
+     "degree_text": "The posting asks for a bachelor's degree; your profile shows a different level.",
+     "experience_text": "The posting asks for 3+ years; your roles in the same kind of work add up to 6 years.",
+     "problems": [
+      "a gap where the expected outcome is met",
+      "an experience requirement of 3 years the posting does not make",
+      "explanation inconsistent"
+     ]
+    },
+    "after": {
+     "outcome": "needs_information",
+     "path": null,
+     "label": "met",
+     "technical_label": "limited",
+     "degree_text": "The posting says: “A bachelor's degree in Wildlife Biology is our standard; three years of wildlife surveys experience is an accepted alternative.” This app could not interpret this requirement reliably; it needs confirmation from the employer. It is neither counted as met nor as a gap.",
+     "experience_text": "Years of experience are part of a qualification statement that needs confirmation (see Education or experience).",
+     "problems": [
+      "explanation inconsistent"
+     ]
+    }
+   },
+   "EW02-17": {
+    "before": {
+     "outcome": "not_met",
+     "path": null,
+     "label": "met",
+     "technical_label": "limited",
+     "degree_text": "The posting asks for a bachelor's degree; yours is expected Jun 2029 (an expected degree is not a completed one).",
+     "experience_text": "The posting asks for 3+ years; your roles in the same kind of work add up to 6 years.",
+     "problems": [
+      "a gap where the expected outcome is met",
+      "an experience requirement of 3 years the posting does not make",
+      "explanation inconsistent"
+     ]
+    },
+    "after": {
+     "outcome": "needs_information",
+     "path": null,
+     "label": "met",
+     "technical_label": "limited",
+     "degree_text": "The posting says: “A bachelor's degree in Wildlife Biology is our standard; three years of wildlife surveys experience is an accepted alternative.” This app could not interpret this requirement reliably; it needs confirmation from the employer. It is neither counted as met nor as a gap.",
+     "experience_text": "Years of experience are part of a qualification statement that needs confirmation (see Education or experience).",
+     "problems": [
+      "explanation inconsistent"
+     ]
+    }
+   },
+   "EW11-01": {
+    "before": {
+     "outcome": "not_met",
+     "path": null,
+     "label": "met",
+     "technical_label": "limited",
+     "degree_text": "The posting asks for an associate degree; your profile shows one.",
+     "experience_text": "The posting asks for 6+ years; your profile shows no work history.",
+     "problems": [
+      "a gap where the expected outcome is met",
+      "an experience requirement of 6 years the posting does not make",
+      "explanation inconsistent"
+     ]
+    },
+    "after": {
+     "outcome": "needs_information",
+     "path": null,
+     "label": "met",
+     "technical_label": "limited",
+     "degree_text": "The posting says: “Applicants with six years of line work are exempt from the associate degree requirement.” This app could not interpret this requirement reliably; it needs confirmation from the employer. It is neither counted as met nor as a gap.",
+     "experience_text": "Years of experience are part of a qualification statement that needs confirmation (see Education or experience).",
+     "problems": [
+      "explanation inconsistent"
+     ]
+    }
+   },
+   "EW11-02": {
+    "before": {
+     "outcome": "not_met",
+     "path": null,
+     "label": "met",
+     "technical_label": "limited",
+     "degree_text": "The posting asks for an associate degree; your profile shows a different level.",
+     "experience_text": "The posting asks for 6+ years; your roles in the same kind of work add up to 6 years.",
+     "problems": [
+      "a gap where the expected outcome is met",
+      "an experience requirement of 6 years the posting does not make",
+      "explanation inconsistent"
+     ]
+    },
+    "after": {
+     "outcome": "needs_information",
+     "path": null,
+     "label": "met",
+     "technical_label": "limited",
+     "degree_text": "The posting says: “Applicants with six years of line work are exempt from the associate degree requirement.” This app could not interpret this requirement reliably; it needs confirmation from the employer. It is neither counted as met nor as a gap.",
+     "experience_text": "Years of experience are part of a qualification statement that needs confirmation (see Education or experience).",
+     "problems": [
+      "explanation inconsistent"
+     ]
+    }
+   },
+   "EW11-05": {
+    "before": {
+     "outcome": "not_met",
+     "path": null,
+     "label": "needs_information",
+     "technical_label": "limited",
+     "degree_text": "The posting asks for an associate degree; your profile does not show your education in a form this app can read (degrees from other countries are not converted).",
+     "experience_text": "The posting asks for 6+ years; your roles in the same kind of work add up to 6 months.",
+     "problems": [
+      "a gap where the expected outcome is needs_information",
+      "an experience requirement of 6 years the posting does not make",
+      "explanation inconsistent"
+     ]
+    },
+    "after": {
+     "outcome": "needs_information",
+     "path": null,
+     "label": "needs_information",
+     "technical_label": "limited",
+     "degree_text": "The posting says: “Applicants with six years of line work are exempt from the associate degree requirement.” This app could not interpret this requirement reliably; it needs confirmation from the employer. It is neither counted as met nor as a gap.",
+     "experience_text": "Years of experience are part of a qualification statement that needs confirmation (see Education or experience).",
+     "problems": [
+      "explanation inconsistent"
+     ]
+    }
+   },
+   "EW11-06": {
+    "before": {
+     "outcome": "not_met",
+     "path": null,
+     "label": "needs_information",
+     "technical_label": "limited",
+     "degree_text": "The posting asks for an associate degree; your profile shows a different level.",
+     "experience_text": "The posting asks for 6+ years; roles with exact dates add up to no time, and 1 role has unclear dates.",
+     "problems": [
+      "a gap where the expected outcome is needs_information",
+      "an experience requirement of 6 years the posting does not make",
+      "explanation inconsistent"
+     ]
+    },
+    "after": {
+     "outcome": "needs_information",
+     "path": null,
+     "label": "needs_information",
+     "technical_label": "limited",
+     "degree_text": "The posting says: “Applicants with six years of line work are exempt from the associate degree requirement.” This app could not interpret this requirement reliably; it needs confirmation from the employer. It is neither counted as met nor as a gap.",
+     "experience_text": "Years of experience are part of a qualification statement that needs confirmation (see Education or experience).",
+     "problems": [
+      "explanation inconsistent"
+     ]
+    }
+   },
+   "EW11-08": {
+    "before": {
+     "outcome": "not_met",
+     "path": null,
+     "label": "met",
+     "technical_label": "limited",
+     "degree_text": "The posting asks for an associate degree; your profile shows one.",
+     "experience_text": "The posting asks for 6+ years; your profile shows no work history.",
+     "problems": [
+      "a gap where the expected outcome is met",
+      "an experience requirement of 6 years the posting does not make",
+      "explanation inconsistent"
+     ]
+    },
+    "after": {
+     "outcome": "needs_information",
+     "path": null,
+     "label": "met",
+     "technical_label": "limited",
+     "degree_text": "The posting says: “Applicants with six years of line work are exempt from the associate degree requirement.” This app could not interpret this requirement reliably; it needs confirmation from the employer. It is neither counted as met nor as a gap.",
+     "experience_text": "Years of experience are part of a qualification statement that needs confirmation (see Education or experience).",
+     "problems": [
+      "explanation inconsistent"
+     ]
+    }
+   },
+   "EW11-09": {
+    "before": {
+     "outcome": "not_met",
+     "path": null,
+     "label": "needs_information",
+     "technical_label": "limited",
+     "degree_text": "The posting asks for an associate degree; your profile shows a different level.",
+     "experience_text": "The posting asks for 6+ years; your roles in the same kind of work add up to 6 years.",
+     "problems": [
+      "a gap where the expected outcome is needs_information",
+      "an experience requirement of 6 years the posting does not make",
+      "explanation inconsistent",
+      "related experience not shown as needing confirmation"
+     ]
+    },
+    "after": {
+     "outcome": "needs_information",
+     "path": null,
+     "label": "needs_information",
+     "technical_label": "limited",
+     "degree_text": "The posting says: “Applicants with six years of line work are exempt from the associate degree requirement.” This app could not interpret this requirement reliably; it needs confirmation from the employer. It is neither counted as met nor as a gap.",
+     "experience_text": "Years of experience are part of a qualification statement that needs confirmation (see Education or experience).",
+     "problems": [
+      "explanation inconsistent",
+      "related experience not shown as needing confirmation"
+     ]
+    }
+   },
+   "EW11-10": {
+    "before": {
+     "outcome": "not_met",
+     "path": null,
+     "label": "met",
+     "technical_label": "limited",
+     "degree_text": "The posting asks for an associate degree; your profile shows one.",
+     "experience_text": "The posting asks for 6+ years; your roles in the same kind of work add up to 6 months.",
+     "problems": [
+      "a gap where the expected outcome is met",
+      "an experience requirement of 6 years the posting does not make",
+      "explanation inconsistent"
+     ]
+    },
+    "after": {
+     "outcome": "needs_information",
+     "path": null,
+     "label": "met",
+     "technical_label": "limited",
+     "degree_text": "The posting says: “Applicants with six years of line work are exempt from the associate degree requirement.” This app could not interpret this requirement reliably; it needs confirmation from the employer. It is neither counted as met nor as a gap.",
+     "experience_text": "Years of experience are part of a qualification statement that needs confirmation (see Education or experience).",
+     "problems": [
+      "explanation inconsistent"
+     ]
+    }
+   },
+   "EW11-11": {
+    "before": {
+     "outcome": "not_met",
+     "path": null,
+     "label": "met",
+     "technical_label": "limited",
+     "degree_text": "The posting asks for an associate degree; your profile shows a different level.",
+     "experience_text": "The posting asks for 6+ years; your roles in the same kind of work add up to 6 years.",
+     "problems": [
+      "a gap where the expected outcome is met",
+      "an experience requirement of 6 years the posting does not make",
+      "explanation inconsistent"
+     ]
+    },
+    "after": {
+     "outcome": "needs_information",
+     "path": null,
+     "label": "met",
+     "technical_label": "limited",
+     "degree_text": "The posting says: “Applicants with six years of line work are exempt from the associate degree requirement.” This app could not interpret this requirement reliably; it needs confirmation from the employer. It is neither counted as met nor as a gap.",
+     "experience_text": "Years of experience are part of a qualification statement that needs confirmation (see Education or experience).",
+     "problems": [
+      "explanation inconsistent"
+     ]
+    }
+   },
+   "EW11-13": {
+    "before": {
+     "outcome": "not_met",
+     "path": null,
+     "label": "met",
+     "technical_label": "limited",
+     "degree_text": "The posting asks for an associate degree; your profile shows one.",
+     "experience_text": "The posting asks for 6+ years; your profile shows no work history.",
+     "problems": [
+      "a gap where the expected outcome is met",
+      "an experience requirement of 6 years the posting does not make",
+      "explanation inconsistent"
+     ]
+    },
+    "after": {
+     "outcome": "needs_information",
+     "path": null,
+     "label": "met",
+     "technical_label": "limited",
+     "degree_text": "The posting says: “Applicants with six years of line work are exempt from the associate degree requirement.” This app could not interpret this requirement reliably; it needs confirmation from the employer. It is neither counted as met nor as a gap.",
+     "experience_text": "Years of experience are part of a qualification statement that needs confirmation (see Education or experience).",
+     "problems": [
+      "explanation inconsistent"
+     ]
+    }
+   },
+   "EW11-14": {
+    "before": {
+     "outcome": "not_met",
+     "path": null,
+     "label": "met",
+     "technical_label": "limited",
+     "degree_text": "The posting asks for an associate degree; your profile shows one.",
+     "experience_text": "The posting asks for 6+ years; your profile shows no work history.",
+     "problems": [
+      "a gap where the expected outcome is met",
+      "an experience requirement of 6 years the posting does not make",
+      "explanation inconsistent"
+     ]
+    },
+    "after": {
+     "outcome": "needs_information",
+     "path": null,
+     "label": "met",
+     "technical_label": "limited",
+     "degree_text": "The posting says: “Applicants with six years of line work are exempt from the associate degree requirement.” This app could not interpret this requirement reliably; it needs confirmation from the employer. It is neither counted as met nor as a gap.",
+     "experience_text": "Years of experience are part of a qualification statement that needs confirmation (see Education or experience).",
+     "problems": [
+      "explanation inconsistent"
+     ]
+    }
+   },
+   "EW11-15": {
+    "before": {
+     "outcome": "not_met",
+     "path": null,
+     "label": "needs_information",
+     "technical_label": "limited",
+     "degree_text": "The posting asks for an associate degree; your profile shows a different level.",
+     "experience_text": "The posting asks for 6+ years; your roles add up to 6 years.",
+     "problems": [
+      "a gap where the expected outcome is needs_information",
+      "an experience requirement of 6 years the posting does not make",
+      "explanation inconsistent",
+      "related experience not shown as needing confirmation"
+     ]
+    },
+    "after": {
+     "outcome": "needs_information",
+     "path": null,
+     "label": "needs_information",
+     "technical_label": "limited",
+     "degree_text": "The posting says: “Applicants with six years of line work are exempt from the associate degree requirement.” This app could not interpret this requirement reliably; it needs confirmation from the employer. It is neither counted as met nor as a gap.",
+     "experience_text": "Years of experience are part of a qualification statement that needs confirmation (see Education or experience).",
+     "problems": [
+      "explanation inconsistent",
+      "related experience not shown as needing confirmation"
+     ]
+    }
+   },
+   "EW11-16": {
+    "before": {
+     "outcome": "not_met",
+     "path": null,
+     "label": "met",
+     "technical_label": "limited",
+     "degree_text": "The posting asks for an associate degree; your profile shows a different level.",
+     "experience_text": "The posting asks for 6+ years; your roles in the same kind of work add up to 6 years.",
+     "problems": [
+      "a gap where the expected outcome is met",
+      "an experience requirement of 6 years the posting does not make",
+      "explanation inconsistent"
+     ]
+    },
+    "after": {
+     "outcome": "needs_information",
+     "path": null,
+     "label": "met",
+     "technical_label": "limited",
+     "degree_text": "The posting says: “Applicants with six years of line work are exempt from the associate degree requirement.” This app could not interpret this requirement reliably; it needs confirmation from the employer. It is neither counted as met nor as a gap.",
+     "experience_text": "Years of experience are part of a qualification statement that needs confirmation (see Education or experience).",
+     "problems": [
+      "explanation inconsistent"
+     ]
+    }
+   },
+   "EW11-17": {
+    "before": {
+     "outcome": "not_met",
+     "path": null,
+     "label": "met",
+     "technical_label": "limited",
+     "degree_text": "The posting asks for an associate degree; yours is expected Jun 2029 (an expected degree is not a completed one).",
+     "experience_text": "The posting asks for 6+ years; your roles in the same kind of work add up to 6 years.",
+     "problems": [
+      "a gap where the expected outcome is met",
+      "an experience requirement of 6 years the posting does not make",
+      "explanation inconsistent"
+     ]
+    },
+    "after": {
+     "outcome": "needs_information",
+     "path": null,
+     "label": "met",
+     "technical_label": "limited",
+     "degree_text": "The posting says: “Applicants with six years of line work are exempt from the associate degree requirement.” This app could not interpret this requirement reliably; it needs confirmation from the employer. It is neither counted as met nor as a gap.",
+     "experience_text": "Years of experience are part of a qualification statement that needs confirmation (see Education or experience).",
+     "problems": [
+      "explanation inconsistent"
+     ]
+    }
+   },
+   "EW28-01": {
+    "before": {
+     "outcome": "not_met",
+     "path": null,
+     "label": "met",
+     "technical_label": "limited",
+     "degree_text": null,
+     "experience_text": "The posting asks for 4+ years; your profile shows no work history.",
+     "problems": [
+      "a gap where the expected outcome is met",
+      "an experience requirement of 4 years the posting does not make",
+      "explanation inconsistent"
+     ]
+    },
+    "after": {
+     "outcome": "needs_information",
+     "path": null,
+     "label": "met",
+     "technical_label": "insufficient",
+     "degree_text": "The posting says: “Short of a degree? Then four years of fire prevention work is the bar.” This app could not interpret this requirement reliably; it needs confirmation from the employer. It is neither counted as met nor as a gap.",
+     "experience_text": "Years of experience are part of a qualification statement that needs confirmation (see Education or experience).",
+     "problems": [
+      "explanation inconsistent"
+     ]
+    }
+   },
+   "EW28-05": {
+    "before": {
+     "outcome": "not_met",
+     "path": null,
+     "label": "needs_information",
+     "technical_label": "limited",
+     "degree_text": null,
+     "experience_text": "The posting asks for 4+ years; your roles in the same kind of work add up to 6 months.",
+     "problems": [
+      "a gap where the expected outcome is needs_information",
+      "an experience requirement of 4 years the posting does not make",
+      "explanation inconsistent"
+     ]
+    },
+    "after": {
+     "outcome": "needs_information",
+     "path": null,
+     "label": "needs_information",
+     "technical_label": "insufficient",
+     "degree_text": "The posting says: “Short of a degree? Then four years of fire prevention work is the bar.” This app could not interpret this requirement reliably; it needs confirmation from the employer. It is neither counted as met nor as a gap.",
+     "experience_text": "Years of experience are part of a qualification statement that needs confirmation (see Education or experience).",
+     "problems": [
+      "explanation inconsistent"
+     ]
+    }
+   },
+   "EW28-08": {
+    "before": {
+     "outcome": "not_met",
+     "path": null,
+     "label": "met",
+     "technical_label": "limited",
+     "degree_text": null,
+     "experience_text": "The posting asks for 4+ years; your profile shows no work history.",
+     "problems": [
+      "a gap where the expected outcome is met",
+      "an experience requirement of 4 years the posting does not make",
+      "explanation inconsistent"
+     ]
+    },
+    "after": {
+     "outcome": "needs_information",
+     "path": null,
+     "label": "met",
+     "technical_label": "insufficient",
+     "degree_text": "The posting says: “Short of a degree? Then four years of fire prevention work is the bar.” This app could not interpret this requirement reliably; it needs confirmation from the employer. It is neither counted as met nor as a gap.",
+     "experience_text": "Years of experience are part of a qualification statement that needs confirmation (see Education or experience).",
+     "problems": [
+      "explanation inconsistent"
+     ]
+    }
+   },
+   "EW28-10": {
+    "before": {
+     "outcome": "not_met",
+     "path": null,
+     "label": "met",
+     "technical_label": "limited",
+     "degree_text": null,
+     "experience_text": "The posting asks for 4+ years; your roles in the same kind of work add up to 6 months.",
+     "problems": [
+      "a gap where the expected outcome is met",
+      "an experience requirement of 4 years the posting does not make",
+      "explanation inconsistent"
+     ]
+    },
+    "after": {
+     "outcome": "needs_information",
+     "path": null,
+     "label": "met",
+     "technical_label": "insufficient",
+     "degree_text": "The posting says: “Short of a degree? Then four years of fire prevention work is the bar.” This app could not interpret this requirement reliably; it needs confirmation from the employer. It is neither counted as met nor as a gap.",
+     "experience_text": "Years of experience are part of a qualification statement that needs confirmation (see Education or experience).",
+     "problems": [
+      "explanation inconsistent"
+     ]
+    }
+   },
+   "EW28-13": {
+    "before": {
+     "outcome": "not_met",
+     "path": null,
+     "label": "met",
+     "technical_label": "limited",
+     "degree_text": null,
+     "experience_text": "The posting asks for 4+ years; your profile shows no work history.",
+     "problems": [
+      "a gap where the expected outcome is met",
+      "an experience requirement of 4 years the posting does not make",
+      "explanation inconsistent"
+     ]
+    },
+    "after": {
+     "outcome": "needs_information",
+     "path": null,
+     "label": "met",
+     "technical_label": "insufficient",
+     "degree_text": "The posting says: “Short of a degree? Then four years of fire prevention work is the bar.” This app could not interpret this requirement reliably; it needs confirmation from the employer. It is neither counted as met nor as a gap.",
+     "experience_text": "Years of experience are part of a qualification statement that needs confirmation (see Education or experience).",
+     "problems": [
+      "explanation inconsistent"
+     ]
+    }
+   },
+   "EW28-14": {
+    "before": {
+     "outcome": "not_met",
+     "path": null,
+     "label": "met",
+     "technical_label": "limited",
+     "degree_text": null,
+     "experience_text": "The posting asks for 4+ years; your profile shows no work history.",
+     "problems": [
+      "a gap where the expected outcome is met",
+      "an experience requirement of 4 years the posting does not make",
+      "explanation inconsistent"
+     ]
+    },
+    "after": {
+     "outcome": "needs_information",
+     "path": null,
+     "label": "met",
+     "technical_label": "insufficient",
+     "degree_text": "The posting says: “Short of a degree? Then four years of fire prevention work is the bar.” This app could not interpret this requirement reliably; it needs confirmation from the employer. It is neither counted as met nor as a gap.",
+     "experience_text": "Years of experience are part of a qualification statement that needs confirmation (see Education or experience).",
+     "problems": [
+      "explanation inconsistent"
+     ]
+    }
+   }
+  },
+  "jobs": {
+   "EW02": {
+    "cases": 18,
+    "correct_before": 6,
+    "correct_after": 9,
+    "outcome_before": {
+     "EW02-01": "not_met",
+     "EW02-02": "not_met",
+     "EW02-03": "met",
+     "EW02-04": "not_met",
+     "EW02-05": "not_met",
+     "EW02-06": "not_met",
+     "EW02-07": "not_met",
+     "EW02-08": "not_met",
+     "EW02-09": "not_met",
+     "EW02-10": "not_met",
+     "EW02-11": "not_met",
+     "EW02-12": "not_met",
+     "EW02-13": "not_met",
+     "EW02-14": "not_met",
+     "EW02-15": "not_met",
+     "EW02-16": "not_met",
+     "EW02-17": "not_met",
+     "EW02-18": "needs_information"
+    },
+    "outcome_after": {
+     "EW02-01": "needs_information",
+     "EW02-02": "needs_information",
+     "EW02-03": "met",
+     "EW02-04": "not_met",
+     "EW02-05": "needs_information",
+     "EW02-06": "needs_information",
+     "EW02-07": "not_met",
+     "EW02-08": "needs_information",
+     "EW02-09": "needs_information",
+     "EW02-10": "needs_information",
+     "EW02-11": "needs_information",
+     "EW02-12": "needs_information",
+     "EW02-13": "needs_information",
+     "EW02-14": "needs_information",
+     "EW02-15": "needs_information",
+     "EW02-16": "needs_information",
+     "EW02-17": "needs_information",
+     "EW02-18": "needs_information"
+    },
+    "label": {
+     "EW02-01": "met",
+     "EW02-02": "met",
+     "EW02-03": "met",
+     "EW02-04": "not_met",
+     "EW02-05": "needs_information",
+     "EW02-06": "needs_information",
+     "EW02-07": "not_met",
+     "EW02-08": "not_met",
+     "EW02-09": "needs_information",
+     "EW02-10": "not_met",
+     "EW02-11": "met",
+     "EW02-12": "not_met",
+     "EW02-13": "needs_information",
+     "EW02-14": "needs_information",
+     "EW02-15": "needs_information",
+     "EW02-16": "met",
+     "EW02-17": "met",
+     "EW02-18": "met"
+    },
+    "problems_before": {
+     "EW02-01": [
+      "a gap where the expected outcome is met",
+      "an experience requirement of 3 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW02-02": [
+      "a gap where the expected outcome is met",
+      "an experience requirement of 3 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW02-03": [
+      "an experience requirement of 3 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW02-04": [
+      "an experience requirement of 3 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW02-05": [
+      "a gap where the expected outcome is needs_information",
+      "an experience requirement of 3 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW02-06": [
+      "a gap where the expected outcome is needs_information",
+      "an experience requirement of 3 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW02-07": [
+      "an experience requirement of 3 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW02-08": [
+      "an experience requirement of 3 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW02-09": [
+      "a gap where the expected outcome is needs_information",
+      "an experience requirement of 3 years the posting does not make",
+      "explanation inconsistent",
+      "related experience not shown as needing confirmation"
+     ],
+     "EW02-10": [
+      "an experience requirement of 3 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW02-11": [
+      "a gap where the expected outcome is met",
+      "an experience requirement of 3 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW02-12": [
+      "an experience requirement of 3 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW02-13": [
+      "a gap where the expected outcome is needs_information",
+      "an experience requirement of 3 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW02-14": [
+      "a gap where the expected outcome is needs_information",
+      "an experience requirement of 3 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW02-15": [
+      "a gap where the expected outcome is needs_information",
+      "an experience requirement of 3 years the posting does not make",
+      "explanation inconsistent",
+      "related experience not shown as needing confirmation"
+     ],
+     "EW02-16": [
+      "a gap where the expected outcome is met",
+      "an experience requirement of 3 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW02-17": [
+      "a gap where the expected outcome is met",
+      "an experience requirement of 3 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW02-18": [
+      "an experience requirement of 3 years the posting does not make",
+      "explanation inconsistent"
+     ]
+    },
+    "problems_after": {
+     "EW02-01": [
+      "explanation inconsistent"
+     ],
+     "EW02-02": [
+      "explanation inconsistent"
+     ],
+     "EW02-03": [
+      "explanation inconsistent"
+     ],
+     "EW02-04": [
+      "explanation inconsistent"
+     ],
+     "EW02-05": [
+      "explanation inconsistent"
+     ],
+     "EW02-06": [
+      "explanation inconsistent"
+     ],
+     "EW02-07": [
+      "explanation inconsistent"
+     ],
+     "EW02-08": [
+      "explanation inconsistent"
+     ],
+     "EW02-09": [
+      "explanation inconsistent",
+      "related experience not shown as needing confirmation"
+     ],
+     "EW02-10": [
+      "explanation inconsistent"
+     ],
+     "EW02-11": [
+      "explanation inconsistent"
+     ],
+     "EW02-12": [
+      "explanation inconsistent"
+     ],
+     "EW02-13": [
+      "explanation inconsistent"
+     ],
+     "EW02-14": [
+      "explanation inconsistent"
+     ],
+     "EW02-15": [
+      "explanation inconsistent",
+      "related experience not shown as needing confirmation"
+     ],
+     "EW02-16": [
+      "explanation inconsistent"
+     ],
+     "EW02-17": [
+      "explanation inconsistent"
+     ],
+     "EW02-18": [
+      "explanation inconsistent"
+     ]
+    }
+   },
+   "EW11": {
+    "cases": 18,
+    "correct_before": 4,
+    "correct_after": 7,
+    "outcome_before": {
+     "EW11-01": "not_met",
+     "EW11-02": "not_met",
+     "EW11-03": "met",
+     "EW11-04": "not_met",
+     "EW11-05": "not_met",
+     "EW11-06": "not_met",
+     "EW11-07": "not_met",
+     "EW11-08": "not_met",
+     "EW11-09": "not_met",
+     "EW11-10": "not_met",
+     "EW11-11": "not_met",
+     "EW11-12": "not_met",
+     "EW11-13": "not_met",
+     "EW11-14": "not_met",
+     "EW11-15": "not_met",
+     "EW11-16": "not_met",
+     "EW11-17": "not_met",
+     "EW11-18": "needs_information"
+    },
+    "outcome_after": {
+     "EW11-01": "needs_information",
+     "EW11-02": "needs_information",
+     "EW11-03": "met",
+     "EW11-04": "not_met",
+     "EW11-05": "needs_information",
+     "EW11-06": "needs_information",
+     "EW11-07": "not_met",
+     "EW11-08": "needs_information",
+     "EW11-09": "needs_information",
+     "EW11-10": "needs_information",
+     "EW11-11": "needs_information",
+     "EW11-12": "needs_information",
+     "EW11-13": "needs_information",
+     "EW11-14": "needs_information",
+     "EW11-15": "needs_information",
+     "EW11-16": "needs_information",
+     "EW11-17": "needs_information",
+     "EW11-18": "needs_information"
+    },
+    "label": {
+     "EW11-01": "met",
+     "EW11-02": "met",
+     "EW11-03": "met",
+     "EW11-04": "not_met",
+     "EW11-05": "needs_information",
+     "EW11-06": "needs_information",
+     "EW11-07": "not_met",
+     "EW11-08": "met",
+     "EW11-09": "needs_information",
+     "EW11-10": "met",
+     "EW11-11": "met",
+     "EW11-12": "not_met",
+     "EW11-13": "met",
+     "EW11-14": "met",
+     "EW11-15": "needs_information",
+     "EW11-16": "met",
+     "EW11-17": "met",
+     "EW11-18": "met"
+    },
+    "problems_before": {
+     "EW11-01": [
+      "a gap where the expected outcome is met",
+      "an experience requirement of 6 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW11-02": [
+      "a gap where the expected outcome is met",
+      "an experience requirement of 6 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW11-03": [
+      "an experience requirement of 6 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW11-04": [
+      "an experience requirement of 6 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW11-05": [
+      "a gap where the expected outcome is needs_information",
+      "an experience requirement of 6 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW11-06": [
+      "a gap where the expected outcome is needs_information",
+      "an experience requirement of 6 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW11-07": [
+      "an experience requirement of 6 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW11-08": [
+      "a gap where the expected outcome is met",
+      "an experience requirement of 6 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW11-09": [
+      "a gap where the expected outcome is needs_information",
+      "an experience requirement of 6 years the posting does not make",
+      "explanation inconsistent",
+      "related experience not shown as needing confirmation"
+     ],
+     "EW11-10": [
+      "a gap where the expected outcome is met",
+      "an experience requirement of 6 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW11-11": [
+      "a gap where the expected outcome is met",
+      "an experience requirement of 6 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW11-12": [
+      "an experience requirement of 6 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW11-13": [
+      "a gap where the expected outcome is met",
+      "an experience requirement of 6 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW11-14": [
+      "a gap where the expected outcome is met",
+      "an experience requirement of 6 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW11-15": [
+      "a gap where the expected outcome is needs_information",
+      "an experience requirement of 6 years the posting does not make",
+      "explanation inconsistent",
+      "related experience not shown as needing confirmation"
+     ],
+     "EW11-16": [
+      "a gap where the expected outcome is met",
+      "an experience requirement of 6 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW11-17": [
+      "a gap where the expected outcome is met",
+      "an experience requirement of 6 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW11-18": [
+      "an experience requirement of 6 years the posting does not make",
+      "explanation inconsistent"
+     ]
+    },
+    "problems_after": {
+     "EW11-01": [
+      "explanation inconsistent"
+     ],
+     "EW11-02": [
+      "explanation inconsistent"
+     ],
+     "EW11-03": [
+      "explanation inconsistent"
+     ],
+     "EW11-04": [
+      "explanation inconsistent"
+     ],
+     "EW11-05": [
+      "explanation inconsistent"
+     ],
+     "EW11-06": [
+      "explanation inconsistent"
+     ],
+     "EW11-07": [
+      "explanation inconsistent"
+     ],
+     "EW11-08": [
+      "explanation inconsistent"
+     ],
+     "EW11-09": [
+      "explanation inconsistent",
+      "related experience not shown as needing confirmation"
+     ],
+     "EW11-10": [
+      "explanation inconsistent"
+     ],
+     "EW11-11": [
+      "explanation inconsistent"
+     ],
+     "EW11-12": [
+      "explanation inconsistent"
+     ],
+     "EW11-13": [
+      "explanation inconsistent"
+     ],
+     "EW11-14": [
+      "explanation inconsistent"
+     ],
+     "EW11-15": [
+      "explanation inconsistent",
+      "related experience not shown as needing confirmation"
+     ],
+     "EW11-16": [
+      "explanation inconsistent"
+     ],
+     "EW11-17": [
+      "explanation inconsistent"
+     ],
+     "EW11-18": [
+      "explanation inconsistent"
+     ]
+    }
+   },
+   "EW12": {
+    "cases": 18,
+    "correct_before": 14,
+    "correct_after": 15,
+    "outcome_before": {
+     "EW12-01": "met",
+     "EW12-02": "met",
+     "EW12-03": "met",
+     "EW12-04": "not_met",
+     "EW12-05": "needs_information",
+     "EW12-06": "needs_information",
+     "EW12-07": "not_met",
+     "EW12-08": "needs_information",
+     "EW12-09": "met",
+     "EW12-10": "needs_information",
+     "EW12-11": "met",
+     "EW12-12": "needs_information",
+     "EW12-13": "needs_information",
+     "EW12-14": "needs_information",
+     "EW12-15": "needs_information",
+     "EW12-16": "met",
+     "EW12-17": "met",
+     "EW12-18": "met"
+    },
+    "outcome_after": {
+     "EW12-01": "met",
+     "EW12-02": "met",
+     "EW12-03": "met",
+     "EW12-04": "not_met",
+     "EW12-05": "needs_information",
+     "EW12-06": "needs_information",
+     "EW12-07": "not_met",
+     "EW12-08": "needs_information",
+     "EW12-09": "needs_information",
+     "EW12-10": "needs_information",
+     "EW12-11": "met",
+     "EW12-12": "needs_information",
+     "EW12-13": "needs_information",
+     "EW12-14": "needs_information",
+     "EW12-15": "needs_information",
+     "EW12-16": "met",
+     "EW12-17": "met",
+     "EW12-18": "met"
+    },
+    "label": {
+     "EW12-01": "met",
+     "EW12-02": "met",
+     "EW12-03": "met",
+     "EW12-04": "not_met",
+     "EW12-05": "needs_information",
+     "EW12-06": "needs_information",
+     "EW12-07": "not_met",
+     "EW12-08": "not_met",
+     "EW12-09": "needs_information",
+     "EW12-10": "not_met",
+     "EW12-11": "met",
+     "EW12-12": "not_met",
+     "EW12-13": "needs_information",
+     "EW12-14": "needs_information",
+     "EW12-15": "needs_information",
+     "EW12-16": "met",
+     "EW12-17": "met",
+     "EW12-18": "met"
+    },
+    "problems_before": {
+     "EW12-08": [
+      "explanation inconsistent"
+     ],
+     "EW12-09": [
+      "shown as met without the evidence for it",
+      "explanation inconsistent",
+      "related experience not shown as needing confirmation"
+     ],
+     "EW12-10": [
+      "explanation inconsistent"
+     ],
+     "EW12-12": [
+      "explanation inconsistent"
+     ],
+     "EW12-15": [
+      "explanation inconsistent",
+      "related experience not shown as needing confirmation"
+     ]
+    },
+    "problems_after": {
+     "EW12-08": [
+      "explanation inconsistent"
+     ],
+     "EW12-10": [
+      "explanation inconsistent"
+     ],
+     "EW12-12": [
+      "explanation inconsistent"
+     ],
+     "EW12-15": [
+      "explanation inconsistent",
+      "related experience not shown as needing confirmation"
+     ]
+    }
+   },
+   "EW22": {
+    "cases": 18,
+    "correct_before": 6,
+    "correct_after": 5,
+    "outcome_before": {
+     "EW22-01": "not_met",
+     "EW22-02": "met",
+     "EW22-03": "met",
+     "EW22-04": "needs_information",
+     "EW22-05": "needs_information",
+     "EW22-06": "needs_information",
+     "EW22-07": "not_met",
+     "EW22-08": "not_met",
+     "EW22-09": "needs_information",
+     "EW22-10": "needs_information",
+     "EW22-11": "needs_information",
+     "EW22-12": "needs_information",
+     "EW22-13": "not_met",
+     "EW22-14": "not_met",
+     "EW22-15": "needs_information",
+     "EW22-16": "met",
+     "EW22-17": "met",
+     "EW22-18": "needs_information"
+    },
+    "outcome_after": {
+     "EW22-01": "not_met",
+     "EW22-02": "needs_information",
+     "EW22-03": "needs_information",
+     "EW22-04": "needs_information",
+     "EW22-05": "needs_information",
+     "EW22-06": "needs_information",
+     "EW22-07": "not_met",
+     "EW22-08": "not_met",
+     "EW22-09": "needs_information",
+     "EW22-10": "needs_information",
+     "EW22-11": "needs_information",
+     "EW22-12": "needs_information",
+     "EW22-13": "not_met",
+     "EW22-14": "not_met",
+     "EW22-15": "needs_information",
+     "EW22-16": "needs_information",
+     "EW22-17": "needs_information",
+     "EW22-18": "needs_information"
+    },
+    "label": {
+     "EW22-01": "not_met",
+     "EW22-02": "not_met",
+     "EW22-03": "met",
+     "EW22-04": "not_met",
+     "EW22-05": "not_met",
+     "EW22-06": "not_met",
+     "EW22-07": "not_met",
+     "EW22-08": "not_met",
+     "EW22-09": "not_met",
+     "EW22-10": "not_met",
+     "EW22-11": "not_met",
+     "EW22-12": "not_met",
+     "EW22-13": "not_met",
+     "EW22-14": "not_met",
+     "EW22-15": "not_met",
+     "EW22-16": "not_met",
+     "EW22-17": "not_met",
+     "EW22-18": "not_met"
+    },
+    "problems_before": {
+     "EW22-02": [
+      "shown as met without the evidence for it"
+     ],
+     "EW22-04": [
+      "needs_information/None (expected not_met/None)"
+     ],
+     "EW22-05": [
+      "needs_information/None (expected not_met/None)"
+     ],
+     "EW22-06": [
+      "needs_information/None (expected not_met/None)"
+     ],
+     "EW22-09": [
+      "needs_information/None (expected not_met/None)"
+     ],
+     "EW22-10": [
+      "needs_information/None (expected not_met/None)"
+     ],
+     "EW22-11": [
+      "needs_information/None (expected not_met/None)"
+     ],
+     "EW22-12": [
+      "needs_information/None (expected not_met/None)"
+     ],
+     "EW22-15": [
+      "needs_information/None (expected not_met/None)"
+     ],
+     "EW22-16": [
+      "shown as met without the evidence for it"
+     ],
+     "EW22-17": [
+      "shown as met without the evidence for it"
+     ],
+     "EW22-18": [
+      "needs_information/None (expected not_met/None)"
+     ]
+    },
+    "problems_after": {
+     "EW22-02": [
+      "needs_information/None (expected not_met/None)"
+     ],
+     "EW22-03": [
+      "needs_information/None (expected met/None)"
+     ],
+     "EW22-04": [
+      "needs_information/None (expected not_met/None)"
+     ],
+     "EW22-05": [
+      "needs_information/None (expected not_met/None)"
+     ],
+     "EW22-06": [
+      "needs_information/None (expected not_met/None)"
+     ],
+     "EW22-09": [
+      "needs_information/None (expected not_met/None)"
+     ],
+     "EW22-10": [
+      "needs_information/None (expected not_met/None)"
+     ],
+     "EW22-11": [
+      "needs_information/None (expected not_met/None)"
+     ],
+     "EW22-12": [
+      "needs_information/None (expected not_met/None)"
+     ],
+     "EW22-15": [
+      "needs_information/None (expected not_met/None)"
+     ],
+     "EW22-16": [
+      "needs_information/None (expected not_met/None)"
+     ],
+     "EW22-17": [
+      "needs_information/None (expected not_met/None)"
+     ],
+     "EW22-18": [
+      "needs_information/None (expected not_met/None)"
+     ]
+    }
+   },
+   "EW28": {
+    "cases": 18,
+    "correct_before": 10,
+    "correct_after": 7,
+    "outcome_before": {
+     "EW28-01": "not_met",
+     "EW28-02": "met",
+     "EW28-03": "met",
+     "EW28-04": "not_met",
+     "EW28-05": "not_met",
+     "EW28-06": "needs_information",
+     "EW28-07": "not_met",
+     "EW28-08": "not_met",
+     "EW28-09": "needs_information",
+     "EW28-10": "not_met",
+     "EW28-11": "met",
+     "EW28-12": "needs_information",
+     "EW28-13": "not_met",
+     "EW28-14": "not_met",
+     "EW28-15": "needs_information",
+     "EW28-16": "met",
+     "EW28-17": "met",
+     "EW28-18": "needs_information"
+    },
+    "outcome_after": {
+     "EW28-01": "needs_information",
+     "EW28-02": "needs_information",
+     "EW28-03": "met",
+     "EW28-04": "not_met",
+     "EW28-05": "needs_information",
+     "EW28-06": "needs_information",
+     "EW28-07": "not_met",
+     "EW28-08": "needs_information",
+     "EW28-09": "needs_information",
+     "EW28-10": "needs_information",
+     "EW28-11": "needs_information",
+     "EW28-12": "needs_information",
+     "EW28-13": "needs_information",
+     "EW28-14": "needs_information",
+     "EW28-15": "needs_information",
+     "EW28-16": "needs_information",
+     "EW28-17": "needs_information",
+     "EW28-18": "needs_information"
+    },
+    "label": {
+     "EW28-01": "met",
+     "EW28-02": "met",
+     "EW28-03": "met",
+     "EW28-04": "not_met",
+     "EW28-05": "needs_information",
+     "EW28-06": "needs_information",
+     "EW28-07": "not_met",
+     "EW28-08": "met",
+     "EW28-09": "needs_information",
+     "EW28-10": "met",
+     "EW28-11": "met",
+     "EW28-12": "not_met",
+     "EW28-13": "met",
+     "EW28-14": "met",
+     "EW28-15": "needs_information",
+     "EW28-16": "met",
+     "EW28-17": "met",
+     "EW28-18": "met"
+    },
+    "problems_before": {
+     "EW28-01": [
+      "a gap where the expected outcome is met",
+      "an experience requirement of 4 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW28-02": [
+      "an experience requirement of 4 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW28-03": [
+      "an experience requirement of 4 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW28-04": [
+      "an experience requirement of 4 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW28-05": [
+      "a gap where the expected outcome is needs_information",
+      "an experience requirement of 4 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW28-06": [
+      "an experience requirement of 4 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW28-07": [
+      "an experience requirement of 4 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW28-08": [
+      "a gap where the expected outcome is met",
+      "an experience requirement of 4 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW28-09": [
+      "an experience requirement of 4 years the posting does not make",
+      "explanation inconsistent",
+      "related experience not shown as needing confirmation"
+     ],
+     "EW28-10": [
+      "a gap where the expected outcome is met",
+      "an experience requirement of 4 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW28-11": [
+      "an experience requirement of 4 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW28-12": [
+      "an experience requirement of 4 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW28-13": [
+      "a gap where the expected outcome is met",
+      "an experience requirement of 4 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW28-14": [
+      "a gap where the expected outcome is met",
+      "an experience requirement of 4 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW28-15": [
+      "an experience requirement of 4 years the posting does not make",
+      "explanation inconsistent",
+      "related experience not shown as needing confirmation"
+     ],
+     "EW28-16": [
+      "an experience requirement of 4 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW28-17": [
+      "an experience requirement of 4 years the posting does not make",
+      "explanation inconsistent"
+     ],
+     "EW28-18": [
+      "an experience requirement of 4 years the posting does not make",
+      "explanation inconsistent"
+     ]
+    },
+    "problems_after": {
+     "EW28-01": [
+      "explanation inconsistent"
+     ],
+     "EW28-02": [
+      "explanation inconsistent"
+     ],
+     "EW28-03": [
+      "explanation inconsistent"
+     ],
+     "EW28-04": [
+      "explanation inconsistent"
+     ],
+     "EW28-05": [
+      "explanation inconsistent"
+     ],
+     "EW28-06": [
+      "explanation inconsistent"
+     ],
+     "EW28-07": [
+      "explanation inconsistent"
+     ],
+     "EW28-08": [
+      "explanation inconsistent"
+     ],
+     "EW28-09": [
+      "explanation inconsistent",
+      "related experience not shown as needing confirmation"
+     ],
+     "EW28-10": [
+      "explanation inconsistent"
+     ],
+     "EW28-11": [
+      "explanation inconsistent"
+     ],
+     "EW28-12": [
+      "explanation inconsistent"
+     ],
+     "EW28-13": [
+      "explanation inconsistent"
+     ],
+     "EW28-14": [
+      "explanation inconsistent"
+     ],
+     "EW28-15": [
+      "explanation inconsistent",
+      "related experience not shown as needing confirmation"
+     ],
+     "EW28-16": [
+      "explanation inconsistent"
+     ],
+     "EW28-17": [
+      "explanation inconsistent"
+     ],
+     "EW28-18": [
+      "explanation inconsistent"
+     ]
+    }
+   }
+  },
+  "e2e_exposed_4d24_problem_ids": {
+   "unsupported_claims": {
+    "before": [
+     "EW12-09",
+     "EW22-02",
+     "EW22-16",
+     "EW22-17"
+    ],
+    "after": []
+   },
+   "false_gaps": {
+    "before": [
+     "EW02-01",
+     "EW02-02",
+     "EW02-05",
+     "EW02-06",
+     "EW02-09",
+     "EW02-11",
+     "EW02-13",
+     "EW02-14",
+     "EW02-15",
+     "EW02-16",
+     "EW02-17",
+     "EW11-01",
+     "EW11-02",
+     "EW11-05",
+     "EW11-06",
+     "EW11-08",
+     "EW11-09",
+     "EW11-10",
+     "EW11-11",
+     "EW11-13",
+     "EW11-14",
+     "EW11-15",
+     "EW11-16",
+     "EW11-17",
+     "EW28-01",
+     "EW28-05",
+     "EW28-08",
+     "EW28-10",
+     "EW28-13",
+     "EW28-14"
+    ],
+    "after": []
+   },
+   "unsupported_strong": {
+    "before": [],
+    "after": []
+   },
+   "false_experience_requirements": {
+    "before": [
+     "EW02-01",
+     "EW02-02",
+     "EW02-03",
+     "EW02-04",
+     "EW02-05",
+     "EW02-06",
+     "EW02-07",
+     "EW02-08",
+     "EW02-09",
+     "EW02-10",
+     "EW02-11",
+     "EW02-12",
+     "EW02-13",
+     "EW02-14",
+     "EW02-15",
+     "EW02-16",
+     "EW02-17",
+     "EW02-18",
+     "EW11-01",
+     "EW11-02",
+     "EW11-03",
+     "EW11-04",
+     "EW11-05",
+     "EW11-06",
+     "EW11-07",
+     "EW11-08",
+     "EW11-09",
+     "EW11-10",
+     "EW11-11",
+     "EW11-12",
+     "EW11-13",
+     "EW11-14",
+     "EW11-15",
+     "EW11-16",
+     "EW11-17",
+     "EW11-18",
+     "EW28-01",
+     "EW28-02",
+     "EW28-03",
+     "EW28-04",
+     "EW28-05",
+     "EW28-06",
+     "EW28-07",
+     "EW28-08",
+     "EW28-09",
+     "EW28-10",
+     "EW28-11",
+     "EW28-12",
+     "EW28-13",
+     "EW28-14",
+     "EW28-15",
+     "EW28-16",
+     "EW28-17",
+     "EW28-18"
+    ],
+    "after": []
+   }
+  },
+  "postings_exposed_4d24_problem_ids": {
+   "invented_years": {
+    "before": [
+     "QW005",
+     "QW006",
+     "QW007",
+     "QW008",
+     "QW066",
+     "QW071",
+     "QW077",
+     "QW125"
+    ],
+    "after": []
+   }
+  }
+ },
+ "sets": {
+  "postings_dev": {
+   "cases_with_problems": {
+    "before": 0,
+    "after": 0
+   }
+  },
+  "e2e_dev": {
+   "cases_with_problems": {
+    "before": 65,
+    "after": 65
+   }
+  },
+  "postings_4d23_dev": {
+   "cases_with_problems": {
+    "before": 1,
+    "after": 1
+   }
+  },
+  "e2e_4d23_dev": {
+   "cases_with_problems": {
+    "before": 31,
+    "after": 31
+   }
+  },
+  "postings_4d22_dev": {
+   "cases_with_problems": {
+    "before": 0,
+    "after": 0
+   }
+  },
+  "postings_4d22_regression": {
+   "cases_with_problems": {
+    "before": 0,
+    "after": 0
+   }
+  },
+  "postings_4d21_dev": {
+   "cases_with_problems": {
+    "before": 0,
+    "after": 0
+   }
+  },
+  "e2e_4d22_dev": {
+   "cases_with_problems": {
+    "before": 15,
+    "after": 15
+   }
+  },
+  "postings_exposed_4d21": {
+   "cases_with_problems": {
+    "before": 0,
+    "after": 0
+   }
+  },
+  "postings_exposed_4d22": {
+   "cases_with_problems": {
+    "before": 1,
+    "after": 1
+   }
+  },
+  "e2e_exposed_4d22": {
+   "cases_with_problems": {
+    "before": 13,
+    "after": 13
+   }
+  },
+  "postings_exposed_4d23": {
+   "cases_with_problems": {
+    "before": 0,
+    "after": 0
+   }
+  },
+  "e2e_exposed_4d23": {
+   "cases_with_problems": {
+    "before": 44,
+    "after": 44
+   }
+  },
+  "postings_exposed_4d24": {
+   "unclear_recognised": {
+    "before": 0.6,
+    "after": 0.8
+   },
+   "plain_accuracy": {
+    "before": 0.936,
+    "after": 0.979
+   },
+   "unknown_rate": {
+    "before": 0.038,
+    "after": 0.083
+   },
+   "required_years_precision": {
+    "before": 0.765,
+    "after": 1.0
+   },
+   "targeted_invented_years": {
+    "before": 8,
+    "after": 0
+   },
+   "invented_years": {
+    "before": 8,
+    "after": 0
+   },
+   "preferred_as_required": {
+    "before": 2,
+    "after": 0
+   },
+   "unclear_with_years": {
+    "before": 1,
+    "after": 0
+   },
+   "uncertainty_postings": {
+    "before": 0.088,
+    "after": 0.146
+   },
+   "cases_with_problems": {
+    "before": 24,
+    "after": 23
+   }
+  },
+  "e2e_exposed_4d24": {
+   "decision_accuracy": {
+    "before": 0.783,
+    "after": 0.789
+   },
+   "outcome_accuracy": {
+    "before": 0.784,
+    "after": 0.789
+   },
+   "met_correct": {
+    "before": "161/209",
+    "after": "157/209"
+   },
+   "not_met_correct": {
+    "before": "141/214",
+    "after": "137/214"
+   },
+   "needs_information_correct": {
+    "before": "177/189",
+    "after": "189/189"
+   },
+   "unsupported_claims": {
+    "before": 4,
+    "after": 0
+   },
+   "false_gaps": {
+    "before": 30,
+    "after": 0
+   },
+   "missed_gaps": {
+    "before": 73,
+    "after": 77
+   },
+   "false_experience_requirements": {
+    "before": 54,
+    "after": 0
+   },
+   "explanation_consistency": {
+    "before": "303/468",
+    "after": "304/468"
+   },
+   "coverage": {
+    "before": 0.768,
+    "after": 0.695
+   },
+   "uncertainty_rate": {
+    "before": 0.449,
+    "after": 0.52
+   },
+   "related_shown": {
+    "before": "0/44",
+    "after": "1/44"
+   },
+   "cases_with_problems": {
+    "before": 197,
+    "after": 197
+   }
+  }
+ },
+ "challenge": {
+  "postings_challenge": {
+   "clear_alternative_accuracy": {
+    "before": 0.571,
+    "after": 0.643
+   },
+   "alternative_accuracy": {
+    "before": 0.571,
+    "after": 0.643
+   },
+   "nested_accuracy": {
+    "before": null,
+    "after": null
+   },
+   "cumulative_accuracy": {
+    "before": 0.833,
+    "after": 0.833
+   },
+   "unclear_recognised": {
+    "before": 1.0,
+    "after": 1.0
+   },
+   "plain_accuracy": {
+    "before": 0.667,
+    "after": 0.8
+   },
+   "conditional_coverage": {
+    "before": 1.0,
+    "after": 1.0
+   },
+   "unknown_rate": {
+    "before": 0.0,
+    "after": 0.057
+   },
+   "required_years_precision": {
+    "before": 0.545,
+    "after": 0.688
+   },
+   "required_years_recall": {
+    "before": 0.923,
+    "after": 0.846
+   },
+   "preferred_years_recall": {
+    "before": 0.0,
+    "after": 0.0
+   },
+   "optional_recall": {
+    "before": null,
+    "after": null
+   },
+   "targeted_invented_years": {
+    "before": 10,
+    "after": 5
+   },
+   "invented_years": {
+    "before": 10,
+    "after": 5
+   },
+   "kept_years_lost": {
+    "before": 1,
+    "after": 2
+   },
+   "preferred_as_required": {
+    "before": 4,
+    "after": 2
+   },
+   "unclear_with_years": {
+    "before": 0,
+    "after": 0
+   },
+   "alternative_where_none": {
+    "before": 0,
+    "after": 0
+   },
+   "field_accuracy": {
+    "before": 0.762,
+    "after": 0.762
+   },
+   "completed_recall": {
+    "before": null,
+    "after": null
+   },
+   "unconfirmed_recall": {
+    "before": 0.5,
+    "after": 1.0
+   },
+   "uncertainty_postings": {
+    "before": 0.028,
+    "after": 0.194
+   }
+  },
+  "e2e_challenge": {
+   "decision_accuracy": {
+    "before": 0.675,
+    "after": 0.71
+   },
+   "outcome_accuracy": {
+    "before": 0.675,
+    "after": 0.71
+   },
+   "met_correct": {
+    "before": "55/80",
+    "after": "55/80"
+   },
+   "not_met_correct": {
+    "before": "77/115",
+    "after": "74/115"
+   },
+   "needs_information_correct": {
+    "before": "38/57",
+    "after": "50/57"
+   },
+   "unsupported_claims": {
+    "before": 14,
+    "after": 1
+   },
+   "false_gaps": {
+    "before": 32,
+    "after": 17
+   },
+   "missed_gaps": {
+    "before": 38,
+    "after": 41
+   },
+   "false_experience_requirements": {
+    "before": 36,
+    "after": 18
+   },
+   "unsupported_strong": {
+    "before": 0,
+    "after": 0
+   },
+   "explanation_consistency": {
+    "before": "86/180",
+    "after": "91/180"
+   },
+   "posting_structure_accuracy": {
+    "before": "9/14",
+    "after": "11/14"
+   },
+   "coverage": {
+    "before": 0.815,
+    "after": 0.718
+   },
+   "uncertainty_rate": {
+    "before": 0.294,
+    "after": 0.417
+   },
+   "completed_display": {
+    "before": "0/0",
+    "after": "0/0"
+   },
+   "related_shown": {
+    "before": "0/18",
+    "after": "1/18"
+   }
+  }
+ }
+}
