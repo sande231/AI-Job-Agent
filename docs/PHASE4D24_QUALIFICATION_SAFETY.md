@@ -1,5 +1,10 @@
 # Phase 4D.2.4: qualification safety finalisation and Phase 4D closure review
 
+> **Later (2026-12-25):** Phase 4D FINAL (`docs/PHASE4D_FINAL_CONTAINMENT.md`) added safeguards A-E, and the release
+> preparation (`docs/PHASE4D_RELEASE_PREPARATION.md`) added F1: a role's duty lines alone never verify experience
+> (related experience, needs confirmation). The four claims and 30 false gaps of the held-out run below stay fixed.
+> Phase 4D is closed.
+
 Status: implemented, tested and documented on `phase2-ui-redesign-sanitized` (local commits only). **Held-out
 acceptance not met** (section 6). Every target was met on the development sets and on every earlier set used for
 development. The fresh held-out sets (run once, after the freeze) met T8 (no unsupported Strong) but missed T1-T7:

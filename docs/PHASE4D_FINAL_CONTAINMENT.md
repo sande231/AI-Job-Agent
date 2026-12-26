@@ -1,6 +1,7 @@
 # Phase 4D FINAL: qualification safety containment and Phase 4D closure
 
-**Status (2026-12-25): implemented, NOT pushed, not merged; waiting for the owner's review.** Local commits on
+**Status (2026-12-25): accepted by the owner, with the F1 fallback added and Phase 4D closed in the release preparation
+(`docs/PHASE4D_RELEASE_PREPARATION.md`; matching rules 4d21.6).** Originally: Local commits on
 `phase2-ui-redesign-sanitized` after `89a3a62` (Phase 4D.2.4). Rules 4d21.5 (posting reader, experience reader,
 matching); career areas 3g.4 and labels 4d24.1 unchanged; no weight, formula or ranking policy changed; no schema
 change. Phase 4E has NOT started.

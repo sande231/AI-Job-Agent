@@ -419,6 +419,13 @@ See `docs/PHASE4A_DISCOVERY_ARCHITECTURE.md`, section 8.
   posting (the posting's own words), as other unread requirements already
   were.
 
+## Conservative experience fallback (Phase 4D release preparation)
+
+- No new data is read or sent. Duty lines still stay inside matching; a duty-only role is shown as related experience
+  that needs confirmation, never as verified experience.
+- Evaluation temporary folders (synthetic data only) are now removed at exit by the process that made them; nothing
+  outside them is ever removed.
+
 ## How Phase 2G checked this
 
 Checked with synthetic data, a fake AI and outbound network blocked:

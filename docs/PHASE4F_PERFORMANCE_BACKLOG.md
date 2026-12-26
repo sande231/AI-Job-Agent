@@ -27,3 +27,14 @@ The evaluations and benchmarks create temporary folders (`tempfile.mkdtemp` with
 `phase4c-eval-`, `phase4d-`, `p4b-bench-`, `p4b-legacy-`, `p4a-record-`) and never remove them. About 9 GB had
 accumulated by Phase 4D FINAL and filled the disk during a test run. Proposed: remove each folder when its run ends
 (`tempfile.TemporaryDirectory` or a `finally`), keeping a flag to keep it for debugging. Not implemented.
+
+**Fixed in the Phase 4D release preparation** (`backend/evaluation/tempdirs.py`; `docs/PHASE4D_RELEASE_PREPARATION.md`,
+section 9):
+- every folder is removed by the process that made it: at exit, after an exception, after Ctrl-C, and on SIGTERM or SIGHUP;
+- `JOB_AGENT_KEEP_TEMP=1` keeps them;
+- the test suite no longer leaves any (it left 25 per run).
+
+Still open:
+- SIGKILL and power cuts cannot be cleaned up after.
+- Ctrl-C during a long test-client request (Find & Save of 20,000 postings) takes effect only when that request ends.
+- Folders left by runs before the fix were not removed automatically; their prefixes are listed above. Remove them by hand when no run is active.

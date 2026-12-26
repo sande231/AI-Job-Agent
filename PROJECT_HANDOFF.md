@@ -1,8 +1,34 @@
 # AI Job Agent — Project Handoff
 
-> **Status (2026-12-25): Phase 4D FINAL (qualification safety containment and
-> Phase 4D closure) is implemented, NOT pushed, and waiting for the owner's
-> review.**
+> **Status (2026-12-25): Phase 4D release preparation is done and Phase 4D
+> is closed.** On the owner's decisions after the Phase 4D FINAL review:
+> - F1 (matching rules 4d21.6): a role's duty lines alone never verify
+>   years or an experience path. Such a role is "Related experience — needs
+>   confirmation". Only a matching title or the same occupation verifies,
+>   with enough documented time. Never a gap, never Strong.
+> - XE07-09 ("Welcomed volunteers at the door" for 4 years of volunteer
+>   coordination) is no longer a claim. 0 unsupported claims and 0
+>   unsupported Strong on every evaluation set; no new false gap.
+> - Cost: 39 of 787 previously correct "met" results (5.0%) now need
+>   confirmation (the comparable-duties candidates).
+> - Ranking: 0 order, label or gap changes. Performance: within +2.8% of
+>   65f5739.
+> - Evaluation temporary folders are removed at exit, after errors and on
+>   Ctrl-C, SIGTERM or SIGHUP (`backend/evaluation/tempdirs.py`).
+> - The accuracy limitations are accepted (challenge T1-T7 unresolved,
+>   same-author synthetic data only). Not production-ready accuracy.
+> - Push: conditionally authorised (fast-forward of
+>   `phase2-ui-redesign-sanitized` to `origin/phase2-ui-redesign` only). The
+>   outcome is in `~/AI-Job-Agent-review/PHASE4D_RELEASE_PREPARATION_REPORT.txt`.
+>   No merge into main.
+> - Phase 4E has NOT started; Greenhouse was not contacted.
+>
+> See the "Phase 4D release preparation" section at the end and
+> `docs/PHASE4D_RELEASE_PREPARATION.md`.
+
+> Earlier status (2026-12-25): **Phase 4D FINAL (qualification safety
+> containment and Phase 4D closure) was implemented, NOT pushed, and waiting
+> for the owner's review.**
 > - Rules 4d21.5 (career areas 3g.4; labels, weights and ranking unchanged)
 >   add five structural safeguards (A-E):
 >   - an alternative keeps its degree's level and field (screenshot 9: a Music
@@ -4844,3 +4870,50 @@ vocabulary expansion and deferred performance to 4F. Details:
 - Ranking: 0 order, label or gap changes; 399 texts differ in field capitals only. Performance: within +5.0% of 4D.2.4.
 
 **Next:** the owner's review and decision (accept 4d21.5, with or without F1; push or not; Greenhouse terms for 4E). No Phase 4E, and no automatic next correction.
+
+## Phase 4D release preparation (2026-12-25): F1, temporary-folder cleanup, Phase 4D closure
+
+**Status:** done; local commits on `phase2-ui-redesign-sanitized` after `65f5739`:
+- `69fe44f` F1;
+- `18e2e1c` F1 records;
+- `e4f4b1e` temporary-folder cleanup;
+- `ba0b0b5` the keep flag;
+- `169fd72` benchmark;
+- then documents.
+
+The push was conditionally authorised (section 16 of the document). Not merged.
+Details: `docs/PHASE4D_RELEASE_PREPARATION.md`.
+
+**Owner decisions:**
+1. keep 65f5739 as the foundation;
+2. approve F1;
+3. fix the temporary-directory leak;
+4. accept the documented accuracy limitations;
+5. close Phase 4D after verification;
+6. conditional push;
+7. no merge into main;
+8. no Phase 4E.
+
+**What changed:**
+- **F1 (matching rules 4d21.6; reader 4d21.5, career areas 3g.4, labels 4d24.1, weights, formulas and ranking policy unchanged; no schema change):**
+  - a role whose duty lines describe the work, but whose title or occupation does not, is related experience: status `transferable`, needs confirmation, "Related experience — needs confirmation.";
+  - on a degree-or-experience requirement its path is "related", never "met";
+  - for years of a skill, the unknown result names it as related experience;
+  - a matching title or the same occupation still verifies, with enough documented time; time in a role is never time using a skill.
+- **Temporary folders:** `backend/evaluation/tempdirs.py`, used by 16 scripts (18 `mkdtemp` calls).
+  - Each folder is removed by the process that made it: at exit, after an exception, after Ctrl-C, and on SIGTERM or SIGHUP.
+  - It never removes other folders. SIGKILL cannot be handled.
+  - `JOB_AGENT_KEEP_TEMP=1` keeps the folders.
+  - The test suite left 25 folders per run; now none.
+
+**Results:**
+- XE07-09 is no longer a claim. The four 4D.2.4 claims and the 30 false gaps stay fixed.
+- 0 unsupported claims and 0 unsupported Strong on every set. No new false gap or false experience requirement. Every development target still met.
+- Cost: 39 legitimate comparable-duties results need confirmation. e2e_dev decision accuracy 0.938 -> 0.911, coverage 0.912 -> 0.875.
+- Ranking: 0 order, label, gap or nDCG@10 changes; 6 experience texts.
+- Performance within +2.8% of 65f5739; memory and sizes unchanged.
+- Remaining false gaps: 17 on the challenge set and 1 on the exposed 4D.2.3 set (EZ08-09), unchanged.
+
+**Phase 4D:** closed (section 17 of the document). **Phase 4E:** may begin only when the owner instructs it; nothing was started.
+
+**Rollback:** `git revert 18e2e1c 69fe44f` (F1); `git revert ba0b0b5 e4f4b1e` (cleanup).

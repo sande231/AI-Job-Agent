@@ -828,3 +828,38 @@ Assertions changed in Phase 4D.2.4 are listed in
 
 Assertions changed in Phase 4D FINAL are listed in
 `docs/PHASE4D_FINAL_CONTAINMENT.md`, section 12.
+
+## Phase 4D release preparation tests (F1 and temporary folders)
+
+- **`backend/test_phase4drelease_fallback.py` (19 tests):** F1. Covers:
+  - XE07-09 and three re-phrasings;
+  - duties that name the work (related, needs confirmation);
+  - a matching title (verified; too little time is "below");
+  - an unrelated occupation and an occupation of unclear kind;
+  - incomplete history, alternatives, and skill years never worked out from job time;
+  - the insight input and guidance;
+  - an API test that details, the full list and the compact list agree.
+- **`backend/test_phase4drelease_evaluation.py` (10 tests):** pins of the F1 records. Covers:
+  - XE07-09 contained, with no new claim, false gap, false experience requirement or Strong;
+  - the 4D.2.4 claims and 30 false gaps stay fixed;
+  - the 39 cases that now need confirmation;
+  - ranking unchanged (6 experience texts);
+  - reproduction.
+- **`backend/test_phase4drelease_tempdirs.py` (14 tests):** temporary folders are removed after:
+  - success, failure and `sys.exit`;
+  - SIGINT, SIGTERM and SIGHUP;
+  - a fork (the parent's folders are kept);
+  - `scoped`.
+
+  It also covers the SIGKILL limitation, the keep flag, the baseline and reliability runners, and that no unscoped `tempfile.mkdtemp` is left in the evaluations.
+- **`frontend/src/phase4drelease.test.js` (2 tests):** the related-experience tag for a duty-only role.
+- **Evaluations** (from an empty temporary folder):
+  - `-m evaluation.phase4drelease_qualification --check`;
+  - `-m evaluation.phase4drelease_ranking --check`;
+  - `-m evaluation.phase4drelease_history --check` (results in `results/phase4drelease_current/`).
+
+  The Phase 4D FINAL records reproduce with their own code (`git archive 65f5739`).
+- **Temporary folders:** every evaluation, benchmark and legacy recorder now removes its own temporary folders at exit (`evaluation/tempdirs.py`). Set `JOB_AGENT_KEEP_TEMP=1` to keep them for debugging; their paths are printed at exit.
+- **Benchmark:** `backend/evaluation/benchmark_phase4drelease.py` (`--backend <git archive of 65f5739>/backend`).
+
+Changed assertions are listed in `docs/PHASE4D_RELEASE_PREPARATION.md`, section 13.
